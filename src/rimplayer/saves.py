@@ -4,8 +4,9 @@ import asyncio
 import hashlib
 import re
 import time
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from rimplayer.config import Settings, get_settings
 from rimplayer.executor import ActionExecutor

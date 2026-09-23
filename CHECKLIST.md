@@ -6,7 +6,9 @@ How to read the columns:
 - **Tested** = evidence, not “looks correct.” Values are `offline` (pytest/ruff/mypy), `live` (real RimWorld + RIMAPI), `offline+live`, or `no`.
 - **Pending** = still blocking this row. Empty means this row is not waiting on more work.
 
-Last offline suite (after COLONY-INTELLIGENCE-01 WAVE 5): ruff PASS; mypy 305 files; pytest **1086 passed** / 1 skipped; dashboard Vitest **20**; npm build PASS. Hierarchy unchanged. Canonical alert pipeline offline PASS (ERROR_LOG §19). Grand Strategy offline PASS (ERROR_LOG §16); live compressed Grand smoke **FAIL** (ERROR_LOG §22). Production Needle 16L (ERROR_LOG §15). COLONY-INTELLIGENCE-01 COMPLETE (ERROR_LOG §25): WAVE 6 live `qualify intelligence` LIVE_PASS, mutations=0. Survival REPAIR-04 (ERROR_LOG §24): runner PASS; combat FROZEN; food/temp/power OPEN. Gate 9B series 3 REGISTERED but **on hold**. Blocking Dialog Manager offline-landed (ERROR_LOG §18), not a live PASS.
+Last offline suite (P50 Phase 2 integration): validate_kb PASS; ruff PASS; mypy 320 files; pytest **1141 passed** / 1 skipped; dashboard Vitest **22**; npm build PASS. P50-01..04 **OFFLINE_PASS** (live still pending). Combat FROZEN. Gate 9B / soak NOT started.
+
+Previous tip (after COLONY-INTELLIGENCE-01 WAVE 5): ruff PASS; mypy 305 files; pytest **1086 passed** / 1 skipped; dashboard Vitest **20**; npm build PASS. Hierarchy unchanged. Canonical alert pipeline offline PASS (ERROR_LOG §19). Grand Strategy offline PASS (ERROR_LOG §16); live compressed Grand smoke **FAIL** (ERROR_LOG §22). Production Needle 16L (ERROR_LOG §15). COLONY-INTELLIGENCE-01 COMPLETE (ERROR_LOG §25): WAVE 6 live `qualify intelligence` LIVE_PASS, mutations=0. Survival REPAIR-04 (ERROR_LOG §24): runner PASS; combat FROZEN; food/temp/power OPEN. Gate 9B series 3 REGISTERED but **on hold**. Blocking Dialog Manager offline-landed (ERROR_LOG §18), not a live PASS.
 
 Offline repair record opened before behavior changes: run `cab98cb4-f00a-4de1-9927-3a23ce270643`,
 timeline `ff623cde-b4a5-4202-85b7-0123bba6efd9`, remains **FAIL**. Recorded defects:

@@ -188,8 +188,8 @@ def _colony_metrics(rows: list[dict[str, object]]) -> ColonyMetrics:
         controller_loop_ms_latest=latest.controller_loop_ms if latest else None,
         intelligence_refresh_ms_latest=latest.intelligence_refresh_ms if latest else None,
         note=(
-            "controller_loop_ms aliases loop_duration_ms until SCR adds dedicated columns; "
-            "intelligence_refresh_ms stays NOT_RECORDED until controller writes it."
+            "controller_loop_ms prefers dedicated column; aliases loop_duration_ms when absent; "
+            "intelligence_refresh_ms is NULL / NOT_RECORDED until the controller writes it."
         ),
     )
 

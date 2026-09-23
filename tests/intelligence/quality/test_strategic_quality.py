@@ -5,8 +5,6 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import pytest
-
 from rimplayer.intelligence.analyzers.construction import (
     DEFERRED_REASON_CODES,
     analyze_construction,
@@ -16,7 +14,6 @@ from rimplayer.intelligence.analyzers.construction import (
 )
 from rimplayer.intelligence.analyzers.dlc import analyze_dlc_semantics
 from rimplayer.intelligence.analyzers.human_capital import (
-    analyze_human_capital,
     build_capability_matrix,
     build_development_plans,
     explain_role_fitness,
@@ -37,7 +34,6 @@ from rimplayer.intelligence.analyzers.world import (
 from rimplayer.intelligence.collectors.dlc import collect_dlc_surfaces
 from rimplayer.intelligence.models.construction import PortfolioBucket
 from rimplayer.intelligence.models.human_capital import RoleFamily
-from rimplayer.intelligence.models.pawns import PawnDossierBatch
 from rimplayer.intelligence.models.wildlife import (
     HuntClass,
     OpportunityKind,

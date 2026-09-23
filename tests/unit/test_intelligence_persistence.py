@@ -142,7 +142,8 @@ def test_commander_and_grand_boundaries() -> None:
     )
     assert RefreshTrigger.COMMANDER_BOUNDARY in cmd.triggers
     assert IntelDomain.PAWNS in cmd.domains
-    assert IntelDomain.SYNTHESIS not in cmd.domains
+    # P50-01 dependency graph expands SYNTHESIS from commander domain set.
+    assert IntelDomain.SYNTHESIS in cmd.domains
 
     grand, _, _ = mgr.observe_and_plan(
         state, map_fingerprint="fp", boundary=RefreshTrigger.GRAND_BOUNDARY

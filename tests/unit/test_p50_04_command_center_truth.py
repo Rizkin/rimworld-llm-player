@@ -54,12 +54,13 @@ def test_sql_projection_http_ws_contract(tmp_path: Path) -> None:
     assert state.truth.db_paths_match is True
     assert state.truth.counts.get("actions", 0) >= 1
     assert state.metrics.controller_loop_ms_latest == 42.0
-    # intelligence_refresh_ms column not in ledger yet → NOT_RECORDED (None), not 0
-    assert state.metrics.intelligence_refresh_ms_latest is None
+    # SCR-P50-04 applied: fixture writes intelligence_refresh_ms=18.5
+    assert state.metrics.intelligence_refresh_ms_latest == 18.5
     latest = state.metrics.samples[-1]
     assert latest.power_grid_status == "OK"
     assert latest.wealth_status == "OK"
     assert latest.controller_loop_ms == 42.0
+    assert latest.intelligence_refresh_ms == 18.5
 
     client = TestClient(create_app(ledger.path, controller_db_path=ledger.path))
     live = client.get("/api/dashboard/live").json()

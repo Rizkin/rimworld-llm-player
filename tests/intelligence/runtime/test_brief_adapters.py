@@ -9,9 +9,9 @@ from rimplayer.intelligence.adapters import (
     grand_brief_for,
     snapshot_ref_from_parts,
 )
+from rimplayer.intelligence.analyzers.synthesis import synthesize
 from rimplayer.intelligence.diagnostics import INTEL_STALE_FOR_PLANNER
 from rimplayer.intelligence.fixtures_runtime import T1_STARTUP, build_scenario
-from rimplayer.intelligence.analyzers.synthesis import synthesize
 
 
 def test_freshness_check() -> None:

@@ -1,7 +1,7 @@
-current_gate: COLONY_INTELLIGENCE_01
-status: WAVE6_LIVE_PASS_COMPLETE
+current_gate: P50_INTEGRATION
+status: P50_01_04_OFFLINE_PASS
 
-last_successful_command: COLONY-INTELLIGENCE-01 WAVE 6 live read-only qualify (2026-09-23) — `python -m rimplayer qualify intelligence` LIVE_PASS; mutations=0; LIV001–LIV009+LIV011 PASS; LIV010 PARTIAL (SQLite→panel only); working RIMAPI http://localhost:8765 (127.0.0.1 unreachable); BOT_DISPOSABLE_TEST; tick 233000 pop 3; artifacts/intelligence/COLONY_INTELLIGENCE_01_REPORT.md. WAVE 5 offline still PASS (1086 pytest). Gate 9B / soak / survival-pack NOT started. Combat FROZEN.
+last_successful_command: P50 Phase 2 serial integration on p50/integration (2026-09-23) — merge 01→02→03→04 + SCR apply; offline gate PASS (validate_kb, ruff, mypy 320, pytest 1141 passed / 1 skipped, dashboard vitest 22, npm build). Live Phase 3 still PENDING. Gate 9B / soak NOT started. Combat FROZEN.
 last_failed_command: python -u -m rimplayer run --grand-strategy-days 2 --strategic-epoch-days 1
 failure_reason: FAIL run cab98cb4-f00a-4de1-9927-3a23ce270643 (ERROR_LOG §22). Day 0 Grand APIConnectionError installed BASELINE_GRAND_DOCTRINE DEGRADED. Day 2 grand boundary at tick 127196 was skipped (exact modulo, poll jumped over it). Commander day 1 timed out and day 2 failed StrategicEpochPlan validation. Needle loaded REAL_LOCAL_AI_16L and wrote 0 planner decisions because AI_MODE=none and the nested needle brief is a no-op. Controller stopped after the miss. No ai_demo_2day.json from this run. Gate 9B not started. Historical only — not the campaign next step.
 offline_repair_record: Opened before behavior changes for run cab98cb4-f00a-4de1-9927-3a23ce270643, timeline ff623cde-b4a5-4202-85b7-0123bba6efd9. Historical result remains FAIL: Day-2 shared Grand boundary missed; Grand APIConnectionError; Commander timeout; Commander schema rejection; Needle never called because AI_MODE=none; generic run was unbounded. Live smoke not rerun; Gate 9B not started. Historical FAIL stays in ERROR_LOG only — not the campaign next step. Q-001 (AI_MODE=none) fixed=true with retest artifacts/qualification/20260922T163413Z.

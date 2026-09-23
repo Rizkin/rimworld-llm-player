@@ -607,11 +607,11 @@ def marginal_recruit_value(
         if before_row is None:
             improved.append(role)
             continue
-        if rank.get(after_row["coverage"], -1) > rank.get(before_row["coverage"], -1):
+        if rank.get(str(after_row.get("coverage")), -1) > rank.get(str(before_row.get("coverage")), -1):
             improved.append(role)
-        elif rank.get(after_row["coverage"], -1) < rank.get(before_row["coverage"], -1):
+        elif rank.get(str(after_row.get("coverage")), -1) < rank.get(str(before_row.get("coverage")), -1):
             worsened.append(role)
-        elif int(after_row["capable_count"]) > int(before_row["capable_count"]):
+        elif int(after_row.get("capable_count") or 0) > int(before_row.get("capable_count") or 0):
             improved.append(role)
 
     evaluation = evaluate_recruit_candidates(matrix, [candidate])

@@ -796,14 +796,14 @@ class GameLoop:
                 # SCR-P50-01: first stable Playing polls → FULL_STARTUP refresh.
                 if self._intel is not None and not self._intel_startup_done and state.game_tick > 0:
                     try:
-                        result = self._intel.on_startup_playing(state, **self._intel_hook_kwargs(state))
-                        self._apply_intel_result(state, result)
+                        intel_result = self._intel.on_startup_playing(state, **self._intel_hook_kwargs(state))
+                        self._apply_intel_result(state, intel_result)
                         self._intel_startup_done = True
                         log.info(
                             "intelligence startup refresh snapshot=%s rows=%s ms=%.1f",
-                            result.intelligence_snapshot_id,
-                            result.rows_written,
-                            result.elapsed_ms,
+                            intel_result.intelligence_snapshot_id,
+                            intel_result.rows_written,
+                            intel_result.elapsed_ms,
                         )
                     except Exception:
                         log.warning("intelligence on_startup_playing failed", exc_info=True)
@@ -859,20 +859,20 @@ class GameLoop:
                     if grand is not None and review_due:
                         if self._intel is not None:
                             try:
-                                result = self._intel.before_grand(
+                                intel_result = self._intel.before_grand(
                                     state, **self._intel_hook_kwargs(state)
                                 )
-                                self._apply_intel_result(state, result)
+                                self._apply_intel_result(state, intel_result)
                             except Exception:
                                 log.warning("intelligence before_grand failed", exc_info=True)
                         await self._grand_boundary(grand, epochs, state, timeline)
                     elif epochs.needs_review(state.game_tick):
                         if self._intel is not None:
                             try:
-                                result = self._intel.before_commander(
+                                intel_result = self._intel.before_commander(
                                     state, **self._intel_hook_kwargs(state)
                                 )
-                                self._apply_intel_result(state, result)
+                                self._apply_intel_result(state, intel_result)
                                 self._intel.mark_epoch(state.game_tick)
                             except Exception:
                                 log.warning("intelligence before_commander failed", exc_info=True)
@@ -894,10 +894,10 @@ class GameLoop:
                 state = self.observer.state
                 if self._intel is not None:
                     try:
-                        result = self._intel.on_strategic_poll(
+                        intel_result = self._intel.on_strategic_poll(
                             state, **self._intel_hook_kwargs(state)
                         )
-                        self._apply_intel_result(state, result)
+                        self._apply_intel_result(state, intel_result)
                     except Exception:
                         log.debug("intelligence on_strategic_poll failed", exc_info=True)
                 # SCR-P50-03: pending-horizon reconcile via Ledger.complete_pending.
