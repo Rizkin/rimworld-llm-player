@@ -1,0 +1,142 @@
+{
+  "checks": [
+    {
+      "detail": "class=FULL_STARTUP domains=13 rows=15",
+      "id": "T0",
+      "status": "PASS"
+    },
+    {
+      "detail": "class=FULL_STARTUP domains=14 rows=22",
+      "id": "T1",
+      "status": "PASS"
+    },
+    {
+      "detail": "class=FAST_DEPENDENCY domains=9 rows=10",
+      "id": "T2",
+      "status": "PASS"
+    },
+    {
+      "detail": "class=EVENT_REFRESH domains=9 rows=12",
+      "id": "T3",
+      "status": "PASS"
+    },
+    {
+      "detail": "class=COMMANDER_REFRESH domains=11 rows=16",
+      "id": "T4",
+      "status": "PASS"
+    },
+    {
+      "detail": "class=GRAND_REFRESH domains=11 rows=16",
+      "id": "T5",
+      "status": "PASS"
+    },
+    {
+      "detail": "class=FULL_STARTUP domains=14 rows=18",
+      "id": "T6",
+      "status": "PASS"
+    },
+    {
+      "detail": "cycles=12 deltas=3 rows=125",
+      "id": "FAKE_LOOP",
+      "status": "PASS"
+    },
+    {
+      "detail": "{\"grand\": {\"intelligence_snapshot_id\": \"e44de07c-486e-4b9c-b9f8-f7d8941afdc9\", \"strategic_synthesis_id\": \"7a17beda-cbe9-44f0-b8a9-5cfd5a2bd43f\", \"observation_tick\": 69324, \"degraded_domains\": [\"DEFENSE\", \"DLC\", \"ECONOMY\", \"LOCAL_MAP\", \"RESO",
+      "id": "BRIEFS",
+      "status": "PASS"
+    },
+    {
+      "detail": "schema_version=2",
+      "id": "SCHEMA_V2",
+      "status": "PASS"
+    }
+  ],
+  "gate9b_touched": false,
+  "live_rimapi": false,
+  "mode": "OFFLINE_SELFCHECK",
+  "mutations": 0,
+  "ok": true,
+  "perf": {
+    "cache_hits": 15,
+    "cache_misses": 5,
+    "domains": {
+      "CAPABILITY": {
+        "avg_ms": 2.729,
+        "count": 20,
+        "total_ms": 54.583
+      },
+      "COLONY_SYSTEMS": {
+        "avg_ms": 2.511,
+        "count": 18,
+        "total_ms": 45.206
+      },
+      "CONSTRUCTION": {
+        "avg_ms": 2.674,
+        "count": 20,
+        "total_ms": 53.483
+      },
+      "DEFENSE": {
+        "avg_ms": 2.975,
+        "count": 11,
+        "total_ms": 32.72
+      },
+      "DLC": {
+        "avg_ms": 2.889,
+        "count": 7,
+        "total_ms": 20.22
+      },
+      "ECONOMY": {
+        "avg_ms": 2.505,
+        "count": 20,
+        "total_ms": 50.093
+      },
+      "HUMAN_CAPITAL": {
+        "avg_ms": 2.6,
+        "count": 20,
+        "total_ms": 52.001
+      },
+      "LOCAL_MAP": {
+        "avg_ms": 2.24,
+        "count": 3,
+        "total_ms": 6.721
+      },
+      "MAP_RESOURCES": {
+        "avg_ms": 2.74,
+        "count": 17,
+        "total_ms": 46.587
+      },
+      "PAWNS": {
+        "avg_ms": 2.822,
+        "count": 17,
+        "total_ms": 47.982
+      },
+      "QUESTS": {
+        "avg_ms": 2.636,
+        "count": 10,
+        "total_ms": 26.358
+      },
+      "SYNTHESIS": {
+        "avg_ms": 2.633,
+        "count": 40,
+        "total_ms": 105.32
+      },
+      "WILDLIFE": {
+        "avg_ms": 2.491,
+        "count": 13,
+        "total_ms": 32.382
+      },
+      "WORLD": {
+        "avg_ms": 2.335,
+        "count": 27,
+        "total_ms": 63.053
+      }
+    },
+    "last_refresh_ms": 26.004699990153313,
+    "refresh_cycles": 20,
+    "rows_written": 252
+  },
+  "result": "OFFLINE_PASS",
+  "started_at": "2026-09-23T18:23:53.872382+00:00",
+  "store_path": "artifacts\\pre50\\intelligence_runtime\\intelligence_runtime_selfcheck.db",
+  "suite": "qualify_intelligence_runtime"
+}
