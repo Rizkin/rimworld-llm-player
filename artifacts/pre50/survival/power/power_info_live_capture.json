@@ -1,0 +1,28 @@
+{
+  "source": "artifacts/scenarios/20260923T155211Z/power/baseline.json",
+  "note": "Live power/info capture reused for offline UNKNOWN≠healthy + detection fixtures. No live RIMAPI in P50-03.",
+  "healthy": {
+    "current_power": 1000.0,
+    "total_consumption": 30.0,
+    "produce_power_buildings": [37845],
+    "consume_power_buildings": [37846],
+    "currently_stored_power": 0.0,
+    "total_possible_power": 1000.0,
+    "total_power_storage": 0.0
+  },
+  "outage": {
+    "current_power": 0.0,
+    "total_consumption": 30.0,
+    "produce_power_buildings": [],
+    "consume_power_buildings": [37846],
+    "currently_stored_power": 0.0,
+    "total_possible_power": 1000.0,
+    "total_power_storage": 0.0
+  },
+  "unknown_empty": {},
+  "expected": {
+    "healthy_margin": 970.0,
+    "outage_margin": -30.0,
+    "unknown_margin": null
+  }
+}

@@ -78,6 +78,55 @@ def margin_from_power_payload(power: dict[str, Any] | None) -> float | None:
     return None
 
 
+def critical_unpowered_from_payload(
+    power: dict[str, Any] | None,
+    *,
+    buildings: list[dict[str, Any]] | None = None,
+    power_margin: float | None = None,
+) -> int | None:
+    """Count critical unpowered consumers. Empty/missing power bag → None (UNKNOWN)."""
+    if not isinstance(power, dict) or not power:
+        return None
+    for key in ("critical_unpowered", "critical_unpowered_count", "unpowered_count"):
+        raw = power.get(key)
+        if isinstance(raw, bool) or raw is None:
+            continue
+        try:
+            return max(0, int(raw))
+        except (TypeError, ValueError):
+            continue
+    consumers_raw = power.get("consume_power_buildings")
+    powered_raw = power.get("consumption_power_on")
+    if isinstance(consumers_raw, (int, float)) and not isinstance(consumers_raw, bool):
+        consumers_n = int(consumers_raw)
+        if isinstance(powered_raw, (int, float)) and not isinstance(powered_raw, bool):
+            return max(0, consumers_n - int(powered_raw))
+    if isinstance(consumers_raw, list) and consumers_raw:
+        margin = power_margin if power_margin is not None else margin_from_power_payload(power)
+        if margin is None:
+            return None
+        if margin >= 0:
+            return 0
+        on_ids: set[int] = set()
+        for row in buildings or []:
+            if not isinstance(row, dict) or row.get("power_on") is not True:
+                continue
+            try:
+                on_ids.add(int(row.get("id") or row.get("thing_id") or -1))
+            except (TypeError, ValueError):
+                continue
+        count = 0
+        for item in consumers_raw:
+            try:
+                cid = int(item if not isinstance(item, dict) else (item.get("id") or -1))
+            except (TypeError, ValueError):
+                continue
+            if cid not in on_ids:
+                count += 1
+        return count
+    return None
+
+
 def current_power_from_payload(power: dict[str, Any] | None) -> float | None:
     if not isinstance(power, dict):
         return None

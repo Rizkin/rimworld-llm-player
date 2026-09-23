@@ -188,6 +188,9 @@ class GameLoop:
         self._needle_kb = NeedleKnowledgeAdapter()
         self._intel: Any | None = None
         self._intel_startup_done = False
+        from rimplayer.watchdogs import ActionSpamTracker
+
+        self._action_spam = ActionSpamTracker()
 
     def _map_fingerprint(self, state: ColonyState) -> str | None:
         world = getattr(state, "world", None)
@@ -892,6 +895,39 @@ class GameLoop:
                         self._apply_intel_result(state, result)
                     except Exception:
                         log.debug("intelligence on_strategic_poll failed", exc_info=True)
+                # SCR-P50-03: pending-horizon reconcile via Ledger.complete_pending.
+                try:
+                    from rimplayer.watchdogs import evaluate_pending_horizon
+
+                    pending_rows = self.ledger.list_pending(timeline)
+                    finding = evaluate_pending_horizon(
+                        pending_actions=pending_rows,
+                        current_tick=state.game_tick,
+                    )
+                    if finding is not None:
+                        overdue = (finding.details or {}).get("overdue") or []
+                        for row in overdue:
+                            intent_id = row.get("id")
+                            if intent_id:
+                                self.ledger.complete_pending(str(intent_id))
+                        log.warning(
+                            "watchdog %s: reconciled %s overdue pending",
+                            finding.code,
+                            len(overdue),
+                        )
+                        self.ledger.record_failure(
+                            run_id=self.run_id,
+                            timeline_id=timeline,
+                            game_tick=state.game_tick,
+                            category=finding.code,
+                            message=finding.message,
+                            component="watchdog",
+                            operation="pending_horizon",
+                            recoverable=True,
+                            diagnostic=finding.details,
+                        )
+                except Exception:
+                    log.debug("pending-horizon watchdog failed", exc_info=True)
                 alerts.observe(state)
                 self.analyst.analyze(state, self.observer.world_cache)
                 wd = self.watchdog.inspect(state, self.lifecycle.session)
@@ -1114,6 +1150,39 @@ class GameLoop:
                     self.last_action = f"{item.kind}:{result.value}"
                     self.day0.note_result(item, result, self.executor.last_api_error)
                     self.combat.note_draft_result(item, result)
+                    # SCR-P50-03: action-effect spam / no-effect loop watchdog.
+                    had_effect = result in {
+                        ActionResult.SUCCESS,
+                        ActionResult.ACCEPTED_PENDING,
+                        ActionResult.ALREADY_SATISFIED,
+                    }
+                    finding = self._action_spam.note(
+                        semantic=item.semantic or item.kind,
+                        target=getattr(item, "target_pawn_ids", None) or item.args,
+                        desired_state=(item.args or {}).get("body") if isinstance(item.args, dict) else item.args,
+                        had_effect=had_effect,
+                    )
+                    if finding is not None:
+                        log.warning(
+                            "watchdog %s: %s details=%s",
+                            finding.code,
+                            finding.message,
+                            finding.details,
+                        )
+                        try:
+                            self.ledger.record_failure(
+                                run_id=self.run_id,
+                                timeline_id=timeline,
+                                game_tick=state.game_tick,
+                                category=finding.code,
+                                message=finding.message,
+                                component="watchdog",
+                                operation="action_effect",
+                                recoverable=True,
+                                diagnostic=finding.details,
+                            )
+                        except Exception:
+                            log.debug("watchdog failure record failed", exc_info=True)
                     if result == ActionResult.DEFERRED:
                         continue
                 release_combat_if_idle(self.combat, state, self.executor)

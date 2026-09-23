@@ -129,6 +129,7 @@ def reflex_intents(
                         created_game_tick=tick,
                         target_pawn_ids=[pawn_id],
                         idempotency_key=f"foodcrit:{pawn_id}:{work}",
+                        claim_ownership=False,
                     )
                 )
     return intents

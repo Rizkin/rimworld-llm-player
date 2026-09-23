@@ -1,0 +1,106 @@
+{
+  "track": "P50-03",
+  "plan": "p50_closure_program_85d80550",
+  "generated_at": "2026-09-23T18:15:00Z",
+  "mode": "offline_reuse_live_evidence",
+  "combat_frozen": true,
+  "gate_9b_touched": false,
+  "normal_profile_touched": false,
+  "status_legend": {
+    "LIVE_EFFECT_VERIFIED": "Live ActionExecutor path with observed world-state effect",
+    "LIVE_ACCEPTED": "Live ActionExecutor accept + pending/success; effect not separately verified",
+    "OFFLINE_VERIFIED": "Code/unit/authorization proven offline; no new live pack this phase",
+    "NOT_USED": "Allowlisted but production path does not emit (or intentionally skipped)"
+  },
+  "evidence_roots": {
+    "food_effect": "artifacts/scenarios/20260923T161821Z/food",
+    "temperature_safe": "artifacts/scenarios/20260923T160908Z/temperature",
+    "temperature_blocked": "artifacts/scenarios/20260923T152802Z/survival-open/temperature",
+    "power_functional": "artifacts/scenarios/20260923T155211Z/power",
+    "combat_frozen": "artifacts/scenarios/20260923T121015Z/survival-pack/combat/",
+    "medical_effect": "artifacts/scenarios/20260923T064242Z/medical/",
+    "reconciliation": "artifacts/pre50/survival/EVIDENCE_RECONCILIATION.md"
+  },
+  "actions": [
+    {
+      "semantic": "set_draft",
+      "status": "LIVE_EFFECT_VERIFIED",
+      "emitters": ["combat", "medical", "reflexes"],
+      "evidence": ["survival-pack combat FROZEN PASS wave1+wave2 draft/stand-down"]
+    },
+    {
+      "semantic": "seek_temperature_safety",
+      "status": "LIVE_EFFECT_VERIFIED",
+      "emitters": ["temperature_safety"],
+      "evidence": [
+        "20260923T160908Z moved_toward_safe_cell",
+        "offline TEMP_GOTO_ACCEPTED_NO_MOVEMENT + TEMP_SAFETY_BLOCKED_NO_SAFE_LOCATION"
+      ]
+    },
+    {
+      "semantic": "set_work_priority",
+      "status": "LIVE_ACCEPTED",
+      "emitters": ["reflexes", "medical", "temperature_safety"],
+      "evidence": ["food/temp priority SUCCESS is FOOD_ADMIN_RESPONSE_ONLY / not effect alone"]
+    },
+    {
+      "semantic": "tree_harvest",
+      "status": "OFFLINE_VERIFIED",
+      "emitters": ["production"],
+      "evidence": ["feasibility-gated production_intents; live food EFFECT used hunt path"]
+    },
+    {
+      "semantic": "safe_hunt",
+      "status": "LIVE_EFFECT_VERIFIED",
+      "emitters": ["production"],
+      "evidence": ["20260923T161821Z food_days_up + raw_food_appeared after hunt"]
+    },
+    {
+      "semantic": "growing_zone_create",
+      "status": "LIVE_ACCEPTED",
+      "emitters": ["production"],
+      "evidence": ["emitted under food pressure with validated farm candidate"]
+    },
+    {
+      "semantic": "toggle_building_power",
+      "status": "LIVE_EFFECT_VERIFIED",
+      "emitters": ["production"],
+      "evidence": [
+        "20260923T155211Z power_outage_detected_recovered",
+        "offline RESET_FAIL calm-restore reconcile"
+      ]
+    },
+    {
+      "semantic": "equip_generic_job",
+      "status": "LIVE_ACCEPTED",
+      "emitters": ["production", "combat"],
+      "evidence": [
+        "food path ACCEPTED_PENDING during 161821Z",
+        "worn-equipment readback deferred Phase 3 P006"
+      ]
+    },
+    {
+      "semantic": "medical_tend",
+      "status": "LIVE_EFFECT_VERIFIED",
+      "emitters": ["medical"],
+      "evidence": ["20260923T064242Z medical effect pack reused"]
+    },
+    {
+      "semantic": "bill_add",
+      "status": "NOT_USED",
+      "emitters": [],
+      "evidence": ["production food path deliberately omits bill_add"]
+    }
+  ],
+  "p50_03_offline": {
+    "food_effect_states": [
+      "FOOD_ADMIN_RESPONSE_ONLY",
+      "FOOD_PRODUCTIVE_ACTION",
+      "FOOD_EFFECT_VERIFIED",
+      "FOOD_BLOCKED_NO_FEASIBLE_SOURCE"
+    ],
+    "temperature": ["TEMP_GOTO_ACCEPTED_NO_MOVEMENT", "TEMP_SAFETY_BLOCKED_NO_SAFE_LOCATION"],
+    "power": ["UNKNOWN_NE_HEALTHY", "RESET_FAIL_RECONCILE", "DETECTION_FIXTURE"],
+    "watchdogs_promoted": ["ACTION_NO_EFFECT_LOOP", "PENDING_ACTIONS_PAST_HORIZON"]
+  }
+}

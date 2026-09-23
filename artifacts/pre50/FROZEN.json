@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-09-23T16:36:00Z",
-  "updated_at": "2026-09-23T18:15:00Z",
+  "updated_at": "2026-09-23T18:20:00Z",
   "policy": "Freeze only after offline PASS plus the required live microcheck.",
   "frozen": {
     "combat": {"state": "FROZEN", "since": "pre-campaign", "note": "untouched"},
@@ -33,17 +33,17 @@
     "bills": "N/A — production food path does not emit bill_add"
   },
   "p50": {
-    "phase": "P50-CONTRACT-00",
-    "status": "CONTRACTS_READY",
-    "P50_01": "NOT_STARTED",
-    "P50_02": "NOT_STARTED",
-    "P50_03": "NOT_STARTED",
-    "P50_04": "NOT_STARTED",
+    "phase": "P50-INTEGRATION",
+    "status": "SERIAL_MERGE_IN_PROGRESS",
+    "P50_01": "OFFLINE_PASS",
+    "P50_02": "OFFLINE_PASS",
+    "P50_03": "OFFLINE_PASS",
+    "P50_04": "PENDING_MERGE",
     "P50_05": "PENDING",
     "combat": "FROZEN_PASS",
     "semantic_rag": "FROZEN_OFF",
     "gate_9b": "UNTOUCHED",
     "soak": "NOT_STARTED",
-    "note": "P50-CONTRACT-00 complete: contracts, worktrees, baseline commit. Parallel offline only; no live RIMAPI from worktree envs."
+    "note": "Serial integration merging 01→03; live still pending Phase 3."
   }
 }

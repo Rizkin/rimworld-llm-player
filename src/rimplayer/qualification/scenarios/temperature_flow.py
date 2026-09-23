@@ -54,6 +54,7 @@ from rimplayer.qualification.scenarios.temperature_dto import (
     SetTemperatureRequest,
 )
 from rimplayer.qualification.scenarios.temperature_helpers import (
+    classify_temperature_effect_miss,
     list_construction_capable,
     note_temperature_production_response,
     note_temperature_safety_blocked,
@@ -949,29 +950,41 @@ async def run_temperature_on_driver(self: Any) -> dict[str, Any]:
                     report=report,
                 )
                 if stall:
+                    miss = classify_temperature_effect_miss(
+                        effect=effect, controller=controller
+                    )
                     report["verdict"] = driver_mod.ScenarioVerdict.FAIL.value
-                    report["reason"] = "TEMP_NO_EFFECT"
-                    report["failures"].append({"category": "TEMP_NO_EFFECT", "message": stall})
+                    report["reason"] = miss["classification"]
+                    report["failures"].append(
+                        {
+                            "category": miss["classification"],
+                            "message": stall,
+                        }
+                    )
                     effect_report = {
                         "ok": False,
                         "before": before,
                         "after": after,
                         "effect": effect,
+                        "classification": miss,
                         "accepted_action_result_alone_not_pass": True,
                     }
                     break
                 bound = machine.bound_hit(state.game_tick)
                 if bound:
+                    miss = classify_temperature_effect_miss(
+                        effect=effect, controller=controller
+                    )
                     report["verdict"] = driver_mod.ScenarioVerdict.FAIL.value
-                    report["reason"] = "TEMP_NO_EFFECT"
+                    report["reason"] = miss["classification"]
                     self._fail(
-                        "TEMP_NO_EFFECT",
+                        miss["classification"],
                         "temperature response seen but no observed colony effect",
                         diagnostic={"controller": controller, "effect": effect},
                     )
                     report["failures"].append(
                         {
-                            "category": "TEMP_NO_EFFECT",
+                            "category": miss["classification"],
                             "message": f"{bound.kind} bound hit",
                             "bound": bound.__dict__,
                         }
@@ -981,6 +994,7 @@ async def run_temperature_on_driver(self: Any) -> dict[str, Any]:
                         "before": before,
                         "after": after,
                         "effect": effect,
+                        "classification": miss,
                         "accepted_action_result_alone_not_pass": True,
                     }
                     break

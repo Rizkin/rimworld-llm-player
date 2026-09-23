@@ -37,6 +37,7 @@ class DerivedMetrics(BaseModel):
     fire_emergency: bool = False
     temperature_emergency: bool = False
     power_margin: float | None = None
+    critical_unpowered_count: int | None = None
     crop_food_projection: float = 0.0
     unfinished_critical_construction: int = 0
     colony_phase: str = "unknown"
@@ -513,13 +514,19 @@ def compute_derived(state: ColonyState) -> DerivedMetrics:
     )
     outside_temp = float((state.weather.get("temperature") or state.weather.get("outdoor_temp") or 21) or 21)
     temp_emergency = outside_temp <= -10 or outside_temp >= 50
-    from rimplayer.power import margin_from_power_payload
+    from rimplayer.power import critical_unpowered_from_payload, margin_from_power_payload
 
     raw_margin = margin_from_power_payload(
         state.power if isinstance(state.power, dict) else {}
     )
     # Missing live keys → None (UNKNOWN). Never default missing to healthy 0.0.
     power_margin = raw_margin
+    power_bag = state.power if isinstance(state.power, dict) else {}
+    critical_unpowered_count = critical_unpowered_from_payload(
+        power_bag,
+        buildings=state.buildings,
+        power_margin=power_margin,
+    )
     crops = float(
         (state.farms.get("expected_yield") or state.farms.get("total_expected_yield") or 0) or 0
     )
@@ -551,6 +558,7 @@ def compute_derived(state: ColonyState) -> DerivedMetrics:
         fire_emergency=fire,
         temperature_emergency=temp_emergency,
         power_margin=power_margin,
+        critical_unpowered_count=critical_unpowered_count,
         crop_food_projection=crops,
         unfinished_critical_construction=unfinished,
         colony_phase=phase,

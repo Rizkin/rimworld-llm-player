@@ -567,6 +567,7 @@ def temperature_safety_intents(state: ColonyState) -> list[ActionIntent]:
                         f"temp-safety-goto:{pawn_id}:{safe['x']}:{safe['z']}:"
                         f"{tick // GOTO_REPOST_TICKS}"
                     ),
+                    claim_ownership=False,
                 )
             )
         return intents
@@ -590,6 +591,7 @@ def temperature_safety_intents(state: ColonyState) -> list[ActionIntent]:
                 created_game_tick=tick,
                 target_pawn_ids=[pawn_id],
                 idempotency_key=f"temp-construction-boost:{pawn_id}",
+                claim_ownership=False,
             )
         )
         break
