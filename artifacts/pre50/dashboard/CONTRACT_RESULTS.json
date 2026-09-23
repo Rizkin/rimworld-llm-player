@@ -1,0 +1,29 @@
+{
+  "lane": "P50-04",
+  "mode": "OFFLINE",
+  "status": "PASS",
+  "contracts": {
+    "DASHBOARD_DB_MISMATCH": true,
+    "diagnostics_endpoint": "/api/dashboard/diagnostics",
+    "sql_projection_http_ws": true,
+    "run_selection_no_swap": true,
+    "DATA_ERROR_on_corrupt_json": true,
+    "UNKNOWN_vs_0": true,
+    "metric_consumer_controller_loop_ms": true,
+    "metric_consumer_intelligence_refresh_ms": "NOT_RECORDED_until_SCR",
+    "ws_reconnect_vitest": true,
+    "dashboard_check_run_alias": true,
+    "perf_50d": true,
+    "vitest_no_playwright": true
+  },
+  "tests": {
+    "pytest_focused": 30,
+    "vitest": 22
+  },
+  "isolation": {
+    "rimapi": "http://127.0.0.1:18765",
+    "db": "runtime/p50_04/rimplayer.sqlite3",
+    "dashboard_port": 8784,
+    "production_db_untouched": true
+  }
+}

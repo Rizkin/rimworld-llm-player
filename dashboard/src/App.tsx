@@ -97,7 +97,7 @@ export function App() {
   const story = [state.run.storyteller, state.run.difficulty].filter(Boolean).join(" · ");
   const dataHealth = state.data_health?.status;
   const healthBanner =
-    dataHealth === "DATA_ERROR" || dataHealth === "DB_MISMATCH" || dataHealth === "DEGRADED"
+    dataHealth === "DATA_ERROR" || dataHealth === "DB_MISMATCH" || dataHealth === "DASHBOARD_DB_MISMATCH" || dataHealth === "DEGRADED"
       ? state.data_health.note || state.controller.note || `Dashboard data health: ${dataHealth}`
       : null;
 

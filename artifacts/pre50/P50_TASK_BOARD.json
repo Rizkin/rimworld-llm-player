@@ -1,6 +1,6 @@
 {
   "campaign": "P50-CLOSURE",
-  "updated_at": "2026-09-23T18:20:00Z",
+  "updated_at": "2026-09-23T18:30:00Z",
   "phase": "P50-INTEGRATION",
   "PRE50_READY": false,
   "soak_50d": "NOT_STARTED",
@@ -45,7 +45,7 @@
       "path": "D:\\Rim_worldplayer-p50-04",
       "runtime": "runtime/p50_04",
       "dashboard_port": 8784,
-      "status": "PENDING_MERGE"
+      "status": "OFFLINE_COMPLETE"
     }
   },
   "tracks": {
@@ -55,13 +55,17 @@
     "P50-03": {
       "state": "OFFLINE_COMPLETE",
       "owns": "survival closure",
-      "artifacts": "artifacts/pre50/survival/",
+      "artifacts": "artifacts/pre50/survival/"
+    },
+    "P50-04": {
+      "state": "OFFLINE_COMPLETE",
+      "owns": "command center truth",
+      "artifacts": "artifacts/pre50/dashboard/",
       "scrs": [
-        "SCR-P50-03-watchdogs-and-survival-state",
-        "SCR-P50-03-reflexes-food-claim-ownership"
+        "SCR-P50-04-metric-loop-intel-ms",
+        "SCR-P50-04-cli-dashboard-check-run-alias"
       ]
     },
-    "P50-04": {"state": "PENDING_MERGE", "owns": "command center truth"},
     "integration": {"state": "IN_PROGRESS", "owns": "serial merge + SCR apply"},
     "P50-05": {"state": "PENDING", "owns": "pre-soak qualification"}
   },

@@ -64,17 +64,23 @@ _SKILL_ROLE = {
 _FRESH_SECONDS = 20.0
 
 
-def _loads(value: object) -> Any:
+def _loads(value: object, *, corrupt: list[str] | None = None, section: str = "json") -> Any:
+    """Parse JSON. Corrupt payloads record DATA_ERROR sections — never silent healthy []."""
     if not isinstance(value, str) or not value:
         return None
     try:
         return json.loads(value)
     except json.JSONDecodeError:
+        if corrupt is not None:
+            corrupt.append(section)
         return None
 
 
-def _int_list(value: object) -> list[int]:
-    parsed = _loads(value) if isinstance(value, str) else value
+def _int_list(value: object, *, corrupt: list[str] | None = None, section: str = "json") -> list[int]:
+    parsed = _loads(value, corrupt=corrupt, section=section) if isinstance(value, str) else value
+    if isinstance(value, str) and value and parsed is None and corrupt is not None and section in corrupt:
+        # Corrupt JSON → empty list with DATA_ERROR marker already recorded; not "no targets".
+        return []
     if not isinstance(parsed, list):
         return []
     found: list[int] = []
@@ -86,6 +92,106 @@ def _int_list(value: object) -> list[int]:
         elif isinstance(item, str) and item.lstrip("-").isdigit():
             found.append(int(item))
     return found
+
+
+def _power_grid_status(row: dict[str, object]) -> Literal["OK", "NO_GRID", "NOT_RECORDED"]:
+    gen = row.get("power_generation")
+    demand = row.get("power_demand")
+    margin = row.get("power_margin")
+    if gen is None and demand is None and margin is None:
+        return "NOT_RECORDED"
+    if gen is None and demand is None:
+        return "NO_GRID"
+    return "OK"
+
+
+def _wealth_status(row: dict[str, object]) -> Literal["OK", "UNKNOWN", "NOT_RECORDED"]:
+    if "wealth" not in row:
+        return "NOT_RECORDED"
+    if row.get("wealth") is None:
+        return "UNKNOWN"
+    return "OK"
+
+
+def _controller_loop_ms(row: dict[str, object]) -> float | None:
+    """Prefer dedicated column (SCR); fall back to loop_duration_ms alias."""
+    if row.get("controller_loop_ms") is not None:
+        raw = row.get("controller_loop_ms")
+        return float(raw) if isinstance(raw, int | float) else None
+    raw = row.get("loop_duration_ms")
+    return float(raw) if isinstance(raw, int | float) else None
+
+
+def _intelligence_refresh_ms(row: dict[str, object]) -> float | None:
+    raw = row.get("intelligence_refresh_ms")
+    return float(raw) if isinstance(raw, int | float) else None
+
+
+def _metric_point_from_row(row: dict[str, object]) -> MetricPoint:
+    tick_raw = row["game_tick"]
+    game_tick = int(tick_raw) if isinstance(tick_raw, int | float | str) else 0
+    return MetricPoint(
+        game_tick=game_tick,
+        population=row.get("population"),  # type: ignore[arg-type]
+        food_days=row.get("food_days"),  # type: ignore[arg-type]
+        outside_temperature=row.get("outside_temperature"),  # type: ignore[arg-type]
+        active_critical_alerts=row.get("active_critical_alerts"),  # type: ignore[arg-type]
+        active_high_alerts=row.get("active_high_alerts"),  # type: ignore[arg-type]
+        combat_phase=row.get("combat_phase"),  # type: ignore[arg-type]
+        power_generation=row.get("power_generation"),  # type: ignore[arg-type]
+        power_demand=row.get("power_demand"),  # type: ignore[arg-type]
+        power_margin=row.get("power_margin"),  # type: ignore[arg-type]
+        critical_unpowered=row.get("critical_unpowered"),  # type: ignore[arg-type]
+        wealth=row.get("wealth"),  # type: ignore[arg-type]
+        research_project=row.get("research_project"),  # type: ignore[arg-type]
+        research_progress=row.get("research_progress"),  # type: ignore[arg-type]
+        medicine=row.get("medicine"),  # type: ignore[arg-type]
+        meal_count=row.get("meal_count"),  # type: ignore[arg-type]
+        raw_food_count=row.get("raw_food_count"),  # type: ignore[arg-type]
+        population_downed=row.get("population_downed"),  # type: ignore[arg-type]
+        hostile_count=row.get("hostile_count"),  # type: ignore[arg-type]
+        under_attack=row.get("under_attack"),  # type: ignore[arg-type]
+        grand_status=row.get("grand_status"),  # type: ignore[arg-type]
+        commander_status=row.get("commander_status"),  # type: ignore[arg-type]
+        needle_runtime=row.get("needle_runtime"),  # type: ignore[arg-type]
+        ai_mode=row.get("ai_mode"),  # type: ignore[arg-type]
+        grand_latency_ms=row.get("grand_latency_ms"),  # type: ignore[arg-type]
+        commander_latency_ms=row.get("commander_latency_ms"),  # type: ignore[arg-type]
+        needle_latency_ms=row.get("needle_latency_ms"),  # type: ignore[arg-type]
+        rag_mode=row.get("rag_mode"),  # type: ignore[arg-type]
+        rag_latency_ms=row.get("rag_latency_ms"),  # type: ignore[arg-type]
+        rag_selected_count=row.get("rag_selected_count"),  # type: ignore[arg-type]
+        loop_duration_ms=row.get("loop_duration_ms"),  # type: ignore[arg-type]
+        controller_loop_ms=_controller_loop_ms(row),
+        intelligence_refresh_ms=_intelligence_refresh_ms(row),
+        observer_poll_latency_ms=row.get("observer_poll_latency_ms"),  # type: ignore[arg-type]
+        get_count_per_min=row.get("get_count_per_min"),  # type: ignore[arg-type]
+        mutation_count_per_min=row.get("mutation_count_per_min"),  # type: ignore[arg-type]
+        controller_rss_mb=row.get("controller_rss_mb"),  # type: ignore[arg-type]
+        dashboard_rss_mb=row.get("dashboard_rss_mb"),  # type: ignore[arg-type]
+        sqlite_size_mb=row.get("sqlite_size_mb"),  # type: ignore[arg-type]
+        log_size_mb=row.get("log_size_mb"),  # type: ignore[arg-type]
+        power_grid_status=_power_grid_status(row),
+        wealth_status=_wealth_status(row),
+    )
+
+
+def _colony_metrics(rows: list[dict[str, object]]) -> ColonyMetrics:
+    samples = [
+        _metric_point_from_row(row)
+        for row in rows
+        if row.get("game_tick") is not None
+    ]
+    latest = samples[-1] if samples else None
+    return ColonyMetrics(
+        samples=samples,
+        controller_loop_ms_latest=latest.controller_loop_ms if latest else None,
+        intelligence_refresh_ms_latest=latest.intelligence_refresh_ms if latest else None,
+        note=(
+            "controller_loop_ms aliases loop_duration_ms until SCR adds dedicated columns; "
+            "intelligence_refresh_ms stays NOT_RECORDED until controller writes it."
+        ),
+    )
 
 
 def _route(value: object) -> PlannerRoute:
@@ -120,8 +226,12 @@ def _age_seconds(updated_at: object, now: datetime) -> float | None:
     return max(0.0, (now - parsed).total_seconds())
 
 
-def _target_label(args_json: object) -> str | None:
-    parsed = _loads(args_json)
+def _target_label(
+    args_json: object,
+    *,
+    corrupt: list[str] | None = None,
+) -> str | None:
+    parsed = _loads(args_json, corrupt=corrupt, section="action_args")
     if not isinstance(parsed, dict):
         return None
     body = parsed.get("body") if isinstance(parsed.get("body"), dict) else parsed
@@ -537,12 +647,10 @@ class DashboardProjection:
             )
         timeline = self.repository.timeline(run_id) or {}
         snap = self.repository.snapshot(run_id) or {}
+        corrupt_sections: list[str] = []
         payload_raw = snap.get("payload_json")
-        payload = _loads(payload_raw) if payload_raw is not None else None
-        corrupt_snapshot = False
-        if payload_raw and payload is None:
-            corrupt_snapshot = True
-            payload = {}
+        payload = _loads(payload_raw, corrupt=corrupt_sections, section="snapshot") if payload_raw is not None else None
+        corrupt_snapshot = bool(payload_raw) and payload is None and "snapshot" in corrupt_sections
         if not isinstance(payload, dict):
             payload = {}
         age = _age_seconds(snap.get("updated_at"), now)
@@ -557,7 +665,7 @@ class DashboardProjection:
                 priority=row.get("priority"),
                 kind=str(row.get("kind") or ""),
                 semantic=row.get("semantic"),
-                target=_target_label(row.get("args_json")),
+                target=_target_label(row.get("args_json"), corrupt=corrupt_sections),
                 game_tick=row.get("game_tick"),
                 result=str(row.get("result") or "UNKNOWN_RESULT"),
                 category=row.get("category"),
@@ -625,6 +733,7 @@ class DashboardProjection:
             self.repository,
             controller_db_path=self.controller_db_path,
             corrupt_snapshot=corrupt_snapshot,
+            corrupt_sections=[s for s in corrupt_sections if s != "snapshot"],
         )
         truth = build_truth(
             self.repository,
@@ -642,12 +751,18 @@ class DashboardProjection:
                 "planner_decisions": len(decisions),
                 "saves": len(saves),
             },
+            websocket_status="N/A",
         )
         note = None if payload else "No live snapshot for this run. Ledger actions and alerts still show."
-        if data_health.status in {"DATA_ERROR", "DEGRADED", "DB_MISMATCH"}:
+        if data_health.status in {
+            "DATA_ERROR",
+            "DEGRADED",
+            "DB_MISMATCH",
+            "DASHBOARD_DB_MISMATCH",
+        }:
             note = data_health.note or f"Dashboard data health: {data_health.status}."
         elif corrupt_snapshot:
-            note = "Snapshot payload was corrupt; colony fields may be incomplete."
+            note = "Snapshot payload was corrupt; colony fields may be incomplete. DATA_ERROR."
         intelligence = build_intelligence_panel(
             self.intelligence_db_path,
             run_id=run_id,
@@ -735,52 +850,7 @@ class DashboardProjection:
                 last_save_tick=verified_tick if isinstance(verified_tick, int) else None,
                 timeline_id=timeline.get("timeline_id"),
             ),
-            metrics=ColonyMetrics(
-                samples=[
-                    MetricPoint(
-                        game_tick=int(row["game_tick"]),
-                        population=row.get("population"),
-                        food_days=row.get("food_days"),
-                        outside_temperature=row.get("outside_temperature"),
-                        active_critical_alerts=row.get("active_critical_alerts"),
-                        active_high_alerts=row.get("active_high_alerts"),
-                        combat_phase=row.get("combat_phase"),
-                        power_generation=row.get("power_generation"),
-                        power_demand=row.get("power_demand"),
-                        power_margin=row.get("power_margin"),
-                        critical_unpowered=row.get("critical_unpowered"),
-                        wealth=row.get("wealth"),
-                        research_project=row.get("research_project"),
-                        research_progress=row.get("research_progress"),
-                        medicine=row.get("medicine"),
-                        meal_count=row.get("meal_count"),
-                        raw_food_count=row.get("raw_food_count"),
-                        population_downed=row.get("population_downed"),
-                        hostile_count=row.get("hostile_count"),
-                        under_attack=row.get("under_attack"),
-                        grand_status=row.get("grand_status"),
-                        commander_status=row.get("commander_status"),
-                        needle_runtime=row.get("needle_runtime"),
-                        ai_mode=row.get("ai_mode"),
-                        grand_latency_ms=row.get("grand_latency_ms"),
-                        commander_latency_ms=row.get("commander_latency_ms"),
-                        needle_latency_ms=row.get("needle_latency_ms"),
-                        rag_mode=row.get("rag_mode"),
-                        rag_latency_ms=row.get("rag_latency_ms"),
-                        rag_selected_count=row.get("rag_selected_count"),
-                        loop_duration_ms=row.get("loop_duration_ms"),
-                        observer_poll_latency_ms=row.get("observer_poll_latency_ms"),
-                        get_count_per_min=row.get("get_count_per_min"),
-                        mutation_count_per_min=row.get("mutation_count_per_min"),
-                        controller_rss_mb=row.get("controller_rss_mb"),
-                        dashboard_rss_mb=row.get("dashboard_rss_mb"),
-                        sqlite_size_mb=row.get("sqlite_size_mb"),
-                        log_size_mb=row.get("log_size_mb"),
-                    )
-                    for row in self.repository.metrics(run_id, limit=120)
-                    if row.get("game_tick") is not None
-                ]
-            ),
+            metrics=_colony_metrics(self.repository.metrics(run_id, limit=120)),
             timeline=_timeline(alerts, actions, decisions, failures, saves, dialog_events, dialog_resolutions),
             doctrine=doctrine,
             epoch=epoch,
@@ -893,7 +963,12 @@ def _empty(
             data_health=data_health,
         )
     note = "No run in the ledger."
-    if data_health.status in {"DATA_ERROR", "DEGRADED", "DB_MISMATCH"}:
+    if data_health.status in {
+        "DATA_ERROR",
+        "DEGRADED",
+        "DB_MISMATCH",
+        "DASHBOARD_DB_MISMATCH",
+    }:
         note = data_health.note or f"Dashboard data health: {data_health.status}."
     intel_path = intelligence_db_path
     if intel_path is None and repository is not None:

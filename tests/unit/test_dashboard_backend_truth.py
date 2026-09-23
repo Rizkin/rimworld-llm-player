@@ -243,10 +243,10 @@ def test_db_mismatch_surfaces_error_not_empty_healthy(tmp_path: Path) -> None:
     truth = report["truth"]
     assert isinstance(truth, dict)
     assert truth["db_paths_match"] is False
-    assert truth["data_health"]["status"] == "DB_MISMATCH"
-    assert any("DB_MISMATCH" in str(item) for item in truth["mismatches"]) or truth[
+    assert truth["data_health"]["status"] == "DASHBOARD_DB_MISMATCH"
+    assert any("DASHBOARD_DB_MISMATCH" in str(item) for item in truth["mismatches"]) or truth[
         "data_health"
-    ]["status"] == "DB_MISMATCH"
+    ]["status"] == "DASHBOARD_DB_MISMATCH"
 
 
 def test_seeded_projection_exposes_all_sections(tmp_path: Path) -> None:
@@ -327,7 +327,7 @@ def test_corrupt_optional_snapshot_does_not_crash(tmp_path: Path) -> None:
     ledger.close()
     state = DashboardProjection(DashboardRepository(ledger.path)).build(run_id)
     assert state.run.run_id == run_id
-    assert state.data_health.status in {"DEGRADED", "OK"}
+    assert state.data_health.status == "DATA_ERROR"
     assert any(e.status == "CORRUPT_ROW" for e in state.data_health.projection_errors)
 
 

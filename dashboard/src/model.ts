@@ -182,7 +182,7 @@ export const emptyState: DashState = {
   knowledge: { cards: [], note: "" },
   watchdog: { reason: null, failure_count: 0, live_status: null, recent_failures: [] },
   lifecycle: { last_verified_save: null, last_save_tick: null, timeline_id: null },
-  metrics: { samples: [] },
+  metrics: { samples: [], controller_loop_ms_latest: null, intelligence_refresh_ms_latest: null, note: null },
   timeline: [],
   doctrine: emptyDoctrine,
   epoch: emptyEpoch,
@@ -210,7 +210,11 @@ export function normalizeState(body: Partial<DashState> | null | undefined): Das
     knowledge: merge(emptyState.knowledge, body.knowledge),
     watchdog: merge(emptyState.watchdog, body.watchdog),
     lifecycle: merge(emptyState.lifecycle, body.lifecycle),
-    metrics: body.metrics?.samples ? body.metrics : emptyState.metrics,
+    metrics: {
+      ...emptyState.metrics,
+      ...(body.metrics ?? {}),
+      samples: body.metrics?.samples ?? emptyState.metrics.samples,
+    },
     doctrine: merge(emptyDoctrine, body.doctrine),
     epoch: merge(emptyEpoch, body.epoch),
     dialogs: merge(emptyDialog, body.dialogs),
@@ -263,7 +267,20 @@ export function pagePath(page: Page, runId: string | null): string {
 }
 
 export function num(value: number | null | undefined, digits = 1): string {
-  if (value === null || value === undefined || Number.isNaN(value)) return "not recorded";
+  if (value === null || value === undefined || Number.isNaN(value)) return "NOT_RECORDED";
+  return value.toFixed(digits);
+}
+
+export function metricOrUnknown(
+  value: number | null | undefined,
+  status: string | null | undefined,
+  digits = 1,
+): string {
+  if (status === "NO_GRID") return "NO_GRID";
+  if (status === "UNKNOWN") return "UNKNOWN";
+  if (status === "NOT_RECORDED" || value === null || value === undefined || Number.isNaN(value)) {
+    return "NOT_RECORDED";
+  }
   return value.toFixed(digits);
 }
 
@@ -455,7 +472,9 @@ export function dialogSummary(dialog: DialogPanel): string {
 export function sectionQueryFailed(state: DashState, section: string): boolean {
   const health = state.data_health;
   if (!health) return false;
-  if (health.status === "DATA_ERROR" || health.status === "DB_MISMATCH") return true;
+  if (health.status === "DATA_ERROR" || health.status === "DB_MISMATCH" || health.status === "DASHBOARD_DB_MISMATCH") {
+    return true;
+  }
   if (health.projection_errors.some((item) => item.section === section && item.status === "QUERY_FAILED")) {
     return true;
   }

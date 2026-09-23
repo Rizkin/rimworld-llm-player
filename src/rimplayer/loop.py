@@ -188,6 +188,7 @@ class GameLoop:
         self._needle_kb = NeedleKnowledgeAdapter()
         self._intel: Any | None = None
         self._intel_startup_done = False
+        self._last_intel_refresh_ms: float | None = None
         from rimplayer.watchdogs import ActionSpamTracker
 
         self._action_spam = ActionSpamTracker()
@@ -215,6 +216,9 @@ class GameLoop:
         if world is not None:
             state.world = world
             self.observer.state.world = world
+        elapsed = getattr(result, "elapsed_ms", None)
+        if isinstance(elapsed, (int, float)):
+            self._last_intel_refresh_ms = float(elapsed)
 
     def _intelligence_brief_payload(self, *, layer: str, planner_tick: int) -> dict[str, Any] | None:
         if self._intel is None:
@@ -778,6 +782,7 @@ class GameLoop:
         needle_armed = False
         try:
             while True:
+                cycle_started = time.perf_counter()
                 if self.observer.transport.lifecycle_exclusive or (self.observer.paused and epochs is None):
                     await asyncio.sleep(settings.fast_poll_seconds)
                     continue
@@ -976,6 +981,11 @@ class GameLoop:
                         "strategist_stats": None if epochs is None else epochs.stats.model_dump(mode="json"),
                     },
                 }
+                loop_ms = (time.perf_counter() - cycle_started) * 1000.0
+                extra["controller_loop_ms"] = loop_ms
+                extra["loop_duration_ms"] = loop_ms
+                if self._last_intel_refresh_ms is not None:
+                    extra["intelligence_refresh_ms"] = self._last_intel_refresh_ms
                 log.info(dashboard_line(state, extra))
                 self._publish_dashboard_sample(state, timeline, extra)
                 if (

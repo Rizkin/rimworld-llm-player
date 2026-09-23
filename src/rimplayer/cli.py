@@ -150,7 +150,13 @@ def build_parser() -> argparse.ArgumentParser:
         "dashboard-check",
         help="read-only SQLite truth vs DashboardProjection",
     )
-    dash_check.add_argument("--run-id", default=None, help="specific run id (default: latest)")
+    dash_check.add_argument(
+        "--run-id",
+        "--run",
+        dest="run_id",
+        default=None,
+        help="specific run id (default: latest); --run is an alias",
+    )
     dash_check.add_argument(
         "--controller-db",
         default=None,

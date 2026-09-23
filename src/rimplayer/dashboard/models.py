@@ -299,7 +299,14 @@ class ProjectionErrorView(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     section: str
-    status: Literal["QUERY_FAILED", "DB_MISSING", "DB_UNREACHABLE", "DB_MISMATCH", "CORRUPT_ROW"]
+    status: Literal[
+        "QUERY_FAILED",
+        "DB_MISSING",
+        "DB_UNREACHABLE",
+        "DB_MISMATCH",
+        "DASHBOARD_DB_MISMATCH",
+        "CORRUPT_ROW",
+    ]
     message: str
 
 
@@ -308,7 +315,14 @@ class DataHealthView(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    status: Literal["OK", "NO_DATA", "DEGRADED", "DATA_ERROR", "DB_MISMATCH"] = "NO_DATA"
+    status: Literal[
+        "OK",
+        "NO_DATA",
+        "DEGRADED",
+        "DATA_ERROR",
+        "DB_MISMATCH",
+        "DASHBOARD_DB_MISMATCH",
+    ] = "NO_DATA"
     section_status: dict[str, str] = Field(default_factory=dict)
     projection_errors: list[ProjectionErrorView] = Field(default_factory=list)
     note: str | None = None
@@ -327,11 +341,15 @@ class DashboardTruth(BaseModel):
     timeline_id: str | None = None
     latest_snapshot_at: str | None = None
     controller_heartbeat_at: str | None = None
+    snapshot_age_seconds: float | None = None
+    heartbeat_age_seconds: float | None = None
+    counts: dict[str, int] = Field(default_factory=dict)
     row_counts: dict[str, int] = Field(default_factory=dict)
     projection_row_counts: dict[str, int] = Field(default_factory=dict)
     mismatches: list[str] = Field(default_factory=list)
     projection_errors: list[ProjectionErrorView] = Field(default_factory=list)
     data_health: DataHealthView = Field(default_factory=DataHealthView)
+    websocket_status: Literal["N/A", "IDLE", "CONNECTED", "UNKNOWN"] = "N/A"
 
 
 class WatchdogView(BaseModel):
@@ -454,6 +472,8 @@ class MetricPoint(BaseModel):
     rag_latency_ms: float | None = None
     rag_selected_count: int | None = None
     loop_duration_ms: float | None = None
+    controller_loop_ms: float | None = None
+    intelligence_refresh_ms: float | None = None
     observer_poll_latency_ms: float | None = None
     get_count_per_min: float | None = None
     mutation_count_per_min: float | None = None
@@ -461,12 +481,17 @@ class MetricPoint(BaseModel):
     dashboard_rss_mb: float | None = None
     sqlite_size_mb: float | None = None
     log_size_mb: float | None = None
+    power_grid_status: Literal["OK", "NO_GRID", "NOT_RECORDED"] | None = None
+    wealth_status: Literal["OK", "UNKNOWN", "NOT_RECORDED"] | None = None
 
 
 class ColonyMetrics(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     samples: list[MetricPoint] = Field(default_factory=list)
+    controller_loop_ms_latest: float | None = None
+    intelligence_refresh_ms_latest: float | None = None
+    note: str | None = None
 
 
 class TimelineEvent(BaseModel):
