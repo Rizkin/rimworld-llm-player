@@ -193,3 +193,20 @@ describe("Track E normalize preserves data_health", () => {
     expect(state.data_health.projection_errors[0].section).toBe("alerts");
   });
 });
+
+describe("P50-04 UNKNOWN vs 0 / NOT_RECORDED labels", () => {
+  it("metricOrUnknown distinguishes NO_GRID UNKNOWN NOT_RECORDED and observed zero", async () => {
+    const { metricOrUnknown } = await import("./model");
+    expect(metricOrUnknown(null, "NO_GRID")).toBe("NO_GRID");
+    expect(metricOrUnknown(null, "UNKNOWN")).toBe("UNKNOWN");
+    expect(metricOrUnknown(null, "NOT_RECORDED")).toBe("NOT_RECORDED");
+    expect(metricOrUnknown(0, "OK", 0)).toBe("0");
+  });
+
+  it("system card shows NOT_RECORDED for missing intelligence refresh", () => {
+    const state = section8LiveState();
+    const html = renderToStaticMarkup(<SystemHealthCard state={state} />);
+    expect(html).toContain("data-testid=\"intelligence-refresh-ms\"");
+    expect(html).toContain("NOT_RECORDED");
+  });
+});

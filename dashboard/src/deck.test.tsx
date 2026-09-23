@@ -30,7 +30,7 @@ describe("operations deck", () => {
     expect(html).toContain("No actions recorded");
     expect(html).toContain("NOT INSTRUMENTED");
     expect(html).toContain("not instrumented");
-    expect(html).toContain("not recorded");
+    expect(html).toContain("NOT_RECORDED");
   });
 
   it("shows staleness when the snapshot is old", () => {
@@ -93,7 +93,7 @@ describe("operations deck", () => {
     expect(strategy).toContain("AI PERSONALITY");
     expect(strategy).toContain("AI CADENCE");
     expect(strategy).toContain("Grand → Commander → Needle → Reflex");
-    expect(system).toContain("Last AI latency not recorded");
+    expect(system).toContain("Last AI latency NOT_RECORDED");
     expect(system).toContain("cannot draft, build, or call RIMAPI");
   });
 

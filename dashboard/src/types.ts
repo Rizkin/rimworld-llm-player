@@ -129,6 +129,8 @@ export interface Metric {
   rag_latency_ms?: number | null;
   rag_selected_count?: number | null;
   loop_duration_ms?: number | null;
+  controller_loop_ms?: number | null;
+  intelligence_refresh_ms?: number | null;
   observer_poll_latency_ms?: number | null;
   get_count_per_min?: number | null;
   mutation_count_per_min?: number | null;
@@ -136,6 +138,8 @@ export interface Metric {
   dashboard_rss_mb?: number | null;
   sqlite_size_mb?: number | null;
   log_size_mb?: number | null;
+  power_grid_status?: "OK" | "NO_GRID" | "NOT_RECORDED" | null;
+  wealth_status?: "OK" | "UNKNOWN" | "NOT_RECORDED" | null;
 }
 
 export interface DoctrinePanel {
@@ -178,11 +182,23 @@ export interface DialogPanel {
   note: string;
 }
 
-export type DataHealthStatus = "OK" | "NO_DATA" | "DEGRADED" | "DATA_ERROR" | "DB_MISMATCH";
+export type DataHealthStatus =
+  | "OK"
+  | "NO_DATA"
+  | "DEGRADED"
+  | "DATA_ERROR"
+  | "DB_MISMATCH"
+  | "DASHBOARD_DB_MISMATCH";
 
 export interface ProjectionError {
   section: string;
-  status: "QUERY_FAILED" | "DB_MISSING" | "DB_UNREACHABLE" | "DB_MISMATCH" | "CORRUPT_ROW";
+  status:
+    | "QUERY_FAILED"
+    | "DB_MISSING"
+    | "DB_UNREACHABLE"
+    | "DB_MISMATCH"
+    | "DASHBOARD_DB_MISMATCH"
+    | "CORRUPT_ROW";
   message: string;
 }
 
@@ -451,7 +467,12 @@ export interface DashState {
     }>;
   };
   lifecycle: { last_verified_save: string | null; last_save_tick: number | null; timeline_id: string | null };
-  metrics: { samples: Metric[] };
+  metrics: {
+    samples: Metric[];
+    controller_loop_ms_latest?: number | null;
+    intelligence_refresh_ms_latest?: number | null;
+    note?: string | null;
+  };
   timeline: TimelineRow[];
   doctrine: DoctrinePanel;
   epoch: EpochPanel;

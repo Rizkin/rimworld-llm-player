@@ -12,6 +12,8 @@ from rimplayer.dashboard.projection import DashboardProjection
 from rimplayer.dashboard.repository import DashboardRepository
 from rimplayer.dashboard.truth import build_truth, resolve_paths
 
+_FAIL_STATUSES = frozenset({"DATA_ERROR", "DB_MISMATCH", "DASHBOARD_DB_MISMATCH"})
+
 
 def run_dashboard_check(
     db_path: Path,
@@ -19,7 +21,7 @@ def run_dashboard_check(
     controller_db_path: Path | None = None,
     run_id: str | None = None,
 ) -> tuple[int, dict[str, object]]:
-    """Return (exit_code, report). Exit 0 only when paths match and no DATA_ERROR/DB_MISMATCH."""
+    """Return (exit_code, report). Exit 0 only when paths match and no DATA_ERROR/mismatch."""
     ensure_schema(db_path)
     dash, ctrl, match = resolve_paths(db_path, controller_db_path or db_path)
     repo = DashboardRepository(dash)
@@ -42,9 +44,11 @@ def run_dashboard_check(
             "planner_decisions": 1 if state.planner.decision_id else 0,
             "saves": 1 if state.lifecycle.last_verified_save else 0,
         },
+        websocket_status="N/A",
     )
+    health_status = truth.data_health.status
     report: dict[str, object] = {
-        "ok": bool(match) and truth.data_health.status not in {"DATA_ERROR", "DB_MISMATCH"},
+        "ok": bool(match) and health_status not in _FAIL_STATUSES,
         "truth": truth.model_dump(mode="json"),
         "projection": {
             "run_id": state.run.run_id,
@@ -54,6 +58,8 @@ def run_dashboard_check(
             "alert_count": len(state.alerts),
             "failure_count": state.watchdog.failure_count,
             "data_health": state.data_health.model_dump(mode="json"),
+            "controller_loop_ms_latest": state.metrics.controller_loop_ms_latest,
+            "intelligence_refresh_ms_latest": state.metrics.intelligence_refresh_ms_latest,
         },
     }
     exit_code = 0 if report["ok"] else 2
@@ -75,9 +81,15 @@ def main(argv: list[str] | None = None) -> int:
         "--controller-db",
         type=Path,
         default=None,
-        help="Controller SQLite path; mismatch surfaces ERROR / DB_MISMATCH",
+        help="Controller SQLite path; mismatch surfaces ERROR / DASHBOARD_DB_MISMATCH",
     )
-    parser.add_argument("--run-id", default=None, help="Specific run id (default: latest)")
+    parser.add_argument(
+        "--run-id",
+        "--run",
+        dest="run_id",
+        default=None,
+        help="Specific run id (default: latest). --run is an alias.",
+    )
     ns = parser.parse_args(argv)
     if ns.db is None:
         from rimplayer.config import get_settings
@@ -94,6 +106,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"db_paths_match={truth.get('db_paths_match')}")
     print(f"db_reachable={truth.get('db_reachable')}")
     print(f"run_id={truth.get('run_id')}")
+    print(f"snapshot_age_seconds={truth.get('snapshot_age_seconds')}")
+    print(f"websocket_status={truth.get('websocket_status')}")
     print(f"data_health={truth.get('data_health')}")
     mismatches = truth.get("mismatches") or []
     if mismatches:
@@ -106,7 +120,7 @@ def main(argv: list[str] | None = None) -> int:
         for item in errors:
             print(f"  - {item}")
     if not truth.get("db_paths_match"):
-        print("ERROR / DB_MISMATCH")
+        print("ERROR / DASHBOARD_DB_MISMATCH")
     print(json.dumps(report, indent=2, default=str))
     return code
 

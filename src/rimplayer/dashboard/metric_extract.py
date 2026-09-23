@@ -53,6 +53,8 @@ class MetricSampleValues:
     rag_latency_ms: float | None = None
     rag_selected_count: int | None = None
     loop_duration_ms: float | None = None
+    controller_loop_ms: float | None = None
+    intelligence_refresh_ms: float | None = None
     observer_poll_latency_ms: float | None = None
     get_count_per_min: float | None = None
     mutation_count_per_min: float | None = None
@@ -62,7 +64,11 @@ class MetricSampleValues:
     log_size_mb: float | None = None
 
     def as_record(self) -> dict[str, Any]:
-        return asdict(self)
+        """Ledger-writable fields only. SCR-reserved keys stay out until integrator lands columns."""
+        record = asdict(self)
+        record.pop("controller_loop_ms", None)
+        record.pop("intelligence_refresh_ms", None)
+        return record
 
 
 def _as_float(value: object) -> float | None:
@@ -379,7 +385,9 @@ def extract_metric_sample(
         rag_mode=_extra_text(extra, "rag_mode"),
         rag_latency_ms=_extra_float(extra, "rag_latency_ms"),
         rag_selected_count=_extra_int(extra, "rag_selected_count"),
-        loop_duration_ms=_extra_float(extra, "loop_duration_ms"),
+        loop_duration_ms=_extra_float(extra, "loop_duration_ms", "controller_loop_ms"),
+        controller_loop_ms=_extra_float(extra, "controller_loop_ms", "loop_duration_ms"),
+        intelligence_refresh_ms=_extra_float(extra, "intelligence_refresh_ms"),
         observer_poll_latency_ms=_extra_float(extra, "observer_poll_latency_ms"),
         get_count_per_min=_extra_float(extra, "get_count_per_min"),
         mutation_count_per_min=_extra_float(extra, "mutation_count_per_min"),

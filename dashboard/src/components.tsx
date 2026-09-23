@@ -11,6 +11,7 @@ import {
   healthLabel,
   lampHint,
   layersFrom,
+  metricOrUnknown,
   num,
   observerLine,
   ownerForConcern,
@@ -402,8 +403,10 @@ export function SystemHealthCard({ state }: { state: DashState }) {
   );
   const latencyLine =
     latencies.length === 0
-      ? "Last AI latency not recorded"
-      : `Last AI latency ms · Grand ${latest?.grand_latency_ms ?? "not recorded"} · Commander ${latest?.commander_latency_ms ?? "not recorded"} · Needle ${latest?.needle_latency_ms ?? "not recorded"}`;
+      ? "Last AI latency NOT_RECORDED"
+      : `Last AI latency ms · Grand ${latest?.grand_latency_ms ?? "NOT_RECORDED"} · Commander ${latest?.commander_latency_ms ?? "NOT_RECORDED"} · Needle ${latest?.needle_latency_ms ?? "NOT_RECORDED"}`;
+  const loopMs = state.metrics.controller_loop_ms_latest ?? latest?.controller_loop_ms ?? latest?.loop_duration_ms;
+  const intelMs = state.metrics.intelligence_refresh_ms_latest ?? latest?.intelligence_refresh_ms;
   const health = state.data_health;
   return (
     <GlowCard kicker="System health" title={liveStatus} summary={observerLine(state)} testId="system" quiet>
@@ -417,6 +420,12 @@ export function SystemHealthCard({ state }: { state: DashState }) {
       <p>Snapshot {state.game.snapshot_stale ? "stale" : "fresh"}{age === null ? "" : ` · ${Math.round(age)}s`}</p>
       <p>Projection {state.generated_at || "—"}</p>
       <p>{latencyLine}</p>
+      <p data-testid="controller-loop-ms">
+        Controller loop {loopMs === null || loopMs === undefined ? "NOT_RECORDED" : `${loopMs} ms`}
+      </p>
+      <p data-testid="intelligence-refresh-ms">
+        Intelligence refresh {intelMs === null || intelMs === undefined ? "NOT_RECORDED" : `${intelMs} ms`}
+      </p>
       <p data-testid="needle-runtime">Needle {state.controller.needle_runtime ?? state.controller.planner_route}</p>
       <p data-testid="commander-layer">
         Commander {state.controller.commander_status ?? state.epoch.status ?? state.controller.epoch_phase ?? "—"}
@@ -457,14 +466,24 @@ export function ColonyStatusCard({ state }: { state: DashState }) {
     <GlowCard kicker="Colony status" title="Colony" summary="" testId="colony">
       <p className="summary">{colonyLine(state)}</p>
       <div className="metric-grid">
-        <MetricTile label="Population" value={state.game.population === null ? "not recorded" : String(state.game.population)} hint="Living colonists in the snapshot" tone="blue" />
+        <MetricTile label="Population" value={state.game.population === null ? "NOT_RECORDED" : String(state.game.population)} hint="Living colonists in the snapshot" tone="blue" />
         <MetricTile label="Food days" value={num(state.game.food_days)} hint="Nutrition buffer in days" tone="teal" />
         <MetricTile label="Medicine" value={num(medicineValue, 0)} hint="Medicine count when recorded" tone="cyan" />
-        <MetricTile label="Power" value={num(powerValue, 0)} hint="Power margin from metric samples" tone="orange" />
+        <MetricTile
+          label="Power"
+          value={metricOrUnknown(powerValue, latest?.power_grid_status ?? null, 0)}
+          hint="Power margin; NO_GRID / NOT_RECORDED when absent — never invent 0"
+          tone="orange"
+        />
         <MetricTile label="Mood" value={pct(moodValue)} hint="Average colonist mood, or unknown" tone="magenta" />
         <MetricTile label="Injury" value={String(injured)} hint="Colonists bleeding or downed" tone="red" />
-        <MetricTile label="Threat" value={state.game.combat_phase ?? "not recorded"} hint="Combat phase from the snapshot" tone="orange" />
-        <MetricTile label="Wealth" value={num(wealthValue, 0)} hint="Verified wealth field when present" tone="violet" />
+        <MetricTile label="Threat" value={state.game.combat_phase ?? "NOT_RECORDED"} hint="Combat phase from the snapshot" tone="orange" />
+        <MetricTile
+          label="Wealth"
+          value={metricOrUnknown(wealthValue, latest?.wealth_status ?? null, 0)}
+          hint="Verified wealth; UNKNOWN / NOT_RECORDED when absent — 0 only when observed"
+          tone="violet"
+        />
         <MetricTile label="Temp risk" value={tempWord(state.game.outside_temperature)} hint="Cold at or below -5°C, heat at or above 40°C" tone="blue" />
       </div>
     </GlowCard>
@@ -604,7 +623,7 @@ export function HomeDeck({ state }: { state: DashState }) {
 
 function alertSummary(state: DashState): string {
   if (state.alerts.length === 0) {
-    if (state.data_health?.status === "DATA_ERROR" || state.data_health?.status === "DB_MISMATCH") {
+  if (state.data_health?.status === "DATA_ERROR" || state.data_health?.status === "DB_MISMATCH" || state.data_health?.status === "DASHBOARD_DB_MISMATCH") {
       return emptyAlertsMessage(state);
     }
     return "No incidents are stored for this run.";
