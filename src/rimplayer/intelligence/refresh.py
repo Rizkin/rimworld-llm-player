@@ -1,11 +1,8 @@
-"""Intelligence refresh cadence manager (WAVE 2 / Agent J — J101–J113).
+"""Intelligence refresh cadence manager (WAVE 2 / P50-01 Track B).
 
-Rules:
-- FULL_STARTUP refreshes all domains once.
-- STATIC_PER_MAP (terrain/topology) only when map fingerprint changes.
-- Never recommend full terrain reread every cycle.
-- COMMANDER / GRAND boundaries refresh planner-facing slices.
-- Events (new pawn, death, injury, research, building, shortage) select domains.
+Refresh classes: FULL_STARTUP / FAST_DEPENDENCY / COMMANDER_REFRESH /
+GRAND_REFRESH / EVENT_REFRESH. Dependency graph expands requested domains.
+Coalescing/dedup merges same-class requests within a cycle.
 """
 
 from __future__ import annotations
@@ -16,6 +13,7 @@ from rimplayer.intelligence.models.persistence import (
     IntelDomain,
     IntelligenceDeltaBatch,
     RefreshCadence,
+    RefreshClass,
     RefreshPlan,
     RefreshTrigger,
     SnapshotSignature,
@@ -38,6 +36,33 @@ DOMAIN_CADENCE: dict[IntelDomain, RefreshCadence] = {
     IntelDomain.CAPABILITY: RefreshCadence.COMMANDER_REFRESH,
     IntelDomain.SYNTHESIS: RefreshCadence.GRAND_REFRESH,
     IntelDomain.QUESTS: RefreshCadence.GRAND_REFRESH,
+}
+
+# If A refreshes, also refresh dependents (closed under expansion).
+DOMAIN_DEPENDENTS: dict[IntelDomain, frozenset[IntelDomain]] = {
+    IntelDomain.PAWNS: frozenset(
+        {IntelDomain.HUMAN_CAPITAL, IntelDomain.CAPABILITY, IntelDomain.COLONY_SYSTEMS}
+    ),
+    IntelDomain.HUMAN_CAPITAL: frozenset({IntelDomain.CAPABILITY, IntelDomain.SYNTHESIS}),
+    IntelDomain.LOCAL_MAP: frozenset(
+        {
+            IntelDomain.MAP_RESOURCES,
+            IntelDomain.CONSTRUCTION,
+            IntelDomain.DEFENSE,
+            IntelDomain.WILDLIFE,
+        }
+    ),
+    IntelDomain.MAP_RESOURCES: frozenset({IntelDomain.ECONOMY, IntelDomain.CONSTRUCTION}),
+    IntelDomain.ECONOMY: frozenset({IntelDomain.SYNTHESIS, IntelDomain.CONSTRUCTION}),
+    IntelDomain.WORLD: frozenset({IntelDomain.QUESTS, IntelDomain.SYNTHESIS}),
+    IntelDomain.QUESTS: frozenset({IntelDomain.SYNTHESIS}),
+    IntelDomain.COLONY_SYSTEMS: frozenset({IntelDomain.SYNTHESIS}),
+    IntelDomain.CONSTRUCTION: frozenset({IntelDomain.SYNTHESIS}),
+    IntelDomain.DEFENSE: frozenset({IntelDomain.SYNTHESIS}),
+    IntelDomain.DLC: frozenset({IntelDomain.SYNTHESIS}),
+    IntelDomain.WILDLIFE: frozenset({IntelDomain.SYNTHESIS}),
+    IntelDomain.CAPABILITY: frozenset({IntelDomain.SYNTHESIS}),
+    IntelDomain.SYNTHESIS: frozenset(),
 }
 
 _EVENT_DOMAINS: dict[RefreshTrigger, frozenset[IntelDomain]] = {
@@ -92,6 +117,16 @@ _EVENT_DOMAINS: dict[RefreshTrigger, frozenset[IntelDomain]] = {
             IntelDomain.SYNTHESIS,
         }
     ),
+    RefreshTrigger.FOOD_DANGER: frozenset(
+        {
+            IntelDomain.ECONOMY,
+            IntelDomain.COLONY_SYSTEMS,
+            IntelDomain.SYNTHESIS,
+        }
+    ),
+    RefreshTrigger.QUEST_CHANGE: frozenset(
+        {IntelDomain.QUESTS, IntelDomain.WORLD, IntelDomain.SYNTHESIS}
+    ),
     RefreshTrigger.MAP_FINGERPRINT_CHANGE: frozenset(
         {
             IntelDomain.LOCAL_MAP,
@@ -135,7 +170,37 @@ _GRAND_DOMAINS = frozenset(
     }
 )
 
+_FAST_DEPENDENCY_SEED = frozenset(
+    {
+        IntelDomain.PAWNS,
+        IntelDomain.COLONY_SYSTEMS,
+        IntelDomain.ECONOMY,
+    }
+)
+
 _ALL_DOMAINS = frozenset(IntelDomain)
+
+_CLASS_FROM_BOUNDARY: dict[RefreshTrigger, RefreshClass] = {
+    RefreshTrigger.FULL_STARTUP: RefreshClass.FULL_STARTUP,
+    RefreshTrigger.COMMANDER_BOUNDARY: RefreshClass.COMMANDER_REFRESH,
+    RefreshTrigger.GRAND_BOUNDARY: RefreshClass.GRAND_REFRESH,
+    RefreshTrigger.STRATEGIC_POLL: RefreshClass.FAST_DEPENDENCY,
+}
+
+
+def expand_dependencies(domains: set[IntelDomain]) -> set[IntelDomain]:
+    """Close domain set under DOMAIN_DEPENDENTS."""
+    out = set(domains)
+    changed = True
+    while changed:
+        changed = False
+        for domain in list(out):
+            deps = DOMAIN_DEPENDENTS.get(domain, frozenset())
+            for dep in deps:
+                if dep not in out:
+                    out.add(dep)
+                    changed = True
+    return out
 
 
 def _triggers_from_deltas(batch: IntelligenceDeltaBatch) -> list[RefreshTrigger]:
@@ -147,8 +212,10 @@ def _triggers_from_deltas(batch: IntelligenceDeltaBatch) -> list[RefreshTrigger]
         DeltaKind.BUILDING_COUNT_CHANGED: RefreshTrigger.BUILDING_CHANGE,
         DeltaKind.SHORTAGE: RefreshTrigger.SHORTAGE,
         DeltaKind.MAP_CHANGED: RefreshTrigger.MAP_FINGERPRINT_CHANGE,
-        DeltaKind.FOOD_BAND_CHANGED: RefreshTrigger.SHORTAGE,
+        DeltaKind.FOOD_BAND_CHANGED: RefreshTrigger.FOOD_DANGER,
         DeltaKind.WEALTH_CHANGED: RefreshTrigger.STRATEGIC_POLL,
+        DeltaKind.QUEST_CHANGED: RefreshTrigger.QUEST_CHANGE,
+        DeltaKind.CAPABILITY_CHANGED: RefreshTrigger.NEW_PAWN,
     }
     out: list[RefreshTrigger] = []
     seen: set[RefreshTrigger] = set()
@@ -161,6 +228,37 @@ def _triggers_from_deltas(batch: IntelligenceDeltaBatch) -> list[RefreshTrigger]
     return out
 
 
+def _resolve_refresh_class(
+    triggers: list[RefreshTrigger],
+    *,
+    boundary: RefreshTrigger | None,
+) -> RefreshClass:
+    if RefreshTrigger.FULL_STARTUP in triggers:
+        return RefreshClass.FULL_STARTUP
+    if boundary == RefreshTrigger.GRAND_BOUNDARY or RefreshTrigger.GRAND_BOUNDARY in triggers:
+        return RefreshClass.GRAND_REFRESH
+    if (
+        boundary == RefreshTrigger.COMMANDER_BOUNDARY
+        or RefreshTrigger.COMMANDER_BOUNDARY in triggers
+    ):
+        return RefreshClass.COMMANDER_REFRESH
+    eventish = {
+        RefreshTrigger.NEW_PAWN,
+        RefreshTrigger.PAWN_DEATH,
+        RefreshTrigger.MAJOR_INJURY,
+        RefreshTrigger.EQUIPMENT_CHANGE,
+        RefreshTrigger.RESEARCH_CHANGE,
+        RefreshTrigger.BUILDING_CHANGE,
+        RefreshTrigger.SHORTAGE,
+        RefreshTrigger.FOOD_DANGER,
+        RefreshTrigger.QUEST_CHANGE,
+        RefreshTrigger.MAP_FINGERPRINT_CHANGE,
+    }
+    if any(t in eventish for t in triggers):
+        return RefreshClass.EVENT_REFRESH
+    return RefreshClass.FAST_DEPENDENCY
+
+
 class IntelligenceRefreshManager:
     """Decides which intelligence slices to recompute (no RIMAPI calls)."""
 
@@ -169,6 +267,9 @@ class IntelligenceRefreshManager:
         self._completed_startup = False
         self._last_map_fingerprint: str | None = None
         self._startup_once_done: set[IntelDomain] = set()
+        self._pending_domains: set[IntelDomain] = set()
+        self._pending_triggers: list[RefreshTrigger] = []
+        self._pending_class: RefreshClass | None = None
 
     @property
     def last_signature(self) -> SnapshotSignature | None:
@@ -183,6 +284,9 @@ class IntelligenceRefreshManager:
         self._completed_startup = False
         self._last_map_fingerprint = None
         self._startup_once_done.clear()
+        self._pending_domains.clear()
+        self._pending_triggers.clear()
+        self._pending_class = None
 
     def plan(
         self,
@@ -191,6 +295,8 @@ class IntelligenceRefreshManager:
         map_fingerprint: str | None = None,
         boundary: RefreshTrigger | None = None,
         force_full_startup: bool = False,
+        refresh_class: RefreshClass | None = None,
+        extra_triggers: list[RefreshTrigger] | None = None,
     ) -> tuple[RefreshPlan, IntelligenceDeltaBatch]:
         """Return refresh plan + meaningful deltas for this observation."""
         signature = build_signature(state, map_fingerprint=map_fingerprint)
@@ -199,6 +305,7 @@ class IntelligenceRefreshManager:
         triggers: list[RefreshTrigger] = []
         domains: set[IntelDomain] = set()
         notes: list[str] = []
+        coalesced = False
 
         need_startup = force_full_startup or not self._completed_startup
         if need_startup:
@@ -219,13 +326,51 @@ class IntelligenceRefreshManager:
             for domain, cadence in DOMAIN_CADENCE.items():
                 if cadence == RefreshCadence.STRATEGIC_POLL:
                     domains.add(domain)
-            notes.append("STRATEGIC_POLL cadence domains")
+            domains |= set(_FAST_DEPENDENCY_SEED)
+            notes.append("STRATEGIC_POLL / FAST_DEPENDENCY cadence domains")
+
+        if refresh_class == RefreshClass.FAST_DEPENDENCY and not need_startup:
+            domains |= set(_FAST_DEPENDENCY_SEED)
+            if RefreshTrigger.STRATEGIC_POLL not in triggers:
+                triggers.append(RefreshTrigger.STRATEGIC_POLL)
+            notes.append("explicit FAST_DEPENDENCY class")
+        elif refresh_class == RefreshClass.COMMANDER_REFRESH and not need_startup:
+            domains |= set(_COMMANDER_DOMAINS)
+            if RefreshTrigger.COMMANDER_BOUNDARY not in triggers:
+                triggers.append(RefreshTrigger.COMMANDER_BOUNDARY)
+        elif refresh_class == RefreshClass.GRAND_REFRESH and not need_startup:
+            domains |= set(_GRAND_DOMAINS)
+            if RefreshTrigger.GRAND_BOUNDARY not in triggers:
+                triggers.append(RefreshTrigger.GRAND_BOUNDARY)
+        elif refresh_class == RefreshClass.FULL_STARTUP:
+            domains |= _ALL_DOMAINS
+            if RefreshTrigger.FULL_STARTUP not in triggers:
+                triggers.append(RefreshTrigger.FULL_STARTUP)
 
         event_triggers = _triggers_from_deltas(deltas)
         for trigger in event_triggers:
             if trigger not in triggers:
                 triggers.append(trigger)
             domains |= set(_EVENT_DOMAINS.get(trigger, frozenset()))
+
+        for trigger in extra_triggers or []:
+            if trigger not in triggers:
+                triggers.append(trigger)
+            domains |= set(_EVENT_DOMAINS.get(trigger, frozenset()))
+
+        # Coalesce pending same-cycle requests.
+        if self._pending_domains:
+            before = set(domains)
+            domains |= self._pending_domains
+            for t in self._pending_triggers:
+                if t not in triggers:
+                    triggers.append(t)
+            coalesced = domains != before or bool(self._pending_triggers)
+            if coalesced:
+                notes.append("coalesced pending refresh domains/triggers")
+            self._pending_domains.clear()
+            self._pending_triggers.clear()
+            self._pending_class = None
 
         # STATIC_PER_MAP: terrain reread only when fingerprint changes / unknown.
         terrain_reread = False
@@ -239,7 +384,6 @@ class IntelligenceRefreshManager:
                     domains.discard(IntelDomain.LOCAL_MAP)
                     notes.append("map fingerprint unchanged — skip terrain reread")
                 else:
-                    # Startup may still use cached WorldCache terrain; flag not required.
                     notes.append("FULL_STARTUP LOCAL_MAP — prefer WorldCache; no forced re-poll")
             else:
                 terrain_reread = True
@@ -259,18 +403,47 @@ class IntelligenceRefreshManager:
                         RefreshTrigger.GRAND_BOUNDARY,
                         RefreshTrigger.COMMANDER_BOUNDARY,
                     }:
-                        # Keep only if explicit event asked (WORLD rarely event-driven).
                         if domain == IntelDomain.WORLD and boundary is None:
                             domains.discard(domain)
 
+        before_expand = set(domains)
+        domains = expand_dependencies(domains)
+        if domains != before_expand:
+            notes.append(
+                "dependency expansion +"
+                + ",".join(sorted(d.value for d in (domains - before_expand)))
+            )
+
+        # Dedup domain list (set) + trigger list.
+        deduped_triggers: list[RefreshTrigger] = []
+        seen_t: set[RefreshTrigger] = set()
+        for t in triggers:
+            if t in seen_t:
+                continue
+            seen_t.add(t)
+            deduped_triggers.append(t)
+
+        resolved_class = refresh_class or _resolve_refresh_class(
+            deduped_triggers, boundary=boundary
+        )
+
         plan = RefreshPlan(
-            triggers=triggers,
+            refresh_class=resolved_class,
+            triggers=deduped_triggers,
             domains=sorted(domains, key=lambda d: d.value),
             map_fingerprint=fp,
             terrain_reread_allowed=terrain_reread,
+            coalesced=coalesced,
             notes=notes,
         )
         return plan, deltas
+
+    def enqueue(self, domains: set[IntelDomain], triggers: list[RefreshTrigger]) -> None:
+        """Queue domains/triggers for coalescing into the next plan() call."""
+        self._pending_domains |= domains
+        for t in triggers:
+            if t not in self._pending_triggers:
+                self._pending_triggers.append(t)
 
     def commit(
         self,
@@ -294,6 +467,8 @@ class IntelligenceRefreshManager:
         map_fingerprint: str | None = None,
         boundary: RefreshTrigger | None = None,
         force_full_startup: bool = False,
+        refresh_class: RefreshClass | None = None,
+        extra_triggers: list[RefreshTrigger] | None = None,
         auto_commit: bool = False,
     ) -> tuple[RefreshPlan, IntelligenceDeltaBatch, SnapshotSignature]:
         plan, deltas = self.plan(
@@ -301,6 +476,8 @@ class IntelligenceRefreshManager:
             map_fingerprint=map_fingerprint,
             boundary=boundary,
             force_full_startup=force_full_startup,
+            refresh_class=refresh_class,
+            extra_triggers=extra_triggers,
         )
         signature = build_signature(state, map_fingerprint=map_fingerprint)
         if auto_commit:

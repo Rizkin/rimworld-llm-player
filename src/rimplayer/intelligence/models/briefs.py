@@ -56,6 +56,11 @@ class GrandStartupBrief(IntelModel):
     """K101–K107 Grand input — doctrine consumers only (Phase 23: no ActionIntent)."""
 
     observation_tick: int = 0
+    intelligence_snapshot_id: str | None = None
+    strategic_synthesis_id: str | None = None
+    degraded_domains: list[str] = Field(default_factory=list)
+    freshness_ok: bool = True
+    freshness_code: str | None = None
     sections: list[BriefSection] = Field(default_factory=list)
     truncated_section_ids: list[BriefSectionId] = Field(default_factory=list)
     char_budget: int = DEFAULT_GRAND_BRIEF_CHARS
@@ -91,6 +96,11 @@ class CommanderBrief(IntelModel):
     """Commander grounded brief — objectives + compact risks/deadlines."""
 
     observation_tick: int = 0
+    intelligence_snapshot_id: str | None = None
+    strategic_synthesis_id: str | None = None
+    degraded_domains: list[str] = Field(default_factory=list)
+    freshness_ok: bool = True
+    freshness_code: str | None = None
     objectives: list[CommanderObjective] = Field(default_factory=list)
     risks: list[str] = Field(default_factory=list)
     opportunities: list[str] = Field(default_factory=list)

@@ -1,10 +1,10 @@
-"""Intelligence-local SQLite store (WAVE 2 / Agent J — J301–J306).
+"""Intelligence-local SQLite store (WAVE 2 / P50-01 Track C).
 
 READ-ONLY vs RIMAPI: this module only writes local SQLite summaries.
 Never imports ActionExecutor / Transport. Never dumps full cell grids.
 
-Shared `ledger.py` additive tables remain coordinator SCR
-(see SHARED_CHANGE_REQUESTS_wave2_agent_j.md).
+Schema v2 additive columns: intelligence_snapshot_id, refresh_reason, provenance,
+invalidated. Map analysis keyed by fingerprint. Rollback invalidation hook.
 """
 
 from __future__ import annotations
@@ -17,14 +17,31 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from rimplayer.intelligence.diagnostics import INTEL_PERSIST_FAILED, INTEL_STORE_OPEN_FAILED
+from rimplayer.intelligence.diagnostics import (
+    INTEL_PERSIST_FAILED,
+    INTEL_ROLLBACK_INVALIDATED,
+    INTEL_STORE_OPEN_FAILED,
+)
 from rimplayer.intelligence.models.persistence import (
     DossierMeta,
     IntelligenceDelta,
     IntelligenceDeltaBatch,
 )
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
+
+_TABLES_WITH_META = (
+    "intelligence_snapshots",
+    "pawn_dossiers",
+    "capability_snapshots",
+    "strategic_deltas",
+    "strategic_synthesis",
+    "map_candidate_regions",
+    "world_dossiers",
+    "quest_evaluations",
+    "construction_projects",
+    "pawn_development_plans",
+)
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta (
@@ -41,7 +58,11 @@ CREATE TABLE IF NOT EXISTS intelligence_snapshots (
     map_fingerprint TEXT,
     domain TEXT NOT NULL,
     summary_json TEXT NOT NULL,
-    created_at TEXT NOT NULL
+    created_at TEXT NOT NULL,
+    intelligence_snapshot_id TEXT,
+    refresh_reason TEXT,
+    provenance TEXT,
+    invalidated INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS pawn_dossiers (
@@ -53,7 +74,11 @@ CREATE TABLE IF NOT EXISTS pawn_dossiers (
     pawn_id INTEGER NOT NULL,
     map_fingerprint TEXT,
     summary_json TEXT NOT NULL,
-    created_at TEXT NOT NULL
+    created_at TEXT NOT NULL,
+    intelligence_snapshot_id TEXT,
+    refresh_reason TEXT,
+    provenance TEXT,
+    invalidated INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS capability_snapshots (
@@ -64,7 +89,11 @@ CREATE TABLE IF NOT EXISTS capability_snapshots (
     version TEXT NOT NULL,
     map_fingerprint TEXT,
     summary_json TEXT NOT NULL,
-    created_at TEXT NOT NULL
+    created_at TEXT NOT NULL,
+    intelligence_snapshot_id TEXT,
+    refresh_reason TEXT,
+    provenance TEXT,
+    invalidated INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS strategic_deltas (
@@ -76,7 +105,11 @@ CREATE TABLE IF NOT EXISTS strategic_deltas (
     delta_kind TEXT NOT NULL,
     domain TEXT NOT NULL,
     summary_json TEXT NOT NULL,
-    created_at TEXT NOT NULL
+    created_at TEXT NOT NULL,
+    intelligence_snapshot_id TEXT,
+    refresh_reason TEXT,
+    provenance TEXT,
+    invalidated INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS strategic_synthesis (
@@ -87,7 +120,11 @@ CREATE TABLE IF NOT EXISTS strategic_synthesis (
     version TEXT NOT NULL,
     map_fingerprint TEXT,
     summary_json TEXT NOT NULL,
-    created_at TEXT NOT NULL
+    created_at TEXT NOT NULL,
+    intelligence_snapshot_id TEXT,
+    refresh_reason TEXT,
+    provenance TEXT,
+    invalidated INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS map_candidate_regions (
@@ -100,6 +137,10 @@ CREATE TABLE IF NOT EXISTS map_candidate_regions (
     candidate_id TEXT NOT NULL,
     summary_json TEXT NOT NULL,
     created_at TEXT NOT NULL,
+    intelligence_snapshot_id TEXT,
+    refresh_reason TEXT,
+    provenance TEXT,
+    invalidated INTEGER NOT NULL DEFAULT 0,
     UNIQUE(map_fingerprint, candidate_id)
 );
 
@@ -110,7 +151,11 @@ CREATE TABLE IF NOT EXISTS world_dossiers (
     game_tick INTEGER NOT NULL,
     version TEXT NOT NULL,
     summary_json TEXT NOT NULL,
-    created_at TEXT NOT NULL
+    created_at TEXT NOT NULL,
+    intelligence_snapshot_id TEXT,
+    refresh_reason TEXT,
+    provenance TEXT,
+    invalidated INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS quest_evaluations (
@@ -121,7 +166,11 @@ CREATE TABLE IF NOT EXISTS quest_evaluations (
     version TEXT NOT NULL,
     quest_id TEXT,
     summary_json TEXT NOT NULL,
-    created_at TEXT NOT NULL
+    created_at TEXT NOT NULL,
+    intelligence_snapshot_id TEXT,
+    refresh_reason TEXT,
+    provenance TEXT,
+    invalidated INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS construction_projects (
@@ -132,7 +181,11 @@ CREATE TABLE IF NOT EXISTS construction_projects (
     version TEXT NOT NULL,
     project_id TEXT,
     summary_json TEXT NOT NULL,
-    created_at TEXT NOT NULL
+    created_at TEXT NOT NULL,
+    intelligence_snapshot_id TEXT,
+    refresh_reason TEXT,
+    provenance TEXT,
+    invalidated INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS pawn_development_plans (
@@ -143,7 +196,11 @@ CREATE TABLE IF NOT EXISTS pawn_development_plans (
     version TEXT NOT NULL,
     pawn_id INTEGER,
     summary_json TEXT NOT NULL,
-    created_at TEXT NOT NULL
+    created_at TEXT NOT NULL,
+    intelligence_snapshot_id TEXT,
+    refresh_reason TEXT,
+    provenance TEXT,
+    invalidated INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE INDEX IF NOT EXISTS idx_intel_snap_tick
@@ -155,6 +212,18 @@ CREATE INDEX IF NOT EXISTS idx_deltas_tick
 CREATE INDEX IF NOT EXISTS idx_map_candidates_fp
     ON map_candidate_regions(map_fingerprint);
 """
+
+_V2_INDEXES = """
+CREATE INDEX IF NOT EXISTS idx_intel_snap_id
+    ON intelligence_snapshots(intelligence_snapshot_id);
+"""
+
+_V2_COLUMNS: tuple[tuple[str, str], ...] = (
+    ("intelligence_snapshot_id", "TEXT"),
+    ("refresh_reason", "TEXT"),
+    ("provenance", "TEXT"),
+    ("invalidated", "INTEGER NOT NULL DEFAULT 0"),
+)
 
 
 def _now() -> str:
@@ -193,6 +262,11 @@ def _strip_cell_grids(payload: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+def _table_columns(conn: sqlite3.Connection, table: str) -> set[str]:
+    rows = conn.execute(f"PRAGMA table_info({table})").fetchall()
+    return {str(row[1]) for row in rows}
+
+
 class IntelligenceStore:
     """Local SQLite persistence for intelligence summaries."""
 
@@ -210,12 +284,25 @@ class IntelligenceStore:
     def _init(self) -> None:
         with self._lock:
             self._conn.executescript(_SCHEMA)
+            self._migrate_to_v2()
+            self._conn.executescript(_V2_INDEXES)
             self._conn.execute(
                 "INSERT OR REPLACE INTO meta(key, value) VALUES (?, ?)",
                 ("schema_version", str(SCHEMA_VERSION)),
             )
             self._conn.execute("PRAGMA journal_mode=WAL")
             self._conn.commit()
+
+    def _migrate_to_v2(self) -> None:
+        """Additive ALTER TABLE for existing intelligence.db (schema v1 → v2)."""
+        for table in _TABLES_WITH_META:
+            existing = _table_columns(self._conn, table)
+            if not existing:
+                continue
+            for col, decl in _V2_COLUMNS:
+                if col in existing:
+                    continue
+                self._conn.execute(f"ALTER TABLE {table} ADD COLUMN {col} {decl}")
 
     def close(self) -> None:
         with self._lock:
@@ -227,6 +314,16 @@ class IntelligenceStore:
                 "SELECT value FROM meta WHERE key = ?", ("schema_version",)
             ).fetchone()
         return int(row["value"]) if row else 0
+
+    def _meta_extras(self, meta: DossierMeta) -> dict[str, Any]:
+        snap_id = meta.intelligence_snapshot_id or _new_id()
+        prov = meta.provenance.value if hasattr(meta.provenance, "value") else str(meta.provenance)
+        return {
+            "intelligence_snapshot_id": snap_id,
+            "refresh_reason": meta.refresh_reason,
+            "provenance": prov,
+            "invalidated": 0,
+        }
 
     def _insert(
         self,
@@ -247,6 +344,10 @@ class IntelligenceStore:
             "summary_json": _json_dumps(clean),
             "created_at": _now(),
         }
+        columns.update(self._meta_extras(meta))
+        # Keep caller's snapshot id sticky for multi-row bundles.
+        if meta.intelligence_snapshot_id:
+            columns["intelligence_snapshot_id"] = meta.intelligence_snapshot_id
         if extra:
             columns.update(extra)
         col_sql = ", ".join(columns.keys())
@@ -261,6 +362,9 @@ class IntelligenceStore:
         except sqlite3.Error as exc:
             raise RuntimeError(f"{INTEL_PERSIST_FAILED}:{table}: {exc}") from exc
         return row_id
+
+    def new_snapshot_id(self) -> str:
+        return _new_id()
 
     def persist_snapshot(
         self,
@@ -347,11 +451,11 @@ class IntelligenceStore:
         if not meta.map_fingerprint:
             raise ValueError(f"{INTEL_PERSIST_FAILED}:map_fingerprint_required")
         ids: list[str] = []
+        extras = self._meta_extras(meta)
         for cand in candidates:
             candidate_id = str(cand.get("candidate_id") or "")
             if not candidate_id:
                 continue
-            # Upsert by fingerprint+candidate_id without storing cell lists.
             clean = _strip_cell_grids(dict(cand))
             row_id = _new_id()
             try:
@@ -360,15 +464,20 @@ class IntelligenceStore:
                         """
                         INSERT INTO map_candidate_regions(
                             id, run_id, timeline_id, game_tick, version,
-                            map_fingerprint, candidate_id, summary_json, created_at
-                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                            map_fingerprint, candidate_id, summary_json, created_at,
+                            intelligence_snapshot_id, refresh_reason, provenance, invalidated
+                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                         ON CONFLICT(map_fingerprint, candidate_id) DO UPDATE SET
                             run_id=excluded.run_id,
                             timeline_id=excluded.timeline_id,
                             game_tick=excluded.game_tick,
                             version=excluded.version,
                             summary_json=excluded.summary_json,
-                            created_at=excluded.created_at
+                            created_at=excluded.created_at,
+                            intelligence_snapshot_id=excluded.intelligence_snapshot_id,
+                            refresh_reason=excluded.refresh_reason,
+                            provenance=excluded.provenance,
+                            invalidated=0
                         """,
                         (
                             row_id,
@@ -380,6 +489,10 @@ class IntelligenceStore:
                             candidate_id,
                             _json_dumps(clean),
                             _now(),
+                            extras["intelligence_snapshot_id"],
+                            extras["refresh_reason"],
+                            extras["provenance"],
+                            0,
                         ),
                     )
                     self._conn.commit()
@@ -440,13 +553,52 @@ class IntelligenceStore:
             extra={"pawn_id": pawn_id},
         )
 
+    def invalidate_after_tick(
+        self,
+        *,
+        timeline_id: str,
+        after_tick: int,
+    ) -> int:
+        """Rollback hook: mark rows on timeline with game_tick > after_tick invalidated."""
+        total = 0
+        with self._lock:
+            for table in _TABLES_WITH_META:
+                cur = self._conn.execute(
+                    f"""
+                    UPDATE {table}
+                    SET invalidated = 1
+                    WHERE timeline_id = ?
+                      AND game_tick > ?
+                      AND COALESCE(invalidated, 0) = 0
+                    """,
+                    (timeline_id, int(after_tick)),
+                )
+                total += int(cur.rowcount or 0)
+            self._conn.execute(
+                "INSERT OR REPLACE INTO meta(key, value) VALUES (?, ?)",
+                (
+                    f"rollback:{timeline_id}",
+                    _json_dumps(
+                        {
+                            "after_tick": after_tick,
+                            "code": INTEL_ROLLBACK_INVALIDATED,
+                            "rows": total,
+                            "at": _now(),
+                        }
+                    ),
+                ),
+            )
+            self._conn.commit()
+        return total
+
     def latest_snapshot(self, domain: str) -> dict[str, Any] | None:
         with self._lock:
             row = self._conn.execute(
                 """
-                SELECT summary_json, game_tick, map_fingerprint, run_id, timeline_id, version
+                SELECT summary_json, game_tick, map_fingerprint, run_id, timeline_id,
+                       version, intelligence_snapshot_id, refresh_reason, provenance
                 FROM intelligence_snapshots
-                WHERE domain = ?
+                WHERE domain = ? AND COALESCE(invalidated, 0) = 0
                 ORDER BY game_tick DESC, created_at DESC
                 LIMIT 1
                 """,
@@ -461,6 +613,9 @@ class IntelligenceStore:
             "run_id": row["run_id"],
             "timeline_id": row["timeline_id"],
             "version": row["version"],
+            "intelligence_snapshot_id": row["intelligence_snapshot_id"],
+            "refresh_reason": row["refresh_reason"],
+            "provenance": row["provenance"],
         }
 
     def latest_wealth(self) -> float | None:
@@ -484,9 +639,9 @@ class IntelligenceStore:
         with self._lock:
             rows = self._conn.execute(
                 """
-                SELECT candidate_id, summary_json, game_tick
+                SELECT candidate_id, summary_json, game_tick, intelligence_snapshot_id
                 FROM map_candidate_regions
-                WHERE map_fingerprint = ?
+                WHERE map_fingerprint = ? AND COALESCE(invalidated, 0) = 0
                 ORDER BY candidate_id
                 """,
                 (fingerprint,),
@@ -496,6 +651,7 @@ class IntelligenceStore:
             payload = json.loads(row["summary_json"])
             payload.setdefault("candidate_id", row["candidate_id"])
             payload["game_tick"] = int(row["game_tick"])
+            payload["intelligence_snapshot_id"] = row["intelligence_snapshot_id"]
             out.append(payload)
         return out
 
@@ -505,12 +661,48 @@ class IntelligenceStore:
                 """
                 SELECT summary_json, game_tick, delta_kind, domain
                 FROM strategic_deltas
+                WHERE COALESCE(invalidated, 0) = 0
                 ORDER BY game_tick DESC, created_at DESC
                 LIMIT ?
                 """,
                 (max(1, limit),),
             ).fetchall()
         return [json.loads(row["summary_json"]) for row in rows]
+
+    def deltas_since(
+        self,
+        *,
+        since_tick: int,
+        run_id: str | None = None,
+        timeline_id: str | None = None,
+        limit: int = 200,
+    ) -> list[dict[str, Any]]:
+        """Deltas with game_tick > since_tick (since last epoch/cycle)."""
+        sql = """
+            SELECT summary_json, game_tick, delta_kind, domain, intelligence_snapshot_id
+            FROM strategic_deltas
+            WHERE COALESCE(invalidated, 0) = 0 AND game_tick > ?
+        """
+        params: list[Any] = [int(since_tick)]
+        if run_id:
+            sql += " AND run_id = ?"
+            params.append(run_id)
+        if timeline_id:
+            sql += " AND timeline_id = ?"
+            params.append(timeline_id)
+        sql += " ORDER BY game_tick ASC, created_at ASC LIMIT ?"
+        params.append(max(1, min(limit, 1000)))
+        with self._lock:
+            rows = self._conn.execute(sql, params).fetchall()
+        out: list[dict[str, Any]] = []
+        for row in rows:
+            payload = json.loads(row["summary_json"])
+            payload["game_tick"] = int(row["game_tick"])
+            payload["delta_kind"] = row["delta_kind"]
+            payload["domain"] = row["domain"]
+            payload["intelligence_snapshot_id"] = row["intelligence_snapshot_id"]
+            out.append(payload)
+        return out
 
     def latest_domain_snapshots(
         self,
@@ -519,12 +711,14 @@ class IntelligenceStore:
     ) -> dict[str, dict[str, Any]]:
         """Latest intelligence_snapshots row per domain (dashboard / freshness)."""
         sql = """
-            SELECT domain, summary_json, game_tick, map_fingerprint, created_at, run_id
+            SELECT domain, summary_json, game_tick, map_fingerprint, created_at, run_id,
+                   intelligence_snapshot_id, refresh_reason, provenance
             FROM intelligence_snapshots
+            WHERE COALESCE(invalidated, 0) = 0
         """
         params: list[Any] = []
         if run_id:
-            sql += " WHERE run_id = ?"
+            sql += " AND run_id = ?"
             params.append(run_id)
         sql += " ORDER BY game_tick DESC, created_at DESC"
         with self._lock:
@@ -540,6 +734,9 @@ class IntelligenceStore:
                 "map_fingerprint": row["map_fingerprint"],
                 "created_at": row["created_at"],
                 "run_id": row["run_id"],
+                "intelligence_snapshot_id": row["intelligence_snapshot_id"],
+                "refresh_reason": row["refresh_reason"],
+                "provenance": row["provenance"],
             }
         return out
 
@@ -558,12 +755,14 @@ class IntelligenceStore:
         if table not in allowed:
             raise ValueError(f"unknown table: {table}")
         sql = f"""
-            SELECT summary_json, game_tick, created_at, run_id, version
+            SELECT summary_json, game_tick, created_at, run_id, version,
+                   intelligence_snapshot_id, refresh_reason, provenance
             FROM {table}
+            WHERE COALESCE(invalidated, 0) = 0
         """
         params: list[Any] = []
         if run_id:
-            sql += " WHERE run_id = ?"
+            sql += " AND run_id = ?"
             params.append(run_id)
         sql += " ORDER BY game_tick DESC, created_at DESC LIMIT 1"
         with self._lock:
@@ -576,6 +775,9 @@ class IntelligenceStore:
             "created_at": row["created_at"],
             "run_id": row["run_id"],
             "version": row["version"],
+            "intelligence_snapshot_id": row["intelligence_snapshot_id"],
+            "refresh_reason": row["refresh_reason"],
+            "provenance": row["provenance"],
         }
 
     def latest_table_rows(
@@ -596,12 +798,13 @@ class IntelligenceStore:
         if table not in allowed:
             raise ValueError(f"unknown table: {table}")
         sql = f"""
-            SELECT summary_json, game_tick, created_at, run_id
+            SELECT summary_json, game_tick, created_at, run_id, intelligence_snapshot_id
             FROM {table}
+            WHERE COALESCE(invalidated, 0) = 0
         """
         params: list[Any] = []
         if run_id:
-            sql += " WHERE run_id = ?"
+            sql += " AND run_id = ?"
             params.append(run_id)
         sql += " ORDER BY game_tick DESC, created_at DESC LIMIT ?"
         params.append(max(1, min(limit, 200)))
@@ -613,11 +816,12 @@ class IntelligenceStore:
                 "game_tick": int(row["game_tick"]),
                 "created_at": row["created_at"],
                 "run_id": row["run_id"],
+                "intelligence_snapshot_id": row["intelligence_snapshot_id"],
             }
             for row in rows
         ]
 
-    def count_rows(self, table: str) -> int:
+    def count_rows(self, table: str, *, include_invalidated: bool = False) -> int:
         allowed = {
             "intelligence_snapshots",
             "pawn_dossiers",
@@ -632,6 +836,9 @@ class IntelligenceStore:
         }
         if table not in allowed:
             raise ValueError(f"unknown table: {table}")
+        where = "" if include_invalidated else " WHERE COALESCE(invalidated, 0) = 0"
         with self._lock:
-            row = self._conn.execute(f"SELECT COUNT(*) AS n FROM {table}").fetchone()
+            row = self._conn.execute(
+                f"SELECT COUNT(*) AS n FROM {table}{where}"
+            ).fetchone()
         return int(row["n"])

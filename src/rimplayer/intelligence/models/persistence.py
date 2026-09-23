@@ -24,6 +24,16 @@ class RefreshCadence(StrEnum):
     FAST_STATE = "FAST_STATE"
 
 
+class RefreshClass(StrEnum):
+    """Production refresh classes (P50-01 Track B)."""
+
+    FULL_STARTUP = "FULL_STARTUP"
+    FAST_DEPENDENCY = "FAST_DEPENDENCY"
+    COMMANDER_REFRESH = "COMMANDER_REFRESH"
+    GRAND_REFRESH = "GRAND_REFRESH"
+    EVENT_REFRESH = "EVENT_REFRESH"
+
+
 class IntelDomain(StrEnum):
     """Refreshable intelligence slices (not every hunger tick)."""
 
@@ -44,7 +54,7 @@ class IntelDomain(StrEnum):
 
 
 class RefreshTrigger(StrEnum):
-    """Why a refresh was requested (J101–J113)."""
+    """Why a refresh was requested (J101–J113 + P50-01 events)."""
 
     FULL_STARTUP = "FULL_STARTUP"
     NEW_PAWN = "NEW_PAWN"
@@ -54,6 +64,8 @@ class RefreshTrigger(StrEnum):
     RESEARCH_CHANGE = "RESEARCH_CHANGE"
     BUILDING_CHANGE = "BUILDING_CHANGE"
     SHORTAGE = "SHORTAGE"
+    FOOD_DANGER = "FOOD_DANGER"
+    QUEST_CHANGE = "QUEST_CHANGE"
     MAP_FINGERPRINT_CHANGE = "MAP_FINGERPRINT_CHANGE"
     COMMANDER_BOUNDARY = "COMMANDER_BOUNDARY"
     GRAND_BOUNDARY = "GRAND_BOUNDARY"
@@ -79,7 +91,7 @@ class DeltaKind(StrEnum):
 
 
 class DossierMeta(IntelModel):
-    """run_id / timeline_id / game_tick / version on each persisted dossier (J304)."""
+    """Identity + provenance for each persisted dossier (J304 / P50-01 Track C)."""
 
     run_id: str | None = None
     timeline_id: str | None = None
@@ -87,16 +99,21 @@ class DossierMeta(IntelModel):
     version: str = "1"
     map_fingerprint: str | None = None
     observation_tick: int | None = None
-    schema_version: int = 1
+    schema_version: int = 2
+    intelligence_snapshot_id: str | None = None
+    refresh_reason: str | None = None
+    provenance: FieldProvenance = FieldProvenance.DERIVED
 
 
 class RefreshPlan(IntelModel):
     """Domains that should recompute this cycle (terrain skipped when fingerprint stable)."""
 
+    refresh_class: RefreshClass | None = None
     triggers: list[RefreshTrigger] = Field(default_factory=list)
     domains: list[IntelDomain] = Field(default_factory=list)
     map_fingerprint: str | None = None
     terrain_reread_allowed: bool = False
+    coalesced: bool = False
     notes: list[str] = Field(default_factory=list)
     provenance: FieldProvenance = FieldProvenance.DERIVED
 
