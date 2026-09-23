@@ -1,1 +1,1 @@
-"""Package marker for intelligence tests."""
+"""Package marker for intelligence tests (runtime + quality)."""

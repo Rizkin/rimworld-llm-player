@@ -1,0 +1,16 @@
+{
+  "tier": 2,
+  "status": "NOT_RUN",
+  "reason": "credentials_missing",
+  "harness_ready": true,
+  "budget_usd": 5.0,
+  "abort_usd": 4.5,
+  "ledger": {
+    "budget_usd": 5.0,
+    "abort_usd": 4.5,
+    "cumulative_usd": 0.0,
+    "aborted": false,
+    "abort_reason": null,
+    "entries": []
+  }
+}

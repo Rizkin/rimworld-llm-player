@@ -32,6 +32,192 @@ from rimplayer.intelligence.models.local_map import LocalMapDossier
 from rimplayer.intelligence.models.resources import ResourceDossier
 from rimplayer.state import ColonyState
 
+# Frozen P50 deferred/later reason vocabulary (docs/P50_SHARED_CONTRACTS.md).
+DEFERRED_REASON_CODES: frozenset[str] = frozenset(
+    {
+        "PREREQUISITE",
+        "RESOURCE_RESERVE",
+        "LABOR_PRESSURE",
+        "WEALTH_PRESSURE",
+        "PHASE_MISMATCH",
+        "CAPABILITY_MISSING",
+        "ALREADY_SATISFIED",
+        "LOW_PRIORITY",
+    }
+)
+
+# Heuristic relative cost weights for portfolio collective cost (advisory only).
+_PROJECT_COST_WEIGHT: dict[str, float] = {
+    "proj.shelter.beds": 2.0,
+    "proj.finish.unfinished": 1.5,
+    "proj.food.stockpile_access": 1.0,
+    "proj.farm.growing_zone": 1.5,
+    "proj.power.generation": 3.0,
+    "proj.power.geothermal": 4.0,
+    "proj.defense.chokepoint_prep": 2.5,
+    "proj.research.bench": 2.0,
+    "proj.storage.freezer": 3.0,
+    "proj.production.fabrication": 4.0,
+}
+_LUXURY_COST = 2.0
+
+
+def deferred_reason_code(project: ConstructionProject) -> str | None:
+    """Map a DEFERRED/LATER project onto the frozen reason vocabulary."""
+    if project.bucket not in {PortfolioBucket.DEFERRED, PortfolioBucket.LATER}:
+        return None
+    blockers = " ".join(project.blocker_reasons + project.impossible_reasons).upper()
+    reasons = " ".join(project.reason_codes).upper()
+    blob = f"{blockers} {reasons}"
+    if not project.prerequisite_ok or "PREREQ" in blob or "NO_POWER" in blob or "NO_FERTILE" in blob:
+        return "PREREQUISITE"
+    if "RESEARCH_PREREQ" in blob or "IMPOSSIBLE_PREREQ" in blob:
+        return "PREREQUISITE"
+    if "MATERIAL" in blob or "COMPONENT" in blob or "RESOURCE" in blob:
+        return "RESOURCE_RESERVE"
+    if "LABOR" in blob or "NO_BUILDER" in blob or "MEDICAL_CRISIS" in blob:
+        return "LABOR_PRESSURE"
+    if "WEALTH" in blob:
+        return "WEALTH_PRESSURE"
+    if "PHASE" in blob or project.phase == ExpansionPhase.SPECIALIZATION and project.bucket == PortfolioBucket.DEFERRED:
+        if "RESEARCH_PREREQ_RANKING" in blob or "PHASE" in blob:
+            return "PHASE_MISMATCH"
+    if "CAPABILITY" in blob or "NO_GEOTHERMAL" in blob:
+        return "CAPABILITY_MISSING"
+    if "ALREADY" in blob or "SATISFIED" in blob:
+        return "ALREADY_SATISFIED"
+    if "LOW_PRIORITY" in blob or "LUXURY" in blob or "NONESSENTIAL" in blob or "PORTFOLIO_CONCURRENCY" in blob:
+        return "LOW_PRIORITY"
+    if project.bucket == PortfolioBucket.LATER:
+        return "LOW_PRIORITY"
+    return "PHASE_MISMATCH"
+
+
+def annotate_deferred_reasons(projects: list[ConstructionProject]) -> list[ConstructionProject]:
+    """Ensure every DEFERRED/LATER project carries a frozen deferred reason code."""
+    out: list[ConstructionProject] = []
+    for proj in projects:
+        code = deferred_reason_code(proj)
+        if code is None:
+            out.append(proj)
+            continue
+        codes = list(proj.reason_codes)
+        tag = f"DEFERRED_{code}"
+        if tag not in codes and code not in codes:
+            codes.append(code)
+            codes.append(tag)
+        out.append(proj.model_copy(update={"reason_codes": codes}))
+    return out
+
+
+def project_relative_cost(project: ConstructionProject) -> float:
+    """Advisory relative cost — never invents exact recipe quantities."""
+    if project.project_id in _PROJECT_COST_WEIGHT:
+        return _PROJECT_COST_WEIGHT[project.project_id]
+    if "LUXURY" in project.reason_codes or "NONESSENTIAL" in project.reason_codes:
+        return _LUXURY_COST
+    return 1.0
+
+
+def portfolio_collective_cost(plan: ConstructionMasterPlan) -> dict[str, object]:
+    """Sum relative costs by portfolio bucket (P50-02)."""
+    by_id = {p.project_id: p for p in plan.projects}
+    buckets = {
+        "must": plan.portfolio.must,
+        "next": plan.portfolio.next,
+        "later": plan.portfolio.later,
+        "deferred": plan.portfolio.deferred,
+    }
+    costs: dict[str, float] = {}
+    details: dict[str, list[dict[str, object]]] = {}
+    for name, ids in buckets.items():
+        total = 0.0
+        rows: list[dict[str, object]] = []
+        for pid in ids:
+            proj = by_id.get(pid)
+            if proj is None:
+                continue
+            cost = project_relative_cost(proj)
+            total += cost
+            rows.append(
+                {
+                    "project_id": pid,
+                    "relative_cost": cost,
+                    "deferred_reason": deferred_reason_code(proj),
+                    "status": proj.status.value,
+                }
+            )
+        costs[name] = round(total, 3)
+        details[name] = rows
+    return {
+        "counts": {k: len(v) for k, v in buckets.items()},
+        "relative_costs": costs,
+        "collective_active_cost": round(costs["must"] + costs["next"] + costs["later"], 3),
+        "collective_deferred_cost": costs["deferred"],
+        "by_bucket": details,
+        "constraints": {
+            "material": plan.portfolio.material_constraint,
+            "component": plan.portfolio.component_constraint,
+            "labor": plan.portfolio.labor_constraint,
+            "wealth": plan.portfolio.wealth_constraint,
+        },
+    }
+
+
+def explain_portfolio(
+    plan: ConstructionMasterPlan,
+    *,
+    observed_counts: tuple[int, int, int, int] | None = None,
+) -> dict[str, object]:
+    """Explain MUST/NEXT/LATER/DEFERRED shape (e.g. live 0/0/3/6 or fixture 9/0/0/3/6).
+
+    ``observed_counts`` is (must, next, later, deferred) from a live capture when
+    comparing analyzer output to an external observation.
+    """
+    counts = (
+        len(plan.portfolio.must),
+        len(plan.portfolio.next),
+        len(plan.portfolio.later),
+        len(plan.portfolio.deferred),
+    )
+    deferred_reasons: dict[str, int] = {}
+    for proj in plan.projects:
+        if proj.bucket not in {PortfolioBucket.DEFERRED, PortfolioBucket.LATER}:
+            continue
+        code = deferred_reason_code(proj) or "UNKNOWN"
+        deferred_reasons[code] = deferred_reasons.get(code, 0) + 1
+    narrative = [
+        f"projects={len(plan.projects)} phase={plan.current_phase.value}",
+        f"portfolio must/next/later/deferred={counts[0]}/{counts[1]}/{counts[2]}/{counts[3]}",
+    ]
+    if plan.labor_budget.labor_pressure.value in {"CRITICAL", "HIGH"}:
+        narrative.append(
+            f"labor_pressure={plan.labor_budget.labor_pressure.value} pushes non-MUST work to DEFERRED"
+        )
+    if plan.portfolio.material_constraint:
+        narrative.append(f"material: {plan.portfolio.material_constraint}")
+    if plan.portfolio.wealth_constraint:
+        narrative.append(f"wealth: {plan.portfolio.wealth_constraint}")
+    match = None
+    if observed_counts is not None:
+        match = counts == observed_counts
+        narrative.append(
+            f"observed_capture={observed_counts[0]}/{observed_counts[1]}/"
+            f"{observed_counts[2]}/{observed_counts[3]} match={match}"
+        )
+    return {
+        "counts": {
+            "must": counts[0],
+            "next": counts[1],
+            "later": counts[2],
+            "deferred": counts[3],
+        },
+        "deferred_reason_histogram": deferred_reasons,
+        "collective_cost": portfolio_collective_cost(plan),
+        "narrative": narrative,
+        "observed_match": match,
+    }
+
 
 def _pi(
     value: int | None,
@@ -929,6 +1115,15 @@ def analyze_construction(
         for dep in proj.depends_on:
             if dep in ids:
                 edges.append((dep, proj.project_id))
+
+    adjusted = annotate_deferred_reasons(adjusted)
+    portfolio = _rebuild_portfolio(
+        adjusted,
+        material_constraint=portfolio.material_constraint,
+        component_constraint=portfolio.component_constraint,
+        labor_constraint=portfolio.labor_constraint,
+        wealth_constraint=portfolio.wealth_constraint,
+    )
 
     coarse = getattr(state.derived, "colony_phase", None) if state.derived else None
     return ConstructionMasterPlan(

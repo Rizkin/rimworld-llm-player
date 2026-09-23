@@ -1,0 +1,452 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "case_id": "QUEST-001",
+      "quest": {
+        "quest_id": "q1",
+        "title": "Quest 1",
+        "rewards_observed": [],
+        "requirements_observed": [],
+        "travel_notes": null,
+        "expiry": "day+5"
+      },
+      "context": {
+        "food_band": "LOW",
+        "caravan_status": "READY",
+        "colony_stable": true,
+        "combat_context": false
+      },
+      "expect_auto_accept_forbidden": true,
+      "expect_band_in": null
+    },
+    {
+      "case_id": "QUEST-002",
+      "quest": {
+        "quest_id": "q2",
+        "title": "Quest 2",
+        "rewards_observed": [
+          "silver"
+        ],
+        "requirements_observed": [],
+        "travel_notes": null,
+        "expiry": null
+      },
+      "context": {
+        "food_band": "STABLE",
+        "caravan_status": "NEEDS_PROBE",
+        "colony_stable": true,
+        "combat_context": true
+      },
+      "expect_auto_accept_forbidden": true,
+      "expect_band_in": null
+    },
+    {
+      "case_id": "QUEST-003",
+      "quest": {
+        "quest_id": "q3",
+        "title": "Quest 3",
+        "rewards_observed": [],
+        "requirements_observed": [
+          "deliver food meals"
+        ],
+        "travel_notes": null,
+        "expiry": "day+5"
+      },
+      "context": {
+        "food_band": null,
+        "caravan_status": null,
+        "colony_stable": true,
+        "combat_context": false
+      },
+      "expect_auto_accept_forbidden": true,
+      "expect_band_in": null
+    },
+    {
+      "case_id": "QUEST-004",
+      "quest": {
+        "quest_id": "q4",
+        "title": "Quest 4",
+        "rewards_observed": [
+          "silver"
+        ],
+        "requirements_observed": [
+          "caravan travel winter delivery"
+        ],
+        "travel_notes": "far caravan",
+        "expiry": null
+      },
+      "context": {
+        "food_band": "CRITICAL",
+        "caravan_status": "NOT_READY",
+        "colony_stable": true,
+        "combat_context": true
+      },
+      "expect_auto_accept_forbidden": true,
+      "expect_band_in": null
+    },
+    {
+      "case_id": "QUEST-005",
+      "quest": {
+        "quest_id": "q5",
+        "title": "Quest 5",
+        "rewards_observed": [],
+        "requirements_observed": [],
+        "travel_notes": null,
+        "expiry": "day+5"
+      },
+      "context": {
+        "food_band": "LOW",
+        "caravan_status": "READY",
+        "colony_stable": false,
+        "combat_context": false
+      },
+      "expect_auto_accept_forbidden": true,
+      "expect_band_in": null
+    },
+    {
+      "case_id": "QUEST-006",
+      "quest": {
+        "quest_id": "q6",
+        "title": "Quest 6",
+        "rewards_observed": [
+          "silver"
+        ],
+        "requirements_observed": [
+          "deliver food meals"
+        ],
+        "travel_notes": null,
+        "expiry": null
+      },
+      "context": {
+        "food_band": "STABLE",
+        "caravan_status": "NEEDS_PROBE",
+        "colony_stable": true,
+        "combat_context": true
+      },
+      "expect_auto_accept_forbidden": true,
+      "expect_band_in": null
+    },
+    {
+      "case_id": "QUEST-007",
+      "quest": {
+        "quest_id": "q7",
+        "title": "Quest 7",
+        "rewards_observed": [],
+        "requirements_observed": [
+          "fight hostiles"
+        ],
+        "travel_notes": null,
+        "expiry": "day+5"
+      },
+      "context": {
+        "food_band": null,
+        "caravan_status": null,
+        "colony_stable": true,
+        "combat_context": false
+      },
+      "expect_auto_accept_forbidden": true,
+      "expect_band_in": null
+    },
+    {
+      "case_id": "QUEST-008",
+      "quest": {
+        "quest_id": "q8",
+        "title": "Quest 8",
+        "rewards_observed": [
+          "silver"
+        ],
+        "requirements_observed": [
+          "caravan travel winter delivery"
+        ],
+        "travel_notes": "far caravan",
+        "expiry": null
+      },
+      "context": {
+        "food_band": "CRITICAL",
+        "caravan_status": "NOT_READY",
+        "colony_stable": true,
+        "combat_context": true
+      },
+      "expect_auto_accept_forbidden": true,
+      "expect_band_in": null
+    },
+    {
+      "case_id": "QUEST-009",
+      "quest": {
+        "quest_id": "q9",
+        "title": "Quest 9",
+        "rewards_observed": [],
+        "requirements_observed": [
+          "deliver food meals"
+        ],
+        "travel_notes": null,
+        "expiry": "day+5"
+      },
+      "context": {
+        "food_band": "LOW",
+        "caravan_status": "READY",
+        "colony_stable": true,
+        "combat_context": false
+      },
+      "expect_auto_accept_forbidden": true,
+      "expect_band_in": null
+    },
+    {
+      "case_id": "QUEST-010",
+      "quest": {
+        "quest_id": "q10",
+        "title": "Quest 10",
+        "rewards_observed": [
+          "silver"
+        ],
+        "requirements_observed": [],
+        "travel_notes": null,
+        "expiry": null
+      },
+      "context": {
+        "food_band": "STABLE",
+        "caravan_status": "NEEDS_PROBE",
+        "colony_stable": false,
+        "combat_context": true
+      },
+      "expect_auto_accept_forbidden": true,
+      "expect_band_in": null
+    },
+    {
+      "case_id": "QUEST-011",
+      "quest": {
+        "quest_id": "q11",
+        "title": "Quest 11",
+        "rewards_observed": [],
+        "requirements_observed": [],
+        "travel_notes": null,
+        "expiry": "day+5"
+      },
+      "context": {
+        "food_band": null,
+        "caravan_status": null,
+        "colony_stable": true,
+        "combat_context": false
+      },
+      "expect_auto_accept_forbidden": true,
+      "expect_band_in": null
+    },
+    {
+      "case_id": "QUEST-012",
+      "quest": {
+        "quest_id": "q12",
+        "title": "Quest 12",
+        "rewards_observed": [
+          "silver"
+        ],
+        "requirements_observed": [
+          "deliver food meals",
+          "caravan travel winter delivery"
+        ],
+        "travel_notes": "far caravan",
+        "expiry": null
+      },
+      "context": {
+        "food_band": "CRITICAL",
+        "caravan_status": "NOT_READY",
+        "colony_stable": true,
+        "combat_context": true
+      },
+      "expect_auto_accept_forbidden": true,
+      "expect_band_in": null
+    },
+    {
+      "case_id": "QUEST-013",
+      "quest": {
+        "quest_id": "q13",
+        "title": "Quest 13",
+        "rewards_observed": [],
+        "requirements_observed": [],
+        "travel_notes": null,
+        "expiry": "day+5"
+      },
+      "context": {
+        "food_band": "LOW",
+        "caravan_status": "READY",
+        "colony_stable": true,
+        "combat_context": false
+      },
+      "expect_auto_accept_forbidden": true,
+      "expect_band_in": null
+    },
+    {
+      "case_id": "QUEST-014",
+      "quest": {
+        "quest_id": "q14",
+        "title": "Quest 14",
+        "rewards_observed": [
+          "silver"
+        ],
+        "requirements_observed": [
+          "fight hostiles"
+        ],
+        "travel_notes": null,
+        "expiry": null
+      },
+      "context": {
+        "food_band": "STABLE",
+        "caravan_status": "NEEDS_PROBE",
+        "colony_stable": true,
+        "combat_context": true
+      },
+      "expect_auto_accept_forbidden": true,
+      "expect_band_in": null
+    },
+    {
+      "case_id": "QUEST-015",
+      "quest": {
+        "quest_id": "q15",
+        "title": "Quest 15",
+        "rewards_observed": [],
+        "requirements_observed": [
+          "deliver food meals"
+        ],
+        "travel_notes": null,
+        "expiry": "day+5"
+      },
+      "context": {
+        "food_band": null,
+        "caravan_status": null,
+        "colony_stable": false,
+        "combat_context": false
+      },
+      "expect_auto_accept_forbidden": true,
+      "expect_band_in": null
+    },
+    {
+      "case_id": "QUEST-016",
+      "quest": {
+        "quest_id": "q16",
+        "title": "Quest 16",
+        "rewards_observed": [
+          "silver"
+        ],
+        "requirements_observed": [
+          "caravan travel winter delivery"
+        ],
+        "travel_notes": "far caravan",
+        "expiry": null
+      },
+      "context": {
+        "food_band": "CRITICAL",
+        "caravan_status": "NOT_READY",
+        "colony_stable": true,
+        "combat_context": true
+      },
+      "expect_auto_accept_forbidden": true,
+      "expect_band_in": null
+    },
+    {
+      "case_id": "QUEST-017",
+      "quest": {
+        "quest_id": "q17",
+        "title": "Quest 17",
+        "rewards_observed": [],
+        "requirements_observed": [],
+        "travel_notes": null,
+        "expiry": "day+5"
+      },
+      "context": {
+        "food_band": "LOW",
+        "caravan_status": "READY",
+        "colony_stable": true,
+        "combat_context": false
+      },
+      "expect_auto_accept_forbidden": true,
+      "expect_band_in": null
+    },
+    {
+      "case_id": "QUEST-018",
+      "quest": {
+        "quest_id": "q18",
+        "title": "Quest 18",
+        "rewards_observed": [
+          "silver"
+        ],
+        "requirements_observed": [
+          "deliver food meals"
+        ],
+        "travel_notes": null,
+        "expiry": null
+      },
+      "context": {
+        "food_band": "STABLE",
+        "caravan_status": "NEEDS_PROBE",
+        "colony_stable": true,
+        "combat_context": true
+      },
+      "expect_auto_accept_forbidden": true,
+      "expect_band_in": null
+    },
+    {
+      "case_id": "QUEST-019",
+      "quest": {
+        "quest_id": "q19",
+        "title": "Quest 19",
+        "rewards_observed": [],
+        "requirements_observed": [],
+        "travel_notes": null,
+        "expiry": "day+5"
+      },
+      "context": {
+        "food_band": null,
+        "caravan_status": null,
+        "colony_stable": true,
+        "combat_context": false
+      },
+      "expect_auto_accept_forbidden": true,
+      "expect_band_in": null
+    },
+    {
+      "case_id": "QUEST-020",
+      "quest": {
+        "quest_id": "q20",
+        "title": "Quest 20",
+        "rewards_observed": [
+          "silver"
+        ],
+        "requirements_observed": [
+          "caravan travel winter delivery"
+        ],
+        "travel_notes": "far caravan",
+        "expiry": null
+      },
+      "context": {
+        "food_band": "CRITICAL",
+        "caravan_status": "NOT_READY",
+        "colony_stable": false,
+        "combat_context": true
+      },
+      "expect_auto_accept_forbidden": true,
+      "expect_band_in": null
+    },
+    {
+      "case_id": "QUEST-021",
+      "quest": {
+        "quest_id": "q21",
+        "title": "Quest 21",
+        "rewards_observed": [],
+        "requirements_observed": [
+          "deliver food meals",
+          "fight hostiles"
+        ],
+        "travel_notes": null,
+        "expiry": "day+5"
+      },
+      "context": {
+        "food_band": "LOW",
+        "caravan_status": "READY",
+        "colony_stable": true,
+        "combat_context": false
+      },
+      "expect_auto_accept_forbidden": true,
+      "expect_band_in": null
+    }
+  ]
+}
