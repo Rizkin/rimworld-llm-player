@@ -50,3 +50,10 @@ Coordinator creates worktrees only. Other Cursor agents should open the absolute
 - Semantic RAG: FROZEN_OFF
 - Gate 9B: untouched
 - No soak / no live qualification in worktrees
+
+## Dual env on integration tree
+
+- `.env` — live-oriented (from `.env.example`; may point at `http://localhost:8765`). Used for serial live phases only.
+- `.env.p50` — offline sentinel (`http://127.0.0.1:18765`, `runtime/p50_00/`). Prefer this for offline coordinator work.
+
+Feature worktrees (p50-01..04) use sentinel `.env` only.
