@@ -1,14 +1,14 @@
-# SCR-P50-02-dlc-remove-insectoid-anomaly-proxy
+﻿# SCR-P50-02-dlc-remove-insectoid-anomaly-proxy
 
 ## ID / title
-SCR-P50-02-dlc-remove-insectoid-anomaly-proxy — stop treating map insectoids as Anomaly engagement
+SCR-P50-02-dlc-remove-insectoid-anomaly-proxy â€” stop treating map insectoids as Anomaly engagement
 
-## Author lane
+## Status`nAPPLIED (p50/integration)`n`n## Author lane
 P50-02 STRATEGIC-QUALITY
 
 ## Contract impact
 - `AnomalyDossier.insectoid_count` retained for schema compatibility but collectors leave it null
-- `insectoid_availability` default / collector value → `NOT_EXPOSED` (was PARTIAL when count observed)
+- `insectoid_availability` default / collector value â†’ `NOT_EXPOSED` (was PARTIAL when count observed)
 - Semantic bands (`installed` / `observed_engagement` / `progression` / `UNKNOWN`) published by `intelligence/analyzers/dlc.py`
 - No change to `ColonyState` / loop / Observer
 
