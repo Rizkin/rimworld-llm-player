@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-09-23T16:36:00Z",
-  "updated_at": "2026-09-23T18:06:00Z",
+  "updated_at": "2026-09-23T18:15:00Z",
   "policy": "Freeze only after offline PASS plus the required live microcheck.",
   "frozen": {
     "combat": {"state": "FROZEN", "since": "pre-campaign", "note": "untouched"},
@@ -44,6 +44,6 @@
     "semantic_rag": "FROZEN_OFF",
     "gate_9b": "UNTOUCHED",
     "soak": "NOT_STARTED",
-    "note": "Parallel offline worktrees only after CONTRACT-00; no live RIMAPI from worktree envs."
+    "note": "P50-CONTRACT-00 complete: contracts, worktrees, baseline commit. Parallel offline only; no live RIMAPI from worktree envs."
   }
 }

@@ -1,85 +1,66 @@
-﻿{
-    "soak_50d":  "NOT_STARTED",
-    "updated_at":  "2026-09-23T18:06:00Z",
-    "PRE50_READY":  false,
-    "worktrees":  {
-                      "P50-03":  {
-                                     "branch":  "p50/03-survival-closure",
-                                     "path":  "D:\\Rim_worldplayer-p50-03",
-                                     "runtime":  "runtime/p50_03",
-                                     "status":  "NOT_STARTED"
-                                 },
-                      "P50-01":  {
-                                     "branch":  "p50/01-intelligence-runtime",
-                                     "path":  "D:\\Rim_worldplayer-p50-01",
-                                     "runtime":  "runtime/p50_01",
-                                     "status":  "NOT_STARTED",
-                                     "dashboard_port":  8781
-                                 },
-                      "integration":  {
-                                          "branch":  "p50/integration",
-                                          "path":  "D:\\Rim_worldplayer",
-                                          "runtime":  "runtime/p50_00",
-                                          "status":  "READY"
-                                      },
-                      "P50-02":  {
-                                     "branch":  "p50/02-strategic-quality",
-                                     "path":  "D:\\Rim_worldplayer-p50-02",
-                                     "runtime":  "runtime/p50_02",
-                                     "status":  "NOT_STARTED"
-                                 },
-                      "P50-04":  {
-                                     "branch":  "p50/04-command-center-truth",
-                                     "path":  "D:\\Rim_worldplayer-p50-04",
-                                     "runtime":  "runtime/p50_04",
-                                     "status":  "NOT_STARTED",
-                                     "dashboard_port":  8784
-                                 }
-                  },
-    "isolation_policy":  {
-                             "rimapi_sentinel":  "http://127.0.0.1:18765",
-                             "gate_9b":  "UNTOUCHED",
-                             "semantic_rag":  "FROZEN_OFF",
-                             "combat":  "FROZEN_PASS",
-                             "live_rimapi":  "FORBIDDEN_IN_WORKTREES"
-                         },
-    "campaign":  "P50-CLOSURE",
-    "phase":  "P50-CONTRACT-00",
-    "docs":  [
-                 "docs/P50_SHARED_CONTRACTS.md",
-                 "docs/P50_OWNERSHIP.md",
-                 "docs/P50_WORKTREE_SETUP.md",
-                 "artifacts/pre50/scr/README.md"
-             ],
-    "tracks":  {
-                   "P50-CONTRACT-00":  {
-                                           "state":  "IN_PROGRESS",
-                                           "deliverable":  "contracts + worktrees + baseline commit"
-                                       },
-                   "integration":  {
-                                       "state":  "PENDING",
-                                       "owns":  "serial merge + SCR apply"
-                                   },
-                   "P50-04":  {
-                                  "state":  "NOT_STARTED",
-                                  "owns":  "command center truth"
-                              },
-                   "P50-01":  {
-                                  "state":  "NOT_STARTED",
-                                  "owns":  "intelligence runtime"
-                              },
-                   "P50-02":  {
-                                  "state":  "NOT_STARTED",
-                                  "owns":  "strategic quality"
-                              },
-                   "P50-05":  {
-                                  "state":  "PENDING",
-                                  "owns":  "pre-soak qualification"
-                              },
-                   "P50-03":  {
-                                  "state":  "NOT_STARTED",
-                                  "owns":  "survival closure"
-                              }
-               },
-    "awaiting_operator_go":  false
+{
+  "campaign": "P50-CLOSURE",
+  "updated_at": "2026-09-23T18:15:00Z",
+  "phase": "P50-CONTRACT-00-COMPLETE",
+  "PRE50_READY": false,
+  "soak_50d": "NOT_STARTED",
+  "awaiting_operator_go": false,
+  "baseline_commit": "c32b925c83b682332cf8cbcabbd5be76f0e0aad1",
+  "isolation_policy": {
+    "live_rimapi": "FORBIDDEN_IN_WORKTREES",
+    "rimapi_sentinel": "http://127.0.0.1:18765",
+    "combat": "FROZEN_PASS",
+    "semantic_rag": "FROZEN_OFF",
+    "gate_9b": "UNTOUCHED"
+  },
+  "worktrees": {
+    "integration": {
+      "branch": "p50/integration",
+      "path": "D:\\Rim_worldplayer",
+      "runtime": "runtime/p50_00",
+      "env_offline": ".env.p50",
+      "status": "READY"
+    },
+    "P50-01": {
+      "branch": "p50/01-intelligence-runtime",
+      "path": "D:\\Rim_worldplayer-p50-01",
+      "runtime": "runtime/p50_01",
+      "dashboard_port": 8781,
+      "status": "NOT_STARTED"
+    },
+    "P50-02": {
+      "branch": "p50/02-strategic-quality",
+      "path": "D:\\Rim_worldplayer-p50-02",
+      "runtime": "runtime/p50_02",
+      "status": "NOT_STARTED"
+    },
+    "P50-03": {
+      "branch": "p50/03-survival-closure",
+      "path": "D:\\Rim_worldplayer-p50-03",
+      "runtime": "runtime/p50_03",
+      "status": "NOT_STARTED"
+    },
+    "P50-04": {
+      "branch": "p50/04-command-center-truth",
+      "path": "D:\\Rim_worldplayer-p50-04",
+      "runtime": "runtime/p50_04",
+      "dashboard_port": 8784,
+      "status": "NOT_STARTED"
+    }
+  },
+  "tracks": {
+    "P50-CONTRACT-00": {"state": "DONE", "deliverable": "contracts + worktrees + baseline commit"},
+    "P50-01": {"state": "NOT_STARTED", "owns": "intelligence runtime"},
+    "P50-02": {"state": "NOT_STARTED", "owns": "strategic quality"},
+    "P50-03": {"state": "NOT_STARTED", "owns": "survival closure"},
+    "P50-04": {"state": "NOT_STARTED", "owns": "command center truth"},
+    "integration": {"state": "PENDING", "owns": "serial merge + SCR apply"},
+    "P50-05": {"state": "PENDING", "owns": "pre-soak qualification"}
+  },
+  "docs": [
+    "docs/P50_SHARED_CONTRACTS.md",
+    "docs/P50_OWNERSHIP.md",
+    "docs/P50_WORKTREE_SETUP.md",
+    "artifacts/pre50/scr/README.md"
+  ]
 }
