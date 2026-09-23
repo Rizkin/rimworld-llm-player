@@ -1,0 +1,421 @@
+{
+  "scenario": "raid",
+  "scenario_id": "SCENARIO-02",
+  "verdict": "FAIL",
+  "runner_verdict": "FAIL",
+  "gate_9b_touched": false,
+  "normal_profile_touched": false,
+  "artifact_dir": "artifacts\\scenarios\\20260923T061159Z\\raid",
+  "contract_capability": "SUFFICIENT",
+  "setup_calls": [
+    {
+      "tag": "TEST_SCENARIO_SETUP",
+      "method": "POST",
+      "route": "/api/v1/incident/trigger",
+      "body": {
+        "name": "RaidEnemy",
+        "map_id": "0",
+        "incident_parms": {
+          "points": 100.0,
+          "forced": true,
+          "faction": "Pirate",
+          "send_letter": true
+        }
+      },
+      "category": "TRANSPORT_SUCCESS",
+      "http_status": 200,
+      "ok": true,
+      "error_message": null
+    }
+  ],
+  "cleanup_calls": [],
+  "controller_response": {
+    "hostile_observed": true,
+    "observer_hostile": true,
+    "alerts_threat": false,
+    "combat_director_engaged": false,
+    "action_intents": [
+      {
+        "source": "medical",
+        "kind": "medical_tend",
+        "semantic": "medical_tend",
+        "tick": 2541
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 2541
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 2541
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 2541
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 2541
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 2541
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 2541
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 2541
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 2541
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 2541
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 2541
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 2541
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 2541
+      }
+    ],
+    "executor_results": [
+      {
+        "kind": "medical_tend",
+        "result": "SUCCESS",
+        "source": "medical"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      }
+    ],
+    "executor_routes": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "draft_from_production": false,
+    "harness_drafted": false,
+    "incident_trigger_via_executor": false,
+    "production_response": false,
+    "combat_action_count": 0,
+    "raid_resolved": false,
+    "detect_ticks": 804,
+    "response_ticks": null,
+    "recovery_ticks": null
+  },
+  "cleanup": {
+    "attempted": true,
+    "ok": false,
+    "blocked": false,
+    "log_tag": "TEST_SCENARIO_CLEANUP",
+    "tracked": {
+      "pawn_thing_ids": [
+        "Trispike10298",
+        "Toughspike10299",
+        "Bulbfreak10300",
+        "Trispike10301",
+        "Human37272"
+      ],
+      "lord_load_ids": [
+        0,
+        1
+      ],
+      "lords_seen": 2
+    },
+    "production_response_before_cleanup": false,
+    "skipped_reason": "no_production_response"
+  },
+  "baseline": {
+    "save_name": "rimplayer_scenario_raid_baseline",
+    "game_tick": 555,
+    "colonist_ids": [
+      204,
+      207,
+      210
+    ],
+    "drafted_ids": [],
+    "alerts": [],
+    "combat_phase": "NO_THREAT",
+    "population": 3,
+    "map_id": 0
+  },
+  "reset": {
+    "ok": true,
+    "baseline": "rimplayer_scenario_raid_baseline",
+    "reload_tick": 2446,
+    "hostile_after": 0,
+    "hostile_presence_after": false,
+    "combat_phase_after": "THREAT_DETECTED",
+    "population_after": 3,
+    "drafted_after": [],
+    "paused_after": false,
+    "windows_after": [
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      },
+      {
+        "window_type": "EditWindow_Log",
+        "force_pause": false
+      },
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      }
+    ],
+    "blocking_dialog": false,
+    "baseline_tick": 555,
+    "baseline_colonist_ids": [
+      204,
+      207,
+      210
+    ]
+  },
+  "failures": [],
+  "ctrl001": [],
+  "catalogue": {
+    "SCN-001": "no-progress watchdog (30s)",
+    "SCN-002": "natural resolution wait removed",
+    "SCN-003": "reset verification strengthened",
+    "CTRL-001": "disabled Hauling/Hunting proposals (catalogue only)",
+    "UX-001": "banner ASCII (SCENARIO-02)"
+  },
+  "wall_time_s": 122.988,
+  "rimapi_cleanup_docs": {
+    "documented_end_raid_route": false,
+    "lords_get": "/api/v1/lords",
+    "lords_create_forbidden": "/api/v1/lords/create",
+    "map_destroy_forbidden": true,
+    "chosen_path": "rimplayer-test/clear-raid extension"
+  },
+  "savedata": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+  "bot_disposable": true,
+  "run_id": "9467571c-c792-4c8c-9f4d-0bfbc12784ee",
+  "timeline_id": "6525e010-0858-4df3-b8b3-e70c23a239ed",
+  "prepare": {
+    "ok": true,
+    "suite": "run_prepare",
+    "start_result": "SUCCESS",
+    "mode": "started",
+    "tile_id": "100781",
+    "world_seed": "backgammon",
+    "population": 3,
+    "game_tick": 279
+  },
+  "pre_baseline": {
+    "game_tick": 555,
+    "population": 3,
+    "hostile_presence": false,
+    "hostile_count": 0,
+    "combat_phase": "NO_THREAT",
+    "under_attack": false,
+    "colonist_ids": [
+      204,
+      207,
+      210
+    ],
+    "drafted_ids": [],
+    "alerts": [],
+    "paused": false,
+    "map_id": 0
+  },
+  "trigger": {
+    "ok": true,
+    "category": "TRANSPORT_SUCCESS",
+    "http_status": 200,
+    "body": {
+      "name": "RaidEnemy",
+      "map_id": "0",
+      "incident_parms": {
+        "points": 100.0,
+        "forced": true,
+        "faction": "Pirate",
+        "send_letter": true
+      }
+    },
+    "log_tag": "TEST_SCENARIO_SETUP"
+  },
+  "executor_still_forbids_incident_trigger": true,
+  "executor_still_forbids_clear_raid": true,
+  "tracked_hostiles": {
+    "pawn_thing_ids": [
+      "Trispike10298",
+      "Toughspike10299",
+      "Bulbfreak10300",
+      "Trispike10301",
+      "Human37272"
+    ],
+    "lord_load_ids": [
+      0,
+      1
+    ],
+    "lords_seen": 2
+  },
+  "reason": "SCENARIO_NO_RESPONSE",
+  "post_reset_timeline_id": "b32025d7-0937-4aaf-9ab1-6f15fdc0056b",
+  "suite_continue": true,
+  "setup_not_gameplay_actions": true,
+  "phase_timeline": [
+    {
+      "from": "STARTING",
+      "to": "STARTING",
+      "game_tick": 0,
+      "wall_s": 0.0,
+      "note": "prepare_colony"
+    },
+    {
+      "from": "STARTING",
+      "to": "BASELINE",
+      "game_tick": 555,
+      "wall_s": 89.369,
+      "note": ""
+    },
+    {
+      "from": "BASELINE",
+      "to": "TRIGGERING",
+      "game_tick": 555,
+      "wall_s": 2.967,
+      "note": ""
+    },
+    {
+      "from": "TRIGGERING",
+      "to": "WAITING_FOR_DETECTION",
+      "game_tick": 1737,
+      "wall_s": 0.357,
+      "note": ""
+    },
+    {
+      "from": "WAITING_FOR_DETECTION",
+      "to": "TEST_CONDITION_CLEAR",
+      "game_tick": 2541,
+      "wall_s": 15.854,
+      "note": ""
+    },
+    {
+      "from": "TEST_CONDITION_CLEAR",
+      "to": "RESETTING",
+      "game_tick": 2541,
+      "wall_s": 0.001,
+      "note": ""
+    },
+    {
+      "from": "RESETTING",
+      "to": "VERIFYING_RESET",
+      "game_tick": 2446,
+      "wall_s": 14.142,
+      "note": ""
+    },
+    {
+      "from": "VERIFYING_RESET",
+      "to": "COMPLETE",
+      "game_tick": 2446,
+      "wall_s": 0.0,
+      "note": ""
+    }
+  ],
+  "no_progress_events": 0,
+  "pause_events": []
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "Q-001",
+    "run": "20260922T212909Z",
+    "tick": null,
+    "feature": "Live phase:dashboard",
+    "expected": "live routes + changing fields; Moderate\u2192Survivalist personality E2E; cadence next_due; kill dashboard only; heartbeat during AI pause",
+    "actual": "CADENCE_E2E_FAIL",
+    "classification": "CADENCE_E2E_FAIL",
+    "artifact": "18_dashboard/REPORT.md",
+    "fixed": false,
+    "retest_artifact": ""
+  }
+]

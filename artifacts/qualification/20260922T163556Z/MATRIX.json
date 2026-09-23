@@ -1,0 +1,17 @@
+{
+  "run_id": "20260922T163556Z",
+  "rows": [
+    {
+      "feature": "Isolated ModsConfig / bridge disk",
+      "implemented": true,
+      "offline": "OFFLINE_PASS",
+      "live_observed": "NOT_RUN",
+      "live_exercised": "NOT_RUN",
+      "e2e": "NOT_RUN",
+      "artifact": "00_environment/environment_sync.json",
+      "run_id": "20260922T163556Z",
+      "result": "OFFLINE_PASS",
+      "known_limitation": ""
+    }
+  ]
+}

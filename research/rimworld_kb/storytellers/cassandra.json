@@ -1,0 +1,47 @@
+{
+  "storyteller_key": "cassandra",
+  "name": "Cassandra Classic",
+  "versions": [
+    "1.5"
+  ],
+  "status": "RESEARCHED",
+  "confidence": 0.86,
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/AI_Storytellers",
+    "https://steamcommunity.com/sharedfiles/filedetails/?id=2779784000",
+    "https://steamcommunity.com/sharedfiles/filedetails/?id=932615648"
+  ],
+  "verified_mechanics": {
+    "evidence_type": "MECHANIC_FACT",
+    "official_description": "Creates story events on a classic increasing curve of challenge and tension; pushes with dangerous events, then breathing room, then pushes again.",
+    "shared_storyteller_facts": [
+      "Storyteller choice sets event tone/frequency; difficulty is adjusted separately.",
+      "Storyteller and difficulty are changeable mid-game from Settings with no penalty.",
+      "Event frequency/type considers colony wealth, building wealth, colonist count, animal count, recent colonist death/severe wounds, and time since last major event.",
+      "Commitment mode vs reload anytime is chosen at game creation and cannot be changed in UI afterward (save edit possible)."
+    ],
+    "population_intent_notes": {
+      "source": "AI Storytellers technical section citing community reverse-engineering of StorytellerDef curves",
+      "summary": "Colonist-adding incident chances use PopulationIntent from population and days-at-location curves; odds stabilize after ~10 days and ~20 colonists (prisoners count half). Cassandra/Phoebe minIncChancePopulationIntentFactor default 0.05; Randy 0.20.",
+      "confidence": 0.72,
+      "notes": "Exact incident schedule intervals for Cassandra are NOT copied here beyond the official increasing-curve description; do not invent day timers."
+    }
+  },
+  "strategic_implications": {
+    "evidence_type": "COMMON_STRATEGY",
+    "points": [
+      "Commonly recommended first storyteller for learning (Steam beginner guides).",
+      "Predictable pressure encourages continuous defense investment rather than long peacetime complacency.",
+      "On Strive to Survive and above, still expect meaningful raids; breathing room is relative, not absence of threats."
+    ],
+    "avoid_claims": [
+      "Do not claim exact raid day intervals unless source provides StorytellerDef timings.",
+      "Do not claim Cassandra never stacks threats; stacking is Randy trademark, not a guarantee Cassandra never overlaps minors."
+    ]
+  },
+  "source_ids": [
+    "SRC-000001",
+    "SRC-000187",
+    "SRC-000189"
+  ]
+}

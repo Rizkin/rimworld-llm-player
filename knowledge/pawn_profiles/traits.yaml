@@ -1,0 +1,15 @@
+id: trait_work_and_shooting
+title: Trait effects used for roles
+category: traits
+game_version: "1.5"
+confidence: 0.9
+conditions:
+  population_min: 1
+principles:
+  - Industrious is plus 35 percent global work speed.
+  - Neurotic is plus 20 percent work speed and plus 8 percent mental break threshold. Very neurotic is plus 40 percent work speed and plus 14 percent break threshold.
+  - Careful shooter aims 25 percent longer and gains 5 shooting accuracy. Trigger-happy aims 50 percent faster and loses 5 accuracy.
+tradeoffs:
+  - A faster worker with a higher break threshold still needs rest and food. Do not draft them through starvation.
+sources:
+  - rimworld_wiki_traits

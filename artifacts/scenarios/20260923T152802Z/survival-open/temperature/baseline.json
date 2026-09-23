@@ -1,0 +1,70 @@
+{
+  "save_name": "rimplayer_survival_pack_baseline",
+  "game_tick": 6157,
+  "colonist_ids": [
+    73,
+    76,
+    79
+  ],
+  "drafted_ids": [],
+  "alerts": [
+    {
+      "label": "Need colonist beds",
+      "explanation": "You have more colonists than you have colonist beds. Someone will lack a place to sleep.\n\nEither make more beds, or change a prisoner bed to a colonist bed.\n\nIf you have no resources, sleeping spots are free and can be placed instantly.",
+      "priority": "High",
+      "targets": [],
+      "cells": []
+    },
+    {
+      "label": "Hunter lacks suitable weapon",
+      "explanation": "A colonist is assigned to work as a hunter but does not have a ranged weapon appropriate for hunting.\n\nThey will not hunt until they are carrying an appropriate weapon.\n\nThe following colonists are assigned as hunters and need suitable ranged weapons:\n  - Finn",
+      "priority": "High",
+      "targets": [
+        73
+      ],
+      "cells": []
+    }
+  ],
+  "population": 3,
+  "map_id": 0,
+  "temperature": {
+    "temperature_c": 17.1494617,
+    "temperature_emergency": false,
+    "mode": null,
+    "temp_alerts": [],
+    "temp_alert": false,
+    "construction_priorities": {
+      "73": null,
+      "76": 3,
+      "79": null
+    },
+    "unfinished_critical_construction": 0,
+    "game_tick": 3778,
+    "safe_cell": null,
+    "candidate_count": 0,
+    "unresolvable_indoor_rooms": 0,
+    "temperature_safety_blocked": null
+  },
+  "construction_capable": [
+    {
+      "id": 73,
+      "priority": null,
+      "drafted": false
+    },
+    {
+      "id": 76,
+      "priority": 3,
+      "drafted": false
+    },
+    {
+      "id": 79,
+      "priority": null,
+      "drafted": false
+    }
+  ],
+  "combat_phase": "NO_THREAT",
+  "program_state": "Playing",
+  "heartbeat_healthy": true,
+  "ticks_advancing": true,
+  "baseline_ready_status": "BASELINE_READY"
+}

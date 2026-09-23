@@ -1,0 +1,11 @@
+{
+  "cloud_enabled": true,
+  "credentials_present": true,
+  "openai_base_url": "https://openrouter.ai/api/v1",
+  "grand_requested_model": "openai/gpt-5.6-sol-pro",
+  "commander_requested_model": "~deepseek/deepseek-flash-latest",
+  "ai_mode": "hybrid",
+  "rimworld_launch": false,
+  "gate": "02_cloud",
+  "note": "hierarchy_cloud_preflight is not this gate"
+}

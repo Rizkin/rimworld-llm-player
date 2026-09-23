@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "baseline": "rimplayer_survival_pack_baseline",
+  "reload_tick": 275160,
+  "hostile_after": 0,
+  "hostile_presence_after": false,
+  "combat_phase_after": "NO_THREAT",
+  "population_after": 2,
+  "drafted_after": [],
+  "paused_after": false,
+  "windows_after": [
+    {
+      "window_type": "ImmediateWindow",
+      "force_pause": false
+    },
+    {
+      "window_type": "EditWindow_Log",
+      "force_pause": false
+    },
+    {
+      "window_type": "ImmediateWindow",
+      "force_pause": false
+    },
+    {
+      "window_type": "ImmediateWindow",
+      "force_pause": false
+    }
+  ],
+  "blocking_dialog": false,
+  "baseline_tick": 272944,
+  "baseline_colonist_ids": [
+    65,
+    39615
+  ]
+}

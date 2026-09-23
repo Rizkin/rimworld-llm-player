@@ -1,0 +1,159 @@
+{
+  "ok": true,
+  "result_level": "E2E_PASS",
+  "savedata": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+  "ai_mode": "hybrid",
+  "intervals": {
+    "grand_days": 2,
+    "strategist_days": 1.0,
+    "needle_hours": 6.0,
+    "max_days": 3
+  },
+  "run_id": "b3421732-b0aa-44af-a17b-206b37181f55",
+  "timeline_id": "113ace27-636b-45e9-8c2d-04100c8cfa8c",
+  "cloud_preflight": {
+    "ok": true,
+    "reason": null,
+    "layers": [
+      {
+        "label": "GRAND PREFLIGHT",
+        "requested_model": "openai/gpt-5.6-sol-pro",
+        "resolved_model": "openai/gpt-5.6-sol-pro",
+        "provider": "OpenAI",
+        "latency_ms": 6837.8,
+        "structured_output": "PASS",
+        "ok": true,
+        "reason": null
+      },
+      {
+        "label": "STRATEGIST PREFLIGHT",
+        "requested_model": "~deepseek/deepseek-flash-latest",
+        "resolved_model": "deepseek/deepseek-v4.1-flash",
+        "provider": "Makora",
+        "latency_ms": 907.1,
+        "structured_output": "PASS",
+        "ok": true,
+        "reason": null
+      }
+    ],
+    "models": [
+      "openai/gpt-5.6-sol-pro",
+      "~deepseek/deepseek-flash-latest"
+    ]
+  },
+  "bridge_health": {
+    "ok": true,
+    "route": "/api/extensions/rimplayer-bridge/health",
+    "http_status": 200,
+    "category": "TRANSPORT_SUCCESS",
+    "error_message": null,
+    "body": {
+      "extension": "rimplayer-bridge",
+      "status": "ok"
+    }
+  },
+  "prepared": {
+    "ok": true,
+    "suite": "run_prepare",
+    "start_result": "SUCCESS",
+    "mode": "started",
+    "tile_id": "100781",
+    "world_seed": "backgammon",
+    "population": 3,
+    "game_tick": 177
+  },
+  "metrics": {
+    "ai_mode": "hybrid",
+    "grand_real_provider_success": 1,
+    "commander_real_provider_success": 3,
+    "needle_real_calls": 14,
+    "needle_complete_calls": 14,
+    "needle_runtime": "REAL_LOCAL_AI_16L",
+    "grand_scheduled": 2,
+    "strategist_started": 3,
+    "strategist_completed": 2,
+    "needle_briefs": 3,
+    "needle_event_calls": 3,
+    "shared_boundaries_expected": 1,
+    "shared_boundaries_completed": 1,
+    "pause_calls": 3,
+    "resume_calls": 3,
+    "ticks_resumed": true,
+    "start_tick": 6270,
+    "end_tick": 180455,
+    "incorrect_dialog_resumes": [],
+    "grand_status_label": "ACTIVE",
+    "commander_status": "OK",
+    "missed_grand_boundaries": 1,
+    "missed_strategist_boundaries": 2
+  },
+  "failure_reasons": [],
+  "failure_class": null,
+  "god_mode": false,
+  "devquick": false,
+  "pids": [
+    728
+  ],
+  "duplicate_rimworld": false,
+  "user_profile_path_used": false,
+  "artifact_dir": "artifacts\\qualification\\20260922T203602Z\\20_integrated",
+  "loop": {
+    "elapsed_s": 890.4011840820312,
+    "day": 3,
+    "population": 3,
+    "food_days": 1.0833333333333333,
+    "alerts": {
+      "1 colonists idle": {
+        "kind": "IDLE",
+        "opened": 3,
+        "active_ticks": 50006
+      },
+      "3 colonists idle": {
+        "kind": "IDLE",
+        "opened": 2,
+        "active_ticks": 33402
+      },
+      "Hunter lacks suitable weapon": {
+        "kind": "UNKNOWN_RIMWORLD_ALERT",
+        "opened": 1,
+        "active_ticks": 173207
+      },
+      "Low food": {
+        "kind": "FOOD_LOW",
+        "opened": 1,
+        "active_ticks": 28560
+      },
+      "Low medicine": {
+        "kind": "UNKNOWN_RIMWORLD_ALERT",
+        "opened": 1,
+        "active_ticks": 28560
+      },
+      "Need colonist beds": {
+        "kind": "UNKNOWN_RIMWORLD_ALERT",
+        "opened": 1,
+        "active_ticks": 54445
+      },
+      "Need defenses": {
+        "kind": "UNKNOWN_RIMWORLD_ALERT",
+        "opened": 1,
+        "active_ticks": 58342
+      },
+      "Need meal source": {
+        "kind": "NO_FOOD_SOURCE",
+        "opened": 1,
+        "active_ticks": 58342
+      },
+      "Need recreation variety": {
+        "kind": "UNKNOWN_RIMWORLD_ALERT",
+        "opened": 1,
+        "active_ticks": 173207
+      }
+    },
+    "pause_resume": {
+      "grand_pause": 3,
+      "grand_resume": 3,
+      "strategist_pause_failures": 0,
+      "strategist_resume_failures": 0
+    }
+  }
+}

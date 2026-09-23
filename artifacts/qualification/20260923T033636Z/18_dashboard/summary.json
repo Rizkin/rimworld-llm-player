@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "result_level": "FAIL",
+  "savedata": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+  "ai_mode": "hybrid",
+  "god_mode": false,
+  "devquick": false,
+  "checks": {
+    "dashboard_never_calls_rimapi": true
+  },
+  "failure_reasons": [
+    "RuntimeError: dashboard server failed to start"
+  ],
+  "failure_class": "RuntimeError",
+  "reason": "dashboard server failed to start"
+}

@@ -1,0 +1,95 @@
+{
+  "ok": false,
+  "result_level": "FAIL",
+  "god_mode": false,
+  "incident_spawned": false,
+  "devquick": false,
+  "evidence": {
+    "wave1_draft": false,
+    "stand_down": false,
+    "wave2_redraft": false,
+    "wave_ids": [],
+    "draft_keys_wave1": [],
+    "draft_keys_wave2": [],
+    "keys_disjoint": false,
+    "ownership_released": false,
+    "permanently_drafted": false,
+    "passive_insectoid_engaged": false,
+    "stand_down_reason": "",
+    "ownership_during_draft": false,
+    "eligible_fighters_at_threat_start": [
+      841,
+      844,
+      847
+    ]
+  },
+  "events": [],
+  "prepare": {
+    "ok": true,
+    "mode": "attached",
+    "loaded_save": "attached",
+    "population": 3,
+    "potential_fighters": 3,
+    "eligible_fighters": 3,
+    "game_tick": 12019
+  },
+  "loaded_save": "attached",
+  "food_precondition": {
+    "ok": true,
+    "steps": [
+      "already_eligible"
+    ],
+    "unforbid_posts": 0,
+    "bill_posts": 0,
+    "work_priority_posts": 0,
+    "wait_s": 600.0,
+    "before": {
+      "forbidden_supply_ids": 49,
+      "forbidden_food_stacks": 12,
+      "accessible_food_stacks": 0,
+      "starving_colonists": 0,
+      "lethal_needs_ids": [],
+      "food_band": "CRITICAL"
+    },
+    "eligible_fighters_before": [
+      841,
+      844,
+      847
+    ],
+    "potential_fighters": [
+      841,
+      844,
+      847
+    ],
+    "after": {
+      "forbidden_supply_ids": 49,
+      "forbidden_food_stacks": 12,
+      "accessible_food_stacks": 0,
+      "starving_colonists": 0,
+      "lethal_needs_ids": [],
+      "food_band": "CRITICAL"
+    },
+    "eligible_fighters_after": [
+      841,
+      844,
+      847
+    ]
+  },
+  "reason": "stale_pid",
+  "failure_class": "STALE_PID",
+  "hostiles_seen": false,
+  "insectoids_seen": 0,
+  "saw_insectoids_only": false,
+  "final_phase": "NO_THREAT",
+  "final_wave": 0,
+  "stand_downs": 0,
+  "ownership": {
+    "43879": "medical",
+    "43868": "medical",
+    "43882": "medical"
+  },
+  "population": 3,
+  "save_name": "rimplayer_qualify_combat",
+  "phase_after_stand_down": null,
+  "still_drafted_pawn_ids": []
+}

@@ -1,0 +1,370 @@
+{
+  "coarse_colony_phase": "early",
+  "current_phase": "STABILIZATION",
+  "degraded": false,
+  "dependency_edges": [],
+  "districts": [
+    {
+      "candidate_id": "base_000",
+      "district_id": "dist.housing.primary",
+      "kind": "HOUSING",
+      "label": "Primary housing",
+      "provenance": "DERIVED",
+      "reasons": [
+        "Bound to top BaseSiteCandidate",
+        "buildable_cells=62017",
+        "fertile_fraction=0.84"
+      ],
+      "risks": []
+    },
+    {
+      "candidate_id": "base_000",
+      "district_id": "dist.production.primary",
+      "kind": "PRODUCTION",
+      "label": "Primary production",
+      "provenance": "DERIVED",
+      "reasons": [
+        "Co-locate crafting near housing candidate"
+      ],
+      "risks": []
+    },
+    {
+      "candidate_id": "base_000",
+      "district_id": "dist.storage.primary",
+      "kind": "STORAGE",
+      "label": "Primary storage",
+      "provenance": "DERIVED",
+      "reasons": [
+        "Stockpile near production/housing"
+      ],
+      "risks": []
+    },
+    {
+      "candidate_id": "base_000",
+      "district_id": "dist.farming.primary",
+      "kind": "FARMING",
+      "label": "Farming district",
+      "provenance": "DERIVED",
+      "reasons": [
+        "Highest fertility_score among candidates (0.8383)"
+      ],
+      "risks": []
+    },
+    {
+      "candidate_id": "base_000",
+      "district_id": "dist.defense.primary",
+      "kind": "DEFENSE",
+      "label": "Defense district",
+      "provenance": "DERIVED",
+      "reasons": [
+        "defense_score=0.6"
+      ],
+      "risks": [
+        "No forced killbox \u2014 geometry advisory only"
+      ]
+    }
+  ],
+  "labor_budget": {
+    "builder_candidates": {
+      "provenance": "DERIVED",
+      "source_path": "derived.builder_candidates",
+      "value": 2
+    },
+    "labor_pressure": "LOW",
+    "living_colonists": {
+      "provenance": "DERIVED",
+      "source_path": "derived.living_colonists",
+      "value": 3
+    },
+    "notes": [
+      "Builder coverage adequate for advisory concurrency"
+    ]
+  },
+  "material_budget": {
+    "component_amount": {
+      "provenance": "UNKNOWN",
+      "source_path": "resources.components",
+      "value": null
+    },
+    "component_band": "SCARCE",
+    "notes": [
+      "Recipe/build costs not invented \u2014 KB/item recipes probe required for exact budgets."
+    ],
+    "recipe_costs_status": "UNKNOWN",
+    "steel_amount": {
+      "provenance": "UNKNOWN",
+      "source_path": "resources.steel",
+      "value": null
+    },
+    "steel_band": "ADEQUATE",
+    "wood_amount": {
+      "provenance": "UNKNOWN",
+      "source_path": "resources.wood",
+      "value": null
+    },
+    "wood_band": "ADEQUATE"
+  },
+  "notes": [
+    "day<5 \u2192 STABILIZATION"
+  ],
+  "observation_tick": 233000,
+  "phase_provenance": "DERIVED",
+  "planner_view_note": "Planners receive project_id / district_id / candidate_id only \u2014 never invent cells.",
+  "portfolio": {
+    "component_constraint": "Components SCARCE",
+    "concurrency_note": "Concurrency is advisory only \u2014 ActionExecutor owns blueprint placement rate.",
+    "deferred": [
+      "proj.research.bench",
+      "proj.storage.freezer",
+      "proj.production.fabrication",
+      "proj.luxury.recreation_room",
+      "proj.luxury.throne_room",
+      "proj.luxury.hospitality_suite"
+    ],
+    "labor_constraint": null,
+    "later": [
+      "proj.defense.chokepoint_prep",
+      "proj.luxury.sculpture_garden",
+      "proj.luxury.grand_dining"
+    ],
+    "material_constraint": null,
+    "must": [],
+    "next": [],
+    "provenance": "DERIVED",
+    "wealth_constraint": null
+  },
+  "projects": [
+    {
+      "blocker_reasons": [],
+      "bucket": "LATER",
+      "candidate_id": "base_000",
+      "depends_on": [],
+      "district_id": "dist.defense.primary",
+      "impossible_reasons": [],
+      "label": "Prepare defensive geometry at chokepoint/candidate",
+      "labor_notes": [],
+      "material_notes": [
+        "No forced killbox; walls/barricades optional doctrine"
+      ],
+      "observed_unfinished_count": 0,
+      "phase": "GROWTH",
+      "prerequisite_ok": true,
+      "project_id": "proj.defense.chokepoint_prep",
+      "provenance": "DERIVED",
+      "reason_codes": [
+        "DEFENSE_GEOMETRY"
+      ],
+      "status": "PLANNED"
+    },
+    {
+      "blocker_reasons": [
+        "RESEARCH_PREREQ_RANKING_DEFERRED"
+      ],
+      "bucket": "DEFERRED",
+      "candidate_id": "base_000",
+      "depends_on": [],
+      "district_id": null,
+      "impossible_reasons": [],
+      "label": "Research infrastructure",
+      "labor_notes": [],
+      "material_notes": [],
+      "observed_unfinished_count": 0,
+      "phase": "SPECIALIZATION",
+      "prerequisite_ok": true,
+      "project_id": "proj.research.bench",
+      "provenance": "DERIVED",
+      "reason_codes": [
+        "RESEARCH"
+      ],
+      "status": "DEFERRED"
+    },
+    {
+      "blocker_reasons": [
+        "POWER_PREREQ"
+      ],
+      "bucket": "DEFERRED",
+      "candidate_id": "base_000",
+      "depends_on": [
+        "proj.power.generation"
+      ],
+      "district_id": "dist.storage.primary",
+      "impossible_reasons": [
+        "NO_POWER_FOR_FREEZER"
+      ],
+      "label": "Cold storage / freezer",
+      "labor_notes": [],
+      "material_notes": [
+        "Blocked until power margin positive \u2014 no invented recipe"
+      ],
+      "observed_unfinished_count": 0,
+      "phase": "GROWTH",
+      "prerequisite_ok": false,
+      "project_id": "proj.storage.freezer",
+      "provenance": "DERIVED",
+      "reason_codes": [
+        "FREEZER",
+        "POWER_PREREQ"
+      ],
+      "status": "IMPOSSIBLE"
+    },
+    {
+      "blocker_reasons": [
+        "RESEARCH_PREREQ_FABRICATION"
+      ],
+      "bucket": "DEFERRED",
+      "candidate_id": "base_000",
+      "depends_on": [],
+      "district_id": null,
+      "impossible_reasons": [
+        "RESEARCH_PREREQ_FABRICATION"
+      ],
+      "label": "Fabrication bench",
+      "labor_notes": [],
+      "material_notes": [
+        "Exact component cost UNKNOWN until recipe exposed"
+      ],
+      "observed_unfinished_count": 0,
+      "phase": "SPECIALIZATION",
+      "prerequisite_ok": false,
+      "project_id": "proj.production.fabrication",
+      "provenance": "DERIVED",
+      "reason_codes": [
+        "FABRICATION",
+        "RESEARCH",
+        "component"
+      ],
+      "status": "IMPOSSIBLE"
+    },
+    {
+      "blocker_reasons": [],
+      "bucket": "LATER",
+      "candidate_id": "base_000",
+      "depends_on": [],
+      "district_id": null,
+      "impossible_reasons": [],
+      "label": "Sculpture garden",
+      "labor_notes": [],
+      "material_notes": [
+        "Nonessential \u2014 defer under component/labor crisis"
+      ],
+      "observed_unfinished_count": 0,
+      "phase": "SPECIALIZATION",
+      "prerequisite_ok": true,
+      "project_id": "proj.luxury.sculpture_garden",
+      "provenance": "DERIVED",
+      "reason_codes": [
+        "LUXURY",
+        "NONESSENTIAL",
+        "component"
+      ],
+      "status": "PLANNED"
+    },
+    {
+      "blocker_reasons": [],
+      "bucket": "LATER",
+      "candidate_id": "base_000",
+      "depends_on": [],
+      "district_id": null,
+      "impossible_reasons": [],
+      "label": "Grand dining room",
+      "labor_notes": [],
+      "material_notes": [
+        "Nonessential \u2014 defer under component/labor crisis"
+      ],
+      "observed_unfinished_count": 0,
+      "phase": "SPECIALIZATION",
+      "prerequisite_ok": true,
+      "project_id": "proj.luxury.grand_dining",
+      "provenance": "DERIVED",
+      "reason_codes": [
+        "LUXURY",
+        "NONESSENTIAL",
+        "component"
+      ],
+      "status": "PLANNED"
+    },
+    {
+      "blocker_reasons": [
+        "PORTFOLIO_CONCURRENCY"
+      ],
+      "bucket": "DEFERRED",
+      "candidate_id": "base_000",
+      "depends_on": [],
+      "district_id": null,
+      "impossible_reasons": [],
+      "label": "Recreation room",
+      "labor_notes": [],
+      "material_notes": [
+        "Nonessential \u2014 defer under component/labor crisis"
+      ],
+      "observed_unfinished_count": 0,
+      "phase": "SPECIALIZATION",
+      "prerequisite_ok": true,
+      "project_id": "proj.luxury.recreation_room",
+      "provenance": "DERIVED",
+      "reason_codes": [
+        "LUXURY",
+        "NONESSENTIAL",
+        "component"
+      ],
+      "status": "DEFERRED"
+    },
+    {
+      "blocker_reasons": [
+        "PORTFOLIO_CONCURRENCY"
+      ],
+      "bucket": "DEFERRED",
+      "candidate_id": "base_000",
+      "depends_on": [],
+      "district_id": null,
+      "impossible_reasons": [],
+      "label": "Throne room",
+      "labor_notes": [],
+      "material_notes": [
+        "Nonessential \u2014 defer under component/labor crisis"
+      ],
+      "observed_unfinished_count": 0,
+      "phase": "SPECIALIZATION",
+      "prerequisite_ok": true,
+      "project_id": "proj.luxury.throne_room",
+      "provenance": "DERIVED",
+      "reason_codes": [
+        "LUXURY",
+        "NONESSENTIAL",
+        "component"
+      ],
+      "status": "DEFERRED"
+    },
+    {
+      "blocker_reasons": [
+        "PORTFOLIO_CONCURRENCY"
+      ],
+      "bucket": "DEFERRED",
+      "candidate_id": "base_000",
+      "depends_on": [],
+      "district_id": null,
+      "impossible_reasons": [],
+      "label": "Hospitality suite",
+      "labor_notes": [],
+      "material_notes": [
+        "Nonessential \u2014 defer under component/labor crisis"
+      ],
+      "observed_unfinished_count": 0,
+      "phase": "SPECIALIZATION",
+      "prerequisite_ok": true,
+      "project_id": "proj.luxury.hospitality_suite",
+      "provenance": "DERIVED",
+      "reason_codes": [
+        "LUXURY",
+        "NONESSENTIAL",
+        "component"
+      ],
+      "status": "DEFERRED"
+    }
+  ],
+  "unfinished_observed": {
+    "provenance": "DERIVED",
+    "source_path": "derived.unfinished_critical_construction",
+    "value": 0
+  }
+}

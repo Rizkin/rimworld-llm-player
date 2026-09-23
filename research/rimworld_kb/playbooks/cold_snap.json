@@ -1,0 +1,68 @@
+{
+  "id": "PLAYBOOK-COLD_SNAP-0001",
+  "name": "Cold Snap",
+  "trigger_conditions": [
+    "Cold snap or lethal cold exposure risk"
+  ],
+  "severity_levels": [
+    {
+      "level": "HIGH"
+    }
+  ],
+  "immediate_objectives": [
+    "Heaters/campfires; parkas; restrict outdoors"
+  ],
+  "priority_order": [
+    "Hypothermia prevention",
+    "Crop frost if unexpected"
+  ],
+  "valid_responses": [
+    "Force indoor work",
+    "Harvest vulnerable crops if dying"
+  ],
+  "conditional_branches": [
+    {
+      "if": "Powered heaters down",
+      "then": "Campfires in safe stone rooms",
+      "else": "Electric heaters"
+    }
+  ],
+  "do_not_do": [
+    "Leave prisoners/animals without heat"
+  ],
+  "failure_signals": [
+    "Hypothermia deaths; crop wipe"
+  ],
+  "exit_conditions": [
+    "Temps safe for pawns"
+  ],
+  "followup_actions": [
+    "Clothing stockpile; redundant heat"
+  ],
+  "grand_implications": [],
+  "commander_implications": [],
+  "needle_implications": [],
+  "reflex_implications": [],
+  "layer": [
+    "NEEDLE",
+    "REFLEX"
+  ],
+  "ai_importance": "HIGH",
+  "versions": [
+    "1.5"
+  ],
+  "dlc_required": [],
+  "source_ids": [
+    "SRC-000053",
+    "SRC-000154",
+    "SRC-000138"
+  ],
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/Events_Guide",
+    "https://www.rimworldwiki.com/wiki/Toxic_fallout",
+    "https://www.rimworldwiki.com/wiki/Solar_flare"
+  ],
+  "confidence": 0.74,
+  "threshold_source_supported": false,
+  "evidence_type": "COMMON_STRATEGY"
+}

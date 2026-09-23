@@ -1,0 +1,88 @@
+{
+  "id": "PLAYBOOK-RAID-0001",
+  "name": "Raid Response",
+  "trigger_conditions": [
+    "Hostile raid arrived or imminent"
+  ],
+  "severity_levels": [
+    {
+      "level": "HIGH"
+    },
+    {
+      "level": "CRITICAL",
+      "if": "Points exceed defensive readiness"
+    }
+  ],
+  "immediate_objectives": [
+    "Draft fighters",
+    "Position behind cover",
+    "Animals/turrets as planned"
+  ],
+  "priority_order": [
+    "Hold chokepoint",
+    "Protect colonists not gear",
+    "EMP for mechanoids"
+  ],
+  "valid_responses": [
+    "Killbox funnel if prepared",
+    "Kiting in open",
+    "Retreat to inner keep"
+  ],
+  "conditional_branches": [
+    {
+      "if": "Sapper/breacher AI",
+      "then": "Reposition to threatened wall; do not wait at unused funnel",
+      "else": "Hold primary choke"
+    },
+    {
+      "if": "Drop pods inside",
+      "then": "Interior melee/ranged response; extinguish fires",
+      "else": "Perimeter plan"
+    },
+    {
+      "if": "Mechanoids",
+      "then": "EMP stun windows; prioritize lancers/centipedes",
+      "else": "Standard focus fire"
+    }
+  ],
+  "do_not_do": [
+    "Scatter unequipped pawns",
+    "Chase routing enemies into fog without medic"
+  ],
+  "failure_signals": [
+    "Downed majority; base breach fire"
+  ],
+  "exit_conditions": [
+    "Map clear of hostiles or threat fled"
+  ],
+  "followup_actions": [
+    "Enter post-raid recovery"
+  ],
+  "grand_implications": [],
+  "commander_implications": [],
+  "needle_implications": [],
+  "reflex_implications": [],
+  "layer": [
+    "REFLEX",
+    "NEEDLE",
+    "COMMANDER"
+  ],
+  "ai_importance": "CRITICAL",
+  "versions": [
+    "1.5"
+  ],
+  "dlc_required": [],
+  "source_ids": [
+    "SRC-000040",
+    "SRC-000121",
+    "SRC-000170"
+  ],
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/Defense_tactics",
+    "https://www.rimworldwiki.com/wiki/Raid_points",
+    "https://www.rimworldwiki.com/wiki/Wealth"
+  ],
+  "confidence": 0.8,
+  "threshold_source_supported": false,
+  "evidence_type": "COMMON_STRATEGY"
+}

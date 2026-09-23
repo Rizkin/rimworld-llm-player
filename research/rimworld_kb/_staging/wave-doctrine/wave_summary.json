@@ -1,0 +1,66 @@
+{
+  "wave": "wave-doctrine",
+  "counts": {
+    "strategies": 21,
+    "strategy_catalog_rows": 22,
+    "playbooks": 21,
+    "failures": 139,
+    "doctrines": 48,
+    "relations": 25,
+    "sources": 22
+  },
+  "files_strategy": [
+    "strategy_library.jsonl",
+    "early_game.jsonl",
+    "mid_game.jsonl",
+    "late_game.jsonl",
+    "food.jsonl",
+    "economy.jsonl",
+    "base_design.jsonl",
+    "trade.jsonl",
+    "caravans.jsonl",
+    "recruitment.jsonl"
+  ],
+  "files_playbooks": [
+    "crashlanded_day0.json",
+    "crashlanded_days1_3.json",
+    "crashlanded_week1.json",
+    "crashlanded_weeks1_2.json",
+    "low_food.json",
+    "starvation.json",
+    "medical_crisis.json",
+    "raid.json",
+    "post_raid_recovery.json",
+    "fire.json",
+    "power_failure.json",
+    "heat_wave.json",
+    "cold_snap.json",
+    "toxic_fallout.json",
+    "mental_break_risk.json",
+    "infection.json",
+    "winter_preparation.json",
+    "component_shortage.json",
+    "wealth_spike.json",
+    "recruitment_opportunity.json",
+    "caravan_preparation.json"
+  ],
+  "files_failures": [
+    "failure_modes.jsonl",
+    "colony_killers.jsonl",
+    "warning_signs.jsonl",
+    "prevention_patterns.jsonl"
+  ],
+  "files_doctrines": [
+    "grand_strategy_doctrines.jsonl",
+    "commander_playbooks.jsonl",
+    "reflex_rules.jsonl",
+    "needle_decision_cards.jsonl"
+  ],
+  "files_relations": [
+    "synergies.jsonl",
+    "conflicts.jsonl",
+    "prerequisites.jsonl",
+    "counters.jsonl",
+    "transitions.jsonl"
+  ]
+}

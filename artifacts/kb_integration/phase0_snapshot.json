@@ -1,0 +1,42 @@
+{
+  "phase": "0",
+  "recorded_at": "2026-09-23",
+  "corpus_root": "research/rimworld_kb",
+  "kb_version": "1.0.1-extract-integration",
+  "target_rimworld_version": "1.5.4063",
+  "counts": {
+    "mechanics": 151,
+    "entities": 180,
+    "strategies": 106,
+    "playbooks": 62,
+    "failure_modes": 139,
+    "doctrines": 17,
+    "retrieval_cards": 303,
+    "biomes": 8,
+    "storytellers": 4,
+    "sources": 190
+  },
+  "canaries": {
+    "SRC-000183": true,
+    "SRC-000190": true,
+    "MECH-FOOD-0008": true,
+    "STRAT-FOOD-0004": true,
+    "CARD-0301": true,
+    "CARD-0302": true,
+    "CARD-0303": true
+  },
+  "sha256": {
+    "master_index.json": "cd1393740acb52232c3f91af380cfaae79ce224e61277f459f6c65b5ac8ef865",
+    "retrieval_cards.jsonl": "672f89a2fe4bd3d8d42d9d5a60264851a8af0c49f6b57793fff84a8e69811d35",
+    "topic_index.json": "472cb4390a4246d1d4c98785a7a8e947beb62c61eb713c28a361d265504ce235",
+    "keyword_index.json": "0e092b72f35249c73c2a57e01c77ac08b4007833e5bf9dda648a57b6f841e465",
+    "entity_index.json": "9fe2a3c5ab429bf29326b83b3554669bd58c7a17a13485b7ab94e8f64f37607f",
+    "strategy_index.json": "504aa492cf4c5e67e6e3b26c93de85a47b58406cb22ef6ec5a09fdf43bf92207",
+    "source_index.json": "562688ca6b679abcc12b44536ad01ae7433472bbb4b71c32cdf40d91addecd7b"
+  },
+  "notes": [
+    "All corpus cards/records use versions=[\"1.5\"]; zero 1.6 or MODDED_ONLY entries — exclusion paths covered by tests/knowledge/fixtures/mini_kb.",
+    "Cards use dlc_required:[\"Core\"] for no-DLC; records use [].",
+    "YAML StrategyCard library migrated to rimplayer.knowledge.library with package re-exports."
+  ]
+}

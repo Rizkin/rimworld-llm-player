@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "run_id": "fe714509-a0b8-49d5-a698-2ca0df8081c7",
+  "game_tick": 283836,
+  "badge": "LIVE",
+  "active_preset": "Moderate",
+  "cadence": {
+    "grand_strategy_days": 4.0,
+    "strategic_epoch_days": 1.0,
+    "needle_interval_hours": 6.0
+  }
+}

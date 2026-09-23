@@ -1,0 +1,146 @@
+{
+  "restarted": false,
+  "attached": true,
+  "d001_hash_match": true,
+  "d005_test_health": {
+    "ok": true,
+    "http_status": 200,
+    "error": null,
+    "capabilities": [
+      "clear-raid",
+      "injure",
+      "fire",
+      "extinguish-fire",
+      "list-fires",
+      "food-deplete",
+      "clear-manhunters",
+      "set-temperature",
+      "clear-temperature",
+      "create-power-fixture",
+      "destroy-power-fixture"
+    ],
+    "capability": "clear-raid,injure,fire,extinguish-fire,list-fires,food-deplete,clear-manhunters,set-temperature,clear-temperature,create-power-fixture,destroy-power-fixture",
+    "has_create": true,
+    "has_destroy": true
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "create_ok": true,
+      "create_http": 200,
+      "create_error": null,
+      "consumer_powered": true,
+      "source_building_id": 53292,
+      "consumer_building_id": 53293,
+      "observed_source": true,
+      "observed_consumer": true,
+      "power_info_ok": true,
+      "power_info": {
+        "produce_power_buildings": [
+          53292
+        ],
+        "consume_power_buildings": [
+          53292,
+          53293
+        ],
+        "store_power_buildings": [],
+        "current_power": 1000,
+        "total_possible_power": 1000,
+        "currently_stored_power": 0,
+        "total_power_storage": 0,
+        "total_consumption": 30,
+        "consumption_power_on": 30
+      },
+      "destroy_ok": true,
+      "destroy_http": 200,
+      "destroy_error": null,
+      "orphan_source": false,
+      "orphan_consumer": false,
+      "create_body": {
+        "map_id": 0,
+        "source_building_id": 53292,
+        "source_def_name": "VanometricPowerCell",
+        "source_power_on": true,
+        "consumer_building_id": 53293,
+        "consumer_def_name": "StandingLamp",
+        "consumer_powered": true,
+        "consumer_power_on": true,
+        "source_x": 55,
+        "source_z": 80,
+        "consumer_x": 56,
+        "consumer_z": 80,
+        "extension": "rimplayer-test",
+        "capability": "create-power-fixture"
+      }
+    },
+    {
+      "cycle": 2,
+      "create_ok": true,
+      "create_http": 200,
+      "create_error": null,
+      "consumer_powered": true,
+      "source_building_id": 53296,
+      "consumer_building_id": 53297,
+      "observed_source": true,
+      "observed_consumer": true,
+      "power_info_ok": true,
+      "power_info": {
+        "produce_power_buildings": [
+          53296
+        ],
+        "consume_power_buildings": [
+          53296,
+          53297
+        ],
+        "store_power_buildings": [],
+        "current_power": 1000,
+        "total_possible_power": 1000,
+        "currently_stored_power": 0,
+        "total_power_storage": 0,
+        "total_consumption": 30,
+        "consumption_power_on": 30
+      },
+      "destroy_ok": true,
+      "destroy_http": 200,
+      "destroy_error": null,
+      "orphan_source": false,
+      "orphan_consumer": false,
+      "create_body": {
+        "map_id": 0,
+        "source_building_id": 53296,
+        "source_def_name": "VanometricPowerCell",
+        "source_power_on": true,
+        "consumer_building_id": 53297,
+        "consumer_def_name": "StandingLamp",
+        "consumer_powered": true,
+        "consumer_power_on": true,
+        "source_x": 55,
+        "source_z": 80,
+        "consumer_x": 56,
+        "consumer_z": 80,
+        "extension": "rimplayer-test",
+        "capability": "create-power-fixture"
+      }
+    }
+  ],
+  "ok": true,
+  "bridge_inspect": {
+    "bridge_present": true,
+    "repo_present": true,
+    "deploy": {
+      "ok": true,
+      "sha256": "f8eab20ffbe4bdd9fe46638cbc1d49ae37cca9a343ce43917a0aba0d29cb893f",
+      "copied": false,
+      "skipped_identical": true
+    }
+  },
+  "pid": 53476,
+  "colony": {
+    "ok": true,
+    "suite": "run_prepare",
+    "mode": "attached",
+    "tile_id": null,
+    "population": 2,
+    "game_tick": 267388
+  }
+}

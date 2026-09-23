@@ -1,0 +1,124 @@
+{
+  "biome_key": "boreal_forest",
+  "name": "Boreal forest",
+  "versions": [
+    "1.5"
+  ],
+  "dlc_required": [],
+  "status": "RESEARCHED",
+  "confidence": 0.88,
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/Biomes",
+    "https://www.rimworldwiki.com/wiki/Boreal_forest"
+  ],
+  "facts": {
+    "summary": "Coniferous forest with harsh winters, warm summers, diverse animals, wild healroot, seasonal growing.",
+    "temperature": {
+      "average_range_c": "10 to -10",
+      "variation_summer_winter_c": "25 summer to -35 winter",
+      "table_allowed_range_c": "-10 to 100",
+      "threshold_source_supported": true
+    },
+    "growing_season": {
+      "wiki_range": "30/60 days to 10/60 days"
+    },
+    "soil_and_terrain": {
+      "movement_difficulty": 1,
+      "forageability": 0.75,
+      "animal_density": 2.8,
+      "plant_density": 0.4,
+      "wild_plant_regrow_days": 25,
+      "notes": "Winter often raises movement difficulty to 3."
+    },
+    "food": {
+      "grazable": "Only during growing season",
+      "grazing_score": 5.4
+    },
+    "animals": {
+      "notable_fauna": [
+        "Caribou",
+        "Elk",
+        "Muffalo",
+        "Arctic wolf",
+        "Grizzly bear",
+        "Timber wolf",
+        "Yak",
+        "Deer"
+      ]
+    },
+    "diseases": {
+      "disease_mtb_days": 60,
+      "disease_frequency_per_year_alt_wording": "1.0 per year",
+      "commonality": {
+        "Flu": 100,
+        "Plague": 100,
+        "Gut worms": 50,
+        "Muscle parasites": 50,
+        "Fibrous mechanites": 30,
+        "Sensory mechanites": 30,
+        "Animal flu": 100,
+        "Animal plague": 100,
+        "Organ decay": 10
+      },
+      "threshold_source_supported": true,
+      "notes": "Per-disease commonality filled from biome wiki extract 2026-09-23."
+    },
+    "materials": {
+      "wood": "Good pine/birch/poplar access (wood foraging 0.87).",
+      "herbal_medicine": "Wild healroot present (0.06 score)."
+    },
+    "power": {
+      "fact_notes": "Wood available early; winter reduces solar effectiveness seasonally (general climate, not unique formula on page)."
+    },
+    "clothing_environment": {
+      "fact_notes": "Cold winters require substantial warm clothing and heated interiors."
+    }
+  },
+  "strategies": {
+    "evidence_type": "COMMON_STRATEGY",
+    "research_priorities": [
+      "Food preservation and greenhouse/hydroponics planning before short growing season ends.",
+      "Parka/wool production."
+    ],
+    "clothing": [
+      "Parkas, tuques, and animal leather/wool prioritized before deep winter."
+    ],
+    "power": [
+      "Battery buffer for winter nights; wood heaters early."
+    ],
+    "adaptations": [
+      "Stockpile food before winter; heated grow rooms if season short."
+    ],
+    "common_failures": [
+      "Late-autumn food shortfall.",
+      "Colonists outdoors without parkas."
+    ]
+  },
+  "dlc_interactions": [
+    {
+      "dlc": "Biotech",
+      "dependence": "OPTIONAL_INTERACTION",
+      "notes": "Cold-adapted genes/xenotypes help; children outdoor learning risky in winter."
+    },
+    {
+      "dlc": "Ideology",
+      "dependence": "OPTIONAL_INTERACTION",
+      "notes": "Tree connection compatible with forests."
+    },
+    {
+      "dlc": "Royalty",
+      "dependence": "NO_DEPENDENCY",
+      "notes": null
+    },
+    {
+      "dlc": "Anomaly",
+      "dependence": "NO_DEPENDENCY",
+      "notes": null
+    }
+  ],
+  "gaps": [],
+  "source_ids": [
+    "SRC-000015",
+    "SRC-000019"
+  ]
+}

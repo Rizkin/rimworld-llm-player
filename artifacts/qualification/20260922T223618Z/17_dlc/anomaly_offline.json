@@ -1,0 +1,108 @@
+{
+  "dlc": "anomaly",
+  "ok": true,
+  "level": "OFFLINE_PASS",
+  "checks": {
+    "observation_parses": {
+      "ok": true,
+      "detail": {
+        "pawn_keys": [
+          "id",
+          "name",
+          "skills",
+          "traits"
+        ],
+        "ok_parse": true
+      }
+    },
+    "grand_dossier_accepts": {
+      "ok": true,
+      "detail": {
+        "section_enabled": true,
+        "section_summary": "Anomaly or insect entities observed: 2",
+        "baseline_doctrine": "DLC",
+        "wire_ok": true
+      }
+    },
+    "commander_doctrine_accepts": {
+      "ok": true,
+      "detail": {
+        "problems": [],
+        "dlc_doctrine": "Anomaly"
+      }
+    },
+    "needle_domain_builds": {
+      "ok": true,
+      "detail": {
+        "domain": "ANOMALY",
+        "context_chars": 261,
+        "retrieval_names": [
+          "hold_current_plan",
+          "assign_backup_role",
+          "increase_cleaning",
+          "increase_hauling",
+          "protect_critical_specialist",
+          "rebalance_work",
+          "mark_objective_blocked",
+          "request_strategic_review"
+        ],
+        "stripped_unrouted_ok": true
+      }
+    },
+    "semantic_tools_validate": {
+      "ok": true,
+      "detail": {
+        "tools": [
+          {
+            "tool": "increase_containment",
+            "ok": true,
+            "intents": 0,
+            "issues": []
+          },
+          {
+            "tool": "reduce_anomaly_risk",
+            "ok": true,
+            "intents": 0,
+            "issues": []
+          },
+          {
+            "tool": "advance_anomaly_research",
+            "ok": true,
+            "intents": 0,
+            "issues": []
+          },
+          {
+            "tool": "prepare_anomaly_response",
+            "ok": true,
+            "intents": 0,
+            "issues": []
+          }
+        ]
+      }
+    },
+    "dashboard_renders": {
+      "ok": true,
+      "detail": {
+        "flag": "plan_anomaly",
+        "presets_have_flag": true,
+        "api_status": 200,
+        "api_flag": true,
+        "dossier_section": {
+          "enabled": true,
+          "summary": "Anomaly or insect entities observed: 2"
+        }
+      }
+    },
+    "unknown_alerts_no_crash": {
+      "ok": true,
+      "detail": {
+        "classified": [
+          "UNKNOWN_RIMWORLD_ALERT",
+          "UNKNOWN_RIMWORLD_ALERT"
+        ],
+        "unknown_count": 1,
+        "active": 1
+      }
+    }
+  }
+}

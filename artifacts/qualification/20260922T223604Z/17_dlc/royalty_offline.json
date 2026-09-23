@@ -1,0 +1,104 @@
+{
+  "dlc": "royalty",
+  "ok": true,
+  "level": "OFFLINE_PASS",
+  "checks": {
+    "observation_parses": {
+      "ok": true,
+      "detail": {
+        "pawn_keys": [
+          "id",
+          "name",
+          "royalty",
+          "skills",
+          "title",
+          "traits"
+        ],
+        "ok_parse": true
+      }
+    },
+    "grand_dossier_accepts": {
+      "ok": true,
+      "detail": {
+        "section_enabled": true,
+        "section_summary": "Royalty planning is enabled",
+        "baseline_doctrine": "DLC",
+        "wire_ok": true
+      }
+    },
+    "commander_doctrine_accepts": {
+      "ok": true,
+      "detail": {
+        "problems": [],
+        "dlc_doctrine": "Royalty"
+      }
+    },
+    "needle_domain_builds": {
+      "ok": true,
+      "detail": {
+        "domain": "ROYALTY",
+        "context_chars": 261,
+        "retrieval_names": [
+          "hold_current_plan",
+          "assign_backup_role",
+          "increase_cleaning",
+          "increase_hauling",
+          "protect_critical_specialist",
+          "rebalance_work",
+          "mark_objective_blocked",
+          "request_strategic_review"
+        ],
+        "stripped_unrouted_ok": true
+      }
+    },
+    "semantic_tools_validate": {
+      "ok": true,
+      "detail": {
+        "tools": [
+          {
+            "tool": "advance_royalty_goal",
+            "ok": true,
+            "intents": 0,
+            "issues": []
+          },
+          {
+            "tool": "prepare_royal_requirements",
+            "ok": true,
+            "intents": 0,
+            "issues": []
+          },
+          {
+            "tool": "prioritize_psycast_development",
+            "ok": true,
+            "intents": 0,
+            "issues": []
+          }
+        ]
+      }
+    },
+    "dashboard_renders": {
+      "ok": true,
+      "detail": {
+        "flag": "plan_royalty",
+        "presets_have_flag": true,
+        "api_status": 200,
+        "api_flag": true,
+        "dossier_section": {
+          "enabled": true,
+          "summary": "Royalty planning is enabled"
+        }
+      }
+    },
+    "unknown_alerts_no_crash": {
+      "ok": true,
+      "detail": {
+        "classified": [
+          "UNKNOWN_RIMWORLD_ALERT",
+          "UNKNOWN_RIMWORLD_ALERT"
+        ],
+        "unknown_count": 1,
+        "active": 1
+      }
+    }
+  }
+}

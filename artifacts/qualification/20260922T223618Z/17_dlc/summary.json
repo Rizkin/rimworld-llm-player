@@ -1,0 +1,450 @@
+{
+  "ok": true,
+  "run_id": "20260922T223618Z",
+  "result_level": "OFFLINE_PASS",
+  "failure_class": null,
+  "failure_reasons": [],
+  "offline_ok": true,
+  "live_ok": false,
+  "dlcs": {
+    "royalty": {
+      "dlc": "royalty",
+      "ok": true,
+      "level": "OFFLINE_PASS",
+      "checks": {
+        "observation_parses": {
+          "ok": true,
+          "detail": {
+            "pawn_keys": [
+              "id",
+              "name",
+              "royalty",
+              "skills",
+              "title",
+              "traits"
+            ],
+            "ok_parse": true
+          }
+        },
+        "grand_dossier_accepts": {
+          "ok": true,
+          "detail": {
+            "section_enabled": true,
+            "section_summary": "Royalty planning is enabled",
+            "baseline_doctrine": "DLC",
+            "wire_ok": true
+          }
+        },
+        "commander_doctrine_accepts": {
+          "ok": true,
+          "detail": {
+            "problems": [],
+            "dlc_doctrine": "Royalty"
+          }
+        },
+        "needle_domain_builds": {
+          "ok": true,
+          "detail": {
+            "domain": "ROYALTY",
+            "context_chars": 261,
+            "retrieval_names": [
+              "hold_current_plan",
+              "assign_backup_role",
+              "increase_cleaning",
+              "increase_hauling",
+              "protect_critical_specialist",
+              "rebalance_work",
+              "mark_objective_blocked",
+              "request_strategic_review"
+            ],
+            "stripped_unrouted_ok": true
+          }
+        },
+        "semantic_tools_validate": {
+          "ok": true,
+          "detail": {
+            "tools": [
+              {
+                "tool": "advance_royalty_goal",
+                "ok": true,
+                "intents": 0,
+                "issues": []
+              },
+              {
+                "tool": "prepare_royal_requirements",
+                "ok": true,
+                "intents": 0,
+                "issues": []
+              },
+              {
+                "tool": "prioritize_psycast_development",
+                "ok": true,
+                "intents": 0,
+                "issues": []
+              }
+            ]
+          }
+        },
+        "dashboard_renders": {
+          "ok": true,
+          "detail": {
+            "flag": "plan_royalty",
+            "presets_have_flag": true,
+            "api_status": 200,
+            "api_flag": true,
+            "dossier_section": {
+              "enabled": true,
+              "summary": "Royalty planning is enabled"
+            }
+          }
+        },
+        "unknown_alerts_no_crash": {
+          "ok": true,
+          "detail": {
+            "classified": [
+              "UNKNOWN_RIMWORLD_ALERT",
+              "UNKNOWN_RIMWORLD_ALERT"
+            ],
+            "unknown_count": 1,
+            "active": 1
+          }
+        }
+      },
+      "live_observed": false,
+      "live_signals": []
+    },
+    "ideology": {
+      "dlc": "ideology",
+      "ok": true,
+      "level": "OFFLINE_PASS",
+      "checks": {
+        "observation_parses": {
+          "ok": true,
+          "detail": {
+            "pawn_keys": [
+              "id",
+              "ideo_role",
+              "ideology_role",
+              "name",
+              "skills",
+              "traits"
+            ],
+            "ok_parse": true
+          }
+        },
+        "grand_dossier_accepts": {
+          "ok": true,
+          "detail": {
+            "section_enabled": true,
+            "section_summary": "Ideology planning is enabled",
+            "baseline_doctrine": "DLC",
+            "wire_ok": true
+          }
+        },
+        "commander_doctrine_accepts": {
+          "ok": true,
+          "detail": {
+            "problems": [],
+            "dlc_doctrine": "Ideology"
+          }
+        },
+        "needle_domain_builds": {
+          "ok": true,
+          "detail": {
+            "domain": "IDEOLOGY",
+            "context_chars": 265,
+            "retrieval_names": [
+              "hold_current_plan",
+              "assign_backup_role",
+              "increase_cleaning",
+              "increase_hauling",
+              "protect_critical_specialist",
+              "rebalance_work",
+              "mark_objective_blocked",
+              "request_strategic_review"
+            ],
+            "stripped_unrouted_ok": true
+          }
+        },
+        "semantic_tools_validate": {
+          "ok": true,
+          "detail": {
+            "tools": [
+              {
+                "tool": "prepare_ritual",
+                "ok": true,
+                "intents": 0,
+                "issues": []
+              },
+              {
+                "tool": "resolve_ideology_pressure",
+                "ok": true,
+                "intents": 0,
+                "issues": []
+              },
+              {
+                "tool": "improve_ideology_facilities",
+                "ok": true,
+                "intents": 0,
+                "issues": []
+              }
+            ]
+          }
+        },
+        "dashboard_renders": {
+          "ok": true,
+          "detail": {
+            "flag": "plan_ideology",
+            "presets_have_flag": true,
+            "api_status": 200,
+            "api_flag": true,
+            "dossier_section": {
+              "enabled": true,
+              "summary": "Ideology planning is enabled"
+            }
+          }
+        },
+        "unknown_alerts_no_crash": {
+          "ok": true,
+          "detail": {
+            "classified": [
+              "UNKNOWN_RIMWORLD_ALERT",
+              "UNKNOWN_RIMWORLD_ALERT"
+            ],
+            "unknown_count": 1,
+            "active": 1
+          }
+        }
+      },
+      "live_observed": false,
+      "live_signals": []
+    },
+    "biotech": {
+      "dlc": "biotech",
+      "ok": true,
+      "level": "OFFLINE_PASS",
+      "checks": {
+        "observation_parses": {
+          "ok": true,
+          "detail": {
+            "pawn_keys": [
+              "id",
+              "mechanitor",
+              "name",
+              "skills",
+              "traits",
+              "xenotype"
+            ],
+            "ok_parse": true
+          }
+        },
+        "grand_dossier_accepts": {
+          "ok": true,
+          "detail": {
+            "section_enabled": true,
+            "section_summary": "Biotech planning is enabled",
+            "baseline_doctrine": "DLC",
+            "wire_ok": true
+          }
+        },
+        "commander_doctrine_accepts": {
+          "ok": true,
+          "detail": {
+            "problems": [],
+            "dlc_doctrine": "Biotech"
+          }
+        },
+        "needle_domain_builds": {
+          "ok": true,
+          "detail": {
+            "domain": "BIOTECH",
+            "context_chars": 261,
+            "retrieval_names": [
+              "hold_current_plan",
+              "assign_backup_role",
+              "increase_cleaning",
+              "increase_hauling",
+              "protect_critical_specialist",
+              "rebalance_work",
+              "mark_objective_blocked",
+              "request_strategic_review"
+            ],
+            "stripped_unrouted_ok": true
+          }
+        },
+        "semantic_tools_validate": {
+          "ok": true,
+          "detail": {
+            "tools": [
+              {
+                "tool": "advance_mechanitor_goal",
+                "ok": true,
+                "intents": 0,
+                "issues": []
+              },
+              {
+                "tool": "improve_mech_capacity",
+                "ok": true,
+                "intents": 0,
+                "issues": []
+              },
+              {
+                "tool": "advance_gene_goal",
+                "ok": true,
+                "intents": 0,
+                "issues": []
+              },
+              {
+                "tool": "prepare_biotech_infrastructure",
+                "ok": true,
+                "intents": 0,
+                "issues": []
+              }
+            ]
+          }
+        },
+        "dashboard_renders": {
+          "ok": true,
+          "detail": {
+            "flag": "plan_biotech",
+            "presets_have_flag": true,
+            "api_status": 200,
+            "api_flag": true,
+            "dossier_section": {
+              "enabled": true,
+              "summary": "Biotech planning is enabled"
+            }
+          }
+        },
+        "unknown_alerts_no_crash": {
+          "ok": true,
+          "detail": {
+            "classified": [
+              "UNKNOWN_RIMWORLD_ALERT",
+              "UNKNOWN_RIMWORLD_ALERT"
+            ],
+            "unknown_count": 1,
+            "active": 1
+          }
+        }
+      },
+      "live_observed": false,
+      "live_signals": []
+    },
+    "anomaly": {
+      "dlc": "anomaly",
+      "ok": true,
+      "level": "OFFLINE_PASS",
+      "checks": {
+        "observation_parses": {
+          "ok": true,
+          "detail": {
+            "pawn_keys": [
+              "id",
+              "name",
+              "skills",
+              "traits"
+            ],
+            "ok_parse": true
+          }
+        },
+        "grand_dossier_accepts": {
+          "ok": true,
+          "detail": {
+            "section_enabled": true,
+            "section_summary": "Anomaly or insect entities observed: 2",
+            "baseline_doctrine": "DLC",
+            "wire_ok": true
+          }
+        },
+        "commander_doctrine_accepts": {
+          "ok": true,
+          "detail": {
+            "problems": [],
+            "dlc_doctrine": "Anomaly"
+          }
+        },
+        "needle_domain_builds": {
+          "ok": true,
+          "detail": {
+            "domain": "ANOMALY",
+            "context_chars": 261,
+            "retrieval_names": [
+              "hold_current_plan",
+              "assign_backup_role",
+              "increase_cleaning",
+              "increase_hauling",
+              "protect_critical_specialist",
+              "rebalance_work",
+              "mark_objective_blocked",
+              "request_strategic_review"
+            ],
+            "stripped_unrouted_ok": true
+          }
+        },
+        "semantic_tools_validate": {
+          "ok": true,
+          "detail": {
+            "tools": [
+              {
+                "tool": "increase_containment",
+                "ok": true,
+                "intents": 0,
+                "issues": []
+              },
+              {
+                "tool": "reduce_anomaly_risk",
+                "ok": true,
+                "intents": 0,
+                "issues": []
+              },
+              {
+                "tool": "advance_anomaly_research",
+                "ok": true,
+                "intents": 0,
+                "issues": []
+              },
+              {
+                "tool": "prepare_anomaly_response",
+                "ok": true,
+                "intents": 0,
+                "issues": []
+              }
+            ]
+          }
+        },
+        "dashboard_renders": {
+          "ok": true,
+          "detail": {
+            "flag": "plan_anomaly",
+            "presets_have_flag": true,
+            "api_status": 200,
+            "api_flag": true,
+            "dossier_section": {
+              "enabled": true,
+              "summary": "Anomaly or insect entities observed: 2"
+            }
+          }
+        },
+        "unknown_alerts_no_crash": {
+          "ok": true,
+          "detail": {
+            "classified": [
+              "UNKNOWN_RIMWORLD_ALERT",
+              "UNKNOWN_RIMWORLD_ALERT"
+            ],
+            "unknown_count": 1,
+            "active": 1
+          }
+        }
+      },
+      "live_observed": false,
+      "live_signals": []
+    }
+  },
+  "isolation_ok": true,
+  "artifact_dir": "artifacts\\qualification\\20260922T223618Z\\17_dlc",
+  "pids": [
+    728
+  ]
+}

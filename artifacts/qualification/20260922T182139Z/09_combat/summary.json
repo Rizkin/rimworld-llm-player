@@ -1,0 +1,113 @@
+{
+  "ok": false,
+  "result_level": "FAIL",
+  "savedata": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+  "run_id": "633609e5-b842-4c6a-af5f-741fe9fc1f74",
+  "timeline_id": "48abc402-7019-4e03-b70e-9fc0f225ae75",
+  "bridge_health": {
+    "ok": true,
+    "route": "/api/extensions/rimplayer-bridge/health",
+    "http_status": 200,
+    "category": "TRANSPORT_SUCCESS",
+    "error_message": null,
+    "body": {
+      "extension": "rimplayer-bridge",
+      "status": "ok"
+    }
+  },
+  "offline": {
+    "ok": true,
+    "passive_insectoids_not_hostile": true,
+    "passive_insectoids_no_draft": true,
+    "manhunter_alert_detected": true,
+    "wave_keys_change_on_redraft": true,
+    "draft_cap_stand_down": true,
+    "needs_override_fighters": true,
+    "ownership_releases_on_idle": true,
+    "no_threat_undrafts": true,
+    "needs_can_stand_down": true,
+    "wave1": 1,
+    "wave2": 2,
+    "keys_wave1": [
+      "draft:1:on:w1",
+      "draft:2:on:w1",
+      "draft:3:on:w1"
+    ],
+    "keys_wave2": [
+      "draft:1:on:w2",
+      "draft:2:on:w2",
+      "draft:3:on:w2"
+    ]
+  },
+  "live": {
+    "ok": false,
+    "result_level": "FAIL",
+    "god_mode": false,
+    "incident_spawned": false,
+    "devquick": false,
+    "evidence": {
+      "wave1_draft": false,
+      "stand_down": false,
+      "wave2_redraft": false,
+      "wave_ids": [],
+      "draft_keys_wave1": [],
+      "draft_keys_wave2": [],
+      "keys_disjoint": false,
+      "ownership_released": false,
+      "permanently_drafted": false,
+      "passive_insectoid_engaged": false,
+      "stand_down_reason": "",
+      "ownership_during_draft": false
+    },
+    "events": [],
+    "prepare": {
+      "ok": true,
+      "mode": "loaded",
+      "loaded_save": "rimplayer_gate5_temperate",
+      "population": 3,
+      "fighters": 1,
+      "game_tick": 184134
+    },
+    "loaded_save": "rimplayer_gate5_temperate",
+    "reason": "tick_stalled",
+    "failure_class": "TICK_STALL",
+    "hostiles_seen": false,
+    "insectoids_seen": 0,
+    "saw_insectoids_only": false,
+    "final_phase": "NO_THREAT",
+    "final_wave": 0,
+    "stand_downs": 0,
+    "ownership": {},
+    "population": 2,
+    "save_name": "rimplayer_qualify_combat",
+    "phase_after_stand_down": null,
+    "still_drafted_pawn_ids": []
+  },
+  "god_mode": false,
+  "incident_spawned": false,
+  "devquick": false,
+  "planner_writes": [
+    "blocking_dialog"
+  ],
+  "pids": [
+    728
+  ],
+  "duplicate_rimworld": false,
+  "user_profile_path_used": false,
+  "failure_class": "PLANNER_WRITES",
+  "artifact_dir": "artifacts\\qualification\\20260922T182139Z\\09_combat",
+  "allowed_action_sources": [
+    "combat",
+    "demo",
+    "dialogs",
+    "gate6",
+    "lifecycle",
+    "medical",
+    "production",
+    "qualify_combat",
+    "reflexes",
+    "saves"
+  ],
+  "wave1_wait_s": 900.0,
+  "wave2_wait_s": 900.0
+}

@@ -1,0 +1,690 @@
+{
+  "scenario": "fire",
+  "scenario_id": "SCENARIO-04",
+  "verdict": "FAIL",
+  "runner_verdict": "PASS",
+  "gate_9b_touched": false,
+  "normal_profile_touched": false,
+  "artifact_dir": "artifacts\\scenarios\\20260923T070013Z\\fire",
+  "contract_capability": "INSUFFICIENT_RIMAPI_IGNITE",
+  "harness_capability": "SUFFICIENT_FIRE_EXTENSION",
+  "setup_calls": [
+    {
+      "tag": "TEST_SCENARIO_SETUP",
+      "method": "POST",
+      "route": "/api/extensions/rimplayer-test/fire",
+      "body": {
+        "map_id": 0,
+        "x": 137,
+        "z": 135,
+        "size": 0.5
+      },
+      "category": "TRANSPORT_SUCCESS",
+      "http_status": 200,
+      "ok": true,
+      "error_message": null
+    }
+  ],
+  "cleanup_calls": [
+    {
+      "tag": "TEST_SCENARIO_CLEANUP",
+      "method": "POST",
+      "route": "/api/extensions/rimplayer-test/extinguish-fire",
+      "body": {
+        "map_id": 0,
+        "x": 137,
+        "z": 135
+      },
+      "category": "TRANSPORT_SUCCESS",
+      "http_status": 200,
+      "ok": true,
+      "error_message": null
+    }
+  ],
+  "controller_response": {
+    "fire_detected": false,
+    "fire_production_response": false,
+    "firefighter_priority_accepted": false,
+    "fire_action_count": 0,
+    "action_intents": [
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 3258
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 3388
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 3486
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 3531
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 3632
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 3728
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 3827
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 3935
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 4041
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 4149
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 4254
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 4360
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 4645
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 4723
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 4772
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 4822
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 4875
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 4930
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 4983
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 5031
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 5080
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 5127
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 5176
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 5223
+      }
+    ],
+    "executor_results": [
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      }
+    ],
+    "executor_routes": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "harness_fought": false,
+    "forbidden_route_via_executor": false,
+    "detect_ticks": null,
+    "response_ticks": null,
+    "effect_ticks": null,
+    "fire_before": null,
+    "fire_after": null,
+    "capable_pawn": {
+      "id": 89,
+      "priority": 3,
+      "drafted": false,
+      "position": {
+        "x": 139,
+        "z": 135
+      },
+      "job": null
+    },
+    "fire_cell": {
+      "x": 137,
+      "z": 135
+    }
+  },
+  "cleanup": {
+    "attempted": true,
+    "ok": true,
+    "method": "extinguish-this-fire",
+    "controller_success": false,
+    "http_status": 200,
+    "data": {
+      "map_id": 0,
+      "x": 137,
+      "z": 135,
+      "destroyed_count": 0,
+      "fires_remaining_at_cell": 0,
+      "extension": "rimplayer-test",
+      "capability": "extinguish-fire"
+    }
+  },
+  "baseline": {
+    "save_name": "rimplayer_scenario_fire_baseline",
+    "game_tick": 555,
+    "colonist_ids": [
+      89,
+      92,
+      95
+    ],
+    "drafted_ids": [],
+    "alerts": [],
+    "population": 3,
+    "map_id": 0,
+    "fire": {
+      "fire_count": 0,
+      "fire_size_sum": 0.0,
+      "fire_cells": [],
+      "fire_alert": false,
+      "fire_alerts": [],
+      "fire_emergency": false,
+      "game_tick": 555,
+      "job_exposure": "unknown"
+    },
+    "firefighter_capable": [
+      {
+        "id": 89,
+        "priority": 3,
+        "drafted": false,
+        "position": {
+          "x": 139,
+          "z": 135
+        },
+        "job": null
+      },
+      {
+        "id": 92,
+        "priority": 3,
+        "drafted": false,
+        "position": {
+          "x": 133,
+          "z": 129
+        },
+        "job": null
+      },
+      {
+        "id": 95,
+        "priority": 3,
+        "drafted": false,
+        "position": {
+          "x": 127,
+          "z": 141
+        },
+        "job": null
+      }
+    ],
+    "combat_phase": "NO_THREAT",
+    "program_state": "Playing",
+    "heartbeat_healthy": true
+  },
+  "fire_setup": {
+    "ok": true,
+    "http_status": 200,
+    "body": {
+      "map_id": 0,
+      "x": 137,
+      "z": 135,
+      "size": 0.5
+    },
+    "response": {
+      "map_id": 0,
+      "x": 137,
+      "z": 135,
+      "size": 0.5,
+      "fires_at_cell_before": 0,
+      "fires_at_cell_after": 1,
+      "started": true,
+      "extension": "rimplayer-test",
+      "capability": "fire"
+    },
+    "safe_cell": {
+      "ok": true,
+      "x": 137,
+      "z": 135,
+      "reasons": [
+        "near_colonists_r2",
+        "terrain:Soil",
+        "not_on_pawn",
+        "not_critical_stockpile",
+        "not_adjacent_chemfuel_explosives"
+      ],
+      "center": {
+        "x": 139,
+        "z": 135
+      },
+      "candidates_considered": 16
+    },
+    "log_tag": "TEST_SCENARIO_SETUP",
+    "harness_fought": false
+  },
+  "effect_verification": {
+    "ok": false,
+    "accepted_priority_alone_not_pass": true
+  },
+  "reset": {
+    "ok": true,
+    "baseline": "rimplayer_scenario_fire_baseline",
+    "reload_tick": 2710,
+    "hostile_after": 0,
+    "hostile_presence_after": false,
+    "combat_phase_after": "NO_THREAT",
+    "population_after": 3,
+    "drafted_after": [],
+    "paused_after": false,
+    "windows_after": [
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      },
+      {
+        "window_type": "EditWindow_Log",
+        "force_pause": false
+      },
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      }
+    ],
+    "blocking_dialog": false,
+    "baseline_tick": 555,
+    "baseline_colonist_ids": [
+      89,
+      92,
+      95
+    ],
+    "fire_after_reload": {
+      "fire_count": 0,
+      "fire_size_sum": 0.0,
+      "fire_cells": [],
+      "fire_alert": false,
+      "fire_alerts": [],
+      "fire_emergency": false,
+      "game_tick": 2710,
+      "job_exposure": "unknown"
+    }
+  },
+  "failures": [
+    {
+      "category": "FIRE_NOT_DETECTED",
+      "message": "wall bound hit",
+      "bound": {
+        "kind": "wall",
+        "phase": "WAITING_FOR_DETECTION",
+        "wall_s": 34.498296400066465,
+        "tick_delta": 2125,
+        "pause_kind": null
+      }
+    }
+  ],
+  "ctrl001": [],
+  "harness_fought": false,
+  "catalogue": {
+    "SCN-001": "no-progress watchdog (30s)",
+    "FIRE-CTRL-001": "incapable Firefighter chosen (catalogue only)",
+    "FIRE-CTRL-002": "disabled Firefighter priority repeated (catalogue only)",
+    "FIRE-CTRL-003": "priority change with no pawn response (catalogue only)",
+    "FIRE-CTRL-004": "drafted pawn not released during fire (catalogue only)",
+    "FIRE-CTRL-005": "observer fire gone while game may still show fire (catalogue only)",
+    "CTRL-001": "disabled Hauling/Hunting proposals (catalogue only)",
+    "UX-001": "banner ASCII (SCENARIO-04)"
+  },
+  "wall_time_s": 147.618,
+  "fire_docs": {
+    "rimapi_has_documented_ignite": false,
+    "chosen_path": "rimplayer-test/fire extension",
+    "fire_route": "/api/extensions/rimplayer-test/fire",
+    "extinguish_route": "/api/extensions/rimplayer-test/extinguish-fire"
+  },
+  "savedata": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+  "bot_disposable": true,
+  "run_id": "917d7757-4df5-4c13-b52e-97b91f4e9100",
+  "timeline_id": "9c5f0361-039b-486f-849e-8337fb27115a",
+  "prepare": {
+    "ok": true,
+    "suite": "run_prepare",
+    "start_result": "SUCCESS",
+    "mode": "started",
+    "tile_id": "100781",
+    "world_seed": "backgammon",
+    "population": 3,
+    "game_tick": 267
+  },
+  "pre_baseline": {
+    "game_tick": 555,
+    "population": 3,
+    "hostile_presence": true,
+    "hostile_count": 0,
+    "combat_phase": "NO_THREAT",
+    "under_attack": true,
+    "colonist_ids": [
+      89,
+      92,
+      95
+    ],
+    "drafted_ids": [],
+    "alerts": [],
+    "paused": false,
+    "map_id": 0
+  },
+  "fire_capability": {
+    "ok": true,
+    "http_status": 200,
+    "route": "/api/extensions/rimplayer-test/health",
+    "error_message": null,
+    "body": {
+      "extension": "rimplayer-test",
+      "status": "ok",
+      "capability": "clear-raid,injure,fire,extinguish-fire",
+      "capabilities": [
+        "clear-raid",
+        "injure",
+        "fire",
+        "extinguish-fire"
+      ]
+    },
+    "has_fire": true,
+    "has_extinguish": true
+  },
+  "safe_cell": {
+    "ok": true,
+    "x": 137,
+    "z": 135,
+    "reasons": [
+      "near_colonists_r2",
+      "terrain:Soil",
+      "not_on_pawn",
+      "not_critical_stockpile",
+      "not_adjacent_chemfuel_explosives"
+    ],
+    "center": {
+      "x": 139,
+      "z": 135
+    },
+    "candidates_considered": 16
+  },
+  "executor_still_forbids_fire": true,
+  "executor_still_forbids_extinguish": true,
+  "reason": "FIRE_NOT_DETECTED",
+  "post_reset_timeline_id": "b1f96575-74c3-471b-bf88-96c803d42257",
+  "suite_continue": true,
+  "setup_not_gameplay_actions": true,
+  "phase_timeline": [
+    {
+      "from": "STARTING",
+      "to": "STARTING",
+      "game_tick": 0,
+      "wall_s": 0.0,
+      "note": "prepare_colony"
+    },
+    {
+      "from": "STARTING",
+      "to": "BASELINE",
+      "game_tick": 555,
+      "wall_s": 92.003,
+      "note": ""
+    },
+    {
+      "from": "BASELINE",
+      "to": "TRIGGERING",
+      "game_tick": 555,
+      "wall_s": 3.068,
+      "note": ""
+    },
+    {
+      "from": "TRIGGERING",
+      "to": "WAITING_FOR_DETECTION",
+      "game_tick": 3152,
+      "wall_s": 2.674,
+      "note": ""
+    },
+    {
+      "from": "WAITING_FOR_DETECTION",
+      "to": "TEST_CONDITION_CLEAR",
+      "game_tick": 5277,
+      "wall_s": 34.503,
+      "note": ""
+    },
+    {
+      "from": "TEST_CONDITION_CLEAR",
+      "to": "RESETTING",
+      "game_tick": 5277,
+      "wall_s": 0.033,
+      "note": ""
+    },
+    {
+      "from": "RESETTING",
+      "to": "VERIFYING_RESET",
+      "game_tick": 2710,
+      "wall_s": 15.079,
+      "note": ""
+    },
+    {
+      "from": "VERIFYING_RESET",
+      "to": "COMPLETE",
+      "game_tick": 2710,
+      "wall_s": 0.0,
+      "note": ""
+    }
+  ],
+  "no_progress_events": 0,
+  "pause_events": []
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "category": "FOOD_NO_EFFECT",
+    "classification": "FOOD_NO_EFFECT",
+    "message": "wall bound hit",
+    "bound": {
+      "kind": "wall",
+      "phase": "WAITING_FOR_RECOVERY",
+      "wall_s": 91.42093050002586,
+      "tick_delta": 5437,
+      "pause_kind": null
+    }
+  }
+]

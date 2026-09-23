@@ -1,0 +1,122 @@
+{
+  "ok": true,
+  "result_level": "E2E_PASS",
+  "god_mode": false,
+  "incident_spawned": false,
+  "devquick": false,
+  "evidence": {
+    "wave1_draft": true,
+    "stand_down": true,
+    "wave2_redraft": true,
+    "wave_ids": [
+      1,
+      2
+    ],
+    "draft_keys_wave1": [
+      "draft:961:on:w1",
+      "draft:967:on:w1"
+    ],
+    "draft_keys_wave2": [
+      "draft:55013:on:w2"
+    ],
+    "keys_disjoint": true,
+    "ownership_released": true,
+    "permanently_drafted": false,
+    "passive_insectoid_engaged": false,
+    "stand_down_reason": "enemies",
+    "ownership_during_draft": true,
+    "eligible_fighters_at_threat_start": [
+      961,
+      967
+    ]
+  },
+  "events": [
+    {
+      "kind": "wave1_draft",
+      "tick": 796859,
+      "wave": 1,
+      "key": "draft:961:on:w1",
+      "reason": "enemies"
+    },
+    {
+      "kind": "stand_down",
+      "tick": 797315,
+      "wave": 1,
+      "key": "standdown:961:NEEDS_TREATMENT:1328",
+      "source": "reflexes",
+      "reason": "enemies",
+      "phase": "RALLY"
+    },
+    {
+      "kind": "wave2_redraft",
+      "tick": 810320,
+      "wave": 2,
+      "key": "draft:55013:on:w2",
+      "reason": "enemies"
+    }
+  ],
+  "prepare": {
+    "ok": true,
+    "mode": "attached",
+    "loaded_save": "attached",
+    "population": 2,
+    "potential_fighters": 2,
+    "eligible_fighters": 2,
+    "game_tick": 794012
+  },
+  "loaded_save": "attached",
+  "food_precondition": {
+    "ok": true,
+    "steps": [
+      "already_eligible"
+    ],
+    "unforbid_posts": 0,
+    "bill_posts": 0,
+    "work_priority_posts": 0,
+    "wait_s": 600.0,
+    "before": {
+      "forbidden_supply_ids": 0,
+      "forbidden_food_stacks": 0,
+      "accessible_food_stacks": 10,
+      "starving_colonists": 0,
+      "lethal_needs_ids": [],
+      "food_band": "BUILD_BUFFER"
+    },
+    "eligible_fighters_before": [
+      961,
+      967
+    ],
+    "potential_fighters": [
+      961,
+      967
+    ],
+    "after": {
+      "forbidden_supply_ids": 0,
+      "forbidden_food_stacks": 0,
+      "accessible_food_stacks": 10,
+      "starving_colonists": 0,
+      "lethal_needs_ids": [],
+      "food_band": "BUILD_BUFFER"
+    },
+    "eligible_fighters_after": [
+      961,
+      967
+    ]
+  },
+  "reason": null,
+  "hostiles_seen": true,
+  "insectoids_seen": 0,
+  "saw_insectoids_only": false,
+  "final_phase": "ENGAGE",
+  "final_wave": 2,
+  "stand_downs": 1,
+  "ownership": {
+    "55013": "combat"
+  },
+  "population": 3,
+  "save_name": "rimplayer_qualify_combat",
+  "phase_after_stand_down": "RALLY",
+  "still_drafted_pawn_ids": [
+    55013
+  ]
+}

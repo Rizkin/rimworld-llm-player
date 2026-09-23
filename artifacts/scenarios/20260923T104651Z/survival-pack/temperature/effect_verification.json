@@ -1,0 +1,50 @@
+{
+  "ok": false,
+  "before": {
+    "temperature_c": 55.0,
+    "temperature_emergency": true,
+    "mode": "heat",
+    "temp_alerts": [],
+    "temp_alert": false,
+    "construction_priorities": {
+      "65": 3,
+      "39615": null
+    },
+    "unfinished_critical_construction": 0,
+    "game_tick": 267807
+  },
+  "after": {
+    "temperature_c": 55.0,
+    "temperature_emergency": true,
+    "mode": "heat",
+    "temp_alerts": [
+      {
+        "label": "Heatstroke",
+        "explanation": "The following people are suffering from heatstroke:\n  - Elsbeth\r\n\n\nGet them to a cooler area. You can cool down rooms with passive coolers or electrical coolers. Deep underground spaces are also naturally cool, if separated from the outdoors by a door.",
+        "priority": "High",
+        "targets": [
+          65
+        ],
+        "cells": []
+      }
+    ],
+    "temp_alert": true,
+    "construction_priorities": {
+      "65": 3,
+      "39615": null
+    },
+    "unfinished_critical_construction": 0,
+    "game_tick": 277975
+  },
+  "effect": {
+    "ok": false,
+    "reasons": [],
+    "job_labels_seen": [],
+    "accepted_action_result_alone_not_pass": true,
+    "admin_priority_alone_not_pass": false,
+    "pawns_before_count": 2,
+    "pawns_after_count": 2,
+    "still_unsafe": true
+  },
+  "accepted_action_result_alone_not_pass": true
+}

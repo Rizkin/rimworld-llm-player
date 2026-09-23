@@ -1,0 +1,267 @@
+{
+  "ok": true,
+  "index": 0,
+  "climate": "temperate",
+  "slot": "temperate",
+  "tile_id": "100781",
+  "max_days": 5,
+  "intervals": {
+    "grand_days": 10,
+    "strategist_days": 2.0,
+    "needle_hours": 6.0
+  },
+  "god_mode": false,
+  "devquick": false,
+  "run_id": "5cd621f3-6177-4fb0-b287-120d8774a324",
+  "timeline_id": "5f6c18c7-6bca-47fe-bb66-ba04ea0c6109",
+  "elapsed_s": 1169.413,
+  "population_start": 3,
+  "population_end": 3,
+  "deaths": 0,
+  "recruits": 0,
+  "food_start": 0.0,
+  "food_end": 2.874999833333333,
+  "medicine_start": 0.0,
+  "medicine_end": 34.0,
+  "mood_start": 0.512,
+  "mood_end": 0.68,
+  "power_start": 0.0,
+  "power_end": 0.0,
+  "days_played": 5,
+  "day_start": 0,
+  "day_end": 5,
+  "start_tick": 7064,
+  "end_tick": 300733,
+  "alerts": {
+    "1 colonists idle": {
+      "kind": "IDLE",
+      "opened": 12,
+      "active_ticks": 41728
+    },
+    "2 colonists idle": {
+      "kind": "IDLE",
+      "opened": 13,
+      "active_ticks": 31419
+    },
+    "3 colonists idle": {
+      "kind": "IDLE",
+      "opened": 12,
+      "active_ticks": 116754
+    },
+    "Hunter lacks suitable weapon": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 292702
+    },
+    "Low food": {
+      "kind": "FOOD_LOW",
+      "opened": 1,
+      "active_ticks": 148891
+    },
+    "Low medicine": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 150770
+    },
+    "Need colonist beds": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 26421
+    },
+    "Need defenses": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 178804
+    },
+    "Need meal source": {
+      "kind": "NO_FOOD_SOURCE",
+      "opened": 1,
+      "active_ticks": 178804
+    },
+    "Need research bench": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 263940
+    }
+  },
+  "blocking_dialogs": {
+    "blocks_planning": false,
+    "pause_owner": "NONE",
+    "status": "NONE",
+    "events": [
+      {
+        "event_id": "b8a4260d-45fa-4597-9daa-9fd3140e7071",
+        "run_id": "5cd621f3-6177-4fb0-b287-120d8774a324",
+        "timeline_id": "5f6c18c7-6bca-47fe-bb66-ba04ea0c6109",
+        "game_tick": 258477,
+        "day": 4,
+        "fingerprint": "d275d30351f96242efb98f5c",
+        "category": "NAMING",
+        "severity": "MEDIUM",
+        "title": "",
+        "body_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "body_summary": "",
+        "status": "RESOLVED",
+        "action": "submit_name",
+        "window_type": "Dialog_NamePlayerFactionAndSettlement",
+        "first_seen_tick": 258200,
+        "attempt_count": 1,
+        "escalated": 0,
+        "created_at": "2026-09-22T23:02:43.352906+00:00"
+      }
+    ],
+    "resolutions": [
+      {
+        "resolution_id": "80bef2c3-9fee-4137-ab89-87f7ca7752e0",
+        "event_id": "b8a4260d-45fa-4597-9daa-9fd3140e7071",
+        "run_id": "5cd621f3-6177-4fb0-b287-120d8774a324",
+        "timeline_id": "5f6c18c7-6bca-47fe-bb66-ba04ea0c6109",
+        "game_tick": 258477,
+        "day": 4,
+        "fingerprint": "d275d30351f96242efb98f5c",
+        "category": "NAMING",
+        "title": "",
+        "body_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "body_summary": "",
+        "status": "RESOLVED",
+        "action": "submit_name",
+        "success": 1,
+        "error": null,
+        "resolved_at": "2026-09-22T23:02:46.907855+00:00",
+        "escalated": 0,
+        "assigned_name": "Faction-001/Colony-001",
+        "created_at": "2026-09-22T23:02:46.907855+00:00"
+      }
+    ],
+    "names": [
+      {
+        "name_id": "2474f8e6-bc49-49ad-80ed-236f1efe8369",
+        "run_id": "5cd621f3-6177-4fb0-b287-120d8774a324",
+        "timeline_id": "5f6c18c7-6bca-47fe-bb66-ba04ea0c6109",
+        "kind": "faction",
+        "assigned_name": "Faction-001",
+        "fingerprint": "d275d30351f96242efb98f5c:faction",
+        "created_at": "2026-09-22T23:02:43.354602+00:00"
+      },
+      {
+        "name_id": "74b396d6-85be-4802-8aaa-fb13206d1725",
+        "run_id": "5cd621f3-6177-4fb0-b287-120d8774a324",
+        "timeline_id": "5f6c18c7-6bca-47fe-bb66-ba04ea0c6109",
+        "kind": "colony",
+        "assigned_name": "Colony-001",
+        "fingerprint": "d275d30351f96242efb98f5c:colony",
+        "created_at": "2026-09-22T23:02:43.355005+00:00"
+      }
+    ]
+  },
+  "grand_calls": 2,
+  "grand_scheduled": 1,
+  "commander_calls": 3,
+  "needle_real_calls": 21,
+  "needle_event_calls": 3,
+  "combat_waves": 2,
+  "combat_stand_downs": 2,
+  "drafted_pawn_count": 0,
+  "parser_errors": 0,
+  "api_load": {
+    "route_counts": {
+      "/api/v1/game/state": 661,
+      "/api/v1/datetime": 655,
+      "/api/v1/colonists/positions": 655,
+      "/api/v1/colonists": 655,
+      "/api/v1/ui/alerts": 655,
+      "/api/v1/ui/windows": 657,
+      "/api/v1/map/weather": 655,
+      "/api/v1/map/creatures/summary": 655,
+      "/api/v1/map/zones": 495,
+      "/api/v1/map/buildings": 495,
+      "/api/v1/game/main-menu": 1,
+      "/api/v1/game/start": 1,
+      "/api/v1/maps": 8,
+      "/api/v1/world/player/settlements": 2,
+      "/api/v1/game/speed": 7,
+      "/api/v1/colonist/work-priority": 61,
+      "/api/v2/colonists/detailed": 32,
+      "/api/v1/colonists/detailed": 32,
+      "/api/v1/resources/summary": 32,
+      "/api/v1/resources/stored": 32,
+      "/api/v1/map/farm/summary": 32,
+      "/api/v1/map/rooms": 32,
+      "/api/v1/map/power/info": 32,
+      "/api/v1/map/work-tables": 32,
+      "/api/v1/research/summary": 32,
+      "/api/v1/research/progress": 32,
+      "/api/v1/map/animals": 32,
+      "/api/v1/map/things": 32,
+      "/api/v1/map/terrain": 1,
+      "/api/v1/map/ore": 1,
+      "/api/v1/world/tile": 1,
+      "/api/v1/def/all": 1,
+      "/api/v1/things/set-forbidden": 1,
+      "/api/v1/map/zone/stockpile": 1,
+      "/api/v1/map/zone/growing": 1,
+      "/api/v1/builder/blueprint": 1,
+      "/api/v1/game/save": 9,
+      "/api/v1/research/target": 4,
+      "/api/v1/pawn/edit/status": 12,
+      "/api/extensions/rimplayer-bridge/naming/faction-and-settlement": 1,
+      "/api/v1/ui/window/close": 1,
+      "/api/v1/pawn/job": 3
+    },
+    "mutation_requests": 104,
+    "mutation_attempts": 374,
+    "max_concurrent_reads": 1,
+    "parser_errors": 0
+  },
+  "rss_start": {
+    "rss_mb": null,
+    "cpu_percent": null
+  },
+  "rss_end": {
+    "rss_mb": null,
+    "cpu_percent": null
+  },
+  "restarts": 0,
+  "duplicate_rimworld": false,
+  "rimworld_pid": 728,
+  "assignment": {
+    "index": 0,
+    "climate": "temperate",
+    "slot": "temperate",
+    "tile_id": "100781",
+    "biome": "TemperateForest",
+    "temperature": 16.0,
+    "rainfall": 1187.0,
+    "hilliness": "Flat",
+    "match": "gate4"
+  },
+  "actions_total": 371,
+  "executor_failures": 6,
+  "draft_posts": 6,
+  "undraft_posts": 6,
+  "result_counts": {
+    "REJECTED": 6,
+    "SUCCESS": 80,
+    "ALREADY_SATISFIED": 269,
+    "ACCEPTED_PENDING": 15,
+    "DEFERRED": 1
+  },
+  "needle_tools_offered": 0,
+  "needle_tools_selected": 0,
+  "needle_tools_executed": 21,
+  "needle_tools_verified": 0,
+  "planner_decisions": 21,
+  "grand_reviews": 2,
+  "cloud_cost_usd": 0.319055,
+  "cloud_latency_ms_mean": 163736.7,
+  "saves_total": 9,
+  "saves_verified": 9,
+  "classification": {
+    "bucket": "gameplay_pass",
+    "outcome": "HEALTHY_COLONY_PASS",
+    "failure": null,
+    "controller_critical": false,
+    "gameplay_loss": false,
+    "population_delta": 0
+  }
+}

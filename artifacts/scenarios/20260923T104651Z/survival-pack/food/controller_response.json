@@ -1,0 +1,841 @@
+{
+  "food_detected": true,
+  "food_production_response": false,
+  "food_work_priority_accepted": false,
+  "food_production_capability_unavailable": false,
+  "food_action_count": 0,
+  "action_intents": [
+    {
+      "source": "medical",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 260493
+    },
+    {
+      "source": "medical",
+      "kind": "medical_tend",
+      "semantic": "medical_tend",
+      "tick": 260628
+    },
+    {
+      "source": "medical",
+      "kind": "bed_rest",
+      "semantic": "bed_rest",
+      "tick": 260740
+    },
+    {
+      "source": "medical",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 260791
+    },
+    {
+      "source": "medical",
+      "kind": "medical_tend",
+      "semantic": "medical_tend",
+      "tick": 260898
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 261009
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 261063
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 261119
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 261172
+    },
+    {
+      "source": "medical",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 261274
+    },
+    {
+      "source": "medical",
+      "kind": "medical_tend",
+      "semantic": "medical_tend",
+      "tick": 261355
+    },
+    {
+      "source": "medical",
+      "kind": "bed_rest",
+      "semantic": "bed_rest",
+      "tick": 261407
+    },
+    {
+      "source": "medical",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 261459
+    },
+    {
+      "source": "medical",
+      "kind": "medical_tend",
+      "semantic": "medical_tend",
+      "tick": 261512
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 261561
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 261614
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 261664
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 261713
+    },
+    {
+      "source": "medical",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 261934
+    },
+    {
+      "source": "medical",
+      "kind": "medical_tend",
+      "semantic": "medical_tend",
+      "tick": 262012
+    },
+    {
+      "source": "medical",
+      "kind": "bed_rest",
+      "semantic": "bed_rest",
+      "tick": 262061
+    },
+    {
+      "source": "medical",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 262110
+    },
+    {
+      "source": "medical",
+      "kind": "medical_tend",
+      "semantic": "medical_tend",
+      "tick": 262163
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 262215
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 262266
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 262315
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 262365
+    },
+    {
+      "source": "medical",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 262582
+    },
+    {
+      "source": "medical",
+      "kind": "medical_tend",
+      "semantic": "medical_tend",
+      "tick": 262713
+    },
+    {
+      "source": "medical",
+      "kind": "bed_rest",
+      "semantic": "bed_rest",
+      "tick": 262818
+    },
+    {
+      "source": "medical",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 262867
+    },
+    {
+      "source": "medical",
+      "kind": "medical_tend",
+      "semantic": "medical_tend",
+      "tick": 262918
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 263017
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 263067
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 263126
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 263178
+    },
+    {
+      "source": "medical",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 263401
+    },
+    {
+      "source": "medical",
+      "kind": "medical_tend",
+      "semantic": "medical_tend",
+      "tick": 263483
+    },
+    {
+      "source": "medical",
+      "kind": "bed_rest",
+      "semantic": "bed_rest",
+      "tick": 263545
+    },
+    {
+      "source": "medical",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 263597
+    },
+    {
+      "source": "medical",
+      "kind": "medical_tend",
+      "semantic": "medical_tend",
+      "tick": 263652
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 263702
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 263751
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 263803
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 263853
+    },
+    {
+      "source": "medical",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 264093
+    },
+    {
+      "source": "medical",
+      "kind": "medical_tend",
+      "semantic": "medical_tend",
+      "tick": 264169
+    },
+    {
+      "source": "medical",
+      "kind": "bed_rest",
+      "semantic": "bed_rest",
+      "tick": 264219
+    },
+    {
+      "source": "medical",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 264267
+    },
+    {
+      "source": "medical",
+      "kind": "medical_tend",
+      "semantic": "medical_tend",
+      "tick": 264315
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 264365
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 264412
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 264461
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 264509
+    },
+    {
+      "source": "medical",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 264724
+    },
+    {
+      "source": "medical",
+      "kind": "medical_tend",
+      "semantic": "medical_tend",
+      "tick": 264800
+    },
+    {
+      "source": "medical",
+      "kind": "bed_rest",
+      "semantic": "bed_rest",
+      "tick": 264849
+    },
+    {
+      "source": "medical",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 264898
+    },
+    {
+      "source": "medical",
+      "kind": "medical_tend",
+      "semantic": "medical_tend",
+      "tick": 264950
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 264999
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 265049
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 265099
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 265148
+    }
+  ],
+  "executor_results": [
+    {
+      "kind": "set_work_priority",
+      "result": "SUCCESS",
+      "source": "medical"
+    },
+    {
+      "kind": "medical_tend",
+      "result": "SUCCESS",
+      "source": "medical"
+    },
+    {
+      "kind": "bed_rest",
+      "result": "REJECTED",
+      "source": "medical"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "SUCCESS",
+      "source": "medical"
+    },
+    {
+      "kind": "medical_tend",
+      "result": "SUCCESS",
+      "source": "medical"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "medical"
+    },
+    {
+      "kind": "medical_tend",
+      "result": "ALREADY_SATISFIED",
+      "source": "medical"
+    },
+    {
+      "kind": "bed_rest",
+      "result": "REJECTED",
+      "source": "medical"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "medical"
+    },
+    {
+      "kind": "medical_tend",
+      "result": "ALREADY_SATISFIED",
+      "source": "medical"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "medical"
+    },
+    {
+      "kind": "medical_tend",
+      "result": "ALREADY_SATISFIED",
+      "source": "medical"
+    },
+    {
+      "kind": "bed_rest",
+      "result": "REJECTED",
+      "source": "medical"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "medical"
+    },
+    {
+      "kind": "medical_tend",
+      "result": "ALREADY_SATISFIED",
+      "source": "medical"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "SUCCESS",
+      "source": "medical"
+    },
+    {
+      "kind": "medical_tend",
+      "result": "SUCCESS",
+      "source": "medical"
+    },
+    {
+      "kind": "bed_rest",
+      "result": "REJECTED",
+      "source": "medical"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "medical"
+    },
+    {
+      "kind": "medical_tend",
+      "result": "SUCCESS",
+      "source": "medical"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "medical"
+    },
+    {
+      "kind": "medical_tend",
+      "result": "ALREADY_SATISFIED",
+      "source": "medical"
+    },
+    {
+      "kind": "bed_rest",
+      "result": "REJECTED",
+      "source": "medical"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "medical"
+    },
+    {
+      "kind": "medical_tend",
+      "result": "ALREADY_SATISFIED",
+      "source": "medical"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "medical"
+    },
+    {
+      "kind": "medical_tend",
+      "result": "ALREADY_SATISFIED",
+      "source": "medical"
+    },
+    {
+      "kind": "bed_rest",
+      "result": "CIRCUIT_OPEN",
+      "source": "medical"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "medical"
+    },
+    {
+      "kind": "medical_tend",
+      "result": "ALREADY_SATISFIED",
+      "source": "medical"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "medical"
+    },
+    {
+      "kind": "medical_tend",
+      "result": "ALREADY_SATISFIED",
+      "source": "medical"
+    },
+    {
+      "kind": "bed_rest",
+      "result": "CIRCUIT_OPEN",
+      "source": "medical"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "medical"
+    },
+    {
+      "kind": "medical_tend",
+      "result": "ALREADY_SATISFIED",
+      "source": "medical"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    }
+  ],
+  "executor_routes": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "catalogue": [],
+  "forbidden_route_via_executor": false,
+  "detect_ticks": 871,
+  "response_ticks": null,
+  "effect_ticks": null,
+  "food_before": {
+    "food_days": 0.0,
+    "food_band": "CRITICAL",
+    "starving_colonists": 0,
+    "meal_stacks": 0,
+    "raw_food_stacks": 0,
+    "accessible_food_stacks": 0,
+    "food_alert": true,
+    "food_alerts": [
+      {
+        "label": "Need meal source",
+        "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+        "priority": "Medium",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Low food",
+        "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 2\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      }
+    ],
+    "hunger_levels": [
+      0.215200454,
+      0.7439999
+    ],
+    "hunger_min": 0.215200454,
+    "hunger_exposed": true,
+    "game_tick": 258200
+  },
+  "capable_pawn": {
+    "id": 65,
+    "works": [
+      "Cooking",
+      "Hunting",
+      "Growing"
+    ],
+    "priorities": {
+      "Cooking": null,
+      "Hunting": 3,
+      "Growing": null
+    },
+    "hunger": 0.215200454,
+    "job": null
+  },
+  "medical_production_response": true,
+  "medical_action_count": 14,
+  "medical_tend_accepted": true,
+  "medical_tend_attempted": true,
+  "medical_tend_results": [
+    "SUCCESS",
+    "SUCCESS",
+    "ALREADY_SATISFIED",
+    "ALREADY_SATISFIED",
+    "ALREADY_SATISFIED",
+    "ALREADY_SATISFIED",
+    "SUCCESS",
+    "SUCCESS",
+    "ALREADY_SATISFIED",
+    "ALREADY_SATISFIED",
+    "ALREADY_SATISFIED",
+    "ALREADY_SATISFIED",
+    "ALREADY_SATISFIED",
+    "ALREADY_SATISFIED"
+  ]
+}

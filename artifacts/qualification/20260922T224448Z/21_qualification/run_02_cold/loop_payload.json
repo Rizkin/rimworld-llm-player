@@ -1,0 +1,197 @@
+{
+  "run_id": "c5d4c81e-1fef-449b-8e44-04bfd27671d8",
+  "timeline_id": "4f36b8c8-008e-4720-ad97-05fcfc25efa7",
+  "elapsed_s": 1000.3791506290436,
+  "start_day": 0,
+  "max_days": 5,
+  "day": 5,
+  "population": 1,
+  "food_days": 0.0,
+  "alerts": {
+    "1 colonists idle": {
+      "kind": "IDLE",
+      "opened": 2,
+      "active_ticks": 46581
+    },
+    "2 colonists idle": {
+      "kind": "IDLE",
+      "opened": 2,
+      "active_ticks": 50922
+    },
+    "3 colonists idle": {
+      "kind": "IDLE",
+      "opened": 1,
+      "active_ticks": 19683
+    },
+    "Colonist left unburied": {
+      "kind": "UNBURIED",
+      "opened": 3,
+      "active_ticks": 175259
+    },
+    "Colonist needs rescue": {
+      "kind": "COLONIST_DOWNED",
+      "opened": 3,
+      "active_ticks": 51521
+    },
+    "Extreme break risk": {
+      "kind": "EXTREME_BREAK_RISK",
+      "opened": 2,
+      "active_ticks": 14002
+    },
+    "Extreme break risk x2": {
+      "kind": "EXTREME_BREAK_RISK",
+      "opened": 1,
+      "active_ticks": 9076
+    },
+    "Hunter lacks suitable weapon": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 3,
+      "active_ticks": 211445
+    },
+    "Low food": {
+      "kind": "FOOD_LOW",
+      "opened": 1,
+      "active_ticks": 106170
+    },
+    "Low medicine": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 106170
+    },
+    "Major break risk": {
+      "kind": "MAJOR_BREAK_RISK",
+      "opened": 1,
+      "active_ticks": 35579
+    },
+    "Medical emergency": {
+      "kind": "MEDICAL_EMERGENCY",
+      "opened": 2,
+      "active_ticks": 49084
+    },
+    "Minor break risk": {
+      "kind": "MENTAL_BREAK_RISK",
+      "opened": 1,
+      "active_ticks": 9886
+    },
+    "Minor break risk x2": {
+      "kind": "MENTAL_BREAK_RISK",
+      "opened": 1,
+      "active_ticks": 18236
+    },
+    "Need colonist beds": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 250577
+    },
+    "Need defenses": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 138636
+    },
+    "Need doctor": {
+      "kind": "NEEDS_TREATMENT",
+      "opened": 1,
+      "active_ticks": 2437
+    },
+    "Need meal source": {
+      "kind": "NO_FOOD_SOURCE",
+      "opened": 1,
+      "active_ticks": 138636
+    },
+    "Need warm clothes": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 5,
+      "active_ticks": 250577
+    },
+    "Pen needed": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 292794
+    },
+    "Ritual opportunity soon": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 51149
+    },
+    "Starvation": {
+      "kind": "STARVATION",
+      "opened": 4,
+      "active_ticks": 178494
+    }
+  },
+  "blocking_dialogs": {
+    "blocks_planning": false,
+    "pause_owner": "NONE",
+    "status": "NONE",
+    "events": [],
+    "resolutions": [],
+    "names": []
+  },
+  "strategic_epochs": {
+    "epochs_started": 5,
+    "epochs_completed": 4,
+    "commander_calls": 5,
+    "commander_scheduled": 1,
+    "commander_event": 4,
+    "commander_failures": 0,
+    "pause_failures": 0,
+    "resume_failures": 0,
+    "duplicate_reviews": 0,
+    "real_needle_calls": 22,
+    "heuristic_fallback_calls": 0,
+    "needle_empty_calls": 5,
+    "needle_escalations": 10,
+    "policy_rejections": 0,
+    "reflex_overrides": 0,
+    "needle_runtime": "REAL_LOCAL_AI_16L",
+    "commander_status": "OK",
+    "missed_boundary_count": 0,
+    "requested_model": "~deepseek/deepseek-flash-latest",
+    "resolved_model": "deepseek/deepseek-v4.1-flash",
+    "commander_provider": "Makora",
+    "cloud_failure_class": null,
+    "schema_repair_attempted": 0,
+    "schema_repair_failed": 0,
+    "last_response_hash": "5ef961958c59da476b661514570e49db4c48c2c7fa37e6420eb157376be8bb58",
+    "last_error_paths": [],
+    "last_commander_latency_ms": 5726.174300070852
+  },
+  "grand_strategy": {
+    "pause_calls": 5,
+    "resume_calls": 5,
+    "grand_calls": 2,
+    "grand_scheduled": 1,
+    "grand_event": 0,
+    "commander_calls": 5,
+    "commander_scheduled": 0,
+    "commander_event": 0,
+    "needle_briefs": 5,
+    "retries": 1,
+    "failures": 0,
+    "survival_overrides": 0,
+    "status_label": "GRAND_STRATEGY_DEGRADED",
+    "missed_boundary_count": 0
+  },
+  "needle_schedule": {
+    "scheduled_calls": 19,
+    "event_calls": 4,
+    "coalesced_events": 0,
+    "skipped_duplicates": 0,
+    "skipped_cooldown": 0,
+    "missed_boundary_count": 19
+  },
+  "pause_resume": {
+    "grand_pause": 5,
+    "grand_resume": 5,
+    "strategist_pause_failures": 0,
+    "strategist_resume_failures": 0
+  },
+  "start_tick": 7179,
+  "end_tick": 302013,
+  "epoch_length_days": 2.0,
+  "population_start": 3,
+  "food_start": 0.0,
+  "population_end": 1,
+  "food_end": 0.0,
+  "final_status": "PASS"
+}

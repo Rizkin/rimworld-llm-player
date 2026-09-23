@@ -1,0 +1,16 @@
+id: scenario_crashlanded
+title: Crashlanded start
+category: scenario
+game_version: "1.5"
+confidence: 0.84
+conditions:
+  scenario: crashlanded
+  day_max: 3
+principles:
+  - Pod supplies start forbidden. Unforbid meals, medicine, weapons, and materials before judging the food buffer.
+  - Corpses and chunks stay forbidden.
+  - Place the shelter and beds where pawns can still walk to the meals.
+tradeoffs:
+  - MealSurvivalPack nutrition is undercounted by the resources summary. A low food-days number with many meal stacks is a sensor limit.
+sources:
+  - rimplayer_hive_day1

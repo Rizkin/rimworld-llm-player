@@ -1,0 +1,17 @@
+{
+  "run_id": "20260922T184638Z",
+  "rows": [
+    {
+      "feature": "Live phase:combat",
+      "implemented": true,
+      "offline": "OFFLINE_PASS",
+      "live_observed": "LIVE_OBSERVED",
+      "live_exercised": "NOT_TESTABLE",
+      "e2e": "NOT_TESTABLE",
+      "artifact": "09_combat/REPORT.md",
+      "run_id": "20260922T184638Z",
+      "result": "NOT_TESTABLE",
+      "known_limitation": "hostiles_seen_but_no_draft_within_bound"
+    }
+  ]
+}

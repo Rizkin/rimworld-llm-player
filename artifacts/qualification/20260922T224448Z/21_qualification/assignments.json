@@ -1,0 +1,70 @@
+{
+  "assignments": [
+    {
+      "index": 0,
+      "climate": "temperate",
+      "slot": "temperate",
+      "tile_id": "100781",
+      "biome": "TemperateForest",
+      "temperature": 16.0,
+      "rainfall": 1187.0,
+      "hilliness": "Flat",
+      "match": "gate4"
+    },
+    {
+      "index": 1,
+      "climate": "arid",
+      "slot": "arid",
+      "tile_id": "5407",
+      "biome": "Desert",
+      "temperature": 19.9,
+      "rainfall": 565.0,
+      "hilliness": "Flat",
+      "match": "gate4"
+    },
+    {
+      "index": 2,
+      "climate": "cold",
+      "slot": "cold",
+      "tile_id": "11285",
+      "biome": "Tundra",
+      "temperature": -19.9,
+      "rainfall": 499.0,
+      "hilliness": "Flat",
+      "match": "gate4"
+    },
+    {
+      "index": 3,
+      "climate": "resource_constrained",
+      "slot": "resource_constrained",
+      "tile_id": "51792",
+      "biome": "Desert",
+      "temperature": 5.9,
+      "rainfall": 369.0,
+      "hilliness": "Mountainous",
+      "match": "gate4"
+    },
+    {
+      "index": 4,
+      "climate": "temperate",
+      "slot": "random_1",
+      "tile_id": "102034",
+      "biome": "TemperateForest",
+      "temperature": 7.3,
+      "rainfall": 1118.0,
+      "hilliness": "Mountainous",
+      "match": "random"
+    },
+    {
+      "index": 5,
+      "climate": "tropical",
+      "slot": "random_2",
+      "tile_id": "92936",
+      "biome": "TropicalRainforest",
+      "temperature": 20.8,
+      "rainfall": 3804.0,
+      "hilliness": "Flat",
+      "match": "random"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "request_id": "cfg-fd09a21cbcb3",
+  "applied": false,
+  "next_due_updated": false,
+  "countdown_present": false,
+  "desired": {
+    "grand_strategy_days": 4.0,
+    "strategic_epoch_days": 1.0,
+    "needle_interval_hours": 6.0
+  },
+  "active": null,
+  "before_due": null,
+  "after_due": null,
+  "error": "cadence_not_applied"
+}

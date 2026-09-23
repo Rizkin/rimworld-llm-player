@@ -1,0 +1,10 @@
+﻿{
+  "status": "LIVE_EXERCISED",
+  "qualify_run": "20260923T034809Z",
+  "artifact": "artifacts/qualification/20260923T034809Z/02_cloud/",
+  "grand_provider_success": true,
+  "commander_provider_success": true,
+  "grand_model": "openai/gpt-5.6-sol-pro",
+  "commander_model": "~deepseek/deepseek-flash-latest",
+  "note": "Fallback doctrine is not cloud PASS. Schema repair covered in cloud phase single-retry path + unit tests."
+}

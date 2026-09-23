@@ -1,0 +1,38 @@
+{
+  "suite": "planner",
+  "ok": true,
+  "sse_required": false,
+  "sse_connected": false,
+  "ai_mode": "needle",
+  "planner_invoked": true,
+  "god_mode": false,
+  "cloud_invoked": false,
+  "loaded_save": "attached",
+  "planner_route": "needle",
+  "needle_confidence": 0.64,
+  "proposals": [
+    {
+      "tool": "choose_research_goal",
+      "args": {
+        "project": "RecurveBow"
+      },
+      "rationale": ""
+    }
+  ],
+  "validation_issues": [],
+  "legal_tools": true,
+  "intent_kinds": [
+    "set_research"
+  ],
+  "results": [
+    "SUCCESS"
+  ],
+  "mutation_attempts": 1,
+  "save_name": "rimplayer_gate7a_planner",
+  "population": 3,
+  "food_days": 1.0833333333333333,
+  "executed": true,
+  "semantic_only": false,
+  "elapsed_s": 8.154,
+  "run_id": "6f57d933-47f6-49b7-954a-9c92778298cc"
+}

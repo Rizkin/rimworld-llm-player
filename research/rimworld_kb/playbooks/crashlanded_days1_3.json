@@ -1,0 +1,85 @@
+{
+  "id": "PLAYBOOK-CRASH_D1_3-0001",
+  "name": "Crashlanded Days 1-3",
+  "trigger_conditions": [
+    "Shelter exists; first 1-3 days"
+  ],
+  "severity_levels": [
+    {
+      "level": "HIGH",
+      "meaning": "Food and power foundations undecided"
+    }
+  ],
+  "immediate_objectives": [
+    "Secure growing zones",
+    "Stand up cooking or paste path",
+    "Basic recreation"
+  ],
+  "priority_order": [
+    "Food production",
+    "Hygiene of kitchen",
+    "Minimal recreation to avoid early breaks"
+  ],
+  "valid_responses": [
+    "Rice on rich soil",
+    "Campfire/stove meals",
+    "Horseshoe/table/dining"
+  ],
+  "conditional_branches": [
+    {
+      "if": "Skilled cook available",
+      "then": "Simple meals from stove; keep kitchen clean",
+      "else": "Rush nutrient paste research/build if electricity available"
+    },
+    {
+      "if": "Year-round growing",
+      "then": "Steady rice/corn plan",
+      "else": "Overplant relative to summer length; plan winter reserve early"
+    }
+  ],
+  "do_not_do": [
+    "Hunt dangerous predators casually",
+    "Ignore firefighting priority"
+  ],
+  "failure_signals": [
+    "Malnutrition rising",
+    "Food poisoning cascade",
+    "No recreation mood spiral"
+  ],
+  "exit_conditions": [
+    "Stable meal source; crops planted; mood not CRITICAL"
+  ],
+  "followup_actions": [
+    "Power + freezer planning"
+  ],
+  "grand_implications": [],
+  "commander_implications": [],
+  "needle_implications": [],
+  "reflex_implications": [],
+  "layer": [
+    "COMMANDER",
+    "NEEDLE"
+  ],
+  "ai_importance": "HIGH",
+  "versions": [
+    "1.5"
+  ],
+  "dlc_required": [],
+  "source_ids": [
+    "SRC-000009",
+    "SRC-000120",
+    "SRC-000179",
+    "SRC-000178",
+    "SRC-000063"
+  ],
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/Basics",
+    "https://www.rimworldwiki.com/wiki/Quickstart_guide",
+    "https://www.pcgamer.com/rimworld-guide/",
+    "https://www.bigbossbattle.com/first-days-rimworld/",
+    "https://www.rimworldwiki.com/wiki/Food"
+  ],
+  "confidence": 0.8,
+  "threshold_source_supported": false,
+  "evidence_type": "COMMON_STRATEGY"
+}

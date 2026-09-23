@@ -1,0 +1,83 @@
+{
+  "id": "PLAYBOOK-CRASH_WEEK1-0001",
+  "name": "Crashlanded Week 1",
+  "trigger_conditions": [
+    "Approximately first week; basic shelter/food online"
+  ],
+  "severity_levels": [
+    {
+      "level": "HIGH"
+    }
+  ],
+  "immediate_objectives": [
+    "Power reliability",
+    "Freezer if warm",
+    "Research bench online"
+  ],
+  "priority_order": [
+    "Power",
+    "Food storage",
+    "Battery/solar research if wind/solar path"
+  ],
+  "valid_responses": [
+    "Wood gen or turbine+battery",
+    "Cooler freezer",
+    "Stonecutting start"
+  ],
+  "conditional_branches": [
+    {
+      "if": "Warm biome spoilage risk",
+      "then": "Freezer before large hunting surplus",
+      "else": "Natural cold storage may delay coolers"
+    },
+    {
+      "if": "Components scarce",
+      "then": "Defer extra turrets; prioritize cooler/comms essentials",
+      "else": "Consider basic turret coverage"
+    }
+  ],
+  "do_not_do": [
+    "Overexpand rooms before defenses/food buffer"
+  ],
+  "failure_signals": [
+    "Spoiled harvests",
+    "Blackouts during heat"
+  ],
+  "exit_conditions": [
+    "Powered critical rooms; research progressing"
+  ],
+  "followup_actions": [
+    "Perimeter planning"
+  ],
+  "grand_implications": [],
+  "commander_implications": [],
+  "needle_implications": [],
+  "reflex_implications": [],
+  "layer": [
+    "COMMANDER"
+  ],
+  "ai_importance": "HIGH",
+  "versions": [
+    "1.5"
+  ],
+  "dlc_required": [],
+  "source_ids": [
+    "SRC-000009",
+    "SRC-000120",
+    "SRC-000179",
+    "SRC-000178",
+    "SRC-000010",
+    "SRC-000063"
+  ],
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/Basics",
+    "https://www.rimworldwiki.com/wiki/Quickstart_guide",
+    "https://www.pcgamer.com/rimworld-guide/",
+    "https://www.bigbossbattle.com/first-days-rimworld/",
+    "https://www.rimworldwiki.com/wiki/Batteries",
+    "https://www.rimworldwiki.com/wiki/Food"
+  ],
+  "confidence": 0.78,
+  "threshold_source_supported": false,
+  "evidence_type": "COMMON_STRATEGY"
+}

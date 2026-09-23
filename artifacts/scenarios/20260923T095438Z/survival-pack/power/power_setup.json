@@ -1,0 +1,9 @@
+{
+  "attempted": true,
+  "created": false,
+  "ok": false,
+  "consumer_powered": false,
+  "source_building_id": null,
+  "consumer_building_id": null,
+  "error": "Endpoint not found: POST /api/extensions/rimplayer-test/create-power-fixture"
+}

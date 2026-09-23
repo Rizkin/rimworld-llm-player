@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "suite": "run_prepare",
+  "start_result": "SUCCESS",
+  "mode": "started",
+  "tile_id": "100781",
+  "world_seed": "backgammon",
+  "population": 3,
+  "game_tick": 177
+}

@@ -1,0 +1,29 @@
+{
+  "defects": [
+    {
+      "id": "SCENARIO_SETUP_FAILED",
+      "severity": "P3",
+      "occurrence_count": 3,
+      "scenarios": [
+        "food",
+        "temperature",
+        "power"
+      ],
+      "ticks": [],
+      "notes": []
+    },
+    {
+      "id": "scenario name must be allowlisted (raid|medical|fire|food|combat-waves|temperature|power|survival-pack)",
+      "severity": "P3",
+      "occurrence_count": 3,
+      "scenarios": [
+        "food",
+        "temperature",
+        "power"
+      ],
+      "ticks": [],
+      "notes": []
+    }
+  ],
+  "count": 2
+}

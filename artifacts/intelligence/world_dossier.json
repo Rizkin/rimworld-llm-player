@@ -1,0 +1,3270 @@
+{
+  "active_opportunity_labels": [],
+  "caravan": {
+    "blockers": [
+      "travel_cost_not_exposed"
+    ],
+    "caravans_observed": 0,
+    "notes": [
+      "survival reserves must not be sold for caravan value alone",
+      "B013: path present but cost fields unverified or absent"
+    ],
+    "provenance": {
+      "fields": {
+        "status": "DERIVED",
+        "travel_cost_exposed": "UNKNOWN"
+      }
+    },
+    "status": "NOT_READY",
+    "travel_cost_exposed": false
+  },
+  "climate_classes": [
+    "TEMPERATE"
+  ],
+  "data_gaps": [
+    "WORLD_DIPLOMACY=NEEDS_PROBE",
+    "ROADS_RIVERS=NOT_EXPOSED",
+    "SCENARIO=NEEDS_PROBE"
+  ],
+  "degraded_flags": [],
+  "diplomacy_status": "NEEDS_PROBE",
+  "factions": [
+    {
+      "faction_id": "OutlanderCivil",
+      "faction_type": "OutlanderCivil",
+      "goodwill": 0,
+      "name": "Wasus",
+      "posture": "NEUTRAL",
+      "provenance": {
+        "fields": {
+          "faction_id": "OBSERVED",
+          "faction_type": "OBSERVED",
+          "goodwill": "OBSERVED",
+          "name": "OBSERVED",
+          "relation": "OBSERVED"
+        }
+      },
+      "quest_relevant": null,
+      "relation": "Neutral",
+      "settlements": [],
+      "strategic_notes": [],
+      "trade_relevant": null
+    },
+    {
+      "faction_id": "TribeCivil",
+      "faction_type": "TribeCivil",
+      "goodwill": 0,
+      "name": "The Breixo Covenant",
+      "posture": "NEUTRAL",
+      "provenance": {
+        "fields": {
+          "faction_id": "OBSERVED",
+          "faction_type": "OBSERVED",
+          "goodwill": "OBSERVED",
+          "name": "OBSERVED",
+          "relation": "OBSERVED"
+        }
+      },
+      "quest_relevant": null,
+      "relation": "Neutral",
+      "settlements": [],
+      "strategic_notes": [],
+      "trade_relevant": null
+    },
+    {
+      "faction_id": "Empire",
+      "faction_type": "Empire",
+      "goodwill": 0,
+      "name": "The Broken Empire",
+      "posture": "NEUTRAL",
+      "provenance": {
+        "fields": {
+          "faction_id": "OBSERVED",
+          "faction_type": "OBSERVED",
+          "goodwill": "OBSERVED",
+          "name": "OBSERVED",
+          "relation": "OBSERVED"
+        }
+      },
+      "quest_relevant": null,
+      "relation": "Neutral",
+      "settlements": [],
+      "strategic_notes": [],
+      "trade_relevant": null
+    },
+    {
+      "faction_id": "TribeRoughNeanderthal",
+      "faction_type": "TribeRoughNeanderthal",
+      "goodwill": -80,
+      "name": "People of Kisthuuman",
+      "posture": "HOSTILE",
+      "provenance": {
+        "fields": {
+          "faction_id": "OBSERVED",
+          "faction_type": "OBSERVED",
+          "goodwill": "OBSERVED",
+          "name": "OBSERVED",
+          "relation": "OBSERVED"
+        }
+      },
+      "quest_relevant": null,
+      "relation": "Hostile",
+      "settlements": [],
+      "strategic_notes": [],
+      "trade_relevant": null
+    },
+    {
+      "faction_id": "PirateYttakin",
+      "faction_type": "PirateYttakin",
+      "goodwill": -100,
+      "name": "Kuhawytt",
+      "posture": "HOSTILE",
+      "provenance": {
+        "fields": {
+          "faction_id": "OBSERVED",
+          "faction_type": "OBSERVED",
+          "goodwill": "OBSERVED",
+          "name": "OBSERVED",
+          "relation": "OBSERVED"
+        }
+      },
+      "quest_relevant": null,
+      "relation": "Hostile",
+      "settlements": [],
+      "strategic_notes": [],
+      "trade_relevant": null
+    },
+    {
+      "faction_id": "TribeSavageImpid",
+      "faction_type": "TribeSavageImpid",
+      "goodwill": -100,
+      "name": "Vzkachess",
+      "posture": "HOSTILE",
+      "provenance": {
+        "fields": {
+          "faction_id": "OBSERVED",
+          "faction_type": "OBSERVED",
+          "goodwill": "OBSERVED",
+          "name": "OBSERVED",
+          "relation": "OBSERVED"
+        }
+      },
+      "quest_relevant": null,
+      "relation": "Hostile",
+      "settlements": [],
+      "strategic_notes": [],
+      "trade_relevant": null
+    },
+    {
+      "faction_id": "OutlanderRoughPig",
+      "faction_type": "OutlanderRoughPig",
+      "goodwill": -80,
+      "name": "Poikpoink Pact",
+      "posture": "HOSTILE",
+      "provenance": {
+        "fields": {
+          "faction_id": "OBSERVED",
+          "faction_type": "OBSERVED",
+          "goodwill": "OBSERVED",
+          "name": "OBSERVED",
+          "relation": "OBSERVED"
+        }
+      },
+      "quest_relevant": null,
+      "relation": "Hostile",
+      "settlements": [],
+      "strategic_notes": [],
+      "trade_relevant": null
+    },
+    {
+      "faction_id": "PirateWaster",
+      "faction_type": "PirateWaster",
+      "goodwill": -100,
+      "name": "Garbage Trash",
+      "posture": "HOSTILE",
+      "provenance": {
+        "fields": {
+          "faction_id": "OBSERVED",
+          "faction_type": "OBSERVED",
+          "goodwill": "OBSERVED",
+          "name": "OBSERVED",
+          "relation": "OBSERVED"
+        }
+      },
+      "quest_relevant": null,
+      "relation": "Hostile",
+      "settlements": [],
+      "strategic_notes": [],
+      "trade_relevant": null
+    },
+    {
+      "faction_id": "Ancients",
+      "faction_type": "Ancients",
+      "goodwill": 0,
+      "name": "Ancients",
+      "posture": "NEUTRAL",
+      "provenance": {
+        "fields": {
+          "faction_id": "OBSERVED",
+          "faction_type": "OBSERVED",
+          "goodwill": "OBSERVED",
+          "name": "OBSERVED",
+          "relation": "OBSERVED"
+        }
+      },
+      "quest_relevant": null,
+      "relation": "Neutral",
+      "settlements": [],
+      "strategic_notes": [],
+      "trade_relevant": null
+    },
+    {
+      "faction_id": "AncientsHostile",
+      "faction_type": "AncientsHostile",
+      "goodwill": -100,
+      "name": "Ancients",
+      "posture": "HOSTILE",
+      "provenance": {
+        "fields": {
+          "faction_id": "OBSERVED",
+          "faction_type": "OBSERVED",
+          "goodwill": "OBSERVED",
+          "name": "OBSERVED",
+          "relation": "OBSERVED"
+        }
+      },
+      "quest_relevant": null,
+      "relation": "Hostile",
+      "settlements": [],
+      "strategic_notes": [],
+      "trade_relevant": null
+    },
+    {
+      "faction_id": "Mechanoid",
+      "faction_type": "Mechanoid",
+      "goodwill": -100,
+      "name": "Armzen Mechhive",
+      "posture": "HOSTILE",
+      "provenance": {
+        "fields": {
+          "faction_id": "OBSERVED",
+          "faction_type": "OBSERVED",
+          "goodwill": "OBSERVED",
+          "name": "OBSERVED",
+          "relation": "OBSERVED"
+        }
+      },
+      "quest_relevant": null,
+      "relation": "Hostile",
+      "settlements": [],
+      "strategic_notes": [],
+      "trade_relevant": null
+    },
+    {
+      "faction_id": "Insect",
+      "faction_type": "Insect",
+      "goodwill": -100,
+      "name": "Sorne Geneline",
+      "posture": "HOSTILE",
+      "provenance": {
+        "fields": {
+          "faction_id": "OBSERVED",
+          "faction_type": "OBSERVED",
+          "goodwill": "OBSERVED",
+          "name": "OBSERVED",
+          "relation": "OBSERVED"
+        }
+      },
+      "quest_relevant": null,
+      "relation": "Hostile",
+      "settlements": [],
+      "strategic_notes": [],
+      "trade_relevant": null
+    },
+    {
+      "faction_id": "HoraxCult",
+      "faction_type": "HoraxCult",
+      "goodwill": -100,
+      "name": "The Servants of Horax",
+      "posture": "HOSTILE",
+      "provenance": {
+        "fields": {
+          "faction_id": "OBSERVED",
+          "faction_type": "OBSERVED",
+          "goodwill": "OBSERVED",
+          "name": "OBSERVED",
+          "relation": "OBSERVED"
+        }
+      },
+      "quest_relevant": null,
+      "relation": "Hostile",
+      "settlements": [],
+      "strategic_notes": [],
+      "trade_relevant": null
+    },
+    {
+      "faction_id": "Entities",
+      "faction_type": "Entities",
+      "goodwill": -100,
+      "name": "Dark entities",
+      "posture": "HOSTILE",
+      "provenance": {
+        "fields": {
+          "faction_id": "OBSERVED",
+          "faction_type": "OBSERVED",
+          "goodwill": "OBSERVED",
+          "name": "OBSERVED",
+          "relation": "OBSERVED"
+        }
+      },
+      "quest_relevant": null,
+      "relation": "Hostile",
+      "settlements": [],
+      "strategic_notes": [],
+      "trade_relevant": null
+    },
+    {
+      "faction_id": "PlayerColony",
+      "faction_type": "PlayerColony",
+      "goodwill": 0,
+      "name": "New Arrivals",
+      "posture": "NEUTRAL",
+      "provenance": {
+        "fields": {
+          "faction_id": "OBSERVED",
+          "faction_type": "OBSERVED",
+          "goodwill": "OBSERVED",
+          "name": "OBSERVED",
+          "relation": "UNKNOWN"
+        }
+      },
+      "quest_relevant": null,
+      "relation": null,
+      "settlements": [],
+      "strategic_notes": [],
+      "trade_relevant": null
+    }
+  ],
+  "factions_status": "PARTIAL",
+  "field_provenance": {
+    "caravan": "NEEDS_PROBE",
+    "expansion": "DEFERRED",
+    "factions": "PARTIAL",
+    "game": "PARTIAL",
+    "geography": "OBSERVED",
+    "quests": "PARTIAL",
+    "trade": "NEEDS_PROBE"
+  },
+  "game": {
+    "api_version": "v1",
+    "current_day": 3,
+    "current_tile_id": "100781",
+    "difficulty": null,
+    "difficulty_source": null,
+    "dlc_package_ids": [
+      "ludeon.rimworld.royalty",
+      "ludeon.rimworld.ideology",
+      "ludeon.rimworld.biotech",
+      "ludeon.rimworld.anomaly"
+    ],
+    "map_id": 0,
+    "mod_package_ids": [
+      "brrainz.harmony",
+      "ludeon.rimworld",
+      "ludeon.rimworld.royalty",
+      "ludeon.rimworld.ideology",
+      "ludeon.rimworld.biotech",
+      "ludeon.rimworld.anomaly",
+      "redeyedev.rimapi",
+      "rimplayer.bridge"
+    ],
+    "observation_tick": 233000,
+    "provenance": {
+      "fields": {
+        "current_day": "OBSERVED",
+        "current_tile_id": "OBSERVED",
+        "difficulty": "UNKNOWN",
+        "dlc_package_ids": "OBSERVED",
+        "mod_package_ids": "OBSERVED",
+        "rimapi_version": "OBSERVED",
+        "rimworld_version": "OBSERVED",
+        "scenario": "NEEDS_PROBE",
+        "season": "PARTIAL",
+        "storyteller": "OBSERVED",
+        "world_seed": "UNKNOWN"
+      }
+    },
+    "rimapi_version": "1.10.0",
+    "rimworld_version": "1.5.4063",
+    "scenario": null,
+    "season": null,
+    "storyteller": "Randy",
+    "world_seed": null,
+    "world_seed_source": null
+  },
+  "geography": {
+    "current_tile": {
+      "biome": "TemperateForest",
+      "environment_classes": [
+        "TEMPERATE"
+      ],
+      "hilliness": "Flat",
+      "provenance": {
+        "fields": {
+          "biome": "OBSERVED",
+          "environment_classes": "DERIVED",
+          "hilliness": "OBSERVED",
+          "rainfall": "OBSERVED",
+          "temperature": "OBSERVED",
+          "tile_id": "OBSERVED"
+        }
+      },
+      "rainfall": 1187.0,
+      "temperature": 16.0,
+      "tile_id": "100781"
+    },
+    "expansion_candidates_status": "DEFERRED",
+    "land_tile_count": 58678,
+    "provenance": {
+      "fields": {
+        "current_tile": "OBSERVED",
+        "land_tile_count": "DERIVED",
+        "sites": "OBSERVED",
+        "tile_count": "OBSERVED"
+      }
+    },
+    "roads_rivers_status": "NOT_EXPOSED",
+    "sites_status": "PARTIAL",
+    "tile_count": 119904
+  },
+  "nearby": {
+    "nearby": [
+      {
+        "faction_id": null,
+        "faction_name": "Wasus",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Lajitas",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "0",
+        "tile_id": "71104",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "The Breixo Covenant",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Balxigobarir Cliff",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "1",
+        "tile_id": "29235",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "The Broken Empire",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Lepcis",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "2",
+        "tile_id": "59550",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "People of Kisthuuman",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Gobahthor",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "3",
+        "tile_id": "61774",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Kuhawytt",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Kysraw",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "4",
+        "tile_id": "59414",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Vzkachess",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Suoch",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "5",
+        "tile_id": "114774",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Poikpoink Pact",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Boowelg",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "6",
+        "tile_id": "8485",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Garbage Trash",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Youven",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "7",
+        "tile_id": "4533",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Poikpoink Pact",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Wipi-Mur",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "8",
+        "tile_id": "97786",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Poikpoink Pact",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Squomoinsqu",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "9",
+        "tile_id": "69043",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "The Breixo Covenant",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Croio",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "10",
+        "tile_id": "40376",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "The Broken Empire",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Dara",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "11",
+        "tile_id": "9118",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Garbage Trash",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Garbage Port",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "12",
+        "tile_id": "15076",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Poikpoink Pact",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Boo-Gon",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "13",
+        "tile_id": "50048",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "The Broken Empire",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Nusus",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "14",
+        "tile_id": "99573",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "The Breixo Covenant",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Dorgal",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "15",
+        "tile_id": "100805",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "The Breixo Covenant",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Blue Plateau",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "16",
+        "tile_id": "57899",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Poikpoink Pact",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Li-Poi",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "17",
+        "tile_id": "50933",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "The Breixo Covenant",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Blue Gabela",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "18",
+        "tile_id": "21396",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "The Breixo Covenant",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Busto",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "19",
+        "tile_id": "73682",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "People of Kisthuuman",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Wedursel",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "20",
+        "tile_id": "58457",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Wasus",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Salvation",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "21",
+        "tile_id": "88892",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Kuhawytt",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Kolbytt",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "22",
+        "tile_id": "83771",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "The Broken Empire",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Kosmoslos",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "23",
+        "tile_id": "40490",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Wasus",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Rahinis",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "24",
+        "tile_id": "35225",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Garbage Trash",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Anca",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "25",
+        "tile_id": "114343",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Wasus",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Andtas",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "26",
+        "tile_id": "26577",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "The Broken Empire",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Syene",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "27",
+        "tile_id": "82632",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Vzkachess",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Selaha",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "28",
+        "tile_id": "41011",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Wasus",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Fineane",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "29",
+        "tile_id": "93938",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Kuhawytt",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Hohakov",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "30",
+        "tile_id": "87072",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "The Breixo Covenant",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Borne Cave",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "31",
+        "tile_id": "90149",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Wasus",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Surgeon's Village",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "32",
+        "tile_id": "45505",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Vzkachess",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Hotchz",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "33",
+        "tile_id": "19194",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "The Breixo Covenant",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Red Basin",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "34",
+        "tile_id": "18319",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Vzkachess",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Rovzess",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "35",
+        "tile_id": "32683",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Garbage Trash",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Dodater",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "36",
+        "tile_id": "82704",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "The Breixo Covenant",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Purple Caboacur",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "37",
+        "tile_id": "73634",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "The Breixo Covenant",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Purple Lagoon",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "38",
+        "tile_id": "38391",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Kuhawytt",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Kolkol",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "39",
+        "tile_id": "100521",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Kuhawytt",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Oybanby",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "40",
+        "tile_id": "16358",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Wasus",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Togetherness Town",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "41",
+        "tile_id": "102064",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "The Broken Empire",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Oescus",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "42",
+        "tile_id": "7496",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Vzkachess",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Fovlaths",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "43",
+        "tile_id": "21577",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Poikpoink Pact",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Moinkpi",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "44",
+        "tile_id": "104980",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "People of Kisthuuman",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Ludfwothuu",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "45",
+        "tile_id": "64806",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Vzkachess",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Rozsega",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "46",
+        "tile_id": "8695",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Vzkachess",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Liva",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "47",
+        "tile_id": "72511",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Poikpoink Pact",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Gwu-Wope",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "48",
+        "tile_id": "2230",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "The Breixo Covenant",
+        "goodwill": null,
+        "is_player": false,
+        "name": "\u00d1ale Expanse",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "49",
+        "tile_id": "31063",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "The Broken Empire",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Behdet",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "50",
+        "tile_id": "82592",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Kuhawytt",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Dulban",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "51",
+        "tile_id": "111721",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Kuhawytt",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Hodobak",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "52",
+        "tile_id": "24003",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Kuhawytt",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Wyshwyshkol",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "53",
+        "tile_id": "30748",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Kuhawytt",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Rawbersh",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "54",
+        "tile_id": "142",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "The Broken Empire",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Troy",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "55",
+        "tile_id": "117092",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Poikpoink Pact",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Mug-Gle",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "56",
+        "tile_id": "113551",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "The Breixo Covenant",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Brinne Oasis",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "57",
+        "tile_id": "113878",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Garbage Trash",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Venom Abattoir",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "58",
+        "tile_id": "81473",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Kuhawytt",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Rawakbyon",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "59",
+        "tile_id": "101896",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "The Breixo Covenant",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Br\u00eddorre",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "60",
+        "tile_id": "79222",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Garbage Trash",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Pollution Tank",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "61",
+        "tile_id": "33198",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "The Broken Empire",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Galatia",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "62",
+        "tile_id": "115681",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Kuhawytt",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Fyyul",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "63",
+        "tile_id": "14751",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "Poikpoink Pact",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Mowmowpoik",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "64",
+        "tile_id": "110521",
+        "tradeable": null
+      },
+      {
+        "faction_id": null,
+        "faction_name": "The Broken Empire",
+        "goodwill": null,
+        "is_player": false,
+        "name": "Geus",
+        "provenance": {
+          "fields": {
+            "faction_id": "UNKNOWN",
+            "is_player": "OBSERVED",
+            "name": "OBSERVED",
+            "settlement_id": "OBSERVED",
+            "tile_id": "OBSERVED",
+            "tradeable": "UNKNOWN"
+          }
+        },
+        "relation": null,
+        "settlement_id": "65",
+        "tile_id": "41654",
+        "tradeable": null
+      }
+    ],
+    "nearest_friendly": null,
+    "nearest_hostile": null,
+    "nearest_trade": null,
+    "provenance": {
+      "fields": {
+        "nearby": "OBSERVED",
+        "nearest_friendly": "NEEDS_PROBE",
+        "nearest_hostile": "NEEDS_PROBE",
+        "nearest_trade": "NEEDS_PROBE",
+        "travel_accessibility": "NEEDS_PROBE"
+      }
+    },
+    "ranking_basis": "unavailable_without_travel_cost",
+    "travel_accessibility_status": "NEEDS_PROBE"
+  },
+  "observation_tick": 233000,
+  "quest_evaluations": [],
+  "quest_posture_for_grand": "NO_ACTIVE_QUESTS_OR_UNOBSERVED",
+  "quests_active": [],
+  "quests_historical": [],
+  "quests_status": "PARTIAL",
+  "settlements": [
+    {
+      "faction_id": null,
+      "faction_name": "New Arrivals",
+      "goodwill": null,
+      "is_player": true,
+      "name": "Colony",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "66",
+      "tile_id": "100781",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Wasus",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Lajitas",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "0",
+      "tile_id": "71104",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "The Breixo Covenant",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Balxigobarir Cliff",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "1",
+      "tile_id": "29235",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "The Broken Empire",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Lepcis",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "2",
+      "tile_id": "59550",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "People of Kisthuuman",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Gobahthor",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "3",
+      "tile_id": "61774",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Kuhawytt",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Kysraw",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "4",
+      "tile_id": "59414",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Vzkachess",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Suoch",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "5",
+      "tile_id": "114774",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Poikpoink Pact",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Boowelg",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "6",
+      "tile_id": "8485",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Garbage Trash",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Youven",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "7",
+      "tile_id": "4533",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Poikpoink Pact",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Wipi-Mur",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "8",
+      "tile_id": "97786",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Poikpoink Pact",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Squomoinsqu",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "9",
+      "tile_id": "69043",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "The Breixo Covenant",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Croio",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "10",
+      "tile_id": "40376",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "The Broken Empire",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Dara",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "11",
+      "tile_id": "9118",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Garbage Trash",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Garbage Port",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "12",
+      "tile_id": "15076",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Poikpoink Pact",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Boo-Gon",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "13",
+      "tile_id": "50048",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "The Broken Empire",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Nusus",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "14",
+      "tile_id": "99573",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "The Breixo Covenant",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Dorgal",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "15",
+      "tile_id": "100805",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "The Breixo Covenant",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Blue Plateau",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "16",
+      "tile_id": "57899",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Poikpoink Pact",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Li-Poi",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "17",
+      "tile_id": "50933",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "The Breixo Covenant",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Blue Gabela",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "18",
+      "tile_id": "21396",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "The Breixo Covenant",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Busto",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "19",
+      "tile_id": "73682",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "People of Kisthuuman",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Wedursel",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "20",
+      "tile_id": "58457",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Wasus",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Salvation",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "21",
+      "tile_id": "88892",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Kuhawytt",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Kolbytt",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "22",
+      "tile_id": "83771",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "The Broken Empire",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Kosmoslos",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "23",
+      "tile_id": "40490",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Wasus",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Rahinis",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "24",
+      "tile_id": "35225",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Garbage Trash",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Anca",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "25",
+      "tile_id": "114343",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Wasus",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Andtas",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "26",
+      "tile_id": "26577",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "The Broken Empire",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Syene",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "27",
+      "tile_id": "82632",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Vzkachess",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Selaha",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "28",
+      "tile_id": "41011",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Wasus",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Fineane",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "29",
+      "tile_id": "93938",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Kuhawytt",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Hohakov",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "30",
+      "tile_id": "87072",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "The Breixo Covenant",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Borne Cave",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "31",
+      "tile_id": "90149",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Wasus",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Surgeon's Village",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "32",
+      "tile_id": "45505",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Vzkachess",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Hotchz",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "33",
+      "tile_id": "19194",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "The Breixo Covenant",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Red Basin",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "34",
+      "tile_id": "18319",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Vzkachess",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Rovzess",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "35",
+      "tile_id": "32683",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Garbage Trash",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Dodater",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "36",
+      "tile_id": "82704",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "The Breixo Covenant",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Purple Caboacur",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "37",
+      "tile_id": "73634",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "The Breixo Covenant",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Purple Lagoon",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "38",
+      "tile_id": "38391",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Kuhawytt",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Kolkol",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "39",
+      "tile_id": "100521",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Kuhawytt",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Oybanby",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "40",
+      "tile_id": "16358",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Wasus",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Togetherness Town",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "41",
+      "tile_id": "102064",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "The Broken Empire",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Oescus",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "42",
+      "tile_id": "7496",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Vzkachess",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Fovlaths",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "43",
+      "tile_id": "21577",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Poikpoink Pact",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Moinkpi",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "44",
+      "tile_id": "104980",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "People of Kisthuuman",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Ludfwothuu",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "45",
+      "tile_id": "64806",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Vzkachess",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Rozsega",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "46",
+      "tile_id": "8695",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Vzkachess",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Liva",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "47",
+      "tile_id": "72511",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Poikpoink Pact",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Gwu-Wope",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "48",
+      "tile_id": "2230",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "The Breixo Covenant",
+      "goodwill": null,
+      "is_player": false,
+      "name": "\u00d1ale Expanse",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "49",
+      "tile_id": "31063",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "The Broken Empire",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Behdet",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "50",
+      "tile_id": "82592",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Kuhawytt",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Dulban",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "51",
+      "tile_id": "111721",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Kuhawytt",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Hodobak",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "52",
+      "tile_id": "24003",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Kuhawytt",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Wyshwyshkol",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "53",
+      "tile_id": "30748",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Kuhawytt",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Rawbersh",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "54",
+      "tile_id": "142",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "The Broken Empire",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Troy",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "55",
+      "tile_id": "117092",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Poikpoink Pact",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Mug-Gle",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "56",
+      "tile_id": "113551",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "The Breixo Covenant",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Brinne Oasis",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "57",
+      "tile_id": "113878",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Garbage Trash",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Venom Abattoir",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "58",
+      "tile_id": "81473",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Kuhawytt",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Rawakbyon",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "59",
+      "tile_id": "101896",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "The Breixo Covenant",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Br\u00eddorre",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "60",
+      "tile_id": "79222",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Garbage Trash",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Pollution Tank",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "61",
+      "tile_id": "33198",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "The Broken Empire",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Galatia",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "62",
+      "tile_id": "115681",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Kuhawytt",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Fyyul",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "63",
+      "tile_id": "14751",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "Poikpoink Pact",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Mowmowpoik",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "64",
+      "tile_id": "110521",
+      "tradeable": null
+    },
+    {
+      "faction_id": null,
+      "faction_name": "The Broken Empire",
+      "goodwill": null,
+      "is_player": false,
+      "name": "Geus",
+      "provenance": {
+        "fields": {
+          "faction_id": "UNKNOWN",
+          "is_player": "OBSERVED",
+          "name": "OBSERVED",
+          "settlement_id": "OBSERVED",
+          "tile_id": "OBSERVED",
+          "tradeable": "UNKNOWN"
+        }
+      },
+      "relation": null,
+      "settlement_id": "65",
+      "tile_id": "41654",
+      "tradeable": null
+    }
+  ],
+  "settlements_status": "PARTIAL",
+  "trade": {
+    "destinations": [],
+    "export_candidates": [],
+    "provenance": {
+      "fields": {}
+    },
+    "survival_reserves_protected": true,
+    "trade_needs": [],
+    "traders_defs_status": "PARTIAL"
+  }
+}

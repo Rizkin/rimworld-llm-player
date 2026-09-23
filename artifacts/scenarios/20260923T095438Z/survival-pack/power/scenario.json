@@ -1,0 +1,281 @@
+{
+  "scenario": "power",
+  "scenario_id": "SCENARIO-08",
+  "verdict": "BLOCKED",
+  "runner_verdict": "PASS",
+  "gate_9b_touched": false,
+  "normal_profile_touched": false,
+  "artifact_dir": "artifacts\\scenarios\\20260923T095438Z\\survival-pack\\power",
+  "contract_capability": "SUFFICIENT_RIMAPI_POWER_DISABLE",
+  "harness_capability": "NEEDS_TRANSPORT_POWER_FIXTURE_AND_DISABLE",
+  "setup_calls": [
+    {
+      "tag": "TEST_SCENARIO_SETUP",
+      "method": "POST",
+      "route": "/api/extensions/rimplayer-test/create-power-fixture",
+      "body": {
+        "map_id": 0
+      },
+      "category": "API_FAILURE",
+      "http_status": 404,
+      "ok": false,
+      "error_message": "Endpoint not found: POST /api/extensions/rimplayer-test/create-power-fixture"
+    }
+  ],
+  "cleanup_calls": [],
+  "controller_response": {},
+  "cleanup": {
+    "ok": false,
+    "method": null,
+    "attempted": false
+  },
+  "baseline": {},
+  "power_setup": {
+    "attempted": true,
+    "created": false,
+    "ok": false,
+    "consumer_powered": false,
+    "source_building_id": null,
+    "consumer_building_id": null,
+    "error": "Endpoint not found: POST /api/extensions/rimplayer-test/create-power-fixture"
+  },
+  "effect_verification": {},
+  "reset": {
+    "ok": true,
+    "baseline": "rimplayer_survival_pack_baseline",
+    "reload_tick": 381497,
+    "hostile_after": 0,
+    "hostile_presence_after": false,
+    "combat_phase_after": "NO_THREAT",
+    "population_after": 3,
+    "drafted_after": [],
+    "paused_after": false,
+    "windows_after": [
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      },
+      {
+        "window_type": "EditWindow_Log",
+        "force_pause": false
+      },
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      },
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      },
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      },
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      }
+    ],
+    "blocking_dialog": false,
+    "baseline_tick": 382233,
+    "baseline_colonist_ids": [
+      44493,
+      44500,
+      44503
+    ]
+  },
+  "failures": [
+    {
+      "category": "POWER_SETUP_FAILED",
+      "message": "Endpoint not found: POST /api/extensions/rimplayer-test/create-power-fixture"
+    }
+  ],
+  "ctrl001": [],
+  "catalogue": [
+    {
+      "id": "POWER_SETUP_FAILED",
+      "severity": "P1",
+      "count": 1
+    }
+  ],
+  "wall_time_s": 22.228,
+  "savedata": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+  "bot_disposable": true,
+  "run_id": "4bcde97c-f914-44c1-a1e1-f795ecd7c4b5",
+  "timeline_id": "82032346-763f-4888-ad27-2dd9dc3b7f93",
+  "prepare": {
+    "ok": true,
+    "suite": "run_prepare",
+    "mode": "attached",
+    "tile_id": null,
+    "population": 3,
+    "game_tick": 381917
+  },
+  "pre_baseline": {
+    "game_tick": 382233,
+    "population": 3,
+    "hostile_presence": false,
+    "hostile_count": 0,
+    "combat_phase": "NO_THREAT",
+    "under_attack": false,
+    "colonist_ids": [
+      44493,
+      44500,
+      44503
+    ],
+    "drafted_ids": [],
+    "alerts": [
+      {
+        "label": "Colonist needs rescue",
+        "explanation": "These colonists are incapacitated on the ground:\n  - Karlsen\r\n\nSend another colonist to rescue them and carry them back to bed.\n\n(To rescue, select another colonist, then right click on the victim and select Rescue.)",
+        "priority": "Critical",
+        "targets": [
+          44493
+        ],
+        "cells": []
+      },
+      {
+        "label": "Medical emergency",
+        "explanation": "People are at risk of death because of severe illness:\n  - Karlsen\n\nMake sure that they get the best medical care possible.",
+        "priority": "Critical",
+        "targets": [
+          44493
+        ],
+        "cells": []
+      },
+      {
+        "label": "Low food",
+        "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 3\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "1 colonists idle",
+        "explanation": "These colonists are wandering idly:\n  - Christy\n\nYou should probably find them something productive to do.",
+        "priority": "Medium",
+        "targets": [
+          44500
+        ],
+        "cells": []
+      },
+      {
+        "label": "Low medicine",
+        "explanation": "You have no medicine left in storage.\n\nBuy more medicine from traders.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Need colonist beds",
+        "explanation": "You have more colonists than you have colonist beds. Someone will lack a place to sleep.\n\nEither make more beds, or change a prisoner bed to a colonist bed.\n\nIf you have no resources, sleeping spots are free and can be placed instantly.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Pen needed",
+        "explanation": "Some of your tame animals are roamers. If not kept in a pen or roped to a caravan hitching spot, they will wander away.\r\n\r\nCreate an animal pen by building a pen marker inside a fenced, barricaded, or walled area. Select the pen marker to see which animals it accepts and how many its pen can support.\n\nYour animal handlers will bring animals to their assigned pen automatically.\n\nA pen needs a door or gate to admit animals.",
+        "priority": "Medium",
+        "targets": [
+          44659
+        ],
+        "cells": []
+      },
+      {
+        "label": "Colonist left unburied",
+        "explanation": "A colonist is left unburied.\n\nThis may negatively affect your colonists' mood.",
+        "priority": "High",
+        "targets": [
+          43621,
+          43779,
+          43867,
+          43875
+        ],
+        "cells": []
+      },
+      {
+        "label": "Hunter lacks suitable weapon",
+        "explanation": "A colonist is assigned to work as a hunter but does not have a ranged weapon appropriate for hunting.\n\nThey will not hunt until they are carrying an appropriate weapon.\n\nThe following colonists are assigned as hunters and need suitable ranged weapons:\n  - Christy\n  - Roseman",
+        "priority": "High",
+        "targets": [
+          44500,
+          44503
+        ],
+        "cells": []
+      },
+      {
+        "label": "Need meal source",
+        "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+        "priority": "Medium",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Need recreation variety",
+        "explanation": "There are only 2 different recreation types available in Theodore, but at the current expectations level (very low), colonists need 3 different kinds of recreation to remain satisfied. Provide recreation variety supplying a new, different kind of recreation.\n\nAvailable recreation types:\n  - Solitary relaxation\r\n  - Social interaction\n\nMissing recreation types:\n  - Dexterity play\n  - Cerebral play\n  - Television watching\n  - Telescope study\n  - Music\n  - Chemical consumption\n  - Food consumption\n  - Reading\n\nNote: You can check the recreation type of any item in its stats page, accessible with the 'i' button.",
+        "priority": "Medium",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Starvation",
+        "explanation": "These colonists are starving:\n  - Karlsen\r\n  - Christy\r\n  - Roseman\n\nGet them some food.",
+        "priority": "High",
+        "targets": [
+          44493,
+          44500,
+          44503
+        ],
+        "cells": []
+      },
+      {
+        "label": "Major break risk",
+        "explanation": "These colonists are in a very poor mood and may have a major mental break at any time:\n  - Christy\r\n\r\nCheck these colonists' Needs tab to see what's bothering them.\n\nTo make colonists feel better, you can do things like make them fancy meals, give them more recreation hours per day and nicer recreation objects, place them in beautiful environments, have them drink and smoke, and much more.",
+        "priority": "Critical",
+        "targets": [
+          44500
+        ],
+        "cells": []
+      },
+      {
+        "label": "Animal starvation",
+        "explanation": "These colony animals are starving:\n  - Doll (labrador retriever)\n\nGet them some food.",
+        "priority": "Medium",
+        "targets": [
+          11028
+        ],
+        "cells": []
+      }
+    ],
+    "paused": false,
+    "map_id": 0
+  },
+  "reason": "POWER_SETUP_FAILED",
+  "suite_continue": true,
+  "phase_timeline": [
+    {
+      "from": "STARTING",
+      "to": "STARTING",
+      "game_tick": 0,
+      "wall_s": 0.0,
+      "note": "prepare_colony"
+    },
+    {
+      "from": "STARTING",
+      "to": "BASELINE",
+      "game_tick": 382233,
+      "wall_s": 7.097,
+      "note": ""
+    },
+    {
+      "from": "BASELINE",
+      "to": "COMPLETE",
+      "game_tick": 381497,
+      "wall_s": 14.693,
+      "note": ""
+    }
+  ],
+  "no_progress_events": 0,
+  "pause_events": []
+}

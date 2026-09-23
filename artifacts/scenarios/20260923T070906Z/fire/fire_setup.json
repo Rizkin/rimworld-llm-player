@@ -1,0 +1,210 @@
+{
+  "ok": true,
+  "http_status": 200,
+  "body": {
+    "map_id": 0,
+    "x": 121,
+    "z": 165,
+    "size": 0.8
+  },
+  "response": {
+    "map_id": 0,
+    "x": 121,
+    "z": 165,
+    "size": 0.8,
+    "fires_at_cell_before": 0,
+    "fires_at_cell_after": 1,
+    "started": true,
+    "home_marked": 25,
+    "extension": "rimplayer-test",
+    "capability": "fire"
+  },
+  "safe_cell": {
+    "ok": true,
+    "x": 121,
+    "z": 165,
+    "reasons": [
+      "near_colonists_r2",
+      "terrain:SoilRich",
+      "not_on_pawn",
+      "not_critical_stockpile",
+      "not_adjacent_chemfuel_explosives"
+    ],
+    "center": {
+      "x": 123,
+      "z": 165
+    },
+    "candidates_considered": 15,
+    "candidates": [
+      {
+        "x": 121,
+        "z": 165,
+        "reasons": [
+          "near_colonists_r2",
+          "terrain:SoilRich",
+          "not_on_pawn",
+          "not_critical_stockpile",
+          "not_adjacent_chemfuel_explosives"
+        ]
+      },
+      {
+        "x": 123,
+        "z": 163,
+        "reasons": [
+          "near_colonists_r2",
+          "terrain:SoilRich",
+          "not_on_pawn",
+          "not_critical_stockpile",
+          "not_adjacent_chemfuel_explosives"
+        ]
+      },
+      {
+        "x": 123,
+        "z": 167,
+        "reasons": [
+          "near_colonists_r2",
+          "terrain:SoilRich",
+          "not_on_pawn",
+          "not_critical_stockpile",
+          "not_adjacent_chemfuel_explosives"
+        ]
+      },
+      {
+        "x": 125,
+        "z": 165,
+        "reasons": [
+          "near_colonists_r2",
+          "terrain:SoilRich",
+          "not_on_pawn",
+          "not_critical_stockpile",
+          "not_adjacent_chemfuel_explosives"
+        ]
+      },
+      {
+        "x": 121,
+        "z": 164,
+        "reasons": [
+          "near_colonists_r2",
+          "terrain:SoilRich",
+          "not_on_pawn",
+          "not_critical_stockpile",
+          "not_adjacent_chemfuel_explosives"
+        ]
+      },
+      {
+        "x": 121,
+        "z": 166,
+        "reasons": [
+          "near_colonists_r2",
+          "terrain:SoilRich",
+          "not_on_pawn",
+          "not_critical_stockpile",
+          "not_adjacent_chemfuel_explosives"
+        ]
+      },
+      {
+        "x": 122,
+        "z": 163,
+        "reasons": [
+          "near_colonists_r2",
+          "terrain:SoilRich",
+          "not_on_pawn",
+          "not_critical_stockpile",
+          "not_adjacent_chemfuel_explosives"
+        ]
+      },
+      {
+        "x": 122,
+        "z": 167,
+        "reasons": [
+          "near_colonists_r2",
+          "terrain:SoilRich",
+          "not_on_pawn",
+          "not_critical_stockpile",
+          "not_adjacent_chemfuel_explosives"
+        ]
+      },
+      {
+        "x": 124,
+        "z": 163,
+        "reasons": [
+          "near_colonists_r2",
+          "terrain:SoilRich",
+          "not_on_pawn",
+          "not_critical_stockpile",
+          "not_adjacent_chemfuel_explosives"
+        ]
+      },
+      {
+        "x": 124,
+        "z": 167,
+        "reasons": [
+          "near_colonists_r2",
+          "terrain:Mud",
+          "not_on_pawn",
+          "not_critical_stockpile",
+          "not_adjacent_chemfuel_explosives"
+        ]
+      },
+      {
+        "x": 125,
+        "z": 166,
+        "reasons": [
+          "near_colonists_r2",
+          "terrain:SoilRich",
+          "not_on_pawn",
+          "not_critical_stockpile",
+          "not_adjacent_chemfuel_explosives"
+        ]
+      },
+      {
+        "x": 121,
+        "z": 163,
+        "reasons": [
+          "near_colonists_r2",
+          "terrain:SoilRich",
+          "not_on_pawn",
+          "not_critical_stockpile",
+          "not_adjacent_chemfuel_explosives"
+        ]
+      },
+      {
+        "x": 121,
+        "z": 167,
+        "reasons": [
+          "near_colonists_r2",
+          "terrain:SoilRich",
+          "not_on_pawn",
+          "not_critical_stockpile",
+          "not_adjacent_chemfuel_explosives"
+        ]
+      },
+      {
+        "x": 125,
+        "z": 163,
+        "reasons": [
+          "near_colonists_r2",
+          "terrain:Gravel",
+          "not_on_pawn",
+          "not_critical_stockpile",
+          "not_adjacent_chemfuel_explosives"
+        ]
+      },
+      {
+        "x": 125,
+        "z": 167,
+        "reasons": [
+          "near_colonists_r2",
+          "terrain:SoilRich",
+          "not_on_pawn",
+          "not_critical_stockpile",
+          "not_adjacent_chemfuel_explosives"
+        ]
+      }
+    ],
+    "chosen_from_candidates": true
+  },
+  "ignite_errors": [],
+  "log_tag": "TEST_SCENARIO_SETUP",
+  "harness_fought": false
+}

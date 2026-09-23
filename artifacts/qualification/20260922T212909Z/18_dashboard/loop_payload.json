@@ -1,0 +1,197 @@
+{
+  "run_id": "24a1a124-8b15-4152-b2aa-0ce4f7a90d3f",
+  "timeline_id": "dbe2a827-2980-42ba-821d-9ed2f84ffdfc",
+  "elapsed_s": 601.0807414054871,
+  "start_day": 9,
+  "max_days": 2,
+  "day": 10,
+  "population": 2,
+  "food_days": 0.0,
+  "alerts": {
+    "3 colonists idle": {
+      "kind": "IDLE",
+      "opened": 1,
+      "active_ticks": 6815
+    },
+    "Animal starvation": {
+      "kind": "STARVATION",
+      "opened": 1,
+      "active_ticks": 21355
+    },
+    "Colonist left unburied": {
+      "kind": "UNBURIED",
+      "opened": 2,
+      "active_ticks": 24076
+    },
+    "Colonist needs rescue": {
+      "kind": "COLONIST_DOWNED",
+      "opened": 1,
+      "active_ticks": 5479
+    },
+    "Colonists need rescue": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 3,
+      "active_ticks": 27708
+    },
+    "Hunter lacks suitable weapon": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 2,
+      "active_ticks": 12294
+    },
+    "Low food": {
+      "kind": "FOOD_LOW",
+      "opened": 1,
+      "active_ticks": 40002
+    },
+    "Low medicine": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 40002
+    },
+    "Medical emergency": {
+      "kind": "MEDICAL_EMERGENCY",
+      "opened": 4,
+      "active_ticks": 23572
+    },
+    "Medical treatment needed": {
+      "kind": "NEEDS_TREATMENT",
+      "opened": 3,
+      "active_ticks": 8105
+    },
+    "Minor break risk": {
+      "kind": "MENTAL_BREAK_RISK",
+      "opened": 1,
+      "active_ticks": 6815
+    },
+    "Need doctor": {
+      "kind": "NEEDS_TREATMENT",
+      "opened": 3,
+      "active_ticks": 26990
+    },
+    "Need meal source": {
+      "kind": "NO_FOOD_SOURCE",
+      "opened": 1,
+      "active_ticks": 40002
+    },
+    "Need recreation variety": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 40002
+    },
+    "Quest expires in 1 hour": {
+      "kind": "QUEST_AVAILABLE",
+      "opened": 1,
+      "active_ticks": 3860
+    },
+    "Quest expires in 2 hours": {
+      "kind": "QUEST_AVAILABLE",
+      "opened": 1,
+      "active_ticks": 1569
+    },
+    "Quest expires in 3 hours": {
+      "kind": "QUEST_AVAILABLE",
+      "opened": 1,
+      "active_ticks": 2626
+    },
+    "Quest expires in 4 hours": {
+      "kind": "QUEST_AVAILABLE",
+      "opened": 1,
+      "active_ticks": 1006
+    },
+    "Quest expires in 5 hours": {
+      "kind": "QUEST_AVAILABLE",
+      "opened": 1,
+      "active_ticks": 2565
+    },
+    "Quest expires in 6 hours": {
+      "kind": "QUEST_AVAILABLE",
+      "opened": 1,
+      "active_ticks": 2914
+    },
+    "Quest expires in 8 hours": {
+      "kind": "QUEST_AVAILABLE",
+      "opened": 1,
+      "active_ticks": 6815
+    },
+    "Starvation": {
+      "kind": "STARVATION",
+      "opened": 3,
+      "active_ticks": 40002
+    }
+  },
+  "blocking_dialogs": {
+    "blocks_planning": false,
+    "pause_owner": "NONE",
+    "status": "NONE",
+    "events": [],
+    "resolutions": [],
+    "names": []
+  },
+  "strategic_epochs": {
+    "epochs_started": 2,
+    "epochs_completed": 1,
+    "commander_calls": 2,
+    "commander_scheduled": 1,
+    "commander_event": 1,
+    "commander_failures": 0,
+    "pause_failures": 0,
+    "resume_failures": 0,
+    "duplicate_reviews": 0,
+    "real_needle_calls": 5,
+    "heuristic_fallback_calls": 0,
+    "needle_empty_calls": 1,
+    "needle_escalations": 2,
+    "policy_rejections": 0,
+    "reflex_overrides": 0,
+    "needle_runtime": "REAL_LOCAL_AI_16L",
+    "commander_status": "OK",
+    "missed_boundary_count": 1,
+    "requested_model": "~deepseek/deepseek-flash-latest",
+    "resolved_model": "deepseek/deepseek-v4.1-flash",
+    "commander_provider": "Makora",
+    "cloud_failure_class": null,
+    "schema_repair_attempted": 0,
+    "schema_repair_failed": 0,
+    "last_response_hash": "9f66eb29c67ea63692877252899bc2eb20bc862a2fe47aae0e244b56ef542d75",
+    "last_error_paths": [],
+    "last_commander_latency_ms": 8620.588100049645
+  },
+  "grand_strategy": {
+    "pause_calls": 2,
+    "resume_calls": 2,
+    "grand_calls": 3,
+    "grand_scheduled": 1,
+    "grand_event": 1,
+    "commander_calls": 2,
+    "commander_scheduled": 0,
+    "commander_event": 0,
+    "needle_briefs": 2,
+    "retries": 1,
+    "failures": 0,
+    "survival_overrides": 0,
+    "status_label": "ACTIVE",
+    "missed_boundary_count": 0
+  },
+  "needle_schedule": {
+    "scheduled_calls": 4,
+    "event_calls": 2,
+    "coalesced_events": 0,
+    "skipped_duplicates": 0,
+    "skipped_cooldown": 0,
+    "missed_boundary_count": 4
+  },
+  "pause_resume": {
+    "grand_pause": 2,
+    "grand_resume": 2,
+    "strategist_pause_failures": 0,
+    "strategist_resume_failures": 0
+  },
+  "start_tick": 578596,
+  "end_tick": 652182,
+  "epoch_length_days": 1.0,
+  "population_start": 3,
+  "food_start": 0.0,
+  "population_end": 2,
+  "food_end": 0.0,
+  "final_status": "RECORDED"
+}

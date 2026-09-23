@@ -1,0 +1,16 @@
+{
+  "attempted": true,
+  "ok": true,
+  "method": "extinguish-this-fire",
+  "controller_success": false,
+  "http_status": 200,
+  "data": {
+    "map_id": 0,
+    "x": 121,
+    "z": 165,
+    "destroyed_count": 0,
+    "fires_remaining_at_cell": 0,
+    "extension": "rimplayer-test",
+    "capability": "extinguish-fire"
+  }
+}

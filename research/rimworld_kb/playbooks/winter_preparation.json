@@ -1,0 +1,76 @@
+{
+  "id": "PLAYBOOK-WINTER_PREP-0001",
+  "name": "Winter Preparation",
+  "trigger_conditions": [
+    "Growing season nearing end in seasonal biome"
+  ],
+  "severity_levels": [
+    {
+      "level": "HIGH"
+    }
+  ],
+  "immediate_objectives": [
+    "Audit food buffer vs winter length qualitatively"
+  ],
+  "priority_order": [
+    "Calories",
+    "Heat",
+    "Clothing"
+  ],
+  "valid_responses": [
+    "Expand fast crops",
+    "Hunt",
+    "Sew parkas",
+    "Fuel stock"
+  ],
+  "conditional_branches": [
+    {
+      "if": "Food buffer LOW",
+      "then": "Emergency rice + hunting",
+      "else": "Maintain corn labor efficiency"
+    },
+    {
+      "if": "Hydroponics available with reliable power",
+      "then": "Indoor winter grow optional",
+      "else": "Stored food strategy"
+    }
+  ],
+  "do_not_do": [
+    "Start winter depending only on unharvested slow crops"
+  ],
+  "failure_signals": [
+    "Winter food failure mode"
+  ],
+  "exit_conditions": [
+    "Stored nutrition judged SUFFICIENT for winter"
+  ],
+  "followup_actions": [
+    "Schedule mid-winter trade if thin"
+  ],
+  "grand_implications": [],
+  "commander_implications": [],
+  "needle_implications": [],
+  "reflex_implications": [],
+  "layer": [
+    "COMMANDER",
+    "GRAND"
+  ],
+  "ai_importance": "HIGH",
+  "versions": [
+    "1.5"
+  ],
+  "dlc_required": [],
+  "source_ids": [
+    "SRC-000063",
+    "SRC-000100",
+    "SRC-000053"
+  ],
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/Food",
+    "https://www.rimworldwiki.com/wiki/Nutrient_paste_meal",
+    "https://www.rimworldwiki.com/wiki/Events_Guide"
+  ],
+  "confidence": 0.76,
+  "threshold_source_supported": false,
+  "evidence_type": "COMMON_STRATEGY"
+}

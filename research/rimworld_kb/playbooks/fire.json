@@ -1,0 +1,79 @@
+{
+  "id": "PLAYBOOK-FIRE-0001",
+  "name": "Active Fire",
+  "trigger_conditions": [
+    "Fire spreading in colony structures or crops"
+  ],
+  "severity_levels": [
+    {
+      "level": "HIGH"
+    },
+    {
+      "level": "CRITICAL",
+      "if": "Battery/power room or barracks burning"
+    }
+  ],
+  "immediate_objectives": [
+    "Assign firefighting",
+    "Create firebreaks",
+    "Draft to beat flames if needed"
+  ],
+  "priority_order": [
+    "Save pawns",
+    "Protect power/food rooms",
+    "Then fields"
+  ],
+  "valid_responses": [
+    "Firefoam if available",
+    "Deconstruct paths",
+    "Rain wait if safe"
+  ],
+  "conditional_branches": [
+    {
+      "if": "Battery short-circuit fire",
+      "then": "Fight fire; consider isolating battery grids later",
+      "else": "Standard firefight"
+    },
+    {
+      "if": "Crop fire with low food",
+      "then": "Prioritize saving harvest-critical fields",
+      "else": "Accept field loss to save base"
+    }
+  ],
+  "do_not_do": [
+    "Open battery rooms carelessly during electrical fires without plan"
+  ],
+  "failure_signals": [
+    "Base-wide wood conflagration"
+  ],
+  "exit_conditions": [
+    "No spreading fire cells in critical areas"
+  ],
+  "followup_actions": [
+    "Stone upgrades; foam poppers"
+  ],
+  "grand_implications": [],
+  "commander_implications": [],
+  "needle_implications": [],
+  "reflex_implications": [],
+  "layer": [
+    "REFLEX",
+    "NEEDLE"
+  ],
+  "ai_importance": "CRITICAL",
+  "versions": [
+    "1.5"
+  ],
+  "dlc_required": [],
+  "source_ids": [
+    "SRC-000010",
+    "SRC-000040"
+  ],
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/Batteries",
+    "https://www.rimworldwiki.com/wiki/Defense_tactics"
+  ],
+  "confidence": 0.77,
+  "threshold_source_supported": false,
+  "evidence_type": "COMMON_STRATEGY"
+}

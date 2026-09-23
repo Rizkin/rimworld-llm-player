@@ -1,0 +1,79 @@
+{
+  "ok": false,
+  "before": {
+    "food_days": 5.416666666666666,
+    "food_band": "STABLE",
+    "starving_colonists": 0,
+    "meal_stacks": 0,
+    "raw_food_stacks": 0,
+    "accessible_food_stacks": 0,
+    "food_alert": true,
+    "food_alerts": [
+      {
+        "label": "Low food",
+        "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 3\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Need meal source",
+        "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+        "priority": "Medium",
+        "targets": [],
+        "cells": []
+      }
+    ],
+    "hunger_levels": [
+      0.333999962,
+      0.332399935,
+      0.333999962
+    ],
+    "hunger_min": 0.332399935,
+    "hunger_exposed": true,
+    "game_tick": 258762
+  },
+  "after": {
+    "food_days": 5.416666666666666,
+    "food_band": "STABLE",
+    "starving_colonists": 0,
+    "meal_stacks": 0,
+    "raw_food_stacks": 0,
+    "accessible_food_stacks": 0,
+    "food_alert": true,
+    "food_alerts": [
+      {
+        "label": "Low food",
+        "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 3\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Need meal source",
+        "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+        "priority": "Medium",
+        "targets": [],
+        "cells": []
+      }
+    ],
+    "hunger_levels": [
+      0.213999778,
+      0.206999555,
+      0.213999778
+    ],
+    "hunger_min": 0.206999555,
+    "hunger_exposed": true,
+    "game_tick": 264218
+  },
+  "effect": {
+    "ok": false,
+    "reasons": [],
+    "NOT_EXPOSED": [
+      "current_job"
+    ],
+    "job_labels_seen": [],
+    "note": "need food_days/meals/hunger/job observation \u2014 ActionResult alone is not PASS"
+  },
+  "accepted_action_result_alone_not_pass": true
+}

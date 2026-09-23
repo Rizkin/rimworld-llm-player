@@ -1,0 +1,28 @@
+{
+  "waves": [
+    {
+      "wave": 1,
+      "attempted": true,
+      "ok": true,
+      "blocked": false,
+      "route": "/api/extensions/rimplayer-test/clear-manhunters",
+      "tracked": {
+        "pawn_thing_ids": [],
+        "pawn_ids": []
+      },
+      "http_status": 200
+    },
+    {
+      "wave": 2,
+      "attempted": true,
+      "ok": true,
+      "blocked": false,
+      "route": "/api/extensions/rimplayer-test/clear-manhunters",
+      "tracked": {
+        "pawn_thing_ids": [],
+        "pawn_ids": []
+      },
+      "http_status": 200
+    }
+  ]
+}

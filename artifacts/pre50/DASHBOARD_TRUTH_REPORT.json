@@ -1,0 +1,26 @@
+{
+  "generated_at": "2026-09-23T16:36:00Z",
+  "status": "PASS",
+  "live_hierarchy_smoke": true,
+  "dashboard_base": "http://127.0.0.1:8787",
+  "run_id": "32dd8b34-d11c-416e-83f5-5b342c9f35e9",
+  "timeline_id": "95877d92-7f3e-4dcd-8e5f-cda8cff373eb",
+  "http": {
+    "GET /api/dashboard/runs": 200,
+    "GET /api/dashboard/runs/{id}": 200,
+    "GET /api/dashboard/runs/{id}/dialogs": 200
+  },
+  "websocket": {
+    "route": "/ws/live",
+    "ok": true,
+    "type": "snapshot",
+    "game_tick": 180170,
+    "game_day": 3,
+    "population": 3,
+    "matches_hierarchy_end_tick": true
+  },
+  "sql_vs_projection": "dashboard snapshot run_id/timeline_id/tick match hierarchy smoke artifact",
+  "probe": "artifacts/pre50/dashboard_live_probe.json",
+  "note": "Dashboard was already listening on 8787 before the smoke. Current run is the hierarchy run, not a stale earlier id.",
+  "gate_9b_touched": false
+}

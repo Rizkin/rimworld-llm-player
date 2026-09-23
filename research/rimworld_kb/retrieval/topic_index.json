@@ -1,0 +1,456 @@
+{
+  "ANOMALY": [
+    "CARD-0147"
+  ],
+  "BASE_DESIGN": [
+    "CARD-0021",
+    "CARD-0022"
+  ],
+  "BIOTECH": [
+    "CARD-0145",
+    "CARD-0146"
+  ],
+  "CARAVAN": [
+    "CARD-0023",
+    "CARD-0141"
+  ],
+  "COLONY_KILLER": [
+    "CARD-0089",
+    "CARD-0090",
+    "CARD-0091",
+    "CARD-0092",
+    "CARD-0093",
+    "CARD-0094",
+    "CARD-0095",
+    "CARD-0096",
+    "CARD-0097",
+    "CARD-0098",
+    "CARD-0099",
+    "CARD-0100",
+    "CARD-0101",
+    "CARD-0102",
+    "CARD-0103",
+    "CARD-0104",
+    "CARD-0105",
+    "CARD-0106",
+    "CARD-0107"
+  ],
+  "COMBAT": [
+    "CARD-0125",
+    "CARD-0126",
+    "CARD-0127",
+    "CARD-0128"
+  ],
+  "DISASTER": [
+    "CARD-0119",
+    "CARD-0120"
+  ],
+  "EARLY_GAME": [
+    "CARD-0034",
+    "CARD-0035",
+    "CARD-0036",
+    "CARD-0037"
+  ],
+  "ECONOMY": [
+    "CARD-0038",
+    "CARD-0039",
+    "CARD-0112",
+    "CARD-0113"
+  ],
+  "ENVIRONMENT": [
+    "CARD-0129",
+    "CARD-0130"
+  ],
+  "FOOD": [
+    "CARD-0040",
+    "CARD-0041",
+    "CARD-0042",
+    "CARD-0108",
+    "CARD-0109",
+    "CARD-0110",
+    "CARD-0131",
+    "CARD-0135",
+    "CARD-0136",
+    "CARD-0140"
+  ],
+  "HEALTH": [
+    "CARD-0114",
+    "CARD-0115",
+    "CARD-0116",
+    "CARD-0117",
+    "CARD-0118"
+  ],
+  "LATE_GAME": [
+    "CARD-0045",
+    "CARD-0046",
+    "CARD-0047"
+  ],
+  "LIBRARY": [
+    "CARD-0084"
+  ],
+  "LIBRARY_INDEX": [
+    "CARD-0063",
+    "CARD-0064",
+    "CARD-0065",
+    "CARD-0066",
+    "CARD-0067",
+    "CARD-0068",
+    "CARD-0069",
+    "CARD-0070",
+    "CARD-0071",
+    "CARD-0072",
+    "CARD-0073",
+    "CARD-0074",
+    "CARD-0075",
+    "CARD-0076",
+    "CARD-0077",
+    "CARD-0078",
+    "CARD-0079",
+    "CARD-0080",
+    "CARD-0081",
+    "CARD-0082",
+    "CARD-0083"
+  ],
+  "MID_GAME": [
+    "CARD-0048",
+    "CARD-0049",
+    "CARD-0050",
+    "CARD-0051"
+  ],
+  "MOOD": [
+    "CARD-0121",
+    "CARD-0122",
+    "CARD-0132",
+    "CARD-0133"
+  ],
+  "POWER": [
+    "CARD-0111",
+    "CARD-0143",
+    "CARD-0144"
+  ],
+  "PREVENTION": [
+    "CARD-0148",
+    "CARD-0149",
+    "CARD-0150",
+    "CARD-0151",
+    "CARD-0152",
+    "CARD-0153",
+    "CARD-0154",
+    "CARD-0155",
+    "CARD-0156",
+    "CARD-0157",
+    "CARD-0158",
+    "CARD-0159",
+    "CARD-0160",
+    "CARD-0161",
+    "CARD-0162",
+    "CARD-0163",
+    "CARD-0164",
+    "CARD-0165",
+    "CARD-0166",
+    "CARD-0167",
+    "CARD-0168",
+    "CARD-0169",
+    "CARD-0170",
+    "CARD-0171",
+    "CARD-0172",
+    "CARD-0173",
+    "CARD-0174",
+    "CARD-0175",
+    "CARD-0176",
+    "CARD-0177",
+    "CARD-0178",
+    "CARD-0179",
+    "CARD-0180"
+  ],
+  "RECRUITMENT": [
+    "CARD-0059",
+    "CARD-0139"
+  ],
+  "RESEARCH": [
+    "CARD-0138"
+  ],
+  "SECURITY": [
+    "CARD-0142"
+  ],
+  "TRADE": [
+    "CARD-0085"
+  ],
+  "WEALTH": [
+    "CARD-0123",
+    "CARD-0124"
+  ],
+  "WORK": [
+    "CARD-0134",
+    "CARD-0137"
+  ],
+  "anomaly": [
+    "CARD-0016"
+  ],
+  "biomes": [
+    "CARD-0012"
+  ],
+  "biotech": [
+    "CARD-0015",
+    "CARD-0295",
+    "CARD-0296",
+    "CARD-0297",
+    "CARD-0298",
+    "CARD-0299",
+    "CARD-0300",
+    "CARD-0302"
+  ],
+  "caravan": [
+    "CARD-0181"
+  ],
+  "caravans": [
+    "CARD-0019"
+  ],
+  "combat": [
+    "CARD-0004",
+    "CARD-0017",
+    "CARD-0024",
+    "CARD-0025",
+    "CARD-0026",
+    "CARD-0027",
+    "CARD-0028",
+    "CARD-0182",
+    "CARD-0183",
+    "CARD-0184",
+    "CARD-0185",
+    "CARD-0186",
+    "CARD-0187",
+    "CARD-0188",
+    "CARD-0189",
+    "CARD-0190",
+    "CARD-0191"
+  ],
+  "crashlanded": [
+    "CARD-0001"
+  ],
+  "defense": [
+    "CARD-0004",
+    "CARD-0029",
+    "CARD-0030",
+    "CARD-0031",
+    "CARD-0032",
+    "CARD-0033"
+  ],
+  "difficulty": [
+    "CARD-0011"
+  ],
+  "doctrine": [
+    "CARD-0221",
+    "CARD-0222",
+    "CARD-0223",
+    "CARD-0224",
+    "CARD-0225",
+    "CARD-0226",
+    "CARD-0227",
+    "CARD-0228",
+    "CARD-0229",
+    "CARD-0230",
+    "CARD-0231",
+    "CARD-0232",
+    "CARD-0233",
+    "CARD-0234",
+    "CARD-0235",
+    "CARD-0236",
+    "CARD-0237",
+    "CARD-0238",
+    "CARD-0239",
+    "CARD-0240",
+    "CARD-0241",
+    "CARD-0242",
+    "CARD-0243",
+    "CARD-0244",
+    "CARD-0245",
+    "CARD-0246",
+    "CARD-0247",
+    "CARD-0248",
+    "CARD-0249",
+    "CARD-0250",
+    "CARD-0251",
+    "CARD-0252",
+    "CARD-0253",
+    "CARD-0254",
+    "CARD-0255",
+    "CARD-0256",
+    "CARD-0257",
+    "CARD-0258",
+    "CARD-0259",
+    "CARD-0260"
+  ],
+  "early_game": [
+    "CARD-0001"
+  ],
+  "economy": [
+    "CARD-0002",
+    "CARD-0003",
+    "CARD-0019"
+  ],
+  "emergency": [
+    "CARD-0020"
+  ],
+  "empire": [
+    "CARD-0013"
+  ],
+  "events": [
+    "CARD-0008",
+    "CARD-0018"
+  ],
+  "factions": [
+    "CARD-0196"
+  ],
+  "fire": [
+    "CARD-0020"
+  ],
+  "food": [
+    "CARD-0002",
+    "CARD-0018",
+    "CARD-0197",
+    "CARD-0198",
+    "CARD-0199",
+    "CARD-0200",
+    "CARD-0201",
+    "CARD-0202",
+    "CARD-0203",
+    "CARD-0301",
+    "CARD-0303"
+  ],
+  "health": [
+    "CARD-0006",
+    "CARD-0043",
+    "CARD-0044",
+    "CARD-0204",
+    "CARD-0205",
+    "CARD-0206",
+    "CARD-0207",
+    "CARD-0208",
+    "CARD-0209",
+    "CARD-0210",
+    "CARD-0211",
+    "CARD-0212",
+    "CARD-0213",
+    "CARD-0214"
+  ],
+  "ideology": [
+    "CARD-0014",
+    "CARD-0278",
+    "CARD-0279",
+    "CARD-0280",
+    "CARD-0281",
+    "CARD-0282",
+    "CARD-0283",
+    "CARD-0284",
+    "CARD-0285",
+    "CARD-0286",
+    "CARD-0287",
+    "CARD-0288",
+    "CARD-0289",
+    "CARD-0290",
+    "CARD-0291",
+    "CARD-0292",
+    "CARD-0293",
+    "CARD-0294"
+  ],
+  "infrastructure": [
+    "CARD-0005"
+  ],
+  "medical": [
+    "CARD-0006"
+  ],
+  "mood": [
+    "CARD-0002",
+    "CARD-0007",
+    "CARD-0052",
+    "CARD-0053",
+    "CARD-0054",
+    "CARD-0215",
+    "CARD-0216",
+    "CARD-0217",
+    "CARD-0218",
+    "CARD-0219",
+    "CARD-0220"
+  ],
+  "needs": [
+    "CARD-0194",
+    "CARD-0195"
+  ],
+  "pawns": [
+    "CARD-0010"
+  ],
+  "power": [
+    "CARD-0005",
+    "CARD-0055",
+    "CARD-0056",
+    "CARD-0057",
+    "CARD-0058"
+  ],
+  "raids": [
+    "CARD-0003",
+    "CARD-0004",
+    "CARD-0017"
+  ],
+  "recreation": [
+    "CARD-0007"
+  ],
+  "recruitment": [
+    "CARD-0010"
+  ],
+  "research": [
+    "CARD-0009",
+    "CARD-0060",
+    "CARD-0061",
+    "CARD-0062"
+  ],
+  "royalty": [
+    "CARD-0013",
+    "CARD-0261",
+    "CARD-0262",
+    "CARD-0263",
+    "CARD-0264",
+    "CARD-0265",
+    "CARD-0266",
+    "CARD-0267",
+    "CARD-0268",
+    "CARD-0269",
+    "CARD-0270",
+    "CARD-0271",
+    "CARD-0272",
+    "CARD-0273",
+    "CARD-0274",
+    "CARD-0275",
+    "CARD-0276",
+    "CARD-0277"
+  ],
+  "storytellers": [
+    "CARD-0011"
+  ],
+  "survival": [
+    "CARD-0001"
+  ],
+  "temperature": [
+    "CARD-0008",
+    "CARD-0018"
+  ],
+  "time": [
+    "CARD-0192",
+    "CARD-0193"
+  ],
+  "trade": [
+    "CARD-0019"
+  ],
+  "wealth": [
+    "CARD-0003",
+    "CARD-0086",
+    "CARD-0087",
+    "CARD-0088"
+  ],
+  "crops": [
+    "CARD-0301"
+  ],
+  "pollution": [
+    "CARD-0302"
+  ]
+}

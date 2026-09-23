@@ -1,0 +1,28 @@
+# Tier A is the RimWorld Wiki. Retrieved 2026-09-22 for game 1.5.
+# Cards cite these ids. They do not paste the pages.
+
+rimworld_wiki_work:
+  tier: A
+  title: Work
+  url: https://rimworldwiki.com/wiki/Work
+  retrieved: "2026-09-22"
+rimworld_wiki_food:
+  tier: A
+  title: Food
+  url: https://rimworldwiki.com/wiki/Food
+  retrieved: "2026-09-22"
+rimworld_wiki_doctoring:
+  tier: A
+  title: Doctoring
+  url: https://rimworldwiki.com/wiki/Doctoring
+  retrieved: "2026-09-22"
+rimworld_wiki_traits:
+  tier: A
+  title: Traits
+  url: https://rimworldwiki.com/wiki/Traits
+  retrieved: "2026-09-22"
+rimplayer_hive_day1:
+  tier: A
+  title: Isolated hive day-1 smoke
+  url: artifacts/rimapi_live/targeted_112216.json
+  retrieved: "2026-09-21"

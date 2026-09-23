@@ -1,0 +1,53 @@
+{
+  "run_id": "20260922T161434Z",
+  "rows": [
+    {
+      "feature": "Environment isolation / provenance",
+      "implemented": true,
+      "offline": "FAIL",
+      "live_observed": "NOT_RUN",
+      "live_exercised": "NOT_RUN",
+      "e2e": "NOT_RUN",
+      "artifact": "00_environment/environment.json",
+      "run_id": "20260922T161434Z",
+      "result": "FAIL",
+      "known_limitation": ""
+    },
+    {
+      "feature": "Offline:ruff",
+      "implemented": true,
+      "offline": "OFFLINE_PASS",
+      "live_observed": "NOT_RUN",
+      "live_exercised": "NOT_RUN",
+      "e2e": "NOT_RUN",
+      "artifact": "01_offline/ruff.log",
+      "run_id": "20260922T161434Z",
+      "result": "OFFLINE_PASS",
+      "known_limitation": ""
+    },
+    {
+      "feature": "Offline:mypy",
+      "implemented": true,
+      "offline": "OFFLINE_PASS",
+      "live_observed": "NOT_RUN",
+      "live_exercised": "NOT_RUN",
+      "e2e": "NOT_RUN",
+      "artifact": "01_offline/mypy.log",
+      "run_id": "20260922T161434Z",
+      "result": "OFFLINE_PASS",
+      "known_limitation": ""
+    },
+    {
+      "feature": "Offline:pytest",
+      "implemented": true,
+      "offline": "OFFLINE_PASS",
+      "live_observed": "NOT_RUN",
+      "live_exercised": "NOT_RUN",
+      "e2e": "NOT_RUN",
+      "artifact": "01_offline/pytest.log",
+      "run_id": "20260922T161434Z",
+      "result": "OFFLINE_PASS",
+      "known_limitation": ""
+    }
+  ]
+}

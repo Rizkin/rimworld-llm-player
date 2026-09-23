@@ -1,0 +1,1626 @@
+{
+  "dossiers": [
+    {
+      "age": 53.0,
+      "apparel": null,
+      "backstories": null,
+      "body_size": 0.0,
+      "combat": {
+        "equipment_known": false,
+        "health": 1.0,
+        "is_downed": false,
+        "melee_level": 4,
+        "note": "skills/health only; equipment UNKNOWN until inventory probe",
+        "shooting_level": 0
+      },
+      "current_job": "LayDown",
+      "disabled_work_types": [
+        "skill:Cooking",
+        "skill:Crafting"
+      ],
+      "equipment": null,
+      "explicit_incapabilities": null,
+      "gender": "Male",
+      "genes": null,
+      "growth_stage": null,
+      "health": {
+        "body_parts": [
+          {
+            "hediff_def_names": [
+              "Gunshot"
+            ],
+            "part_def_name": "Eye",
+            "part_label": "left eye"
+          },
+          {
+            "hediff_def_names": [
+              "Scarification"
+            ],
+            "part_def_name": "Leg",
+            "part_label": "left leg"
+          },
+          {
+            "hediff_def_names": [
+              "Scarification"
+            ],
+            "part_def_name": "Arm",
+            "part_label": "left arm"
+          },
+          {
+            "hediff_def_names": [
+              "Scarification"
+            ],
+            "part_def_name": "Head",
+            "part_label": "head"
+          }
+        ],
+        "consciousness": 0.0,
+        "health": 1.0,
+        "hediffs": [
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Gunshot",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": true,
+            "is_tended": false,
+            "label": "permanent gunshot injury (itchy)",
+            "load_id": 20,
+            "part_def_name": "Eye",
+            "part_label": "left eye",
+            "severity": 3.0,
+            "tendable_now": false
+          },
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Scarification",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": true,
+            "is_tended": false,
+            "label": "scarification (itchy)",
+            "load_id": 39,
+            "part_def_name": "Leg",
+            "part_label": "left leg",
+            "severity": 0.5,
+            "tendable_now": false
+          },
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Scarification",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": true,
+            "is_tended": false,
+            "label": "scarification (itchy)",
+            "load_id": 58,
+            "part_def_name": "Leg",
+            "part_label": "left leg",
+            "severity": 0.5,
+            "tendable_now": false
+          },
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Scarification",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": true,
+            "is_tended": false,
+            "label": "scarification (aching)",
+            "load_id": 77,
+            "part_def_name": "Leg",
+            "part_label": "left leg",
+            "severity": 0.5,
+            "tendable_now": false
+          },
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Scarification",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": true,
+            "is_tended": false,
+            "label": "scarification (aching)",
+            "load_id": 96,
+            "part_def_name": "Arm",
+            "part_label": "left arm",
+            "severity": 0.5,
+            "tendable_now": false
+          },
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Scarification",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": true,
+            "is_tended": false,
+            "label": "scarification (aching)",
+            "load_id": 115,
+            "part_def_name": "Head",
+            "part_label": "head",
+            "severity": 0.5,
+            "tendable_now": false
+          }
+        ],
+        "is_dead": false,
+        "is_downed": false,
+        "is_self_tend_allowed": false,
+        "manipulation": null,
+        "medical_policy_id": 4,
+        "moving": 0.0,
+        "permanent_hediffs": [
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Gunshot",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": true,
+            "is_tended": false,
+            "label": "permanent gunshot injury (itchy)",
+            "load_id": 20,
+            "part_def_name": "Eye",
+            "part_label": "left eye",
+            "severity": 3.0,
+            "tendable_now": false
+          },
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Scarification",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": true,
+            "is_tended": false,
+            "label": "scarification (itchy)",
+            "load_id": 39,
+            "part_def_name": "Leg",
+            "part_label": "left leg",
+            "severity": 0.5,
+            "tendable_now": false
+          },
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Scarification",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": true,
+            "is_tended": false,
+            "label": "scarification (itchy)",
+            "load_id": 58,
+            "part_def_name": "Leg",
+            "part_label": "left leg",
+            "severity": 0.5,
+            "tendable_now": false
+          },
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Scarification",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": true,
+            "is_tended": false,
+            "label": "scarification (aching)",
+            "load_id": 77,
+            "part_def_name": "Leg",
+            "part_label": "left leg",
+            "severity": 0.5,
+            "tendable_now": false
+          },
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Scarification",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": true,
+            "is_tended": false,
+            "label": "scarification (aching)",
+            "load_id": 96,
+            "part_def_name": "Arm",
+            "part_label": "left arm",
+            "severity": 0.5,
+            "tendable_now": false
+          },
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Scarification",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": true,
+            "is_tended": false,
+            "label": "scarification (aching)",
+            "load_id": 115,
+            "part_def_name": "Head",
+            "part_label": "head",
+            "severity": 0.5,
+            "tendable_now": false
+          }
+        ],
+        "sight": null
+      },
+      "ideology_membership": null,
+      "ideology_role": null,
+      "mechanitor": null,
+      "mood": 0.67,
+      "name": "Jarf",
+      "needs": {
+        "beauty": 0.44335866,
+        "comfort": 0.0,
+        "drugs_desire": 0.5,
+        "energy": 0.0,
+        "fresh_air": 1.0,
+        "hunger": 0.2559985,
+        "joy": 0.563522637,
+        "sleep": 0.7807436,
+        "surrounding_beauty": 0.44335866
+      },
+      "observation_tick": 233000,
+      "pawn_id": 817,
+      "policies": {
+        "food_policy_id": 1,
+        "hostility_response": 2
+      },
+      "position_x": 127.0,
+      "position_z": 140.0,
+      "pregnancy": null,
+      "provenance": {
+        "fields": {
+          "age": "OBSERVED",
+          "apparel": "UNKNOWN",
+          "backstories": "UNKNOWN",
+          "body_parts": "OBSERVED",
+          "children_count": "OBSERVED",
+          "chronic_permanent": "DERIVED",
+          "combat_capability": "DERIVED",
+          "consciousness": "OBSERVED",
+          "current_job": "OBSERVED",
+          "equipment": "UNKNOWN",
+          "genes": "UNKNOWN",
+          "growth_stage": "UNKNOWN",
+          "health": "OBSERVED",
+          "hediffs": "OBSERVED",
+          "identity": "OBSERVED",
+          "ideology": "UNKNOWN",
+          "incapabilities": "DERIVED",
+          "manipulation": "UNKNOWN",
+          "mechanitor": "UNKNOWN",
+          "mood": "OBSERVED",
+          "moving": "OBSERVED",
+          "needs": "OBSERVED",
+          "passions": "OBSERVED",
+          "pregnancy": "UNKNOWN",
+          "psylink": "UNKNOWN",
+          "royalty": "UNKNOWN",
+          "sight": "UNKNOWN",
+          "skills": "OBSERVED",
+          "social": "OBSERVED",
+          "species": "UNKNOWN",
+          "traits": "OBSERVED",
+          "work_priorities": "OBSERVED",
+          "xenotype": "UNKNOWN"
+        }
+      },
+      "psycasts": null,
+      "psylink_level": null,
+      "royal_honor": null,
+      "royal_title": null,
+      "skills": [
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 8,
+          "level": 0,
+          "level_descriptor": "Barely heard of it",
+          "name": "Shooting",
+          "passion": 0,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": 0.0
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 8,
+          "level": 4,
+          "level_descriptor": "Some familiarity",
+          "name": "Melee",
+          "passion": 0,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": 0.0
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 0,
+          "level": 3,
+          "level_descriptor": "Basic familiarity",
+          "name": "Construction",
+          "passion": 0,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": 0.0
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 0,
+          "level": 6,
+          "level_descriptor": "Capable amateur",
+          "name": "Mining",
+          "passion": 1,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": 0.0
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 0,
+          "level": 0,
+          "level_descriptor": "Barely heard of it",
+          "name": "Cooking",
+          "passion": 0,
+          "permanently_disabled": true,
+          "totally_disabled": true,
+          "xp_progress_percent": 0.0
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 0,
+          "level": 0,
+          "level_descriptor": "Barely heard of it",
+          "name": "Plants",
+          "passion": 0,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": 0.5802096
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 0,
+          "level": 3,
+          "level_descriptor": "Basic familiarity",
+          "name": "Animals",
+          "passion": 0,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": 0.0
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 0,
+          "level": 0,
+          "level_descriptor": "Barely heard of it",
+          "name": "Crafting",
+          "passion": 0,
+          "permanently_disabled": true,
+          "totally_disabled": true,
+          "xp_progress_percent": 0.0
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 0,
+          "level": 19,
+          "level_descriptor": "Planet-leading master",
+          "name": "Artistic",
+          "passion": 2,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": 0.6781333
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 0,
+          "level": 3,
+          "level_descriptor": "Basic familiarity",
+          "name": "Medicine",
+          "passion": 0,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": 0.030625
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 0,
+          "level": 1,
+          "level_descriptor": "Utter beginner",
+          "name": "Social",
+          "passion": 0,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": 0.0146999974
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 0,
+          "level": 6,
+          "level_descriptor": "Capable amateur",
+          "name": "Intellectual",
+          "passion": 1,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": 0.0
+        }
+      ],
+      "social": {
+        "children_count": 0,
+        "direct_relations": [
+          {
+            "other_pawn_id": "Human820",
+            "other_pawn_name": "Van 'Van' Hanson",
+            "other_pawn_numeric_id": 820,
+            "relation_def_name": "Parent"
+          },
+          {
+            "other_pawn_id": "Human832",
+            "other_pawn_name": "Freya 'Tail' Fairwing",
+            "other_pawn_numeric_id": 832,
+            "relation_def_name": "ExSpouse"
+          },
+          {
+            "other_pawn_id": "Husky11052",
+            "other_pawn_name": "Doll",
+            "other_pawn_numeric_id": 11052,
+            "relation_def_name": "Bond"
+          }
+        ],
+        "display_name": "Jared 'Jarf' Moore",
+        "social_id": "Human817"
+      },
+      "species": null,
+      "traits": [
+        {
+          "disabled_work_tags": 0,
+          "label": "volatile",
+          "name": "Nerves",
+          "suppressed": false
+        },
+        {
+          "disabled_work_tags": 0,
+          "label": "brawler",
+          "name": "Brawler",
+          "suppressed": false
+        }
+      ],
+      "work_priorities": [
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Firefighter"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Patient"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Doctor"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "PatientBedRest"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "BasicWorker"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Hunting"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Growing"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Mining"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Art"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Research"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Childcare"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "DarkStudy"
+        }
+      ],
+      "xenotype": null
+    },
+    {
+      "age": 70.0,
+      "apparel": null,
+      "backstories": null,
+      "body_size": 0.0,
+      "combat": {
+        "equipment_known": false,
+        "health": 1.0,
+        "is_downed": false,
+        "melee_level": 0,
+        "note": "skills/health only; equipment UNKNOWN until inventory probe",
+        "shooting_level": 0
+      },
+      "current_job": "LayDown",
+      "disabled_work_types": [
+        "skill:Shooting",
+        "skill:Melee"
+      ],
+      "equipment": null,
+      "explicit_incapabilities": null,
+      "gender": "Male",
+      "genes": null,
+      "growth_stage": null,
+      "health": {
+        "body_parts": [
+          {
+            "hediff_def_names": [
+              "Scratch"
+            ],
+            "part_def_name": "Shoulder",
+            "part_label": "left shoulder"
+          },
+          {
+            "hediff_def_names": [
+              "Scratch"
+            ],
+            "part_def_name": "Leg",
+            "part_label": "right leg"
+          },
+          {
+            "hediff_def_names": [
+              "Asthma"
+            ],
+            "part_def_name": "Lung",
+            "part_label": "left lung"
+          },
+          {
+            "hediff_def_names": [
+              "Asthma"
+            ],
+            "part_def_name": "Lung",
+            "part_label": "right lung"
+          },
+          {
+            "hediff_def_names": [
+              "Frail"
+            ],
+            "part_def_name": "Torso",
+            "part_label": "torso"
+          }
+        ],
+        "consciousness": 0.0,
+        "health": 1.0,
+        "hediffs": [
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Scratch",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": true,
+            "is_tended": false,
+            "label": "scratch scar (painful)",
+            "load_id": 118,
+            "part_def_name": "Shoulder",
+            "part_label": "left shoulder",
+            "severity": 4.0,
+            "tendable_now": false
+          },
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Scratch",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": true,
+            "is_tended": false,
+            "label": "scratch scar",
+            "load_id": 119,
+            "part_def_name": "Leg",
+            "part_label": "right leg",
+            "severity": 3.0,
+            "tendable_now": false
+          },
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Asthma",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": false,
+            "is_tended": true,
+            "label": "asthma (minor)",
+            "load_id": 120,
+            "part_def_name": "Lung",
+            "part_label": "left lung",
+            "severity": 0.07352403,
+            "tendable_now": false
+          },
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Asthma",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": false,
+            "is_tended": true,
+            "label": "asthma (minor)",
+            "load_id": 121,
+            "part_def_name": "Lung",
+            "part_label": "right lung",
+            "severity": 0.09639087,
+            "tendable_now": false
+          },
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Frail",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": false,
+            "is_tended": false,
+            "label": "frail",
+            "load_id": 122,
+            "part_def_name": "Torso",
+            "part_label": "torso",
+            "severity": 0.001,
+            "tendable_now": false
+          }
+        ],
+        "is_dead": false,
+        "is_downed": false,
+        "is_self_tend_allowed": false,
+        "manipulation": null,
+        "medical_policy_id": 4,
+        "moving": 0.0,
+        "permanent_hediffs": [
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Scratch",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": true,
+            "is_tended": false,
+            "label": "scratch scar (painful)",
+            "load_id": 118,
+            "part_def_name": "Shoulder",
+            "part_label": "left shoulder",
+            "severity": 4.0,
+            "tendable_now": false
+          },
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Scratch",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": true,
+            "is_tended": false,
+            "label": "scratch scar",
+            "load_id": 119,
+            "part_def_name": "Leg",
+            "part_label": "right leg",
+            "severity": 3.0,
+            "tendable_now": false
+          }
+        ],
+        "sight": null
+      },
+      "ideology_membership": null,
+      "ideology_role": null,
+      "mechanitor": null,
+      "mood": 0.599999964,
+      "name": "Van",
+      "needs": {
+        "beauty": 0.387123019,
+        "comfort": 0.0,
+        "drugs_desire": 0.5,
+        "energy": 0.0,
+        "fresh_air": 1.0,
+        "hunger": 0.3559987,
+        "joy": 0.314558327,
+        "sleep": 0.8465169,
+        "surrounding_beauty": 0.387123019
+      },
+      "observation_tick": 233000,
+      "pawn_id": 820,
+      "policies": {
+        "food_policy_id": 1,
+        "hostility_response": 2
+      },
+      "position_x": 129.0,
+      "position_z": 140.0,
+      "pregnancy": null,
+      "provenance": {
+        "fields": {
+          "age": "OBSERVED",
+          "apparel": "UNKNOWN",
+          "backstories": "UNKNOWN",
+          "body_parts": "OBSERVED",
+          "children_count": "OBSERVED",
+          "chronic_permanent": "DERIVED",
+          "combat_capability": "DERIVED",
+          "consciousness": "OBSERVED",
+          "current_job": "OBSERVED",
+          "equipment": "UNKNOWN",
+          "genes": "UNKNOWN",
+          "growth_stage": "UNKNOWN",
+          "health": "OBSERVED",
+          "hediffs": "OBSERVED",
+          "identity": "OBSERVED",
+          "ideology": "UNKNOWN",
+          "incapabilities": "DERIVED",
+          "manipulation": "UNKNOWN",
+          "mechanitor": "UNKNOWN",
+          "mood": "OBSERVED",
+          "moving": "OBSERVED",
+          "needs": "OBSERVED",
+          "passions": "OBSERVED",
+          "pregnancy": "UNKNOWN",
+          "psylink": "UNKNOWN",
+          "royalty": "UNKNOWN",
+          "sight": "UNKNOWN",
+          "skills": "OBSERVED",
+          "social": "OBSERVED",
+          "species": "UNKNOWN",
+          "traits": "OBSERVED",
+          "work_priorities": "OBSERVED",
+          "xenotype": "UNKNOWN"
+        }
+      },
+      "psycasts": null,
+      "psylink_level": null,
+      "royal_honor": null,
+      "royal_title": null,
+      "skills": [
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 8,
+          "level": 0,
+          "level_descriptor": "Barely heard of it",
+          "name": "Shooting",
+          "passion": 0,
+          "permanently_disabled": true,
+          "totally_disabled": true,
+          "xp_progress_percent": 0.0
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 8,
+          "level": 0,
+          "level_descriptor": "Barely heard of it",
+          "name": "Melee",
+          "passion": 0,
+          "permanently_disabled": true,
+          "totally_disabled": true,
+          "xp_progress_percent": 0.0
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 0,
+          "level": 2,
+          "level_descriptor": "Beginner",
+          "name": "Construction",
+          "passion": 0,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": 0.0
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 0,
+          "level": 2,
+          "level_descriptor": "Beginner",
+          "name": "Mining",
+          "passion": 0,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": 0.0
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 0,
+          "level": 3,
+          "level_descriptor": "Basic familiarity",
+          "name": "Cooking",
+          "passion": 1,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": 0.0
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 0,
+          "level": 1,
+          "level_descriptor": "Utter beginner",
+          "name": "Plants",
+          "passion": 0,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": 0.2644083
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 0,
+          "level": 5,
+          "level_descriptor": "Significant familiarity",
+          "name": "Animals",
+          "passion": 1,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": 0.0
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 0,
+          "level": 2,
+          "level_descriptor": "Beginner",
+          "name": "Crafting",
+          "passion": 0,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": 0.0
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 0,
+          "level": 12,
+          "level_descriptor": "Expert",
+          "name": "Artistic",
+          "passion": 1,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": -0.0291247
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 0,
+          "level": 3,
+          "level_descriptor": "Basic familiarity",
+          "name": "Medicine",
+          "passion": 0,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": 0.0
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 0,
+          "level": 14,
+          "level_descriptor": "Master",
+          "name": "Social",
+          "passion": 1,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": 0.923030257
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 0,
+          "level": 4,
+          "level_descriptor": "Some familiarity",
+          "name": "Intellectual",
+          "passion": 1,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": 0.01799621
+        }
+      ],
+      "social": {
+        "children_count": 4,
+        "direct_relations": [
+          {
+            "other_pawn_id": "Human839",
+            "other_pawn_name": "Beatrice 'Romario' Romario",
+            "other_pawn_numeric_id": 839,
+            "relation_def_name": "Spouse"
+          }
+        ],
+        "display_name": "Van 'Van' Hanson",
+        "social_id": "Human820"
+      },
+      "species": null,
+      "traits": [
+        {
+          "disabled_work_tags": 0,
+          "label": "annoying voice",
+          "name": "AnnoyingVoice",
+          "suppressed": false
+        },
+        {
+          "disabled_work_tags": 0,
+          "label": "tough",
+          "name": "Tough",
+          "suppressed": false
+        },
+        {
+          "disabled_work_tags": 0,
+          "label": "teetotaler",
+          "name": "DrugDesire",
+          "suppressed": false
+        }
+      ],
+      "work_priorities": [
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Firefighter"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Patient"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "PatientBedRest"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "BasicWorker"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Warden"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Handling"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Cooking"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Growing"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Art"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Hauling"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Cleaning"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Childcare"
+        }
+      ],
+      "xenotype": null
+    },
+    {
+      "age": 39.0,
+      "apparel": null,
+      "backstories": null,
+      "body_size": 0.0,
+      "combat": {
+        "equipment_known": false,
+        "health": 1.0,
+        "is_downed": false,
+        "melee_level": 0,
+        "note": "skills/health only; equipment UNKNOWN until inventory probe",
+        "shooting_level": 2
+      },
+      "current_job": "LayDown",
+      "disabled_work_types": [],
+      "equipment": null,
+      "explicit_incapabilities": null,
+      "gender": "Male",
+      "genes": null,
+      "growth_stage": null,
+      "health": {
+        "body_parts": [
+          {
+            "hediff_def_names": [
+              "Gunshot"
+            ],
+            "part_def_name": "Leg",
+            "part_label": "right leg"
+          },
+          {
+            "hediff_def_names": [
+              "Scarification"
+            ],
+            "part_def_name": "Eye",
+            "part_label": "right eye"
+          },
+          {
+            "hediff_def_names": [
+              "Scarification"
+            ],
+            "part_def_name": "Torso",
+            "part_label": "torso"
+          },
+          {
+            "hediff_def_names": [
+              "Scarification"
+            ],
+            "part_def_name": "Leg",
+            "part_label": "left leg"
+          },
+          {
+            "hediff_def_names": [
+              "Scarification"
+            ],
+            "part_def_name": "Head",
+            "part_label": "head"
+          }
+        ],
+        "consciousness": 0.0,
+        "health": 1.0,
+        "hediffs": [
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Gunshot",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": true,
+            "is_tended": false,
+            "label": "old gunshot",
+            "load_id": 125,
+            "part_def_name": "Leg",
+            "part_label": "right leg",
+            "severity": 3.0,
+            "tendable_now": false
+          },
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Scarification",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": true,
+            "is_tended": false,
+            "label": "scarification (itchy)",
+            "load_id": 144,
+            "part_def_name": "Eye",
+            "part_label": "right eye",
+            "severity": 0.5,
+            "tendable_now": false
+          },
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Scarification",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": true,
+            "is_tended": false,
+            "label": "scarification (aching)",
+            "load_id": 163,
+            "part_def_name": "Torso",
+            "part_label": "torso",
+            "severity": 0.5,
+            "tendable_now": false
+          },
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Scarification",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": true,
+            "is_tended": false,
+            "label": "scarification (itchy)",
+            "load_id": 182,
+            "part_def_name": "Torso",
+            "part_label": "torso",
+            "severity": 0.5,
+            "tendable_now": false
+          },
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Scarification",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": true,
+            "is_tended": false,
+            "label": "scarification (itchy)",
+            "load_id": 201,
+            "part_def_name": "Leg",
+            "part_label": "left leg",
+            "severity": 0.5,
+            "tendable_now": false
+          },
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Scarification",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": true,
+            "is_tended": false,
+            "label": "scarification (itchy)",
+            "load_id": 220,
+            "part_def_name": "Head",
+            "part_label": "head",
+            "severity": 0.5,
+            "tendable_now": false
+          }
+        ],
+        "is_dead": false,
+        "is_downed": false,
+        "is_self_tend_allowed": false,
+        "manipulation": null,
+        "medical_policy_id": 4,
+        "moving": 0.0,
+        "permanent_hediffs": [
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Gunshot",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": true,
+            "is_tended": false,
+            "label": "old gunshot",
+            "load_id": 125,
+            "part_def_name": "Leg",
+            "part_label": "right leg",
+            "severity": 3.0,
+            "tendable_now": false
+          },
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Scarification",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": true,
+            "is_tended": false,
+            "label": "scarification (itchy)",
+            "load_id": 144,
+            "part_def_name": "Eye",
+            "part_label": "right eye",
+            "severity": 0.5,
+            "tendable_now": false
+          },
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Scarification",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": true,
+            "is_tended": false,
+            "label": "scarification (aching)",
+            "load_id": 163,
+            "part_def_name": "Torso",
+            "part_label": "torso",
+            "severity": 0.5,
+            "tendable_now": false
+          },
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Scarification",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": true,
+            "is_tended": false,
+            "label": "scarification (itchy)",
+            "load_id": 182,
+            "part_def_name": "Torso",
+            "part_label": "torso",
+            "severity": 0.5,
+            "tendable_now": false
+          },
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Scarification",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": true,
+            "is_tended": false,
+            "label": "scarification (itchy)",
+            "load_id": 201,
+            "part_def_name": "Leg",
+            "part_label": "left leg",
+            "severity": 0.5,
+            "tendable_now": false
+          },
+          {
+            "age_ticks": 233000,
+            "bleed_rate": 0.0,
+            "bleeding": false,
+            "def_name": "Scarification",
+            "is_currently_life_threatening": false,
+            "is_lethal": false,
+            "is_permanent": true,
+            "is_tended": false,
+            "label": "scarification (itchy)",
+            "load_id": 220,
+            "part_def_name": "Head",
+            "part_label": "head",
+            "severity": 0.5,
+            "tendable_now": false
+          }
+        ],
+        "sight": null
+      },
+      "ideology_membership": null,
+      "ideology_role": null,
+      "mechanitor": null,
+      "mood": 0.63,
+      "name": "Hiore",
+      "needs": {
+        "beauty": 0.419981539,
+        "comfort": 0.0,
+        "drugs_desire": 0.5,
+        "energy": 0.0,
+        "fresh_air": 0.9992,
+        "hunger": 0.271998525,
+        "joy": 0.5618347,
+        "sleep": 0.7878686,
+        "surrounding_beauty": 0.419981539
+      },
+      "observation_tick": 233000,
+      "pawn_id": 823,
+      "policies": {
+        "food_policy_id": 1,
+        "hostility_response": 2
+      },
+      "position_x": 127.0,
+      "position_z": 142.0,
+      "pregnancy": null,
+      "provenance": {
+        "fields": {
+          "age": "OBSERVED",
+          "apparel": "UNKNOWN",
+          "backstories": "UNKNOWN",
+          "body_parts": "OBSERVED",
+          "children_count": "OBSERVED",
+          "chronic_permanent": "DERIVED",
+          "combat_capability": "DERIVED",
+          "consciousness": "OBSERVED",
+          "current_job": "OBSERVED",
+          "equipment": "UNKNOWN",
+          "genes": "UNKNOWN",
+          "growth_stage": "UNKNOWN",
+          "health": "OBSERVED",
+          "hediffs": "OBSERVED",
+          "identity": "OBSERVED",
+          "ideology": "UNKNOWN",
+          "incapabilities": "UNKNOWN",
+          "manipulation": "UNKNOWN",
+          "mechanitor": "UNKNOWN",
+          "mood": "OBSERVED",
+          "moving": "OBSERVED",
+          "needs": "OBSERVED",
+          "passions": "OBSERVED",
+          "pregnancy": "UNKNOWN",
+          "psylink": "UNKNOWN",
+          "royalty": "UNKNOWN",
+          "sight": "UNKNOWN",
+          "skills": "OBSERVED",
+          "social": "OBSERVED",
+          "species": "UNKNOWN",
+          "traits": "OBSERVED",
+          "work_priorities": "OBSERVED",
+          "xenotype": "UNKNOWN"
+        }
+      },
+      "psycasts": null,
+      "psylink_level": null,
+      "royal_honor": null,
+      "royal_title": null,
+      "skills": [
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 8,
+          "level": 2,
+          "level_descriptor": "Beginner",
+          "name": "Shooting",
+          "passion": 1,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": 0.0
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 8,
+          "level": 0,
+          "level_descriptor": "Barely heard of it",
+          "name": "Melee",
+          "passion": 0,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": 0.0
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 0,
+          "level": 8,
+          "level_descriptor": "Employable professional",
+          "name": "Construction",
+          "passion": 1,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": 0.07838889
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 0,
+          "level": 7,
+          "level_descriptor": "Weak professional",
+          "name": "Mining",
+          "passion": 1,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": 0.0
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 0,
+          "level": 2,
+          "level_descriptor": "Beginner",
+          "name": "Cooking",
+          "passion": 0,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": 0.0
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 0,
+          "level": 10,
+          "level_descriptor": "Skilled professional",
+          "name": "Plants",
+          "passion": 2,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": 0.06360744
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 0,
+          "level": 1,
+          "level_descriptor": "Utter beginner",
+          "name": "Animals",
+          "passion": 0,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": 0.0
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 0,
+          "level": 2,
+          "level_descriptor": "Beginner",
+          "name": "Crafting",
+          "passion": 0,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": 0.0
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 0,
+          "level": 10,
+          "level_descriptor": "Skilled professional",
+          "name": "Artistic",
+          "passion": 2,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": -0.009708233
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 0,
+          "level": 1,
+          "level_descriptor": "Utter beginner",
+          "name": "Medicine",
+          "passion": 0,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": 0.0
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 0,
+          "level": 1,
+          "level_descriptor": "Utter beginner",
+          "name": "Social",
+          "passion": 0,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": 0.01715
+        },
+        {
+          "aptitude": 0,
+          "disabled_work_tags": 0,
+          "level": 0,
+          "level_descriptor": "Barely heard of it",
+          "name": "Intellectual",
+          "passion": 0,
+          "permanently_disabled": false,
+          "totally_disabled": false,
+          "xp_progress_percent": 0.0
+        }
+      ],
+      "social": {
+        "children_count": 0,
+        "direct_relations": [
+          {
+            "other_pawn_id": "Human820",
+            "other_pawn_name": "Van 'Van' Hanson",
+            "other_pawn_numeric_id": 820,
+            "relation_def_name": "Parent"
+          },
+          {
+            "other_pawn_id": "Human839",
+            "other_pawn_name": "Beatrice 'Romario' Romario",
+            "other_pawn_numeric_id": 839,
+            "relation_def_name": "Parent"
+          }
+        ],
+        "display_name": "Hiore 'Hiore' Romario",
+        "social_id": "Human823"
+      },
+      "species": null,
+      "traits": [
+        {
+          "disabled_work_tags": 0,
+          "label": "misogynist",
+          "name": "DislikesWomen",
+          "suppressed": false
+        }
+      ],
+      "work_priorities": [
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Firefighter"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Patient"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "PatientBedRest"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "BasicWorker"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Cooking"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Hunting"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Construction"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Growing"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Mining"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "PlantCutting"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Smithing"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Tailoring"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Art"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Crafting"
+        },
+        {
+          "is_totally_disabled": false,
+          "priority": 3,
+          "work_type": "Childcare"
+        }
+      ],
+      "xenotype": null
+    }
+  ],
+  "observation_tick": 233000,
+  "source": "ColonyState.pawns | colonists/detailed"
+}

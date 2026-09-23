@@ -1,0 +1,47 @@
+{
+  "status": "BASELINE_READY",
+  "ready": true,
+  "reason": "BASELINE_READY",
+  "suite_continue": true,
+  "runner_verdict": null,
+  "program_state": "Playing",
+  "map_playable": true,
+  "heartbeat_healthy": true,
+  "ticks_advancing": true,
+  "dialogs_before": [],
+  "dialogs_after_resolve": [],
+  "windows_before": [
+    {
+      "window_type": "ImmediateWindow",
+      "force_pause": false,
+      "title": null
+    },
+    {
+      "window_type": "ImmediateWindow",
+      "force_pause": false,
+      "title": null
+    },
+    {
+      "window_type": "ImmediateWindow",
+      "force_pause": false,
+      "title": null
+    },
+    {
+      "window_type": "ImmediateWindow",
+      "force_pause": false,
+      "title": null
+    },
+    {
+      "window_type": "ImmediateWindow",
+      "force_pause": false,
+      "title": null
+    }
+  ],
+  "resolve_attempted": false,
+  "resolve_cleared": false,
+  "resolve_status": null,
+  "reload": null,
+  "game_tick": 380562,
+  "paused": false,
+  "population": 3
+}

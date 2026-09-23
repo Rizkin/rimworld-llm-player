@@ -1,0 +1,172 @@
+{
+ "/api/v1/incidents": {
+  "status": 404,
+  "sample": "{\"success\":false,\"errors\":[\"Internal server error: Required parameter 'map_id' was not found or is empty.\"],\"warnings\":[],\"timestamp\":\"2026-09-21T16:01:37.0144655Z\"}"
+ },
+ "/api/v1/incidents?map_id=0": {
+  "status": 200,
+  "sample": {
+   "success": true,
+   "data": {
+    "incidents": []
+   },
+   "errors": [],
+   "warnings": [],
+   "timestamp": "2026-09-21T16:01:37.0479093Z"
+  }
+ },
+ "/api/v1/incidents/top": {
+  "status": 200,
+  "sample": {
+   "success": true,
+   "data": [
+    {
+     "def_name": "AnimalInsanitySingle",
+     "label": "single animal insanity",
+     "category": "ThreatSmall",
+     "current_weight": 145.0
+    },
+    {
+     "def_name": "TraderCaravanArrival",
+     "label": "trader caravan arrival",
+     "category": "FactionArrival",
+     "current_weight": 116.0
+    },
+    {
+     "def_name": "VisitorGroup",
+     "label": "visitor group",
+     "category": "FactionArrival",
+     "current_weight": 116.0
+    },
+    {
+     "def_name": "TravelerGroup",
+     "label": "traveler group",
+     "category": "FactionArrival",
+     "current_weight": 116.0
+    },
+    {
+     "def_name": "ShipChunkDrop",
+     "label": "ship chunk drop",
+     "category": "ShipChunkDrop",
+     "current_weight": 87.0
+    },
+    {
+     "def_name": "OrbitalTraderArrival",
+     "label": "orbital trader arrival",
+     "category": "OrbitalVisitor",
+     "current_weight": 87.0
+    },
+    {
+     "def_name": "ResourcePodCrash",
+     "label": "resource pod crash",
+     "category": "Misc",
+     "current_weight": 29.0
+    },
+    {
+     "def_name": "PsychicSoothe",
+     "label": "psychic soothe",
+     "category": "Misc",
+     "current_weight": 29.0
+    },
+    {
+     "def_name": "SelfTame",
+     "label": "self-tame",
+     "category": "Misc",
+     "current_weight": 29.0
+    },
+    {
+     "def_name": "AmbrosiaSprout",
+     "label": "ambrosia sprout",
+     "category": "Misc",
+     "current_weight": 29.0
+    }
+   ],
+   "errors": [],
+   "warnings": [],
+   "timestamp": "2026-09-21T16:01:37.2871432Z"
+  }
+ },
+ "/api/v1/incidents/top?map_id=0": {
+  "status": 200,
+  "sample": {
+   "success": true,
+   "data": [
+    {
+     "def_name": "AnimalInsanitySingle",
+     "label": "single animal insanity",
+     "category": "ThreatSmall",
+     "current_weight": 145.0
+    },
+    {
+     "def_name": "TraderCaravanArrival",
+     "label": "trader caravan arrival",
+     "category": "FactionArrival",
+     "current_weight": 116.0
+    },
+    {
+     "def_name": "VisitorGroup",
+     "label": "visitor group",
+     "category": "FactionArrival",
+     "current_weight": 116.0
+    },
+    {
+     "def_name": "TravelerGroup",
+     "label": "traveler group",
+     "category": "FactionArrival",
+     "current_weight": 116.0
+    },
+    {
+     "def_name": "ShipChunkDrop",
+     "label": "ship chunk drop",
+     "category": "ShipChunkDrop",
+     "current_weight": 87.0
+    },
+    {
+     "def_name": "OrbitalTraderArrival",
+     "label": "orbital trader arrival",
+     "category": "OrbitalVisitor",
+     "current_weight": 87.0
+    },
+    {
+     "def_name": "ResourcePodCrash",
+     "label": "resource pod crash",
+     "category": "Misc",
+     "current_weight": 29.0
+    },
+    {
+     "def_name": "PsychicSoothe",
+     "label": "psychic soothe",
+     "category": "Misc",
+     "current_weight": 29.0
+    },
+    {
+     "def_name": "SelfTame",
+     "label": "self-tame",
+     "category": "Misc",
+     "current_weight": 29.0
+    },
+    {
+     "def_name": "AmbrosiaSprout",
+     "label": "ambrosia sprout",
+     "category": "Misc",
+     "current_weight": 29.0
+    }
+   ],
+   "errors": [],
+   "warnings": [],
+   "timestamp": "2026-09-21T16:01:37.4566201Z"
+  }
+ },
+ "/api/v1/quests": {
+  "status": 404,
+  "sample": "{\"success\":false,\"errors\":[\"Internal server error: Required parameter 'map_id' was not found or is empty.\"],\"warnings\":[],\"timestamp\":\"2026-09-21T16:01:37.5137331Z\"}"
+ },
+ "/api/v1/incident/chance": {
+  "status": 500,
+  "sample": "{\"success\":false,\"errors\":[\"Error calculating chance: Object reference not set to an instance of an object\"],\"warnings\":[],\"timestamp\":\"2026-09-21T16:01:37.5422657Z\"}"
+ },
+ "/api/v1/incident/chance?map_id=0": {
+  "status": 500,
+  "sample": "{\"success\":false,\"errors\":[\"Error calculating chance: Object reference not set to an instance of an object\"],\"warnings\":[],\"timestamp\":\"2026-09-21T16:01:37.5746146Z\"}"
+ }
+}

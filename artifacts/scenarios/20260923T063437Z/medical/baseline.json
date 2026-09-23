@@ -1,0 +1,57 @@
+{
+  "save_name": "rimplayer_scenario_medical_baseline",
+  "game_tick": 17666,
+  "colonist_ids": [
+    162,
+    165,
+    168
+  ],
+  "drafted_ids": [],
+  "alerts": [
+    {
+      "label": "Need colonist beds",
+      "explanation": "You have more colonists than you have colonist beds. Someone will lack a place to sleep.\n\nEither make more beds, or change a prisoner bed to a colonist bed.\n\nIf you have no resources, sleeping spots are free and can be placed instantly.",
+      "priority": "High",
+      "targets": [],
+      "cells": []
+    },
+    {
+      "label": "Hunter lacks suitable weapon",
+      "explanation": "A colonist is assigned to work as a hunter but does not have a ranged weapon appropriate for hunting.\n\nThey will not hunt until they are carrying an appropriate weapon.\n\nThe following colonists are assigned as hunters and need suitable ranged weapons:\n  - JT",
+      "priority": "High",
+      "targets": [
+        162
+      ],
+      "cells": []
+    }
+  ],
+  "population": 3,
+  "map_id": 0,
+  "patient_id": 165,
+  "patient": {
+    "patient_id": 165,
+    "found": true,
+    "bleeding": false,
+    "bleed_rate": 0.0,
+    "downed": false,
+    "drafted": false,
+    "is_tended": false,
+    "tendable_now": false,
+    "hediffs": [],
+    "urgent_medical_alert": false,
+    "game_tick": 17666
+  },
+  "doctors": [
+    {
+      "id": 162,
+      "medicine": 5,
+      "drafted": false
+    },
+    {
+      "id": 168,
+      "medicine": 2,
+      "drafted": false
+    }
+  ],
+  "program_state": "Playing"
+}

@@ -1,0 +1,110 @@
+{
+  "ok": false,
+  "result_level": "FAIL",
+  "savedata": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+  "ai_mode": "hybrid",
+  "run_id": "9756c992-0eaf-4c5c-b02a-c076c0ec8c1b",
+  "timeline_id": "ba0a9c36-b5ad-458b-93ea-3d1c8002979c",
+  "attach_mode": "attached",
+  "prepared": {
+    "ok": true,
+    "suite": "run_prepare",
+    "mode": "attached",
+    "tile_id": null,
+    "population": 3,
+    "game_tick": 311480
+  },
+  "bridge_health": {
+    "ok": true,
+    "route": "/api/extensions/rimplayer-bridge/health",
+    "http_status": 200,
+    "category": "TRANSPORT_SUCCESS",
+    "error_message": null,
+    "body": {
+      "extension": "rimplayer-bridge",
+      "status": "ok"
+    }
+  },
+  "checks": {
+    "dashboard_never_calls_rimapi": true,
+    "openapi_config_only": true,
+    "routes_ok": true,
+    "live_fields_change": true,
+    "initial_grand": true,
+    "personality_e2e": false,
+    "cadence_e2e": false,
+    "kill_dashboard_only": false,
+    "restart_reconstructs": true,
+    "heartbeat_paused_ai_review": true
+  },
+  "personality": {
+    "ok": false,
+    "request_id": "cfg-8f87593e6a92",
+    "applied": true,
+    "grand_review": true,
+    "new_doctrine_personality": "Survivalist",
+    "strategist_review": false,
+    "needle_rebrief": true,
+    "active_preset": "Survivalist",
+    "before_cycles": 1,
+    "before_epochs": 0,
+    "before_needle_events": 0,
+    "put_status": "PENDING",
+    "needle_event_calls": 1,
+    "error": "personality_chain_incomplete"
+  },
+  "cadence": {
+    "ok": false,
+    "request_id": "cfg-6c90b00c3918",
+    "applied": false,
+    "next_due_updated": false,
+    "countdown_present": false,
+    "desired": {
+      "grand_strategy_days": 4.0,
+      "strategic_epoch_days": 1.0,
+      "needle_interval_hours": 6.0
+    },
+    "active": null,
+    "before_due": {
+      "grand_next_due_tick": 439061,
+      "strategist_next_due_tick": 399571,
+      "needle_next_due_tick": 357561,
+      "grand_days": 2.0,
+      "strategist_days": 1.0,
+      "needle_hours": 6.0,
+      "needle_event_calls": 1
+    },
+    "after_due": null,
+    "error": "cadence_not_applied"
+  },
+  "heartbeat": {
+    "ok": true,
+    "observed_badge": "GAME_PAUSED_AI_REVIEW",
+    "heartbeat_age": 0.227928,
+    "samples": [
+      {
+        "badge": "GAME_PAUSED_AI_REVIEW",
+        "heartbeat_age_seconds": 0.227928,
+        "paused": null,
+        "grand_phase": null
+      }
+    ]
+  },
+  "failure_reasons": [
+    "PERSONALITY_E2E_FAIL",
+    "CADENCE_E2E_FAIL",
+    "KILL_DASHBOARD_ONLY_FAIL"
+  ],
+  "failure_class": "PERSONALITY_E2E_FAIL",
+  "god_mode": false,
+  "devquick": false,
+  "pids": [
+    728
+  ],
+  "artifact_dir": "artifacts\\qualification\\20260922T210459Z\\18_dashboard",
+  "loop": {
+    "elapsed_s": 411.1857907772064,
+    "day": 6,
+    "population": 3
+  }
+}

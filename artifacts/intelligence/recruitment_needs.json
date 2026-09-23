@@ -1,0 +1,45 @@
+{
+  "needs": [
+    {
+      "coverage": "SINGLE_POINT_FAILURE",
+      "priority": "P1",
+      "reason_codes": [
+        "SPF_MELEE"
+      ],
+      "role": "melee"
+    },
+    {
+      "coverage": "SINGLE_POINT_FAILURE",
+      "priority": "P1",
+      "reason_codes": [
+        "SPF_RANGED"
+      ],
+      "role": "ranged"
+    },
+    {
+      "coverage": "WEAK_BACKUP",
+      "priority": "P2",
+      "reason_codes": [
+        "WEAK_BACKUP_GROWER"
+      ],
+      "role": "grower"
+    },
+    {
+      "coverage": "WEAK_BACKUP",
+      "priority": "P2",
+      "reason_codes": [
+        "WEAK_BACKUP_SOCIAL_WARDEN"
+      ],
+      "role": "social_warden"
+    }
+  ],
+  "notes": [
+    "No recruit mutation from intelligence (F019\u2013F022)."
+  ],
+  "observation_tick": 233000,
+  "provenance": {
+    "fields": {
+      "needs": "DERIVED"
+    }
+  }
+}

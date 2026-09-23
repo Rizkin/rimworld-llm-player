@@ -1,0 +1,65 @@
+{
+  "run_id": "20260922T223604Z",
+  "rows": [
+    {
+      "feature": "DLC:royalty",
+      "implemented": true,
+      "offline": "FAIL",
+      "live_observed": "NOT_RUN",
+      "live_exercised": "NOT_RUN",
+      "e2e": "NOT_RUN",
+      "artifact": "17_dlc/royalty_offline.json",
+      "run_id": "20260922T223604Z",
+      "result": "FAIL",
+      "known_limitation": "offline fixtures; no natural E2E target"
+    },
+    {
+      "feature": "DLC:ideology",
+      "implemented": true,
+      "offline": "FAIL",
+      "live_observed": "NOT_RUN",
+      "live_exercised": "NOT_RUN",
+      "e2e": "NOT_RUN",
+      "artifact": "17_dlc/ideology_offline.json",
+      "run_id": "20260922T223604Z",
+      "result": "FAIL",
+      "known_limitation": "offline fixtures; no natural E2E target"
+    },
+    {
+      "feature": "DLC:biotech",
+      "implemented": true,
+      "offline": "FAIL",
+      "live_observed": "NOT_RUN",
+      "live_exercised": "NOT_RUN",
+      "e2e": "NOT_RUN",
+      "artifact": "17_dlc/biotech_offline.json",
+      "run_id": "20260922T223604Z",
+      "result": "FAIL",
+      "known_limitation": "offline fixtures; no natural E2E target"
+    },
+    {
+      "feature": "DLC:anomaly",
+      "implemented": true,
+      "offline": "FAIL",
+      "live_observed": "NOT_RUN",
+      "live_exercised": "NOT_RUN",
+      "e2e": "NOT_RUN",
+      "artifact": "17_dlc/anomaly_offline.json",
+      "run_id": "20260922T223604Z",
+      "result": "FAIL",
+      "known_limitation": "offline fixtures; no natural E2E target"
+    },
+    {
+      "feature": "Live phase:dlc",
+      "implemented": true,
+      "offline": "FAIL",
+      "live_observed": "NOT_RUN",
+      "live_exercised": "NOT_RUN",
+      "e2e": "NOT_RUN",
+      "artifact": "17_dlc/REPORT.md",
+      "run_id": "20260922T223604Z",
+      "result": "FAIL",
+      "known_limitation": "failure_class=AttributeError reasons=[\"AttributeError: 'Settings' object has no attribute 'rimapi_base_url'\"]"
+    }
+  ]
+}

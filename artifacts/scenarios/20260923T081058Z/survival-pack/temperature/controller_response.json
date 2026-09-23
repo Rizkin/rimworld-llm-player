@@ -1,0 +1,560 @@
+{
+  "temperature_detected": true,
+  "temperature_production_response": true,
+  "construction_priority_accepted": true,
+  "temperature_action_count": 11,
+  "action_intents": [
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 249144
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 249284
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 249399
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 249509
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 249666
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 249746
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 249801
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 249854
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 249961
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 250043
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 250095
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 250145
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 250368
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 250450
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 250500
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 250550
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 250773
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 250853
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 250904
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 250966
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 251201
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 251284
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 251334
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 251388
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 251620
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 251707
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 251760
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 251812
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 252041
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 252125
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 252177
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 252231
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 252464
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 252548
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 252599
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 252651
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 252883
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 252964
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 253016
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 253067
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 253297
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 253377
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 253430
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 253486
+    }
+  ],
+  "executor_results": [
+    {
+      "kind": "set_work_priority",
+      "result": "SUCCESS",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "SUCCESS",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "SUCCESS",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "SUCCESS",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    }
+  ],
+  "executor_routes": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "harness_moved_pawns": false,
+  "forbidden_route_via_executor": false,
+  "detect_ticks": 583,
+  "response_ticks": 875,
+  "effect_ticks": null,
+  "temperature_before": {
+    "temperature_c": 55.0,
+    "temperature_emergency": true,
+    "mode": "heat"
+  },
+  "temperature_after": null,
+  "capable_pawn": {
+    "id": 44493,
+    "priority": 3,
+    "drafted": false
+  },
+  "mode": "heat",
+  "firefighter_priority_accepted": true,
+  "fire_production_response": true,
+  "fire_action_count": 33
+}

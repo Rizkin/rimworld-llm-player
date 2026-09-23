@@ -1,0 +1,909 @@
+{
+  "scenario": "temperature",
+  "scenario_id": "SCENARIO-05",
+  "verdict": "FAIL",
+  "runner_verdict": "PASS",
+  "gate_9b_touched": false,
+  "normal_profile_touched": false,
+  "artifact_dir": "artifacts\\scenarios\\20260923T152802Z\\survival-open\\temperature",
+  "contract_capability": "INSUFFICIENT_RIMAPI_TEMPERATURE_SET",
+  "harness_capability": "SUFFICIENT_TEMPERATURE_EXTENSION",
+  "setup_calls": [
+    {
+      "tag": "TEST_SCENARIO_SETUP",
+      "method": "POST",
+      "route": "/api/extensions/rimplayer-test/set-temperature",
+      "body": {
+        "map_id": 0,
+        "temperature_c": 55.0,
+        "mode": "heat"
+      },
+      "category": "TRANSPORT_SUCCESS",
+      "http_status": 200,
+      "ok": true,
+      "error_message": null
+    }
+  ],
+  "cleanup_calls": [
+    {
+      "tag": "TEST_SCENARIO_CLEANUP",
+      "method": "POST",
+      "route": "/api/extensions/rimplayer-test/clear-temperature",
+      "body": {
+        "map_id": 0,
+        "temperature_c": 21.0,
+        "mode": "clear"
+      },
+      "category": "TRANSPORT_SUCCESS",
+      "http_status": 200,
+      "ok": true,
+      "error_message": null
+    }
+  ],
+  "controller_response": {
+    "temperature_detected": true,
+    "temperature_production_response": false,
+    "construction_priority_accepted": false,
+    "temperature_action_count": 0,
+    "action_intents": [
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 7697
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 7834
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 7964
+      },
+      {
+        "source": "production",
+        "kind": "growing_zone_create",
+        "semantic": "growing_zone_create",
+        "tick": 8018
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 8199
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 8285
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 8394
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 8626
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 8712
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 8768
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 8993
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 9073
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 9123
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 9346
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 9428
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 9479
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 9706
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 9789
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 9840
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 10066
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 10146
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 10196
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 10419
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 10504
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 10553
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 10776
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 10857
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 10916
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 11140
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 11220
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 11270
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 11512
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 11593
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 11643
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 11867
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 11947
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 11998
+      }
+    ],
+    "executor_results": [
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "growing_zone_create",
+        "result": "ACCEPTED_PENDING",
+        "source": "production"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      }
+    ],
+    "executor_routes": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "harness_moved_pawns": false,
+    "forbidden_route_via_executor": false,
+    "detect_ticks": 557,
+    "response_ticks": null,
+    "effect_ticks": null,
+    "temperature_before": {
+      "temperature_c": 55.0,
+      "temperature_emergency": true,
+      "mode": "heat"
+    },
+    "temperature_after": null,
+    "capable_pawn": {
+      "id": 73,
+      "priority": null,
+      "drafted": false
+    },
+    "mode": "heat",
+    "food_work_priority_accepted": true,
+    "food_production_response": true,
+    "food_action_count": 24,
+    "temperature_safety_blocked": "TEMP_SAFETY_BLOCKED_NO_SAFE_LOCATION",
+    "temperature_safety_goto_accepted": false,
+    "temperature_candidate_count": 0,
+    "temperature_unresolvable_indoor_rooms": 7,
+    "temperature_safe_cell": null
+  },
+  "cleanup": {
+    "attempted": true,
+    "ok": true,
+    "method": "clear-temperature",
+    "controller_success": false,
+    "http_status": 200
+  },
+  "baseline": {
+    "save_name": "rimplayer_survival_pack_baseline",
+    "game_tick": 6157,
+    "colonist_ids": [
+      73,
+      76,
+      79
+    ],
+    "drafted_ids": [],
+    "alerts": [
+      {
+        "label": "Need colonist beds",
+        "explanation": "You have more colonists than you have colonist beds. Someone will lack a place to sleep.\n\nEither make more beds, or change a prisoner bed to a colonist bed.\n\nIf you have no resources, sleeping spots are free and can be placed instantly.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Hunter lacks suitable weapon",
+        "explanation": "A colonist is assigned to work as a hunter but does not have a ranged weapon appropriate for hunting.\n\nThey will not hunt until they are carrying an appropriate weapon.\n\nThe following colonists are assigned as hunters and need suitable ranged weapons:\n  - Finn",
+        "priority": "High",
+        "targets": [
+          73
+        ],
+        "cells": []
+      }
+    ],
+    "population": 3,
+    "map_id": 0,
+    "temperature": {
+      "temperature_c": 17.1494617,
+      "temperature_emergency": false,
+      "mode": null,
+      "temp_alerts": [],
+      "temp_alert": false,
+      "construction_priorities": {
+        "73": null,
+        "76": 3,
+        "79": null
+      },
+      "unfinished_critical_construction": 0,
+      "game_tick": 3778,
+      "safe_cell": null,
+      "candidate_count": 0,
+      "unresolvable_indoor_rooms": 0,
+      "temperature_safety_blocked": null
+    },
+    "construction_capable": [
+      {
+        "id": 73,
+        "priority": null,
+        "drafted": false
+      },
+      {
+        "id": 76,
+        "priority": 3,
+        "drafted": false
+      },
+      {
+        "id": 79,
+        "priority": null,
+        "drafted": false
+      }
+    ],
+    "combat_phase": "NO_THREAT",
+    "program_state": "Playing",
+    "heartbeat_healthy": true,
+    "ticks_advancing": true,
+    "baseline_ready_status": "BASELINE_READY"
+  },
+  "temperature_setup": {
+    "ok": true,
+    "http_status": 200,
+    "body": {
+      "map_id": 0,
+      "temperature_c": 55.0,
+      "mode": "heat"
+    },
+    "response": {
+      "map_id": 0,
+      "temperature_c": 55.0,
+      "mode": "heat",
+      "outdoor_temp": 55.0,
+      "extension": "rimplayer-test",
+      "capability": "set-temperature"
+    },
+    "mode": "heat",
+    "temperature_c": 55.0,
+    "log_tag": "TEST_SCENARIO_SETUP",
+    "harness_moved_pawns": false
+  },
+  "effect_verification": {
+    "ok": false,
+    "accepted_action_result_alone_not_pass": true
+  },
+  "reset": {
+    "ok": true,
+    "baseline": "rimplayer_survival_pack_baseline",
+    "reload_tick": 7132,
+    "hostile_after": 0,
+    "hostile_presence_after": false,
+    "combat_phase_after": "NO_THREAT",
+    "population_after": 3,
+    "drafted_after": [],
+    "paused_after": false,
+    "windows_after": [
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      },
+      {
+        "window_type": "EditWindow_Log",
+        "force_pause": false
+      },
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      }
+    ],
+    "blocking_dialog": false,
+    "baseline_tick": 6157,
+    "baseline_colonist_ids": [
+      73,
+      76,
+      79
+    ],
+    "temperature_after_reload": {
+      "temperature_c": 19.0057487,
+      "temperature_emergency": false,
+      "mode": null,
+      "temp_alerts": [],
+      "temp_alert": false,
+      "construction_priorities": {
+        "73": null,
+        "76": 3,
+        "79": null
+      },
+      "unfinished_critical_construction": 0,
+      "game_tick": 7132,
+      "safe_cell": null,
+      "candidate_count": 0,
+      "unresolvable_indoor_rooms": 0,
+      "temperature_safety_blocked": null
+    }
+  },
+  "failures": [
+    {
+      "category": "TEMP_SAFETY_BLOCKED_NO_SAFE_LOCATION",
+      "message": "wall bound hit",
+      "bound": {
+        "kind": "wall",
+        "phase": "WAITING_FOR_RESPONSE",
+        "wall_s": 65.71950080001261,
+        "tick_delta": 3908,
+        "pause_kind": null
+      }
+    }
+  ],
+  "ctrl001": [
+    {
+      "pawn_id": 0,
+      "work_type": "Hunting",
+      "count": 12,
+      "first_tick": 8018,
+      "last_tick": 12049,
+      "result": "REJECTED"
+    }
+  ],
+  "harness_moved_pawns": false,
+  "subcases": {
+    "heat": true,
+    "cold": false
+  },
+  "catalogue": {
+    "SCN-001": "no-progress watchdog (30s)",
+    "TEMP-NOT-DETECTED": "heat emergency not observed within detection bound",
+    "TEMP-NO-RESPONSE": "no production temperature response (FAIL catalogue)",
+    "TEMP-NO-EFFECT": "response accepted but no colony effect observed",
+    "CTRL-001": "disabled Hauling/Hunting proposals (catalogue only)",
+    "UX-001": "banner ASCII (SCENARIO-05 temperature)"
+  },
+  "wall_time_s": 106.941,
+  "temperature_docs": {
+    "rimapi_has_documented_temperature_set": false,
+    "chosen_path": "rimplayer-test/set-temperature extension",
+    "set_route": "/api/extensions/rimplayer-test/set-temperature",
+    "clear_route": "/api/extensions/rimplayer-test/clear-temperature",
+    "heat_c": 55.0
+  },
+  "savedata": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+  "bot_disposable": true,
+  "run_id": "d00f005a-e417-4295-8046-0230a1217ec3",
+  "timeline_id": "3833ce1a-4537-46dc-a8e7-fc4c019aabf3",
+  "prepare": {
+    "ok": true,
+    "suite": "run_prepare",
+    "mode": "attached",
+    "tile_id": null,
+    "population": 3,
+    "game_tick": 3478
+  },
+  "pre_baseline": {
+    "game_tick": 3778,
+    "population": 3,
+    "hostile_presence": false,
+    "hostile_count": 0,
+    "combat_phase": "NO_THREAT",
+    "under_attack": false,
+    "colonist_ids": [
+      73,
+      76,
+      79
+    ],
+    "drafted_ids": [],
+    "alerts": [
+      {
+        "label": "Need colonist beds",
+        "explanation": "You have more colonists than you have colonist beds. Someone will lack a place to sleep.\n\nEither make more beds, or change a prisoner bed to a colonist bed.\n\nIf you have no resources, sleeping spots are free and can be placed instantly.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Hunter lacks suitable weapon",
+        "explanation": "A colonist is assigned to work as a hunter but does not have a ranged weapon appropriate for hunting.\n\nThey will not hunt until they are carrying an appropriate weapon.\n\nThe following colonists are assigned as hunters and need suitable ranged weapons:\n  - Finn",
+        "priority": "High",
+        "targets": [
+          73
+        ],
+        "cells": []
+      }
+    ],
+    "paused": false,
+    "map_id": 0
+  },
+  "baseline_ready": {
+    "status": "BASELINE_READY",
+    "ready": true,
+    "reason": "BASELINE_READY",
+    "suite_continue": true,
+    "runner_verdict": null,
+    "program_state": "Playing",
+    "map_playable": true,
+    "heartbeat_healthy": true,
+    "ticks_advancing": true,
+    "dialogs_before": [],
+    "dialogs_after_resolve": [],
+    "windows_before": [
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false,
+        "title": null
+      },
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false,
+        "title": null
+      }
+    ],
+    "resolve_attempted": false,
+    "resolve_cleared": false,
+    "resolve_status": null,
+    "reload": null,
+    "game_tick": 6157,
+    "paused": false,
+    "population": 3
+  },
+  "temperature_capability": {
+    "ok": true,
+    "http_status": 200,
+    "route": "/api/extensions/rimplayer-test/health",
+    "error_message": null,
+    "body": {
+      "extension": "rimplayer-test",
+      "status": "ok",
+      "capability": "clear-raid,injure,fire,extinguish-fire,list-fires,food-deplete,clear-manhunters,set-temperature,clear-temperature,create-power-fixture,destroy-power-fixture,create-temperature-shelter-fixture,destroy-temperature-shelter-fixture",
+      "capabilities": [
+        "clear-raid",
+        "injure",
+        "fire",
+        "extinguish-fire",
+        "list-fires",
+        "food-deplete",
+        "clear-manhunters",
+        "set-temperature",
+        "clear-temperature",
+        "create-power-fixture",
+        "destroy-power-fixture",
+        "create-temperature-shelter-fixture",
+        "destroy-temperature-shelter-fixture"
+      ]
+    },
+    "has_set_temperature": true,
+    "has_clear_temperature": true,
+    "has_temperature_shelter_fixture": true
+  },
+  "temperature_shelter_fixture": {
+    "attempted": false,
+    "created": false,
+    "enabled": false
+  },
+  "executor_still_forbids_set_temperature": true,
+  "executor_still_forbids_clear_temperature": true,
+  "forbidden_routes_pending_coordinator": false,
+  "reason": "TEMP_SAFETY_BLOCKED_NO_SAFE_LOCATION",
+  "temperature_safety_blocked": "TEMP_SAFETY_BLOCKED_NO_SAFE_LOCATION",
+  "temperature_candidate_count": 0,
+  "temperature_unresolvable_indoor_rooms": 7,
+  "post_reset_timeline_id": "2b7ed62a-2c76-408c-a415-f0f64fd04187",
+  "suite_continue": true,
+  "setup_not_gameplay_actions": true,
+  "phase_timeline": [
+    {
+      "from": "STARTING",
+      "to": "STARTING",
+      "game_tick": 0,
+      "wall_s": 0.0,
+      "note": "prepare_colony"
+    },
+    {
+      "from": "STARTING",
+      "to": "BASELINE",
+      "game_tick": 6157,
+      "wall_s": 11.193,
+      "note": ""
+    },
+    {
+      "from": "BASELINE",
+      "to": "TRIGGERING",
+      "game_tick": 6157,
+      "wall_s": 3.048,
+      "note": ""
+    },
+    {
+      "from": "TRIGGERING",
+      "to": "WAITING_FOR_DETECTION",
+      "game_tick": 7584,
+      "wall_s": 2.951,
+      "note": ""
+    },
+    {
+      "from": "WAITING_FOR_DETECTION",
+      "to": "WAITING_FOR_RESPONSE",
+      "game_tick": 8141,
+      "wall_s": 8.442,
+      "note": ""
+    },
+    {
+      "from": "WAITING_FOR_RESPONSE",
+      "to": "TEST_CONDITION_CLEAR",
+      "game_tick": 12049,
+      "wall_s": 65.728,
+      "note": ""
+    },
+    {
+      "from": "TEST_CONDITION_CLEAR",
+      "to": "RESETTING",
+      "game_tick": 12049,
+      "wall_s": 0.042,
+      "note": ""
+    },
+    {
+      "from": "RESETTING",
+      "to": "VERIFYING_RESET",
+      "game_tick": 7132,
+      "wall_s": 15.181,
+      "note": ""
+    },
+    {
+      "from": "VERIFYING_RESET",
+      "to": "COMPLETE",
+      "game_tick": 7132,
+      "wall_s": 0.0,
+      "note": ""
+    }
+  ],
+  "no_progress_events": 0,
+  "pause_events": []
+}

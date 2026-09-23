@@ -1,0 +1,12 @@
+{
+  "attempted": true,
+  "ok": true,
+  "method": "restore_power_source+destroy_power_fixture",
+  "controller_success": false,
+  "http_status": 200,
+  "destroy_fixture": {
+    "ok": true,
+    "http_status": 200,
+    "method": "destroy_power_fixture"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "suite": "regression",
+  "ok": true,
+  "sse_required": false,
+  "sse_connected": false,
+  "ai_mode": "none",
+  "god_mode": false,
+  "catalog": {
+    "ok": true,
+    "count": 35,
+    "passed": 35,
+    "failed": [],
+    "missing_failure_classes": []
+  },
+  "loaded_save": "attached",
+  "save_name": "rimplayer_gate8_regression",
+  "population": 3,
+  "food_days": 1.0833333333333333,
+  "start_tick": 401160,
+  "end_tick": 401855,
+  "mutation_attempts": 6,
+  "live": {
+    "ok": true,
+    "outcome": "IN_PROGRESS",
+    "failure": null,
+    "ended": false,
+    "unclassified": false,
+    "environment": [
+      "TEMPERATE",
+      "WOOD_SCARCE"
+    ],
+    "day": 6
+  },
+  "ai_outage": {
+    "ok": true,
+    "planner_route": "none",
+    "deterministic_results": [
+      "SUCCESS",
+      "SUCCESS",
+      "SUCCESS",
+      "ACCEPTED_PENDING",
+      "ACCEPTED_PENDING"
+    ],
+    "ticks_advanced": true,
+    "start_tick": 401160,
+    "end_tick": 401782,
+    "population": 3
+  },
+  "elapsed_s": 18.007,
+  "run_id": "10f02ba4-0c38-4219-974a-c3caa4adf72e"
+}

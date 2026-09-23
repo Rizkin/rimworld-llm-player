@@ -1,0 +1,148 @@
+{
+  "combat_capable_count": {
+    "provenance": "DERIVED",
+    "source_path": "derived.combat_capable_colonists",
+    "value": 3
+  },
+  "combat_runtime_note": "CombatDirector owns runtime combat. Intelligence does not draft, draft-cancel, or fight.",
+  "critical_assets": [
+    {
+      "asset_id": "asset.housing.37983",
+      "building_def": "Bed",
+      "building_id": 37983,
+      "kind": "HOUSING",
+      "label": "Bed",
+      "protection_note": "Colonist rest capacity",
+      "provenance": "DERIVED"
+    },
+    {
+      "asset_id": "asset.housing.38075",
+      "building_def": "Bed",
+      "building_id": 38075,
+      "kind": "HOUSING",
+      "label": "Bed",
+      "protection_note": "Colonist rest capacity",
+      "provenance": "DERIVED"
+    },
+    {
+      "asset_id": "asset.housing.38083",
+      "building_def": "Bed",
+      "building_id": 38083,
+      "kind": "HOUSING",
+      "label": "Bed",
+      "protection_note": "Colonist rest capacity",
+      "provenance": "DERIVED"
+    }
+  ],
+  "degraded": false,
+  "fire_safety": {
+    "fire_alert_observed": true,
+    "fire_emergency": true,
+    "fire_emergency_provenance": "DERIVED",
+    "fire_spread_map_status": "NOT_EXPOSED",
+    "notes": [
+      "Full fire-spread map NOT_EXPOSED (matrix #108)"
+    ],
+    "severity": "HIGH"
+  },
+  "geometry": {
+    "approach_count": {
+      "provenance": "DERIVED",
+      "source_path": "local_map.approach_count",
+      "value": 4
+    },
+    "approach_region_ids": [
+      "approach_E",
+      "approach_N",
+      "approach_S",
+      "approach_W"
+    ],
+    "barricade_like_count": {
+      "provenance": "OBSERVED",
+      "source_path": "buildings[*].def",
+      "value": 0
+    },
+    "chokepoint_count": {
+      "provenance": "DERIVED",
+      "source_path": "local_map.chokepoint_count",
+      "value": 0
+    },
+    "chokepoint_region_ids": [],
+    "killbox_forced": false,
+    "killbox_note": "No forced killbox. Prefer chokepoint, perimeter, or mountain-backed options when evidence exists.",
+    "notes": [
+      "Exact raid paths NOT claimed (C017 / H101).",
+      "Preferred approaches: PERIMETER"
+    ],
+    "preferred_approaches": [
+      "PERIMETER"
+    ],
+    "raid_path_claim": "NOT_CLAIMED",
+    "turret_like_count": {
+      "provenance": "OBSERVED",
+      "source_path": "buildings[*].def",
+      "value": 0
+    },
+    "wall_like_count": {
+      "provenance": "OBSERVED",
+      "source_path": "buildings[*].def",
+      "value": 23
+    }
+  },
+  "hostile_count": {
+    "provenance": "DERIVED",
+    "source_path": "derived.hostile_count",
+    "value": 1
+  },
+  "notes": [
+    "Combat FROZEN \u2014 dossier analysis only; no draft/equip/combat intents"
+  ],
+  "observation_tick": 233000,
+  "progression": "BASIC",
+  "progression_provenance": "DERIVED",
+  "roster": [
+    {
+      "combat_capable": true,
+      "downed": false,
+      "equipment_status": "UNKNOWN",
+      "notes": [
+        "Equipment not reliably observed \u2014 matrix #105 PARTIAL"
+      ],
+      "pawn_id": 817,
+      "provenance": "DERIVED",
+      "violence_incapable": false
+    },
+    {
+      "combat_capable": true,
+      "downed": false,
+      "equipment_status": "UNKNOWN",
+      "notes": [
+        "Equipment not reliably observed \u2014 matrix #105 PARTIAL"
+      ],
+      "pawn_id": 820,
+      "provenance": "DERIVED",
+      "violence_incapable": false
+    },
+    {
+      "combat_capable": true,
+      "downed": false,
+      "equipment_status": "UNKNOWN",
+      "notes": [
+        "Equipment not reliably observed \u2014 matrix #105 PARTIAL"
+      ],
+      "pawn_id": 823,
+      "provenance": "DERIVED",
+      "violence_incapable": false
+    }
+  ],
+  "safe_zones": {
+    "civilian_retreat_candidate_ids": [],
+    "notes": [
+      "Safe/retreat/fallback zones deferred \u2014 no invented zone geometry."
+    ],
+    "provenance": "DEFERRED",
+    "raid_fallback_candidate_ids": [],
+    "safe_zone_ids": [],
+    "status": "DEFERRED"
+  }
+}

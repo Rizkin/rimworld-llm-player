@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-09-23T16:36:00Z",
+  "status": "PASS",
+  "artifact": "artifacts/qualification/20260923T162001Z/07_dialogs",
+  "P007_known_dialog": {
+    "status": "PASS",
+    "naming_e2e_ok": true,
+    "window": "Dialog_NamePlayerFactionAndSettlement",
+    "assigned_names": ["Faction-001", "Colony-001"],
+    "windows_absent": true,
+    "ticks_advanced": true
+  },
+  "P008_unknown_dialog": {
+    "status": "PASS",
+    "unknown_fail_closed_ok": true,
+    "live_escalation": "CONFIRMATION title=Confirm escalated reason=unsafe dialog",
+    "note": "Unknown/confirm dialogs fail closed; naming uses deterministic handler only."
+  },
+  "bridge_health_ok": true,
+  "pause_ownership_ok": true,
+  "gate_9b_touched": false,
+  "isolation": "BOT_DISPOSABLE_TEST"
+}

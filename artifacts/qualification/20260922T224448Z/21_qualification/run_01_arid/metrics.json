@@ -1,0 +1,190 @@
+{
+  "population_start": 3,
+  "population_end": 1,
+  "deaths": 2,
+  "recruits": 0,
+  "food": {
+    "start": 2.874999833333333,
+    "end": 0.0
+  },
+  "medicine": {
+    "start": 34.0,
+    "end": 30.0
+  },
+  "mood": {
+    "start": 0.529,
+    "end": 0.327
+  },
+  "power": {
+    "start": 0.0,
+    "end": 0.0
+  },
+  "alerts": {
+    "1 colonists idle": {
+      "kind": "IDLE",
+      "opened": 2,
+      "active_ticks": 77293
+    },
+    "3 colonists idle": {
+      "kind": "IDLE",
+      "opened": 2,
+      "active_ticks": 82291
+    },
+    "Animal starvation": {
+      "kind": "STARVATION",
+      "opened": 1,
+      "active_ticks": 93436
+    },
+    "Colonist left unburied": {
+      "kind": "UNBURIED",
+      "opened": 2,
+      "active_ticks": 116136
+    },
+    "Colonists need rescue": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 2,
+      "active_ticks": 31826
+    },
+    "Hunter lacks suitable weapon": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 2,
+      "active_ticks": 160042
+    },
+    "Low food": {
+      "kind": "FOOD_LOW",
+      "opened": 1,
+      "active_ticks": 139350
+    },
+    "Low medicine": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 139350
+    },
+    "Major break risk": {
+      "kind": "MAJOR_BREAK_RISK",
+      "opened": 1,
+      "active_ticks": 21651
+    },
+    "Medical emergency": {
+      "kind": "MEDICAL_EMERGENCY",
+      "opened": 2,
+      "active_ticks": 31826
+    },
+    "Minor break risk": {
+      "kind": "MENTAL_BREAK_RISK",
+      "opened": 6,
+      "active_ticks": 88557
+    },
+    "Need colonist beds": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 299392
+    },
+    "Need defenses": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 179948
+    },
+    "Need meal source": {
+      "kind": "NO_FOOD_SOURCE",
+      "opened": 1,
+      "active_ticks": 179948
+    },
+    "Starvation": {
+      "kind": "STARVATION",
+      "opened": 3,
+      "active_ticks": 155714
+    }
+  },
+  "combat": {
+    "waves": 0,
+    "stand_downs": 0,
+    "draft_posts": 0,
+    "undraft_posts": 0
+  },
+  "ai_calls": {
+    "grand": 4,
+    "commander": 5,
+    "needle_real": 22,
+    "needle_events": 4
+  },
+  "needle_tools": {
+    "offered": 0,
+    "selected": 0,
+    "executed": 13,
+    "verified": 0
+  },
+  "dialogs": {
+    "blocks_planning": false,
+    "pause_owner": "NONE",
+    "status": "NONE",
+    "events": [],
+    "resolutions": [],
+    "names": []
+  },
+  "actions_total": 445,
+  "executor_failures": 4,
+  "cloud": {
+    "cost_usd": 0.480708,
+    "latency_ms_mean": 101232.7,
+    "commander_latency_ms": 8627.779999980703
+  },
+  "api_load": {
+    "route_counts": {
+      "/api/v1/game/state": 685,
+      "/api/v1/datetime": 679,
+      "/api/v1/colonists/positions": 679,
+      "/api/v1/colonists": 679,
+      "/api/v1/ui/alerts": 679,
+      "/api/v1/ui/windows": 681,
+      "/api/v1/map/weather": 679,
+      "/api/v1/map/creatures/summary": 679,
+      "/api/v1/map/zones": 551,
+      "/api/v1/map/buildings": 551,
+      "/api/v1/game/main-menu": 1,
+      "/api/v1/game/start": 1,
+      "/api/v1/maps": 8,
+      "/api/v1/world/player/settlements": 2,
+      "/api/v1/game/speed": 11,
+      "/api/v1/game/save": 9,
+      "/api/v1/colonist/work-priority": 85,
+      "/api/v1/order/designate/area": 2,
+      "/api/v1/map/zone/growing": 1,
+      "/api/v1/pawn/medical/tend": 5,
+      "/api/v2/colonists/detailed": 1,
+      "/api/v1/colonists/detailed": 1,
+      "/api/v1/resources/summary": 1,
+      "/api/v1/resources/stored": 1,
+      "/api/v1/map/farm/summary": 1,
+      "/api/v1/map/rooms": 1,
+      "/api/v1/map/power/info": 1,
+      "/api/v1/map/work-tables": 1,
+      "/api/v1/research/summary": 1,
+      "/api/v1/research/progress": 1,
+      "/api/v1/map/animals": 1,
+      "/api/v1/map/things": 1,
+      "/api/v1/map/terrain": 1,
+      "/api/v1/map/ore": 1,
+      "/api/v1/world/tile": 1,
+      "/api/v1/def/all": 1
+    },
+    "mutation_requests": 115,
+    "mutation_attempts": 448,
+    "max_concurrent_reads": 1,
+    "parser_errors": 0
+  },
+  "rss_cpu": {
+    "start": {
+      "rss_mb": null,
+      "cpu_percent": null
+    },
+    "end": {
+      "rss_mb": null,
+      "cpu_percent": null
+    }
+  },
+  "saves": {
+    "saves_total": 9,
+    "saves_verified": 9
+  }
+}

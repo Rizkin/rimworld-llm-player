@@ -1,0 +1,17 @@
+id: scenario_resource_poor
+title: Scarce wood and soil
+category: scenario
+game_version: "1.5"
+confidence: 0.6
+conditions:
+  environments:
+    - LOW_FERTILITY
+    - WOOD_SCARCE
+principles:
+  - Build the smallest shelter that holds the beds. Do not spend scarce wood on extra rooms.
+  - Potatoes are the crop when the soil is stony or gravel.
+tradeoffs:
+  - A smaller shelter is easier to heat and easier to lose if a fire starts inside it.
+sources:
+  - rimworld_wiki_food
+  - rimplayer_hive_day1

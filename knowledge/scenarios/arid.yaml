@@ -1,0 +1,16 @@
+id: scenario_arid
+title: Arid or poor soil
+category: scenario
+game_version: "1.5"
+confidence: 0.8
+conditions:
+  environments:
+    - ARID
+    - LOW_FERTILITY
+principles:
+  - Potatoes tolerate poor soil better than corn or rice because their fertility sensitivity is low.
+  - Rice is the fast early crop. Corn yields more per harvest and fails harder if blight or fire hits.
+tradeoffs:
+  - Rich soil favors rice or corn, not potatoes. This card applies when the map is arid or resource-poor.
+sources:
+  - rimworld_wiki_food

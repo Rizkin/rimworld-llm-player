@@ -1,0 +1,119 @@
+{
+  "rows": [
+    {
+      "subsystem": "dashboard_ui",
+      "latest_artifact": "artifacts/qualification/20260922T220709Z/18_dashboard/",
+      "latest_pass": "20260922T220709Z",
+      "latest_fail": "none_recorded_in_this_reconciliation",
+      "pass_superseded_fail": "n/a",
+      "newer_regression": "reported_operator_UI_break_unverified",
+      "doc_claim": "PENDING_01_02_PASS",
+      "truth": "HISTORICAL_PASS_REGRESSION_REOPENED",
+      "notes": "Dashboard E2E was E2E_PASS in 20260922T220709Z; fresh UI failure reported \u2014 treat as regression until new probe."
+    },
+    {
+      "subsystem": "offline_suite",
+      "latest_artifact": "artifacts/qualification/20260922T224448Z/01_offline/",
+      "latest_pass": "20260922T224448Z",
+      "latest_fail": "none_in_latest_ready_run",
+      "pass_superseded_fail": "yes_historically",
+      "newer_regression": "unknown_pending_today_rerun",
+      "doc_claim": "PENDING_01_02_PASS",
+      "truth": "CURRENT_UNKNOWN",
+      "notes": "Re-run under this diagnostic 01_repo before trusting."
+    },
+    {
+      "subsystem": "hierarchy",
+      "latest_artifact": "artifacts/qualification/20260922T224448Z",
+      "latest_pass": "20260922T224448Z",
+      "latest_fail": "historical_compressed_smoke_cab98cb4",
+      "pass_superseded_fail": "yes_in_qualification_artifact",
+      "newer_regression": "not_rerun_this_campaign",
+      "doc_claim": "mixed (PENDING header vs later ready prose)",
+      "truth": "CURRENT_UNKNOWN",
+      "notes": "Do not copy Sep 22 PASS forward; requalify later."
+    },
+    {
+      "subsystem": "dialogs",
+      "latest_artifact": "artifacts/qualification/20260922T224448Z",
+      "latest_pass": "20260922T224448Z",
+      "latest_fail": "none_in_latest_ready_run",
+      "pass_superseded_fail": "yes",
+      "newer_regression": "not_rerun",
+      "doc_claim": "mixed",
+      "truth": "CURRENT_UNKNOWN",
+      "notes": "Historical E2E_PASS; fresh diagnostic pending."
+    },
+    {
+      "subsystem": "combat",
+      "latest_artifact": "artifacts/qualification/20260922T224448Z",
+      "latest_pass": "20260922T224448Z",
+      "latest_fail": "none_in_latest_ready_run",
+      "pass_superseded_fail": "yes",
+      "newer_regression": "not_rerun",
+      "doc_claim": "mixed",
+      "truth": "CURRENT_UNKNOWN",
+      "notes": "Full live combat not started by diag-harness/offline-now."
+    },
+    {
+      "subsystem": "faults",
+      "latest_artifact": "artifacts/qualification/20260922T224448Z",
+      "latest_pass": "20260922T224448Z",
+      "latest_fail": "none_in_latest_ready_run",
+      "pass_superseded_fail": "yes",
+      "newer_regression": "not_rerun",
+      "doc_claim": "mixed",
+      "truth": "CURRENT_UNKNOWN",
+      "notes": ""
+    },
+    {
+      "subsystem": "five_day",
+      "latest_artifact": "artifacts/qualification/20260922T224448Z/21_qualification/",
+      "latest_pass": "20260922T224448Z",
+      "latest_fail": "none_in_latest_ready_run",
+      "pass_superseded_fail": "yes",
+      "newer_regression": "not_rerun",
+      "doc_claim": "mixed",
+      "truth": "CURRENT_UNKNOWN",
+      "notes": "6/6 claimed historically; Gate 9B not started this campaign."
+    },
+    {
+      "subsystem": "gate9b_readiness",
+      "latest_artifact": "artifacts/qualification/20260922T224448Z/GATE9B_READINESS.json",
+      "latest_pass": "20260922T224448Z",
+      "latest_fail": "n/a",
+      "pass_superseded_fail": "n/a",
+      "newer_regression": "UI_regression_reopens_readiness",
+      "doc_claim": "manifest ready_for_gate_9b=True; IMPLEMENTATION_STATUS status=PENDING_01_02_PASS",
+      "truth": "HISTORICAL_PASS_REGRESSION_REOPENED",
+      "notes": "Historical READY_FOR_GATE_9B=true is immutable under qualification/; new diagnostic GATE9B_READINESS starts false until evidenced."
+    },
+    {
+      "subsystem": "benchmark_lock",
+      "latest_artifact": "artifacts/runs/benchmark_lock.json + series3/SERIES.json",
+      "latest_pass": "registered_not_started",
+      "latest_fail": "n/a",
+      "pass_superseded_fail": "n/a",
+      "newer_regression": "ai_mode_none_vs_product_hybrid",
+      "doc_claim": "series 3 registered; product path hybrid",
+      "truth": "CURRENT_UNKNOWN",
+      "notes": "runs_started=false; do not start Gate 9B; lock AI mode needs explicit decision later."
+    },
+    {
+      "subsystem": "needle_tools",
+      "latest_artifact": "NEEDLE_TOOL_MATRIX.md / semantic registry",
+      "latest_pass": "inventory_only",
+      "latest_fail": "C-10 meal bills path unverified",
+      "pass_superseded_fail": "no",
+      "newer_regression": "unknown",
+      "doc_claim": "matrix present",
+      "truth": "CURRENT_UNKNOWN",
+      "notes": "Sibling defect-reaudit owns live tool hide/show."
+    }
+  ],
+  "doc_claims": {
+    "current_gate": "QUALIFICATION_CAMPAIGN",
+    "status": "PENDING_01_02_PASS",
+    "CHECKLIST.md": "present"
+  }
+}

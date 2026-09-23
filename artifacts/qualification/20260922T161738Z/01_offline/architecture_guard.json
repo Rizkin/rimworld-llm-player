@@ -1,0 +1,10 @@
+{
+  "guards": [
+    "tests/unit/test_grand_strategy.py::test_grand_package_does_not_import_rimapi_or_intents",
+    "tests/unit/test_blocking_dialogs.py::test_dialog_package_does_not_import_a_mutation_client",
+    "tests/unit/test_controller_config.py::test_dashboard_package_does_not_import_mutation_writers",
+    "tests/unit/test_architecture_guards.py::test_only_action_executor_owns_mutation_transport"
+  ],
+  "note": "Architecture guards are enforced inside pytest -q; this file records the expected set.",
+  "repo_root": "D:\\Rim_worldplayer"
+}

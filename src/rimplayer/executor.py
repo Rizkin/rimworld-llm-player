@@ -1,0 +1,286 @@
+from __future__ import annotations
+
+import asyncio
+from collections.abc import Awaitable, Callable
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+
+from rimplayer.arbiter import IntentArbiter
+from rimplayer.authorization import AuthorizationError, authorize, mutation_for_semantic
+from rimplayer.intents import ActionIntent
+from rimplayer.ledger import Ledger
+from rimplayer.logging import get_logger
+from rimplayer.models import ActionClass, ActionResult, TransportCategory
+from rimplayer.state import ColonyState
+from rimplayer.transport import Transport
+from rimplayer.verification import Verifier
+
+log = get_logger(__name__)
+
+ObserveFn = Callable[..., Awaitable[ColonyState]]
+
+
+def _benign_api_refusal(message: str) -> bool:
+    """Refusals that mean "this target cannot take the action", not a broken route.
+
+    Live smoke on tile 112216: "Cannot set priority for disabled work type Cooking on pawn Jenni"
+    and "No things were updated: Thing 46095 not found". Counting those toward the per-kind
+    breaker opened it for every later work-priority and unforbid.
+    """
+    text = message.lower()
+    if "disabled work type" in text:
+        return True
+    return "not found" in text and "thing" in text
+
+
+@dataclass
+class PauseLease:
+    owner: str
+    acquired_at: datetime
+    max_wall_seconds: float
+    previous_speed: int
+    active: bool = True
+
+
+@dataclass
+class ExecutorContext:
+    run_id: str | None = None
+    timeline_id: str | None = None
+    map_id: int | None = None
+    world_seed: str | None = None
+    starting_tile: str | None = None
+    pause_allowed: bool = False
+    pause_lease: PauseLease | None = None
+    missing_capabilities: set[str] = field(default_factory=set)
+    selected_fallbacks: dict[str, str] = field(default_factory=dict)
+    diagnostic_probe: bool = False
+
+
+class ActionExecutor:
+    """The only runtime component allowed to mutate RimWorld."""
+
+    def __init__(
+        self,
+        transport: Transport,
+        ledger: Ledger,
+        arbiter: IntentArbiter,
+        verifier: Verifier,
+        observe: ObserveFn,
+        context: ExecutorContext | None = None,
+    ) -> None:
+        self.transport = transport
+        self.ledger = ledger
+        self.arbiter = arbiter
+        self.verifier = verifier
+        self.observe = observe
+        self.context = context or ExecutorContext()
+        self._write_lock = asyncio.Lock()
+        self.last_api_error: str | None = None
+        self.last_response_data: object | None = None
+        self.mutation_attempts = 0
+
+    async def execute(self, intent: ActionIntent) -> ActionResult:
+        self.mutation_attempts += 1
+        async with self._write_lock:
+            try:
+                return await self._execute_locked(intent)
+            except AuthorizationError:
+                raise
+            except Exception as exc:
+                from rimplayer.failures import record_exception
+
+                mutation = mutation_for_semantic(intent.semantic)
+                record_exception(
+                    self.ledger,
+                    component="executor",
+                    category="EXECUTOR_EXCEPTION",
+                    message=f"{type(exc).__name__}: {exc}",
+                    run_id=self.context.run_id,
+                    timeline_id=self.context.timeline_id,
+                    game_tick=intent.created_game_tick,
+                    exc=exc,
+                    intent_id=intent.intent_id,
+                    action_id=intent.intent_id,
+                    operation=intent.semantic or intent.kind,
+                    route=intent.route or (mutation.route if mutation else None),
+                    diagnostic={
+                        "kind": intent.kind,
+                        "semantic": intent.semantic,
+                        "source": intent.source,
+                    },
+                )
+                raise
+
+    async def _call_observe(self, *, lifecycle: bool) -> ColonyState:
+        try:
+            return await self.observe(lifecycle=lifecycle)
+        except TypeError:
+            return await self.observe()
+
+    async def _execute_locked(self, intent: ActionIntent) -> ActionResult:
+        self.last_api_error = None
+        self.last_response_data = None
+        is_lifecycle = intent.action_class == ActionClass.LIFECYCLE
+        before = (await self._call_observe(lifecycle=is_lifecycle)).model_copy(deep=True)
+        now_tick = before.game_tick
+        if intent.semantic in self.context.missing_capabilities:
+            result = ActionResult.CAPABILITY_MISSING
+            self._persist(intent, result, now_tick)
+            return result
+        deferred = self.arbiter.decide(intent, now_tick)
+        if deferred is not None:
+            self._persist(intent, deferred, now_tick)
+            return deferred
+        if self.verifier.classify_acceptance(intent, before, before) == ActionResult.ALREADY_SATISFIED:
+            result = ActionResult.ALREADY_SATISFIED
+            self._persist(intent, result, now_tick)
+            return result
+        mutation = mutation_for_semantic(intent.semantic)
+        method = intent.method or (mutation.method if mutation else None)
+        route = intent.route or (mutation.route if mutation else None)
+        if method is None or route is None:
+            result = ActionResult.CAPABILITY_MISSING
+            self._persist(intent, result, now_tick)
+            return result
+        try:
+            _allowed, body, query = authorize(
+                method,
+                route,
+                semantic=intent.semantic,
+                body=intent.args.get("body"),
+                query=intent.args.get("query"),
+                diagnostic_probe=self.context.diagnostic_probe,
+            )
+        except AuthorizationError as exc:
+            log.warning("rejected intent %s: %s", intent.intent_id, exc)
+            result = ActionResult.REJECTED
+            self._persist(intent, result, now_tick)
+            return result
+        if intent.semantic in {"pause", "set_speed"} and body is not None:
+            speed = (query or {}).get("speed")
+            if speed == 0 and not self.context.pause_allowed:
+                result = ActionResult.REJECTED
+                self._persist(intent, result, now_tick)
+                return result
+        transport_result = await self.transport.request(
+            method,
+            route,
+            query=query,
+            json_body=body,
+            lifecycle=is_lifecycle,
+        )
+        skip_after = is_lifecycle and intent.semantic in {"save_game", "quit_game"}
+        if transport_result.envelope is not None:
+            self.last_response_data = transport_result.envelope.data
+        if transport_result.category == TransportCategory.NETWORK_FAILURE:
+            after = before if skip_after else await self._call_observe(lifecycle=is_lifecycle)
+            if self.verifier.classify_acceptance(intent, before, after) in {
+                ActionResult.SUCCESS,
+                ActionResult.ACCEPTED_PENDING,
+                ActionResult.ALREADY_SATISFIED,
+            }:
+                result = self.verifier.classify_acceptance(intent, before, after)
+                self._finish(intent, result, now_tick, after)
+                return result
+            result = ActionResult.UNKNOWN_RESULT
+            self._persist(intent, result, now_tick)
+            return result
+        self.last_api_error = None
+        if transport_result.category == TransportCategory.API_FAILURE:
+            message = transport_result.error_message or ""
+            if intent.semantic == "cache_disable" and "already disabled" in message.lower():
+                result = ActionResult.ALREADY_SATISFIED
+                self._persist(intent, result, now_tick)
+                return result
+            self.last_api_error = message or transport_result.raw_text
+            if not _benign_api_refusal(self.last_api_error or ""):
+                self.arbiter.mark_failure_for(intent)
+            result = ActionResult.REJECTED
+            log.warning(
+                "API refused %s %s: %s",
+                method,
+                route,
+                self.last_api_error,
+            )
+            self._persist(intent, result, now_tick)
+            return result
+        if transport_result.category in {
+            TransportCategory.UNPARSEABLE_RESPONSE,
+            TransportCategory.UNKNOWN_RESULT,
+        }:
+            result = ActionResult.UNKNOWN_RESULT
+            self._persist(intent, result, now_tick)
+            return result
+        after = before if skip_after else await self._call_observe(lifecycle=is_lifecycle)
+        if transport_result.category == TransportCategory.PARTIAL_ACCEPTANCE:
+            classified = ActionResult.PARTIAL_ACCEPTANCE
+        else:
+            classified = self.verifier.classify_acceptance(intent, before, after)
+            if classified == ActionResult.FAILED_VERIFIED and transport_result.ok:
+                classified = (
+                    ActionResult.ACCEPTED_PENDING
+                    if intent.action_class != ActionClass.IMMEDIATE
+                    else ActionResult.SUCCESS
+                )
+        self._finish(intent, classified, now_tick, after)
+        return classified
+
+    def _finish(
+        self,
+        intent: ActionIntent,
+        result: ActionResult,
+        now_tick: int,
+        after: ColonyState,
+    ) -> None:
+        if result in {ActionResult.SUCCESS, ActionResult.ACCEPTED_PENDING, ActionResult.ALREADY_SATISFIED}:
+            self.arbiter.mark_submitted(intent, now_tick)
+            self.arbiter.mark_success_for(intent)
+        elif result in {ActionResult.FAILED_VERIFIED, ActionResult.REJECTED}:
+            self.arbiter.mark_failure_for(intent)
+        if result == ActionResult.ACCEPTED_PENDING:
+            self.ledger.add_pending(
+                intent_id=intent.intent_id,
+                run_id=self.context.run_id,
+                timeline_id=self.context.timeline_id,
+                kind=intent.kind,
+                semantic=intent.semantic,
+                args=intent.args,
+                created_game_tick=now_tick,
+                deadline_game_tick=self.verifier.pending_deadline(intent, now_tick),
+            )
+        self._persist(intent, result, now_tick)
+
+    def _persist(self, intent: ActionIntent, result: ActionResult, now_tick: int) -> None:
+        self.ledger.record_action(
+            intent_id=intent.intent_id,
+            run_id=self.context.run_id,
+            timeline_id=self.context.timeline_id,
+            game_tick=now_tick,
+            map_id=self.context.map_id,
+            world_seed=self.context.world_seed,
+            starting_tile=self.context.starting_tile,
+            source=intent.source,
+            kind=intent.kind,
+            semantic=intent.semantic,
+            priority=intent.priority,
+            args=intent.args,
+            result=result.value,
+        )
+
+    async def acquire_pause_lease(
+        self, owner: str, previous_speed: int, max_wall_seconds: float = 8.0
+    ) -> PauseLease | None:
+        if not self.context.pause_allowed:
+            return None
+        lease = PauseLease(
+            owner=owner,
+            acquired_at=datetime.now(UTC),
+            max_wall_seconds=max_wall_seconds,
+            previous_speed=previous_speed,
+        )
+        self.context.pause_lease = lease
+        return lease
+
+    def pause_expired(self, lease: PauseLease) -> bool:
+        elapsed = (datetime.now(UTC) - lease.acquired_at).total_seconds()
+        return elapsed >= lease.max_wall_seconds

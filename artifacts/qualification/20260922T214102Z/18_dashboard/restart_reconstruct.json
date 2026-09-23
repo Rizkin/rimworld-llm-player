@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "run_id": "aacf8e7f-459c-4c2c-9ed6-3988ebe271a2",
+  "game_tick": 107631,
+  "badge": "CONTROLLER_ALIVE_STATE_STALE",
+  "active_preset": "Moderate",
+  "cadence": {
+    "grand_strategy_days": 10.0,
+    "strategic_epoch_days": 2.0,
+    "needle_interval_hours": 6.0
+  }
+}

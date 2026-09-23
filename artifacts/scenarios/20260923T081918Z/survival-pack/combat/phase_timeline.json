@@ -1,0 +1,107 @@
+[
+  {
+    "from": "STARTING",
+    "to": "STARTING",
+    "game_tick": 0,
+    "wall_s": 0.0,
+    "note": "prepare_colony"
+  },
+  {
+    "from": "STARTING",
+    "to": "BASELINE",
+    "game_tick": 259200,
+    "wall_s": 6.987,
+    "note": ""
+  },
+  {
+    "from": "BASELINE",
+    "to": "TRIGGERING",
+    "game_tick": 259200,
+    "wall_s": 3.197,
+    "note": ""
+  },
+  {
+    "from": "TRIGGERING",
+    "to": "WAITING_FOR_DETECTION",
+    "game_tick": 259200,
+    "wall_s": 0.045,
+    "note": ""
+  },
+  {
+    "from": "WAITING_FOR_DETECTION",
+    "to": "WAITING_FOR_RESPONSE",
+    "game_tick": 263092,
+    "wall_s": 21.122,
+    "note": ""
+  },
+  {
+    "from": "WAITING_FOR_RESPONSE",
+    "to": "TEST_CONDITION_CLEAR",
+    "game_tick": 263884,
+    "wall_s": 13.229,
+    "note": ""
+  },
+  {
+    "from": "TEST_CONDITION_CLEAR",
+    "to": "WAITING_FOR_RECOVERY",
+    "game_tick": 263884,
+    "wall_s": 0.049,
+    "note": ""
+  },
+  {
+    "from": "WAITING_FOR_RECOVERY",
+    "to": "TRIGGERING",
+    "game_tick": 288856,
+    "wall_s": 70.255,
+    "note": ""
+  },
+  {
+    "from": "TRIGGERING",
+    "to": "WAITING_FOR_DETECTION",
+    "game_tick": 288856,
+    "wall_s": 0.041,
+    "note": ""
+  },
+  {
+    "from": "WAITING_FOR_DETECTION",
+    "to": "WAITING_FOR_RESPONSE",
+    "game_tick": 290292,
+    "wall_s": 13.387,
+    "note": ""
+  },
+  {
+    "from": "WAITING_FOR_RESPONSE",
+    "to": "TEST_CONDITION_CLEAR",
+    "game_tick": 292239,
+    "wall_s": 32.479,
+    "note": ""
+  },
+  {
+    "from": "TEST_CONDITION_CLEAR",
+    "to": "WAITING_FOR_RECOVERY",
+    "game_tick": 292239,
+    "wall_s": 0.048,
+    "note": ""
+  },
+  {
+    "from": "WAITING_FOR_RECOVERY",
+    "to": "RESETTING",
+    "game_tick": 308042,
+    "wall_s": 46.706,
+    "note": ""
+  },
+  {
+    "from": "RESETTING",
+    "to": "VERIFYING_RESET",
+    "game_tick": 259663,
+    "wall_s": 14.312,
+    "note": ""
+  },
+  {
+    "from": "VERIFYING_RESET",
+    "to": "COMPLETE",
+    "game_tick": 259663,
+    "wall_s": 0.0,
+    "note": ""
+  }
+]

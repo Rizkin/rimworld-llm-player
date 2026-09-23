@@ -1,0 +1,72 @@
+[
+  {
+    "from": "STARTING",
+    "to": "STARTING",
+    "game_tick": 0,
+    "wall_s": 0.0,
+    "note": "prepare_colony"
+  },
+  {
+    "from": "STARTING",
+    "to": "BASELINE",
+    "game_tick": 253711,
+    "wall_s": 8.861,
+    "note": ""
+  },
+  {
+    "from": "BASELINE",
+    "to": "TRIGGERING",
+    "game_tick": 253711,
+    "wall_s": 3.15,
+    "note": ""
+  },
+  {
+    "from": "TRIGGERING",
+    "to": "WAITING_FOR_DETECTION",
+    "game_tick": 256553,
+    "wall_s": 3.22,
+    "note": ""
+  },
+  {
+    "from": "WAITING_FOR_DETECTION",
+    "to": "WAITING_FOR_RESPONSE",
+    "game_tick": 257147,
+    "wall_s": 8.65,
+    "note": ""
+  },
+  {
+    "from": "WAITING_FOR_RESPONSE",
+    "to": "WAITING_FOR_RECOVERY",
+    "game_tick": 257438,
+    "wall_s": 4.876,
+    "note": ""
+  },
+  {
+    "from": "WAITING_FOR_RECOVERY",
+    "to": "TEST_CONDITION_CLEAR",
+    "game_tick": 261016,
+    "wall_s": 65.85,
+    "note": ""
+  },
+  {
+    "from": "TEST_CONDITION_CLEAR",
+    "to": "RESETTING",
+    "game_tick": 261016,
+    "wall_s": 0.042,
+    "note": ""
+  },
+  {
+    "from": "RESETTING",
+    "to": "VERIFYING_RESET",
+    "game_tick": 255667,
+    "wall_s": 8.206,
+    "note": ""
+  },
+  {
+    "from": "VERIFYING_RESET",
+    "to": "COMPLETE",
+    "game_tick": 255667,
+    "wall_s": 0.0,
+    "note": ""
+  }
+]

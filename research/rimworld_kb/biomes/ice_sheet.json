@@ -1,0 +1,115 @@
+{
+  "biome_key": "ice_sheet",
+  "name": "Ice sheet",
+  "versions": [
+    "1.5"
+  ],
+  "dlc_required": [],
+  "status": "RESEARCHED",
+  "confidence": 0.86,
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/Biomes",
+    "https://www.rimworldwiki.com/wiki/Ice_sheet"
+  ],
+  "facts": {
+    "summary": "No soil for plants; almost no animals; no roads/rivers; growing season never; extreme cold; farming only on heated stony patches with sun lamps or later moisture pumps/hydroponics.",
+    "temperature": {
+      "average_range_c": "-20 to -40",
+      "variation_summer_winter_c": "10 summer to -70 winter",
+      "table_allowed_range_c": "-270 to -10",
+      "threshold_source_supported": true
+    },
+    "growing_season": {
+      "wiki_range": "Never"
+    },
+    "soil_and_terrain": {
+      "movement_difficulty": 1.5,
+      "forageability": 0.0,
+      "animal_density": 0.2,
+      "plant_density": 0,
+      "wild_plant_regrow_days": 0,
+      "roads_and_rivers": false,
+      "notes": "Winter movement difficulty often 3.5. Geothermal vents can provide free heating."
+    },
+    "food": {
+      "grazable": "Never",
+      "notes": "Hunt/trade/cannibalize until heater+sun lamp; predators become hungry quickly due to scarce prey."
+    },
+    "animals": {
+      "notable_fauna": [
+        "Polar bear",
+        "Arctic wolf",
+        "Muffalo",
+        "Megasloth",
+        "Snowhare",
+        "Arctic fox",
+        "Lynx"
+      ],
+      "flora": "None"
+    },
+    "diseases": {
+      "disease_mtb_days": 90,
+      "disease_frequency_per_year_alt_wording": "0.7 per year",
+      "notes": "Analysis: no gut worms/muscle parasites so serious diseases relatively more common among rolls."
+    },
+    "materials": {
+      "wood": "None wild.",
+      "herbal_medicine": "None wild.",
+      "stone": "Stony patches near hills/mountains for limited farming."
+    },
+    "power": {
+      "fact_notes": "Geothermal vents noted for free heating; hydroponics and sun lamps require reliable electricity."
+    },
+    "clothing_environment": {
+      "fact_notes": "Maximum cold protection required continuously."
+    }
+  },
+  "strategies": {
+    "evidence_type": "COMMON_STRATEGY",
+    "research_priorities": [
+      "Electricity, sun lamps, hydroponics, and heating tech as survival-critical."
+    ],
+    "clothing": [
+      "Full cold kit immediately; never send pawns out underdressed."
+    ],
+    "power": [
+      "Geothermal priority; batteries critical; wood unavailable."
+    ],
+    "adaptations": [
+      "Indoor grow rooms; moisture pumps later for larger growable areas; extreme hunting caution vs hungry predators."
+    ],
+    "common_failures": [
+      "No heater/sunlamp before food runs out.",
+      "Predator ambush due to empty prey ecosystem."
+    ]
+  },
+  "dlc_interactions": [
+    {
+      "dlc": "Biotech",
+      "dependence": "OPTIONAL_INTERACTION",
+      "notes": "Mechanoids thrive without food/cold; wastepack freezing needed. Cold genes help humans."
+    },
+    {
+      "dlc": "Ideology",
+      "dependence": "OPTIONAL_INTERACTION",
+      "notes": "Tunneler/transhumanist helpful; cannibal precepts historically used by players for early calories (strategy, contested ethically)."
+    },
+    {
+      "dlc": "Royalty",
+      "dependence": "OPTIONAL_INTERACTION",
+      "notes": "Psycasts/permits can offset brittle early defense; no ice-specific Royalty rule found."
+    },
+    {
+      "dlc": "Anomaly",
+      "dependence": "OPTIONAL_INTERACTION",
+      "notes": "Do not activate monolith until colony has medical/power redundancy; stage-dependent."
+    }
+  ],
+  "gaps": [
+    "Sea ice is a separate biome and not in this batch file."
+  ],
+  "source_ids": [
+    "SRC-000015",
+    "SRC-000083"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "ok": false,
+  "request_id": "cfg-6c90b00c3918",
+  "applied": false,
+  "next_due_updated": false,
+  "countdown_present": false,
+  "desired": {
+    "grand_strategy_days": 4.0,
+    "strategic_epoch_days": 1.0,
+    "needle_interval_hours": 6.0
+  },
+  "active": null,
+  "before_due": {
+    "grand_next_due_tick": 439061,
+    "strategist_next_due_tick": 399571,
+    "needle_next_due_tick": 357561,
+    "grand_days": 2.0,
+    "strategist_days": 1.0,
+    "needle_hours": 6.0,
+    "needle_event_calls": 1
+  },
+  "after_due": null,
+  "error": "cadence_not_applied"
+}

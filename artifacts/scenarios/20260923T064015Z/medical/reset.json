@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "baseline": "rimplayer_scenario_medical_baseline",
+  "reload_tick": 11676,
+  "hostile_after": 0,
+  "hostile_presence_after": false,
+  "combat_phase_after": "NO_THREAT",
+  "population_after": 3,
+  "drafted_after": [],
+  "paused_after": false,
+  "windows_after": [
+    {
+      "window_type": "ImmediateWindow",
+      "force_pause": false
+    },
+    {
+      "window_type": "ImmediateWindow",
+      "force_pause": false
+    }
+  ],
+  "blocking_dialog": false,
+  "baseline_tick": 9500,
+  "baseline_colonist_ids": [
+    77,
+    80,
+    83
+  ],
+  "patient_after": {
+    "patient_id": 80,
+    "found": true,
+    "bleeding": false,
+    "bleed_rate": 0.0,
+    "downed": false,
+    "drafted": false,
+    "is_tended": false,
+    "tendable_now": false,
+    "hediffs": [],
+    "urgent_medical_alert": false,
+    "game_tick": 11750
+  }
+}

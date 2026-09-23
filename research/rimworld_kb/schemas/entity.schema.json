@@ -1,0 +1,157 @@
+{
+  "$id": "https://rimplayer.local/kb/schemas/entity.schema.json",
+  "title": "Entity",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "id",
+    "name",
+    "entity_type",
+    "category",
+    "versions",
+    "confidence",
+    "source_ids"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^ENTITY-[A-Z0-9]+-\\d{4}$"
+    },
+    "def_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "canonical_name": {
+      "type": "string"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "entity_type": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "versions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "dlc_required": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "research_required": {
+      "type": "array"
+    },
+    "prerequisites": {
+      "type": "array"
+    },
+    "construction_cost": {
+      "type": "object"
+    },
+    "work_to_build": {
+      "type": [
+        "number",
+        "string",
+        "null"
+      ]
+    },
+    "power_consumption": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "power_generation": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "capacity": {
+      "type": "object"
+    },
+    "important_stats": {
+      "type": "object"
+    },
+    "functions": {
+      "type": "array"
+    },
+    "production_inputs": {
+      "type": "array"
+    },
+    "production_outputs": {
+      "type": "array"
+    },
+    "placement_considerations": {
+      "type": "array"
+    },
+    "synergies": {
+      "type": "array"
+    },
+    "risks": {
+      "type": "array"
+    },
+    "failure_modes": {
+      "type": "array"
+    },
+    "early_game_value": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "mid_game_value": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "late_game_value": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ai_relevance": {
+      "type": "array"
+    },
+    "ai_importance": {
+      "type": "string",
+      "enum": [
+        "CRITICAL",
+        "HIGH",
+        "MEDIUM",
+        "LOW"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^SRC-\\d{6}$"
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

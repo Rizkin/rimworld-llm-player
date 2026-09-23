@@ -1,0 +1,13 @@
+{
+  "model": "openai/gpt-5.6-sol-pro",
+  "grand_days": 10.0,
+  "epoch_days": 2.0,
+  "has_tools": false,
+  "response_format_name": "GrandStrategyWirePlan",
+  "message_roles": [
+    "system",
+    "user"
+  ],
+  "dossier_tick": 60000,
+  "dossier_population": 1
+}

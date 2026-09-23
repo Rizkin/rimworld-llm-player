@@ -1,0 +1,23 @@
+## No commits yet on main
+?? .cursor/
+?? .env.example
+?? .gitignore
+?? CAPABILITY_MATRIX.md
+?? CHECKLIST.md
+?? DASHBOARD_SPEC.md
+?? ERROR_LOG.md
+?? IMPLEMENTATION_STATUS.md
+?? NEEDLE_TOOL_MATRIX.md
+?? PLAN.md
+?? QUALIFICATION_MATRIX.md
+?? README.md
+?? RimWorld_AFk_LLM_Player_PLAN.md
+?? UI_REDESIGN_NOTES.md
+?? artifacts/
+?? dashboard/
+?? knowledge/
+?? mods/
+?? pyproject.toml
+?? runtime/
+?? src/
+?? tests/

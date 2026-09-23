@@ -1,0 +1,1099 @@
+{
+  "scenario": "food",
+  "scenario_id": "SCENARIO-05",
+  "verdict": "FAIL",
+  "runner_verdict": "PASS",
+  "gate_9b_touched": false,
+  "normal_profile_touched": false,
+  "artifact_dir": "artifacts\\scenarios\\20260923T152802Z\\survival-open\\food",
+  "contract_capability": "INSUFFICIENT_RIMAPI_FOOD_DEPLETE",
+  "harness_capability": "SUFFICIENT_FOOD_DEPLETE_EXTENSION",
+  "setup_calls": [
+    {
+      "tag": "TEST_SCENARIO_SETUP",
+      "method": "POST",
+      "route": "/api/extensions/rimplayer-test/food-deplete",
+      "body": {
+        "map_id": 0,
+        "remove_meals": true,
+        "keep_raw": true,
+        "hunger_level": 0.35
+      },
+      "category": "TRANSPORT_SUCCESS",
+      "http_status": 200,
+      "ok": true,
+      "error_message": null
+    }
+  ],
+  "cleanup_calls": [],
+  "controller_response": {
+    "food_detected": true,
+    "food_production_response": true,
+    "food_work_priority_accepted": true,
+    "food_production_capability_unavailable": false,
+    "food_action_count": 34,
+    "action_intents": [
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 3753
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 3906
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 4020
+      },
+      {
+        "source": "production",
+        "kind": "growing_zone_create",
+        "semantic": "growing_zone_create",
+        "tick": 4072
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 4237
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 4325
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 4441
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 4554
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 4650
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 4707
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 4947
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 5031
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 5088
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 5332
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 5421
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 5476
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 5715
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 5799
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 5849
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 6075
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 6157
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 6207
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 6432
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 6513
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 6565
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 6789
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 6872
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 6924
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 7148
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 7231
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 7281
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 7507
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 7587
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 7641
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 7869
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 7949
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 7999
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 8223
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 8308
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 8358
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 8583
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 8663
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 8724
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 8947
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 9029
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 9082
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 9307
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 9389
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 9440
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 9667
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 9752
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 9804
+      }
+    ],
+    "executor_results": [
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "growing_zone_create",
+        "result": "ACCEPTED_PENDING",
+        "source": "production"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      }
+    ],
+    "executor_routes": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "catalogue": [],
+    "forbidden_route_via_executor": false,
+    "detect_ticks": 541,
+    "response_ticks": 850,
+    "effect_ticks": null,
+    "food_before": {
+      "food_days": 0.0,
+      "food_band": "CRITICAL",
+      "starving_colonists": 0,
+      "meal_stacks": 0,
+      "raw_food_stacks": 0,
+      "accessible_food_stacks": 0,
+      "food_alert": false,
+      "food_alerts": [],
+      "hunger_levels": [
+        0.78,
+        0.78,
+        0.78
+      ],
+      "hunger_min": 0.78,
+      "hunger_exposed": true,
+      "game_tick": 695
+    },
+    "capable_pawn": {
+      "id": 73,
+      "works": [
+        "Hunting",
+        "Cooking",
+        "Growing"
+      ],
+      "priorities": {
+        "Hunting": 3,
+        "Cooking": null,
+        "Growing": null
+      },
+      "hunger": 0.78,
+      "job": null
+    }
+  },
+  "cleanup": {
+    "attempted": true,
+    "ok": true,
+    "method": "baseline_reload_deferred",
+    "controller_success": false,
+    "note": "No admin meal restore"
+  },
+  "baseline": {
+    "save_name": "rimplayer_survival_pack_baseline",
+    "game_tick": 695,
+    "colonist_ids": [
+      73,
+      76,
+      79
+    ],
+    "drafted_ids": [],
+    "alerts": [
+      {
+        "label": "Need colonist beds",
+        "explanation": "You have more colonists than you have colonist beds. Someone will lack a place to sleep.\n\nEither make more beds, or change a prisoner bed to a colonist bed.\n\nIf you have no resources, sleeping spots are free and can be placed instantly.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      }
+    ],
+    "population": 3,
+    "map_id": 0,
+    "food": {
+      "food_days": 0.0,
+      "food_band": "CRITICAL",
+      "starving_colonists": 0,
+      "meal_stacks": 0,
+      "raw_food_stacks": 0,
+      "accessible_food_stacks": 0,
+      "food_alert": false,
+      "food_alerts": [],
+      "hunger_levels": [
+        0.78,
+        0.78,
+        0.78
+      ],
+      "hunger_min": 0.78,
+      "hunger_exposed": true,
+      "game_tick": 695
+    },
+    "food_capable": [
+      {
+        "id": 73,
+        "works": [
+          "Hunting",
+          "Cooking",
+          "Growing"
+        ],
+        "priorities": {
+          "Hunting": 3,
+          "Cooking": null,
+          "Growing": null
+        },
+        "hunger": 0.78,
+        "job": null
+      },
+      {
+        "id": 76,
+        "works": [
+          "Hunting",
+          "Cooking",
+          "Growing"
+        ],
+        "priorities": {
+          "Hunting": null,
+          "Cooking": 3,
+          "Growing": 3
+        },
+        "hunger": 0.78,
+        "job": null
+      },
+      {
+        "id": 79,
+        "works": [
+          "Hunting",
+          "Cooking",
+          "Growing"
+        ],
+        "priorities": {
+          "Hunting": null,
+          "Cooking": null,
+          "Growing": null
+        },
+        "hunger": 0.78,
+        "job": null
+      }
+    ],
+    "program_state": "Playing",
+    "heartbeat_healthy": true
+  },
+  "food_setup": {
+    "ok": true,
+    "http_status": 200,
+    "body": {
+      "map_id": 0,
+      "remove_meals": true,
+      "keep_raw": true,
+      "hunger_level": 0.35
+    },
+    "response": {
+      "map_id": 0,
+      "meals_removed_count": 57,
+      "meal_stacks_touched": 11,
+      "hunger_level": 0.35,
+      "hunger_nudged_colonists": 3,
+      "remove_meals": true,
+      "keep_raw": true,
+      "extension": "rimplayer-test",
+      "capability": "food-deplete"
+    },
+    "log_tag": "TEST_SCENARIO_SETUP"
+  },
+  "effect_verification": {
+    "ok": false,
+    "before": {
+      "food_days": 1.0833333333333333,
+      "food_band": "LOW",
+      "starving_colonists": 0,
+      "meal_stacks": 0,
+      "raw_food_stacks": 0,
+      "accessible_food_stacks": 0,
+      "food_alert": false,
+      "food_alerts": [],
+      "hunger_levels": [
+        0.317999929,
+        0.317999929,
+        0.317999929
+      ],
+      "hunger_min": 0.317999929,
+      "hunger_exposed": true,
+      "game_tick": 4494
+    },
+    "after": {
+      "food_days": 1.0833333333333333,
+      "food_band": "LOW",
+      "starving_colonists": 0,
+      "meal_stacks": 0,
+      "raw_food_stacks": 0,
+      "accessible_food_stacks": 0,
+      "food_alert": false,
+      "food_alerts": [],
+      "hunger_levels": [
+        0.205999762,
+        0.205999762,
+        0.205999762
+      ],
+      "hunger_min": 0.205999762,
+      "hunger_exposed": true,
+      "game_tick": 9854
+    },
+    "effect": {
+      "ok": false,
+      "reasons": [],
+      "NOT_EXPOSED": [
+        "current_job"
+      ],
+      "job_labels_seen": [],
+      "productive": {
+        "ok": false,
+        "reasons": []
+      },
+      "note": "need food_days/meals/hunger/job observation \u2014 ActionResult alone is not PASS"
+    },
+    "classification": {
+      "classification": "FOOD_NO_EFFECT",
+      "functional": "FOOD_NO_EFFECT",
+      "priority_actions": 34,
+      "productive": {
+        "ok": false,
+        "reasons": []
+      },
+      "note": "no food_days/meal/hunger/job/harvest/hunt progress"
+    },
+    "accepted_action_result_alone_not_pass": true
+  },
+  "reset": {
+    "ok": true,
+    "baseline": "rimplayer_survival_pack_baseline",
+    "reload_tick": 3188,
+    "hostile_after": 0,
+    "hostile_presence_after": false,
+    "combat_phase_after": "NO_THREAT",
+    "population_after": 3,
+    "drafted_after": [],
+    "paused_after": false,
+    "windows_after": [
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      },
+      {
+        "window_type": "EditWindow_Log",
+        "force_pause": false
+      },
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      }
+    ],
+    "blocking_dialog": false,
+    "baseline_tick": 695,
+    "baseline_colonist_ids": [
+      73,
+      76,
+      79
+    ]
+  },
+  "failures": [
+    {
+      "category": "FOOD_NO_EFFECT",
+      "classification": "FOOD_NO_EFFECT",
+      "message": "wall bound hit",
+      "bound": {
+        "kind": "wall",
+        "phase": "WAITING_FOR_RECOVERY",
+        "wall_s": 90.09795129997656,
+        "tick_delta": 5360,
+        "pause_kind": null
+      }
+    }
+  ],
+  "ctrl001": [
+    {
+      "pawn_id": 0,
+      "work_type": "Hunting",
+      "count": 17,
+      "first_tick": 4072,
+      "last_tick": 9854,
+      "result": "REJECTED"
+    }
+  ],
+  "catalogue": [],
+  "catalogue_legend": {
+    "FOOD_NOT_DETECTED": "no pressure within detection bound",
+    "FOOD_NO_RESPONSE": "no cook/grow/hunt priority within response bound",
+    "FOOD_NO_EFFECT": "no food_days/meal/hunger/job effect within 90s/15000",
+    "FOOD_ACTION_SPAM_NO_JOB": "priority SUCCESS without tree_harvest/safe_hunt/food job/inventory/hunger progress",
+    "FOOD_BLOCKED_NO_FEASIBLE_SOURCE": "no feasible harvest/hunt/cook/grow path \u2014 not an infinite priority loop",
+    "FOOD_PRODUCTION_CAPABILITY_UNAVAILABLE": "bill_add CAPABILITY_MISSING",
+    "SCENARIO_RESET_FAILED": "baseline reload failed \u2014 stop suite"
+  },
+  "wall_time_s": 224.162,
+  "savedata": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+  "bot_disposable": true,
+  "run_id": "2008f08f-aca8-4a4a-82dc-ca83a8f80344",
+  "timeline_id": "15580a63-09cb-45bb-a3df-207da8696dc8",
+  "prepare": {
+    "ok": true,
+    "suite": "run_prepare",
+    "start_result": "SUCCESS",
+    "mode": "started",
+    "tile_id": "100781",
+    "world_seed": "backgammon",
+    "population": 3,
+    "game_tick": 259
+  },
+  "pre_baseline": {
+    "game_tick": 695,
+    "population": 3,
+    "hostile_presence": true,
+    "hostile_count": 0,
+    "combat_phase": "NO_THREAT",
+    "under_attack": true,
+    "colonist_ids": [
+      73,
+      76,
+      79
+    ],
+    "drafted_ids": [],
+    "alerts": [
+      {
+        "label": "Need colonist beds",
+        "explanation": "You have more colonists than you have colonist beds. Someone will lack a place to sleep.\n\nEither make more beds, or change a prisoner bed to a colonist bed.\n\nIf you have no resources, sleeping spots are free and can be placed instantly.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      }
+    ],
+    "paused": false,
+    "map_id": 0
+  },
+  "food_capability": {
+    "ok": true,
+    "http_status": 200,
+    "route": "/api/extensions/rimplayer-test/health",
+    "error_message": null,
+    "body": {
+      "extension": "rimplayer-test",
+      "status": "ok",
+      "capability": "clear-raid,injure,fire,extinguish-fire,list-fires,food-deplete,clear-manhunters,set-temperature,clear-temperature,create-power-fixture,destroy-power-fixture,create-temperature-shelter-fixture,destroy-temperature-shelter-fixture",
+      "capabilities": [
+        "clear-raid",
+        "injure",
+        "fire",
+        "extinguish-fire",
+        "list-fires",
+        "food-deplete",
+        "clear-manhunters",
+        "set-temperature",
+        "clear-temperature",
+        "create-power-fixture",
+        "destroy-power-fixture",
+        "create-temperature-shelter-fixture",
+        "destroy-temperature-shelter-fixture"
+      ]
+    },
+    "has_food_deplete": true
+  },
+  "executor_still_forbids_food_deplete": true,
+  "reason": "FOOD_NO_EFFECT",
+  "post_reset_timeline_id": "34e5a5cd-60dc-48b6-b27c-f52b0b59df97",
+  "suite_continue": true,
+  "phase_timeline": [
+    {
+      "from": "STARTING",
+      "to": "STARTING",
+      "game_tick": 0,
+      "wall_s": 0.0,
+      "note": "prepare_colony"
+    },
+    {
+      "from": "STARTING",
+      "to": "BASELINE",
+      "game_tick": 695,
+      "wall_s": 99.862,
+      "note": ""
+    },
+    {
+      "from": "BASELINE",
+      "to": "TRIGGERING",
+      "game_tick": 695,
+      "wall_s": 3.177,
+      "note": ""
+    },
+    {
+      "from": "TRIGGERING",
+      "to": "WAITING_FOR_DETECTION",
+      "game_tick": 3644,
+      "wall_s": 2.948,
+      "note": ""
+    },
+    {
+      "from": "WAITING_FOR_DETECTION",
+      "to": "WAITING_FOR_RESPONSE",
+      "game_tick": 4185,
+      "wall_s": 8.158,
+      "note": ""
+    },
+    {
+      "from": "WAITING_FOR_RESPONSE",
+      "to": "WAITING_FOR_RECOVERY",
+      "game_tick": 4494,
+      "wall_s": 5.313,
+      "note": "",
+      "bound_override": {
+        "wall_s": 90.0,
+        "ticks": 15000
+      }
+    },
+    {
+      "from": "WAITING_FOR_RECOVERY",
+      "to": "TEST_CONDITION_CLEAR",
+      "game_tick": 9854,
+      "wall_s": 90.1,
+      "note": ""
+    },
+    {
+      "from": "TEST_CONDITION_CLEAR",
+      "to": "RESETTING",
+      "game_tick": 9854,
+      "wall_s": 0.001,
+      "note": ""
+    },
+    {
+      "from": "RESETTING",
+      "to": "VERIFYING_RESET",
+      "game_tick": 3188,
+      "wall_s": 14.335,
+      "note": ""
+    },
+    {
+      "from": "VERIFYING_RESET",
+      "to": "COMPLETE",
+      "game_tick": 3188,
+      "wall_s": 0.0,
+      "note": ""
+    }
+  ],
+  "no_progress_events": 0,
+  "pause_events": []
+}

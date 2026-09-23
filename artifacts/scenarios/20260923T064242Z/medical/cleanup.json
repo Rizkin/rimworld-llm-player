@@ -1,0 +1,6 @@
+{
+  "ok": true,
+  "method": "baseline_reload_only",
+  "attempted": false,
+  "note": "medical cleanup is baseline checkpoint reload, not admin heal"
+}

@@ -1,0 +1,1371 @@
+{
+  "conflicts": [],
+  "missing_roles": [],
+  "notes": [
+    "Coverage uses skill/passion/incap/health \u2014 not highest-skill-only (F006).",
+    "DLC roles UNKNOWN when ideology/mechanitor/psylink fields null."
+  ],
+  "observation_tick": 233000,
+  "pawn_count": 3,
+  "provenance": {
+    "fields": {
+      "conflicts": "DERIVED",
+      "role.ideology_specialist": "NOT_EXPOSED",
+      "role.leader": "NOT_EXPOSED",
+      "role.mechanitor": "NOT_EXPOSED",
+      "role.moral_guide": "NOT_EXPOSED",
+      "role.psycaster": "NOT_EXPOSED",
+      "roles": "DERIVED"
+    }
+  },
+  "roles": [
+    {
+      "backup_pawn_ids": [
+        820,
+        823
+      ],
+      "candidates": [
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 3.0,
+            "total": 3.0
+          },
+          "name": "Jarf",
+          "passion": 0,
+          "pawn_id": 817,
+          "skill_level": 3
+        },
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 3.0,
+            "total": 3.0
+          },
+          "name": "Van",
+          "passion": 0,
+          "pawn_id": 820,
+          "skill_level": 3
+        },
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 1.0,
+            "total": 1.0
+          },
+          "name": "Hiore",
+          "passion": 0,
+          "pawn_id": 823,
+          "skill_level": 1
+        }
+      ],
+      "capable_count": 3,
+      "coverage": "ADEQUATE",
+      "fragility": 0.3333333333333333,
+      "notes": [],
+      "primary_name": "Jarf",
+      "primary_pawn_id": 817,
+      "provenance": "DERIVED",
+      "role": "doctor"
+    },
+    {
+      "backup_pawn_ids": [
+        823
+      ],
+      "candidates": [
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.5,
+            "reason_codes": [
+              "PASSION_1"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 3.0,
+            "total": 3.5
+          },
+          "name": "Van",
+          "passion": 1,
+          "pawn_id": 820,
+          "skill_level": 3
+        },
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 2.0,
+            "total": 2.0
+          },
+          "name": "Hiore",
+          "passion": 0,
+          "pawn_id": 823,
+          "skill_level": 2
+        },
+        {
+          "components": {
+            "capable": false,
+            "health_penalty": 0.0,
+            "incapability_penalty": 10.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "WORK_DISABLED",
+              "SKILL_DISABLED"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 0.0,
+            "total": 0.0
+          },
+          "name": "Jarf",
+          "passion": 0,
+          "pawn_id": 817,
+          "skill_level": 0
+        }
+      ],
+      "capable_count": 2,
+      "coverage": "ADEQUATE",
+      "fragility": 0.55,
+      "notes": [],
+      "primary_name": "Van",
+      "primary_pawn_id": 820,
+      "provenance": "DERIVED",
+      "role": "cook"
+    },
+    {
+      "backup_pawn_ids": [
+        817,
+        820
+      ],
+      "candidates": [
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.5,
+            "reason_codes": [
+              "PASSION_1"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 8.0,
+            "total": 8.5
+          },
+          "name": "Hiore",
+          "passion": 1,
+          "pawn_id": 823,
+          "skill_level": 8
+        },
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 3.0,
+            "total": 3.0
+          },
+          "name": "Jarf",
+          "passion": 0,
+          "pawn_id": 817,
+          "skill_level": 3
+        },
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 2.0,
+            "total": 2.0
+          },
+          "name": "Van",
+          "passion": 0,
+          "pawn_id": 820,
+          "skill_level": 2
+        }
+      ],
+      "capable_count": 3,
+      "coverage": "ADEQUATE",
+      "fragility": 0.3333333333333333,
+      "notes": [],
+      "primary_name": "Hiore",
+      "primary_pawn_id": 823,
+      "provenance": "DERIVED",
+      "role": "builder"
+    },
+    {
+      "backup_pawn_ids": [
+        820
+      ],
+      "candidates": [
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 1.0,
+            "reason_codes": [
+              "PASSION_2"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 10.0,
+            "total": 11.0
+          },
+          "name": "Hiore",
+          "passion": 2,
+          "pawn_id": 823,
+          "skill_level": 10
+        },
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 1.0,
+            "total": 1.0
+          },
+          "name": "Van",
+          "passion": 0,
+          "pawn_id": 820,
+          "skill_level": 1
+        },
+        {
+          "components": {
+            "capable": false,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "SKILL_BELOW_CAPABLE"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 0.0,
+            "total": 0.0
+          },
+          "name": "Jarf",
+          "passion": 0,
+          "pawn_id": 817,
+          "skill_level": 0
+        }
+      ],
+      "capable_count": 2,
+      "coverage": "WEAK_BACKUP",
+      "fragility": 0.55,
+      "notes": [],
+      "primary_name": "Hiore",
+      "primary_pawn_id": 823,
+      "provenance": "DERIVED",
+      "role": "grower"
+    },
+    {
+      "backup_pawn_ids": [
+        820
+      ],
+      "candidates": [
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.5,
+            "reason_codes": [
+              "PASSION_1"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 6.0,
+            "total": 6.5
+          },
+          "name": "Jarf",
+          "passion": 1,
+          "pawn_id": 817,
+          "skill_level": 6
+        },
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.5,
+            "reason_codes": [
+              "PASSION_1"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 4.0,
+            "total": 4.5
+          },
+          "name": "Van",
+          "passion": 1,
+          "pawn_id": 820,
+          "skill_level": 4
+        },
+        {
+          "components": {
+            "capable": false,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "SKILL_BELOW_CAPABLE"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 0.0,
+            "total": 0.0
+          },
+          "name": "Hiore",
+          "passion": 0,
+          "pawn_id": 823,
+          "skill_level": 0
+        }
+      ],
+      "capable_count": 2,
+      "coverage": "ADEQUATE",
+      "fragility": 0.55,
+      "notes": [],
+      "primary_name": "Jarf",
+      "primary_pawn_id": 817,
+      "provenance": "DERIVED",
+      "role": "researcher"
+    },
+    {
+      "backup_pawn_ids": [
+        823
+      ],
+      "candidates": [
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 2.0,
+            "total": 2.0
+          },
+          "name": "Van",
+          "passion": 0,
+          "pawn_id": 820,
+          "skill_level": 2
+        },
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 2.0,
+            "total": 2.0
+          },
+          "name": "Hiore",
+          "passion": 0,
+          "pawn_id": 823,
+          "skill_level": 2
+        },
+        {
+          "components": {
+            "capable": false,
+            "health_penalty": 0.0,
+            "incapability_penalty": 10.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "WORK_DISABLED",
+              "SKILL_DISABLED"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 0.0,
+            "total": 0.0
+          },
+          "name": "Jarf",
+          "passion": 0,
+          "pawn_id": 817,
+          "skill_level": 0
+        }
+      ],
+      "capable_count": 2,
+      "coverage": "ADEQUATE",
+      "fragility": 0.55,
+      "notes": [],
+      "primary_name": "Van",
+      "primary_pawn_id": 820,
+      "provenance": "DERIVED",
+      "role": "crafter"
+    },
+    {
+      "backup_pawn_ids": [
+        817,
+        820
+      ],
+      "candidates": [
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.5,
+            "reason_codes": [
+              "PASSION_1"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 7.0,
+            "total": 7.5
+          },
+          "name": "Hiore",
+          "passion": 1,
+          "pawn_id": 823,
+          "skill_level": 7
+        },
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.5,
+            "reason_codes": [
+              "PASSION_1"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 6.0,
+            "total": 6.5
+          },
+          "name": "Jarf",
+          "passion": 1,
+          "pawn_id": 817,
+          "skill_level": 6
+        },
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 2.0,
+            "total": 2.0
+          },
+          "name": "Van",
+          "passion": 0,
+          "pawn_id": 820,
+          "skill_level": 2
+        }
+      ],
+      "capable_count": 3,
+      "coverage": "STRONG",
+      "fragility": 0.3333333333333333,
+      "notes": [],
+      "primary_name": "Hiore",
+      "primary_pawn_id": 823,
+      "provenance": "DERIVED",
+      "role": "miner"
+    },
+    {
+      "backup_pawn_ids": [
+        817,
+        823
+      ],
+      "candidates": [
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.5,
+            "reason_codes": [
+              "PASSION_1"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 14.0,
+            "total": 14.5
+          },
+          "name": "Van",
+          "passion": 1,
+          "pawn_id": 820,
+          "skill_level": 14
+        },
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 1.0,
+            "total": 1.0
+          },
+          "name": "Jarf",
+          "passion": 0,
+          "pawn_id": 817,
+          "skill_level": 1
+        },
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 1.0,
+            "total": 1.0
+          },
+          "name": "Hiore",
+          "passion": 0,
+          "pawn_id": 823,
+          "skill_level": 1
+        }
+      ],
+      "capable_count": 3,
+      "coverage": "WEAK_BACKUP",
+      "fragility": 0.3333333333333333,
+      "notes": [],
+      "primary_name": "Van",
+      "primary_pawn_id": 820,
+      "provenance": "DERIVED",
+      "role": "social_warden"
+    },
+    {
+      "backup_pawn_ids": [
+        817,
+        823
+      ],
+      "candidates": [
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.5,
+            "reason_codes": [
+              "PASSION_1"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 5.0,
+            "total": 5.5
+          },
+          "name": "Van",
+          "passion": 1,
+          "pawn_id": 820,
+          "skill_level": 5
+        },
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 3.0,
+            "total": 3.0
+          },
+          "name": "Jarf",
+          "passion": 0,
+          "pawn_id": 817,
+          "skill_level": 3
+        },
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 1.0,
+            "total": 1.0
+          },
+          "name": "Hiore",
+          "passion": 0,
+          "pawn_id": 823,
+          "skill_level": 1
+        }
+      ],
+      "capable_count": 3,
+      "coverage": "ADEQUATE",
+      "fragility": 0.3333333333333333,
+      "notes": [],
+      "primary_name": "Van",
+      "primary_pawn_id": 820,
+      "provenance": "DERIVED",
+      "role": "animal_handler"
+    },
+    {
+      "backup_pawn_ids": [
+        817,
+        823
+      ],
+      "candidates": [
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.5,
+            "reason_codes": [
+              "PASSION_1"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 5.0,
+            "total": 5.5
+          },
+          "name": "Van",
+          "passion": 1,
+          "pawn_id": 820,
+          "skill_level": 5
+        },
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "HUNTER_SHOOTING_SUPPORT"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 3.0,
+            "total": 3.0
+          },
+          "name": "Jarf",
+          "passion": 0,
+          "pawn_id": 817,
+          "skill_level": 3
+        },
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "HUNTER_SHOOTING_SUPPORT"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 1.5,
+            "total": 1.5
+          },
+          "name": "Hiore",
+          "passion": 0,
+          "pawn_id": 823,
+          "skill_level": 1
+        }
+      ],
+      "capable_count": 3,
+      "coverage": "ADEQUATE",
+      "fragility": 0.3333333333333333,
+      "notes": [],
+      "primary_name": "Van",
+      "primary_pawn_id": 820,
+      "provenance": "DERIVED",
+      "role": "hunter"
+    },
+    {
+      "backup_pawn_ids": [],
+      "candidates": [
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.5,
+            "reason_codes": [
+              "PASSION_1"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 2.0,
+            "total": 2.5
+          },
+          "name": "Hiore",
+          "passion": 1,
+          "pawn_id": 823,
+          "skill_level": 2
+        },
+        {
+          "components": {
+            "capable": false,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "SKILL_BELOW_CAPABLE"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 0.0,
+            "total": 0.0
+          },
+          "name": "Jarf",
+          "passion": 0,
+          "pawn_id": 817,
+          "skill_level": 0
+        },
+        {
+          "components": {
+            "capable": false,
+            "health_penalty": 0.0,
+            "incapability_penalty": 10.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "SKILL_DISABLED"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 0.0,
+            "total": 0.0
+          },
+          "name": "Van",
+          "passion": 0,
+          "pawn_id": 820,
+          "skill_level": 0
+        }
+      ],
+      "capable_count": 1,
+      "coverage": "SINGLE_POINT_FAILURE",
+      "fragility": 1.0,
+      "notes": [],
+      "primary_name": "Hiore",
+      "primary_pawn_id": 823,
+      "provenance": "DERIVED",
+      "role": "ranged"
+    },
+    {
+      "backup_pawn_ids": [],
+      "candidates": [
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 4.0,
+            "total": 4.0
+          },
+          "name": "Jarf",
+          "passion": 0,
+          "pawn_id": 817,
+          "skill_level": 4
+        },
+        {
+          "components": {
+            "capable": false,
+            "health_penalty": 0.0,
+            "incapability_penalty": 10.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "SKILL_DISABLED"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 0.0,
+            "total": 0.0
+          },
+          "name": "Van",
+          "passion": 0,
+          "pawn_id": 820,
+          "skill_level": 0
+        },
+        {
+          "components": {
+            "capable": false,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "SKILL_BELOW_CAPABLE"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 0.0,
+            "total": 0.0
+          },
+          "name": "Hiore",
+          "passion": 0,
+          "pawn_id": 823,
+          "skill_level": 0
+        }
+      ],
+      "capable_count": 1,
+      "coverage": "SINGLE_POINT_FAILURE",
+      "fragility": 1.0,
+      "notes": [],
+      "primary_name": "Jarf",
+      "primary_pawn_id": 817,
+      "provenance": "DERIVED",
+      "role": "melee"
+    },
+    {
+      "backup_pawn_ids": [
+        820,
+        823
+      ],
+      "candidates": [
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "UNSKILLED_LABOR_OK"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 3.0,
+            "total": 3.0
+          },
+          "name": "Jarf",
+          "passion": null,
+          "pawn_id": 817,
+          "skill_level": null
+        },
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "UNSKILLED_LABOR_OK"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 3.0,
+            "total": 3.0
+          },
+          "name": "Van",
+          "passion": null,
+          "pawn_id": 820,
+          "skill_level": null
+        },
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "UNSKILLED_LABOR_OK"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 3.0,
+            "total": 3.0
+          },
+          "name": "Hiore",
+          "passion": null,
+          "pawn_id": 823,
+          "skill_level": null
+        }
+      ],
+      "capable_count": 3,
+      "coverage": "ADEQUATE",
+      "fragility": 0.3333333333333333,
+      "notes": [],
+      "primary_name": "Jarf",
+      "primary_pawn_id": 817,
+      "provenance": "DERIVED",
+      "role": "hauler"
+    },
+    {
+      "backup_pawn_ids": [
+        820,
+        823
+      ],
+      "candidates": [
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "UNSKILLED_LABOR_OK"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 3.0,
+            "total": 3.0
+          },
+          "name": "Jarf",
+          "passion": null,
+          "pawn_id": 817,
+          "skill_level": null
+        },
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "UNSKILLED_LABOR_OK"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 3.0,
+            "total": 3.0
+          },
+          "name": "Van",
+          "passion": null,
+          "pawn_id": 820,
+          "skill_level": null
+        },
+        {
+          "components": {
+            "capable": true,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "UNSKILLED_LABOR_OK"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 3.0,
+            "total": 3.0
+          },
+          "name": "Hiore",
+          "passion": null,
+          "pawn_id": 823,
+          "skill_level": null
+        }
+      ],
+      "capable_count": 3,
+      "coverage": "ADEQUATE",
+      "fragility": 0.3333333333333333,
+      "notes": [],
+      "primary_name": "Jarf",
+      "primary_pawn_id": 817,
+      "provenance": "DERIVED",
+      "role": "firefighter"
+    },
+    {
+      "backup_pawn_ids": [],
+      "candidates": [
+        {
+          "components": {
+            "capable": false,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "PSYCASTER_NOT_EXPOSED"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 0.0,
+            "total": 0.0
+          },
+          "name": "Jarf",
+          "passion": null,
+          "pawn_id": 817,
+          "skill_level": null
+        },
+        {
+          "components": {
+            "capable": false,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "PSYCASTER_NOT_EXPOSED"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 0.0,
+            "total": 0.0
+          },
+          "name": "Van",
+          "passion": null,
+          "pawn_id": 820,
+          "skill_level": null
+        },
+        {
+          "components": {
+            "capable": false,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "PSYCASTER_NOT_EXPOSED"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 0.0,
+            "total": 0.0
+          },
+          "name": "Hiore",
+          "passion": null,
+          "pawn_id": 823,
+          "skill_level": null
+        }
+      ],
+      "capable_count": 0,
+      "coverage": "UNKNOWN",
+      "fragility": null,
+      "notes": [
+        "DLC field NOT_EXPOSED on all pawns"
+      ],
+      "primary_name": null,
+      "primary_pawn_id": null,
+      "provenance": "NOT_EXPOSED",
+      "role": "psycaster"
+    },
+    {
+      "backup_pawn_ids": [],
+      "candidates": [
+        {
+          "components": {
+            "capable": false,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "IDEOLOGY_ROLE_NOT_EXPOSED"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 0.0,
+            "total": 0.0
+          },
+          "name": "Jarf",
+          "passion": null,
+          "pawn_id": 817,
+          "skill_level": null
+        },
+        {
+          "components": {
+            "capable": false,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "IDEOLOGY_ROLE_NOT_EXPOSED"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 0.0,
+            "total": 0.0
+          },
+          "name": "Van",
+          "passion": null,
+          "pawn_id": 820,
+          "skill_level": null
+        },
+        {
+          "components": {
+            "capable": false,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "IDEOLOGY_ROLE_NOT_EXPOSED"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 0.0,
+            "total": 0.0
+          },
+          "name": "Hiore",
+          "passion": null,
+          "pawn_id": 823,
+          "skill_level": null
+        }
+      ],
+      "capable_count": 0,
+      "coverage": "UNKNOWN",
+      "fragility": null,
+      "notes": [
+        "DLC field NOT_EXPOSED on all pawns"
+      ],
+      "primary_name": null,
+      "primary_pawn_id": null,
+      "provenance": "NOT_EXPOSED",
+      "role": "moral_guide"
+    },
+    {
+      "backup_pawn_ids": [],
+      "candidates": [
+        {
+          "components": {
+            "capable": false,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "IDEOLOGY_ROLE_NOT_EXPOSED"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 0.0,
+            "total": 0.0
+          },
+          "name": "Jarf",
+          "passion": null,
+          "pawn_id": 817,
+          "skill_level": null
+        },
+        {
+          "components": {
+            "capable": false,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "IDEOLOGY_ROLE_NOT_EXPOSED"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 0.0,
+            "total": 0.0
+          },
+          "name": "Van",
+          "passion": null,
+          "pawn_id": 820,
+          "skill_level": null
+        },
+        {
+          "components": {
+            "capable": false,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "IDEOLOGY_ROLE_NOT_EXPOSED"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 0.0,
+            "total": 0.0
+          },
+          "name": "Hiore",
+          "passion": null,
+          "pawn_id": 823,
+          "skill_level": null
+        }
+      ],
+      "capable_count": 0,
+      "coverage": "UNKNOWN",
+      "fragility": null,
+      "notes": [
+        "DLC field NOT_EXPOSED on all pawns"
+      ],
+      "primary_name": null,
+      "primary_pawn_id": null,
+      "provenance": "NOT_EXPOSED",
+      "role": "leader"
+    },
+    {
+      "backup_pawn_ids": [],
+      "candidates": [
+        {
+          "components": {
+            "capable": false,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "IDEOLOGY_ROLE_NOT_EXPOSED"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 0.0,
+            "total": 0.0
+          },
+          "name": "Jarf",
+          "passion": null,
+          "pawn_id": 817,
+          "skill_level": null
+        },
+        {
+          "components": {
+            "capable": false,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "IDEOLOGY_ROLE_NOT_EXPOSED"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 0.0,
+            "total": 0.0
+          },
+          "name": "Van",
+          "passion": null,
+          "pawn_id": 820,
+          "skill_level": null
+        },
+        {
+          "components": {
+            "capable": false,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "IDEOLOGY_ROLE_NOT_EXPOSED"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 0.0,
+            "total": 0.0
+          },
+          "name": "Hiore",
+          "passion": null,
+          "pawn_id": 823,
+          "skill_level": null
+        }
+      ],
+      "capable_count": 0,
+      "coverage": "UNKNOWN",
+      "fragility": null,
+      "notes": [
+        "DLC field NOT_EXPOSED on all pawns"
+      ],
+      "primary_name": null,
+      "primary_pawn_id": null,
+      "provenance": "NOT_EXPOSED",
+      "role": "ideology_specialist"
+    },
+    {
+      "backup_pawn_ids": [],
+      "candidates": [
+        {
+          "components": {
+            "capable": false,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "MECHANITOR_NOT_EXPOSED"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 0.0,
+            "total": 0.0
+          },
+          "name": "Jarf",
+          "passion": null,
+          "pawn_id": 817,
+          "skill_level": null
+        },
+        {
+          "components": {
+            "capable": false,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "MECHANITOR_NOT_EXPOSED"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 0.0,
+            "total": 0.0
+          },
+          "name": "Van",
+          "passion": null,
+          "pawn_id": 820,
+          "skill_level": null
+        },
+        {
+          "components": {
+            "capable": false,
+            "health_penalty": 0.0,
+            "incapability_penalty": 0.0,
+            "passion_bonus": 0.0,
+            "reason_codes": [
+              "MECHANITOR_NOT_EXPOSED"
+            ],
+            "redundancy_gain": 0.0,
+            "role_conflict_penalty": 0.0,
+            "skill_score": 0.0,
+            "total": 0.0
+          },
+          "name": "Hiore",
+          "passion": null,
+          "pawn_id": 823,
+          "skill_level": null
+        }
+      ],
+      "capable_count": 0,
+      "coverage": "UNKNOWN",
+      "fragility": null,
+      "notes": [
+        "DLC field NOT_EXPOSED on all pawns"
+      ],
+      "primary_name": null,
+      "primary_pawn_id": null,
+      "provenance": "NOT_EXPOSED",
+      "role": "mechanitor"
+    }
+  ],
+  "single_point_failures": [
+    "ranged",
+    "melee"
+  ]
+}

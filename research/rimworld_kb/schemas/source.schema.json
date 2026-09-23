@@ -1,0 +1,120 @@
+{
+  "$id": "https://rimplayer.local/kb/schemas/source.schema.json",
+  "title": "Source",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_id",
+    "title",
+    "url",
+    "domain",
+    "source_type",
+    "accessed_at",
+    "reliability_class",
+    "link_status"
+  ],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "pattern": "^SRC-\\d{6}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "url": {
+      "type": "string",
+      "minLength": 1
+    },
+    "domain": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_type": {
+      "type": "string"
+    },
+    "author": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "publication_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "last_updated": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "accessed_at": {
+      "type": "string"
+    },
+    "rimworld_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dlc_relevance": {
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "quality_score": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "reliability_class": {
+      "type": "string",
+      "enum": [
+        "A_REFERENCE",
+        "B_HIGH_QUALITY_GUIDE",
+        "C_EXPERIENCED_COMMUNITY",
+        "D_ANECDOTAL",
+        "E_UNVERIFIED"
+      ]
+    },
+    "link_status": {
+      "type": "string",
+      "enum": [
+        "ACTIVE",
+        "DEAD",
+        "REDIRECT",
+        "UNKNOWN"
+      ]
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

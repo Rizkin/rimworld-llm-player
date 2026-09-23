@@ -1,0 +1,80 @@
+{
+  "id": "PLAYBOOK-POWER_FAILURE-0001",
+  "name": "Power Failure",
+  "trigger_conditions": [
+    "Brownout/blackout; critical powered life support offline"
+  ],
+  "severity_levels": [
+    {
+      "level": "HIGH"
+    },
+    {
+      "level": "CRITICAL",
+      "if": "Extreme temp or frozen food thawing"
+    }
+  ],
+  "immediate_objectives": [
+    "Identify cause (fuel, solar flare, broken gen, short)"
+  ],
+  "priority_order": [
+    "Life support temperature",
+    "Food cold chain",
+    "Medical devices"
+  ],
+  "valid_responses": [
+    "Fuel generators",
+    "Campfires/passive coolers",
+    "Harvest threatened hydroponics"
+  ],
+  "conditional_branches": [
+    {
+      "if": "Solar flare",
+      "then": "Expect electronics dead briefly; use non-electric heat/cool; pause turret defense plans",
+      "else": "Repair generators/batteries"
+    },
+    {
+      "if": "Food thawing",
+      "then": "Rush cook/paste consumption of threatened stacks",
+      "else": "Stabilize power first"
+    }
+  ],
+  "do_not_do": [
+    "Assume batteries work during solar flare"
+  ],
+  "failure_signals": [
+    "Mass spoil; heatstroke/hypothermia"
+  ],
+  "exit_conditions": [
+    "Critical rooms powered or non-electric mitigation stable"
+  ],
+  "followup_actions": [
+    "Add redundant generation; separate grids"
+  ],
+  "grand_implications": [],
+  "commander_implications": [],
+  "needle_implications": [],
+  "reflex_implications": [],
+  "layer": [
+    "REFLEX",
+    "NEEDLE",
+    "COMMANDER"
+  ],
+  "ai_importance": "CRITICAL",
+  "versions": [
+    "1.5"
+  ],
+  "dlc_required": [],
+  "source_ids": [
+    "SRC-000053",
+    "SRC-000138",
+    "SRC-000010"
+  ],
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/Events_Guide",
+    "https://www.rimworldwiki.com/wiki/Solar_flare",
+    "https://www.rimworldwiki.com/wiki/Batteries"
+  ],
+  "confidence": 0.8,
+  "threshold_source_supported": false,
+  "evidence_type": "COMMON_STRATEGY"
+}

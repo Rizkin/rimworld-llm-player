@@ -1,0 +1,293 @@
+{
+  "capability_gaps": [
+    "Single-point failure: ranged",
+    "Single-point failure: melee",
+    "Fragile coverage for ranged",
+    "Fragile coverage for melee"
+  ],
+  "char_budget": 6000,
+  "char_used": 2107,
+  "deadlines": [],
+  "degraded": false,
+  "kb_reference_ids": [],
+  "notes": [
+    "Semantic objectives only \u2014 no RIMAPI writes / ActionIntent from this package.",
+    "Map references use candidate_id / project_id only."
+  ],
+  "objectives": [
+    {
+      "abort_criteria": [
+        "colony survival threatened"
+      ],
+      "candidate_ids": [],
+      "horizon_hours": 48,
+      "objective_id": "cmd-01",
+      "prerequisites": [],
+      "priority": "P1",
+      "project_ids": [],
+      "resources": [],
+      "role_class": "ranged",
+      "source_item_ids": [
+        "threat.hostiles_present"
+      ],
+      "success_criteria": [
+        "defense pressure reduced"
+      ],
+      "title": "Mitigate: Hostiles observed on map",
+      "why": "hostile_count=1"
+    },
+    {
+      "abort_criteria": [
+        "colony survival threatened"
+      ],
+      "candidate_ids": [],
+      "horizon_hours": 48,
+      "objective_id": "cmd-02",
+      "prerequisites": [],
+      "priority": "P0",
+      "project_ids": [],
+      "resources": [],
+      "role_class": null,
+      "source_item_ids": [
+        "threat.fire"
+      ],
+      "success_criteria": [
+        "fire pressure reduced"
+      ],
+      "title": "Mitigate: Fire emergency observed",
+      "why": "fire_emergency=True"
+    },
+    {
+      "abort_criteria": [
+        "colony survival threatened"
+      ],
+      "candidate_ids": [],
+      "horizon_hours": 48,
+      "objective_id": "cmd-03",
+      "prerequisites": [],
+      "priority": "P1",
+      "project_ids": [],
+      "resources": [],
+      "role_class": "hunter",
+      "source_item_ids": [
+        "threat.dangerous_hunt"
+      ],
+      "success_criteria": [
+        "wildlife pressure reduced"
+      ],
+      "title": "Mitigate: Dangerous hunt-class wildlife present",
+      "why": "dangerous_hunt_ids=[37734]"
+    },
+    {
+      "abort_criteria": [
+        "colony survival threatened"
+      ],
+      "candidate_ids": [],
+      "horizon_hours": 48,
+      "objective_id": "cmd-04",
+      "prerequisites": [],
+      "priority": "P1",
+      "project_ids": [],
+      "resources": [],
+      "role_class": null,
+      "source_item_ids": [
+        "threat.faction.TribeRoughNeanderthal"
+      ],
+      "success_criteria": [
+        "factions pressure reduced"
+      ],
+      "title": "Mitigate: Hostile faction: People of Kisthuuman",
+      "why": "posture=HOSTILE"
+    },
+    {
+      "abort_criteria": [
+        "colony survival threatened"
+      ],
+      "candidate_ids": [],
+      "horizon_hours": 48,
+      "objective_id": "cmd-05",
+      "prerequisites": [],
+      "priority": "P1",
+      "project_ids": [],
+      "resources": [],
+      "role_class": null,
+      "source_item_ids": [
+        "threat.faction.PirateYttakin"
+      ],
+      "success_criteria": [
+        "factions pressure reduced"
+      ],
+      "title": "Mitigate: Hostile faction: Kuhawytt",
+      "why": "posture=HOSTILE"
+    },
+    {
+      "abort_criteria": [
+        "colony survival threatened"
+      ],
+      "candidate_ids": [],
+      "horizon_hours": 48,
+      "objective_id": "cmd-06",
+      "prerequisites": [],
+      "priority": "P1",
+      "project_ids": [],
+      "resources": [],
+      "role_class": null,
+      "source_item_ids": [
+        "threat.faction.TribeSavageImpid"
+      ],
+      "success_criteria": [
+        "factions pressure reduced"
+      ],
+      "title": "Mitigate: Hostile faction: Vzkachess",
+      "why": "posture=HOSTILE"
+    },
+    {
+      "abort_criteria": [
+        "colony survival threatened"
+      ],
+      "candidate_ids": [],
+      "horizon_hours": 48,
+      "objective_id": "cmd-07",
+      "prerequisites": [],
+      "priority": "P1",
+      "project_ids": [],
+      "resources": [],
+      "role_class": null,
+      "source_item_ids": [
+        "threat.faction.OutlanderRoughPig"
+      ],
+      "success_criteria": [
+        "factions pressure reduced"
+      ],
+      "title": "Mitigate: Hostile faction: Poikpoink Pact",
+      "why": "posture=HOSTILE"
+    },
+    {
+      "abort_criteria": [
+        "colony survival threatened"
+      ],
+      "candidate_ids": [],
+      "horizon_hours": 48,
+      "objective_id": "cmd-08",
+      "prerequisites": [],
+      "priority": "P1",
+      "project_ids": [],
+      "resources": [],
+      "role_class": null,
+      "source_item_ids": [
+        "threat.faction.PirateWaster"
+      ],
+      "success_criteria": [
+        "factions pressure reduced"
+      ],
+      "title": "Mitigate: Hostile faction: Garbage Trash",
+      "why": "posture=HOSTILE"
+    },
+    {
+      "abort_criteria": [
+        "colony survival threatened"
+      ],
+      "candidate_ids": [],
+      "horizon_hours": 48,
+      "objective_id": "cmd-09",
+      "prerequisites": [],
+      "priority": "P1",
+      "project_ids": [],
+      "resources": [],
+      "role_class": null,
+      "source_item_ids": [
+        "threat.faction.AncientsHostile"
+      ],
+      "success_criteria": [
+        "factions pressure reduced"
+      ],
+      "title": "Mitigate: Hostile faction: Ancients",
+      "why": "posture=HOSTILE"
+    },
+    {
+      "abort_criteria": [
+        "colony survival threatened"
+      ],
+      "candidate_ids": [],
+      "horizon_hours": 48,
+      "objective_id": "cmd-10",
+      "prerequisites": [],
+      "priority": "P1",
+      "project_ids": [],
+      "resources": [],
+      "role_class": null,
+      "source_item_ids": [
+        "threat.faction.Mechanoid"
+      ],
+      "success_criteria": [
+        "factions pressure reduced"
+      ],
+      "title": "Mitigate: Hostile faction: Armzen Mechhive",
+      "why": "posture=HOSTILE"
+    },
+    {
+      "abort_criteria": [
+        "colony survival threatened"
+      ],
+      "candidate_ids": [],
+      "horizon_hours": 48,
+      "objective_id": "cmd-11",
+      "prerequisites": [],
+      "priority": "P1",
+      "project_ids": [],
+      "resources": [],
+      "role_class": null,
+      "source_item_ids": [
+        "threat.faction.Insect"
+      ],
+      "success_criteria": [
+        "factions pressure reduced"
+      ],
+      "title": "Mitigate: Hostile faction: Sorne Geneline",
+      "why": "posture=HOSTILE"
+    },
+    {
+      "abort_criteria": [
+        "colony survival threatened"
+      ],
+      "candidate_ids": [],
+      "horizon_hours": 48,
+      "objective_id": "cmd-12",
+      "prerequisites": [],
+      "priority": "P1",
+      "project_ids": [],
+      "resources": [],
+      "role_class": null,
+      "source_item_ids": [
+        "threat.faction.HoraxCult"
+      ],
+      "success_criteria": [
+        "factions pressure reduced"
+      ],
+      "title": "Mitigate: Hostile faction: The Servants of Horax",
+      "why": "posture=HOSTILE"
+    }
+  ],
+  "observation_tick": 233000,
+  "opportunities": [
+    "Recruitment need: melee (P1)",
+    "Recruitment need: ranged (P1)",
+    "Recruitment need: grower (P2)",
+    "Recruitment need: social_warden (P2)",
+    "Expand using named base candidates",
+    "Grand quest posture: NO_ACTIVE_QUESTS_OR_UNOBSERVED"
+  ],
+  "provenance": "DERIVED",
+  "risks": [
+    "Hostiles observed on map",
+    "Fire emergency observed",
+    "Predator risk PRESENT",
+    "Dangerous hunt-class wildlife present",
+    "Hostile faction: People of Kisthuuman",
+    "Hostile faction: Kuhawytt",
+    "Hostile faction: Vzkachess",
+    "Hostile faction: Poikpoink Pact"
+  ],
+  "text": "## Commander ~48h\n### Objectives\n- [P1] cmd-01 Mitigate: Hostiles observed on map (role=ranged; candidates=[]; projects=[])\n  why: hostile_count=1\n- [P0] cmd-02 Mitigate: Fire emergency observed (role=None; candidates=[]; projects=[])\n  why: fire_emergency=True\n- [P1] cmd-03 Mitigate: Dangerous hunt-class wildlife present (role=hunter; candidates=[]; projects=[])\n  why: dangerous_hunt_ids=[37734]\n- [P1] cmd-04 Mitigate: Hostile faction: People of Kisthuuman (role=None; candidates=[]; projects=[])\n  why: posture=HOSTILE\n- [P1] cmd-05 Mitigate: Hostile faction: Kuhawytt (role=None; candidates=[]; projects=[])\n  why: posture=HOSTILE\n- [P1] cmd-06 Mitigate: Hostile faction: Vzkachess (role=None; candidates=[]; projects=[])\n  why: posture=HOSTILE\n- [P1] cmd-07 Mitigate: Hostile faction: Poikpoink Pact (role=None; candidates=[]; projects=[])\n  why: posture=HOSTILE\n- [P1] cmd-08 Mitigate: Hostile faction: Garbage Trash (role=None; candidates=[]; projects=[])\n  why: posture=HOSTILE\n- [P1] cmd-09 Mitigate: Hostile faction: Ancients (role=None; candidates=[]; projects=[])\n  why: posture=HOSTILE\n- [P1] cmd-10 Mitigate: Hostile faction: Armzen Mechhive (role=None; candidates=[]; projects=[])\n  why: posture=HOSTILE\n- [P1] cmd-11 Mitigate: Hostile faction: Sorne Geneline (role=None; candidates=[]; projects=[])\n  why: posture=HOSTILE\n- [P1] cmd-12 Mitigate: Hostile faction: The Servants of Horax (role=None; candidates=[]; projects=[])\n  why: posture=HOSTILE\n### Risks\n- Hostiles observed on map\n- Fire emergency observed\n- Predator risk PRESENT\n- Dangerous hunt-class wildlife present\n- Hostile faction: People of Kisthuuman\n- Hostile faction: Kuhawytt\n- Hostile faction: Vzkachess\n- Hostile faction: Poikpoink Pact\n### Opportunities\n- Recruitment need: melee (P1)\n- Recruitment need: ranged (P1)\n- Recruitment need: grower (P2)\n- Recruitment need: social_warden (P2)\n- Expand using named base candidates\n- Grand quest posture: NO_ACTIVE_QUESTS_OR_UNOBSERVED\n### Capability gaps\n- Single-point failure: ranged\n- Single-point failure: melee\n- Fragile coverage for ranged\n- Fragile coverage for melee",
+  "truncated": false
+}

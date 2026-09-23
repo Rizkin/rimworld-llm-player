@@ -1,0 +1,14 @@
+[
+  {
+    "id": "Q-001",
+    "run": "20260922T161434Z",
+    "tick": null,
+    "feature": "environment.ai_mode",
+    "expected": "hybrid or cloud-capable production mode",
+    "actual": "none",
+    "classification": "CONFIGURATION",
+    "artifact": "00_environment/environment.json",
+    "fixed": false,
+    "retest_artifact": ""
+  }
+]

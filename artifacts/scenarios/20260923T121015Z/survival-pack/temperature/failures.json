@@ -1,0 +1,13 @@
+[
+  {
+    "category": "TEMP_SAFETY_BLOCKED_NO_SAFE_LOCATION",
+    "message": "wall bound hit",
+    "bound": {
+      "kind": "wall",
+      "phase": "WAITING_FOR_RESPONSE",
+      "wall_s": 66.18119669996668,
+      "tick_delta": 3922,
+      "pause_kind": null
+    }
+  }
+]

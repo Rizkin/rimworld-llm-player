@@ -1,0 +1,66 @@
+{
+  "id": "PLAYBOOK-WEALTH_SPIKE-0001",
+  "name": "Wealth Spike",
+  "trigger_conditions": [
+    "Sudden loot/quest/golden furniture wealth jump"
+  ],
+  "severity_levels": [
+    {
+      "level": "HIGH"
+    }
+  ],
+  "immediate_objectives": [
+    "Compare defensive readiness to new wealth"
+  ],
+  "priority_order": [
+    "Defense upgrade OR wealth reduction"
+  ],
+  "valid_responses": [
+    "Sell clutter",
+    "Upgrade weapons/armor",
+    "Avoid further decoration"
+  ],
+  "conditional_branches": [
+    {
+      "if": "Defenses already strong",
+      "then": "Absorb wealth; invest in combat gear",
+      "else": "Aggressively declutter and fortify"
+    }
+  ],
+  "do_not_do": [
+    "Ignore raid-point coupling of wealth"
+  ],
+  "failure_signals": [
+    "Underdefended wealth wipe"
+  ],
+  "exit_conditions": [
+    "Defense posture matches threat expectation"
+  ],
+  "followup_actions": [
+    "Update grand doctrine wealth tolerance"
+  ],
+  "grand_implications": [],
+  "commander_implications": [],
+  "needle_implications": [],
+  "reflex_implications": [],
+  "layer": [
+    "GRAND",
+    "COMMANDER"
+  ],
+  "ai_importance": "HIGH",
+  "versions": [
+    "1.5"
+  ],
+  "dlc_required": [],
+  "source_ids": [
+    "SRC-000170",
+    "SRC-000121"
+  ],
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/Wealth",
+    "https://www.rimworldwiki.com/wiki/Raid_points"
+  ],
+  "confidence": 0.77,
+  "threshold_source_supported": false,
+  "evidence_type": "COMMON_STRATEGY"
+}

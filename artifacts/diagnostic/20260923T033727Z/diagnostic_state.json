@@ -1,0 +1,71 @@
+{
+  "run_id": "20260923T033727Z",
+  "created_at": "2026-09-23T03:37:27.855229+00:00",
+  "run_path": "D:\\Rim_worldplayer\\artifacts\\diagnostic\\20260923T033727Z",
+  "preflight_done": true,
+  "reconciliation_done": true,
+  "offline_ok": true,
+  "live_blocked": false,
+  "stopped": false,
+  "stop_reason": "",
+  "stages": {
+    "repo": "OFFLINE_PASS",
+    "config": "NOT_RUN",
+    "environment": "NOT_RUN",
+    "processes": "NOT_RUN",
+    "database": "NOT_RUN",
+    "ui": "NOT_RUN",
+    "bridge": "OFFLINE_PASS",
+    "cloud": "LIVE_EXERCISED",
+    "needle": "OFFLINE_PASS",
+    "tools": "CURRENT_PASS",
+    "actions": "E2E_PASS",
+    "lifecycle": "LIVE_EXERCISED",
+    "dialogs": "E2E_PASS",
+    "alerts": "NOT_RUN",
+    "survival": "NOT_RUN",
+    "medical": "NOT_RUN",
+    "combat": "NOT_RUN",
+    "scheduler": "OFFLINE_PASS",
+    "hierarchy": "NOT_RUN",
+    "dashboard": "NOT_RUN",
+    "personality": "NOT_RUN",
+    "dlc": "NOT_RUN",
+    "faults": "NOT_RUN",
+    "integrated": "NOT_RUN",
+    "benchmark-audit": "NOT_RUN",
+    "docs": "NOT_RUN",
+    "readiness": "NOT_RUN"
+  },
+  "counts": {
+    "mypy": {
+      "files": 167,
+      "ok_message": true
+    },
+    "pytest": {
+      "passed": 417,
+      "skipped": 1,
+      "failed": 0
+    },
+    "vitest": {
+      "passed": 8,
+      "failed": null
+    },
+    "dashboard_bundles": [
+      "index-BI0ijaI1.js",
+      "index-awKtuxcP.css",
+      "index.html"
+    ],
+    "offline_ok": true
+  },
+  "failure_ids": [
+    "D-20260923-001",
+    "D-20260923-002",
+    "D-20260923-003"
+  ],
+  "offline_fix_completed": true,
+  "offline_fix_completed_at": "2026-09-23T03:45:39.509250+00:00",
+  "offline_retest_note": "Offline retested after ruff/mypy/pytest repair; fresh logs from 20260923T034340Z (resume skipped stopped original) folded into this run.",
+  "requalify_note": "requalify in progress; combat waiting natural threats",
+  "requalify_updated_at": "2026-09-23T04:22:35.275521+00:00"
+}

@@ -1,0 +1,15 @@
+id: respect_incapabilities
+title: Never assign forbidden work
+category: incapabilities
+game_version: "1.5"
+confidence: 0.9
+conditions:
+  population_min: 1
+principles:
+  - Incapable of Caring means no doctoring, nursing, or surgery.
+  - Incapable of Violent means no hunting, no warden executions, and no combat defense.
+  - Incapable of Plants means no growing or plant cutting. Level 0 is different and can still try.
+tradeoffs:
+  - A non-violent pawn can still be drafted for some non-weapon actions, but they cannot fight.
+sources:
+  - rimworld_wiki_work

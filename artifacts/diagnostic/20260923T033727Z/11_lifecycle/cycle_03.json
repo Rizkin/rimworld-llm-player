@@ -1,0 +1,76 @@
+{
+  "cycle": 3,
+  "ok": true,
+  "mechanism_ok": true,
+  "configuration_accepted": true,
+  "old_pid": 67764,
+  "phase_before": "MAP_LOADED",
+  "startup": {
+    "player_map": true,
+    "starting_population_viable": true,
+    "storyteller": "Randy",
+    "difficulty": "adventure story",
+    "world_seed": "backgammon",
+    "world_seed_source": "D:\\Rim_worldplayer\\runtime\\rimworld_data\\Saves\\rimplayer_C.rws",
+    "tile": "92936",
+    "difficulty_source": "D:\\Rim_worldplayer\\runtime\\rimworld_data\\Saves\\rimplayer_C.rws",
+    "fresh": true,
+    "observation_pid": 67764,
+    "observation_tick": 278905,
+    "pid_bound": true,
+    "blocking_dialog": false
+  },
+  "checkpoint_tick": 278681,
+  "save": "rimplayer_C",
+  "save_file": "D:\\Rim_worldplayer\\runtime\\rimworld_data\\Saves\\rimplayer_C.rws",
+  "save_file_size": 14765342,
+  "save_file_hash": "be673f2c58c8c8267e51db49af408a7033ecd90ec156068a12c458fda4ae78d4",
+  "new_pid": 42444,
+  "window_focused": false,
+  "fresh_version": true,
+  "after_restart": {
+    "player_map": true,
+    "starting_population_viable": true,
+    "storyteller": "Randy",
+    "difficulty": "adventure story",
+    "world_seed": "backgammon",
+    "world_seed_source": "D:\\Rim_worldplayer\\runtime\\rimworld_data\\Saves\\rimplayer_C.rws",
+    "tile": "92936",
+    "difficulty_source": "D:\\Rim_worldplayer\\runtime\\rimworld_data\\Saves\\rimplayer_C.rws",
+    "fresh": true,
+    "observation_pid": 42444,
+    "observation_tick": 279201,
+    "pid_bound": true,
+    "blocking_dialog": false
+  },
+  "continue_tick": 279246,
+  "observers_resumed": true,
+  "rimworld_pids": [
+    42444
+  ],
+  "duplicate_rimworld": false,
+  "savedata": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+  "user_profile_path_used": false,
+  "timeline_id": "109a2b97-f5d4-4fb2-8133-b8abf6fa59b2",
+  "run_id": "3400be1c-7759-40b5-a2f6-e7fc36c2b840",
+  "watchdog_polled": false,
+  "planner_invoked": false,
+  "filesystem_verified": true,
+  "bridge_health": {
+    "ok": true,
+    "route": "/api/extensions/rimplayer-bridge/health",
+    "http_status": 200,
+    "category": "TRANSPORT_SUCCESS",
+    "error_message": null,
+    "body": {
+      "extension": "rimplayer-bridge",
+      "status": "ok"
+    }
+  },
+  "action_sources": [
+    "lifecycle",
+    "saves"
+  ],
+  "planner_writes": [],
+  "qualify_ok": true
+}

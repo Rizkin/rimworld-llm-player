@@ -1,0 +1,66 @@
+{
+  "id": "PLAYBOOK-COMPONENT_SHORTAGE-0001",
+  "name": "Component Shortage",
+  "trigger_conditions": [
+    "Components INSUFFICIENT for repairs/critical builds"
+  ],
+  "severity_levels": [
+    {
+      "level": "HIGH"
+    }
+  ],
+  "immediate_objectives": [
+    "Freeze noncritical component bills"
+  ],
+  "priority_order": [
+    "Keep power/medical/comms repairable"
+  ],
+  "valid_responses": [
+    "Trade",
+    "Deconstruct unused powered buildings",
+    "Scavenge when safe"
+  ],
+  "conditional_branches": [
+    {
+      "if": "Traders soon",
+      "then": "Prepare trade goods",
+      "else": "Caravan or raid quest for components"
+    }
+  ],
+  "do_not_do": [
+    "Build vanity turrets during shortage"
+  ],
+  "failure_signals": [
+    "Unrepairable grid; stalled colony"
+  ],
+  "exit_conditions": [
+    "Component stockpile above qualitative LOW"
+  ],
+  "followup_actions": [
+    "Fabrication research long-term"
+  ],
+  "grand_implications": [],
+  "commander_implications": [],
+  "needle_implications": [],
+  "reflex_implications": [],
+  "layer": [
+    "COMMANDER",
+    "NEEDLE"
+  ],
+  "ai_importance": "HIGH",
+  "versions": [
+    "1.5"
+  ],
+  "dlc_required": [],
+  "source_ids": [
+    "SRC-000009",
+    "SRC-000187"
+  ],
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/Basics",
+    "https://steamcommunity.com/sharedfiles/filedetails/?id=2779784000"
+  ],
+  "confidence": 0.7,
+  "threshold_source_supported": false,
+  "evidence_type": "COMMON_STRATEGY"
+}

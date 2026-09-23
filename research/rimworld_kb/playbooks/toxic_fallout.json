@@ -1,0 +1,74 @@
+{
+  "id": "PLAYBOOK-TOXIC_FALLOUT-0001",
+  "name": "Toxic Fallout",
+  "trigger_conditions": [
+    "Toxic fallout weather active"
+  ],
+  "severity_levels": [
+    {
+      "level": "CRITICAL"
+    }
+  ],
+  "immediate_objectives": [
+    "Keep humans/animals under roof",
+    "Cancel outdoor work"
+  ],
+  "priority_order": [
+    "Avoid toxic buildup",
+    "Secure food if crops dying"
+  ],
+  "valid_responses": [
+    "Roofed hydroponics with sunlamps if power allows",
+    "Caravan off-map if second tile option exists"
+  ],
+  "conditional_branches": [
+    {
+      "if": "Food crops dying and no indoor grow",
+      "then": "Rely on frozen stores/trade/hunt roofed pathing",
+      "else": "Indoor grow"
+    },
+    {
+      "if": "Multi-colony option enabled",
+      "then": "Consider temporary relocation caravan",
+      "else": "Shelter in place"
+    }
+  ],
+  "do_not_do": [
+    "Casual outdoor recreation",
+    "Ignore animals outdoors"
+  ],
+  "failure_signals": [
+    "Toxic buildup deaths; total crop loss into starvation"
+  ],
+  "exit_conditions": [
+    "Fallout ended; toxicity declining"
+  ],
+  "followup_actions": [
+    "Replant; bury rot"
+  ],
+  "grand_implications": [],
+  "commander_implications": [],
+  "needle_implications": [],
+  "reflex_implications": [],
+  "layer": [
+    "COMMANDER",
+    "NEEDLE",
+    "REFLEX"
+  ],
+  "ai_importance": "CRITICAL",
+  "versions": [
+    "1.5"
+  ],
+  "dlc_required": [],
+  "source_ids": [
+    "SRC-000154",
+    "SRC-000053"
+  ],
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/Toxic_fallout",
+    "https://www.rimworldwiki.com/wiki/Events_Guide"
+  ],
+  "confidence": 0.82,
+  "threshold_source_supported": false,
+  "evidence_type": "COMMON_STRATEGY"
+}

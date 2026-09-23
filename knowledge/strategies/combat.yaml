@@ -1,0 +1,16 @@
+id: combat_standdown
+title: Draft only for a real threat
+category: combat
+game_version: "1.5"
+confidence: 0.86
+conditions:
+  when_hostile: true
+principles:
+  - Draft fighters for enemies, mechanoids, an attack wound, or a threat alert.
+  - Insectoids counted on the map are not by themselves a reason to keep everyone drafted.
+  - Undraft a starving, exhausted, or bleeding pawn who is not currently under attack so they can eat, sleep, or be tended.
+tradeoffs:
+  - Standing down during a real firefight leaves the colony exposed. Fresh wounds still count as contact for a short window.
+sources:
+  - rimplayer_hive_day1
+  - rimworld_wiki_doctoring

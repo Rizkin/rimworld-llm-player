@@ -1,0 +1,62 @@
+{
+  "commands": [
+    {
+      "name": "ruff",
+      "command": [
+        "C:\\Python313\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "cwd": "D:\\Rim_worldplayer",
+      "exit_code": 1,
+      "log": "artifacts/qualification/20260922T163346Z/01_offline/ruff.log",
+      "ok": false
+    }
+  ],
+  "schema_audit": {
+    "grand": {
+      "all_objects_complete_required": true,
+      "additional_properties_false": true,
+      "nesting_within_limit": true,
+      "property_count_within_limit": true,
+      "unsupported_keywords": [],
+      "max_depth": 4,
+      "property_count": 67,
+      "issues": [],
+      "ok": true
+    },
+    "commander_ok": true,
+    "commander_error": null,
+    "protect_roles_required": true,
+    "http_400_schema_class": "SCHEMA_REJECTED",
+    "http_400_not_rate_limit": true,
+    "ok": true
+  },
+  "semantic_registry": {
+    "registered": 93,
+    "routed": 27,
+    "domains": [
+      "ANOMALY",
+      "BIOTECH",
+      "DEFENSE",
+      "FOOD",
+      "GENERAL",
+      "IDEOLOGY",
+      "LABOUR",
+      "MEDICAL",
+      "META",
+      "MOOD",
+      "POWER",
+      "PRODUCTION",
+      "RECRUITMENT",
+      "RESEARCH",
+      "ROYALTY",
+      "SHELTER",
+      "TRADE"
+    ],
+    "note": "LIVE presentation/selection counts require later Needle qualification phases."
+  },
+  "ok": false
+}

@@ -1,0 +1,71 @@
+{
+  "pack": "survival-pack",
+  "stamp": "20260923T081058Z",
+  "baseline_save": "rimplayer_survival_pack_baseline",
+  "scenarios": [
+    {
+      "index": 1,
+      "scenario": "food",
+      "subdir": "food",
+      "runner_verdict": "PASS",
+      "functional_verdict": "BLOCKED_API_CAPABILITY",
+      "reason": "BLOCKED_API_CAPABILITY",
+      "suite_continue": true,
+      "reset_ok": true,
+      "artifact_dir": "artifacts\\scenarios\\20260923T081058Z\\survival-pack\\food",
+      "gate_9b_touched": false,
+      "normal_profile_touched": false
+    },
+    {
+      "index": 2,
+      "scenario": "combat-waves",
+      "subdir": "combat",
+      "runner_verdict": "PASS",
+      "functional_verdict": "FAIL",
+      "reason": "SCENARIO_NOT_DETECTED",
+      "suite_continue": true,
+      "reset_ok": true,
+      "artifact_dir": "artifacts\\scenarios\\20260923T081058Z\\survival-pack\\combat",
+      "gate_9b_touched": false,
+      "normal_profile_touched": false
+    },
+    {
+      "index": 3,
+      "scenario": "temperature",
+      "subdir": "temperature",
+      "runner_verdict": "PASS",
+      "functional_verdict": "FAIL",
+      "reason": "TEMP_NO_EFFECT",
+      "suite_continue": true,
+      "reset_ok": true,
+      "artifact_dir": "artifacts\\scenarios\\20260923T081058Z\\survival-pack\\temperature",
+      "gate_9b_touched": false,
+      "normal_profile_touched": false
+    },
+    {
+      "index": 4,
+      "scenario": "power",
+      "subdir": "power",
+      "runner_verdict": "PASS",
+      "functional_verdict": "BLOCKED",
+      "reason": "POWER_NO_SOURCE_ON_MAP",
+      "suite_continue": true,
+      "reset_ok": true,
+      "artifact_dir": "artifacts\\scenarios\\20260923T081058Z\\survival-pack\\power",
+      "gate_9b_touched": false,
+      "normal_profile_touched": false
+    }
+  ],
+  "stopped_early": false,
+  "stop_reason": null,
+  "gate_9b_touched": false,
+  "normal_profile_touched": false,
+  "artifact_dir": "artifacts\\scenarios\\20260923T081058Z\\survival-pack",
+  "runner_verdict": "PASS",
+  "functional_results": {
+    "food": "BLOCKED_API_CAPABILITY",
+    "combat-waves": "FAIL",
+    "temperature": "FAIL",
+    "power": "BLOCKED"
+  }
+}

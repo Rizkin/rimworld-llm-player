@@ -1,0 +1,668 @@
+{
+  "approach_count": 4,
+  "base_candidates": [
+    {
+      "bounds": {
+        "cell_count": 62017,
+        "max_x": 249,
+        "max_z": 249,
+        "min_x": 0,
+        "min_z": 0
+      },
+      "buildable_score": 1.0,
+      "candidate_id": "base_000",
+      "centroid_x": 124,
+      "centroid_z": 124,
+      "defense_score": 0.6,
+      "expansion_score": 1.0,
+      "fertility_score": 0.8383,
+      "haul_score": 0.962,
+      "power_score": null,
+      "provenance": "DERIVED",
+      "reasons": [
+        "buildable_cells=62017",
+        "fertile_fraction=0.84",
+        "haul_chebyshev_approx=19"
+      ],
+      "resource_score": null,
+      "risks": [
+        "open_approach_no_local_choke"
+      ]
+    }
+  ],
+  "buildability_note": "Coarse terrain approx only; roof/support rules UNKNOWN \u2014 no zone_validate polls.",
+  "chokepoint_count": 0,
+  "colony_origin_x": 127,
+  "colony_origin_z": 140,
+  "degraded": false,
+  "dimensions_provenance": "OBSERVED",
+  "edge_access_edges": [
+    "N",
+    "S",
+    "W",
+    "E"
+  ],
+  "enclosed_rooms": [
+    {
+      "cells_count": 0,
+      "open_roof_count": 0,
+      "provenance": "OBSERVED",
+      "room_index": 0,
+      "temperature": 17.5911751
+    },
+    {
+      "cells_count": 0,
+      "open_roof_count": 0,
+      "provenance": "OBSERVED",
+      "room_index": 1,
+      "temperature": 17.5911751
+    },
+    {
+      "cells_count": 0,
+      "open_roof_count": 0,
+      "provenance": "OBSERVED",
+      "room_index": 2,
+      "temperature": 17.5911751
+    },
+    {
+      "cells_count": 0,
+      "open_roof_count": 0,
+      "provenance": "OBSERVED",
+      "room_index": 3,
+      "temperature": 17.5911751
+    },
+    {
+      "cells_count": 59117,
+      "open_roof_count": 59117,
+      "provenance": "OBSERVED",
+      "room_index": 4,
+      "temperature": 17.5911751
+    },
+    {
+      "cells_count": 1,
+      "open_roof_count": 1,
+      "provenance": "OBSERVED",
+      "room_index": 5,
+      "temperature": 17.5911751
+    },
+    {
+      "cells_count": 1,
+      "open_roof_count": 1,
+      "provenance": "OBSERVED",
+      "room_index": 6,
+      "temperature": 17.5911751
+    },
+    {
+      "cells_count": 1,
+      "open_roof_count": 1,
+      "provenance": "OBSERVED",
+      "room_index": 7,
+      "temperature": 17.5911751
+    },
+    {
+      "cells_count": 1,
+      "open_roof_count": 1,
+      "provenance": "OBSERVED",
+      "room_index": 8,
+      "temperature": 17.5911751
+    },
+    {
+      "cells_count": 2,
+      "open_roof_count": 2,
+      "provenance": "OBSERVED",
+      "room_index": 9,
+      "temperature": 17.5911751
+    },
+    {
+      "cells_count": 2,
+      "open_roof_count": 2,
+      "provenance": "OBSERVED",
+      "room_index": 10,
+      "temperature": 17.5911751
+    },
+    {
+      "cells_count": 147,
+      "open_roof_count": 0,
+      "provenance": "OBSERVED",
+      "room_index": 11,
+      "temperature": 22.6912937
+    },
+    {
+      "cells_count": 1,
+      "open_roof_count": 1,
+      "provenance": "OBSERVED",
+      "room_index": 12,
+      "temperature": 17.5911751
+    },
+    {
+      "cells_count": 1,
+      "open_roof_count": 1,
+      "provenance": "OBSERVED",
+      "room_index": 13,
+      "temperature": 17.5911751
+    },
+    {
+      "cells_count": 4,
+      "open_roof_count": 4,
+      "provenance": "OBSERVED",
+      "room_index": 14,
+      "temperature": 17.5911751
+    },
+    {
+      "cells_count": 1,
+      "open_roof_count": 1,
+      "provenance": "OBSERVED",
+      "room_index": 15,
+      "temperature": 17.5911751
+    },
+    {
+      "cells_count": 1,
+      "open_roof_count": 1,
+      "provenance": "OBSERVED",
+      "room_index": 16,
+      "temperature": 17.5911751
+    },
+    {
+      "cells_count": 1,
+      "open_roof_count": 1,
+      "provenance": "OBSERVED",
+      "room_index": 17,
+      "temperature": 17.5911751
+    },
+    {
+      "cells_count": 1,
+      "open_roof_count": 1,
+      "provenance": "OBSERVED",
+      "room_index": 18,
+      "temperature": 17.5911751
+    },
+    {
+      "cells_count": 1,
+      "open_roof_count": 1,
+      "provenance": "OBSERVED",
+      "room_index": 19,
+      "temperature": 17.5911751
+    },
+    {
+      "cells_count": 1,
+      "open_roof_count": 1,
+      "provenance": "OBSERVED",
+      "room_index": 20,
+      "temperature": 17.5911751
+    },
+    {
+      "cells_count": 1,
+      "open_roof_count": 0,
+      "provenance": "OBSERVED",
+      "room_index": 21,
+      "temperature": 19.6811943
+    },
+    {
+      "cells_count": 0,
+      "open_roof_count": 0,
+      "provenance": "OBSERVED",
+      "room_index": 22,
+      "temperature": 17.5911751
+    },
+    {
+      "cells_count": 0,
+      "open_roof_count": 0,
+      "provenance": "OBSERVED",
+      "room_index": 23,
+      "temperature": 17.5911751
+    },
+    {
+      "cells_count": 25,
+      "open_roof_count": 0,
+      "provenance": "OBSERVED",
+      "room_index": 24,
+      "temperature": 21.8376083
+    }
+  ],
+  "fertile_cell_count": 51988,
+  "fingerprint": "54b4146b632a648e79aea63d",
+  "height": 250,
+  "map_id": 0,
+  "mountain_cell_count": 0,
+  "mountain_status": "PARTIAL",
+  "notes": [
+    "mountain masses UNKNOWN/empty \u2014 no rock payload and no rock tokens",
+    "water derived from palette tokens (water/marsh)",
+    "Approach corridors are broad edge\u2192colony approximations \u2014 not exact raid paths (C017).",
+    "enclosed_rooms_observed=25"
+  ],
+  "observation_tick": 233000,
+  "regions": [
+    {
+      "bounds": {
+        "cell_count": 62017,
+        "max_x": 249,
+        "max_z": 249,
+        "min_x": 0,
+        "min_z": 0
+      },
+      "kind": "WALKABLE",
+      "notes": [
+        "cells=62017"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "walk_000",
+      "score": 62017.0
+    },
+    {
+      "bounds": {
+        "cell_count": 62017,
+        "max_x": 249,
+        "max_z": 249,
+        "min_x": 0,
+        "min_z": 0
+      },
+      "kind": "BUILDABLE",
+      "notes": [
+        "cells=62017"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "build_000",
+      "score": 62017.0
+    },
+    {
+      "bounds": {
+        "cell_count": 30954,
+        "max_x": 249,
+        "max_z": 249,
+        "min_x": 0,
+        "min_z": 20
+      },
+      "kind": "FERTILITY",
+      "notes": [
+        "cells=30954"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "fert_000",
+      "score": 30954.0
+    },
+    {
+      "bounds": {
+        "cell_count": 20819,
+        "max_x": 249,
+        "max_z": 201,
+        "min_x": 0,
+        "min_z": 0
+      },
+      "kind": "FERTILITY",
+      "notes": [
+        "cells=20819"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "fert_001",
+      "score": 20819.0
+    },
+    {
+      "bounds": {
+        "cell_count": 72,
+        "max_x": 11,
+        "max_z": 213,
+        "min_x": 3,
+        "min_z": 198
+      },
+      "kind": "FERTILITY",
+      "notes": [
+        "cells=72"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "fert_002",
+      "score": 72.0
+    },
+    {
+      "bounds": {
+        "cell_count": 18,
+        "max_x": 222,
+        "max_z": 203,
+        "min_x": 218,
+        "min_z": 198
+      },
+      "kind": "FERTILITY",
+      "notes": [
+        "cells=18"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "fert_003",
+      "score": 18.0
+    },
+    {
+      "bounds": {
+        "cell_count": 17,
+        "max_x": 161,
+        "max_z": 76,
+        "min_x": 158,
+        "min_z": 70
+      },
+      "kind": "FERTILITY",
+      "notes": [
+        "cells=17"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "fert_004",
+      "score": 17.0
+    },
+    {
+      "bounds": {
+        "cell_count": 17,
+        "max_x": 9,
+        "max_z": 220,
+        "min_x": 5,
+        "min_z": 214
+      },
+      "kind": "FERTILITY",
+      "notes": [
+        "cells=17"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "fert_005",
+      "score": 17.0
+    },
+    {
+      "bounds": {
+        "cell_count": 11,
+        "max_x": 244,
+        "max_z": 122,
+        "min_x": 240,
+        "min_z": 120
+      },
+      "kind": "FERTILITY",
+      "notes": [
+        "cells=11"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "fert_006",
+      "score": 11.0
+    },
+    {
+      "bounds": {
+        "cell_count": 8,
+        "max_x": 175,
+        "max_z": 57,
+        "min_x": 173,
+        "min_z": 55
+      },
+      "kind": "FERTILITY",
+      "notes": [
+        "cells=8"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "fert_007",
+      "score": 8.0
+    },
+    {
+      "bounds": {
+        "cell_count": 7,
+        "max_x": 151,
+        "max_z": 166,
+        "min_x": 149,
+        "min_z": 164
+      },
+      "kind": "FERTILITY",
+      "notes": [
+        "cells=7"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "fert_008",
+      "score": 7.0
+    },
+    {
+      "bounds": {
+        "cell_count": 6,
+        "max_x": 85,
+        "max_z": 179,
+        "min_x": 82,
+        "min_z": 177
+      },
+      "kind": "FERTILITY",
+      "notes": [
+        "cells=6"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "fert_009",
+      "score": 6.0
+    },
+    {
+      "bounds": {
+        "cell_count": 5,
+        "max_x": 188,
+        "max_z": 182,
+        "min_x": 186,
+        "min_z": 180
+      },
+      "kind": "FERTILITY",
+      "notes": [
+        "cells=5"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "fert_010",
+      "score": 5.0
+    },
+    {
+      "bounds": {
+        "cell_count": 5,
+        "max_x": 54,
+        "max_z": 200,
+        "min_x": 53,
+        "min_z": 198
+      },
+      "kind": "FERTILITY",
+      "notes": [
+        "cells=5"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "fert_011",
+      "score": 5.0
+    },
+    {
+      "bounds": {
+        "cell_count": 441,
+        "max_x": 119,
+        "max_z": 197,
+        "min_x": 86,
+        "min_z": 171
+      },
+      "kind": "WATER",
+      "notes": [
+        "cells=441"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "water_000",
+      "score": 441.0
+    },
+    {
+      "bounds": {
+        "cell_count": 24,
+        "max_x": 127,
+        "max_z": 176,
+        "min_x": 123,
+        "min_z": 170
+      },
+      "kind": "WATER",
+      "notes": [
+        "cells=24"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "water_001",
+      "score": 24.0
+    },
+    {
+      "bounds": {
+        "cell_count": 14,
+        "max_x": 123,
+        "max_z": 185,
+        "min_x": 121,
+        "min_z": 179
+      },
+      "kind": "WATER",
+      "notes": [
+        "cells=14"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "water_002",
+      "score": 14.0
+    },
+    {
+      "bounds": {
+        "cell_count": 4,
+        "max_x": 246,
+        "max_z": 249,
+        "min_x": 244,
+        "min_z": 248
+      },
+      "kind": "WATER",
+      "notes": [
+        "cells=4"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "water_003",
+      "score": 4.0
+    },
+    {
+      "bounds": {
+        "cell_count": 250,
+        "max_x": 249,
+        "max_z": 0,
+        "min_x": 0,
+        "min_z": 0
+      },
+      "kind": "EDGE_ACCESS",
+      "notes": [
+        "edge=N",
+        "caravan entry cells not separately exposed"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "edge_N",
+      "score": 250.0
+    },
+    {
+      "bounds": {
+        "cell_count": 247,
+        "max_x": 249,
+        "max_z": 249,
+        "min_x": 0,
+        "min_z": 249
+      },
+      "kind": "EDGE_ACCESS",
+      "notes": [
+        "edge=S",
+        "caravan entry cells not separately exposed"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "edge_S",
+      "score": 247.0
+    },
+    {
+      "bounds": {
+        "cell_count": 250,
+        "max_x": 0,
+        "max_z": 249,
+        "min_x": 0,
+        "min_z": 0
+      },
+      "kind": "EDGE_ACCESS",
+      "notes": [
+        "edge=W",
+        "caravan entry cells not separately exposed"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "edge_W",
+      "score": 250.0
+    },
+    {
+      "bounds": {
+        "cell_count": 250,
+        "max_x": 249,
+        "max_z": 249,
+        "min_x": 249,
+        "min_z": 0
+      },
+      "kind": "EDGE_ACCESS",
+      "notes": [
+        "edge=E",
+        "caravan entry cells not separately exposed"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "edge_E",
+      "score": 250.0
+    },
+    {
+      "bounds": {
+        "cell_count": 533,
+        "max_x": 249,
+        "max_z": 166,
+        "min_x": 127,
+        "min_z": 0
+      },
+      "kind": "APPROACH",
+      "notes": [
+        "from_edge=E",
+        "broad_corridor_not_raid_path"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "approach_E",
+      "score": 533.0
+    },
+    {
+      "bounds": {
+        "cell_count": 307,
+        "max_x": 166,
+        "max_z": 140,
+        "min_x": 0,
+        "min_z": 0
+      },
+      "kind": "APPROACH",
+      "notes": [
+        "from_edge=N",
+        "broad_corridor_not_raid_path"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "approach_N",
+      "score": 307.0
+    },
+    {
+      "bounds": {
+        "cell_count": 492,
+        "max_x": 164,
+        "max_z": 249,
+        "min_x": 0,
+        "min_z": 140
+      },
+      "kind": "APPROACH",
+      "notes": [
+        "from_edge=S",
+        "broad_corridor_not_raid_path"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "approach_S",
+      "score": 492.0
+    },
+    {
+      "bounds": {
+        "cell_count": 548,
+        "max_x": 127,
+        "max_z": 166,
+        "min_x": 0,
+        "min_z": 0
+      },
+      "kind": "APPROACH",
+      "notes": [
+        "from_edge=W",
+        "broad_corridor_not_raid_path"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "approach_W",
+      "score": 548.0
+    }
+  ],
+  "roof_topology_note": "rooms[].open_roof_count observed; per-cell roof / fog-grid UNKNOWN",
+  "roof_topology_status": "PARTIAL",
+  "terrain_provenance": "OBSERVED",
+  "walkability_note": "Approx from non-water/marsh/ice (+ mountain when tokenized); not full pathfinding.",
+  "walkable_cell_count": 62017,
+  "water_cell_count": 483,
+  "width": 250
+}

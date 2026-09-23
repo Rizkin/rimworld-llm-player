@@ -1,0 +1,17 @@
+{
+  "run_id": "20260922T224448Z",
+  "rows": [
+    {
+      "feature": "Live phase:five-day",
+      "implemented": true,
+      "offline": "NOT_TESTABLE",
+      "live_observed": "LIVE_OBSERVED",
+      "live_exercised": "LIVE_EXERCISED",
+      "e2e": "E2E_PASS",
+      "artifact": "21_qualification/REPORT.md",
+      "run_id": "20260922T224448Z",
+      "result": "E2E_PASS",
+      "known_limitation": "status=PASS completed=6/6 controller=0 gameplay_loss=0 gameplay_pass=6"
+    }
+  ]
+}

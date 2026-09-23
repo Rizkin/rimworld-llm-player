@@ -1,0 +1,79 @@
+{
+  "id": "PLAYBOOK-STARVATION-0001",
+  "name": "Starvation",
+  "trigger_conditions": [
+    "Active malnutrition on colonists; food CRITICAL"
+  ],
+  "severity_levels": [
+    {
+      "level": "CRITICAL"
+    }
+  ],
+  "immediate_objectives": [
+    "Emergency nutrition from any safe source",
+    "Down work nonessential"
+  ],
+  "priority_order": [
+    "Feed weakest first",
+    "Protect growers/hunters",
+    "Shelter sick"
+  ],
+  "valid_responses": [
+    "Raw food if needed",
+    "Paste if powered",
+    "Butchering raids/animals",
+    "Caravan buy"
+  ],
+  "conditional_branches": [
+    {
+      "if": "Powered paste available",
+      "then": "Paste for efficiency",
+      "else": "Any edible including carefully managed raw"
+    },
+    {
+      "if": "Prisoners present",
+      "then": "Reallocate food policies carefully",
+      "else": "Focus colonists"
+    }
+  ],
+  "do_not_do": [
+    "Draft starving pawns into optional fights",
+    "Ignore children/babies if Biotech"
+  ],
+  "failure_signals": [
+    "Deaths; mental breaks; cannibalism cascades if ideology forbids"
+  ],
+  "exit_conditions": [
+    "Malnutrition clearing; meal pipeline restored"
+  ],
+  "followup_actions": [
+    "After-action on freezer/farm failure"
+  ],
+  "grand_implications": [],
+  "commander_implications": [],
+  "needle_implications": [],
+  "reflex_implications": [],
+  "layer": [
+    "REFLEX",
+    "NEEDLE",
+    "COMMANDER"
+  ],
+  "ai_importance": "CRITICAL",
+  "versions": [
+    "1.5"
+  ],
+  "dlc_required": [],
+  "source_ids": [
+    "SRC-000063",
+    "SRC-000100",
+    "SRC-000053"
+  ],
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/Food",
+    "https://www.rimworldwiki.com/wiki/Nutrient_paste_meal",
+    "https://www.rimworldwiki.com/wiki/Events_Guide"
+  ],
+  "confidence": 0.82,
+  "threshold_source_supported": false,
+  "evidence_type": "COMMON_STRATEGY"
+}

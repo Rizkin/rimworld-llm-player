@@ -1,0 +1,18 @@
+{
+  "ok": false,
+  "window_types_seen": [],
+  "start": {
+    "ok": true,
+    "reason": null,
+    "path": [
+      "attach_or_cold_start",
+      "load_rimplayer_A",
+      "start_game",
+      "main_menu",
+      "playing"
+    ],
+    "tile_id": "100781"
+  },
+  "reason": "naming_dialog_not_observed",
+  "status": "NOT_TESTABLE"
+}

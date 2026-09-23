@@ -1,0 +1,25 @@
+# SCENARIO-04 - Deterministic fire emergency
+
+- runner_verdict: `FAIL`
+- functional_verdict: `FAIL`
+- reason: `cell not standable`
+- detect_ticks: `None`
+- response_ticks: `None`
+- effect_ticks: `None`
+- capable_pawn_id: `None`
+- fire_cell: `(None,None)`
+- fire_before: `count=None size=None alert=None`
+- fire_after: `count=None size=None alert=None`
+- effect_reasons: `[]`
+- firefighter_priority_accepted: `none`
+- harness_fought: `false`
+- cleanup_method: `None`
+- reset_ok: `None`
+- runner_RESET_FAIL: `False`
+- suite_continue: `None`
+- no_progress_events: `0`
+- CTRL-001 count: `0`
+- wall_time_s: `91.823`
+- Gate 9B touched: `false`
+- Normal profile touched: `false`
+- artifact: `artifacts\scenarios\20260923T070653Z\fire`

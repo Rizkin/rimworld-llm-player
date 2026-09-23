@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "route": "/api/extensions/rimplayer-bridge/health",
+  "http_status": 200,
+  "category": "TRANSPORT_SUCCESS",
+  "error_message": null,
+  "body": {
+    "extension": "rimplayer-bridge",
+    "status": "ok"
+  }
+}

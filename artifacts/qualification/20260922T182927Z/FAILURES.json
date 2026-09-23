@@ -1,0 +1,14 @@
+[
+  {
+    "id": "Q-001",
+    "run": "20260922T182927Z",
+    "tick": null,
+    "feature": "Live phase:combat",
+    "expected": "natural threat wave1 draft \u2192 stand-down \u2192 wave2 re-draft with new wave keys",
+    "actual": "NOT_TESTABLE",
+    "classification": "NOT_TESTABLE",
+    "artifact": "09_combat/REPORT.md",
+    "fixed": false,
+    "retest_artifact": ""
+  }
+]

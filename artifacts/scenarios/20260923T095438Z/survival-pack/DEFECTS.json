@@ -1,0 +1,89 @@
+{
+  "defects": [
+    {
+      "id": "FOOD_NO_EFFECT",
+      "severity": "P1",
+      "occurrence_count": 2,
+      "scenarios": [
+        "food"
+      ],
+      "ticks": [
+        {
+          "detect_ticks": 1609,
+          "scenario": "food"
+        },
+        {
+          "response_ticks": 2821,
+          "scenario": "food"
+        },
+        {
+          "detect_ticks": 1609,
+          "scenario": "food"
+        },
+        {
+          "response_ticks": 2821,
+          "scenario": "food"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "POWER_SETUP_FAILED",
+      "severity": "P1",
+      "occurrence_count": 3,
+      "scenarios": [
+        "power"
+      ],
+      "ticks": [],
+      "notes": []
+    },
+    {
+      "id": "SCENARIO_TIMEOUT",
+      "severity": "P3",
+      "occurrence_count": 1,
+      "scenarios": [
+        "combat-waves"
+      ],
+      "ticks": [],
+      "notes": []
+    },
+    {
+      "id": "TEMP_NO_EFFECT",
+      "severity": "P3",
+      "occurrence_count": 2,
+      "scenarios": [
+        "temperature"
+      ],
+      "ticks": [
+        {
+          "detect_ticks": 1634,
+          "scenario": "temperature"
+        },
+        {
+          "response_ticks": 2831,
+          "scenario": "temperature"
+        },
+        {
+          "detect_ticks": 1634,
+          "scenario": "temperature"
+        },
+        {
+          "response_ticks": 2831,
+          "scenario": "temperature"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "recovery_bound_hit",
+      "severity": "P3",
+      "occurrence_count": 1,
+      "scenarios": [
+        "combat-waves"
+      ],
+      "ticks": [],
+      "notes": []
+    }
+  ],
+  "count": 5
+}

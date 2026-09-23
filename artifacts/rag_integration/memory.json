@@ -1,0 +1,14 @@
+{
+  "approx_document_ram_bytes": 538820,
+  "document_count": 303,
+  "document_text_chars": 269410,
+  "embedding_note": "fake_deterministic_hash (not production-justifying)",
+  "on_disk": {
+    "documents_jsonl_bytes": 449199,
+    "lexical_dir_bytes": 121,
+    "runtime_dir_bytes": 724032,
+    "vector_dir_bytes": 44947
+  },
+  "tracemalloc_delta_bytes": 11547,
+  "tracemalloc_peak_bytes": 317234
+}

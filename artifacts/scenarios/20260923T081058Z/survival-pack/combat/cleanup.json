@@ -1,0 +1,16 @@
+{
+  "waves": [
+    {
+      "wave": 1,
+      "attempted": true,
+      "ok": false,
+      "blocked": false,
+      "route": "/api/extensions/rimplayer-test/clear-manhunters",
+      "tracked": {
+        "pawn_thing_ids": [],
+        "pawn_ids": []
+      },
+      "error": "no playable map"
+    }
+  ]
+}

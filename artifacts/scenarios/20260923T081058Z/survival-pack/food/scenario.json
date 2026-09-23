@@ -1,0 +1,405 @@
+{
+  "scenario": "food",
+  "scenario_id": "SCENARIO-05",
+  "verdict": "BLOCKED_API_CAPABILITY",
+  "runner_verdict": "PASS",
+  "gate_9b_touched": false,
+  "normal_profile_touched": false,
+  "artifact_dir": "artifacts\\scenarios\\20260923T081058Z\\survival-pack\\food",
+  "contract_capability": "INSUFFICIENT_RIMAPI_FOOD_DEPLETE",
+  "harness_capability": "SUFFICIENT_FOOD_DEPLETE_EXTENSION",
+  "setup_calls": [],
+  "cleanup_calls": [],
+  "controller_response": {},
+  "cleanup": {
+    "ok": false,
+    "method": "baseline_reload",
+    "attempted": false,
+    "note": "No admin meal restore; reset is checkpoint reload."
+  },
+  "baseline": {
+    "save_name": "rimplayer_survival_pack_baseline",
+    "game_tick": 237503,
+    "colonist_ids": [
+      44493,
+      44500,
+      44503
+    ],
+    "drafted_ids": [],
+    "alerts": [
+      {
+        "label": "Need defenses",
+        "explanation": "You've been here some time and have probably been seen. Pirate raids will start soon.\n\nYou should prepare defenses, like sandbags or traps.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Low food",
+        "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 3\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Low medicine",
+        "explanation": "You have no medicine left in storage.\n\nBuy more medicine from traders.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Need colonist beds",
+        "explanation": "You have more colonists than you have colonist beds. Someone will lack a place to sleep.\n\nEither make more beds, or change a prisoner bed to a colonist bed.\n\nIf you have no resources, sleeping spots are free and can be placed instantly.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Colonist left unburied",
+        "explanation": "A colonist is left unburied.\n\nThis may negatively affect your colonists' mood.",
+        "priority": "High",
+        "targets": [
+          43621,
+          43779,
+          43867,
+          43875
+        ],
+        "cells": []
+      },
+      {
+        "label": "Hunter lacks suitable weapon",
+        "explanation": "A colonist is assigned to work as a hunter but does not have a ranged weapon appropriate for hunting.\n\nThey will not hunt until they are carrying an appropriate weapon.\n\nThe following colonists are assigned as hunters and need suitable ranged weapons:\n  - Karlsen\n  - Christy\n  - Roseman",
+        "priority": "High",
+        "targets": [
+          44493,
+          44500,
+          44503
+        ],
+        "cells": []
+      },
+      {
+        "label": "Need meal source",
+        "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+        "priority": "Medium",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Need recreation variety",
+        "explanation": "There are only 2 different recreation types available in Colony, but at the current expectations level (very low), colonists need 3 different kinds of recreation to remain satisfied. Provide recreation variety supplying a new, different kind of recreation.\n\nAvailable recreation types:\n  - Solitary relaxation\r\n  - Social interaction\n\nMissing recreation types:\n  - Dexterity play\n  - Cerebral play\n  - Television watching\n  - Telescope study\n  - Music\n  - Chemical consumption\n  - Food consumption\n  - Reading\n\nNote: You can check the recreation type of any item in its stats page, accessible with the 'i' button.",
+        "priority": "Medium",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Pen needed",
+        "explanation": "Some of your tame animals are roamers. If not kept in a pen or roped to a caravan hitching spot, they will wander away.\r\n\r\nCreate an animal pen by building a pen marker inside a fenced, barricaded, or walled area. Select the pen marker to see which animals it accepts and how many its pen can support.\n\nYour animal handlers will bring animals to their assigned pen automatically.\n\nA pen needs a door or gate to admit animals.",
+        "priority": "Medium",
+        "targets": [
+          44659,
+          44660
+        ],
+        "cells": []
+      }
+    ],
+    "population": 3,
+    "map_id": 0,
+    "food": {
+      "food_days": 0.0,
+      "food_band": "CRITICAL",
+      "starving_colonists": 0,
+      "meal_stacks": 0,
+      "raw_food_stacks": 0,
+      "accessible_food_stacks": 0,
+      "food_alert": true,
+      "food_alerts": [
+        {
+          "label": "Low food",
+          "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 3\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+          "priority": "High",
+          "targets": [],
+          "cells": []
+        },
+        {
+          "label": "Need meal source",
+          "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+          "priority": "Medium",
+          "targets": [],
+          "cells": []
+        }
+      ],
+      "hunger_levels": [
+        0.307999,
+        0.254398167,
+        0.307999
+      ],
+      "hunger_min": 0.254398167,
+      "hunger_exposed": true,
+      "game_tick": 237503
+    },
+    "food_capable": [
+      {
+        "id": 44493,
+        "works": [
+          "Cooking",
+          "Hunting",
+          "Growing"
+        ],
+        "priorities": {
+          "Cooking": null,
+          "Hunting": 3,
+          "Growing": null
+        },
+        "hunger": 0.307999,
+        "job": null
+      },
+      {
+        "id": 44500,
+        "works": [
+          "Cooking",
+          "Hunting",
+          "Growing"
+        ],
+        "priorities": {
+          "Cooking": 3,
+          "Hunting": 3,
+          "Growing": 3
+        },
+        "hunger": 0.254398167,
+        "job": null
+      },
+      {
+        "id": 44503,
+        "works": [
+          "Cooking",
+          "Hunting",
+          "Growing"
+        ],
+        "priorities": {
+          "Cooking": null,
+          "Hunting": 3,
+          "Growing": 3
+        },
+        "hunger": 0.307999,
+        "job": null
+      }
+    ],
+    "program_state": "Playing",
+    "heartbeat_healthy": true
+  },
+  "food_setup": {},
+  "effect_verification": {},
+  "reset": {
+    "ok": true,
+    "baseline": "rimplayer_survival_pack_baseline",
+    "reload_tick": 240807,
+    "hostile_after": 0,
+    "hostile_presence_after": false,
+    "combat_phase_after": "NO_THREAT",
+    "population_after": 3,
+    "drafted_after": [],
+    "paused_after": false,
+    "windows_after": [
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      },
+      {
+        "window_type": "EditWindow_Log",
+        "force_pause": false
+      },
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      }
+    ],
+    "blocking_dialog": false,
+    "baseline_tick": 237503,
+    "baseline_colonist_ids": [
+      44493,
+      44500,
+      44503
+    ]
+  },
+  "failures": [
+    {
+      "category": "BLOCKED_API_CAPABILITY",
+      "message": "food-deplete missing"
+    }
+  ],
+  "ctrl001": [],
+  "catalogue": {
+    "FOOD_NOT_DETECTED": "no pressure within detection bound",
+    "FOOD_NO_RESPONSE": "no cook/grow/hunt priority within response bound",
+    "FOOD_NO_EFFECT": "no food_days/meal/hunger/job effect within 90s/15000",
+    "FOOD_PRODUCTION_CAPABILITY_UNAVAILABLE": "bill_add CAPABILITY_MISSING",
+    "SCENARIO_RESET_FAILED": "baseline reload failed \u2014 stop suite"
+  },
+  "wall_time_s": 26.737,
+  "savedata": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+  "bot_disposable": true,
+  "run_id": "dab1be9e-420c-4b15-987b-af9430516b1f",
+  "timeline_id": "7a413761-811e-4e22-bc25-591cc197611a",
+  "prepare": {
+    "ok": true,
+    "suite": "run_prepare",
+    "mode": "attached",
+    "tile_id": null,
+    "population": 3,
+    "game_tick": 236736
+  },
+  "pre_baseline": {
+    "game_tick": 237503,
+    "population": 3,
+    "hostile_presence": false,
+    "hostile_count": 0,
+    "combat_phase": "NO_THREAT",
+    "under_attack": false,
+    "colonist_ids": [
+      44493,
+      44500,
+      44503
+    ],
+    "drafted_ids": [],
+    "alerts": [
+      {
+        "label": "Need defenses",
+        "explanation": "You've been here some time and have probably been seen. Pirate raids will start soon.\n\nYou should prepare defenses, like sandbags or traps.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Low food",
+        "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 3\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Low medicine",
+        "explanation": "You have no medicine left in storage.\n\nBuy more medicine from traders.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Need colonist beds",
+        "explanation": "You have more colonists than you have colonist beds. Someone will lack a place to sleep.\n\nEither make more beds, or change a prisoner bed to a colonist bed.\n\nIf you have no resources, sleeping spots are free and can be placed instantly.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Colonist left unburied",
+        "explanation": "A colonist is left unburied.\n\nThis may negatively affect your colonists' mood.",
+        "priority": "High",
+        "targets": [
+          43621,
+          43779,
+          43867,
+          43875
+        ],
+        "cells": []
+      },
+      {
+        "label": "Hunter lacks suitable weapon",
+        "explanation": "A colonist is assigned to work as a hunter but does not have a ranged weapon appropriate for hunting.\n\nThey will not hunt until they are carrying an appropriate weapon.\n\nThe following colonists are assigned as hunters and need suitable ranged weapons:\n  - Karlsen\n  - Christy\n  - Roseman",
+        "priority": "High",
+        "targets": [
+          44493,
+          44500,
+          44503
+        ],
+        "cells": []
+      },
+      {
+        "label": "Need meal source",
+        "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+        "priority": "Medium",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Need recreation variety",
+        "explanation": "There are only 2 different recreation types available in Colony, but at the current expectations level (very low), colonists need 3 different kinds of recreation to remain satisfied. Provide recreation variety supplying a new, different kind of recreation.\n\nAvailable recreation types:\n  - Solitary relaxation\r\n  - Social interaction\n\nMissing recreation types:\n  - Dexterity play\n  - Cerebral play\n  - Television watching\n  - Telescope study\n  - Music\n  - Chemical consumption\n  - Food consumption\n  - Reading\n\nNote: You can check the recreation type of any item in its stats page, accessible with the 'i' button.",
+        "priority": "Medium",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Pen needed",
+        "explanation": "Some of your tame animals are roamers. If not kept in a pen or roped to a caravan hitching spot, they will wander away.\r\n\r\nCreate an animal pen by building a pen marker inside a fenced, barricaded, or walled area. Select the pen marker to see which animals it accepts and how many its pen can support.\n\nYour animal handlers will bring animals to their assigned pen automatically.\n\nA pen needs a door or gate to admit animals.",
+        "priority": "Medium",
+        "targets": [
+          44659,
+          44660
+        ],
+        "cells": []
+      }
+    ],
+    "paused": false,
+    "map_id": 0
+  },
+  "food_capability": {
+    "ok": false,
+    "http_status": 200,
+    "route": "/api/extensions/rimplayer-test/health",
+    "error_message": null,
+    "body": {
+      "extension": "rimplayer-test",
+      "status": "ok",
+      "capability": "clear-raid,injure,fire,extinguish-fire,list-fires",
+      "capabilities": [
+        "clear-raid",
+        "injure",
+        "fire",
+        "extinguish-fire",
+        "list-fires"
+      ]
+    },
+    "has_food_deplete": false
+  },
+  "reason": "BLOCKED_API_CAPABILITY",
+  "suite_continue": true,
+  "phase_timeline": [
+    {
+      "from": "STARTING",
+      "to": "STARTING",
+      "game_tick": 0,
+      "wall_s": 0.0,
+      "note": "prepare_colony"
+    },
+    {
+      "from": "STARTING",
+      "to": "BASELINE",
+      "game_tick": 237503,
+      "wall_s": 8.778,
+      "note": ""
+    },
+    {
+      "from": "BASELINE",
+      "to": "TRIGGERING",
+      "game_tick": 237503,
+      "wall_s": 2.953,
+      "note": ""
+    },
+    {
+      "from": "TRIGGERING",
+      "to": "RESETTING",
+      "game_tick": 240060,
+      "wall_s": 0.025,
+      "note": ""
+    },
+    {
+      "from": "RESETTING",
+      "to": "COMPLETE",
+      "game_tick": 240807,
+      "wall_s": 14.684,
+      "note": ""
+    }
+  ],
+  "no_progress_events": 0,
+  "pause_events": []
+}

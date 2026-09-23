@@ -1,0 +1,25 @@
+[
+  {
+    "kind": "wave1_draft",
+    "tick": 796859,
+    "wave": 1,
+    "key": "draft:961:on:w1",
+    "reason": "enemies"
+  },
+  {
+    "kind": "stand_down",
+    "tick": 797315,
+    "wave": 1,
+    "key": "standdown:961:NEEDS_TREATMENT:1328",
+    "source": "reflexes",
+    "reason": "enemies",
+    "phase": "RALLY"
+  },
+  {
+    "kind": "wave2_redraft",
+    "tick": 810320,
+    "wave": 2,
+    "key": "draft:55013:on:w2",
+    "reason": "enemies"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "observed_badge": "GAME_PAUSED_AI_REVIEW",
+  "heartbeat_age": 0.227928,
+  "samples": [
+    {
+      "badge": "GAME_PAUSED_AI_REVIEW",
+      "heartbeat_age_seconds": 0.227928,
+      "paused": null,
+      "grand_phase": null
+    }
+  ]
+}

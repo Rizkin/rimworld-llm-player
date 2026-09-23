@@ -1,0 +1,103 @@
+{
+  "ok": true,
+  "before": {
+    "patient_id": 340,
+    "found": true,
+    "bleeding": true,
+    "bleed_rate": 0.743127222,
+    "downed": false,
+    "drafted": false,
+    "is_tended": false,
+    "tendable_now": true,
+    "hediffs": [
+      {
+        "def_name": "Crack",
+        "bleeding": false,
+        "bleed_rate": 0.0,
+        "is_tended": false,
+        "tendable_now": true,
+        "age_ticks": 2818
+      },
+      {
+        "def_name": "Cut",
+        "bleeding": true,
+        "bleed_rate": 0.366763622,
+        "is_tended": false,
+        "tendable_now": true,
+        "age_ticks": 2818
+      },
+      {
+        "def_name": "Cut",
+        "bleeding": true,
+        "bleed_rate": 0.3763636,
+        "is_tended": false,
+        "tendable_now": true,
+        "age_ticks": 2818
+      },
+      {
+        "def_name": "BloodLoss",
+        "bleeding": false,
+        "bleed_rate": 0.0,
+        "is_tended": false,
+        "tendable_now": false,
+        "age_ticks": 2763
+      }
+    ],
+    "urgent_medical_alert": true,
+    "game_tick": 6327
+  },
+  "after": {
+    "patient_id": 340,
+    "found": true,
+    "bleeding": true,
+    "bleed_rate": 0.36196363,
+    "downed": false,
+    "drafted": false,
+    "is_tended": true,
+    "tendable_now": true,
+    "hediffs": [
+      {
+        "def_name": "Crack",
+        "bleeding": false,
+        "bleed_rate": 0.0,
+        "is_tended": false,
+        "tendable_now": true,
+        "age_ticks": 6973
+      },
+      {
+        "def_name": "Cut",
+        "bleeding": false,
+        "bleed_rate": 0.0,
+        "is_tended": true,
+        "tendable_now": false,
+        "age_ticks": 6973
+      },
+      {
+        "def_name": "Cut",
+        "bleeding": true,
+        "bleed_rate": 0.36196363,
+        "is_tended": false,
+        "tendable_now": true,
+        "age_ticks": 6973
+      },
+      {
+        "def_name": "BloodLoss",
+        "bleeding": false,
+        "bleed_rate": 0.0,
+        "is_tended": false,
+        "tendable_now": false,
+        "age_ticks": 6918
+      }
+    ],
+    "urgent_medical_alert": true,
+    "game_tick": 10398
+  },
+  "effect": {
+    "ok": true,
+    "reasons": [
+      "bleed_rate_reduced",
+      "hediff_tended"
+    ]
+  },
+  "accepted_action_alone_not_pass": true
+}

@@ -1,0 +1,917 @@
+{
+  "bottlenecks": [
+    {
+      "affected_systems": [
+        "food",
+        "production"
+      ],
+      "category": "resource",
+      "evidence": [
+        "food_band=STABLE",
+        "food_days=5.999999999999997",
+        "alert_pressure=True"
+      ],
+      "item_id": "bn.bn.food.buffer",
+      "kind": "BOTTLENECK",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "HIGH",
+      "source_refs": [
+        "bn.food.buffer",
+        "bn.food.buffer"
+      ],
+      "title": "Food buffer thin"
+    },
+    {
+      "affected_systems": [
+        "construction"
+      ],
+      "category": "construction",
+      "evidence": [
+        "NO_POWER_FOR_FREEZER"
+      ],
+      "item_id": "bn.impossible.proj.storage.freezer",
+      "kind": "BOTTLENECK",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "HIGH",
+      "source_refs": [
+        "proj.storage.freezer"
+      ],
+      "title": "Impossible project: Cold storage / freezer"
+    },
+    {
+      "affected_systems": [
+        "construction"
+      ],
+      "category": "construction",
+      "evidence": [
+        "RESEARCH_PREREQ_FABRICATION"
+      ],
+      "item_id": "bn.impossible.proj.production.fabrication",
+      "kind": "BOTTLENECK",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "HIGH",
+      "source_refs": [
+        "proj.production.fabrication"
+      ],
+      "title": "Impossible project: Fabrication bench"
+    }
+  ],
+  "degraded_domains": [],
+  "hard_constraints": [
+    {
+      "affected_systems": [
+        "dlc"
+      ],
+      "category": "dlc",
+      "evidence": [
+        "availability=NOT_EXPOSED",
+        "posture=DEFER"
+      ],
+      "item_id": "hc.dlc.ideology_not_exposed",
+      "kind": "HARD_CONSTRAINT",
+      "observation_tick": 233000,
+      "provenance": "NOT_EXPOSED",
+      "severity": "LOW",
+      "source_refs": [],
+      "title": "ideology detail NOT_EXPOSED \u2014 defer progression"
+    },
+    {
+      "affected_systems": [
+        "dlc"
+      ],
+      "category": "dlc",
+      "evidence": [
+        "availability=NOT_EXPOSED",
+        "posture=DEFER"
+      ],
+      "item_id": "hc.dlc.royalty_not_exposed",
+      "kind": "HARD_CONSTRAINT",
+      "observation_tick": 233000,
+      "provenance": "NOT_EXPOSED",
+      "severity": "LOW",
+      "source_refs": [],
+      "title": "royalty detail NOT_EXPOSED \u2014 defer progression"
+    },
+    {
+      "affected_systems": [
+        "dlc"
+      ],
+      "category": "dlc",
+      "evidence": [
+        "availability=NOT_EXPOSED",
+        "posture=DEFER"
+      ],
+      "item_id": "hc.dlc.biotech_not_exposed",
+      "kind": "HARD_CONSTRAINT",
+      "observation_tick": 233000,
+      "provenance": "NOT_EXPOSED",
+      "severity": "LOW",
+      "source_refs": [],
+      "title": "biotech detail NOT_EXPOSED \u2014 defer progression"
+    },
+    {
+      "affected_systems": [
+        "dlc"
+      ],
+      "category": "dlc",
+      "evidence": [
+        "availability=NOT_EXPOSED",
+        "posture=DEFER"
+      ],
+      "item_id": "hc.dlc.anomaly_not_exposed",
+      "kind": "HARD_CONSTRAINT",
+      "observation_tick": 233000,
+      "provenance": "NOT_EXPOSED",
+      "severity": "LOW",
+      "source_refs": [],
+      "title": "anomaly detail NOT_EXPOSED \u2014 defer progression"
+    }
+  ],
+  "notes": [
+    "Evidence-backed synthesis only; UNKNOWN/NOT_EXPOSED domains stay degraded.",
+    "No ActionIntent / RIMAPI writes from intelligence."
+  ],
+  "observation_tick": 233000,
+  "opportunities": [
+    {
+      "affected_systems": [
+        "recruitment"
+      ],
+      "category": "recruitment",
+      "evidence": [
+        "SPF_MELEE"
+      ],
+      "item_id": "opp.recruit.melee",
+      "kind": "OPPORTUNITY",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "MEDIUM",
+      "source_refs": [
+        "melee",
+        "P1"
+      ],
+      "title": "Recruitment need: melee (P1)"
+    },
+    {
+      "affected_systems": [
+        "recruitment"
+      ],
+      "category": "recruitment",
+      "evidence": [
+        "SPF_RANGED"
+      ],
+      "item_id": "opp.recruit.ranged",
+      "kind": "OPPORTUNITY",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "MEDIUM",
+      "source_refs": [
+        "ranged",
+        "P1"
+      ],
+      "title": "Recruitment need: ranged (P1)"
+    },
+    {
+      "affected_systems": [
+        "recruitment"
+      ],
+      "category": "recruitment",
+      "evidence": [
+        "WEAK_BACKUP_GROWER"
+      ],
+      "item_id": "opp.recruit.grower",
+      "kind": "OPPORTUNITY",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "MEDIUM",
+      "source_refs": [
+        "grower",
+        "P2"
+      ],
+      "title": "Recruitment need: grower (P2)"
+    },
+    {
+      "affected_systems": [
+        "recruitment"
+      ],
+      "category": "recruitment",
+      "evidence": [
+        "WEAK_BACKUP_SOCIAL_WARDEN"
+      ],
+      "item_id": "opp.recruit.social_warden",
+      "kind": "OPPORTUNITY",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "MEDIUM",
+      "source_refs": [
+        "social_warden",
+        "P2"
+      ],
+      "title": "Recruitment need: social_warden (P2)"
+    },
+    {
+      "affected_systems": [
+        "map"
+      ],
+      "category": "map",
+      "evidence": [
+        "base_000"
+      ],
+      "item_id": "opp.map_expand",
+      "kind": "OPPORTUNITY",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "MEDIUM",
+      "source_refs": [
+        "base_000"
+      ],
+      "title": "Expand using named base candidates"
+    },
+    {
+      "affected_systems": [
+        "quests"
+      ],
+      "category": "quests",
+      "evidence": [
+        "NO_ACTIVE_QUESTS_OR_UNOBSERVED"
+      ],
+      "item_id": "opp.quest_posture",
+      "kind": "OPPORTUNITY",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "LOW",
+      "source_refs": [],
+      "title": "Grand quest posture: NO_ACTIVE_QUESTS_OR_UNOBSERVED"
+    }
+  ],
+  "questions": [
+    {
+      "evidence_gap": "RoleCoverage.UNKNOWN for psycaster (NOT_EXPOSED or missing DLC fields).",
+      "provenance": "DERIVED",
+      "question": "Is psycaster exposed for this colony?",
+      "question_id": "q.dlc_role.psycaster",
+      "rag_topics": [
+        "royalty"
+      ],
+      "related_item_ids": []
+    },
+    {
+      "evidence_gap": "RoleCoverage.UNKNOWN for moral_guide (NOT_EXPOSED or missing DLC fields).",
+      "provenance": "DERIVED",
+      "question": "Is moral_guide exposed for this colony?",
+      "question_id": "q.dlc_role.moral_guide",
+      "rag_topics": [
+        "ideology",
+        "royalty",
+        "biotech"
+      ],
+      "related_item_ids": []
+    },
+    {
+      "evidence_gap": "RoleCoverage.UNKNOWN for leader (NOT_EXPOSED or missing DLC fields).",
+      "provenance": "DERIVED",
+      "question": "Is leader exposed for this colony?",
+      "question_id": "q.dlc_role.leader",
+      "rag_topics": [
+        "ideology",
+        "royalty",
+        "biotech"
+      ],
+      "related_item_ids": []
+    },
+    {
+      "evidence_gap": "RoleCoverage.UNKNOWN for ideology_specialist (NOT_EXPOSED or missing DLC fields).",
+      "provenance": "DERIVED",
+      "question": "Is ideology_specialist exposed for this colony?",
+      "question_id": "q.dlc_role.ideology_specialist",
+      "rag_topics": [
+        "ideology",
+        "royalty",
+        "biotech"
+      ],
+      "related_item_ids": []
+    },
+    {
+      "evidence_gap": "RoleCoverage.UNKNOWN for mechanitor (NOT_EXPOSED or missing DLC fields).",
+      "provenance": "DERIVED",
+      "question": "Is mechanitor exposed for this colony?",
+      "question_id": "q.dlc_role.mechanitor",
+      "rag_topics": [
+        "ideology",
+        "royalty",
+        "biotech"
+      ],
+      "related_item_ids": []
+    },
+    {
+      "evidence_gap": "ResourceDossier.ore_status=NEEDS_PROBE; no invented DefNames.",
+      "provenance": "DERIVED",
+      "question": "What mineable ores are present on this map?",
+      "question_id": "q.ore_probe",
+      "rag_topics": [
+        "mining",
+        "steel",
+        "components"
+      ],
+      "related_item_ids": []
+    },
+    {
+      "evidence_gap": "raid_path_claim=NOT_CLAIMED by design; use topology candidates only.",
+      "provenance": "DERIVED",
+      "question": "What defensive approaches are preferred without claiming raid paths?",
+      "question_id": "q.raid_path",
+      "rag_topics": [
+        "defense",
+        "chokepoint",
+        "perimeter"
+      ],
+      "related_item_ids": []
+    },
+    {
+      "evidence_gap": "WORLD_DIPLOMACY=NEEDS_PROBE",
+      "provenance": "DERIVED",
+      "question": "Resolve world data gap: WORLD_DIPLOMACY=NEEDS_PROBE",
+      "question_id": "q.gap.WORLD_DIPLOMACY=NEEDS_PROBE",
+      "rag_topics": [
+        "world",
+        "factions"
+      ],
+      "related_item_ids": []
+    },
+    {
+      "evidence_gap": "ROADS_RIVERS=NOT_EXPOSED",
+      "provenance": "DERIVED",
+      "question": "Resolve world data gap: ROADS_RIVERS=NOT_EXPOSED",
+      "question_id": "q.gap.ROADS_RIVERS=NOT_EXPOSED",
+      "rag_topics": [
+        "world",
+        "factions"
+      ],
+      "related_item_ids": []
+    },
+    {
+      "evidence_gap": "SCENARIO=NEEDS_PROBE",
+      "provenance": "DERIVED",
+      "question": "Resolve world data gap: SCENARIO=NEEDS_PROBE",
+      "question_id": "q.gap.SCENARIO=NEEDS_PROBE",
+      "rag_topics": [
+        "world",
+        "factions"
+      ],
+      "related_item_ids": []
+    },
+    {
+      "evidence_gap": "ideology availability NOT_EXPOSED \u2014 never invent memes/titles/genes.",
+      "provenance": "DERIVED",
+      "question": "What ideology surfaces are read-only exposed?",
+      "question_id": "q.dlc.ideology",
+      "rag_topics": [
+        "ideology"
+      ],
+      "related_item_ids": []
+    },
+    {
+      "evidence_gap": "royalty availability NOT_EXPOSED \u2014 never invent memes/titles/genes.",
+      "provenance": "DERIVED",
+      "question": "What royalty surfaces are read-only exposed?",
+      "question_id": "q.dlc.royalty",
+      "rag_topics": [
+        "royalty"
+      ],
+      "related_item_ids": []
+    },
+    {
+      "evidence_gap": "biotech availability NOT_EXPOSED \u2014 never invent memes/titles/genes.",
+      "provenance": "DERIVED",
+      "question": "What biotech surfaces are read-only exposed?",
+      "question_id": "q.dlc.biotech",
+      "rag_topics": [
+        "biotech"
+      ],
+      "related_item_ids": []
+    },
+    {
+      "evidence_gap": "anomaly availability NOT_EXPOSED \u2014 never invent memes/titles/genes.",
+      "provenance": "DERIVED",
+      "question": "What anomaly surfaces are read-only exposed?",
+      "question_id": "q.dlc.anomaly",
+      "rag_topics": [
+        "anomaly"
+      ],
+      "related_item_ids": []
+    }
+  ],
+  "single_point_failures": [
+    {
+      "affected_systems": [
+        "human_capital",
+        "ranged"
+      ],
+      "category": "capability",
+      "evidence": [
+        "role=ranged",
+        "coverage=SINGLE_POINT_FAILURE"
+      ],
+      "item_id": "spf.ranged",
+      "kind": "SINGLE_POINT_FAILURE",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "HIGH",
+      "source_refs": [
+        "ranged"
+      ],
+      "title": "Single-point failure: ranged"
+    },
+    {
+      "affected_systems": [
+        "human_capital",
+        "melee"
+      ],
+      "category": "capability",
+      "evidence": [
+        "role=melee",
+        "coverage=SINGLE_POINT_FAILURE"
+      ],
+      "item_id": "spf.melee",
+      "kind": "SINGLE_POINT_FAILURE",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "HIGH",
+      "source_refs": [
+        "melee"
+      ],
+      "title": "Single-point failure: melee"
+    }
+  ],
+  "strategic_dependencies": [
+    {
+      "affected_systems": [
+        "resource"
+      ],
+      "category": "resource",
+      "evidence": [
+        "food_band=STABLE",
+        "food_days=5.999999999999997",
+        "alert_pressure=True"
+      ],
+      "item_id": "dep.bn.food.buffer",
+      "kind": "STRATEGIC_DEPENDENCY",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "HIGH",
+      "source_refs": [
+        "bn.food.buffer"
+      ],
+      "title": "Depends on resolving: Food buffer thin"
+    }
+  ],
+  "strengths": [
+    {
+      "affected_systems": [
+        "food"
+      ],
+      "category": "food",
+      "evidence": [
+        "food_band=STABLE",
+        "food_days=5.999999999999997",
+        "reserve_band=ABUNDANT"
+      ],
+      "item_id": "str.food_ok",
+      "kind": "STRENGTH",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "LOW",
+      "source_refs": [],
+      "title": "Food reserve adequate"
+    },
+    {
+      "affected_systems": [
+        "capability"
+      ],
+      "category": "capability",
+      "evidence": [
+        "adequate_or_strong=10"
+      ],
+      "item_id": "str.roles_coverage",
+      "kind": "STRENGTH",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "LOW",
+      "source_refs": [],
+      "title": "Multiple roles adequately covered"
+    },
+    {
+      "affected_systems": [
+        "map"
+      ],
+      "category": "map",
+      "evidence": [
+        "candidate_id=base_000",
+        "candidates=1"
+      ],
+      "item_id": "str.map_candidate",
+      "kind": "STRENGTH",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "LOW",
+      "source_refs": [
+        "base_000"
+      ],
+      "title": "Base site candidate available"
+    },
+    {
+      "affected_systems": [
+        "resources"
+      ],
+      "category": "resources",
+      "evidence": [
+        "band=ADEQUATE"
+      ],
+      "item_id": "str.res.silver",
+      "kind": "STRENGTH",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "LOW",
+      "source_refs": [
+        "silver"
+      ],
+      "title": "Resource adequate: silver"
+    },
+    {
+      "affected_systems": [
+        "resources"
+      ],
+      "category": "resources",
+      "evidence": [
+        "band=ADEQUATE"
+      ],
+      "item_id": "str.res.steel",
+      "kind": "STRENGTH",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "LOW",
+      "source_refs": [
+        "steel"
+      ],
+      "title": "Resource adequate: steel"
+    },
+    {
+      "affected_systems": [
+        "resources"
+      ],
+      "category": "resources",
+      "evidence": [
+        "band=ABUNDANT"
+      ],
+      "item_id": "str.res.stone",
+      "kind": "STRENGTH",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "LOW",
+      "source_refs": [
+        "stone"
+      ],
+      "title": "Resource abundant: stone"
+    },
+    {
+      "affected_systems": [
+        "resources"
+      ],
+      "category": "resources",
+      "evidence": [
+        "band=ADEQUATE"
+      ],
+      "item_id": "str.res.wood",
+      "kind": "STRENGTH",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "LOW",
+      "source_refs": [
+        "wood"
+      ],
+      "title": "Resource adequate: wood"
+    }
+  ],
+  "threats": [
+    {
+      "affected_systems": [
+        "defense"
+      ],
+      "category": "defense",
+      "evidence": [
+        "hostile_count=1"
+      ],
+      "item_id": "threat.hostiles_present",
+      "kind": "THREAT",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "HIGH",
+      "source_refs": [],
+      "title": "Hostiles observed on map"
+    },
+    {
+      "affected_systems": [
+        "fire"
+      ],
+      "category": "fire",
+      "evidence": [
+        "fire_emergency=True"
+      ],
+      "item_id": "threat.fire",
+      "kind": "THREAT",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "CRITICAL",
+      "source_refs": [],
+      "title": "Fire emergency observed"
+    },
+    {
+      "affected_systems": [
+        "wildlife"
+      ],
+      "category": "wildlife",
+      "evidence": [
+        "predator_risk=PRESENT",
+        "count=0"
+      ],
+      "item_id": "threat.predators",
+      "kind": "THREAT",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "MEDIUM",
+      "source_refs": [],
+      "title": "Predator risk PRESENT"
+    },
+    {
+      "affected_systems": [
+        "wildlife"
+      ],
+      "category": "wildlife",
+      "evidence": [
+        "dangerous_hunt_ids=[37734]"
+      ],
+      "item_id": "threat.dangerous_hunt",
+      "kind": "THREAT",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "HIGH",
+      "source_refs": [],
+      "title": "Dangerous hunt-class wildlife present"
+    },
+    {
+      "affected_systems": [
+        "factions"
+      ],
+      "category": "factions",
+      "evidence": [
+        "posture=HOSTILE"
+      ],
+      "item_id": "threat.faction.TribeRoughNeanderthal",
+      "kind": "THREAT",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "HIGH",
+      "source_refs": [],
+      "title": "Hostile faction: People of Kisthuuman"
+    },
+    {
+      "affected_systems": [
+        "factions"
+      ],
+      "category": "factions",
+      "evidence": [
+        "posture=HOSTILE"
+      ],
+      "item_id": "threat.faction.PirateYttakin",
+      "kind": "THREAT",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "HIGH",
+      "source_refs": [],
+      "title": "Hostile faction: Kuhawytt"
+    },
+    {
+      "affected_systems": [
+        "factions"
+      ],
+      "category": "factions",
+      "evidence": [
+        "posture=HOSTILE"
+      ],
+      "item_id": "threat.faction.TribeSavageImpid",
+      "kind": "THREAT",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "HIGH",
+      "source_refs": [],
+      "title": "Hostile faction: Vzkachess"
+    },
+    {
+      "affected_systems": [
+        "factions"
+      ],
+      "category": "factions",
+      "evidence": [
+        "posture=HOSTILE"
+      ],
+      "item_id": "threat.faction.OutlanderRoughPig",
+      "kind": "THREAT",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "HIGH",
+      "source_refs": [],
+      "title": "Hostile faction: Poikpoink Pact"
+    },
+    {
+      "affected_systems": [
+        "factions"
+      ],
+      "category": "factions",
+      "evidence": [
+        "posture=HOSTILE"
+      ],
+      "item_id": "threat.faction.PirateWaster",
+      "kind": "THREAT",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "HIGH",
+      "source_refs": [],
+      "title": "Hostile faction: Garbage Trash"
+    },
+    {
+      "affected_systems": [
+        "factions"
+      ],
+      "category": "factions",
+      "evidence": [
+        "posture=HOSTILE"
+      ],
+      "item_id": "threat.faction.AncientsHostile",
+      "kind": "THREAT",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "HIGH",
+      "source_refs": [],
+      "title": "Hostile faction: Ancients"
+    },
+    {
+      "affected_systems": [
+        "factions"
+      ],
+      "category": "factions",
+      "evidence": [
+        "posture=HOSTILE"
+      ],
+      "item_id": "threat.faction.Mechanoid",
+      "kind": "THREAT",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "HIGH",
+      "source_refs": [],
+      "title": "Hostile faction: Armzen Mechhive"
+    },
+    {
+      "affected_systems": [
+        "factions"
+      ],
+      "category": "factions",
+      "evidence": [
+        "posture=HOSTILE"
+      ],
+      "item_id": "threat.faction.Insect",
+      "kind": "THREAT",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "HIGH",
+      "source_refs": [],
+      "title": "Hostile faction: Sorne Geneline"
+    },
+    {
+      "affected_systems": [
+        "factions"
+      ],
+      "category": "factions",
+      "evidence": [
+        "posture=HOSTILE"
+      ],
+      "item_id": "threat.faction.HoraxCult",
+      "kind": "THREAT",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "HIGH",
+      "source_refs": [],
+      "title": "Hostile faction: The Servants of Horax"
+    },
+    {
+      "affected_systems": [
+        "factions"
+      ],
+      "category": "factions",
+      "evidence": [
+        "posture=HOSTILE"
+      ],
+      "item_id": "threat.faction.Entities",
+      "kind": "THREAT",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "HIGH",
+      "source_refs": [],
+      "title": "Hostile faction: Dark entities"
+    }
+  ],
+  "weaknesses": [
+    {
+      "affected_systems": [
+        "capability"
+      ],
+      "category": "capability",
+      "evidence": [
+        "role=ranged"
+      ],
+      "item_id": "weak.spf.ranged",
+      "kind": "WEAKNESS",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "HIGH",
+      "source_refs": [
+        "ranged"
+      ],
+      "title": "Fragile coverage for ranged"
+    },
+    {
+      "affected_systems": [
+        "capability"
+      ],
+      "category": "capability",
+      "evidence": [
+        "role=melee"
+      ],
+      "item_id": "weak.spf.melee",
+      "kind": "WEAKNESS",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "HIGH",
+      "source_refs": [
+        "melee"
+      ],
+      "title": "Fragile coverage for melee"
+    },
+    {
+      "affected_systems": [
+        "resources"
+      ],
+      "category": "resources",
+      "evidence": [
+        "band=SCARCE"
+      ],
+      "item_id": "weak.res.components",
+      "kind": "WEAKNESS",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "HIGH",
+      "source_refs": [
+        "components"
+      ],
+      "title": "Resource scarce: components"
+    },
+    {
+      "affected_systems": [
+        "resources"
+      ],
+      "category": "resources",
+      "evidence": [
+        "band=SCARCE"
+      ],
+      "item_id": "weak.res.food",
+      "kind": "WEAKNESS",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "HIGH",
+      "source_refs": [
+        "food"
+      ],
+      "title": "Resource scarce: food"
+    },
+    {
+      "affected_systems": [
+        "resources"
+      ],
+      "category": "resources",
+      "evidence": [
+        "band=SCARCE"
+      ],
+      "item_id": "weak.res.medicine",
+      "kind": "WEAKNESS",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "HIGH",
+      "source_refs": [
+        "medicine"
+      ],
+      "title": "Resource scarce: medicine"
+    }
+  ]
+}

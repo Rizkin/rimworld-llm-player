@@ -1,0 +1,14 @@
+id: recruitment_later
+title: Wardening after the camp is stable
+category: recruitment
+game_version: "1.5"
+confidence: 0.6
+conditions:
+  day_min: 2
+principles:
+  - Warden work is Social. It feeds, chats, and recruits. It is not a day-0 job.
+  - A pawn incapable of Violent cannot warden.
+tradeoffs:
+  - Recruiting adds a mouth before the food buffer can absorb one.
+sources:
+  - rimworld_wiki_work

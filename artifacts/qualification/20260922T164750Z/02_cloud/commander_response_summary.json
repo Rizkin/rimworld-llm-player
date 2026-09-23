@@ -1,0 +1,21 @@
+{
+  "requested_model": "~deepseek/deepseek-flash-latest",
+  "resolved_model": "deepseek/deepseek-v4.1-flash",
+  "provider": "Makora",
+  "http_status": 200,
+  "latency_ms": 7540.2,
+  "ttft_ms": 7495.3,
+  "input_tokens": 1644,
+  "output_tokens": 1717,
+  "cached_tokens": 0,
+  "cost_usd": 0.0025536,
+  "schema_valid": true,
+  "conversion_valid": true,
+  "failure_class": null,
+  "provider_success": true,
+  "degraded": false,
+  "fallback": null,
+  "objective_count": 5,
+  "epoch_id": "epoch-1",
+  "status": "OK"
+}

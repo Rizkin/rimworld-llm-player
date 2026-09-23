@@ -1,0 +1,30 @@
+{
+  "captured_at": "2026-09-20T14:45:50Z",
+  "command": "python -m rimplayer smoke lifecycle --cycles 1",
+  "configuration_accepted": true,
+  "save_file": "D:\\Rim_worldplayer\\runtime\\rimworld_data\\Saves\\rimplayer_A.rws",
+  "save_file_size": 11962094,
+  "save_file_hash": "005772fd06b3b7d85ff26ad6d334733581c1e0c46cc5471b9ef628f94767028c",
+  "before": {
+    "storyteller": "Randy",
+    "difficulty": "adventure story",
+    "world_seed": "backgammon",
+    "world_seed_source": "D:\\Rim_worldplayer\\runtime\\rimworld_data\\Saves\\rimplayer_A.rws",
+    "tile": "99924",
+    "difficulty_source": "D:\\Rim_worldplayer\\runtime\\rimworld_data\\Saves\\rimplayer_A.rws",
+    "observation_pid": 16424,
+    "checkpoint_tick": 27921
+  },
+  "after": {
+    "storyteller": "Randy",
+    "difficulty": "adventure story",
+    "world_seed": "backgammon",
+    "world_seed_source": "D:\\Rim_worldplayer\\runtime\\rimworld_data\\Saves\\rimplayer_A.rws",
+    "tile": "99924",
+    "difficulty_source": "D:\\Rim_worldplayer\\runtime\\rimworld_data\\Saves\\rimplayer_A.rws",
+    "observation_pid": 23508,
+    "observation_tick": 28088,
+    "continue_tick": 28130
+  },
+  "note": "lubricants is the Phoebe backup/autosave seed. It is not this colony. XML seed/difficulty are read only from the loaded checkpoint file."
+}

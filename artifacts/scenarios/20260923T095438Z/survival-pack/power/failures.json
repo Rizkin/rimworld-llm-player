@@ -1,0 +1,6 @@
+[
+  {
+    "category": "POWER_SETUP_FAILED",
+    "message": "Endpoint not found: POST /api/extensions/rimplayer-test/create-power-fixture"
+  }
+]

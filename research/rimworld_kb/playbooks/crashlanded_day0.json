@@ -1,0 +1,90 @@
+{
+  "id": "PLAYBOOK-CRASH_DAY0-0001",
+  "name": "Crashlanded Day 0",
+  "trigger_conditions": [
+    "New Crashlanded map; colonists just landed"
+  ],
+  "severity_levels": [
+    {
+      "level": "CRITICAL",
+      "meaning": "No shelter/food plan yet"
+    }
+  ],
+  "immediate_objectives": [
+    "Pause and survey fertile soil, cover, threats",
+    "Allow nearby supplies; equip weapons by competence",
+    "Choose compact base site"
+  ],
+  "priority_order": [
+    "Survive night",
+    "Centralize loot",
+    "Draft only if immediate threat"
+  ],
+  "valid_responses": [
+    "Build roofed room + beds",
+    "Indoor stockpile",
+    "Set manual work priorities"
+  ],
+  "conditional_branches": [
+    {
+      "if": "Existing ruins nearby and intact",
+      "then": "Claim/repair ruins instead of full new build",
+      "else": "Construct new wood shelter near soil"
+    },
+    {
+      "if": "Extreme temperature biome",
+      "then": "Prioritize sealed room and heat/cool source sooner",
+      "else": "Shelter then rice growing zones"
+    }
+  ],
+  "do_not_do": [
+    "Send all pawns exploring before beds exist",
+    "Leave meals unroofed in heat"
+  ],
+  "failure_signals": [
+    "Outdoor sleep; hypothermia/heatstroke; spoiling starter food"
+  ],
+  "exit_conditions": [
+    "Roofed beds for all; primary stockpile created"
+  ],
+  "followup_actions": [
+    "Plant starter crops; plan power path"
+  ],
+  "grand_implications": [
+    "Bias toward survivalist doctrine until food buffer exists"
+  ],
+  "commander_implications": [
+    "Delay vanity builds"
+  ],
+  "needle_implications": [
+    "Hauling + construction focus"
+  ],
+  "reflex_implications": [
+    "Draft if manhunter/raid appears during setup"
+  ],
+  "layer": [
+    "COMMANDER",
+    "NEEDLE",
+    "REFLEX"
+  ],
+  "ai_importance": "CRITICAL",
+  "versions": [
+    "1.5"
+  ],
+  "dlc_required": [],
+  "source_ids": [
+    "SRC-000009",
+    "SRC-000120",
+    "SRC-000179",
+    "SRC-000178"
+  ],
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/Basics",
+    "https://www.rimworldwiki.com/wiki/Quickstart_guide",
+    "https://www.pcgamer.com/rimworld-guide/",
+    "https://www.bigbossbattle.com/first-days-rimworld/"
+  ],
+  "confidence": 0.84,
+  "threshold_source_supported": false,
+  "evidence_type": "COMMON_STRATEGY"
+}

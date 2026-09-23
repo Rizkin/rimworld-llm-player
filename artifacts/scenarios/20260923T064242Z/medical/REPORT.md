@@ -1,0 +1,21 @@
+# SCENARIO-03 - Deterministic medical emergency
+
+- runner_verdict: `PASS`
+- functional_verdict: `PASS`
+- reason: `medical_detected_response_treatment_verified`
+- detect_ticks: `1449`
+- response_ticks: `3028`
+- treatment_ticks: `7099`
+- doctor_id: `343`
+- bleeding_before: `True rate=0.743127222`
+- bleeding_after: `True rate=0.36196363 tended=True`
+- harness_treated: `false`
+- reset_ok: `True`
+- runner_RESET_FAIL: `False`
+- suite_continue: `True`
+- no_progress_events: `0`
+- CTRL-001 count: `0`
+- wall_time_s: `231.947`
+- Gate 9B touched: `false`
+- Normal profile touched: `false`
+- artifact: `artifacts\scenarios\20260923T064242Z\medical`

@@ -1,0 +1,63 @@
+{
+  "ok": false,
+  "before": {
+    "food_days": 1.0833333333333333,
+    "food_band": "LOW",
+    "starving_colonists": 0,
+    "meal_stacks": 0,
+    "raw_food_stacks": 0,
+    "accessible_food_stacks": 0,
+    "food_alert": false,
+    "food_alerts": [],
+    "hunger_levels": [
+      0.317999929,
+      0.317999929,
+      0.317999929
+    ],
+    "hunger_min": 0.317999929,
+    "hunger_exposed": true,
+    "game_tick": 4494
+  },
+  "after": {
+    "food_days": 1.0833333333333333,
+    "food_band": "LOW",
+    "starving_colonists": 0,
+    "meal_stacks": 0,
+    "raw_food_stacks": 0,
+    "accessible_food_stacks": 0,
+    "food_alert": false,
+    "food_alerts": [],
+    "hunger_levels": [
+      0.205999762,
+      0.205999762,
+      0.205999762
+    ],
+    "hunger_min": 0.205999762,
+    "hunger_exposed": true,
+    "game_tick": 9854
+  },
+  "effect": {
+    "ok": false,
+    "reasons": [],
+    "NOT_EXPOSED": [
+      "current_job"
+    ],
+    "job_labels_seen": [],
+    "productive": {
+      "ok": false,
+      "reasons": []
+    },
+    "note": "need food_days/meals/hunger/job observation \u2014 ActionResult alone is not PASS"
+  },
+  "classification": {
+    "classification": "FOOD_NO_EFFECT",
+    "functional": "FOOD_NO_EFFECT",
+    "priority_actions": 34,
+    "productive": {
+      "ok": false,
+      "reasons": []
+    },
+    "note": "no food_days/meal/hunger/job/harvest/hunt progress"
+  },
+  "accepted_action_result_alone_not_pass": true
+}

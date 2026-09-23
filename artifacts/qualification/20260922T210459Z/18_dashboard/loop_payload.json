@@ -1,0 +1,127 @@
+{
+  "run_id": "9756c992-0eaf-4c5c-b02a-c076c0ec8c1b",
+  "timeline_id": "ba0a9c36-b5ad-458b-93ea-3d1c8002979c",
+  "elapsed_s": 411.1857907772064,
+  "start_day": 5,
+  "max_days": 1,
+  "day": 6,
+  "population": 3,
+  "food_days": 1.0833333333333333,
+  "alerts": {
+    "1 colonists idle": {
+      "kind": "IDLE",
+      "opened": 2,
+      "active_ticks": 13262
+    },
+    "3 colonists idle": {
+      "kind": "IDLE",
+      "opened": 1,
+      "active_ticks": 20552
+    },
+    "Hunter lacks suitable weapon": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 38589
+    },
+    "Low food": {
+      "kind": "FOOD_LOW",
+      "opened": 1,
+      "active_ticks": 38589
+    },
+    "Low medicine": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 38589
+    },
+    "Need defenses": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 38589
+    },
+    "Need meal source": {
+      "kind": "NO_FOOD_SOURCE",
+      "opened": 1,
+      "active_ticks": 38589
+    },
+    "Need recreation variety": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 38589
+    }
+  },
+  "blocking_dialogs": {
+    "blocks_planning": false,
+    "pause_owner": "NONE",
+    "status": "NONE",
+    "events": [],
+    "resolutions": [],
+    "names": []
+  },
+  "strategic_epochs": {
+    "epochs_started": 2,
+    "epochs_completed": 1,
+    "commander_calls": 2,
+    "commander_scheduled": 1,
+    "commander_event": 1,
+    "commander_failures": 0,
+    "pause_failures": 0,
+    "resume_failures": 0,
+    "duplicate_reviews": 0,
+    "real_needle_calls": 4,
+    "heuristic_fallback_calls": 0,
+    "needle_empty_calls": 1,
+    "needle_escalations": 0,
+    "policy_rejections": 0,
+    "reflex_overrides": 0,
+    "needle_runtime": "REAL_LOCAL_AI_16L",
+    "commander_status": "OK",
+    "missed_boundary_count": 0,
+    "requested_model": "~deepseek/deepseek-flash-latest",
+    "resolved_model": "deepseek/deepseek-v4.1-flash",
+    "commander_provider": "Makora",
+    "cloud_failure_class": null,
+    "schema_repair_attempted": 0,
+    "schema_repair_failed": 0,
+    "last_response_hash": "33a3b04f555eead3d9effacfd0bac59602b60772b3c9b29b9d5e55d12bc8267e",
+    "last_error_paths": [],
+    "last_commander_latency_ms": 10886.787900002673
+  },
+  "grand_strategy": {
+    "pause_calls": 2,
+    "resume_calls": 2,
+    "grand_calls": 3,
+    "grand_scheduled": 1,
+    "grand_event": 1,
+    "commander_calls": 2,
+    "commander_scheduled": 0,
+    "commander_event": 0,
+    "needle_briefs": 2,
+    "retries": 1,
+    "failures": 0,
+    "survival_overrides": 0,
+    "status_label": "ACTIVE",
+    "missed_boundary_count": 0
+  },
+  "needle_schedule": {
+    "scheduled_calls": 3,
+    "event_calls": 1,
+    "coalesced_events": 0,
+    "skipped_duplicates": 0,
+    "skipped_cooldown": 0,
+    "missed_boundary_count": 3
+  },
+  "pause_resume": {
+    "grand_pause": 2,
+    "grand_resume": 2,
+    "strategist_pause_failures": 0,
+    "strategist_resume_failures": 0
+  },
+  "start_tick": 319061,
+  "end_tick": 366521,
+  "epoch_length_days": 1.0,
+  "population_start": 3,
+  "food_start": 0.0,
+  "population_end": 3,
+  "food_end": 1.0833333333333333,
+  "final_status": "RECORDED"
+}

@@ -1,0 +1,135 @@
+{
+  "cycle_resolved": 0,
+  "cycle_status": "ESCALATED",
+  "window_type": "Dialog_NamePlayerFactionAndSettlement",
+  "dialog_source": "synthetic_bridge_e2e",
+  "before": {
+    "faction_name": "New Arrivals",
+    "settlement_name": "Colony",
+    "faction_raw": {
+      "load_id": 14,
+      "def_name": "PlayerColony",
+      "name": "New Arrivals",
+      "is_player": true,
+      "leader_title": "Divine Whiphand",
+      "leader_id": 0
+    },
+    "settlement_raw": [
+      {
+        "id": 66,
+        "name": "Colony",
+        "tile_id": 100781,
+        "faction": {
+          "load_id": 14,
+          "def_name": "PlayerColony",
+          "name": "New Arrivals",
+          "is_player": true,
+          "leader_title": "Divine Whiphand",
+          "leader_id": 0
+        }
+      }
+    ]
+  },
+  "after": {
+    "faction_name": "New Arrivals",
+    "settlement_name": "Colony",
+    "faction_raw": {
+      "load_id": 14,
+      "def_name": "PlayerColony",
+      "name": "New Arrivals",
+      "is_player": true,
+      "leader_title": "Divine Whiphand",
+      "leader_id": 0
+    },
+    "settlement_raw": [
+      {
+        "id": 66,
+        "name": "Colony",
+        "tile_id": 100781,
+        "faction": {
+          "load_id": 14,
+          "def_name": "PlayerColony",
+          "name": "New Arrivals",
+          "is_player": true,
+          "leader_title": "Divine Whiphand",
+          "leader_id": 0
+        }
+      }
+    ]
+  },
+  "windows_absent": true,
+  "assigned_names": [
+    "Faction-001",
+    "Colony-001"
+  ],
+  "summary": {
+    "blocks_planning": true,
+    "pause_owner": "BLOCKING_DIALOG",
+    "status": "ESCALATED",
+    "events": [
+      {
+        "event_id": "08796552-478d-4818-b302-4f938c9ea798",
+        "run_id": "3cc44ca9-3b23-4a83-85cb-4fd084a501db",
+        "timeline_id": "2734b475-dafe-4820-a92b-1c136e8f1c97",
+        "game_tick": 35,
+        "day": 0,
+        "fingerprint": "999df7778f5b1689a8500bb9",
+        "category": "NAMING",
+        "severity": "MEDIUM",
+        "title": "Name faction and settlement",
+        "body_hash": "00e59ee7c71d480ee2be554dd9cd1de3c191dc61f59cca4e30266c4b2b34b4bb",
+        "body_summary": "Name your faction and settlement",
+        "status": "ESCALATED",
+        "action": "escalate",
+        "window_type": "Dialog_NamePlayerFactionAndSettlement",
+        "first_seen_tick": 35,
+        "attempt_count": 1,
+        "escalated": 1,
+        "created_at": "2026-09-22T17:40:28.153098+00:00"
+      }
+    ],
+    "resolutions": [
+      {
+        "resolution_id": "c8145a79-32ce-4beb-ad75-34cfe8669a4b",
+        "event_id": "08796552-478d-4818-b302-4f938c9ea798",
+        "run_id": "3cc44ca9-3b23-4a83-85cb-4fd084a501db",
+        "timeline_id": "2734b475-dafe-4820-a92b-1c136e8f1c97",
+        "game_tick": 35,
+        "day": 0,
+        "fingerprint": "999df7778f5b1689a8500bb9",
+        "category": "NAMING",
+        "title": "Name faction and settlement",
+        "body_hash": "00e59ee7c71d480ee2be554dd9cd1de3c191dc61f59cca4e30266c4b2b34b4bb",
+        "body_summary": "Name your faction and settlement",
+        "status": "ESCALATED",
+        "action": "escalate",
+        "success": 0,
+        "error": "bridge unavailable",
+        "resolved_at": "2026-09-22T17:40:28.893409+00:00",
+        "escalated": 1,
+        "assigned_name": null,
+        "created_at": "2026-09-22T17:40:28.893409+00:00"
+      }
+    ],
+    "names": [
+      {
+        "name_id": "04dcd8f4-b2f0-408a-960b-f4311ab92312",
+        "run_id": "3cc44ca9-3b23-4a83-85cb-4fd084a501db",
+        "timeline_id": "2734b475-dafe-4820-a92b-1c136e8f1c97",
+        "kind": "faction",
+        "assigned_name": "Faction-001",
+        "fingerprint": "999df7778f5b1689a8500bb9:faction",
+        "created_at": "2026-09-22T17:40:28.156519+00:00"
+      },
+      {
+        "name_id": "416e174e-f931-419d-8814-f2d559ef7174",
+        "run_id": "3cc44ca9-3b23-4a83-85cb-4fd084a501db",
+        "timeline_id": "2734b475-dafe-4820-a92b-1c136e8f1c97",
+        "kind": "colony",
+        "assigned_name": "Colony-001",
+        "fingerprint": "999df7778f5b1689a8500bb9:colony",
+        "created_at": "2026-09-22T17:40:28.157060+00:00"
+      }
+    ]
+  }
+}

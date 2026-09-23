@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "write_timeout_reconcile_ok": true,
+  "no_blind_retry_ok": true,
+  "offline_idempotency_ok": true,
+  "offline_draft_reconciled": "SUCCESS",
+  "offline_draft_again": "ALREADY_SATISFIED",
+  "offline_stockpile_first": "ACCEPTED_PENDING",
+  "offline_stockpile_second": "ALREADY_SATISFIED",
+  "posts_draft": 1,
+  "posts_stockpile": 1
+}

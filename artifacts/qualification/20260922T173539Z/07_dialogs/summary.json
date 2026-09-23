@@ -1,0 +1,88 @@
+{
+  "ok": false,
+  "savedata": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+  "run_id": "18f7b96e-959d-4b0a-a6a3-c5f442b6061a",
+  "timeline_id": "ab42d695-4ad1-4b0a-9b5d-900bd122e09a",
+  "bridge_health": {
+    "ok": true,
+    "route": "/api/extensions/rimplayer-bridge/health",
+    "http_status": 200,
+    "category": "TRANSPORT_SUCCESS",
+    "error_message": null,
+    "body": {
+      "extension": "rimplayer-bridge",
+      "status": "ok"
+    }
+  },
+  "offline": {
+    "unknown_fail_closed_ok": true,
+    "pause_ownership_ok": true,
+    "multi_window_ok": true,
+    "retry_same_name_ok": true,
+    "no_llm_naming": true,
+    "ok": true,
+    "assigned_names": [
+      "Colony-001"
+    ],
+    "resolved_externally": true
+  },
+  "naming_e2e": {
+    "ok": false,
+    "window_types_seen": [],
+    "start": {
+      "ok": true,
+      "reason": null,
+      "path": [
+        "attach_or_cold_start",
+        "load_rimplayer_A",
+        "start_game",
+        "main_menu",
+        "playing"
+      ],
+      "tile_id": "100781"
+    },
+    "reason": "naming_dialog_not_observed",
+    "status": "NOT_TESTABLE"
+  },
+  "start": {
+    "ok": true,
+    "path": [
+      "attach_or_cold_start",
+      "load_rimplayer_A",
+      "start_game",
+      "main_menu",
+      "playing"
+    ],
+    "world_seed": "backgammon",
+    "tile_id": "100781",
+    "start_posted": "ACCEPTED_PENDING",
+    "wait": {
+      "ok": true,
+      "seen": [
+        "mapinitializing",
+        "playing"
+      ],
+      "naming_seen": [],
+      "handler_log": [],
+      "tile": "100781"
+    },
+    "naming_seen": []
+  },
+  "planner_writes": [],
+  "action_sources": [
+    "dialogs",
+    "saves"
+  ],
+  "pids": [
+    29968
+  ],
+  "duplicate_rimworld": false,
+  "user_profile_path_used": false,
+  "failure_class": "NAMING_NOT_OBSERVED",
+  "artifact_dir": "artifacts\\qualification\\20260922T173539Z\\07_dialogs",
+  "allowed_action_sources": [
+    "dialogs",
+    "lifecycle",
+    "saves"
+  ]
+}

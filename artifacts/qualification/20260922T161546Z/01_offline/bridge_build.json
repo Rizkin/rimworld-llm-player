@@ -1,0 +1,14 @@
+{
+  "command": [
+    "dotnet",
+    "build",
+    "D:\\Rim_worldplayer\\mods\\RimPlayerBridge\\Source\\RimPlayerBridge.csproj",
+    "-c",
+    "Release"
+  ],
+  "cwd": "D:\\Rim_worldplayer\\mods\\RimPlayerBridge\\Source",
+  "exit_code": 0,
+  "log": "artifacts/qualification/20260922T161546Z/01_offline/bridge_build.log",
+  "ok": true,
+  "status": "OFFLINE_PASS"
+}

@@ -1,0 +1,45 @@
+{
+  "cold_ms": {
+    "context_pack_ms": 2.4970000376924872,
+    "hybrid_ms": 5.675100022926927,
+    "lexical_ms": 4.153500078245997,
+    "semantic_ms": 1.0991999879479408
+  },
+  "embedding_note": "fake_deterministic_hash (not production-justifying)",
+  "limits": {
+    "hybrid_p95_ms_max": 200.0,
+    "needle_p95_ms_max": 200.0
+  },
+  "warm": {
+    "context_pack_ms": {
+      "mean_ms": 2.2680360032245517,
+      "median_ms": 2.1967999637126923,
+      "n": 25.0,
+      "p95_ms": 2.7826599311083546
+    },
+    "hybrid_ms": {
+      "mean_ms": 4.7391319973394275,
+      "median_ms": 4.6122000785544515,
+      "n": 25.0,
+      "p95_ms": 5.517200008034706
+    },
+    "lexical_ms": {
+      "mean_ms": 2.103751990944147,
+      "median_ms": 2.4770000018179417,
+      "n": 25.0,
+      "p95_ms": 4.002059972845017
+    },
+    "needle_hybrid_ms": {
+      "mean_ms": 2.68961600959301,
+      "median_ms": 2.673999988473952,
+      "n": 25.0,
+      "p95_ms": 3.2148600323125716
+    },
+    "semantic_ms": {
+      "mean_ms": 1.1110760038718581,
+      "median_ms": 1.0528999846428633,
+      "n": 25.0,
+      "p95_ms": 1.5822999412193883
+    }
+  }
+}

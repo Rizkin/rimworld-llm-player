@@ -1,0 +1,70 @@
+{
+  "id": "PLAYBOOK-INFECTION-0001",
+  "name": "Infection",
+  "trigger_conditions": [
+    "Infected injury; immunity race failing"
+  ],
+  "severity_levels": [
+    {
+      "level": "HIGH"
+    },
+    {
+      "level": "CRITICAL",
+      "if": "Immunity behind severity"
+    }
+  ],
+  "immediate_objectives": [
+    "Bed rest",
+    "Best available tend quality",
+    "Clean environment"
+  ],
+  "priority_order": [
+    "Maximize tend quality",
+    "Support immunity"
+  ],
+  "valid_responses": [
+    "Industrial/glitter medicine on lethal infections",
+    "Amputate if limb infection otherwise fatal and surgery viable"
+  ],
+  "conditional_branches": [
+    {
+      "if": "Doctor skill LOW",
+      "then": "Wait for best doctor; avoid botched surgery unless last resort",
+      "else": "Consider surgical options"
+    }
+  ],
+  "do_not_do": [
+    "Ignore infection until coma"
+  ],
+  "failure_signals": [
+    "Pawn death; outbreak of multiple infections post-raid"
+  ],
+  "exit_conditions": [
+    "Infection cleared or safely amputated"
+  ],
+  "followup_actions": [
+    "Improve hospital cleanliness"
+  ],
+  "grand_implications": [],
+  "commander_implications": [],
+  "needle_implications": [],
+  "reflex_implications": [],
+  "layer": [
+    "NEEDLE",
+    "REFLEX"
+  ],
+  "ai_importance": "HIGH",
+  "versions": [
+    "1.5"
+  ],
+  "dlc_required": [],
+  "source_ids": [
+    "SRC-000009"
+  ],
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/Basics"
+  ],
+  "confidence": 0.7,
+  "threshold_source_supported": false,
+  "evidence_type": "COMMON_STRATEGY"
+}

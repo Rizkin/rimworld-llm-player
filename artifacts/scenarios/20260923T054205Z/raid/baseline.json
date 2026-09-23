@@ -1,0 +1,30 @@
+{
+  "save_name": "rimplayer_scenario_raid_baseline",
+  "game_tick": 836,
+  "colonist_ids": [
+    313,
+    316,
+    327
+  ],
+  "drafted_ids": [],
+  "alerts": [
+    {
+      "label": "Need colonist beds",
+      "explanation": "You have more colonists than you have colonist beds. Someone will lack a place to sleep.\n\nEither make more beds, or change a prisoner bed to a colonist bed.\n\nIf you have no resources, sleeping spots are free and can be placed instantly.",
+      "priority": "High",
+      "targets": [],
+      "cells": []
+    },
+    {
+      "label": "Hunter lacks suitable weapon",
+      "explanation": "A colonist is assigned to work as a hunter but does not have a ranged weapon appropriate for hunting.\n\nThey will not hunt until they are carrying an appropriate weapon.\n\nThe following colonists are assigned as hunters and need suitable ranged weapons:\n  - Samantha",
+      "priority": "High",
+      "targets": [
+        316
+      ],
+      "cells": []
+    }
+  ],
+  "combat_phase": "NO_THREAT",
+  "population": 3
+}

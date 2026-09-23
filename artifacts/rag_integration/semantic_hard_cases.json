@@ -1,0 +1,587 @@
+{
+  "case_count": 25,
+  "cases": [
+    {
+      "case_id": "FOOD-04",
+      "category": "FOOD",
+      "description": "No meat animals nearby; need alternative protein strategy.",
+      "gold_mode": "topic_proxy"
+    },
+    {
+      "case_id": "MEDICAL-04",
+      "category": "MEDICAL",
+      "description": "Soft wording: several colonists are down and the doctor is exhausted.",
+      "gold_mode": "topic_proxy"
+    },
+    {
+      "case_id": "COMBAT-04",
+      "category": "COMBAT",
+      "description": "Paraphrase: keep shooters mobile while enemies chase around the perimeter.",
+      "gold_mode": "topic_proxy"
+    },
+    {
+      "case_id": "POST_COMBAT-04",
+      "category": "POST_COMBAT",
+      "description": "Walls breached and doors destroyed after fight.",
+      "gold_mode": "topic_proxy"
+    },
+    {
+      "case_id": "FIRE-04",
+      "category": "FIRE",
+      "description": "Indirect: thick smoke choking indoor rooms after blaze.",
+      "gold_mode": "topic_proxy"
+    },
+    {
+      "case_id": "TEMPERATURE-04",
+      "category": "TEMPERATURE",
+      "description": "Rooms swing wildly between day heat and night cold.",
+      "gold_mode": "topic_proxy"
+    },
+    {
+      "case_id": "POWER-04",
+      "category": "POWER",
+      "description": "Paraphrase: temporary fuel-burning generators while solar is down.",
+      "gold_mode": "topic_proxy"
+    },
+    {
+      "case_id": "MOOD-04",
+      "category": "MOOD",
+      "description": "Soft: people feel cooped up after long indoor stretch.",
+      "gold_mode": "topic_proxy"
+    },
+    {
+      "case_id": "RESEARCH-04",
+      "category": "RESEARCH",
+      "description": "Paraphrase: project stalled because nobody is assigned to study.",
+      "gold_mode": "topic_proxy"
+    },
+    {
+      "case_id": "WEALTH-04",
+      "category": "WEALTH",
+      "description": "Soft wording: keep high-value items less conspicuous to storyteller pressure.",
+      "gold_mode": "topic_proxy"
+    },
+    {
+      "case_id": "CONSTRUCTION-04",
+      "category": "CONSTRUCTION",
+      "description": "Indirect: expand living space without trapping pathing.",
+      "gold_mode": "topic_proxy"
+    },
+    {
+      "case_id": "RECRUITMENT-04",
+      "category": "RECRUITMENT",
+      "description": "Paraphrase: improve relationship so recruitment chance rises.",
+      "gold_mode": "topic_proxy"
+    },
+    {
+      "case_id": "WINTER-04",
+      "category": "WINTER",
+      "description": "Soft: prepare colony before deep freeze sets in.",
+      "gold_mode": "topic_proxy"
+    },
+    {
+      "case_id": "CARAVAN-04",
+      "category": "CARAVAN",
+      "description": "Paraphrase: choose safer path avoiding hostile tile risks.",
+      "gold_mode": "topic_proxy"
+    },
+    {
+      "case_id": "BIOMES-04",
+      "category": "BIOMES",
+      "description": "Indirect: digging into mountain for temperature stability.",
+      "gold_mode": "topic_proxy"
+    },
+    {
+      "case_id": "ROYALTY-04",
+      "category": "ROYALTY",
+      "description": "Soft: balance honor gain versus raid escalation.",
+      "gold_mode": "topic_proxy"
+    },
+    {
+      "case_id": "IDEOLOGY-04",
+      "category": "IDEOLOGY",
+      "description": "Paraphrase: persuade visitor toward colony beliefs.",
+      "gold_mode": "topic_proxy"
+    },
+    {
+      "case_id": "BIOTECH-04",
+      "category": "BIOTECH",
+      "description": "Soft: toxic buildup from industry threatening health.",
+      "gold_mode": "topic_proxy"
+    },
+    {
+      "case_id": "ANOMALY-04",
+      "category": "ANOMALY",
+      "description": "Paraphrase: unnatural dread crushing colonist mental state.",
+      "gold_mode": "topic_proxy"
+    },
+    {
+      "case_id": "SEMANTIC_HARD-01",
+      "category": "SEMANTIC_HARD",
+      "description": "People will starve unless we turn ingredients into edible dishes soon.",
+      "gold_mode": "topic_proxy"
+    },
+    {
+      "case_id": "SEMANTIC_HARD-02",
+      "category": "SEMANTIC_HARD",
+      "description": "Hostile force approaching; arrange defensive firing lines.",
+      "gold_mode": "topic_proxy"
+    },
+    {
+      "case_id": "SEMANTIC_HARD-03",
+      "category": "SEMANTIC_HARD",
+      "description": "Electrical reserve drained; need generation before nightfall.",
+      "gold_mode": "topic_proxy"
+    },
+    {
+      "case_id": "SEMANTIC_HARD-04",
+      "category": "SEMANTIC_HARD",
+      "description": "Bleeding patient needs immediate clinical attention and clean bed.",
+      "gold_mode": "topic_proxy"
+    },
+    {
+      "case_id": "SEMANTIC_HARD-05",
+      "category": "SEMANTIC_HARD",
+      "description": "Bitter season ahead; stores and warmth must be ready.",
+      "gold_mode": "topic_proxy"
+    },
+    {
+      "case_id": "SEMANTIC_HARD-06",
+      "category": "SEMANTIC_HARD",
+      "description": "Colony spirit is collapsing; need leisure and comfort.",
+      "gold_mode": "topic_proxy"
+    }
+  ],
+  "gold_resolution_modes": {
+    "ANOMALY-04": "topic_proxy",
+    "BIOMES-04": "topic_proxy",
+    "BIOTECH-04": "topic_proxy",
+    "CARAVAN-04": "topic_proxy",
+    "COMBAT-04": "topic_proxy",
+    "CONSTRUCTION-04": "topic_proxy",
+    "FIRE-04": "topic_proxy",
+    "FOOD-04": "topic_proxy",
+    "IDEOLOGY-04": "topic_proxy",
+    "MEDICAL-04": "topic_proxy",
+    "MOOD-04": "topic_proxy",
+    "POST_COMBAT-04": "topic_proxy",
+    "POWER-04": "topic_proxy",
+    "RECRUITMENT-04": "topic_proxy",
+    "RESEARCH-04": "topic_proxy",
+    "ROYALTY-04": "topic_proxy",
+    "SEMANTIC_HARD-01": "topic_proxy",
+    "SEMANTIC_HARD-02": "topic_proxy",
+    "SEMANTIC_HARD-03": "topic_proxy",
+    "SEMANTIC_HARD-04": "topic_proxy",
+    "SEMANTIC_HARD-05": "topic_proxy",
+    "SEMANTIC_HARD-06": "topic_proxy",
+    "TEMPERATURE-04": "topic_proxy",
+    "WEALTH-04": "topic_proxy",
+    "WINTER-04": "topic_proxy"
+  },
+  "hybrid": {
+    "by_category": {
+      "ANOMALY": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 1.0,
+        "mean_mrr": 0.3333333333333333,
+        "mean_recall_at_k": 0.11764705882352941
+      },
+      "BIOMES": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 1.0,
+        "mean_mrr": 0.3333333333333333,
+        "mean_recall_at_k": 1.0
+      },
+      "BIOTECH": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 1.0,
+        "mean_mrr": 0.3333333333333333,
+        "mean_recall_at_k": 0.2727272727272727
+      },
+      "CARAVAN": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 0.0,
+        "mean_mrr": 1.0,
+        "mean_recall_at_k": 1.0
+      },
+      "COMBAT": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 0.0,
+        "mean_mrr": 1.0,
+        "mean_recall_at_k": 0.23809523809523808
+      },
+      "CONSTRUCTION": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 0.0,
+        "mean_mrr": 0.0,
+        "mean_recall_at_k": 0.0
+      },
+      "FIRE": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 1.0,
+        "mean_mrr": 0.0,
+        "mean_recall_at_k": 0.0
+      },
+      "FOOD": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 0.0,
+        "mean_mrr": 1.0,
+        "mean_recall_at_k": 0.23809523809523808
+      },
+      "IDEOLOGY": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 1.0,
+        "mean_mrr": 0.3333333333333333,
+        "mean_recall_at_k": 0.14285714285714285
+      },
+      "MEDICAL": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 1.0,
+        "mean_mrr": 0.3333333333333333,
+        "mean_recall_at_k": 0.5
+      },
+      "MOOD": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 0.0,
+        "mean_mrr": 1.0,
+        "mean_recall_at_k": 0.3333333333333333
+      },
+      "POST_COMBAT": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 0.0,
+        "mean_mrr": 0.0,
+        "mean_recall_at_k": 0.0
+      },
+      "POWER": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 1.0,
+        "mean_mrr": 0.3333333333333333,
+        "mean_recall_at_k": 0.375
+      },
+      "RECRUITMENT": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 1.0,
+        "mean_mrr": 0.3333333333333333,
+        "mean_recall_at_k": 0.6666666666666666
+      },
+      "RESEARCH": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 1.0,
+        "mean_mrr": 0.3333333333333333,
+        "mean_recall_at_k": 0.4
+      },
+      "ROYALTY": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 1.0,
+        "mean_mrr": 0.3333333333333333,
+        "mean_recall_at_k": 0.16666666666666666
+      },
+      "SEMANTIC_HARD": {
+        "count": 6.0,
+        "irrelevant_top1_rate": 0.6666666666666666,
+        "mean_mrr": 0.4222222222222222,
+        "mean_recall_at_k": 0.2113095238095238
+      },
+      "TEMPERATURE": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 1.0,
+        "mean_mrr": 0.3333333333333333,
+        "mean_recall_at_k": 0.5
+      },
+      "WEALTH": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 1.0,
+        "mean_mrr": 0.3333333333333333,
+        "mean_recall_at_k": 0.3333333333333333
+      },
+      "WINTER": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 1.0,
+        "mean_mrr": 0.3333333333333333,
+        "mean_recall_at_k": 1.0
+      }
+    },
+    "case_count": 25,
+    "irrelevant_top1_rate": 0.68,
+    "mean_duplicate_rate": 0.0,
+    "mean_mrr": 0.42133333333333334,
+    "mean_recall_at_k": 0.34209116373822257,
+    "mean_topic_hit": 0.35200000000000004,
+    "semantic_hard_count": 25,
+    "total_budget_violations": 0,
+    "total_wrong_dlc_leakage": 0.0,
+    "total_wrong_layer_leakage": 1.0,
+    "total_wrong_version_leakage": 0.0
+  },
+  "lexical": {
+    "by_category": {
+      "ANOMALY": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 0.0,
+        "mean_mrr": 1.0,
+        "mean_recall_at_k": 0.11764705882352941
+      },
+      "BIOMES": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 0.0,
+        "mean_mrr": 1.0,
+        "mean_recall_at_k": 1.0
+      },
+      "BIOTECH": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 0.0,
+        "mean_mrr": 1.0,
+        "mean_recall_at_k": 0.45454545454545453
+      },
+      "CARAVAN": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 0.0,
+        "mean_mrr": 1.0,
+        "mean_recall_at_k": 1.0
+      },
+      "COMBAT": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 0.0,
+        "mean_mrr": 1.0,
+        "mean_recall_at_k": 0.23809523809523808
+      },
+      "CONSTRUCTION": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 0.0,
+        "mean_mrr": 0.0,
+        "mean_recall_at_k": 0.0
+      },
+      "FIRE": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 0.0,
+        "mean_mrr": 0.0,
+        "mean_recall_at_k": 0.0
+      },
+      "FOOD": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 0.0,
+        "mean_mrr": 1.0,
+        "mean_recall_at_k": 0.23809523809523808
+      },
+      "IDEOLOGY": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 0.0,
+        "mean_mrr": 1.0,
+        "mean_recall_at_k": 0.23809523809523808
+      },
+      "MEDICAL": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 0.0,
+        "mean_mrr": 1.0,
+        "mean_recall_at_k": 0.5
+      },
+      "MOOD": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 0.0,
+        "mean_mrr": 1.0,
+        "mean_recall_at_k": 0.3333333333333333
+      },
+      "POST_COMBAT": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 0.0,
+        "mean_mrr": 0.0,
+        "mean_recall_at_k": 0.0
+      },
+      "POWER": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 0.0,
+        "mean_mrr": 1.0,
+        "mean_recall_at_k": 0.625
+      },
+      "RECRUITMENT": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 0.0,
+        "mean_mrr": 1.0,
+        "mean_recall_at_k": 1.0
+      },
+      "RESEARCH": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 0.0,
+        "mean_mrr": 1.0,
+        "mean_recall_at_k": 1.0
+      },
+      "ROYALTY": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 0.0,
+        "mean_mrr": 1.0,
+        "mean_recall_at_k": 0.2777777777777778
+      },
+      "SEMANTIC_HARD": {
+        "count": 6.0,
+        "irrelevant_top1_rate": 0.8333333333333334,
+        "mean_mrr": 0.38055555555555554,
+        "mean_recall_at_k": 0.2224206349206349
+      },
+      "TEMPERATURE": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 0.0,
+        "mean_mrr": 1.0,
+        "mean_recall_at_k": 1.0
+      },
+      "WEALTH": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 0.0,
+        "mean_mrr": 1.0,
+        "mean_recall_at_k": 0.8333333333333334
+      },
+      "WINTER": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 0.0,
+        "mean_mrr": 1.0,
+        "mean_recall_at_k": 1.0
+      }
+    },
+    "case_count": 25,
+    "irrelevant_top1_rate": 0.2,
+    "mean_duplicate_rate": 0.0,
+    "mean_mrr": 0.7313333333333334,
+    "mean_recall_at_k": 0.4476178592649181,
+    "mean_topic_hit": 0.59,
+    "semantic_hard_count": 25,
+    "total_budget_violations": 0,
+    "total_wrong_dlc_leakage": 0.0,
+    "total_wrong_layer_leakage": 1.9,
+    "total_wrong_version_leakage": 0.0
+  },
+  "semantic": {
+    "by_category": {
+      "ANOMALY": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 1.0,
+        "mean_mrr": 0.5,
+        "mean_recall_at_k": 0.058823529411764705
+      },
+      "BIOMES": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 1.0,
+        "mean_mrr": 0.0,
+        "mean_recall_at_k": 0.0
+      },
+      "BIOTECH": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 1.0,
+        "mean_mrr": 0.0,
+        "mean_recall_at_k": 0.0
+      },
+      "CARAVAN": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 1.0,
+        "mean_mrr": 0.0,
+        "mean_recall_at_k": 0.0
+      },
+      "COMBAT": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 1.0,
+        "mean_mrr": 0.25,
+        "mean_recall_at_k": 0.047619047619047616
+      },
+      "CONSTRUCTION": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 0.0,
+        "mean_mrr": 0.0,
+        "mean_recall_at_k": 0.0
+      },
+      "FIRE": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 1.0,
+        "mean_mrr": 0.0,
+        "mean_recall_at_k": 0.0
+      },
+      "FOOD": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 1.0,
+        "mean_mrr": 0.3333333333333333,
+        "mean_recall_at_k": 0.09523809523809523
+      },
+      "IDEOLOGY": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 1.0,
+        "mean_mrr": 0.0,
+        "mean_recall_at_k": 0.0
+      },
+      "MEDICAL": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 1.0,
+        "mean_mrr": 0.25,
+        "mean_recall_at_k": 0.5
+      },
+      "MOOD": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 1.0,
+        "mean_mrr": 0.5,
+        "mean_recall_at_k": 0.06666666666666667
+      },
+      "POST_COMBAT": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 0.0,
+        "mean_mrr": 0.0,
+        "mean_recall_at_k": 0.0
+      },
+      "POWER": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 1.0,
+        "mean_mrr": 0.0,
+        "mean_recall_at_k": 0.0
+      },
+      "RECRUITMENT": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 1.0,
+        "mean_mrr": 0.0,
+        "mean_recall_at_k": 0.0
+      },
+      "RESEARCH": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 1.0,
+        "mean_mrr": 0.0,
+        "mean_recall_at_k": 0.0
+      },
+      "ROYALTY": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 1.0,
+        "mean_mrr": 0.0,
+        "mean_recall_at_k": 0.0
+      },
+      "SEMANTIC_HARD": {
+        "count": 6.0,
+        "irrelevant_top1_rate": 1.0,
+        "mean_mrr": 0.09722222222222221,
+        "mean_recall_at_k": 0.019047619047619046
+      },
+      "TEMPERATURE": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 1.0,
+        "mean_mrr": 0.0,
+        "mean_recall_at_k": 0.0
+      },
+      "WEALTH": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 1.0,
+        "mean_mrr": 0.0,
+        "mean_recall_at_k": 0.0
+      },
+      "WINTER": {
+        "count": 1.0,
+        "irrelevant_top1_rate": 0.0,
+        "mean_mrr": 1.0,
+        "mean_recall_at_k": 1.0
+      }
+    },
+    "case_count": 25,
+    "irrelevant_top1_rate": 0.88,
+    "mean_duplicate_rate": 0.0,
+    "mean_mrr": 0.13666666666666666,
+    "mean_recall_at_k": 0.07530532212885153,
+    "mean_topic_hit": 0.05600000000000001,
+    "semantic_hard_count": 25,
+    "total_budget_violations": 0,
+    "total_wrong_dlc_leakage": 0.0,
+    "total_wrong_layer_leakage": 0.4,
+    "total_wrong_version_leakage": 0.0
+  }
+}

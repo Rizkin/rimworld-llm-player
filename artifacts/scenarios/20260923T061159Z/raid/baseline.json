@@ -1,0 +1,14 @@
+{
+  "save_name": "rimplayer_scenario_raid_baseline",
+  "game_tick": 555,
+  "colonist_ids": [
+    204,
+    207,
+    210
+  ],
+  "drafted_ids": [],
+  "alerts": [],
+  "combat_phase": "NO_THREAT",
+  "population": 3,
+  "map_id": 0
+}

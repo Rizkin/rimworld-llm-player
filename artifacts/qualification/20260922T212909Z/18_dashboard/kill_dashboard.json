@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "pids_before": [
+    728
+  ],
+  "pids_after": [
+    728
+  ],
+  "loop_still_running": true,
+  "heartbeat_before": {
+    "run_id": "24a1a124-8b15-4152-b2aa-0ce4f7a90d3f",
+    "state_hint": "LIVE",
+    "updated_at": "2026-09-22T21:37:10.511902+00:00"
+  },
+  "heartbeat_after": {
+    "run_id": "24a1a124-8b15-4152-b2aa-0ce4f7a90d3f",
+    "state_hint": "LIVE",
+    "updated_at": "2026-09-22T21:37:15.525342+00:00"
+  }
+}

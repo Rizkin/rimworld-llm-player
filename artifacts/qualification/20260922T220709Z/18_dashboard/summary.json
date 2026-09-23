@@ -1,0 +1,261 @@
+{
+  "ok": true,
+  "result_level": "E2E_PASS",
+  "savedata": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+  "ai_mode": "hybrid",
+  "run_id": "fe714509-a0b8-49d5-a698-2ca0df8081c7",
+  "timeline_id": "b83f907a-f076-46fe-a01e-77986fe70063",
+  "attach_mode": "attached",
+  "prepared": {
+    "ok": true,
+    "suite": "run_prepare",
+    "mode": "attached",
+    "tile_id": null,
+    "population": 3,
+    "game_tick": 258200
+  },
+  "bridge_health": {
+    "ok": true,
+    "route": "/api/extensions/rimplayer-bridge/health",
+    "http_status": 200,
+    "category": "TRANSPORT_SUCCESS",
+    "error_message": null,
+    "body": {
+      "extension": "rimplayer-bridge",
+      "status": "ok"
+    }
+  },
+  "checks": {
+    "dashboard_never_calls_rimapi": true,
+    "openapi_config_only": true,
+    "routes_ok": true,
+    "live_fields_change": true,
+    "initial_grand": true,
+    "cadence_e2e": true,
+    "kill_dashboard_only": true,
+    "restart_reconstructs": true,
+    "personality_e2e": true,
+    "heartbeat_paused_ai_review": true
+  },
+  "personality": {
+    "ok": true,
+    "request_id": "cfg-b3f7448b7141",
+    "applied": true,
+    "grand_review": true,
+    "new_doctrine_personality": "Survivalist",
+    "strategist_review": true,
+    "needle_rebrief": true,
+    "active_preset": "Survivalist",
+    "before_cycles": 2,
+    "before_epochs": 2,
+    "before_needle_events": 0,
+    "before_epochs_started": 2,
+    "before_commander_event": 1,
+    "put_status": "APPLIED",
+    "strategist_stats": {
+      "epochs_started": 2,
+      "epochs_completed": 1,
+      "commander_calls": 2,
+      "commander_scheduled": 1,
+      "commander_event": 1,
+      "commander_failures": 0,
+      "pause_failures": 0,
+      "resume_failures": 0,
+      "duplicate_reviews": 0,
+      "real_needle_calls": 4,
+      "heuristic_fallback_calls": 0,
+      "needle_empty_calls": 2,
+      "needle_escalations": 1,
+      "policy_rejections": 0,
+      "reflex_overrides": 0,
+      "needle_runtime": "REAL_LOCAL_AI_16L",
+      "commander_status": "OK",
+      "missed_boundary_count": 0,
+      "requested_model": "~deepseek/deepseek-flash-latest",
+      "resolved_model": "deepseek/deepseek-v4.1-flash",
+      "commander_provider": "Makora",
+      "cloud_failure_class": null,
+      "schema_repair_attempted": 0,
+      "schema_repair_failed": 0,
+      "last_response_hash": "860602c2901cc7502c83d5ebeb917408813fb81802feba2927aa19b91162ef87",
+      "last_error_paths": [],
+      "last_commander_latency_ms": 6620.9308000979945
+    },
+    "needle_event_calls": 2
+  },
+  "cadence": {
+    "ok": true,
+    "request_id": "cfg-0659bb0bc8a2",
+    "applied": true,
+    "next_due_updated": true,
+    "countdown_present": true,
+    "desired": {
+      "grand_strategy_days": 4.0,
+      "strategic_epoch_days": 1.0,
+      "needle_interval_hours": 6.0
+    },
+    "active": {
+      "grand_strategy_days": 4.0,
+      "strategic_epoch_days": 1.0,
+      "needle_interval_hours": 6.0
+    },
+    "before_due": {
+      "grand_next_due_tick": 520056,
+      "strategist_next_due_tick": 340056,
+      "needle_next_due_tick": 295056,
+      "grand_days": 4.0,
+      "strategist_days": 1.0,
+      "needle_hours": 6.0,
+      "needle_event_calls": 1,
+      "strategist_stats": {
+        "epochs_started": 1,
+        "epochs_completed": 0,
+        "commander_calls": 1,
+        "commander_scheduled": 1,
+        "commander_event": 0,
+        "commander_failures": 0,
+        "pause_failures": 0,
+        "resume_failures": 0,
+        "duplicate_reviews": 0,
+        "real_needle_calls": 1,
+        "heuristic_fallback_calls": 0,
+        "needle_empty_calls": 0,
+        "needle_escalations": 0,
+        "policy_rejections": 0,
+        "reflex_overrides": 0,
+        "needle_runtime": "REAL_LOCAL_AI_16L",
+        "commander_status": "OK",
+        "missed_boundary_count": 0,
+        "requested_model": "~deepseek/deepseek-flash-latest",
+        "resolved_model": "deepseek/deepseek-v4.1-flash",
+        "commander_provider": "Makora",
+        "cloud_failure_class": null,
+        "schema_repair_attempted": 0,
+        "schema_repair_failed": 0,
+        "last_response_hash": "f766cd665630a4f98242e29b964da5f2ff317063e602a9c0fa61c27598789381",
+        "last_error_paths": [],
+        "last_commander_latency_ms": 6986.363900010474
+      },
+      "grand_stats": {
+        "pause_calls": 1,
+        "resume_calls": 1,
+        "grand_calls": 2,
+        "grand_scheduled": 1,
+        "grand_event": 0,
+        "commander_calls": 1,
+        "commander_scheduled": 0,
+        "commander_event": 0,
+        "needle_briefs": 1,
+        "retries": 1,
+        "failures": 0,
+        "survival_overrides": 0,
+        "status_label": "GRAND_STRATEGY_DEGRADED",
+        "missed_boundary_count": 0
+      }
+    },
+    "after_due": {
+      "grand_next_due_tick": 535935,
+      "strategist_next_due_tick": 355935,
+      "needle_next_due_tick": 310935,
+      "grand_days": 4.0,
+      "strategist_days": 1.0,
+      "needle_hours": 6.0,
+      "needle_event_calls": 2,
+      "strategist_stats": {
+        "epochs_started": 2,
+        "epochs_completed": 1,
+        "commander_calls": 2,
+        "commander_scheduled": 1,
+        "commander_event": 1,
+        "commander_failures": 0,
+        "pause_failures": 0,
+        "resume_failures": 0,
+        "duplicate_reviews": 0,
+        "real_needle_calls": 2,
+        "heuristic_fallback_calls": 0,
+        "needle_empty_calls": 1,
+        "needle_escalations": 0,
+        "policy_rejections": 0,
+        "reflex_overrides": 0,
+        "needle_runtime": "REAL_LOCAL_AI_16L",
+        "commander_status": "OK",
+        "missed_boundary_count": 0,
+        "requested_model": "~deepseek/deepseek-flash-latest",
+        "resolved_model": "deepseek/deepseek-v4.1-flash",
+        "commander_provider": "Makora",
+        "cloud_failure_class": null,
+        "schema_repair_attempted": 0,
+        "schema_repair_failed": 0,
+        "last_response_hash": "860602c2901cc7502c83d5ebeb917408813fb81802feba2927aa19b91162ef87",
+        "last_error_paths": [],
+        "last_commander_latency_ms": 6620.9308000979945
+      },
+      "grand_stats": {
+        "pause_calls": 2,
+        "resume_calls": 2,
+        "grand_calls": 3,
+        "grand_scheduled": 1,
+        "grand_event": 1,
+        "commander_calls": 2,
+        "commander_scheduled": 0,
+        "commander_event": 0,
+        "needle_briefs": 2,
+        "retries": 1,
+        "failures": 0,
+        "survival_overrides": 0,
+        "status_label": "ACTIVE",
+        "missed_boundary_count": 0
+      }
+    }
+  },
+  "heartbeat": {
+    "ok": true,
+    "observed_badge": "GAME_PAUSED_AI_REVIEW",
+    "heartbeat_age": 1.800182,
+    "samples": [
+      {
+        "badge": "LIVE",
+        "heartbeat_age_seconds": 3.481562,
+        "paused": false,
+        "grand_phase": "DEGRADED"
+      },
+      {
+        "badge": "LIVE",
+        "heartbeat_age_seconds": 0.437626,
+        "paused": false,
+        "grand_phase": "DEGRADED"
+      },
+      {
+        "badge": "LIVE",
+        "heartbeat_age_seconds": 2.69749,
+        "paused": false,
+        "grand_phase": "DEGRADED"
+      },
+      {
+        "badge": "LIVE",
+        "heartbeat_age_seconds": 4.749875,
+        "paused": false,
+        "grand_phase": "DEGRADED"
+      },
+      {
+        "badge": "GAME_PAUSED_AI_REVIEW",
+        "heartbeat_age_seconds": 1.800182,
+        "paused": false,
+        "grand_phase": "DEGRADED"
+      }
+    ]
+  },
+  "failure_reasons": [],
+  "failure_class": null,
+  "god_mode": false,
+  "devquick": false,
+  "pids": [
+    728
+  ],
+  "artifact_dir": "artifacts\\qualification\\20260922T220709Z\\18_dashboard",
+  "loop": {
+    "elapsed_s": 592.1157627105713,
+    "day": 6,
+    "population": 3
+  }
+}

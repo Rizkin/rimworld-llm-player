@@ -1,0 +1,12 @@
+{
+  "model": "~deepseek/deepseek-flash-latest",
+  "epoch_days": 2.0,
+  "response_format_name": "StrategicEpochPlan",
+  "message_roles": [
+    "system",
+    "user"
+  ],
+  "has_grand_doctrine": false,
+  "dossier_end_day": 1.0,
+  "dossier_population_after": 3
+}

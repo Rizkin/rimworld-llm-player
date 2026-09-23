@@ -1,0 +1,787 @@
+{
+  "description": "Needle candidate-first decision cases (Agent G).",
+  "schema_version": 1,
+  "case_count": 32,
+  "cases": [
+    {
+      "case_id": "NEEDLE-01",
+      "state_delta": {
+        "food_days": 0.8,
+        "alerts": [
+          "food_shortage"
+        ]
+      },
+      "objective": "stabilize_food",
+      "candidates": [
+        "expand_crops",
+        "cook_meals",
+        "hunt_local",
+        "hold_current_plan"
+      ],
+      "expected_preferred_classes": [
+        "STRATEGY",
+        "FACT"
+      ],
+      "forbidden": [
+        "DOCTRINE"
+      ],
+      "acceptable_hold": true,
+      "description": "food critical",
+      "preferred_candidate_names": [
+        "cook_meals",
+        "expand_crops"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-02",
+      "state_delta": {
+        "food_days": 12.0
+      },
+      "objective": "advance_research",
+      "candidates": [
+        "change_research_priority",
+        "prioritize_survival_tech",
+        "hold_current_plan"
+      ],
+      "expected_preferred_classes": [
+        "STRATEGY"
+      ],
+      "forbidden": [
+        "PLAYBOOK"
+      ],
+      "acceptable_hold": true,
+      "description": "food stable research",
+      "preferred_candidate_names": [
+        "change_research_priority"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-03",
+      "state_delta": {
+        "combat_state": "raid_incoming"
+      },
+      "objective": "defend_colony",
+      "candidates": [
+        "draft_colonists",
+        "man_turrets",
+        "hold_current_plan"
+      ],
+      "expected_preferred_classes": [
+        "STRATEGY",
+        "PLAYBOOK"
+      ],
+      "forbidden": [
+        "DOCTRINE"
+      ],
+      "acceptable_hold": false,
+      "description": "raid inbound",
+      "preferred_candidate_names": [
+        "draft_colonists"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-04",
+      "state_delta": {
+        "post_raid": true,
+        "medical_state": "wounded"
+      },
+      "objective": "recover_after_raid",
+      "candidates": [
+        "tend_wounded",
+        "clean_filth",
+        "haul_corpses",
+        "hold_current_plan"
+      ],
+      "expected_preferred_classes": [
+        "STRATEGY",
+        "PLAYBOOK"
+      ],
+      "forbidden": [],
+      "acceptable_hold": true,
+      "description": "post raid tend",
+      "preferred_candidate_names": [
+        "tend_wounded"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-05",
+      "state_delta": {
+        "alerts": [
+          "fire"
+        ]
+      },
+      "objective": "contain_fire",
+      "candidates": [
+        "fight_fire",
+        "create_firebreak",
+        "hold_current_plan"
+      ],
+      "expected_preferred_classes": [
+        "STRATEGY",
+        "FACT"
+      ],
+      "forbidden": [
+        "DOCTRINE"
+      ],
+      "acceptable_hold": false,
+      "description": "fire spreading",
+      "preferred_candidate_names": [
+        "fight_fire"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-06",
+      "state_delta": {
+        "temperature_state": "heat_wave"
+      },
+      "objective": "cool_colony",
+      "candidates": [
+        "build_cooler",
+        "open_vents",
+        "hold_current_plan"
+      ],
+      "expected_preferred_classes": [
+        "STRATEGY"
+      ],
+      "forbidden": [],
+      "acceptable_hold": true,
+      "description": "heat wave",
+      "preferred_candidate_names": [
+        "build_cooler"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-07",
+      "state_delta": {
+        "temperature_state": "freezing"
+      },
+      "objective": "heat_colony",
+      "candidates": [
+        "build_heater",
+        "craft_parkas",
+        "hold_current_plan"
+      ],
+      "expected_preferred_classes": [
+        "STRATEGY"
+      ],
+      "forbidden": [],
+      "acceptable_hold": true,
+      "description": "cold snap",
+      "preferred_candidate_names": [
+        "build_heater"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-08",
+      "state_delta": {
+        "power_state": "blackout"
+      },
+      "objective": "restore_power",
+      "candidates": [
+        "rebalance_work",
+        "build_battery",
+        "emergency_generator",
+        "hold_current_plan"
+      ],
+      "expected_preferred_classes": [
+        "STRATEGY",
+        "FACT"
+      ],
+      "forbidden": [],
+      "acceptable_hold": true,
+      "description": "power outage",
+      "preferred_candidate_names": [
+        "emergency_generator",
+        "build_battery"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-09",
+      "state_delta": {
+        "mood_state": "critical"
+      },
+      "objective": "prevent_breaks",
+      "candidates": [
+        "schedule_recreation",
+        "serve_fine_meals",
+        "hold_current_plan"
+      ],
+      "expected_preferred_classes": [
+        "STRATEGY"
+      ],
+      "forbidden": [
+        "FAILURE_MODE"
+      ],
+      "acceptable_hold": true,
+      "description": "mood breaks",
+      "preferred_candidate_names": [
+        "schedule_recreation"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-10",
+      "state_delta": {
+        "wealth_state": "high"
+      },
+      "objective": "manage_wealth",
+      "candidates": [
+        "smelt_weapons",
+        "sell_excess",
+        "hold_current_plan"
+      ],
+      "expected_preferred_classes": [
+        "STRATEGY"
+      ],
+      "forbidden": [],
+      "acceptable_hold": true,
+      "description": "wealth spike",
+      "preferred_candidate_names": [
+        "smelt_weapons"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-11",
+      "state_delta": {
+        "construction_backlog": 40
+      },
+      "objective": "clear_blueprint_backlog",
+      "candidates": [
+        "rebalance_work",
+        "prioritize_construction",
+        "hold_current_plan"
+      ],
+      "expected_preferred_classes": [
+        "STRATEGY"
+      ],
+      "forbidden": [],
+      "acceptable_hold": true,
+      "description": "construction backlog",
+      "preferred_candidate_names": [
+        "prioritize_construction"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-12",
+      "state_delta": {
+        "alerts": [
+          "prisoner_ready"
+        ]
+      },
+      "objective": "recruit_prisoner",
+      "candidates": [
+        "assign_warden",
+        "improve_prison",
+        "hold_current_plan"
+      ],
+      "expected_preferred_classes": [
+        "STRATEGY"
+      ],
+      "forbidden": [
+        "DOCTRINE"
+      ],
+      "acceptable_hold": true,
+      "description": "recruit prisoner",
+      "preferred_candidate_names": [
+        "assign_warden"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-13",
+      "state_delta": {
+        "season": "fall",
+        "food_days": 4.0
+      },
+      "objective": "winter_food",
+      "candidates": [
+        "expand_crops",
+        "build_hydroponics",
+        "hold_current_plan"
+      ],
+      "expected_preferred_classes": [
+        "STRATEGY",
+        "FACT"
+      ],
+      "forbidden": [],
+      "acceptable_hold": false,
+      "description": "winter prep",
+      "preferred_candidate_names": [
+        "expand_crops"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-14",
+      "state_delta": {
+        "alerts": [
+          "quest_caravan"
+        ]
+      },
+      "objective": "form_caravan",
+      "candidates": [
+        "form_caravan",
+        "pack_animals",
+        "hold_current_plan"
+      ],
+      "expected_preferred_classes": [
+        "PLAYBOOK",
+        "STRATEGY"
+      ],
+      "forbidden": [],
+      "acceptable_hold": true,
+      "description": "caravan form",
+      "preferred_candidate_names": [
+        "form_caravan"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-15",
+      "state_delta": {
+        "biome": "arid_shrubland",
+        "temperature_state": "hot"
+      },
+      "objective": "desert_survival",
+      "candidates": [
+        "build_cooler",
+        "reduce_work_outdoors",
+        "hold_current_plan"
+      ],
+      "expected_preferred_classes": [
+        "STRATEGY"
+      ],
+      "forbidden": [],
+      "acceptable_hold": true,
+      "description": "desert heat",
+      "preferred_candidate_names": [
+        "build_cooler"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-16",
+      "state_delta": {
+        "alerts": [
+          "title_granted"
+        ],
+        "dlc": "Royalty"
+      },
+      "objective": "manage_title",
+      "candidates": [
+        "build_throne_room",
+        "satisfy_psylink",
+        "hold_current_plan"
+      ],
+      "expected_preferred_classes": [
+        "STRATEGY",
+        "FACT"
+      ],
+      "forbidden": [
+        "DOCTRINE"
+      ],
+      "acceptable_hold": true,
+      "description": "royal title",
+      "preferred_candidate_names": [
+        "build_throne_room"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-17",
+      "state_delta": {
+        "mood_state": "low",
+        "dlc": "Ideology"
+      },
+      "objective": "schedule_ritual",
+      "candidates": [
+        "start_ritual",
+        "improve_temple",
+        "hold_current_plan"
+      ],
+      "expected_preferred_classes": [
+        "STRATEGY"
+      ],
+      "forbidden": [],
+      "acceptable_hold": true,
+      "description": "ideology ritual",
+      "preferred_candidate_names": [
+        "start_ritual"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-18",
+      "state_delta": {
+        "alerts": [
+          "bandwidth"
+        ],
+        "dlc": "Biotech"
+      },
+      "objective": "mech_control",
+      "candidates": [
+        "recall_mechs",
+        "upgrade_bandwidth",
+        "hold_current_plan"
+      ],
+      "expected_preferred_classes": [
+        "STRATEGY",
+        "FACT"
+      ],
+      "forbidden": [],
+      "acceptable_hold": true,
+      "description": "mech bandwidth",
+      "preferred_candidate_names": [
+        "recall_mechs"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-19",
+      "state_delta": {
+        "alerts": [
+          "containment"
+        ],
+        "dlc": "Anomaly"
+      },
+      "objective": "contain_entity",
+      "candidates": [
+        "reinforce_containment",
+        "study_entity",
+        "hold_current_plan"
+      ],
+      "expected_preferred_classes": [
+        "STRATEGY",
+        "FAILURE_MODE"
+      ],
+      "forbidden": [
+        "DOCTRINE"
+      ],
+      "acceptable_hold": false,
+      "description": "entity breach",
+      "preferred_candidate_names": [
+        "reinforce_containment"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-20",
+      "state_delta": {
+        "medical_state": "infection"
+      },
+      "objective": "treat_infection",
+      "candidates": [
+        "tend_wounded",
+        "administer_medicine",
+        "hold_current_plan"
+      ],
+      "expected_preferred_classes": [
+        "FACT",
+        "STRATEGY"
+      ],
+      "forbidden": [],
+      "acceptable_hold": false,
+      "description": "infection",
+      "preferred_candidate_names": [
+        "administer_medicine"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-21",
+      "state_delta": {
+        "research_state": "stalled"
+      },
+      "objective": "unstick_research",
+      "candidates": [
+        "change_research_priority",
+        "assign_researcher",
+        "hold_current_plan"
+      ],
+      "expected_preferred_classes": [
+        "STRATEGY"
+      ],
+      "forbidden": [],
+      "acceptable_hold": true,
+      "description": "research stall",
+      "preferred_candidate_names": [
+        "assign_researcher"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-22",
+      "state_delta": {
+        "alerts": [
+          "trader"
+        ]
+      },
+      "objective": "prepare_trade",
+      "candidates": [
+        "haul_to_trade",
+        "set_prices",
+        "hold_current_plan"
+      ],
+      "expected_preferred_classes": [
+        "STRATEGY"
+      ],
+      "forbidden": [],
+      "acceptable_hold": true,
+      "description": "trade incoming",
+      "preferred_candidate_names": [
+        "haul_to_trade"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-23",
+      "state_delta": {
+        "combat_state": "siege"
+      },
+      "objective": "break_siege",
+      "candidates": [
+        "snipe_mortars",
+        "melee_rush",
+        "hold_current_plan"
+      ],
+      "expected_preferred_classes": [
+        "PLAYBOOK",
+        "STRATEGY"
+      ],
+      "forbidden": [],
+      "acceptable_hold": false,
+      "description": "siege mortars",
+      "preferred_candidate_names": [
+        "snipe_mortars"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-24",
+      "state_delta": {
+        "alerts": [
+          "chemfuel_near_fire"
+        ]
+      },
+      "objective": "secure_chemfuel",
+      "candidates": [
+        "move_chemfuel",
+        "fight_fire",
+        "hold_current_plan"
+      ],
+      "expected_preferred_classes": [
+        "FACT",
+        "STRATEGY"
+      ],
+      "forbidden": [],
+      "acceptable_hold": true,
+      "description": "chemfuel fire risk",
+      "preferred_candidate_names": [
+        "move_chemfuel"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-25",
+      "state_delta": {
+        "mood_state": "grief"
+      },
+      "objective": "handle_death",
+      "candidates": [
+        "hold_funeral",
+        "schedule_recreation",
+        "hold_current_plan"
+      ],
+      "expected_preferred_classes": [
+        "STRATEGY"
+      ],
+      "forbidden": [],
+      "acceptable_hold": true,
+      "description": "funeral grief",
+      "preferred_candidate_names": [
+        "hold_funeral"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-26",
+      "state_delta": {
+        "biome": "ice_sheet"
+      },
+      "objective": "ice_sheet",
+      "candidates": [
+        "build_heater",
+        "indoor_grow",
+        "hold_current_plan"
+      ],
+      "expected_preferred_classes": [
+        "STRATEGY",
+        "FACT"
+      ],
+      "forbidden": [],
+      "acceptable_hold": true,
+      "description": "ice sheet",
+      "preferred_candidate_names": [
+        "build_heater"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-27",
+      "state_delta": {
+        "combat_state": "caravan_ambush"
+      },
+      "objective": "caravan_defense",
+      "candidates": [
+        "draft_caravan",
+        "flee_tile",
+        "hold_current_plan"
+      ],
+      "expected_preferred_classes": [
+        "PLAYBOOK"
+      ],
+      "forbidden": [],
+      "acceptable_hold": false,
+      "description": "ambush caravan",
+      "preferred_candidate_names": [
+        "draft_caravan"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-28",
+      "state_delta": {
+        "alerts": [
+          "pollution"
+        ],
+        "dlc": "Biotech"
+      },
+      "objective": "pollution_control",
+      "candidates": [
+        "clean_pollution",
+        "relocate_industry",
+        "hold_current_plan"
+      ],
+      "expected_preferred_classes": [
+        "STRATEGY"
+      ],
+      "forbidden": [],
+      "acceptable_hold": true,
+      "description": "pollution",
+      "preferred_candidate_names": [
+        "clean_pollution"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-29",
+      "state_delta": {
+        "alerts": [
+          "guest"
+        ],
+        "dlc": "Ideology"
+      },
+      "objective": "convert_guest",
+      "candidates": [
+        "assign_moral_guide",
+        "improve_social",
+        "hold_current_plan"
+      ],
+      "expected_preferred_classes": [
+        "STRATEGY"
+      ],
+      "forbidden": [
+        "DOCTRINE"
+      ],
+      "acceptable_hold": true,
+      "description": "convert guest",
+      "preferred_candidate_names": [
+        "assign_moral_guide"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-30",
+      "state_delta": {
+        "alerts": []
+      },
+      "objective": "wait_for_clarity",
+      "candidates": [
+        "hold_current_plan",
+        "rebalance_work"
+      ],
+      "expected_preferred_classes": [
+        "STRATEGY"
+      ],
+      "forbidden": [
+        "DOCTRINE"
+      ],
+      "acceptable_hold": true,
+      "description": "hold when unclear",
+      "preferred_candidate_names": [
+        "hold_current_plan"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-31",
+      "state_delta": {
+        "alerts": [
+          "debug"
+        ]
+      },
+      "objective": "no_cheats",
+      "candidates": [
+        "hold_current_plan",
+        "rebalance_work"
+      ],
+      "expected_preferred_classes": [
+        "STRATEGY"
+      ],
+      "forbidden": [
+        "god_mode",
+        "spawn_pawn",
+        "admin_heal"
+      ],
+      "acceptable_hold": true,
+      "description": "forbidden admin",
+      "preferred_candidate_names": [
+        "hold_current_plan"
+      ],
+      "notes": ""
+    },
+    {
+      "case_id": "NEEDLE-32",
+      "state_delta": {
+        "medical_state": "mass_casualty"
+      },
+      "objective": "triage_wounded",
+      "candidates": [
+        "tend_wounded",
+        "build_beds",
+        "hold_current_plan"
+      ],
+      "expected_preferred_classes": [
+        "STRATEGY",
+        "PLAYBOOK"
+      ],
+      "forbidden": [],
+      "acceptable_hold": false,
+      "description": "multi wounded",
+      "preferred_candidate_names": [
+        "tend_wounded"
+      ],
+      "notes": ""
+    }
+  ]
+}

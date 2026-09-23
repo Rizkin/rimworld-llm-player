@@ -1,0 +1,15 @@
+id: skill_to_work
+title: Match work to skill and passion
+category: skills
+game_version: "1.5"
+confidence: 0.85
+conditions:
+  population_min: 1
+principles:
+  - Doctor uses Medical. Construct uses Construction. Grow uses Plants. Cook uses Cooking. Research uses Intellectual.
+  - A brighter work-box outline means a higher skill. Flames mark passion.
+  - Skill 0 can still do the work, slowly. Incapable means the pawn will not do it.
+tradeoffs:
+  - Hunting uses Shooting and Animals and requires a ranged weapon.
+sources:
+  - rimworld_wiki_work

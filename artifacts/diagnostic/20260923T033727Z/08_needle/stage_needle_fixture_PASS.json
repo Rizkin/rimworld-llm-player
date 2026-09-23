@@ -1,0 +1,12 @@
+﻿{
+  "status": "OFFLINE_PASS_FIXTURE",
+  "model": "runtime/models/needle3_16L.cact",
+  "latency_artifact": "artifacts/latency/needle3/20260923T040012Z",
+  "fixture_complete_calls": 15,
+  "warmup": 2,
+  "errors": 0,
+  "median_ms": 1213.2,
+  "p95_ms": 1557.9,
+  "live_call": "pending_hierarchy",
+  "note": "Loaded weights alone not PASS; fixture complete() recorded. Live Needle call expected during hierarchy hybrid."
+}

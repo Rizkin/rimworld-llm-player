@@ -1,0 +1,125 @@
+{
+  "biome_key": "tundra",
+  "name": "Tundra",
+  "versions": [
+    "1.5"
+  ],
+  "dlc_required": [],
+  "status": "RESEARCHED",
+  "confidence": 0.88,
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/Biomes",
+    "https://www.rimworldwiki.com/wiki/Tundra"
+  ],
+  "facts": {
+    "summary": "Mostly frozen plains; almost no trees; short or nonexistent growing periods; migratory animals.",
+    "temperature": {
+      "average_range_c": "0 to -20",
+      "variation_summer_winter_c": "25 summer to -50 winter",
+      "table_allowed_range_c": "-270 to 0",
+      "threshold_source_supported": true
+    },
+    "growing_season": {
+      "wiki_range": "20/60 days to never"
+    },
+    "soil_and_terrain": {
+      "movement_difficulty": 1,
+      "forageability": 0.5,
+      "animal_density": 1.1,
+      "plant_density": 0.19,
+      "wild_plant_regrow_days": 28,
+      "notes": "Winter movement difficulty often 3."
+    },
+    "food": {
+      "grazable": "Only during growing season",
+      "grazing_score": 3.06,
+      "notes": "Animal migrations may occur once or twice per year."
+    },
+    "animals": {
+      "notable_fauna": [
+        "Caribou",
+        "Muffalo",
+        "Polar bear",
+        "Arctic wolf",
+        "Snowhare",
+        "Megasloth",
+        "Muskox"
+      ]
+    },
+    "diseases": {
+      "disease_mtb_days": 80,
+      "disease_frequency_per_year_alt_wording": "0.8 per year",
+      "notes": "Analysis notes higher chance for fibrous/sensory mechanites relative to serious diseases (qualitative). | Per-disease commonality filled from biome wiki extract 2026-09-23.",
+      "commonality": {
+        "Flu": 100,
+        "Plague": 80,
+        "Gut worms": 30,
+        "Muscle parasites": 30,
+        "Fibrous mechanites": 40,
+        "Sensory mechanites": 40,
+        "Animal flu": 100,
+        "Animal plague": 80,
+        "Organ decay": 10
+      },
+      "threshold_source_supported": true
+    },
+    "materials": {
+      "wood": "Very scarce (wood foraging 0.04).",
+      "herbal_medicine": "Some wild healroot (0.04)."
+    },
+    "power": {
+      "fact_notes": "Cannot rely on wood; geothermal/chemfuel/solar seasonal."
+    },
+    "clothing_environment": {
+      "fact_notes": "Extreme cold apparel mandatory."
+    }
+  },
+  "strategies": {
+    "evidence_type": "COMMON_STRATEGY",
+    "research_priorities": [
+      "Hydroponics/sun lamps; clothing production; food storage."
+    ],
+    "clothing": [
+      "Highest priority warm clothing and heated barracks."
+    ],
+    "power": [
+      "Plan non-wood heating; geothermal vents valuable."
+    ],
+    "adaptations": [
+      "Hunt migrations; trade for wood; indoor farming."
+    ],
+    "common_failures": [
+      "Hypothermia on day one.",
+      "Missing migration hunting windows."
+    ]
+  },
+  "dlc_interactions": [
+    {
+      "dlc": "Biotech",
+      "dependence": "OPTIONAL_INTERACTION",
+      "notes": "Cold genes and mechanoid labor reduce outdoor exposure."
+    },
+    {
+      "dlc": "Ideology",
+      "dependence": "OPTIONAL_INTERACTION",
+      "notes": "Tunneler/darkness memes pair with indoor living."
+    },
+    {
+      "dlc": "Royalty",
+      "dependence": "NO_DEPENDENCY",
+      "notes": null
+    },
+    {
+      "dlc": "Anomaly",
+      "dependence": "NO_DEPENDENCY",
+      "notes": null
+    }
+  ],
+  "gaps": [
+    "Exact migration frequency RNG not documented beyond once/twice per year wording."
+  ],
+  "source_ids": [
+    "SRC-000015",
+    "SRC-000163"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "scenario": "temperature",
+  "scenario_id": "SCENARIO-05",
+  "verdict": "FAIL",
+  "runner_verdict": "FAIL",
+  "gate_9b_touched": false,
+  "normal_profile_touched": false,
+  "artifact_dir": "artifacts\\scenarios\\20260923T152731Z\\survival-open\\temperature",
+  "contract_capability": "INSUFFICIENT_RIMAPI_TEMPERATURE_SET",
+  "harness_capability": "SUFFICIENT_TEMPERATURE_EXTENSION",
+  "setup_calls": [],
+  "cleanup_calls": [],
+  "controller_response": {},
+  "cleanup": {
+    "ok": false,
+    "method": null,
+    "attempted": false,
+    "note": "clear-temperature if available, else baseline reload; not controller success"
+  },
+  "baseline": {},
+  "temperature_setup": {},
+  "effect_verification": {},
+  "reset": {},
+  "failures": [
+    {
+      "category": "SCENARIO_SETUP_FAILED",
+      "message": "scenario name must be allowlisted (raid|medical|fire|food|combat-waves|temperature|power|survival-pack)"
+    }
+  ],
+  "ctrl001": [],
+  "harness_moved_pawns": false,
+  "subcases": {
+    "heat": true,
+    "cold": false
+  },
+  "catalogue": {
+    "SCN-001": "no-progress watchdog (30s)",
+    "TEMP-NOT-DETECTED": "heat emergency not observed within detection bound",
+    "TEMP-NO-RESPONSE": "no production temperature response (FAIL catalogue)",
+    "TEMP-NO-EFFECT": "response accepted but no colony effect observed",
+    "CTRL-001": "disabled Hauling/Hunting proposals (catalogue only)",
+    "UX-001": "banner ASCII (SCENARIO-05 temperature)"
+  },
+  "wall_time_s": 0.0,
+  "temperature_docs": {
+    "rimapi_has_documented_temperature_set": false,
+    "chosen_path": "rimplayer-test/set-temperature extension",
+    "set_route": "/api/extensions/rimplayer-test/set-temperature",
+    "clear_route": "/api/extensions/rimplayer-test/clear-temperature",
+    "heat_c": 55.0
+  },
+  "reason": "scenario name must be allowlisted (raid|medical|fire|food|combat-waves|temperature|power|survival-pack)",
+  "guard_code": "CLI_PROVENANCE"
+}

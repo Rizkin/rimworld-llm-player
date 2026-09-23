@@ -1,0 +1,85 @@
+---
+description: RimWorld AFK LLM Player non-negotiable engineering rules
+alwaysApply: true
+---
+
+# RimWorld AFK player rules
+
+## Single writer
+
+Only `ActionExecutor` may call RIMAPI mutation endpoints.
+
+These modules emit `ActionIntent` only (or doctrine-only for Grand Strategy) and must never write to RIMAPI:
+
+- `brain.py`
+- `planner/*`
+- `grand_strategy/*`
+- `reflexes.py`
+- `combat.py`
+- `medical.py`
+- `production.py`
+- `map_analyst.py`
+- `playbooks/*`
+- `watchdog.py`
+- `observer.py`
+
+## No guessing API
+
+Never guess undocumented API behavior.
+
+Implementation source precedence:
+
+1. live endpoint discovery
+2. live exported docs/schema
+3. official bundled requests/Bruno collection
+4. public docs
+5. guessing is forbidden
+
+Never mark a live test passed because code "looks correct."
+
+## Deny-by-default mutation
+
+Every mutation must be an allowlisted `AllowedMutation` with exact method, route, typed DTO, permitted fields, constraints, semantic action, and optional DefName/enum set.
+
+All mutation DTOs use `model_config = ConfigDict(extra="forbid")`. IDs must be integers. Unknown fields fail locally.
+
+## Isolated mod load order
+
+Isolated `ModsConfig.xml` must stay exactly:
+
+1. Harmony (`brrainz.harmony`)
+2. Core (`ludeon.rimworld`)
+3. Royalty (`ludeon.rimworld.royalty`)
+4. Ideology (`ludeon.rimworld.ideology`)
+5. Biotech (`ludeon.rimworld.biotech`)
+6. Anomaly (`ludeon.rimworld.anomaly`)
+7. RIMAPI (`redeyedev.rimapi`; About.xml may say `RedEyeDev.RIMAPI`)
+8. RimPlayerBridge (`rimplayer.bridge`)
+
+Never write this list to the user's normal RimWorld profile. Rewrite isolated ModsConfig if the order drifts.
+
+## No god-mode
+
+Never permit health/needs/stat/skill editing, instant healing, resurrection, admin kill, teleportation, pawn/item/incident spawning, weather modification, goodwill editing, faction conversion, instant construction, arbitrary destroy/repair, map paste, development cheats, or arbitrary mod configuration.
+
+Never expose raw HTTP, raw RIMAPI routes, arbitrary JSON bodies, arbitrary coordinates, or unrestricted DefNames to Needle or cloud models.
+
+## Gate sequencing
+
+Execute gates sequentially: 0A → 0.5 → 0B → 1 → 2 → 3 → 4 → 5 → 6 → 7A → 7B → 7C → 8 → 9A → 9B.
+
+At every gate: `ruff check .`, `mypy src/rimplayer`, `pytest -q`, gate-specific tests, live test when required, update `IMPLEMENTATION_STATUS.md`, save live facts, record fallbacks, then mark PASS.
+
+Never use an unbounded retry loop.
+
+Do not start with prompt engineering, LangGraph, Needle, or the cloud model. First prove the deterministic RimWorld controller.
+
+## AI cannot mutate RIMAPI directly
+
+Intended hierarchy: User → Grand Strategist (doctrine only) → Commander → Needle → Reflexes → ActionExecutor → RimWorld.
+
+Grand Strategy writes doctrine only: no `ActionIntent`, no RIMAPI. Needle 3 and cloud/Commander planners may only propose semantic strategic intents.
+
+LangGraph ends at `list[ActionIntent]`. RIMAPI execution is outside LangGraph.
+
+RimWorld is the source of truth for game state. SQLite is the source of truth for controller execution history.

@@ -1,0 +1,47 @@
+{
+  "api_version": "v1",
+  "current_day": 3,
+  "current_tile_id": "100781",
+  "difficulty": null,
+  "difficulty_source": null,
+  "dlc_package_ids": [
+    "ludeon.rimworld.royalty",
+    "ludeon.rimworld.ideology",
+    "ludeon.rimworld.biotech",
+    "ludeon.rimworld.anomaly"
+  ],
+  "map_id": 0,
+  "mod_package_ids": [
+    "brrainz.harmony",
+    "ludeon.rimworld",
+    "ludeon.rimworld.royalty",
+    "ludeon.rimworld.ideology",
+    "ludeon.rimworld.biotech",
+    "ludeon.rimworld.anomaly",
+    "redeyedev.rimapi",
+    "rimplayer.bridge"
+  ],
+  "observation_tick": 233000,
+  "provenance": {
+    "fields": {
+      "current_day": "OBSERVED",
+      "current_tile_id": "OBSERVED",
+      "difficulty": "UNKNOWN",
+      "dlc_package_ids": "OBSERVED",
+      "mod_package_ids": "OBSERVED",
+      "rimapi_version": "OBSERVED",
+      "rimworld_version": "OBSERVED",
+      "scenario": "NEEDS_PROBE",
+      "season": "PARTIAL",
+      "storyteller": "OBSERVED",
+      "world_seed": "UNKNOWN"
+    }
+  },
+  "rimapi_version": "1.10.0",
+  "rimworld_version": "1.5.4063",
+  "scenario": null,
+  "season": null,
+  "storyteller": "Randy",
+  "world_seed": null,
+  "world_seed_source": null
+}

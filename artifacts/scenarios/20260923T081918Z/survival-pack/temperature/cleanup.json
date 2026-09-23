@@ -1,0 +1,6 @@
+{
+  "ok": false,
+  "method": null,
+  "attempted": false,
+  "note": "clear-temperature if available, else baseline reload; not controller success"
+}

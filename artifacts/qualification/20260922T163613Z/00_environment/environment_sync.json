@@ -1,0 +1,38 @@
+{
+  "modsconfig_path": "D:\\Rim_worldplayer\\runtime\\rimworld_data\\Config\\ModsConfig.xml",
+  "modsconfig_present": true,
+  "modsconfig_expected": [
+    "brrainz.harmony",
+    "ludeon.rimworld",
+    "ludeon.rimworld.royalty",
+    "ludeon.rimworld.ideology",
+    "ludeon.rimworld.biotech",
+    "ludeon.rimworld.anomaly",
+    "redeyedev.rimapi",
+    "rimplayer.bridge"
+  ],
+  "modsconfig_actual": [
+    "brrainz.harmony",
+    "ludeon.rimworld",
+    "ludeon.rimworld.royalty",
+    "ludeon.rimworld.ideology",
+    "ludeon.rimworld.biotech",
+    "ludeon.rimworld.anomaly",
+    "redeyedev.rimapi",
+    "rimplayer.bridge"
+  ],
+  "missing_mods": [],
+  "unexpected_mods": [],
+  "bridge_present": true,
+  "bridge_dll_path": "D:\\Games\\RimWorld\\Mods\\RimPlayerBridge\\1.5\\Assemblies\\RimPlayerBridge.dll",
+  "bridge_repo_dll_path": "D:\\Rim_worldplayer\\mods\\RimPlayerBridge\\1.5\\Assemblies\\RimPlayerBridge.dll",
+  "bridge_repo_dll_present": true,
+  "modsconfig_contains_bridge": true,
+  "configured_ai_mode": "hybrid",
+  "effective_ai_mode": "hybrid",
+  "ai_mode": "hybrid",
+  "repaired": false,
+  "repair": null,
+  "savedatafolder": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+  "result": "OFFLINE_PASS"
+}

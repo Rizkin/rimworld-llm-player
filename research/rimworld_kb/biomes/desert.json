@@ -1,0 +1,125 @@
+{
+  "biome_key": "desert",
+  "name": "Desert",
+  "versions": [
+    "1.5"
+  ],
+  "dlc_required": [],
+  "status": "RESEARCHED",
+  "confidence": 0.88,
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/Biomes",
+    "https://www.rimworldwiki.com/wiki/Desert"
+  ],
+  "facts": {
+    "summary": "Very dry; little arable land; sparse animals; soft sand patches block building until moisture pumps; can be hot or quite cold.",
+    "temperature": {
+      "average_range_c": "30 to 0",
+      "variation_summer_winter_c": "35 summer to -25 winter",
+      "table_allowed_range_c": "0 to 100",
+      "threshold_source_supported": true
+    },
+    "growing_season": {
+      "wiki_range": "From all year to 10/60 days"
+    },
+    "soil_and_terrain": {
+      "notes": "Soft sand prevents building; removable with moisture pumps. Movement difficulty 1.",
+      "movement_difficulty": 1,
+      "forageability": 0.25,
+      "animal_density": 0.4,
+      "plant_density": 0.05,
+      "wild_plant_regrow_days": 35
+    },
+    "food": {
+      "grazable": "Only during growing season",
+      "grazing_score": 0.56,
+      "notes": "Growing on scarce arable patches prioritized because hunting is poor."
+    },
+    "animals": {
+      "notable_fauna": [
+        "Dromedary",
+        "Ostrich",
+        "Emu",
+        "Cougar",
+        "Fennec fox",
+        "Iguana",
+        "Gazelle"
+      ]
+    },
+    "diseases": {
+      "disease_mtb_days": 90,
+      "disease_frequency_per_year_alt_wording": "0.7 per year",
+      "commonality": {
+        "Flu": 100,
+        "Plague": 80,
+        "Gut worms": 60,
+        "Muscle parasites": 60,
+        "Fibrous mechanites": 30,
+        "Sensory mechanites": 30,
+        "Animal flu": 100,
+        "Animal plague": 80,
+        "Organ decay": 10
+      },
+      "threshold_source_supported": true,
+      "notes": "Per-disease commonality filled from biome wiki extract 2026-09-23."
+    },
+    "materials": {
+      "wood": "Scarce (wood foraging 0.03).",
+      "herbal_medicine": "No wild healroot foraging score."
+    },
+    "power": {
+      "fact_notes": "Sunny dry climate favors solar when unlocked; wood power unsustainable."
+    },
+    "clothing_environment": {
+      "fact_notes": "Heat and cold extremes both possible depending on tile."
+    }
+  },
+  "strategies": {
+    "evidence_type": "COMMON_STRATEGY",
+    "research_priorities": [
+      "Moisture pumps when soft sand blocks plans; hydroponics midgame; medicine cultivation."
+    ],
+    "clothing": [
+      "Both heat and cold apparel stockpiles."
+    ],
+    "power": [
+      "Solar-first after electricity; minimize wood burn."
+    ],
+    "adaptations": [
+      "Claim fertile patches immediately; trade for wood/components."
+    ],
+    "common_failures": [
+      "Starvation from delayed farming on scarce soil.",
+      "Soft sand stranding planned walls/doors."
+    ]
+  },
+  "dlc_interactions": [
+    {
+      "dlc": "Biotech",
+      "dependence": "OPTIONAL_INTERACTION",
+      "notes": "Wasters/pollution genes relevant if leaning into toxins; wastepack management harder with little vegetation buffer."
+    },
+    {
+      "dlc": "Ideology",
+      "dependence": "OPTIONAL_INTERACTION",
+      "notes": "Transhumanist/hydroponics-friendly precepts help arid colonies."
+    },
+    {
+      "dlc": "Royalty",
+      "dependence": "NO_DEPENDENCY",
+      "notes": null
+    },
+    {
+      "dlc": "Anomaly",
+      "dependence": "NO_DEPENDENCY",
+      "notes": null
+    }
+  ],
+  "gaps": [
+    "Exact soft-sand rules beyond moisture pump mention."
+  ],
+  "source_ids": [
+    "SRC-000015",
+    "SRC-000041"
+  ]
+}

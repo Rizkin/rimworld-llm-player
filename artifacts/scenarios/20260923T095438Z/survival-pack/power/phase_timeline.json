@@ -1,0 +1,23 @@
+[
+  {
+    "from": "STARTING",
+    "to": "STARTING",
+    "game_tick": 0,
+    "wall_s": 0.0,
+    "note": "prepare_colony"
+  },
+  {
+    "from": "STARTING",
+    "to": "BASELINE",
+    "game_tick": 382233,
+    "wall_s": 7.097,
+    "note": ""
+  },
+  {
+    "from": "BASELINE",
+    "to": "COMPLETE",
+    "game_tick": 381497,
+    "wall_s": 14.693,
+    "note": ""
+  }
+]

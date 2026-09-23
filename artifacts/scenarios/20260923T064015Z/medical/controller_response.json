@@ -1,0 +1,185 @@
+{
+  "medical_detected": false,
+  "medical_production_response": true,
+  "medical_tend_accepted": true,
+  "medical_tend_attempted": true,
+  "medical_action_count": 1,
+  "action_intents": [
+    {
+      "source": "medical",
+      "kind": "medical_tend",
+      "semantic": "medical_tend",
+      "tick": 12175
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 12943
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 13225
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 13504
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 13804
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 14093
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 14381
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 14669
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 14957
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 15574
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 16168
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 16764
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 17356
+    }
+  ],
+  "executor_results": [
+    {
+      "kind": "medical_tend",
+      "result": "SUCCESS",
+      "source": "medical"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "DEFERRED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "SUCCESS",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "SUCCESS",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "SUCCESS",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "SUCCESS",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "SUCCESS",
+      "source": "reflexes"
+    }
+  ],
+  "executor_routes": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "harness_treated": false,
+  "harness_undrafted": false,
+  "forbidden_route_via_executor": false,
+  "detect_ticks": null,
+  "response_ticks": null,
+  "treatment_ticks": null,
+  "bleeding_before": null,
+  "bleeding_after": null,
+  "doctor": {
+    "id": 77,
+    "medicine": 7,
+    "drafted": false
+  },
+  "medical_tend_results": [
+    "SUCCESS"
+  ]
+}

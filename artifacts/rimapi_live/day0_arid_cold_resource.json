@@ -1,0 +1,504 @@
+{
+  "suite": "day0",
+  "ok": true,
+  "sse_required": false,
+  "sse_connected": false,
+  "climates": {
+    "arid": {
+      "ok": true,
+      "climate": "arid",
+      "tile_id": "5407",
+      "sse_required": false,
+      "start_result": "SUCCESS",
+      "start_tick": 644,
+      "start_pid": 23508,
+      "start_population": 3,
+      "environment": [
+        "TEMPERATE",
+        "ARID",
+        "WOOD_SCARCE"
+      ],
+      "candidates": [
+        {
+          "name": "starter_shelter_A",
+          "valid": true,
+          "score": 0.9,
+          "reasons": [
+            "near colonists",
+            "compact starter"
+          ]
+        },
+        {
+          "name": "starter_shelter_B",
+          "valid": true,
+          "score": 0.7,
+          "reasons": [
+            "alternate near colony"
+          ]
+        },
+        {
+          "name": "stockpile_A",
+          "valid": true,
+          "score": 0.85,
+          "reasons": [
+            "stockpile adjacent"
+          ]
+        },
+        {
+          "name": "farm_A",
+          "valid": false,
+          "score": 0.1,
+          "reasons": [
+            "no growable zone-compatible cells"
+          ]
+        },
+        {
+          "name": "farm_B",
+          "valid": false,
+          "score": 0.1,
+          "reasons": [
+            "no growable zone-compatible cells"
+          ]
+        },
+        {
+          "name": "kitchen_A",
+          "valid": true,
+          "score": 0.75,
+          "reasons": [
+            "kitchen near stockpile"
+          ]
+        },
+        {
+          "name": "defense_rally_A",
+          "valid": true,
+          "score": 0.8,
+          "reasons": [
+            "cover rally"
+          ]
+        },
+        {
+          "name": "defense_rally_B",
+          "valid": true,
+          "score": 0.65,
+          "reasons": [
+            "alternate rally"
+          ]
+        }
+      ],
+      "end_tick": 62234,
+      "ticks_observed": 61590,
+      "target_ticks": 60000,
+      "end_population": 3,
+      "pid_bound": true,
+      "parser_errors": 0,
+      "mutation_attempts": 57,
+      "designation_posts": {
+        "/api/v1/map/zone/stockpile": 1,
+        "/api/v1/map/zone/growing": 1,
+        "/api/v1/builder/blueprint": 1
+      },
+      "result_counts": {
+        "ACCEPTED_PENDING": 3,
+        "SUCCESS": 29,
+        "REJECTED": 1,
+        "ALREADY_SATISFIED": 23
+      },
+      "last_cycle_already_satisfied_ratio": 1.0,
+      "completed_steps": [
+        "construction_resources",
+        "food_strategy",
+        "growing_zone",
+        "storage_exists",
+        "supplies_accessible",
+        "weapons_assigned",
+        "work_policy"
+      ],
+      "shelter_plan": true,
+      "sleep_plan": true,
+      "food_plan": true,
+      "growing_viable": true,
+      "weapons_handled": true,
+      "named_stockpile_count": 1,
+      "duplicate_runaway": false,
+      "sse_connected": false,
+      "save_name": "rimplayer_gate4_arid",
+      "route_counts": {
+        "/api/v1/map/zones": 117,
+        "/api/v1/map/buildings": 117,
+        "/api/v1/game/state": 113,
+        "/api/v1/datetime": 113,
+        "/api/v1/colonists/positions": 113,
+        "/api/v1/colonists": 113,
+        "/api/v1/ui/alerts": 113,
+        "/api/v1/ui/windows": 113,
+        "/api/v1/map/weather": 113,
+        "/api/v1/map/creatures/summary": 113,
+        "/api/v1/map/zone/stockpile": 1,
+        "/api/v1/map/zone/growing": 1,
+        "/api/v1/builder/blueprint": 1,
+        "/api/v1/colonist/work-priority": 30,
+        "/api/v2/colonists/detailed": 4,
+        "/api/v1/colonists/detailed": 4,
+        "/api/v1/resources/summary": 4,
+        "/api/v1/resources/stored": 4,
+        "/api/v1/map/farm/summary": 4,
+        "/api/v1/map/rooms": 4,
+        "/api/v1/map/power/info": 4,
+        "/api/v1/map/work-tables": 4,
+        "/api/v1/research/summary": 4,
+        "/api/v1/research/progress": 4,
+        "/api/v1/map/animals": 4,
+        "/api/v1/map/plants": 4,
+        "/api/v1/game/save": 1
+      }
+    },
+    "cold": {
+      "ok": true,
+      "climate": "cold",
+      "tile_id": "11285",
+      "sse_required": false,
+      "start_result": "SUCCESS",
+      "start_tick": 2006,
+      "start_pid": 23508,
+      "start_population": 3,
+      "environment": [
+        "COLD",
+        "ARID",
+        "WOOD_SCARCE"
+      ],
+      "candidates": [
+        {
+          "name": "starter_shelter_A",
+          "valid": true,
+          "score": 0.9,
+          "reasons": [
+            "near colonists",
+            "compact starter"
+          ]
+        },
+        {
+          "name": "starter_shelter_B",
+          "valid": true,
+          "score": 0.7,
+          "reasons": [
+            "alternate near colony"
+          ]
+        },
+        {
+          "name": "stockpile_A",
+          "valid": true,
+          "score": 0.85,
+          "reasons": [
+            "stockpile adjacent"
+          ]
+        },
+        {
+          "name": "farm_A",
+          "valid": false,
+          "score": 0.8,
+          "reasons": [
+            "validated fertile non-water cells",
+            "check-zone occupied"
+          ]
+        },
+        {
+          "name": "farm_B",
+          "valid": false,
+          "score": 0.55,
+          "reasons": [
+            "validated fertile non-water cells",
+            "check-zone occupied"
+          ]
+        },
+        {
+          "name": "kitchen_A",
+          "valid": true,
+          "score": 0.75,
+          "reasons": [
+            "kitchen near stockpile"
+          ]
+        },
+        {
+          "name": "defense_rally_A",
+          "valid": true,
+          "score": 0.8,
+          "reasons": [
+            "cover rally"
+          ]
+        },
+        {
+          "name": "defense_rally_B",
+          "valid": true,
+          "score": 0.65,
+          "reasons": [
+            "alternate rally"
+          ]
+        }
+      ],
+      "end_tick": 62904,
+      "ticks_observed": 60898,
+      "target_ticks": 60000,
+      "end_population": 3,
+      "pid_bound": true,
+      "parser_errors": 0,
+      "mutation_attempts": 56,
+      "designation_posts": {
+        "/api/v1/map/zone/stockpile": 1,
+        "/api/v1/map/zone/growing": 0,
+        "/api/v1/builder/blueprint": 1
+      },
+      "result_counts": {
+        "ACCEPTED_PENDING": 2,
+        "SUCCESS": 26,
+        "REJECTED": 4,
+        "ALREADY_SATISFIED": 23
+      },
+      "last_cycle_already_satisfied_ratio": 1.0,
+      "completed_steps": [
+        "construction_resources",
+        "food_strategy",
+        "growing_zone",
+        "storage_exists",
+        "supplies_accessible",
+        "weapons_assigned",
+        "work_policy"
+      ],
+      "shelter_plan": true,
+      "sleep_plan": true,
+      "food_plan": true,
+      "growing_viable": false,
+      "weapons_handled": true,
+      "named_stockpile_count": 1,
+      "duplicate_runaway": false,
+      "sse_connected": false,
+      "save_name": "rimplayer_gate4_cold",
+      "route_counts": {
+        "/api/v1/map/zones": 112,
+        "/api/v1/map/buildings": 112,
+        "/api/v1/game/state": 108,
+        "/api/v1/datetime": 108,
+        "/api/v1/colonists/positions": 108,
+        "/api/v1/colonists": 108,
+        "/api/v1/ui/alerts": 108,
+        "/api/v1/ui/windows": 108,
+        "/api/v1/map/weather": 108,
+        "/api/v1/map/creatures/summary": 108,
+        "/api/v1/map/zone/stockpile": 1,
+        "/api/v1/builder/blueprint": 1,
+        "/api/v1/colonist/work-priority": 30,
+        "/api/v2/colonists/detailed": 4,
+        "/api/v1/colonists/detailed": 4,
+        "/api/v1/resources/summary": 4,
+        "/api/v1/resources/stored": 4,
+        "/api/v1/map/farm/summary": 4,
+        "/api/v1/map/rooms": 4,
+        "/api/v1/map/power/info": 4,
+        "/api/v1/map/work-tables": 4,
+        "/api/v1/research/summary": 4,
+        "/api/v1/research/progress": 4,
+        "/api/v1/map/animals": 4,
+        "/api/v1/map/plants": 4,
+        "/api/v1/game/save": 1
+      }
+    },
+    "resource_constrained": {
+      "ok": true,
+      "climate": "resource_constrained",
+      "tile_id": "51792",
+      "sse_required": false,
+      "start_result": "SUCCESS",
+      "start_tick": 795,
+      "start_pid": 23508,
+      "start_population": 3,
+      "environment": [
+        "TEMPERATE",
+        "ARID",
+        "WOOD_SCARCE"
+      ],
+      "candidates": [
+        {
+          "name": "starter_shelter_A",
+          "valid": true,
+          "score": 0.9,
+          "reasons": [
+            "near colonists",
+            "compact starter"
+          ]
+        },
+        {
+          "name": "starter_shelter_B",
+          "valid": true,
+          "score": 0.7,
+          "reasons": [
+            "alternate near colony"
+          ]
+        },
+        {
+          "name": "stockpile_A",
+          "valid": true,
+          "score": 0.85,
+          "reasons": [
+            "stockpile adjacent"
+          ]
+        },
+        {
+          "name": "farm_A",
+          "valid": false,
+          "score": 0.8,
+          "reasons": [
+            "validated fertile non-water cells",
+            "check-zone occupied"
+          ]
+        },
+        {
+          "name": "farm_B",
+          "valid": false,
+          "score": 0.1,
+          "reasons": [
+            "no growable zone-compatible cells"
+          ]
+        },
+        {
+          "name": "kitchen_A",
+          "valid": true,
+          "score": 0.75,
+          "reasons": [
+            "kitchen near stockpile"
+          ]
+        },
+        {
+          "name": "defense_rally_A",
+          "valid": true,
+          "score": 0.8,
+          "reasons": [
+            "cover rally"
+          ]
+        },
+        {
+          "name": "defense_rally_B",
+          "valid": true,
+          "score": 0.65,
+          "reasons": [
+            "alternate rally"
+          ]
+        }
+      ],
+      "end_tick": 61333,
+      "ticks_observed": 60538,
+      "target_ticks": 60000,
+      "end_population": 3,
+      "pid_bound": true,
+      "parser_errors": 0,
+      "mutation_attempts": 57,
+      "designation_posts": {
+        "/api/v1/map/zone/stockpile": 1,
+        "/api/v1/map/zone/growing": 0,
+        "/api/v1/builder/blueprint": 1
+      },
+      "result_counts": {
+        "ACCEPTED_PENDING": 2,
+        "REJECTED": 7,
+        "SUCCESS": 22,
+        "CIRCUIT_OPEN": 1,
+        "ALREADY_SATISFIED": 24
+      },
+      "last_cycle_already_satisfied_ratio": 1.0,
+      "completed_steps": [
+        "construction_resources",
+        "food_strategy",
+        "growing_zone",
+        "storage_exists",
+        "supplies_accessible",
+        "weapons_assigned",
+        "work_policy"
+      ],
+      "shelter_plan": true,
+      "sleep_plan": true,
+      "food_plan": true,
+      "growing_viable": false,
+      "weapons_handled": true,
+      "named_stockpile_count": 1,
+      "duplicate_runaway": false,
+      "sse_connected": false,
+      "save_name": "rimplayer_gate4_resource_constrained",
+      "route_counts": {
+        "/api/v1/map/zones": 110,
+        "/api/v1/map/buildings": 110,
+        "/api/v1/game/state": 106,
+        "/api/v1/datetime": 106,
+        "/api/v1/colonists/positions": 106,
+        "/api/v1/colonists": 106,
+        "/api/v1/ui/alerts": 106,
+        "/api/v1/ui/windows": 106,
+        "/api/v1/map/weather": 106,
+        "/api/v1/map/creatures/summary": 106,
+        "/api/v1/map/zone/stockpile": 1,
+        "/api/v1/builder/blueprint": 1,
+        "/api/v1/colonist/work-priority": 29,
+        "/api/v2/colonists/detailed": 4,
+        "/api/v1/colonists/detailed": 4,
+        "/api/v1/resources/summary": 4,
+        "/api/v1/resources/stored": 4,
+        "/api/v1/map/farm/summary": 4,
+        "/api/v1/map/rooms": 4,
+        "/api/v1/map/power/info": 4,
+        "/api/v1/map/work-tables": 4,
+        "/api/v1/research/summary": 4,
+        "/api/v1/research/progress": 4,
+        "/api/v1/map/animals": 4,
+        "/api/v1/map/plants": 4,
+        "/api/v1/game/save": 1
+      }
+    }
+  },
+  "world_seed": "backgammon",
+  "tiles": {
+    "temperate": {
+      "id": 43335,
+      "biome": "TropicalRainforest",
+      "temperature": 16.0,
+      "rainfall": 4717.0,
+      "hilliness": "Flat",
+      "classes": [
+        "TEMPERATE"
+      ]
+    },
+    "arid": {
+      "id": 5407,
+      "biome": "Desert",
+      "temperature": 19.9,
+      "rainfall": 565.0,
+      "hilliness": "Flat",
+      "classes": [
+        "TEMPERATE",
+        "ARID"
+      ]
+    },
+    "cold": {
+      "id": 11285,
+      "biome": "Tundra",
+      "temperature": -19.9,
+      "rainfall": 499.0,
+      "hilliness": "Flat",
+      "classes": [
+        "COLD",
+        "ARID",
+        "NO_PRACTICAL_FARMING"
+      ]
+    },
+    "resource_constrained": {
+      "id": 51792,
+      "biome": "Desert",
+      "temperature": 5.9,
+      "rainfall": 369.0,
+      "hilliness": "Mountainous",
+      "classes": [
+        "TEMPERATE",
+        "ARID"
+      ]
+    }
+  },
+  "attached_day0_ok": false,
+  "elapsed_s": 525.858,
+  "run_id": "6d674dbe-3db2-4d02-8b34-99453d9901cf"
+}

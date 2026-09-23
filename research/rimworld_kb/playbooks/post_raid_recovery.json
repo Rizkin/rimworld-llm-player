@@ -1,0 +1,80 @@
+{
+  "id": "PLAYBOOK-POST_RAID-0001",
+  "name": "Post-Raid Recovery",
+  "trigger_conditions": [
+    "Raid ended; casualties/loot/fires remain"
+  ],
+  "severity_levels": [
+    {
+      "level": "HIGH"
+    }
+  ],
+  "immediate_objectives": [
+    "Rescue downed",
+    "Tend wounds",
+    "Extinguish fires"
+  ],
+  "priority_order": [
+    "Life saving",
+    "Contain fire",
+    "Secure weapons",
+    "Haul corpses"
+  ],
+  "valid_responses": [
+    "Hospital triage",
+    "Forbid dangerous areas briefly",
+    "Strip enemy gear"
+  ],
+  "conditional_branches": [
+    {
+      "if": "Wealth spike from loot",
+      "then": "Sell/destroy clutter if defenses lag",
+      "else": "Store useful gear"
+    },
+    {
+      "if": "Infection risk high",
+      "then": "Clean rooms; monitor immunity",
+      "else": "Standard tend"
+    }
+  ],
+  "do_not_do": [
+    "Immediately undraft everyone into hauling while bleeds remain"
+  ],
+  "failure_signals": [
+    "Bleed-outs after 'victory'",
+    "Mood break cascade"
+  ],
+  "exit_conditions": [
+    "No untreated critical injuries; fires out"
+  ],
+  "followup_actions": [
+    "Rebuild defenses; burial/cremation mood care"
+  ],
+  "grand_implications": [],
+  "commander_implications": [],
+  "needle_implications": [],
+  "reflex_implications": [],
+  "layer": [
+    "NEEDLE",
+    "COMMANDER",
+    "REFLEX"
+  ],
+  "ai_importance": "HIGH",
+  "versions": [
+    "1.5"
+  ],
+  "dlc_required": [],
+  "source_ids": [
+    "SRC-000040",
+    "SRC-000121",
+    "SRC-000170"
+  ],
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/Defense_tactics",
+    "https://www.rimworldwiki.com/wiki/Raid_points",
+    "https://www.rimworldwiki.com/wiki/Wealth"
+  ],
+  "confidence": 0.78,
+  "threshold_source_supported": false,
+  "evidence_type": "COMMON_STRATEGY"
+}

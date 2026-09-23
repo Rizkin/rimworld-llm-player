@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "http_status": 200,
+  "body": {
+    "pawn_id": 80,
+    "map_id": 0
+  },
+  "response": {
+    "pawn_id": 80,
+    "thing_id": "Human80",
+    "part": "Shoulder",
+    "damage_def": "Cut",
+    "damage": 10.0,
+    "bleed_rate_before": 0.0,
+    "bleed_rate_after": 0.6666666,
+    "bleeding": true,
+    "downed": false,
+    "dead": false,
+    "extension": "rimplayer-test",
+    "capability": "injure"
+  },
+  "log_tag": "TEST_SCENARIO_SETUP",
+  "harness_treated": false
+}

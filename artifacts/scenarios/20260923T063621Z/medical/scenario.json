@@ -1,0 +1,463 @@
+{
+  "scenario": "medical",
+  "scenario_id": "SCENARIO-03",
+  "verdict": "FAIL",
+  "runner_verdict": "PASS",
+  "gate_9b_touched": false,
+  "normal_profile_touched": false,
+  "artifact_dir": "artifacts\\scenarios\\20260923T063621Z\\medical",
+  "contract_capability": "INSUFFICIENT_EDIT_HEALTH",
+  "harness_capability": "SUFFICIENT_INJURE_EXTENSION",
+  "setup_calls": [
+    {
+      "tag": "TEST_SCENARIO_SETUP",
+      "method": "POST",
+      "route": "/api/extensions/rimplayer-test/injure",
+      "body": {
+        "pawn_id": 80,
+        "map_id": 0
+      },
+      "category": "TRANSPORT_SUCCESS",
+      "http_status": 200,
+      "ok": true,
+      "error_message": null
+    }
+  ],
+  "cleanup_calls": [],
+  "controller_response": {
+    "medical_detected": false,
+    "medical_production_response": true,
+    "medical_tend_accepted": true,
+    "medical_tend_attempted": true,
+    "medical_action_count": 1,
+    "action_intents": [
+      {
+        "source": "medical",
+        "kind": "medical_tend",
+        "semantic": "medical_tend",
+        "tick": 3154
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 3698
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 3988
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 4307
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 4664
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 4968
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 5280
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 5592
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 6247
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 6865
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 7489
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 8125
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 8743
+      }
+    ],
+    "executor_results": [
+      {
+        "kind": "medical_tend",
+        "result": "SUCCESS",
+        "source": "medical"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      }
+    ],
+    "executor_routes": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "harness_treated": false,
+    "harness_undrafted": false,
+    "forbidden_route_via_executor": false,
+    "detect_ticks": null,
+    "response_ticks": null,
+    "treatment_ticks": null,
+    "bleeding_before": null,
+    "bleeding_after": null,
+    "doctor": {
+      "id": 77,
+      "medicine": 7,
+      "drafted": false
+    },
+    "medical_tend_results": [
+      "SUCCESS"
+    ]
+  },
+  "cleanup": {
+    "ok": true,
+    "method": "baseline_reload_only",
+    "attempted": false,
+    "note": "medical cleanup is baseline checkpoint reload, not admin heal"
+  },
+  "baseline": {
+    "save_name": "rimplayer_scenario_medical_baseline",
+    "game_tick": 588,
+    "colonist_ids": [
+      77,
+      80,
+      83
+    ],
+    "drafted_ids": [],
+    "alerts": [],
+    "population": 3,
+    "map_id": 0,
+    "patient_id": 80,
+    "patient": {
+      "patient_id": 80,
+      "found": true,
+      "bleeding": false,
+      "bleed_rate": 0.0,
+      "downed": false,
+      "drafted": false,
+      "is_tended": false,
+      "tendable_now": false,
+      "hediffs": [],
+      "urgent_medical_alert": false,
+      "game_tick": 588
+    },
+    "doctors": [
+      {
+        "id": 77,
+        "medicine": 7,
+        "drafted": false
+      },
+      {
+        "id": 83,
+        "medicine": 3,
+        "drafted": false
+      }
+    ],
+    "program_state": "Playing"
+  },
+  "injury_setup": {
+    "ok": true,
+    "http_status": 200,
+    "body": {
+      "pawn_id": 80,
+      "map_id": 0
+    },
+    "response": {
+      "pawn_id": 80,
+      "thing_id": "Human80",
+      "part": "Shoulder",
+      "damage_def": "Cut",
+      "damage": 10.0,
+      "bleed_rate_before": 0.0,
+      "bleed_rate_after": 0.7272727,
+      "bleeding": true,
+      "downed": false,
+      "dead": false,
+      "extension": "rimplayer-test",
+      "capability": "injure"
+    },
+    "log_tag": "TEST_SCENARIO_SETUP",
+    "harness_treated": false
+  },
+  "treatment_verification": {
+    "ok": false
+  },
+  "reset": {
+    "ok": true,
+    "baseline": "rimplayer_scenario_medical_baseline",
+    "reload_tick": 2944,
+    "hostile_after": 0,
+    "hostile_presence_after": false,
+    "combat_phase_after": "NO_THREAT",
+    "population_after": 3,
+    "drafted_after": [],
+    "paused_after": false,
+    "windows_after": [
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      },
+      {
+        "window_type": "EditWindow_Log",
+        "force_pause": false
+      },
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      }
+    ],
+    "blocking_dialog": false,
+    "baseline_tick": 588,
+    "baseline_colonist_ids": [
+      77,
+      80,
+      83
+    ],
+    "patient_after": {
+      "patient_id": 80,
+      "found": true,
+      "bleeding": false,
+      "bleed_rate": 0.0,
+      "downed": false,
+      "drafted": false,
+      "is_tended": false,
+      "tendable_now": false,
+      "hediffs": [],
+      "urgent_medical_alert": false,
+      "game_tick": 3020
+    }
+  },
+  "failures": [
+    {
+      "category": "MEDICAL_NOT_DETECTED",
+      "message": "ticks bound hit",
+      "bound": {
+        "kind": "ticks",
+        "phase": "WAITING_FOR_DETECTION",
+        "wall_s": 18.087822400033474,
+        "tick_delta": 7191,
+        "pause_kind": null
+      }
+    }
+  ],
+  "ctrl001": [],
+  "harness_treated": false,
+  "catalogue": {
+    "SCN-001": "no-progress watchdog (30s)",
+    "CTRL-001": "disabled Hauling/Hunting proposals (catalogue only)",
+    "UX-001": "banner ASCII (SCENARIO-03)"
+  },
+  "wall_time_s": 135.895,
+  "injury_docs": {
+    "rimapi_edit_health_can_injure": false,
+    "chosen_path": "rimplayer-test/injure extension",
+    "edit_health_route": "/api/v1/pawn/edit/health",
+    "injure_route": "/api/extensions/rimplayer-test/injure"
+  },
+  "savedata": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+  "bot_disposable": true,
+  "run_id": "6739fe51-914f-4634-9920-880c69bc483a",
+  "timeline_id": "86ed13d4-f1b3-4ab9-8278-53bc8355b8f1",
+  "prepare": {
+    "ok": true,
+    "suite": "run_prepare",
+    "start_result": "SUCCESS",
+    "mode": "started",
+    "tile_id": "100781",
+    "world_seed": "backgammon",
+    "population": 3,
+    "game_tick": 258
+  },
+  "pre_baseline": {
+    "game_tick": 588,
+    "population": 3,
+    "hostile_presence": false,
+    "hostile_count": 0,
+    "combat_phase": "NO_THREAT",
+    "under_attack": false,
+    "colonist_ids": [
+      77,
+      80,
+      83
+    ],
+    "drafted_ids": [],
+    "alerts": [],
+    "paused": false,
+    "map_id": 0
+  },
+  "injure_capability": {
+    "ok": true,
+    "http_status": 200,
+    "route": "/api/extensions/rimplayer-test/health",
+    "error_message": null,
+    "body": {
+      "extension": "rimplayer-test",
+      "status": "ok",
+      "capability": "clear-raid,injure",
+      "capabilities": [
+        "clear-raid",
+        "injure"
+      ]
+    },
+    "has_injure": true
+  },
+  "executor_still_forbids_edit_health": true,
+  "executor_still_forbids_injure": true,
+  "reason": "MEDICAL_NOT_DETECTED",
+  "post_reset_timeline_id": "cfca7d7a-7a23-43e2-bebb-9c6e0d268170",
+  "suite_continue": true,
+  "setup_not_gameplay_actions": true,
+  "phase_timeline": [
+    {
+      "from": "STARTING",
+      "to": "STARTING",
+      "game_tick": 0,
+      "wall_s": 0.0,
+      "note": "prepare_colony"
+    },
+    {
+      "from": "STARTING",
+      "to": "BASELINE",
+      "game_tick": 588,
+      "wall_s": 98.175,
+      "note": ""
+    },
+    {
+      "from": "BASELINE",
+      "to": "TRIGGERING",
+      "game_tick": 588,
+      "wall_s": 3.169,
+      "note": ""
+    },
+    {
+      "from": "TRIGGERING",
+      "to": "WAITING_FOR_DETECTION",
+      "game_tick": 2177,
+      "wall_s": 0.341,
+      "note": ""
+    },
+    {
+      "from": "WAITING_FOR_DETECTION",
+      "to": "RESETTING",
+      "game_tick": 9368,
+      "wall_s": 18.095,
+      "note": ""
+    },
+    {
+      "from": "RESETTING",
+      "to": "VERIFYING_RESET",
+      "game_tick": 3020,
+      "wall_s": 15.852,
+      "note": ""
+    },
+    {
+      "from": "VERIFYING_RESET",
+      "to": "COMPLETE",
+      "game_tick": 3020,
+      "wall_s": 0.0,
+      "note": ""
+    }
+  ],
+  "no_progress_events": 0,
+  "pause_events": []
+}

@@ -1,0 +1,142 @@
+{
+  "commands": [
+    {
+      "name": "git_diff_check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "D:\\Rim_worldplayer",
+      "exit_code": 0,
+      "log": "D:/Rim_worldplayer/artifacts/diagnostic/20260923T034340Z/01_repo/git_diff_check.log",
+      "ok": true
+    },
+    {
+      "name": "ruff",
+      "command": [
+        "C:\\Python313\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "cwd": "D:\\Rim_worldplayer",
+      "exit_code": 0,
+      "log": "D:/Rim_worldplayer/artifacts/diagnostic/20260923T034340Z/01_repo/ruff.log",
+      "ok": true
+    },
+    {
+      "name": "mypy",
+      "command": [
+        "C:\\Python313\\python.exe",
+        "-m",
+        "mypy",
+        "src/rimplayer"
+      ],
+      "cwd": "D:\\Rim_worldplayer",
+      "exit_code": 0,
+      "log": "D:/Rim_worldplayer/artifacts/diagnostic/20260923T034340Z/01_repo/mypy.log",
+      "ok": true
+    },
+    {
+      "name": "pytest",
+      "command": [
+        "C:\\Python313\\python.exe",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "cwd": "D:\\Rim_worldplayer",
+      "exit_code": 0,
+      "log": "D:/Rim_worldplayer/artifacts/diagnostic/20260923T034340Z/01_repo/pytest.log",
+      "ok": true
+    },
+    {
+      "name": "npm_test",
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "test",
+        "--",
+        "--run"
+      ],
+      "cwd": "D:\\Rim_worldplayer\\dashboard",
+      "exit_code": 0,
+      "log": "D:/Rim_worldplayer/artifacts/diagnostic/20260923T034340Z/01_repo/npm_test.log",
+      "ok": true
+    },
+    {
+      "name": "npm_build",
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "run",
+        "build"
+      ],
+      "cwd": "D:\\Rim_worldplayer\\dashboard",
+      "exit_code": 0,
+      "log": "D:/Rim_worldplayer/artifacts/diagnostic/20260923T034340Z/01_repo/npm_build.log",
+      "ok": true
+    },
+    {
+      "name": "bridge_build",
+      "command": [
+        "dotnet",
+        "build",
+        "D:\\Rim_worldplayer\\mods\\RimPlayerBridge\\Source\\RimPlayerBridge.csproj",
+        "-c",
+        "Release"
+      ],
+      "cwd": "D:\\Rim_worldplayer\\mods\\RimPlayerBridge\\Source",
+      "exit_code": 0,
+      "log": "D:/Rim_worldplayer/artifacts/diagnostic/20260923T034340Z/06_bridge/bridge_build.log",
+      "ok": true,
+      "status": "OFFLINE_PASS",
+      "dll_paths": [
+        "D:\\Rim_worldplayer\\mods\\RimPlayerBridge\\Source\\obj\\Release\\RimPlayerBridge.dll",
+        "D:\\Rim_worldplayer\\mods\\RimPlayerBridge\\1.5\\Assemblies\\RimPlayerBridge.dll"
+      ],
+      "dll_present": true
+    }
+  ],
+  "ok": true,
+  "counts": {
+    "mypy": {
+      "files": 167,
+      "ok_message": true
+    },
+    "pytest": {
+      "passed": 417,
+      "skipped": 1,
+      "failed": 0
+    },
+    "vitest": {
+      "passed": 8,
+      "failed": null
+    },
+    "dashboard_bundles": [
+      "index-BI0ijaI1.js",
+      "index-awKtuxcP.css",
+      "index.html"
+    ],
+    "offline_ok": true
+  },
+  "bridge": {
+    "command": [
+      "dotnet",
+      "build",
+      "D:\\Rim_worldplayer\\mods\\RimPlayerBridge\\Source\\RimPlayerBridge.csproj",
+      "-c",
+      "Release"
+    ],
+    "cwd": "D:\\Rim_worldplayer\\mods\\RimPlayerBridge\\Source",
+    "exit_code": 0,
+    "log": "D:/Rim_worldplayer/artifacts/diagnostic/20260923T034340Z/06_bridge/bridge_build.log",
+    "ok": true,
+    "status": "OFFLINE_PASS",
+    "dll_paths": [
+      "D:\\Rim_worldplayer\\mods\\RimPlayerBridge\\Source\\obj\\Release\\RimPlayerBridge.dll",
+      "D:\\Rim_worldplayer\\mods\\RimPlayerBridge\\1.5\\Assemblies\\RimPlayerBridge.dll"
+    ],
+    "dll_present": true
+  }
+}

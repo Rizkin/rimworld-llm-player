@@ -1,0 +1,39 @@
+{
+  "suite": "combat",
+  "ok": true,
+  "sse_required": false,
+  "sse_connected": false,
+  "ai_mode": "none",
+  "planner_invoked": false,
+  "god_mode": false,
+  "loaded_save": "rimplayer_gate5_temperate",
+  "demonstrated": {
+    "weapon_assignment": true,
+    "draft": true,
+    "movement": true,
+    "ownership": true,
+    "threat_clear": true,
+    "undraft": true,
+    "medical": true
+  },
+  "result_log": {
+    "medical": "NO_TARGET",
+    "draft": "SUCCESS",
+    "weapon_assignment": "already_equipped_or_no_target",
+    "movement": "ACCEPTED_PENDING",
+    "threat_clear": "no_hostiles_safe_window",
+    "undraft": "SUCCESS"
+  },
+  "hostiles_seen": false,
+  "combat_phase": "NO_THREAT",
+  "ownership": {},
+  "population": 3,
+  "parser_errors": 0,
+  "mutation_attempts": 12,
+  "save_name": "rimplayer_gate6_combat",
+  "start_tick": 184147,
+  "end_tick": 194488,
+  "drill_step": "done",
+  "elapsed_s": 73.088,
+  "run_id": "aafe18a1-65a6-4ea5-b8f5-77aabf35bc52"
+}

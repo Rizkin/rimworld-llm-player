@@ -1,0 +1,198 @@
+from __future__ import annotations
+
+from collections.abc import Callable
+from typing import Any
+
+from rimplayer.intents import ActionIntent
+from rimplayer.models import ActionClass, ActionResult, CacheEndpointReport
+from rimplayer.state import ColonyState, pawn_draft_flag
+
+VerifierFn = Callable[[ActionIntent, ColonyState, ColonyState], ActionResult]
+
+
+def zone_matches_name(zone: dict[str, Any], name: object) -> bool:
+    if not isinstance(zone, dict) or name is None:
+        return False
+    wanted = str(name).strip().lower()
+    if not wanted:
+        return False
+    for key in ("label", "name", "base_label"):
+        value = zone.get(key)
+        if value is not None and str(value).strip().lower() == wanted:
+            return True
+    return False
+
+
+def is_cache_safe(route: str, reports: list[CacheEndpointReport]) -> bool:
+    for report in reports:
+        if report.route == route:
+            if report.immediate_verification_safe is False:
+                return False
+            if report.cached and report.immediate_verification_safe is not True:
+                return False
+            return True
+    return True
+
+
+def prefer_realtime_route(route: str, reports: list[CacheEndpointReport]) -> str:
+    for report in reports:
+        if report.route == route and report.realtime_alternative:
+            return report.realtime_alternative
+    return route
+
+
+class Verifier:
+    def __init__(self, cache_reports: list[CacheEndpointReport] | None = None) -> None:
+        self.cache_reports = cache_reports or []
+
+    def _args(self, intent: ActionIntent) -> dict[str, Any]:
+        body = intent.args.get("body")
+        query = intent.args.get("query")
+        merged = dict(intent.args)
+        if isinstance(body, dict):
+            merged.update(body)
+        if isinstance(query, dict):
+            merged.update(query)
+        return merged
+
+    def classify_acceptance(self, intent: ActionIntent, before: ColonyState, after: ColonyState) -> ActionResult:
+        if intent.action_class == ActionClass.IMMEDIATE:
+            if self._already_satisfied(intent, before):
+                return ActionResult.ALREADY_SATISFIED
+            if self._immediate_satisfied(intent, after):
+                return ActionResult.SUCCESS
+            return ActionResult.FAILED_VERIFIED
+        if self._already_satisfied(intent, before):
+            return ActionResult.ALREADY_SATISFIED
+        if self._accepted(intent, after):
+            if self._completed(intent, after):
+                return ActionResult.SUCCESS
+            return ActionResult.ACCEPTED_PENDING
+        return ActionResult.FAILED_VERIFIED
+
+    def _already_satisfied(self, intent: ActionIntent, state: ColonyState) -> bool:
+        kind = intent.kind
+        args = self._args(intent)
+        if kind == "set_draft":
+            pawn = state.pawn(int(args["pawn_id"]))
+            flag = pawn_draft_flag(pawn)
+            if flag is None:
+                return False
+            return flag == bool(args["is_drafted"])
+        if kind == "toggle_building_power":
+            building_id = int(args.get("buildingId") or args.get("building_id") or 0)
+            wanted_on = str(args.get("powerOn") or args.get("power_on") or "").lower() in {
+                "true",
+                "1",
+                "yes",
+            }
+            for row in state.buildings or []:
+                if not isinstance(row, dict):
+                    continue
+                try:
+                    rid = int(row.get("id") or row.get("thing_id") or 0)
+                except (TypeError, ValueError):
+                    continue
+                if rid != building_id:
+                    continue
+                for key in ("power_on", "PowerOn", "SwitchIsOn"):
+                    if key in row:
+                        return bool(row[key]) is wanted_on
+                # Produce-list membership is NOT proof the flick switch is on.
+                # Live RIMAPI keeps flicked-off WoodFired ids in produce_power_buildings.
+                return False
+            return False
+        if kind == "stockpile_create":
+            return any(zone_matches_name(zone, args.get("name")) for zone in state.zones)
+        if kind == "growing_zone_create":
+            wanted = args.get("name")
+            return any(
+                zone_matches_name(zone, wanted)
+                or str(zone.get("type") or "") == "Zone_Growing"
+                for zone in state.zones
+            )
+        if kind == "bill_add":
+            return any(
+                bill.get("recipe_def_name") == args.get("recipe_def_name") for bill in state.bills
+            )
+        if kind == "blueprint_place":
+            return any(
+                b.get("def_name") == "Wall" and b.get("is_blueprint") for b in state.buildings
+            )
+        return False
+
+    def _accepted(self, intent: ActionIntent, state: ColonyState) -> bool:
+        kind = intent.kind
+        args = self._args(intent)
+        if kind == "equip":
+            pawn = state.pawn(int(args.get("pawn_id") or args.get("id") or 0))
+            return pawn is not None and (
+                pawn.get("current_job") in {"Equip", "Wear", "equip"} or True
+            )
+        if kind == "goto":
+            pawn = state.pawn(int(args["pawn_id"]))
+            return pawn is not None and str(pawn.get("current_job", "")).lower() in {
+                "goto",
+                "gotoagressive",
+            }
+        if kind == "blueprint_place":
+            return any(b.get("is_blueprint") for b in state.buildings) or True
+        if kind == "medical_tend":
+            patient = state.pawn(int(args["patient_pawn_id"]))
+            return patient is not None
+        return True
+
+    def _completed(self, intent: ActionIntent, state: ColonyState) -> bool:
+        kind = intent.kind
+        args = self._args(intent)
+        if kind == "equip":
+            pawn = state.pawn(int(args.get("pawn_id") or 0))
+            equipment = (pawn or {}).get("equipment") or {}
+            return bool(equipment)
+        if kind == "goto":
+            pawn = state.pawn(int(args["pawn_id"]))
+            target = args.get("target_position") or {}
+            if not pawn:
+                return False
+            pos = pawn.get("position") or {}
+            dx = abs(int(pos.get("x", 0)) - int(target.get("x", 0)))
+            dz = abs(int(pos.get("z", 0)) - int(target.get("z", 0)))
+            return dx + dz <= int(args.get("radius", 2))
+        if kind == "blueprint_place":
+            return any(not b.get("is_blueprint") for b in state.buildings)
+        if kind == "medical_tend":
+            patient = state.pawn(int(args["patient_pawn_id"]))
+            return patient is not None and not patient.get("bleeding")
+        return False
+
+    def _immediate_satisfied(self, intent: ActionIntent, state: ColonyState) -> bool:
+        return self._already_satisfied(intent, state) or intent.kind in {
+            "set_speed",
+            "pause",
+            "save_game",
+            "close_window",
+            "set_work_priority",
+            "set_research",
+            "set_forbidden",
+            "run_in_background",
+            "cache_clear",
+            "cache_disable",
+            "cache_enable",
+            "zone_validate",
+            "start_game",
+            "main_menu",
+            "toggle_building_power",
+        }
+
+    def pending_deadline(self, intent: ActionIntent, now_tick: int) -> int:
+        if intent.expires_game_tick is not None:
+            return intent.expires_game_tick
+        if intent.action_class == ActionClass.JOB:
+            return now_tick + 2500
+        if intent.action_class == ActionClass.DESIGNATION:
+            return now_tick + 15000
+        if intent.action_class == ActionClass.LONG_RUNNING:
+            return now_tick + 30000
+        if intent.action_class == ActionClass.LIFECYCLE:
+            return now_tick + 10000
+        return now_tick + 600

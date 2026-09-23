@@ -1,0 +1,1355 @@
+{
+  "scenario": "food",
+  "scenario_id": "SCENARIO-05",
+  "verdict": "FAIL",
+  "runner_verdict": "PASS",
+  "gate_9b_touched": false,
+  "normal_profile_touched": false,
+  "artifact_dir": "artifacts\\scenarios\\20260923T104651Z\\survival-pack\\food",
+  "contract_capability": "INSUFFICIENT_RIMAPI_FOOD_DEPLETE",
+  "harness_capability": "SUFFICIENT_FOOD_DEPLETE_EXTENSION",
+  "setup_calls": [
+    {
+      "tag": "TEST_SCENARIO_SETUP",
+      "method": "POST",
+      "route": "/api/extensions/rimplayer-test/food-deplete",
+      "body": {
+        "map_id": 0,
+        "remove_meals": true,
+        "keep_raw": true,
+        "hunger_level": 0.35
+      },
+      "category": "TRANSPORT_SUCCESS",
+      "http_status": 200,
+      "ok": true,
+      "error_message": null
+    }
+  ],
+  "cleanup_calls": [],
+  "controller_response": {
+    "food_detected": true,
+    "food_production_response": false,
+    "food_work_priority_accepted": false,
+    "food_production_capability_unavailable": false,
+    "food_action_count": 0,
+    "action_intents": [
+      {
+        "source": "medical",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 260493
+      },
+      {
+        "source": "medical",
+        "kind": "medical_tend",
+        "semantic": "medical_tend",
+        "tick": 260628
+      },
+      {
+        "source": "medical",
+        "kind": "bed_rest",
+        "semantic": "bed_rest",
+        "tick": 260740
+      },
+      {
+        "source": "medical",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 260791
+      },
+      {
+        "source": "medical",
+        "kind": "medical_tend",
+        "semantic": "medical_tend",
+        "tick": 260898
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 261009
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 261063
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 261119
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 261172
+      },
+      {
+        "source": "medical",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 261274
+      },
+      {
+        "source": "medical",
+        "kind": "medical_tend",
+        "semantic": "medical_tend",
+        "tick": 261355
+      },
+      {
+        "source": "medical",
+        "kind": "bed_rest",
+        "semantic": "bed_rest",
+        "tick": 261407
+      },
+      {
+        "source": "medical",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 261459
+      },
+      {
+        "source": "medical",
+        "kind": "medical_tend",
+        "semantic": "medical_tend",
+        "tick": 261512
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 261561
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 261614
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 261664
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 261713
+      },
+      {
+        "source": "medical",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 261934
+      },
+      {
+        "source": "medical",
+        "kind": "medical_tend",
+        "semantic": "medical_tend",
+        "tick": 262012
+      },
+      {
+        "source": "medical",
+        "kind": "bed_rest",
+        "semantic": "bed_rest",
+        "tick": 262061
+      },
+      {
+        "source": "medical",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 262110
+      },
+      {
+        "source": "medical",
+        "kind": "medical_tend",
+        "semantic": "medical_tend",
+        "tick": 262163
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 262215
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 262266
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 262315
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 262365
+      },
+      {
+        "source": "medical",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 262582
+      },
+      {
+        "source": "medical",
+        "kind": "medical_tend",
+        "semantic": "medical_tend",
+        "tick": 262713
+      },
+      {
+        "source": "medical",
+        "kind": "bed_rest",
+        "semantic": "bed_rest",
+        "tick": 262818
+      },
+      {
+        "source": "medical",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 262867
+      },
+      {
+        "source": "medical",
+        "kind": "medical_tend",
+        "semantic": "medical_tend",
+        "tick": 262918
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 263017
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 263067
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 263126
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 263178
+      },
+      {
+        "source": "medical",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 263401
+      },
+      {
+        "source": "medical",
+        "kind": "medical_tend",
+        "semantic": "medical_tend",
+        "tick": 263483
+      },
+      {
+        "source": "medical",
+        "kind": "bed_rest",
+        "semantic": "bed_rest",
+        "tick": 263545
+      },
+      {
+        "source": "medical",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 263597
+      },
+      {
+        "source": "medical",
+        "kind": "medical_tend",
+        "semantic": "medical_tend",
+        "tick": 263652
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 263702
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 263751
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 263803
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 263853
+      },
+      {
+        "source": "medical",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 264093
+      },
+      {
+        "source": "medical",
+        "kind": "medical_tend",
+        "semantic": "medical_tend",
+        "tick": 264169
+      },
+      {
+        "source": "medical",
+        "kind": "bed_rest",
+        "semantic": "bed_rest",
+        "tick": 264219
+      },
+      {
+        "source": "medical",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 264267
+      },
+      {
+        "source": "medical",
+        "kind": "medical_tend",
+        "semantic": "medical_tend",
+        "tick": 264315
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 264365
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 264412
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 264461
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 264509
+      },
+      {
+        "source": "medical",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 264724
+      },
+      {
+        "source": "medical",
+        "kind": "medical_tend",
+        "semantic": "medical_tend",
+        "tick": 264800
+      },
+      {
+        "source": "medical",
+        "kind": "bed_rest",
+        "semantic": "bed_rest",
+        "tick": 264849
+      },
+      {
+        "source": "medical",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 264898
+      },
+      {
+        "source": "medical",
+        "kind": "medical_tend",
+        "semantic": "medical_tend",
+        "tick": 264950
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 264999
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 265049
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 265099
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 265148
+      }
+    ],
+    "executor_results": [
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "medical"
+      },
+      {
+        "kind": "medical_tend",
+        "result": "SUCCESS",
+        "source": "medical"
+      },
+      {
+        "kind": "bed_rest",
+        "result": "REJECTED",
+        "source": "medical"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "medical"
+      },
+      {
+        "kind": "medical_tend",
+        "result": "SUCCESS",
+        "source": "medical"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "medical"
+      },
+      {
+        "kind": "medical_tend",
+        "result": "ALREADY_SATISFIED",
+        "source": "medical"
+      },
+      {
+        "kind": "bed_rest",
+        "result": "REJECTED",
+        "source": "medical"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "medical"
+      },
+      {
+        "kind": "medical_tend",
+        "result": "ALREADY_SATISFIED",
+        "source": "medical"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "medical"
+      },
+      {
+        "kind": "medical_tend",
+        "result": "ALREADY_SATISFIED",
+        "source": "medical"
+      },
+      {
+        "kind": "bed_rest",
+        "result": "REJECTED",
+        "source": "medical"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "medical"
+      },
+      {
+        "kind": "medical_tend",
+        "result": "ALREADY_SATISFIED",
+        "source": "medical"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "medical"
+      },
+      {
+        "kind": "medical_tend",
+        "result": "SUCCESS",
+        "source": "medical"
+      },
+      {
+        "kind": "bed_rest",
+        "result": "REJECTED",
+        "source": "medical"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "medical"
+      },
+      {
+        "kind": "medical_tend",
+        "result": "SUCCESS",
+        "source": "medical"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "medical"
+      },
+      {
+        "kind": "medical_tend",
+        "result": "ALREADY_SATISFIED",
+        "source": "medical"
+      },
+      {
+        "kind": "bed_rest",
+        "result": "REJECTED",
+        "source": "medical"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "medical"
+      },
+      {
+        "kind": "medical_tend",
+        "result": "ALREADY_SATISFIED",
+        "source": "medical"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "medical"
+      },
+      {
+        "kind": "medical_tend",
+        "result": "ALREADY_SATISFIED",
+        "source": "medical"
+      },
+      {
+        "kind": "bed_rest",
+        "result": "CIRCUIT_OPEN",
+        "source": "medical"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "medical"
+      },
+      {
+        "kind": "medical_tend",
+        "result": "ALREADY_SATISFIED",
+        "source": "medical"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "medical"
+      },
+      {
+        "kind": "medical_tend",
+        "result": "ALREADY_SATISFIED",
+        "source": "medical"
+      },
+      {
+        "kind": "bed_rest",
+        "result": "CIRCUIT_OPEN",
+        "source": "medical"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "medical"
+      },
+      {
+        "kind": "medical_tend",
+        "result": "ALREADY_SATISFIED",
+        "source": "medical"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      }
+    ],
+    "executor_routes": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "catalogue": [],
+    "forbidden_route_via_executor": false,
+    "detect_ticks": 871,
+    "response_ticks": null,
+    "effect_ticks": null,
+    "food_before": {
+      "food_days": 0.0,
+      "food_band": "CRITICAL",
+      "starving_colonists": 0,
+      "meal_stacks": 0,
+      "raw_food_stacks": 0,
+      "accessible_food_stacks": 0,
+      "food_alert": true,
+      "food_alerts": [
+        {
+          "label": "Need meal source",
+          "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+          "priority": "Medium",
+          "targets": [],
+          "cells": []
+        },
+        {
+          "label": "Low food",
+          "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 2\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+          "priority": "High",
+          "targets": [],
+          "cells": []
+        }
+      ],
+      "hunger_levels": [
+        0.215200454,
+        0.7439999
+      ],
+      "hunger_min": 0.215200454,
+      "hunger_exposed": true,
+      "game_tick": 258200
+    },
+    "capable_pawn": {
+      "id": 65,
+      "works": [
+        "Cooking",
+        "Hunting",
+        "Growing"
+      ],
+      "priorities": {
+        "Cooking": null,
+        "Hunting": 3,
+        "Growing": null
+      },
+      "hunger": 0.215200454,
+      "job": null
+    },
+    "medical_production_response": true,
+    "medical_action_count": 14,
+    "medical_tend_accepted": true,
+    "medical_tend_attempted": true,
+    "medical_tend_results": [
+      "SUCCESS",
+      "SUCCESS",
+      "ALREADY_SATISFIED",
+      "ALREADY_SATISFIED",
+      "ALREADY_SATISFIED",
+      "ALREADY_SATISFIED",
+      "SUCCESS",
+      "SUCCESS",
+      "ALREADY_SATISFIED",
+      "ALREADY_SATISFIED",
+      "ALREADY_SATISFIED",
+      "ALREADY_SATISFIED",
+      "ALREADY_SATISFIED",
+      "ALREADY_SATISFIED"
+    ]
+  },
+  "cleanup": {
+    "attempted": true,
+    "ok": true,
+    "method": "baseline_reload_deferred",
+    "controller_success": false,
+    "note": "No admin meal restore"
+  },
+  "baseline": {
+    "save_name": "rimplayer_survival_pack_baseline",
+    "game_tick": 258200,
+    "colonist_ids": [
+      65,
+      39615
+    ],
+    "drafted_ids": [],
+    "alerts": [
+      {
+        "label": "Need colonist beds",
+        "explanation": "You have more colonists than you have colonist beds. Someone will lack a place to sleep.\n\nEither make more beds, or change a prisoner bed to a colonist bed.\n\nIf you have no resources, sleeping spots are free and can be placed instantly.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Need recreation variety",
+        "explanation": "There are only 2 different recreation types available in Colony, but at the current expectations level (very low), colonists need 3 different kinds of recreation to remain satisfied. Provide recreation variety supplying a new, different kind of recreation.\n\nAvailable recreation types:\n  - Solitary relaxation\r\n  - Social interaction\n\nMissing recreation types:\n  - Dexterity play\n  - Cerebral play\n  - Television watching\n  - Telescope study\n  - Music\n  - Chemical consumption\n  - Food consumption\n  - Reading\n\nNote: You can check the recreation type of any item in its stats page, accessible with the 'i' button.",
+        "priority": "Medium",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Pen needed",
+        "explanation": "Some of your tame animals are roamers. If not kept in a pen or roped to a caravan hitching spot, they will wander away.\r\n\r\nCreate an animal pen by building a pen marker inside a fenced, barricaded, or walled area. Select the pen marker to see which animals it accepts and how many its pen can support.\n\nYour animal handlers will bring animals to their assigned pen automatically.\n\nA pen needs a door or gate to admit animals.",
+        "priority": "Medium",
+        "targets": [
+          37538,
+          37539,
+          37540,
+          37541,
+          37542,
+          37543,
+          37544,
+          37545
+        ],
+        "cells": []
+      },
+      {
+        "label": "Need meal source",
+        "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+        "priority": "Medium",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Need defenses",
+        "explanation": "You've been here some time and have probably been seen. Pirate raids will start soon.\n\nYou should prepare defenses, like sandbags or traps.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Low medicine",
+        "explanation": "You have no medicine left in storage.\n\nBuy more medicine from traders.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Low food",
+        "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 2\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Colonist left unburied",
+        "explanation": "A colonist is left unburied.\n\nThis may negatively affect your colonists' mood.",
+        "priority": "High",
+        "targets": [
+          38419,
+          39066
+        ],
+        "cells": []
+      },
+      {
+        "label": "1 colonists idle",
+        "explanation": "These colonists are wandering idly:\n  - Eduard\n\nYou should probably find them something productive to do.",
+        "priority": "Medium",
+        "targets": [
+          39615
+        ],
+        "cells": []
+      },
+      {
+        "label": "Colonist needs rescue",
+        "explanation": "These colonists are incapacitated on the ground:\n  - Elsbeth\r\n\nSend another colonist to rescue them and carry them back to bed.\n\n(To rescue, select another colonist, then right click on the victim and select Rescue.)",
+        "priority": "Critical",
+        "targets": [
+          65
+        ],
+        "cells": []
+      },
+      {
+        "label": "Medical treatment needed",
+        "explanation": "These people need medical treatment. Without it, they may die of their wounds, or their wounds may become permanent.\n  - Eduard\n\nTreat them by sending them to a medical bed.\n\n(First, assign a medical bed by selecting it and toggling it into a medical bed. Then, select the wounded person and right-click on the medical bed to make them a patient.)",
+        "priority": "High",
+        "targets": [
+          39615
+        ],
+        "cells": []
+      }
+    ],
+    "population": 2,
+    "map_id": 0,
+    "food": {
+      "food_days": 0.0,
+      "food_band": "CRITICAL",
+      "starving_colonists": 0,
+      "meal_stacks": 0,
+      "raw_food_stacks": 0,
+      "accessible_food_stacks": 0,
+      "food_alert": true,
+      "food_alerts": [
+        {
+          "label": "Need meal source",
+          "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+          "priority": "Medium",
+          "targets": [],
+          "cells": []
+        },
+        {
+          "label": "Low food",
+          "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 2\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+          "priority": "High",
+          "targets": [],
+          "cells": []
+        }
+      ],
+      "hunger_levels": [
+        0.215200454,
+        0.7439999
+      ],
+      "hunger_min": 0.215200454,
+      "hunger_exposed": true,
+      "game_tick": 258200
+    },
+    "food_capable": [
+      {
+        "id": 65,
+        "works": [
+          "Cooking",
+          "Hunting",
+          "Growing"
+        ],
+        "priorities": {
+          "Cooking": null,
+          "Hunting": 3,
+          "Growing": null
+        },
+        "hunger": 0.215200454,
+        "job": null
+      },
+      {
+        "id": 39615,
+        "works": [
+          "Cooking",
+          "Hunting",
+          "Growing"
+        ],
+        "priorities": {
+          "Cooking": null,
+          "Hunting": 3,
+          "Growing": null
+        },
+        "hunger": 0.7439999,
+        "job": null
+      }
+    ],
+    "program_state": "Playing",
+    "heartbeat_healthy": true
+  },
+  "food_setup": {
+    "ok": true,
+    "http_status": 200,
+    "body": {
+      "map_id": 0,
+      "remove_meals": true,
+      "keep_raw": true,
+      "hunger_level": 0.35
+    },
+    "response": {
+      "map_id": 0,
+      "meals_removed_count": 57,
+      "meal_stacks_touched": 12,
+      "hunger_level": 0.35,
+      "hunger_nudged_colonists": 2,
+      "remove_meals": true,
+      "keep_raw": true,
+      "extension": "rimplayer-test",
+      "capability": "food-deplete"
+    },
+    "log_tag": "TEST_SCENARIO_SETUP"
+  },
+  "effect_verification": {
+    "ok": false,
+    "accepted_action_result_alone_not_pass": true
+  },
+  "reset": {
+    "ok": true,
+    "baseline": "rimplayer_survival_pack_baseline",
+    "reload_tick": 259782,
+    "hostile_after": 0,
+    "hostile_presence_after": false,
+    "combat_phase_after": "NO_THREAT",
+    "population_after": 2,
+    "drafted_after": [],
+    "paused_after": false,
+    "windows_after": [
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      },
+      {
+        "window_type": "EditWindow_Log",
+        "force_pause": false
+      },
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      },
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      }
+    ],
+    "blocking_dialog": false,
+    "baseline_tick": 258200,
+    "baseline_colonist_ids": [
+      65,
+      39615
+    ]
+  },
+  "failures": [
+    {
+      "category": "FOOD_NO_RESPONSE",
+      "message": "wall bound hit",
+      "bound": {
+        "kind": "wall",
+        "phase": "WAITING_FOR_RESPONSE",
+        "wall_s": 66.88948749995325,
+        "tick_delta": 3975,
+        "pause_kind": null
+      }
+    }
+  ],
+  "ctrl001": [],
+  "catalogue": [],
+  "catalogue_legend": {
+    "FOOD_NOT_DETECTED": "no pressure within detection bound",
+    "FOOD_NO_RESPONSE": "no cook/grow/hunt priority within response bound",
+    "FOOD_NO_EFFECT": "no food_days/meal/hunger/job effect within 90s/15000",
+    "FOOD_PRODUCTION_CAPABILITY_UNAVAILABLE": "bill_add CAPABILITY_MISSING",
+    "SCENARIO_RESET_FAILED": "baseline reload failed \u2014 stop suite"
+  },
+  "wall_time_s": 111.656,
+  "savedata": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+  "bot_disposable": true,
+  "run_id": "7d7c2a88-ad32-4d39-90ce-c17d9c932cf9",
+  "timeline_id": "e7265348-c04a-4b1c-b344-a52d2020aa95",
+  "prepare": {
+    "ok": true,
+    "suite": "run_prepare",
+    "mode": "attached",
+    "tile_id": null,
+    "population": 2,
+    "game_tick": 258200
+  },
+  "pre_baseline": {
+    "game_tick": 258200,
+    "population": 2,
+    "hostile_presence": false,
+    "hostile_count": 0,
+    "combat_phase": "NO_THREAT",
+    "under_attack": false,
+    "colonist_ids": [
+      65,
+      39615
+    ],
+    "drafted_ids": [],
+    "alerts": [
+      {
+        "label": "Need colonist beds",
+        "explanation": "You have more colonists than you have colonist beds. Someone will lack a place to sleep.\n\nEither make more beds, or change a prisoner bed to a colonist bed.\n\nIf you have no resources, sleeping spots are free and can be placed instantly.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Need recreation variety",
+        "explanation": "There are only 2 different recreation types available in Colony, but at the current expectations level (very low), colonists need 3 different kinds of recreation to remain satisfied. Provide recreation variety supplying a new, different kind of recreation.\n\nAvailable recreation types:\n  - Solitary relaxation\r\n  - Social interaction\n\nMissing recreation types:\n  - Dexterity play\n  - Cerebral play\n  - Television watching\n  - Telescope study\n  - Music\n  - Chemical consumption\n  - Food consumption\n  - Reading\n\nNote: You can check the recreation type of any item in its stats page, accessible with the 'i' button.",
+        "priority": "Medium",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Pen needed",
+        "explanation": "Some of your tame animals are roamers. If not kept in a pen or roped to a caravan hitching spot, they will wander away.\r\n\r\nCreate an animal pen by building a pen marker inside a fenced, barricaded, or walled area. Select the pen marker to see which animals it accepts and how many its pen can support.\n\nYour animal handlers will bring animals to their assigned pen automatically.\n\nA pen needs a door or gate to admit animals.",
+        "priority": "Medium",
+        "targets": [
+          37538,
+          37539,
+          37540,
+          37541,
+          37542,
+          37543,
+          37544,
+          37545
+        ],
+        "cells": []
+      },
+      {
+        "label": "Need meal source",
+        "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+        "priority": "Medium",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Need defenses",
+        "explanation": "You've been here some time and have probably been seen. Pirate raids will start soon.\n\nYou should prepare defenses, like sandbags or traps.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Low medicine",
+        "explanation": "You have no medicine left in storage.\n\nBuy more medicine from traders.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Low food",
+        "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 2\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Colonist left unburied",
+        "explanation": "A colonist is left unburied.\n\nThis may negatively affect your colonists' mood.",
+        "priority": "High",
+        "targets": [
+          38419,
+          39066
+        ],
+        "cells": []
+      },
+      {
+        "label": "1 colonists idle",
+        "explanation": "These colonists are wandering idly:\n  - Eduard\n\nYou should probably find them something productive to do.",
+        "priority": "Medium",
+        "targets": [
+          39615
+        ],
+        "cells": []
+      },
+      {
+        "label": "Colonist needs rescue",
+        "explanation": "These colonists are incapacitated on the ground:\n  - Elsbeth\r\n\nSend another colonist to rescue them and carry them back to bed.\n\n(To rescue, select another colonist, then right click on the victim and select Rescue.)",
+        "priority": "Critical",
+        "targets": [
+          65
+        ],
+        "cells": []
+      },
+      {
+        "label": "Medical treatment needed",
+        "explanation": "These people need medical treatment. Without it, they may die of their wounds, or their wounds may become permanent.\n  - Eduard\n\nTreat them by sending them to a medical bed.\n\n(First, assign a medical bed by selecting it and toggling it into a medical bed. Then, select the wounded person and right-click on the medical bed to make them a patient.)",
+        "priority": "High",
+        "targets": [
+          39615
+        ],
+        "cells": []
+      }
+    ],
+    "paused": true,
+    "map_id": 0
+  },
+  "food_capability": {
+    "ok": true,
+    "http_status": 200,
+    "route": "/api/extensions/rimplayer-test/health",
+    "error_message": null,
+    "body": {
+      "extension": "rimplayer-test",
+      "status": "ok",
+      "capability": "clear-raid,injure,fire,extinguish-fire,list-fires,food-deplete,clear-manhunters,set-temperature,clear-temperature,create-power-fixture,destroy-power-fixture",
+      "capabilities": [
+        "clear-raid",
+        "injure",
+        "fire",
+        "extinguish-fire",
+        "list-fires",
+        "food-deplete",
+        "clear-manhunters",
+        "set-temperature",
+        "clear-temperature",
+        "create-power-fixture",
+        "destroy-power-fixture"
+      ]
+    },
+    "has_food_deplete": true
+  },
+  "executor_still_forbids_food_deplete": true,
+  "reason": "FOOD_NO_RESPONSE",
+  "post_reset_timeline_id": "fac66b5b-412b-4fbb-aaff-debaee6f6af9",
+  "suite_continue": true,
+  "phase_timeline": [
+    {
+      "from": "STARTING",
+      "to": "STARTING",
+      "game_tick": 0,
+      "wall_s": 0.0,
+      "note": "prepare_colony"
+    },
+    {
+      "from": "STARTING",
+      "to": "BASELINE",
+      "game_tick": 258200,
+      "wall_s": 9.868,
+      "note": ""
+    },
+    {
+      "from": "BASELINE",
+      "to": "TRIGGERING",
+      "game_tick": 258200,
+      "wall_s": 3.105,
+      "note": ""
+    },
+    {
+      "from": "TRIGGERING",
+      "to": "WAITING_FOR_DETECTION",
+      "game_tick": 260352,
+      "wall_s": 3.682,
+      "note": ""
+    },
+    {
+      "from": "WAITING_FOR_DETECTION",
+      "to": "WAITING_FOR_RESPONSE",
+      "game_tick": 261223,
+      "wall_s": 13.176,
+      "note": ""
+    },
+    {
+      "from": "WAITING_FOR_RESPONSE",
+      "to": "TEST_CONDITION_CLEAR",
+      "game_tick": 265198,
+      "wall_s": 66.891,
+      "note": ""
+    },
+    {
+      "from": "TEST_CONDITION_CLEAR",
+      "to": "RESETTING",
+      "game_tick": 265198,
+      "wall_s": 0.001,
+      "note": ""
+    },
+    {
+      "from": "RESETTING",
+      "to": "VERIFYING_RESET",
+      "game_tick": 259782,
+      "wall_s": 14.349,
+      "note": ""
+    },
+    {
+      "from": "VERIFYING_RESET",
+      "to": "COMPLETE",
+      "game_tick": 259782,
+      "wall_s": 0.0,
+      "note": ""
+    }
+  ],
+  "no_progress_events": 0,
+  "pause_events": []
+}

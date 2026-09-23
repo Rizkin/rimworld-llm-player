@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "baseline": "rimplayer_scenario_temperature_baseline",
+  "reload_tick": 3778,
+  "hostile_after": 0,
+  "hostile_presence_after": false,
+  "combat_phase_after": "NO_THREAT",
+  "population_after": 3,
+  "drafted_after": [],
+  "paused_after": false,
+  "windows_after": [
+    {
+      "window_type": "ImmediateWindow",
+      "force_pause": false
+    },
+    {
+      "window_type": "ImmediateWindow",
+      "force_pause": false
+    }
+  ],
+  "blocking_dialog": false,
+  "baseline_tick": 2886,
+  "baseline_colonist_ids": [
+    633,
+    636,
+    639
+  ],
+  "temperature_after_reload": {
+    "temperature_c": 17.1196823,
+    "temperature_emergency": false,
+    "mode": null,
+    "temp_alerts": [],
+    "temp_alert": false,
+    "construction_priorities": {
+      "633": null,
+      "636": 3,
+      "639": null
+    },
+    "unfinished_critical_construction": 0,
+    "game_tick": 3778,
+    "safe_cell": null,
+    "candidate_count": 0,
+    "unresolvable_indoor_rooms": 0,
+    "temperature_safety_blocked": null
+  }
+}

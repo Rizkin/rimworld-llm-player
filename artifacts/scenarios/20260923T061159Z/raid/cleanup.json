@@ -1,0 +1,22 @@
+{
+  "attempted": true,
+  "ok": false,
+  "blocked": false,
+  "log_tag": "TEST_SCENARIO_CLEANUP",
+  "tracked": {
+    "pawn_thing_ids": [
+      "Trispike10298",
+      "Toughspike10299",
+      "Bulbfreak10300",
+      "Trispike10301",
+      "Human37272"
+    ],
+    "lord_load_ids": [
+      0,
+      1
+    ],
+    "lords_seen": 2
+  },
+  "production_response_before_cleanup": false,
+  "skipped_reason": "no_production_response"
+}

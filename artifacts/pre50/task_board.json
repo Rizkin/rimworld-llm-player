@@ -1,0 +1,22 @@
+{
+  "campaign": "PRE50-READINESS-05",
+  "track": "PRE50_CLOSE_BLOCKERS",
+  "updated_at": "2026-09-23T16:36:00Z",
+  "isolation": "BOT_DISPOSABLE_TEST",
+  "PRE50_READY": false,
+  "soak_50d": "NOT_STARTED",
+  "frozen_policy": {
+    "combat": "FROZEN",
+    "vector_rag": "OFF",
+    "gate_9b": "IMMUTABLE",
+    "normal_ludeon_profile": "IMMUTABLE"
+  },
+  "tracks": {
+    "A_power": {"state": "PASS_FUNCTIONAL", "live": "P001_FUNCTIONAL_PASS", "notes": "RESET_FAIL calm restore"},
+    "B_food": {"state": "FROZEN", "live": "FOOD_EFFECT_PASS"},
+    "C_temperature": {"state": "FROZEN", "live": "P003_CLASS_OK_P004_PASS"},
+    "G_actions": {"state": "PARTIAL", "live": "P005_NA_P006_ACCEPT_NO_READBACK"},
+    "H_hierarchy": {"state": "FROZEN", "live": "PASS"},
+    "dialogs": {"state": "FROZEN", "live": "P007_P008_PASS"}
+  }
+}

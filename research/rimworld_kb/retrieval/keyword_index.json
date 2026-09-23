@@ -1,0 +1,1489 @@
+{
+  "12 rice tiles": [
+    "CARD-0303"
+  ],
+  "12.7": [
+    "CARD-0301"
+  ],
+  "15-20 rice": [
+    "CARD-0303"
+  ],
+  "acidic smog": [
+    "CARD-0302"
+  ],
+  "adult human nutrition baseline": [
+    "CARD-0197"
+  ],
+  "always fight from cover": [
+    "CARD-0024"
+  ],
+  "always-on trade good pipeline": [
+    "CARD-0085"
+  ],
+  "animal_food_collapse: tamed animals star": [
+    "CARD-0140"
+  ],
+  "anomaly": [
+    "CARD-0016"
+  ],
+  "anomaly containment before aggressive ha": [
+    "CARD-0047"
+  ],
+  "anomaly_containment_failure: contained e": [
+    "CARD-0147"
+  ],
+  "anomaly_scholar": [
+    "CARD-0241"
+  ],
+  "archonexus": [
+    "CARD-0281"
+  ],
+  "avoid overproduction of food and drugs": [
+    "CARD-0087"
+  ],
+  "balanced": [
+    "CARD-0226"
+  ],
+  "base mood by difficulty": [
+    "CARD-0216"
+  ],
+  "base_burning: structural conflagration t": [
+    "CARD-0120"
+  ],
+  "battery": [
+    "CARD-0005"
+  ],
+  "battery plus mixed generation before pow": [
+    "CARD-0037"
+  ],
+  "battery_fire: zzzt/short circuit battery": [
+    "CARD-0143"
+  ],
+  "bestowing ceremony readiness": [
+    "CARD-0273"
+  ],
+  "biome": [
+    "CARD-0012"
+  ],
+  "biotech": [
+    "CARD-0295",
+    "CARD-0296",
+    "CARD-0297",
+    "CARD-0298",
+    "CARD-0299",
+    "CARD-0300"
+  ],
+  "biotech_architect": [
+    "CARD-0240"
+  ],
+  "blackout": [
+    "CARD-0005"
+  ],
+  "bleeding": [
+    "CARD-0006"
+  ],
+  "breach": [
+    "CARD-0004"
+  ],
+  "break-risk containment for unrecoverable": [
+    "CARD-0054"
+  ],
+  "builder": [
+    "CARD-0230"
+  ],
+  "burning": [
+    "CARD-0020"
+  ],
+  "caravan": [
+    "CARD-0019"
+  ],
+  "caravan movement and cold penalty": [
+    "CARD-0181"
+  ],
+  "caravan only with combat surplus and pac": [
+    "CARD-0023"
+  ],
+  "caravan_failure: caravan destroyed or lo": [
+    "CARD-0141"
+  ],
+  "cassandra": [
+    "CARD-0011"
+  ],
+  "catalog: always-on trade good pipeline": [
+    "CARD-0081"
+  ],
+  "catalog: anomaly containment before aggr": [
+    "CARD-0073"
+  ],
+  "catalog: battery plus mixed generation b": [
+    "CARD-0066"
+  ],
+  "catalog: caravan only with combat surplu": [
+    "CARD-0082"
+  ],
+  "catalog: compact hub near fertile soil a": [
+    "CARD-0079"
+  ],
+  "catalog: component conservation economy": [
+    "CARD-0077"
+  ],
+  "catalog: crashlanded day-0 shelter first": [
+    "CARD-0063"
+  ],
+  "catalog: defense investment tracks wealt": [
+    "CARD-0067"
+  ],
+  "catalog: early rice bridge then diversif": [
+    "CARD-0064"
+  ],
+  "catalog: endgame defense depth over sing": [
+    "CARD-0071"
+  ],
+  "catalog: firebreaks and stone for critic": [
+    "CARD-0080"
+  ],
+  "catalog: freezer reliability before larg": [
+    "CARD-0075"
+  ],
+  "catalog: kitchen cleanliness and cook sk": [
+    "CARD-0068"
+  ],
+  "catalog: manual work priorities over def": [
+    "CARD-0065"
+  ],
+  "catalog: nutrient paste when labor or po": [
+    "CARD-0074"
+  ],
+  "catalog: recruit selectively against lab": [
+    "CARD-0069"
+  ],
+  "catalog: resistance then recruit with mo": [
+    "CARD-0083"
+  ],
+  "catalog: ship prep logistics before fina": [
+    "CARD-0072"
+  ],
+  "catalog: trade beats caravan risk when l": [
+    "CARD-0070"
+  ],
+  "catalog: wealth hygiene versus growth sp": [
+    "CARD-0078"
+  ],
+  "catalog: winter reserve before growing s": [
+    "CARD-0076"
+  ],
+  "cataphract armor": [
+    "CARD-0263"
+  ],
+  "children": [
+    "CARD-0015"
+  ],
+  "cold and heat injury types": [
+    "CARD-0213"
+  ],
+  "cold snap": [
+    "CARD-0008"
+  ],
+  "colony killer view: anomaly_containment_": [
+    "CARD-0107"
+  ],
+  "colony killer view: base_burning: struct": [
+    "CARD-0098"
+  ],
+  "colony killer view: disease_outbreak: mu": [
+    "CARD-0096"
+  ],
+  "colony killer view: doctor_unavailable: ": [
+    "CARD-0094"
+  ],
+  "colony killer view: food_collapse: food ": [
+    "CARD-0089"
+  ],
+  "colony killer view: freezer_failure: col": [
+    "CARD-0091"
+  ],
+  "colony killer view: infection: wound inf": [
+    "CARD-0095"
+  ],
+  "colony killer view: infestation: insect ": [
+    "CARD-0103"
+  ],
+  "colony killer view: mass_bleeding: multi": [
+    "CARD-0097"
+  ],
+  "colony killer view: mechanoid_failure: m": [
+    "CARD-0102"
+  ],
+  "colony killer view: medicine_shortage: c": [
+    "CARD-0093"
+  ],
+  "colony killer view: mental_break_cascade": [
+    "CARD-0099"
+  ],
+  "colony killer view: power_failure: criti": [
+    "CARD-0092"
+  ],
+  "colony killer view: raid_wipe: raid defe": [
+    "CARD-0101"
+  ],
+  "colony killer view: starvation: colonist": [
+    "CARD-0090"
+  ],
+  "colony killer view: temperature_extreme:": [
+    "CARD-0104"
+  ],
+  "colony killer view: toxic_fallout: fallo": [
+    "CARD-0105"
+  ],
+  "colony killer view: underdefended_wealth": [
+    "CARD-0100"
+  ],
+  "colony killer view: winter_food_failure:": [
+    "CARD-0106"
+  ],
+  "commander: match defense to wealth": [
+    "CARD-0222"
+  ],
+  "commander: recruitment gate": [
+    "CARD-0224"
+  ],
+  "commander: seasonal food planning": [
+    "CARD-0223"
+  ],
+  "commander: stabilize early colony": [
+    "CARD-0221"
+  ],
+  "compact hub near fertile soil and defens": [
+    "CARD-0021"
+  ],
+  "component conservation economy": [
+    "CARD-0038"
+  ],
+  "component_shortage: cannot repair or bui": [
+    "CARD-0112"
+  ],
+  "components": [
+    "CARD-0019"
+  ],
+  "conditional doctrine selection over fixe": [
+    "CARD-0084"
+  ],
+  "consciousness efficiency formula": [
+    "CARD-0207"
+  ],
+  "consciousness sleep threshold": [
+    "CARD-0206"
+  ],
+  "containment": [
+    "CARD-0016"
+  ],
+  "conversion and certainty": [
+    "CARD-0287"
+  ],
+  "cooking efficiency and food poisoning": [
+    "CARD-0202"
+  ],
+  "cooking nutrition efficiency examples": [
+    "CARD-0198"
+  ],
+  "corn": [
+    "CARD-0002"
+  ],
+  "counter-siege options": [
+    "CARD-0031"
+  ],
+  "cover": [
+    "CARD-0017"
+  ],
+  "cover effectiveness basics": [
+    "CARD-0182"
+  ],
+  "crafting_economy": [
+    "CARD-0233"
+  ],
+  "crashlanded": [
+    "CARD-0001"
+  ],
+  "crashlanded day-0 shelter first": [
+    "CARD-0034"
+  ],
+  "crop roles rice corn potato": [
+    "CARD-0200"
+  ],
+  "day0": [
+    "CARD-0001"
+  ],
+  "default mental break thresholds": [
+    "CARD-0217"
+  ],
+  "defense": [
+    "CARD-0004"
+  ],
+  "defense investment tracks wealth growth": [
+    "CARD-0048"
+  ],
+  "defense_first": [
+    "CARD-0229"
+  ],
+  "delay conceited titles until h": [
+    "CARD-0275"
+  ],
+  "desert": [
+    "CARD-0012"
+  ],
+  "design precepts to match colon": [
+    "CARD-0292"
+  ],
+  "diabolus": [
+    "CARD-0300"
+  ],
+  "disease_outbreak: multiple disease cases": [
+    "CARD-0117"
+  ],
+  "doctor": [
+    "CARD-0006"
+  ],
+  "doctor_unavailable: no capable medical p": [
+    "CARD-0115"
+  ],
+  "draft": [
+    "CARD-0017"
+  ],
+  "drafted combat and melee adjacency": [
+    "CARD-0183"
+  ],
+  "early industrial unlocks for survival": [
+    "CARD-0060"
+  ],
+  "early rice bridge then diversify": [
+    "CARD-0035"
+  ],
+  "eclipse": [
+    "CARD-0005"
+  ],
+  "electricity": [
+    "CARD-0009"
+  ],
+  "empire": [
+    "CARD-0013"
+  ],
+  "empire faction and honor curre": [
+    "CARD-0265"
+  ],
+  "endgame defense depth over single killbo": [
+    "CARD-0045"
+  ],
+  "example meme list (catalog)": [
+    "CARD-0289"
+  ],
+  "expansionist": [
+    "CARD-0235"
+  ],
+  "expectations": [
+    "CARD-0007"
+  ],
+  "expectations scale with colony wealth": [
+    "CARD-0220"
+  ],
+  "faction trade relationship basics": [
+    "CARD-0196"
+  ],
+  "failure": [
+    "CARD-0089",
+    "CARD-0090",
+    "CARD-0091",
+    "CARD-0092",
+    "CARD-0093",
+    "CARD-0094",
+    "CARD-0095",
+    "CARD-0096",
+    "CARD-0097",
+    "CARD-0098",
+    "CARD-0099",
+    "CARD-0100",
+    "CARD-0101",
+    "CARD-0102",
+    "CARD-0103",
+    "CARD-0104",
+    "CARD-0105",
+    "CARD-0106",
+    "CARD-0107",
+    "CARD-0108",
+    "CARD-0109",
+    "CARD-0110",
+    "CARD-0111",
+    "CARD-0112",
+    "CARD-0113",
+    "CARD-0114",
+    "CARD-0115",
+    "CARD-0116",
+    "CARD-0117",
+    "CARD-0118",
+    "CARD-0119",
+    "CARD-0120",
+    "CARD-0121",
+    "CARD-0122",
+    "CARD-0123",
+    "CARD-0124",
+    "CARD-0125",
+    "CARD-0126",
+    "CARD-0127",
+    "CARD-0128",
+    "CARD-0129",
+    "CARD-0130",
+    "CARD-0131",
+    "CARD-0132",
+    "CARD-0133",
+    "CARD-0134",
+    "CARD-0135",
+    "CARD-0136",
+    "CARD-0137",
+    "CARD-0138",
+    "CARD-0139",
+    "CARD-0140",
+    "CARD-0141",
+    "CARD-0142",
+    "CARD-0143",
+    "CARD-0144",
+    "CARD-0145",
+    "CARD-0146",
+    "CARD-0147",
+    "CARD-0148",
+    "CARD-0149",
+    "CARD-0150",
+    "CARD-0151",
+    "CARD-0152",
+    "CARD-0153",
+    "CARD-0154",
+    "CARD-0155",
+    "CARD-0156",
+    "CARD-0157",
+    "CARD-0158",
+    "CARD-0159",
+    "CARD-0160",
+    "CARD-0161",
+    "CARD-0162",
+    "CARD-0163",
+    "CARD-0164",
+    "CARD-0165",
+    "CARD-0166",
+    "CARD-0167",
+    "CARD-0168",
+    "CARD-0169",
+    "CARD-0170",
+    "CARD-0171",
+    "CARD-0172",
+    "CARD-0173",
+    "CARD-0174",
+    "CARD-0175",
+    "CARD-0176",
+    "CARD-0177",
+    "CARD-0178",
+    "CARD-0179",
+    "CARD-0180"
+  ],
+  "field triage bleeding priority": [
+    "CARD-0027"
+  ],
+  "fire": [
+    "CARD-0020"
+  ],
+  "fire: uncontrolled fire event": [
+    "CARD-0119"
+  ],
+  "firebreaks and stone for critical rooms": [
+    "CARD-0022"
+  ],
+  "firefighter": [
+    "CARD-0020"
+  ],
+  "fluid ideoligion development p": [
+    "CARD-0283"
+  ],
+  "food": [
+    "CARD-0002"
+  ],
+  "food saturation and hunger thresholds": [
+    "CARD-0194"
+  ],
+  "food spoilage vs deterioration": [
+    "CARD-0199"
+  ],
+  "food_collapse: food production and stora": [
+    "CARD-0108"
+  ],
+  "freezer reliability before large harvest": [
+    "CARD-0041"
+  ],
+  "freezer_failure: cold chain lost; mass s": [
+    "CARD-0110"
+  ],
+  "friendly fire safe radius": [
+    "CARD-0187"
+  ],
+  "gauranlen and archonexus": [
+    "CARD-0288"
+  ],
+  "gauranlen tree": [
+    "CARD-0279"
+  ],
+  "gene assembler / xenogerm": [
+    "CARD-0298"
+  ],
+  "genes": [
+    "CARD-0015"
+  ],
+  "geothermal when geysers available": [
+    "CARD-0056"
+  ],
+  "growth vat": [
+    "CARD-0297"
+  ],
+  "heat wave": [
+    "CARD-0008"
+  ],
+  "heatstroke": [
+    "CARD-0008"
+  ],
+  "hi-tech bench and multi-analyzer upgrade": [
+    "CARD-0062"
+  ],
+  "high-stakes ritual execution": [
+    "CARD-0290"
+  ],
+  "honor": [
+    "CARD-0013"
+  ],
+  "honor from tribute collector": [
+    "CARD-0269"
+  ],
+  "hybrid generation plus batteries": [
+    "CARD-0055"
+  ],
+  "hypothermia": [
+    "CARD-0008"
+  ],
+  "ice sheet": [
+    "CARD-0012"
+  ],
+  "ideoligion": [
+    "CARD-0014"
+  ],
+  "ideoligion altar / ritual seat": [
+    "CARD-0278"
+  ],
+  "ideoligion structure memes pre": [
+    "CARD-0282"
+  ],
+  "ideology": [
+    "CARD-0278",
+    "CARD-0279",
+    "CARD-0280",
+    "CARD-0281",
+    "CARD-0282",
+    "CARD-0283",
+    "CARD-0284",
+    "CARD-0285",
+    "CARD-0286",
+    "CARD-0287",
+    "CARD-0288",
+    "CARD-0289",
+    "CARD-0290",
+    "CARD-0291",
+    "CARD-0292",
+    "CARD-0293",
+    "CARD-0294"
+  ],
+  "ideology_focused": [
+    "CARD-0239"
+  ],
+  "infection": [
+    "CARD-0006"
+  ],
+  "infection: wound infection winning immun": [
+    "CARD-0116"
+  ],
+  "infestation: insect infestation in mount": [
+    "CARD-0128"
+  ],
+  "invest trader profits into defense consu": [
+    "CARD-0088"
+  ],
+  "keep elite doctors out of unnecessary fr": [
+    "CARD-0044"
+  ],
+  "killbox": [
+    "CARD-0004"
+  ],
+  "killbox funneling — contested": [
+    "CARD-0030"
+  ],
+  "kitchen cleanliness and cook skill befor": [
+    "CARD-0049"
+  ],
+  "low_labor": [
+    "CARD-0236"
+  ],
+  "low_mood: chronic near-break colony mood": [
+    "CARD-0122"
+  ],
+  "malnutrition": [
+    "CARD-0002"
+  ],
+  "malnutrition progression": [
+    "CARD-0195"
+  ],
+  "manhunter_lockdown: manhunter pack denie": [
+    "CARD-0127"
+  ],
+  "manipulation and bilateral arms": [
+    "CARD-0212"
+  ],
+  "manual work priorities over defaults": [
+    "CARD-0036"
+  ],
+  "maslow-style mood triage": [
+    "CARD-0053"
+  ],
+  "mass_bleeding: multiple untreated bleedi": [
+    "CARD-0118"
+  ],
+  "meal mood tiers": [
+    "CARD-0203"
+  ],
+  "mech cluster condition causer": [
+    "CARD-0264"
+  ],
+  "mech cluster response": [
+    "CARD-0274"
+  ],
+  "mech recharger": [
+    "CARD-0296"
+  ],
+  "mech-food-0008": [
+    "CARD-0301"
+  ],
+  "mech_control_failure: mechanitor bandwid": [
+    "CARD-0146"
+  ],
+  "mech_focused": [
+    "CARD-0237"
+  ],
+  "mechanic": [
+    "CARD-0181",
+    "CARD-0182",
+    "CARD-0183",
+    "CARD-0184",
+    "CARD-0185",
+    "CARD-0186",
+    "CARD-0187",
+    "CARD-0188",
+    "CARD-0189",
+    "CARD-0190",
+    "CARD-0191",
+    "CARD-0192",
+    "CARD-0193",
+    "CARD-0194",
+    "CARD-0195",
+    "CARD-0196",
+    "CARD-0197",
+    "CARD-0198",
+    "CARD-0199",
+    "CARD-0200",
+    "CARD-0201",
+    "CARD-0202",
+    "CARD-0203",
+    "CARD-0204",
+    "CARD-0205",
+    "CARD-0206",
+    "CARD-0207",
+    "CARD-0208",
+    "CARD-0209",
+    "CARD-0210",
+    "CARD-0211",
+    "CARD-0212",
+    "CARD-0213",
+    "CARD-0214",
+    "CARD-0215",
+    "CARD-0216",
+    "CARD-0217",
+    "CARD-0218",
+    "CARD-0219",
+    "CARD-0220"
+  ],
+  "mechanitor": [
+    "CARD-0015"
+  ],
+  "mechanoid clusters": [
+    "CARD-0271"
+  ],
+  "mechanoid role counters": [
+    "CARD-0032"
+  ],
+  "mechanoid_failure: mechanoid raid overwh": [
+    "CARD-0126"
+  ],
+  "mechlink": [
+    "CARD-0295"
+  ],
+  "medical priority and hospital setup": [
+    "CARD-0043"
+  ],
+  "medicine research": [
+    "CARD-0009"
+  ],
+  "medicine_shortage: cannot tend lethal in": [
+    "CARD-0114"
+  ],
+  "meditation throne": [
+    "CARD-0261"
+  ],
+  "melee block at chokepoints": [
+    "CARD-0025"
+  ],
+  "melee dirt kick blinding": [
+    "CARD-0190"
+  ],
+  "meme": [
+    "CARD-0014"
+  ],
+  "mental break": [
+    "CARD-0007"
+  ],
+  "mental_break_cascade: chained mental bre": [
+    "CARD-0121"
+  ],
+  "militarist": [
+    "CARD-0234"
+  ],
+  "minimize wealth": [
+    "CARD-0003"
+  ],
+  "monolith": [
+    "CARD-0016"
+  ],
+  "mood": [
+    "CARD-0007"
+  ],
+  "mood vs mood target lag": [
+    "CARD-0215"
+  ],
+  "moving incapacitation threshold": [
+    "CARD-0205"
+  ],
+  "multi-bench parallel research": [
+    "CARD-0061"
+  ],
+  "needle card: battery_low": [
+    "CARD-0248"
+  ],
+  "needle card: bed_shortage": [
+    "CARD-0256"
+  ],
+  "needle card: construction_blocked": [
+    "CARD-0246"
+  ],
+  "needle card: doctor_needed": [
+    "CARD-0250"
+  ],
+  "needle card: fire_active": [
+    "CARD-0251"
+  ],
+  "needle card: food_low": [
+    "CARD-0242"
+  ],
+  "needle card: hostile_active": [
+    "CARD-0252"
+  ],
+  "needle card: medicine_low": [
+    "CARD-0257"
+  ],
+  "needle card: no_meals": [
+    "CARD-0243"
+  ],
+  "needle card: pawn_idle": [
+    "CARD-0245"
+  ],
+  "needle card: post_raid": [
+    "CARD-0253"
+  ],
+  "needle card: power_margin_low": [
+    "CARD-0247"
+  ],
+  "needle card: raw_food_available": [
+    "CARD-0244"
+  ],
+  "needle card: recreation_low": [
+    "CARD-0255"
+  ],
+  "needle card: research_idle": [
+    "CARD-0249"
+  ],
+  "needle card: winter_close": [
+    "CARD-0254"
+  ],
+  "no ammunition for most held weapons": [
+    "CARD-0191"
+  ],
+  "no_constructor: cannot build/repair crit": [
+    "CARD-0137"
+  ],
+  "no_cook: no cooking path and no paste": [
+    "CARD-0135"
+  ],
+  "no_grower: no capable grower during farm": [
+    "CARD-0136"
+  ],
+  "no_recreation: no joy sources causing mo": [
+    "CARD-0132"
+  ],
+  "no_researcher: research stalled indefini": [
+    "CARD-0138"
+  ],
+  "no_sleep: rest deprivation / bed shortag": [
+    "CARD-0133"
+  ],
+  "noble demands rooms clothing f": [
+    "CARD-0268"
+  ],
+  "nutrient paste tiles": [
+    "CARD-0301",
+    "CARD-0303"
+  ],
+  "nutrient paste when labor or poisoning d": [
+    "CARD-0040"
+  ],
+  "nutrition units and meal baselines": [
+    "CARD-0201"
+  ],
+  "pain calculation from injuries": [
+    "CARD-0209"
+  ],
+  "pain levels and mood thresholds": [
+    "CARD-0208"
+  ],
+  "pain shock as primary disable path": [
+    "CARD-0189"
+  ],
+  "passion": [
+    "CARD-0010"
+  ],
+  "passion work mood bonuses": [
+    "CARD-0218"
+  ],
+  "paste": [
+    "CARD-0002"
+  ],
+  "pawn": [
+    "CARD-0010"
+  ],
+  "pawn health capacities overview": [
+    "CARD-0204"
+  ],
+  "perimeter wall with single pathable entr": [
+    "CARD-0029"
+  ],
+  "phoebe": [
+    "CARD-0011"
+  ],
+  "plants per pawn": [
+    "CARD-0301"
+  ],
+  "pollution": [
+    "CARD-0015",
+    "CARD-0302"
+  ],
+  "pollution_failure: biotech pollution har": [
+    "CARD-0145"
+  ],
+  "power": [
+    "CARD-0005"
+  ],
+  "power_failure: critical grid down": [
+    "CARD-0111"
+  ],
+  "pre-fight mood and stimulant prep": [
+    "CARD-0028"
+  ],
+  "precept": [
+    "CARD-0014"
+  ],
+  "preparation": [
+    "CARD-0018"
+  ],
+  "prevention pattern: animal_food_collapse": [
+    "CARD-0180"
+  ],
+  "prevention pattern: base_burning": [
+    "CARD-0160"
+  ],
+  "prevention pattern: component_shortage": [
+    "CARD-0152"
+  ],
+  "prevention pattern: disease_outbreak": [
+    "CARD-0157"
+  ],
+  "prevention pattern: doctor_unavailable": [
+    "CARD-0155"
+  ],
+  "prevention pattern: fire": [
+    "CARD-0159"
+  ],
+  "prevention pattern: food_collapse": [
+    "CARD-0148"
+  ],
+  "prevention pattern: freezer_failure": [
+    "CARD-0150"
+  ],
+  "prevention pattern: infection": [
+    "CARD-0156"
+  ],
+  "prevention pattern: infestation": [
+    "CARD-0168"
+  ],
+  "prevention pattern: low_mood": [
+    "CARD-0162"
+  ],
+  "prevention pattern: manhunter_lockdown": [
+    "CARD-0167"
+  ],
+  "prevention pattern: mass_bleeding": [
+    "CARD-0158"
+  ],
+  "prevention pattern: mechanoid_failure": [
+    "CARD-0166"
+  ],
+  "prevention pattern: medicine_shortage": [
+    "CARD-0154"
+  ],
+  "prevention pattern: mental_break_cascade": [
+    "CARD-0161"
+  ],
+  "prevention pattern: no_constructor": [
+    "CARD-0177"
+  ],
+  "prevention pattern: no_cook": [
+    "CARD-0175"
+  ],
+  "prevention pattern: no_grower": [
+    "CARD-0176"
+  ],
+  "prevention pattern: no_recreation": [
+    "CARD-0172"
+  ],
+  "prevention pattern: no_researcher": [
+    "CARD-0178"
+  ],
+  "prevention pattern: no_sleep": [
+    "CARD-0173"
+  ],
+  "prevention pattern: power_failure": [
+    "CARD-0151"
+  ],
+  "prevention pattern: raid_wipe": [
+    "CARD-0165"
+  ],
+  "prevention pattern: recruitment_overexpa": [
+    "CARD-0179"
+  ],
+  "prevention pattern: starvation": [
+    "CARD-0149"
+  ],
+  "prevention pattern: steel_shortage": [
+    "CARD-0153"
+  ],
+  "prevention pattern: temperature_extreme": [
+    "CARD-0169"
+  ],
+  "prevention pattern: toxic_fallout": [
+    "CARD-0170"
+  ],
+  "prevention pattern: underdefended_wealth": [
+    "CARD-0164"
+  ],
+  "prevention pattern: wealth_spike": [
+    "CARD-0163"
+  ],
+  "prevention pattern: winter_food_failure": [
+    "CARD-0171"
+  ],
+  "prevention pattern: work_priority_failur": [
+    "CARD-0174"
+  ],
+  "prison_break: prisoners escaped violentl": [
+    "CARD-0142"
+  ],
+  "prisoner conversion push": [
+    "CARD-0291"
+  ],
+  "prisoner mood recruitment interaction": [
+    "CARD-0219"
+  ],
+  "projectile interception body-size factor": [
+    "CARD-0188"
+  ],
+  "protect and switch critical grids": [
+    "CARD-0057"
+  ],
+  "psycast": [
+    "CARD-0013"
+  ],
+  "psycaster meditation schedule": [
+    "CARD-0277"
+  ],
+  "psycasting neural heat and psy": [
+    "CARD-0270"
+  ],
+  "psylink neuroformer": [
+    "CARD-0262"
+  ],
+  "quadrums and hemispheric seasons": [
+    "CARD-0193"
+  ],
+  "raid": [
+    "CARD-0017"
+  ],
+  "raid points": [
+    "CARD-0003"
+  ],
+  "raid_wipe: raid defeated colony": [
+    "CARD-0125"
+  ],
+  "randy": [
+    "CARD-0011"
+  ],
+  "ranged accuracy product": [
+    "CARD-0184"
+  ],
+  "recruit": [
+    "CARD-0010"
+  ],
+  "recruit selectively against labor gaps": [
+    "CARD-0050"
+  ],
+  "recruitment_overexpansion: too many mout": [
+    "CARD-0139"
+  ],
+  "reflex: active fire": [
+    "CARD-0258"
+  ],
+  "reflex: critical bleed": [
+    "CARD-0259"
+  ],
+  "reflex: pawn downed in danger": [
+    "CARD-0260"
+  ],
+  "research": [
+    "CARD-0009"
+  ],
+  "resistance then recruit with mood suppor": [
+    "CARD-0059"
+  ],
+  "rice": [
+    "CARD-0002"
+  ],
+  "rice paste community": [
+    "CARD-0303"
+  ],
+  "rice tiles": [
+    "CARD-0301",
+    "CARD-0303",
+    "CARD-0002"
+  ],
+  "ritual": [
+    "CARD-0014"
+  ],
+  "rituals quality and outcomes": [
+    "CARD-0285"
+  ],
+  "roles leader moral guide speci": [
+    "CARD-0284"
+  ],
+  "royal ascent endgame": [
+    "CARD-0272"
+  ],
+  "royalty": [
+    "CARD-0261",
+    "CARD-0262",
+    "CARD-0263",
+    "CARD-0264",
+    "CARD-0265",
+    "CARD-0266",
+    "CARD-0267",
+    "CARD-0268",
+    "CARD-0269",
+    "CARD-0270",
+    "CARD-0271",
+    "CARD-0272",
+    "CARD-0273",
+    "CARD-0274",
+    "CARD-0275",
+    "CARD-0276",
+    "CARD-0277"
+  ],
+  "royalty_focused": [
+    "CARD-0238"
+  ],
+  "sapper": [
+    "CARD-0004"
+  ],
+  "schedule rituals for developme": [
+    "CARD-0293"
+  ],
+  "self_sufficient": [
+    "CARD-0232"
+  ],
+  "shared impressive dining and recreation ": [
+    "CARD-0052"
+  ],
+  "shelter": [
+    "CARD-0001"
+  ],
+  "ship prep logistics before final assault": [
+    "CARD-0046"
+  ],
+  "sight and eye loss": [
+    "CARD-0211"
+  ],
+  "slave labor only with suppress": [
+    "CARD-0294"
+  ],
+  "slavery with ideology": [
+    "CARD-0286"
+  ],
+  "solar-battery before geothermal": [
+    "CARD-0058"
+  ],
+  "solar_flare_dependency: colony plan assu": [
+    "CARD-0144"
+  ],
+  "specialize shooters vs melee": [
+    "CARD-0026"
+  ],
+  "starvation: colonists dying or near deat": [
+    "CARD-0109"
+  ],
+  "steel_shortage: construction/defense sta": [
+    "CARD-0113"
+  ],
+  "stopping power stagger": [
+    "CARD-0186"
+  ],
+  "storyteller": [
+    "CARD-0011"
+  ],
+  "strat-base-0001": [
+    "CARD-0021"
+  ],
+  "strat-base-0002": [
+    "CARD-0022"
+  ],
+  "strat-caravan-0001": [
+    "CARD-0023"
+  ],
+  "strat-catalog-0001": [
+    "CARD-0063"
+  ],
+  "strat-catalog-0002": [
+    "CARD-0064"
+  ],
+  "strat-catalog-0003": [
+    "CARD-0065"
+  ],
+  "strat-catalog-0004": [
+    "CARD-0066"
+  ],
+  "strat-catalog-0005": [
+    "CARD-0067"
+  ],
+  "strat-catalog-0006": [
+    "CARD-0068"
+  ],
+  "strat-catalog-0007": [
+    "CARD-0069"
+  ],
+  "strat-catalog-0008": [
+    "CARD-0070"
+  ],
+  "strat-catalog-0009": [
+    "CARD-0071"
+  ],
+  "strat-catalog-0010": [
+    "CARD-0072"
+  ],
+  "strat-catalog-0011": [
+    "CARD-0073"
+  ],
+  "strat-catalog-0012": [
+    "CARD-0074"
+  ],
+  "strat-catalog-0013": [
+    "CARD-0075"
+  ],
+  "strat-catalog-0014": [
+    "CARD-0076"
+  ],
+  "strat-catalog-0015": [
+    "CARD-0077"
+  ],
+  "strat-catalog-0016": [
+    "CARD-0078"
+  ],
+  "strat-catalog-0017": [
+    "CARD-0079"
+  ],
+  "strat-catalog-0018": [
+    "CARD-0080"
+  ],
+  "strat-catalog-0019": [
+    "CARD-0081"
+  ],
+  "strat-catalog-0020": [
+    "CARD-0082"
+  ],
+  "strat-catalog-0021": [
+    "CARD-0083"
+  ],
+  "strat-combat-0001": [
+    "CARD-0024"
+  ],
+  "strat-combat-0002": [
+    "CARD-0025"
+  ],
+  "strat-combat-0003": [
+    "CARD-0026"
+  ],
+  "strat-combat-0004": [
+    "CARD-0027"
+  ],
+  "strat-combat-0005": [
+    "CARD-0028"
+  ],
+  "strat-defense-0001": [
+    "CARD-0029"
+  ],
+  "strat-defense-0002": [
+    "CARD-0030"
+  ],
+  "strat-defense-0003": [
+    "CARD-0031"
+  ],
+  "strat-defense-0004": [
+    "CARD-0032"
+  ],
+  "strat-defense-0005": [
+    "CARD-0033"
+  ],
+  "strat-early-0001": [
+    "CARD-0034"
+  ],
+  "strat-early-0002": [
+    "CARD-0035"
+  ],
+  "strat-early-0003": [
+    "CARD-0036"
+  ],
+  "strat-early-0004": [
+    "CARD-0037"
+  ],
+  "strat-econ-0001": [
+    "CARD-0038"
+  ],
+  "strat-econ-0002": [
+    "CARD-0039"
+  ],
+  "strat-food-0001": [
+    "CARD-0040"
+  ],
+  "strat-food-0002": [
+    "CARD-0041"
+  ],
+  "strat-food-0003": [
+    "CARD-0042"
+  ],
+  "strat-food-0004": [
+    "CARD-0303"
+  ],
+  "strat-health-0001": [
+    "CARD-0043"
+  ],
+  "strat-health-0002": [
+    "CARD-0044"
+  ],
+  "strat-late-0001": [
+    "CARD-0045"
+  ],
+  "strat-late-0002": [
+    "CARD-0046"
+  ],
+  "strat-late-0003": [
+    "CARD-0047"
+  ],
+  "strat-lib-0001": [
+    "CARD-0084"
+  ],
+  "strat-mid-0001": [
+    "CARD-0048"
+  ],
+  "strat-mid-0002": [
+    "CARD-0049"
+  ],
+  "strat-mid-0003": [
+    "CARD-0050"
+  ],
+  "strat-mid-0004": [
+    "CARD-0051"
+  ],
+  "strat-mood-0001": [
+    "CARD-0052"
+  ],
+  "strat-mood-0002": [
+    "CARD-0053"
+  ],
+  "strat-mood-0003": [
+    "CARD-0054"
+  ],
+  "strat-pow-0001": [
+    "CARD-0058"
+  ],
+  "strat-power-0001": [
+    "CARD-0055"
+  ],
+  "strat-power-0002": [
+    "CARD-0056"
+  ],
+  "strat-power-0003": [
+    "CARD-0057"
+  ],
+  "strat-recruit-0001": [
+    "CARD-0059"
+  ],
+  "strat-research-0001": [
+    "CARD-0060"
+  ],
+  "strat-research-0002": [
+    "CARD-0061"
+  ],
+  "strat-research-0003": [
+    "CARD-0062"
+  ],
+  "strat-trade-0001": [
+    "CARD-0085"
+  ],
+  "strat-wealth-0001": [
+    "CARD-0086"
+  ],
+  "strat-wealth-0002": [
+    "CARD-0087"
+  ],
+  "strat-wealth-0003": [
+    "CARD-0088"
+  ],
+  "surgery and medicine requirements": [
+    "CARD-0214"
+  ],
+  "survivalist": [
+    "CARD-0225"
+  ],
+  "tech_rush": [
+    "CARD-0227"
+  ],
+  "temperate": [
+    "CARD-0012"
+  ],
+  "temperature_extreme: lethal heat/cold ex": [
+    "CARD-0129"
+  ],
+  "terror statue / gibbet cage": [
+    "CARD-0280"
+  ],
+  "tick and calendar units": [
+    "CARD-0192"
+  ],
+  "title": [
+    "CARD-0013"
+  ],
+  "title honor costs (obtainable)": [
+    "CARD-0267"
+  ],
+  "title ranks and bestowing": [
+    "CARD-0266"
+  ],
+  "toxic fallout": [
+    "CARD-0018"
+  ],
+  "toxic wastepack": [
+    "CARD-0299"
+  ],
+  "toxic_fallout: fallout poisoning outdoor": [
+    "CARD-0130"
+  ],
+  "toxifier": [
+    "CARD-0302"
+  ],
+  "trade": [
+    "CARD-0019"
+  ],
+  "trade beats caravan risk when local visi": [
+    "CARD-0051"
+  ],
+  "trade_economy": [
+    "CARD-0231"
+  ],
+  "trait": [
+    "CARD-0010"
+  ],
+  "treat mech clusters as optiona": [
+    "CARD-0276"
+  ],
+  "triage": [
+    "CARD-0001",
+    "CARD-0006"
+  ],
+  "tribal raid crowd control": [
+    "CARD-0033"
+  ],
+  "underdefended_wealth: high wealth, weak ": [
+    "CARD-0124"
+  ],
+  "void": [
+    "CARD-0016"
+  ],
+  "wastepack": [
+    "CARD-0015",
+    "CARD-0302"
+  ],
+  "wealth": [
+    "CARD-0003"
+  ],
+  "wealth control vs wealth investment": [
+    "CARD-0086"
+  ],
+  "wealth hygiene versus growth spiral": [
+    "CARD-0039"
+  ],
+  "wealth_control": [
+    "CARD-0228"
+  ],
+  "wealth_spike: sudden wealth without defe": [
+    "CARD-0123"
+  ],
+  "weapon accuracy range bands": [
+    "CARD-0185"
+  ],
+  "winter": [
+    "CARD-0018"
+  ],
+  "winter reserve before growing season end": [
+    "CARD-0042"
+  ],
+  "winter_food_failure: seasonal biome food": [
+    "CARD-0131"
+  ],
+  "work_priority_failure: wrong work priori": [
+    "CARD-0134"
+  ],
+  "wound healing base rate": [
+    "CARD-0210"
+  ]
+}

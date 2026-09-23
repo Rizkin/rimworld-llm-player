@@ -1,0 +1,511 @@
+{
+  "run_id": "20260923T034340Z",
+  "run_path": "D:\\Rim_worldplayer\\artifacts\\diagnostic\\20260923T034340Z",
+  "frozen_at": "2026-09-23T03:43:40.743141+00:00",
+  "cwd": "D:\\Rim_worldplayer",
+  "repo_root": "D:\\Rim_worldplayer",
+  "git": {
+    "head": "HEAD",
+    "head_ok": false,
+    "status_exit": 0,
+    "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "diff_check_ok": true,
+    "diff_check_stderr": ""
+  },
+  "env": {
+    "present": true,
+    "path": "D:\\Rim_worldplayer\\.env",
+    "file_sha256": "f4b3e53ad1d94d0ff51700377b482ff9a3503105bf5464e6b172f934673628cc",
+    "key_count": 38,
+    "keys": {
+      "RIMAPI_URL": "2761ba25332fbc9f",
+      "RIMWORLD_VERSION": "dca0de2d04af5cf8",
+      "RIMWORLD_STEAM_APP_ID": "127e5a12e4beeac4",
+      "RIMWORLD_EXECUTABLE": "de09ab6163568acc",
+      "RIMWORLD_STEAM_EXECUTABLE": "e3b0c44298fc1c14",
+      "RIMWORLD_SAVEDATA_DIR": "1c99add80520dfee",
+      "RIMPLAYER_DB": "1c54adb21dd9e319",
+      "RIMPLAYER_SAVE_PREFIX": "8520bace8bd199d1",
+      "STORYTELLER": "b1078e95ba846449",
+      "DIFFICULTY_DISPLAY_NAME": "74ec17754bd51225",
+      "DIFFICULTY_DEF_NAME": "8e588cd187741f1c",
+      "MAP_SIZE": "1e472b39b105d349",
+      "FAST_POLL_SECONDS": "9f29a130438b8117",
+      "STRATEGIC_MIN_WALL_INTERVAL_SECONDS": "f5ca38f748a1d6ea",
+      "STRATEGIC_REFRESH_GAME_TICKS": "a176eeb31e601c38",
+      "AI_MODE": "0deac0a26c0d846d",
+      "NEEDLE_ENABLED": "b5bea41b6c623f7c",
+      "NEEDLE_GENERATION": "4e07408562bedb8b",
+      "NEEDLE_WEIGHTS": "e3b0c44298fc1c14",
+      "NEEDLE_MIN_CONFIDENCE": "e3b0c44298fc1c14",
+      "NEEDLE_TELEMETRY": "5feceb66ffc86f38",
+      "DO_NOT_TRACK": "6b86b273ff34fce1",
+      "CLOUD_ENABLED": "b5bea41b6c623f7c",
+      "CLOUD_PROVIDER": "7d3194f79e645c42",
+      "OPENAI_API_KEY": "0c6d6b91d5b41202",
+      "OPENAI_MODEL": "49ed4365c1b94704",
+      "OPENAI_BASE_URL": "76ef4ad6f0c8a4ae",
+      "LLM_API_MODE": "7f1bb7df4ab576e1",
+      "LLM_REASONING_EFFORT": "140bedbf9c3f6d56",
+      "PLANNER_MIN_WALL_INTERVAL_SECONDS": "f5ca38f748a1d6ea",
+      "PLANNER_GAME_TICKS_INTERVAL": "d4c999ae43633bd2",
+      "PLANNER_ESCALATE_ON_LOW_CONFIDENCE": "b5bea41b6c623f7c",
+      "PLANNER_ESCALATE_ON_EMPTY_CALL": "b5bea41b6c623f7c",
+      "PLANNER_ESCALATE_ON_VALIDATION_FAILURE": "b5bea41b6c623f7c",
+      "SAVE_INTERVAL_GAME_TICKS": "891937cb335016e9",
+      "MAX_RIMWORLD_RELAUNCH_ATTEMPTS": "4e07408562bedb8b",
+      "MAX_LOAD_ATTEMPTS_PER_SAVE": "d4735e3a265e16ee",
+      "LOG_LEVEL": "cda14d0b2d954643"
+    },
+    "note": "values are sha256[:16] only; secrets are not stored"
+  },
+  "modsconfig": {
+    "path": "D:\\Rim_worldplayer\\runtime\\rimworld_data\\Config\\ModsConfig.xml",
+    "present": true,
+    "sha256": "1fa8095b0a13bac17b9cb83b2e4365a98bbaf2bfe41bb3aeb23b4fe174639b87",
+    "bytes": 620,
+    "preview_active_mods": [
+      "brrainz.harmony",
+      "ludeon.rimworld",
+      "ludeon.rimworld.royalty",
+      "ludeon.rimworld.ideology",
+      "ludeon.rimworld.biotech",
+      "ludeon.rimworld.anomaly",
+      "redeyedev.rimapi",
+      "rimplayer.bridge"
+    ]
+  },
+  "benchmark_lock": {
+    "present": true,
+    "path": "D:\\Rim_worldplayer\\artifacts\\runs\\benchmark_lock.json",
+    "sha256": "257fb005ca0236a211b7a762af969f8dedc106f0c282c077dfd30d8099809ba3",
+    "payload": {
+      "locked_at": "2026-09-23T00:50:31.861768+00:00",
+      "code_commit": "uncommitted",
+      "configuration": {
+        "ai_mode": "none",
+        "days": 15,
+        "play_speed": 3,
+        "sse": false,
+        "god_mode": false,
+        "rng_seed": 1855573211,
+        "world_seed": "backgammon",
+        "random_tiles": true,
+        "climates": [
+          "temperate",
+          "tropical",
+          "arid",
+          "desert",
+          "boreal",
+          "tundra",
+          "extreme_hot_resource_poor",
+          "extreme_cold_resource_poor"
+        ],
+        "assignments": [
+          {
+            "index": 0,
+            "climate": "temperate",
+            "tile_id": "101923",
+            "biome": "TemperateForest",
+            "temperature": 6.1,
+            "rainfall": 1038.0,
+            "hilliness": "Mountainous",
+            "match": "absolute"
+          },
+          {
+            "index": 1,
+            "climate": "tropical",
+            "tile_id": "100456",
+            "biome": "TropicalRainforest",
+            "temperature": 20.4,
+            "rainfall": 3874.0,
+            "hilliness": "Flat",
+            "match": "absolute"
+          },
+          {
+            "index": 2,
+            "climate": "arid",
+            "tile_id": "93226",
+            "biome": "TemperateForest",
+            "temperature": 17.8,
+            "rainfall": 767.0,
+            "hilliness": "Flat",
+            "match": "absolute"
+          },
+          {
+            "index": 3,
+            "climate": "desert",
+            "tile_id": "17730",
+            "biome": "TemperateForest",
+            "temperature": 17.4,
+            "rainfall": 611.0,
+            "hilliness": "Flat",
+            "match": "relative"
+          },
+          {
+            "index": 4,
+            "climate": "boreal",
+            "tile_id": "79471",
+            "biome": "BorealForest",
+            "temperature": -0.4,
+            "rainfall": 607.0,
+            "hilliness": "Flat",
+            "match": "absolute"
+          },
+          {
+            "index": 5,
+            "climate": "tundra",
+            "tile_id": "61450",
+            "biome": "Tundra",
+            "temperature": -6.9,
+            "rainfall": 258.0,
+            "hilliness": "Flat",
+            "match": "absolute"
+          },
+          {
+            "index": 6,
+            "climate": "extreme_hot_resource_poor",
+            "tile_id": "99270",
+            "biome": "BorealForest",
+            "temperature": 1.7,
+            "rainfall": 786.0,
+            "hilliness": "Mountainous",
+            "match": "relative"
+          },
+          {
+            "index": 7,
+            "climate": "extreme_cold_resource_poor",
+            "tile_id": "18482",
+            "biome": "Tundra",
+            "temperature": -15.7,
+            "rainfall": 229.0,
+            "hilliness": "SmallHills",
+            "match": "absolute"
+          },
+          {
+            "index": 8,
+            "climate": "temperate",
+            "tile_id": "57930",
+            "biome": "TemperateForest",
+            "temperature": 9.9,
+            "rainfall": 1715.0,
+            "hilliness": "Mountainous",
+            "match": "absolute"
+          },
+          {
+            "index": 9,
+            "climate": "tropical",
+            "tile_id": "9261",
+            "biome": "TropicalRainforest",
+            "temperature": 20.4,
+            "rainfall": 3560.0,
+            "hilliness": "LargeHills",
+            "match": "absolute"
+          },
+          {
+            "index": 10,
+            "climate": "arid",
+            "tile_id": "42405",
+            "biome": "TemperateForest",
+            "temperature": 16.7,
+            "rainfall": 673.0,
+            "hilliness": "Flat",
+            "match": "absolute"
+          },
+          {
+            "index": 11,
+            "climate": "desert",
+            "tile_id": "28022",
+            "biome": "TemperateForest",
+            "temperature": 19.7,
+            "rainfall": 617.0,
+            "hilliness": "Flat",
+            "match": "relative"
+          }
+        ]
+      },
+      "ai_mode": "none",
+      "needle_version": "3",
+      "needle_weights": "heuristic-runtime",
+      "cloud_model": "~deepseek/deepseek-flash-latest",
+      "storyteller": "Randy",
+      "difficulty": "Medium",
+      "tile_selection_rules": "live GET /api/v1/world/grid; climate-cycled pick_benchmark_assignments; relative temp/rain/hilliness fill for desert/hot; no production seed/tile ids",
+      "success_criteria": {
+        "days": 15,
+        "HEALTHY_COLONY_PASS": "day>=15 pop>=3 food_days>=1",
+        "SURVIVAL_PASS": "day>=15 pop>=1",
+        "COLONY_WIPE": "pop==0",
+        "engineering": "ended without gameplay outcome"
+      },
+      "n": 12
+    }
+  },
+  "series3": {
+    "present": true,
+    "path": "D:\\Rim_worldplayer\\artifacts\\runs\\series3\\SERIES.json",
+    "sha256": "3ec53d9558a54765ebaf8335d0b587fd76d655354d2b82c3a2fe6ecb52e020ab",
+    "payload": {
+      "status": "REGISTERED",
+      "series": 3,
+      "gate": "9B",
+      "registered_at": "2026-09-23T00:50:31.862351+00:00",
+      "n": 12,
+      "days_per_run": 15,
+      "no_rerolls": true,
+      "every_attempt_counted": true,
+      "climate_resource_stratified": true,
+      "controller_defects_separated": true,
+      "rng_seed": 1855573211,
+      "world_seed": "backgammon",
+      "ai_mode": "none",
+      "code_commit": "uncommitted",
+      "lock_path": "artifacts\\runs\\benchmark_lock.json",
+      "readiness_artifact": "artifacts/qualification/20260922T224448Z/GATE9B_READINESS.json",
+      "ready_for_gate_9b": true,
+      "prior_series": {
+        "series1": "artifacts/runs/series1_aborted",
+        "series2": "artifacts/runs/series2_aborted"
+      },
+      "assignments": [
+        {
+          "index": 0,
+          "climate": "temperate",
+          "tile_id": "101923",
+          "biome": "TemperateForest",
+          "temperature": 6.1,
+          "rainfall": 1038.0,
+          "hilliness": "Mountainous",
+          "match": "absolute"
+        },
+        {
+          "index": 1,
+          "climate": "tropical",
+          "tile_id": "100456",
+          "biome": "TropicalRainforest",
+          "temperature": 20.4,
+          "rainfall": 3874.0,
+          "hilliness": "Flat",
+          "match": "absolute"
+        },
+        {
+          "index": 2,
+          "climate": "arid",
+          "tile_id": "93226",
+          "biome": "TemperateForest",
+          "temperature": 17.8,
+          "rainfall": 767.0,
+          "hilliness": "Flat",
+          "match": "absolute"
+        },
+        {
+          "index": 3,
+          "climate": "desert",
+          "tile_id": "17730",
+          "biome": "TemperateForest",
+          "temperature": 17.4,
+          "rainfall": 611.0,
+          "hilliness": "Flat",
+          "match": "relative"
+        },
+        {
+          "index": 4,
+          "climate": "boreal",
+          "tile_id": "79471",
+          "biome": "BorealForest",
+          "temperature": -0.4,
+          "rainfall": 607.0,
+          "hilliness": "Flat",
+          "match": "absolute"
+        },
+        {
+          "index": 5,
+          "climate": "tundra",
+          "tile_id": "61450",
+          "biome": "Tundra",
+          "temperature": -6.9,
+          "rainfall": 258.0,
+          "hilliness": "Flat",
+          "match": "absolute"
+        },
+        {
+          "index": 6,
+          "climate": "extreme_hot_resource_poor",
+          "tile_id": "99270",
+          "biome": "BorealForest",
+          "temperature": 1.7,
+          "rainfall": 786.0,
+          "hilliness": "Mountainous",
+          "match": "relative"
+        },
+        {
+          "index": 7,
+          "climate": "extreme_cold_resource_poor",
+          "tile_id": "18482",
+          "biome": "Tundra",
+          "temperature": -15.7,
+          "rainfall": 229.0,
+          "hilliness": "SmallHills",
+          "match": "absolute"
+        },
+        {
+          "index": 8,
+          "climate": "temperate",
+          "tile_id": "57930",
+          "biome": "TemperateForest",
+          "temperature": 9.9,
+          "rainfall": 1715.0,
+          "hilliness": "Mountainous",
+          "match": "absolute"
+        },
+        {
+          "index": 9,
+          "climate": "tropical",
+          "tile_id": "9261",
+          "biome": "TropicalRainforest",
+          "temperature": 20.4,
+          "rainfall": 3560.0,
+          "hilliness": "LargeHills",
+          "match": "absolute"
+        },
+        {
+          "index": 10,
+          "climate": "arid",
+          "tile_id": "42405",
+          "biome": "TemperateForest",
+          "temperature": 16.7,
+          "rainfall": 673.0,
+          "hilliness": "Flat",
+          "match": "absolute"
+        },
+        {
+          "index": 11,
+          "climate": "desert",
+          "tile_id": "28022",
+          "biome": "TemperateForest",
+          "temperature": 19.7,
+          "rainfall": 617.0,
+          "hilliness": "Flat",
+          "match": "relative"
+        }
+      ],
+      "first_tiles": [
+        {
+          "index": 0,
+          "climate": "temperate",
+          "tile_id": "101923"
+        },
+        {
+          "index": 1,
+          "climate": "tropical",
+          "tile_id": "100456"
+        },
+        {
+          "index": 2,
+          "climate": "arid",
+          "tile_id": "93226"
+        },
+        {
+          "index": 3,
+          "climate": "desert",
+          "tile_id": "17730"
+        }
+      ],
+      "start_command": "python -m rimplayer benchmark --runs 12 --random-tiles",
+      "runs_started": false
+    }
+  },
+  "pids": {
+    "rimworld": [],
+    "dashboard": [
+      {
+        "pid": 60400,
+        "name": "node.exe",
+        "exe": null,
+        "cmdline": null
+      },
+      {
+        "pid": 37572,
+        "name": "node.exe",
+        "exe": null,
+        "cmdline": null
+      },
+      {
+        "pid": 56668,
+        "name": "node.exe",
+        "exe": null,
+        "cmdline": null
+      }
+    ],
+    "controller": [],
+    "note": "dashboard PIDs are node processes; filter by port 8787 for certainty"
+  },
+  "ports": {
+    "8765": [],
+    "8787": [
+      {
+        "pid": 34036,
+        "status": "LISTENING",
+        "laddr": "127.0.0.1:8787"
+      }
+    ]
+  },
+  "versions": {
+    "rimworld_version_setting": "1.5.4063",
+    "rimapi_url": "http://localhost:8765",
+    "python": "3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)]",
+    "pid_self": 66348
+  },
+  "database": {
+    "path": "D:\\Rim_worldplayer\\runtime\\data\\rimplayer.sqlite3",
+    "present": true,
+    "bytes": 32763904,
+    "latest_run": {
+      "run_id": "e679eb16-1690-4e09-a893-dd25f9c76f79",
+      "started_at": "2026-09-23T00:50:31.900330+00:00",
+      "ai_mode": "none",
+      "outcome": null
+    },
+    "latest_timeline": {
+      "timeline_id": "20d6c1a7-8ad4-42bf-aaa6-dd0918d21f4c",
+      "run_id": "8aa58dbe-17ab-42e6-9855-7bb7bdb67ab0",
+      "created_at": "2026-09-23T00:16:57.150724+00:00"
+    }
+  },
+  "dashboard_dist": {
+    "present": true,
+    "path": "D:\\Rim_worldplayer\\dashboard\\dist",
+    "bundles": [
+      {
+        "name": "index-awKtuxcP.css",
+        "relative": "assets/index-awKtuxcP.css",
+        "bytes": 11390,
+        "mtime_utc": "2026-09-23T03:38:33.607936+00:00"
+      },
+      {
+        "name": "index-BI0ijaI1.js",
+        "relative": "assets/index-BI0ijaI1.js",
+        "bytes": 269710,
+        "mtime_utc": "2026-09-23T03:38:33.609442+00:00"
+      },
+      {
+        "name": "index.html",
+        "relative": "index.html",
+        "bytes": 419,
+        "mtime_utc": "2026-09-23T03:38:33.607936+00:00"
+      }
+    ],
+    "bundle_names": [
+      "index-awKtuxcP.css",
+      "index-BI0ijaI1.js",
+      "index.html"
+    ],
+    "newest_mtime_utc": "2026-09-23T03:38:33.609442+00:00"
+  },
+  "settings_snapshot": {
+    "ai_mode": "hybrid",
+    "rimworld_savedata_dir": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+    "rimplayer_db": "D:\\Rim_worldplayer\\runtime\\data\\rimplayer.sqlite3",
+    "artifacts_dir": "artifacts"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "suite": "cloud",
+  "ok": true,
+  "sse_required": false,
+  "sse_connected": false,
+  "ai_mode": "cloud",
+  "planner_invoked": true,
+  "god_mode": false,
+  "cloud_invoked": true,
+  "loaded_save": "rimplayer_gate7a_planner",
+  "outage": {
+    "ok": true,
+    "escalation_reason": "cloud_unavailable",
+    "planner_route": "cloud",
+    "final_proposals": 0,
+    "deterministic_executed": 5,
+    "results": [
+      "SUCCESS",
+      "SUCCESS",
+      "SUCCESS",
+      "ACCEPTED_PENDING",
+      "ACCEPTED_PENDING"
+    ],
+    "ticks_advanced": true,
+    "start_tick": 348226,
+    "end_tick": 348790,
+    "population": 3
+  },
+  "decision": {
+    "ok": true,
+    "called": true,
+    "planner_route": "cloud",
+    "proposals": [
+      {
+        "tool": "prioritize_food_infrastructure",
+        "args": {},
+        "rationale": "Food days at ~1.08 is critically low and is the top survival risk with 3 colonists, so food production must be prioritized immediately."
+      },
+      {
+        "tool": "set_food_buffer_target",
+        "args": {
+          "days": 10
+        },
+        "rationale": "Raise the food buffer well above the current starvation-level reserve to stabilize survival."
+      },
+      {
+        "tool": "set_labour_emphasis",
+        "args": {
+          "family": "food"
+        },
+        "rationale": "Direct labor toward food work so colonists focus on harvesting/cooking before anything else."
+      },
+      {
+        "tool": "set_risk_posture",
+        "args": {
+          "posture": "conservative"
+        },
+        "rationale": "With no shelter beds, no defenses, and starvation imminent, avoid risky engagements or expansion."
+      },
+      {
+        "tool": "delay_expansion",
+        "args": {},
+        "rationale": "Base has zero beds and rooms; expansion should pause until food and basic shelter are stable."
+      },
+      {
+        "tool": "choose_research_goal",
+        "args": {
+          "project": "RecurveBow"
+        },
+        "rationale": "Inexpensive Neolithic ranged weapon research improves hunting for food and early defense with scarce wood."
+      }
+    ],
+    "validation_issues": [],
+    "legal_tools": true,
+    "intent_kinds": [
+      "set_work_priority",
+      "set_work_priority",
+      "set_work_priority",
+      "set_research"
+    ],
+    "results": [
+      "DEFERRED",
+      "DEFERRED",
+      "DEFERRED",
+      "SUCCESS"
+    ],
+    "executed": true,
+    "semantic_only": false,
+    "escalation_reason": null,
+    "reason": null
+  },
+  "save_name": "rimplayer_gate7b_cloud",
+  "population": 3,
+  "food_days": 1.0833333333333333,
+  "start_tick": 348226,
+  "end_tick": 349328,
+  "mutation_attempts": 11,
+  "elapsed_s": 60.312,
+  "run_id": "2826e885-0152-40b8-969a-15ba792c37c1"
+}

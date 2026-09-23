@@ -1,0 +1,471 @@
+{
+  "$defs": {
+    "GrandConstraintWire": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "statement"
+      ],
+      "title": "GrandConstraintWire",
+      "type": "object"
+    },
+    "GrandGoalWire": {
+      "additionalProperties": false,
+      "properties": {
+        "objective_id": {
+          "title": "Objective Id",
+          "type": "string"
+        },
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "metric_name": {
+          "title": "Metric Name",
+          "type": "string"
+        },
+        "target_value": {
+          "title": "Target Value",
+          "type": "number"
+        },
+        "horizon_day": {
+          "title": "Horizon Day",
+          "type": "number"
+        }
+      },
+      "required": [
+        "objective_id",
+        "category",
+        "title",
+        "description",
+        "metric_name",
+        "target_value",
+        "horizon_day"
+      ],
+      "title": "GrandGoalWire",
+      "type": "object"
+    },
+    "GrandPhaseWire": {
+      "additionalProperties": false,
+      "properties": {
+        "phase_index": {
+          "title": "Phase Index",
+          "type": "integer"
+        },
+        "start_day_offset": {
+          "title": "Start Day Offset",
+          "type": "integer"
+        },
+        "end_day_offset": {
+          "title": "End Day Offset",
+          "type": "integer"
+        },
+        "focus": {
+          "title": "Focus",
+          "type": "string"
+        }
+      },
+      "required": [
+        "phase_index",
+        "start_day_offset",
+        "end_day_offset",
+        "focus"
+      ],
+      "title": "GrandPhaseWire",
+      "type": "object"
+    },
+    "GrandRiskWire": {
+      "additionalProperties": false,
+      "properties": {
+        "risk_id": {
+          "title": "Risk Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "severity": {
+          "title": "Severity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "risk_id",
+        "title",
+        "severity"
+      ],
+      "title": "GrandRiskWire",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Flat structured-output contract for OpenRouter / Azure.",
+  "properties": {
+    "strategic_thesis": {
+      "title": "Strategic Thesis",
+      "type": "string"
+    },
+    "colony_identity_summary": {
+      "title": "Colony Identity Summary",
+      "type": "string"
+    },
+    "colony_identity_stage": {
+      "title": "Colony Identity Stage",
+      "type": "string"
+    },
+    "colony_population": {
+      "title": "Colony Population",
+      "type": "integer"
+    },
+    "personality": {
+      "title": "Personality",
+      "type": "string"
+    },
+    "survival": {
+      "title": "Survival",
+      "type": "integer"
+    },
+    "growth": {
+      "title": "Growth",
+      "type": "integer"
+    },
+    "research": {
+      "title": "Research",
+      "type": "integer"
+    },
+    "defense": {
+      "title": "Defense",
+      "type": "integer"
+    },
+    "wealth": {
+      "title": "Wealth",
+      "type": "integer"
+    },
+    "diplomacy": {
+      "title": "Diplomacy",
+      "type": "integer"
+    },
+    "redundancy": {
+      "title": "Redundancy",
+      "type": "integer"
+    },
+    "goals": {
+      "items": {
+        "$ref": "#/$defs/GrandGoalWire"
+      },
+      "title": "Goals",
+      "type": "array"
+    },
+    "hard_constraints": {
+      "items": {
+        "$ref": "#/$defs/GrandConstraintWire"
+      },
+      "title": "Hard Constraints",
+      "type": "array"
+    },
+    "strategic_preferences": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Strategic Preferences",
+      "type": "array"
+    },
+    "population_minimum": {
+      "title": "Population Minimum",
+      "type": "integer"
+    },
+    "population_preferred": {
+      "title": "Population Preferred",
+      "type": "integer"
+    },
+    "population_statement": {
+      "title": "Population Statement",
+      "type": "string"
+    },
+    "pawn_development_statement": {
+      "title": "Pawn Development Statement",
+      "type": "string"
+    },
+    "protect_roles": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Protect Roles"
+    },
+    "economy_statement": {
+      "title": "Economy Statement",
+      "type": "string"
+    },
+    "food_reserve_days": {
+      "title": "Food Reserve Days",
+      "type": "number"
+    },
+    "resource_statement": {
+      "title": "Resource Statement",
+      "type": "string"
+    },
+    "resource_watch": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Resource Watch",
+      "type": "array"
+    },
+    "infrastructure_statement": {
+      "title": "Infrastructure Statement",
+      "type": "string"
+    },
+    "base_layout_statement": {
+      "title": "Base Layout Statement",
+      "type": "string"
+    },
+    "research_statement": {
+      "title": "Research Statement",
+      "type": "string"
+    },
+    "research_priorities": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Research Priorities",
+      "type": "array"
+    },
+    "defense_statement": {
+      "title": "Defense Statement",
+      "type": "string"
+    },
+    "recruitment_statement": {
+      "title": "Recruitment Statement",
+      "type": "string"
+    },
+    "recruitment_allowed": {
+      "title": "Recruitment Allowed",
+      "type": "boolean"
+    },
+    "diplomacy_statement": {
+      "title": "Diplomacy Statement",
+      "type": "string"
+    },
+    "trade_statement": {
+      "title": "Trade Statement",
+      "type": "string"
+    },
+    "wealth_statement": {
+      "title": "Wealth Statement",
+      "type": "string"
+    },
+    "wealth_tolerance": {
+      "title": "Wealth Tolerance",
+      "type": "integer"
+    },
+    "ideology_doctrine": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ideology Doctrine"
+    },
+    "royalty_doctrine": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Royalty Doctrine"
+    },
+    "biotech_doctrine": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Biotech Doctrine"
+    },
+    "anomaly_doctrine": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Anomaly Doctrine"
+    },
+    "risks": {
+      "items": {
+        "$ref": "#/$defs/GrandRiskWire"
+      },
+      "title": "Risks",
+      "type": "array"
+    },
+    "assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "invalidation_conditions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Invalidation Conditions",
+      "type": "array"
+    },
+    "phase_guidance": {
+      "items": {
+        "$ref": "#/$defs/GrandPhaseWire"
+      },
+      "title": "Phase Guidance",
+      "type": "array"
+    },
+    "commander_brief": {
+      "title": "Commander Brief",
+      "type": "string"
+    },
+    "analysis_evidence": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Analysis Evidence",
+      "type": "array"
+    },
+    "analysis_conclusions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Analysis Conclusions",
+      "type": "array"
+    },
+    "analysis_tradeoffs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Analysis Tradeoffs",
+      "type": "array"
+    },
+    "analysis_assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Analysis Assumptions",
+      "type": "array"
+    },
+    "analysis_selected_doctrine": {
+      "title": "Analysis Selected Doctrine",
+      "type": "string"
+    },
+    "analysis_rejected_alternatives": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Analysis Rejected Alternatives",
+      "type": "array"
+    },
+    "analysis_risks": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Analysis Risks",
+      "type": "array"
+    }
+  },
+  "required": [
+    "strategic_thesis",
+    "colony_identity_summary",
+    "colony_identity_stage",
+    "colony_population",
+    "personality",
+    "survival",
+    "growth",
+    "research",
+    "defense",
+    "wealth",
+    "diplomacy",
+    "redundancy",
+    "goals",
+    "hard_constraints",
+    "strategic_preferences",
+    "population_minimum",
+    "population_preferred",
+    "population_statement",
+    "pawn_development_statement",
+    "protect_roles",
+    "economy_statement",
+    "food_reserve_days",
+    "resource_statement",
+    "resource_watch",
+    "infrastructure_statement",
+    "base_layout_statement",
+    "research_statement",
+    "research_priorities",
+    "defense_statement",
+    "recruitment_statement",
+    "recruitment_allowed",
+    "diplomacy_statement",
+    "trade_statement",
+    "wealth_statement",
+    "wealth_tolerance",
+    "ideology_doctrine",
+    "royalty_doctrine",
+    "biotech_doctrine",
+    "anomaly_doctrine",
+    "risks",
+    "assumptions",
+    "invalidation_conditions",
+    "phase_guidance",
+    "commander_brief",
+    "analysis_evidence",
+    "analysis_conclusions",
+    "analysis_tradeoffs",
+    "analysis_assumptions",
+    "analysis_selected_doctrine",
+    "analysis_rejected_alternatives",
+    "analysis_risks"
+  ],
+  "title": "GrandStrategyWirePlan",
+  "type": "object"
+}

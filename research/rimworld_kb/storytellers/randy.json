@@ -1,0 +1,43 @@
+{
+  "storyteller_key": "randy",
+  "name": "Randy Random",
+  "versions": [
+    "1.5"
+  ],
+  "status": "RESEARCHED",
+  "confidence": 0.85,
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/AI_Storytellers",
+    "https://steamcommunity.com/sharedfiles/filedetails/?id=2779784000"
+  ],
+  "verified_mechanics": {
+    "evidence_type": "MECHANIC_FACT",
+    "official_description": "Does not follow rules; generates random events without caring if the story is triumph or hopelessness; can send extremely difficult or unfair groups of events.",
+    "shared_storyteller_facts": [
+      "Storyteller choice sets event tone/frequency; difficulty is adjusted separately.",
+      "Storyteller and difficulty are changeable mid-game from Settings with no penalty.",
+      "Event frequency/type considers colony wealth, building wealth, colonist count, animal count, recent colonist death/severe wounds, and time since last major event.",
+      "Commitment mode vs reload anytime is chosen at game creation and cannot be changed in UI afterward (save edit possible)."
+    ],
+    "population_intent_notes": {
+      "summary": "Randy minIncChancePopulationIntentFactor = 0.20 vs 0.05 for others, so high-population colonist-join events stay more likely (wiki technical section).",
+      "confidence": 0.72
+    },
+    "version_history_note": "0.14.1241 reduced Randy event density from ~1.5x Cassandra to about the same as Cassandra; combination/distribution still different."
+  },
+  "strategic_implications": {
+    "evidence_type": "COMMON_STRATEGY",
+    "points": [
+      "Build more redundancy and overlapping defenses because simultaneous disasters are possible.",
+      "Often preferred by experienced players wanting high drama; less recommended for first colony (guides).",
+      "Average threat rate may feel lower or higher than Cassandra depending on RNG; plan for variance, not averages."
+    ],
+    "avoid_claims": [
+      "Do not claim Randy ignores wealth scaling; wiki states events still consider wealth and related factors."
+    ]
+  },
+  "source_ids": [
+    "SRC-000001",
+    "SRC-000187"
+  ]
+}

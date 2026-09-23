@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "source_count": 1,
+  "selected": {
+    "ok": true,
+    "blocked": false,
+    "building_id": 53292,
+    "def_name": "VanometricPowerCell",
+    "candidates": 1,
+    "from_fixture": true,
+    "power_on": true
+  },
+  "live_source_id": 53292
+}

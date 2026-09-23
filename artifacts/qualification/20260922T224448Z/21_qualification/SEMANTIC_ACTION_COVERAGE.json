@@ -1,0 +1,92 @@
+{
+  "totals": {
+    "needle_tools_offered": 0,
+    "needle_tools_selected": 0,
+    "needle_tools_executed": 97,
+    "needle_tools_verified": 0,
+    "planner_decisions": 124,
+    "needle_real_calls": 124
+  },
+  "sources": [
+    {
+      "run_id": "20260922T224448Z",
+      "artifact": "artifacts/qualification/20260922T224448Z/21_qualification/summary.json",
+      "slot": "temperate",
+      "needle_tools_offered": 0,
+      "needle_tools_selected": 0,
+      "needle_tools_executed": 21,
+      "needle_tools_verified": 0,
+      "planner_decisions": 21,
+      "needle_real_calls": 21
+    },
+    {
+      "run_id": "20260922T224448Z",
+      "artifact": "artifacts/qualification/20260922T224448Z/21_qualification/summary.json",
+      "slot": "arid",
+      "needle_tools_offered": 0,
+      "needle_tools_selected": 0,
+      "needle_tools_executed": 13,
+      "needle_tools_verified": 0,
+      "planner_decisions": 22,
+      "needle_real_calls": 22
+    },
+    {
+      "run_id": "20260922T224448Z",
+      "artifact": "artifacts/qualification/20260922T224448Z/21_qualification/summary.json",
+      "slot": "cold",
+      "needle_tools_offered": 0,
+      "needle_tools_selected": 0,
+      "needle_tools_executed": 17,
+      "needle_tools_verified": 0,
+      "planner_decisions": 22,
+      "needle_real_calls": 22
+    },
+    {
+      "run_id": "20260922T224448Z",
+      "artifact": "artifacts/qualification/20260922T224448Z/21_qualification/summary.json",
+      "slot": "resource_constrained",
+      "needle_tools_offered": 0,
+      "needle_tools_selected": 0,
+      "needle_tools_executed": 17,
+      "needle_tools_verified": 0,
+      "planner_decisions": 18,
+      "needle_real_calls": 18
+    },
+    {
+      "run_id": "20260922T224448Z",
+      "artifact": "artifacts/qualification/20260922T224448Z/21_qualification/summary.json",
+      "slot": "random_1",
+      "needle_tools_offered": 0,
+      "needle_tools_selected": 0,
+      "needle_tools_executed": 16,
+      "needle_tools_verified": 0,
+      "planner_decisions": 22,
+      "needle_real_calls": 22
+    },
+    {
+      "run_id": "20260922T224448Z",
+      "artifact": "artifacts/qualification/20260922T224448Z/21_qualification/summary.json",
+      "slot": "random_2",
+      "needle_tools_offered": 0,
+      "needle_tools_selected": 0,
+      "needle_tools_executed": 13,
+      "needle_tools_verified": 0,
+      "planner_decisions": 19,
+      "needle_real_calls": 19
+    },
+    {
+      "run_id": "20260922T224448Z",
+      "artifact": "artifacts/qualification/20260922T224448Z/20_integrated/summary.json",
+      "slot": "hierarchy",
+      "needle_tools_offered": 0,
+      "needle_tools_selected": 0,
+      "needle_tools_executed": 0,
+      "needle_tools_verified": 0,
+      "planner_decisions": 0,
+      "needle_real_calls": 0
+    }
+  ],
+  "honest_zeros": {
+    "offered_selected_verified_often_uninstrumented": true
+  }
+}

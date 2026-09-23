@@ -1,0 +1,14 @@
+{
+  "cases": 100,
+  "lora": "DEFERRED",
+  "needle_context_max_chars": 2000,
+  "needle_context_target_chars": 1750,
+  "needle_layers": 16,
+  "needle_max_new_tokens": 128,
+  "needle_model_path": "runtime/models/needle3_16L.cact",
+  "needle_tool_index_path": "runtime/models/rimworld_needle_tools.idx",
+  "runtime_status": "REAL_LOCAL_AI_16L",
+  "seed": 42,
+  "started_utc": "2026-09-22T11:26:13.551839+00:00",
+  "warmup": 20
+}

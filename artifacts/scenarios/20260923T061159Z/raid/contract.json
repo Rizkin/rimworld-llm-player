@@ -1,0 +1,50 @@
+{
+  "route": "/api/v1/incident/trigger",
+  "method": "POST",
+  "dto": "TriggerIncidentRequestDto",
+  "fields": {
+    "name": "string (IncidentDef defName)",
+    "map_id": "string (C# MapId; Bruno uses \"0\")",
+    "incident_parms": "IncidentParmsDto (optional)"
+  },
+  "incident_parms_documented": [
+    "points",
+    "forced",
+    "faction",
+    "send_letter",
+    "custom_letter_label",
+    "custom_letter_text",
+    "raid_strategy",
+    "raid_arrival_mode"
+  ],
+  "hostile_raid_def": "RaidEnemy",
+  "home_map_note": "Bruno includes map_id=\"0\"; TriggerIncident service uses Find.CurrentMap as the incident target. Playing colony CurrentMap is the home map.",
+  "sources": [
+    "D:\\Games\\RimWorld\\Mods\\RIMAPI\\docs\\_api_macroses\\controllers\\GameEventsController.yml",
+    "https://github.com/IlyaChichkov/RIMAPI/blob/master/tests/bruno_api_collection/GameEvents/Trigger.yml",
+    "https://github.com/IlyaChichkov/RIMAPI/blob/master/Source/RIMAPI/RimworldRestApi/Models/Game/GameEventsDto.cs"
+  ],
+  "bruno_example": {
+    "name": "RaidEnemy",
+    "map_id": "0",
+    "incident_parms": {
+      "points": 300.0,
+      "forced": true,
+      "faction": "Pirate",
+      "send_letter": true,
+      "custom_letter_label": "API Raid Test",
+      "custom_letter_text": "Test raid triggered via API"
+    }
+  },
+  "default_raid_body": {
+    "name": "RaidEnemy",
+    "map_id": "0",
+    "incident_parms": {
+      "points": 100.0,
+      "forced": true,
+      "faction": "Pirate",
+      "send_letter": true
+    }
+  },
+  "capability": "SUFFICIENT"
+}

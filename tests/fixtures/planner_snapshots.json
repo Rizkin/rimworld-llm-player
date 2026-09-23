@@ -1,0 +1,14 @@
+[
+  {"id": "critical_food", "game_tick": 1000, "day": 2, "pawns": [{"id": 1}, {"id": 2}, {"id": 3}], "resources": {"edible_nutrition": 0.2}, "expected_tools": ["expand_crops", "start_hunting", "increase_food_stockpile", "protect_food_supply"]},
+  {"id": "stable_food_idle_research", "game_tick": 80000, "day": 3, "pawns": [{"id": 1}, {"id": 2}, {"id": 3}], "resources": {"edible_nutrition": 20}, "expected_tools": ["change_research_priority", "prioritize_survival_tech", "hold_current_plan"]},
+  {"id": "winter_approaching", "weather": {"temperature": -5}, "pawns": [{"id": 1}], "resources": {"edible_nutrition": 8}, "expected_tools": ["protect_critical_specialist", "increase_hauling", "hold_current_plan"]},
+  {"id": "low_power", "power": {"margin": -200}, "pawns": [{"id": 1}], "resources": {"edible_nutrition": 10}, "expected_tools": ["rebalance_work", "increase_hauling", "hold_current_plan"]},
+  {"id": "injured_workforce", "pawns": [{"id": 1, "bleeding": true}, {"id": 2, "downed": true}], "resources": {"edible_nutrition": 6}, "expected_tools": ["hold_current_plan", "request_strategic_review", "prioritize_treatment"]},
+  {"id": "construction_overload", "buildings": [{"is_blueprint": true}, {"is_blueprint": true}, {"is_blueprint": true}], "pawns": [{"id": 1}], "resources": {"edible_nutrition": 9}, "expected_tools": ["reduce_low_value_work", "rebalance_work", "hold_current_plan"]},
+  {"id": "research_overload", "research": {"progress": {"name": "ShipReactor"}, "projects": [{"name": "RecurveBow"}, {"name": "Smithing"}]}, "pawns": [{"id": 1}], "resources": {"edible_nutrition": 12}, "expected_tools": ["change_research_priority", "prioritize_survival_tech", "hold_current_plan"]},
+  {"id": "weak_defense", "pawns": [{"id": 1, "incapabilities": ["Violence"]}, {"id": 2}], "resources": {"edible_nutrition": 7}, "expected_tools": ["protect_critical_specialist", "rebalance_work", "hold_current_plan"]},
+  {"id": "wood_scarcity", "resources": {"WoodLog": 2, "edible_nutrition": 8}, "pawns": [{"id": 1}], "expected_tools": ["increase_hauling", "rebalance_work", "hold_current_plan"]},
+  {"id": "farming_impossible", "weather": {"temperature": -30}, "pawns": [{"id": 1}], "resources": {"edible_nutrition": 4}, "expected_tools": ["protect_critical_specialist", "increase_hauling", "hold_current_plan"]},
+  {"id": "thermal_emergency_recovering", "weather": {"temperature": 5}, "pawns": [{"id": 1}], "resources": {"edible_nutrition": 6}, "expected_tools": ["change_research_priority", "prioritize_survival_tech", "hold_current_plan"]},
+  {"id": "post_raid_recovery", "pawns": [{"id": 1, "downed": true}, {"id": 2}], "resources": {"edible_nutrition": 5}, "expected_tools": ["hold_current_plan", "request_strategic_review", "prioritize_treatment"]}
+]

@@ -1,0 +1,15 @@
+id: delay_research
+title: Research after food and shelter
+category: research
+game_version: "1.5"
+confidence: 0.6
+conditions:
+  day_max: 5
+  food_days_below: 3
+principles:
+  - Research uses the Intellectual work type. Leave it until meals and a roof are in progress.
+  - The researcher should be the pawn with Intellectual skill, not the only doctor if someone is bleeding.
+tradeoffs:
+  - Delaying research slows later power and production. That is acceptable while the food buffer is under three days.
+sources:
+  - rimworld_wiki_work

@@ -1,0 +1,39 @@
+{
+  "repaired": true,
+  "modsconfig": {
+    "path": "D:\\Rim_worldplayer\\runtime\\rimworld_data\\Config\\ModsConfig.xml",
+    "before": [
+      "brrainz.harmony",
+      "ludeon.rimworld",
+      "ludeon.rimworld.royalty",
+      "ludeon.rimworld.ideology",
+      "ludeon.rimworld.biotech",
+      "ludeon.rimworld.anomaly",
+      "redeyedev.rimapi",
+      "rimplayer.bridge"
+    ],
+    "after": [
+      "brrainz.harmony",
+      "ludeon.rimworld",
+      "ludeon.rimworld.royalty",
+      "ludeon.rimworld.ideology",
+      "ludeon.rimworld.biotech",
+      "ludeon.rimworld.anomaly",
+      "redeyedev.rimapi",
+      "rimplayer.bridge"
+    ],
+    "changed": false
+  },
+  "qualification_dirs_created": [],
+  "bridge_deploy": {
+    "ok": true,
+    "source_dll": "D:\\Rim_worldplayer\\mods\\RimPlayerBridge\\1.5\\Assemblies\\RimPlayerBridge.dll",
+    "dest_dll": "D:\\Games\\RimWorld\\Mods\\RimPlayerBridge\\1.5\\Assemblies\\RimPlayerBridge.dll",
+    "dest_about": "D:\\Games\\RimWorld\\Mods\\RimPlayerBridge\\About\\About.xml",
+    "bridge_present": true,
+    "sha256": "dd57f402628cdd6bea096a08ca7e99e1372ad99e10453479f68c197c6ea20263",
+    "copied": false,
+    "skipped_identical": true,
+    "about_copied": true
+  }
+}

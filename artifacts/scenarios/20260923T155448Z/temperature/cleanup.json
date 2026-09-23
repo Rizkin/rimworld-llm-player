@@ -1,0 +1,12 @@
+{
+  "attempted": true,
+  "ok": true,
+  "method": "clear-temperature+destroy_temperature_shelter_fixture",
+  "controller_success": false,
+  "http_status": 200,
+  "destroy_shelter_fixture": {
+    "ok": true,
+    "method": "destroy_temperature_shelter_fixture",
+    "http_status": 200
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "storyteller_key": "phoebe",
+  "name": "Phoebe Chillax",
+  "versions": [
+    "1.5"
+  ],
+  "status": "RESEARCHED",
+  "confidence": 0.84,
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/AI_Storytellers",
+    "https://steamcommunity.com/sharedfiles/filedetails/?id=2779784000",
+    "https://steamcommunity.com/sharedfiles/filedetails/?id=2923403066"
+  ],
+  "verified_mechanics": {
+    "evidence_type": "MECHANIC_FACT",
+    "official_description": "Gives lots of time between disasters to build; at high difficulties she hits as hard as anyone.",
+    "shared_storyteller_facts": [
+      "Storyteller choice sets event tone/frequency; difficulty is adjusted separately.",
+      "Storyteller and difficulty are changeable mid-game from Settings with no penalty.",
+      "Event frequency/type considers colony wealth, building wealth, colonist count, animal count, recent colonist death/severe wounds, and time since last major event.",
+      "Commitment mode vs reload anytime is chosen at game creation and cannot be changed in UI afterward (save edit possible)."
+    ],
+    "version_history_note": "0.14.1238 reduced Phoebe random incidents density; previously same as Cassandra which conflicted with breathing-space identity (wiki version history)."
+  },
+  "strategic_implications": {
+    "evidence_type": "COMMON_STRATEGY",
+    "points": [
+      "Long gaps can cause underinvestment in defenses; later threats may feel like sudden difficulty spikes (Steam guide consensus).",
+      "Fewer early raid loot opportunities can slow early weapon/gear progression.",
+      "Community anecdote: long quiet then large threat plus disease — treat as ANECDOTAL, not timed mechanic."
+    ],
+    "avoid_claims": [
+      "Do not invent Phoebe MTB numbers for major threats without StorytellerDef citation."
+    ]
+  },
+  "source_ids": [
+    "SRC-000001",
+    "SRC-000187",
+    "SRC-000188"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "observed_badge": "GAME_PAUSED_AI_REVIEW",
+  "heartbeat_age": 0.509664,
+  "samples": [
+    {
+      "badge": "LIVE",
+      "heartbeat_age_seconds": 4.995303,
+      "paused": false,
+      "grand_phase": "DEGRADED"
+    },
+    {
+      "badge": "LIVE",
+      "heartbeat_age_seconds": 2.037495,
+      "paused": false,
+      "grand_phase": "DEGRADED"
+    },
+    {
+      "badge": "LIVE",
+      "heartbeat_age_seconds": 4.31571,
+      "paused": false,
+      "grand_phase": "DEGRADED"
+    },
+    {
+      "badge": "LIVE",
+      "heartbeat_age_seconds": 1.374087,
+      "paused": false,
+      "grand_phase": "DEGRADED"
+    },
+    {
+      "badge": "LIVE",
+      "heartbeat_age_seconds": 3.654574,
+      "paused": false,
+      "grand_phase": "DEGRADED"
+    },
+    {
+      "badge": "GAME_PAUSED_AI_REVIEW",
+      "heartbeat_age_seconds": 0.509664,
+      "paused": false,
+      "grand_phase": "DEGRADED"
+    }
+  ]
+}

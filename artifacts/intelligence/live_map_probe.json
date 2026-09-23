@@ -1,0 +1,655 @@
+{
+  "base_candidates": [
+    {
+      "bounds": {
+        "cell_count": 62017,
+        "max_x": 249,
+        "max_z": 249,
+        "min_x": 0,
+        "min_z": 0
+      },
+      "buildable_score": 1.0,
+      "candidate_id": "base_000",
+      "defense_score": 0.6,
+      "fertility_score": 0.8383,
+      "haul_score": 0.962,
+      "reasons": [
+        "buildable_cells=62017",
+        "fertile_fraction=0.84",
+        "haul_chebyshev_approx=19"
+      ],
+      "risks": [
+        "open_approach_no_local_choke"
+      ]
+    }
+  ],
+  "captured_at": "2026-09-23T17:45:35.724234+00:00",
+  "fertility_regions": [
+    {
+      "bounds": {
+        "cell_count": 30954,
+        "max_x": 249,
+        "max_z": 249,
+        "min_x": 0,
+        "min_z": 20
+      },
+      "kind": "FERTILITY",
+      "notes": [
+        "cells=30954"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "fert_000",
+      "score": 30954.0
+    },
+    {
+      "bounds": {
+        "cell_count": 20819,
+        "max_x": 249,
+        "max_z": 201,
+        "min_x": 0,
+        "min_z": 0
+      },
+      "kind": "FERTILITY",
+      "notes": [
+        "cells=20819"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "fert_001",
+      "score": 20819.0
+    },
+    {
+      "bounds": {
+        "cell_count": 72,
+        "max_x": 11,
+        "max_z": 213,
+        "min_x": 3,
+        "min_z": 198
+      },
+      "kind": "FERTILITY",
+      "notes": [
+        "cells=72"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "fert_002",
+      "score": 72.0
+    },
+    {
+      "bounds": {
+        "cell_count": 18,
+        "max_x": 222,
+        "max_z": 203,
+        "min_x": 218,
+        "min_z": 198
+      },
+      "kind": "FERTILITY",
+      "notes": [
+        "cells=18"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "fert_003",
+      "score": 18.0
+    },
+    {
+      "bounds": {
+        "cell_count": 17,
+        "max_x": 161,
+        "max_z": 76,
+        "min_x": 158,
+        "min_z": 70
+      },
+      "kind": "FERTILITY",
+      "notes": [
+        "cells=17"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "fert_004",
+      "score": 17.0
+    },
+    {
+      "bounds": {
+        "cell_count": 17,
+        "max_x": 9,
+        "max_z": 220,
+        "min_x": 5,
+        "min_z": 214
+      },
+      "kind": "FERTILITY",
+      "notes": [
+        "cells=17"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "fert_005",
+      "score": 17.0
+    },
+    {
+      "bounds": {
+        "cell_count": 11,
+        "max_x": 244,
+        "max_z": 122,
+        "min_x": 240,
+        "min_z": 120
+      },
+      "kind": "FERTILITY",
+      "notes": [
+        "cells=11"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "fert_006",
+      "score": 11.0
+    },
+    {
+      "bounds": {
+        "cell_count": 8,
+        "max_x": 175,
+        "max_z": 57,
+        "min_x": 173,
+        "min_z": 55
+      },
+      "kind": "FERTILITY",
+      "notes": [
+        "cells=8"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "fert_007",
+      "score": 8.0
+    },
+    {
+      "bounds": {
+        "cell_count": 7,
+        "max_x": 151,
+        "max_z": 166,
+        "min_x": 149,
+        "min_z": 164
+      },
+      "kind": "FERTILITY",
+      "notes": [
+        "cells=7"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "fert_008",
+      "score": 7.0
+    },
+    {
+      "bounds": {
+        "cell_count": 6,
+        "max_x": 85,
+        "max_z": 179,
+        "min_x": 82,
+        "min_z": 177
+      },
+      "kind": "FERTILITY",
+      "notes": [
+        "cells=6"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "fert_009",
+      "score": 6.0
+    },
+    {
+      "bounds": {
+        "cell_count": 5,
+        "max_x": 188,
+        "max_z": 182,
+        "min_x": 186,
+        "min_z": 180
+      },
+      "kind": "FERTILITY",
+      "notes": [
+        "cells=5"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "fert_010",
+      "score": 5.0
+    },
+    {
+      "bounds": {
+        "cell_count": 5,
+        "max_x": 54,
+        "max_z": 200,
+        "min_x": 53,
+        "min_z": 198
+      },
+      "kind": "FERTILITY",
+      "notes": [
+        "cells=5"
+      ],
+      "provenance": "DERIVED",
+      "region_id": "fert_011",
+      "score": 5.0
+    }
+  ],
+  "hazards": {
+    "notes": [
+      "mountain masses UNKNOWN/empty \u2014 no rock payload and no rock tokens",
+      "water derived from palette tokens (water/marsh)",
+      "Approach corridors are broad edge\u2192colony approximations \u2014 not exact raid paths (C017).",
+      "enclosed_rooms_observed=25"
+    ],
+    "predator_risk": {
+      "band": "PRESENT",
+      "creatures_enemies_count": 1,
+      "creatures_insectoids_count": 0,
+      "nearest_distance": null,
+      "notes": [
+        "creatures_enemies_count_observed",
+        "creatures_insectoids_count_observed_not_combat",
+        "factionless_manhunters_may_show_enemies_count_0",
+        "dangerous_without_predator_flag"
+      ],
+      "predator_or_manhunter_count": 0,
+      "provenance": "DERIVED"
+    },
+    "water_barrier_regions": 4
+  },
+  "map_fingerprint": "54b4146b632a648e79aea63d",
+  "map_id": 0,
+  "resource_bands": {
+    "components": "SCARCE",
+    "food": "SCARCE",
+    "medicine": "SCARCE",
+    "silver": "ADEQUATE",
+    "steel": "ADEQUATE",
+    "stone": "ABUNDANT",
+    "wood": "ADEQUATE"
+  },
+  "resource_clusters": [
+    {
+      "access": "ACCESSIBLE",
+      "amount": 30.0,
+      "approx_haul_distance": 6.0,
+      "category": "components",
+      "centroid_x": 133,
+      "centroid_z": 140,
+      "cluster_id": "components_000",
+      "def_names": [
+        "ComponentIndustrial"
+      ],
+      "notes": [],
+      "provenance": "OBSERVED",
+      "stack_count": 1
+    },
+    {
+      "access": "ACCESSIBLE",
+      "amount": 25.0,
+      "approx_haul_distance": 7.0,
+      "category": "food",
+      "centroid_x": 134,
+      "centroid_z": 140,
+      "cluster_id": "food_000",
+      "def_names": [
+        "MealSurvivalPack"
+      ],
+      "notes": [],
+      "provenance": "OBSERVED",
+      "stack_count": 4
+    },
+    {
+      "access": "ACCESSIBLE",
+      "amount": 2.0,
+      "approx_haul_distance": 65.0,
+      "category": "food",
+      "centroid_x": 165,
+      "centroid_z": 167,
+      "cluster_id": "food_001",
+      "def_names": [
+        "MealSurvivalPack"
+      ],
+      "notes": [],
+      "provenance": "OBSERVED",
+      "stack_count": 2
+    },
+    {
+      "access": "ACCESSIBLE",
+      "amount": 2.0,
+      "approx_haul_distance": 65.0,
+      "category": "food",
+      "centroid_x": 163,
+      "centroid_z": 169,
+      "cluster_id": "food_002",
+      "def_names": [
+        "MealSurvivalPack"
+      ],
+      "notes": [],
+      "provenance": "OBSERVED",
+      "stack_count": 2
+    },
+    {
+      "access": "DISTANT",
+      "amount": 3.0,
+      "approx_haul_distance": 140.0,
+      "category": "food",
+      "centroid_x": 186,
+      "centroid_z": 221,
+      "cluster_id": "food_003",
+      "def_names": [
+        "MealSurvivalPack"
+      ],
+      "notes": [],
+      "provenance": "OBSERVED",
+      "stack_count": 3
+    },
+    {
+      "access": "ACCESSIBLE",
+      "amount": 4.0,
+      "approx_haul_distance": 62.0,
+      "category": "medicine",
+      "centroid_x": 121,
+      "centroid_z": 84,
+      "cluster_id": "medicine_000",
+      "def_names": [
+        "MedicineUltratech"
+      ],
+      "notes": [],
+      "provenance": "OBSERVED",
+      "stack_count": 1
+    },
+    {
+      "access": "ACCESSIBLE",
+      "amount": 29.0,
+      "approx_haul_distance": 1.0,
+      "category": "medicine",
+      "centroid_x": 126,
+      "centroid_z": 140,
+      "cluster_id": "medicine_001",
+      "def_names": [
+        "MedicineIndustrial"
+      ],
+      "notes": [
+        "near_candidate=base_000 haul\u224818"
+      ],
+      "provenance": "OBSERVED",
+      "stack_count": 2
+    },
+    {
+      "access": "ACCESSIBLE",
+      "amount": 800.0,
+      "approx_haul_distance": 4.0,
+      "category": "silver",
+      "centroid_x": 131,
+      "centroid_z": 140,
+      "cluster_id": "silver_000",
+      "def_names": [
+        "Silver"
+      ],
+      "notes": [
+        "near_candidate=base_000 haul\u224823"
+      ],
+      "provenance": "OBSERVED",
+      "stack_count": 2
+    },
+    {
+      "access": "DISTANT",
+      "amount": 165.0,
+      "approx_haul_distance": 221.0,
+      "category": "steel",
+      "centroid_x": 5,
+      "centroid_z": 239,
+      "cluster_id": "steel_000",
+      "def_names": [
+        "Steel"
+      ],
+      "notes": [],
+      "provenance": "OBSERVED",
+      "stack_count": 3
+    },
+    {
+      "access": "DISTANT",
+      "amount": 49.0,
+      "approx_haul_distance": 224.0,
+      "category": "steel",
+      "centroid_x": 8,
+      "centroid_z": 245,
+      "cluster_id": "steel_001",
+      "def_names": [
+        "Steel"
+      ],
+      "notes": [],
+      "provenance": "OBSERVED",
+      "stack_count": 1
+    },
+    {
+      "access": "ACCESSIBLE",
+      "amount": 159.0,
+      "approx_haul_distance": 35.0,
+      "category": "steel",
+      "centroid_x": 106,
+      "centroid_z": 126,
+      "cluster_id": "steel_002",
+      "def_names": [
+        "Steel"
+      ],
+      "notes": [
+        "near_candidate=base_000 haul\u224820"
+      ],
+      "provenance": "OBSERVED",
+      "stack_count": 3
+    },
+    {
+      "access": "ACCESSIBLE",
+      "amount": 69.0,
+      "approx_haul_distance": 31.0,
+      "category": "steel",
+      "centroid_x": 107,
+      "centroid_z": 129,
+      "cluster_id": "steel_003",
+      "def_names": [
+        "Steel"
+      ],
+      "notes": [
+        "near_candidate=base_000 haul\u224822"
+      ],
+      "provenance": "OBSERVED",
+      "stack_count": 1
+    },
+    {
+      "access": "ACCESSIBLE",
+      "amount": 221.0,
+      "approx_haul_distance": 21.0,
+      "category": "steel",
+      "centroid_x": 113,
+      "centroid_z": 133,
+      "cluster_id": "steel_004",
+      "def_names": [
+        "Steel"
+      ],
+      "notes": [
+        "near_candidate=base_000 haul\u224820"
+      ],
+      "provenance": "OBSERVED",
+      "stack_count": 4
+    },
+    {
+      "access": "ACCESSIBLE",
+      "amount": 59.0,
+      "approx_haul_distance": 22.0,
+      "category": "steel",
+      "centroid_x": 127,
+      "centroid_z": 118,
+      "cluster_id": "steel_005",
+      "def_names": [
+        "Steel"
+      ],
+      "notes": [
+        "near_candidate=base_000 haul\u22489"
+      ],
+      "provenance": "OBSERVED",
+      "stack_count": 1
+    },
+    {
+      "access": "ACCESSIBLE",
+      "amount": 60.0,
+      "approx_haul_distance": 27.0,
+      "category": "steel",
+      "centroid_x": 133,
+      "centroid_z": 119,
+      "cluster_id": "steel_006",
+      "def_names": [
+        "Steel"
+      ],
+      "notes": [
+        "near_candidate=base_000 haul\u224814"
+      ],
+      "provenance": "OBSERVED",
+      "stack_count": 1
+    },
+    {
+      "access": "ACCESSIBLE",
+      "amount": 110.0,
+      "approx_haul_distance": 25.0,
+      "category": "steel",
+      "centroid_x": 132,
+      "centroid_z": 120,
+      "cluster_id": "steel_007",
+      "def_names": [
+        "Steel"
+      ],
+      "notes": [
+        "near_candidate=base_000 haul\u224812"
+      ],
+      "provenance": "OBSERVED",
+      "stack_count": 2
+    },
+    {
+      "access": "DISTANT",
+      "amount": 53.0,
+      "approx_haul_distance": 129.0,
+      "category": "steel",
+      "centroid_x": 219,
+      "centroid_z": 103,
+      "cluster_id": "steel_008",
+      "def_names": [
+        "Steel"
+      ],
+      "notes": [],
+      "provenance": "OBSERVED",
+      "stack_count": 1
+    },
+    {
+      "access": "DISTANT",
+      "amount": 180.0,
+      "approx_haul_distance": 125.0,
+      "category": "steel",
+      "centroid_x": 219,
+      "centroid_z": 107,
+      "cluster_id": "steel_009",
+      "def_names": [
+        "Steel"
+      ],
+      "notes": [],
+      "provenance": "OBSERVED",
+      "stack_count": 3
+    },
+    {
+      "access": "DISTANT",
+      "amount": 45.0,
+      "approx_haul_distance": 165.0,
+      "category": "steel",
+      "centroid_x": 240,
+      "centroid_z": 192,
+      "cluster_id": "steel_010",
+      "def_names": [
+        "Steel"
+      ],
+      "notes": [],
+      "provenance": "OBSERVED",
+      "stack_count": 1
+    },
+    {
+      "access": "DISTANT",
+      "amount": 7.0,
+      "approx_haul_distance": 259.0,
+      "category": "stone",
+      "centroid_x": 3,
+      "centroid_z": 5,
+      "cluster_id": "stone_000",
+      "def_names": [
+        "ChunkLimestone",
+        "ChunkSlate"
+      ],
+      "notes": [],
+      "provenance": "OBSERVED",
+      "stack_count": 7
+    },
+    {
+      "access": "DISTANT",
+      "amount": 18.0,
+      "approx_haul_distance": 253.0,
+      "category": "stone",
+      "centroid_x": 3,
+      "centroid_z": 11,
+      "cluster_id": "stone_001",
+      "def_names": [
+        "ChunkLimestone",
+        "ChunkSlate"
+      ],
+      "notes": [],
+      "provenance": "OBSERVED",
+      "stack_count": 18
+    },
+    {
+      "access": "DISTANT",
+      "amount": 6.0,
+      "approx_haul_distance": 241.0,
+      "category": "stone",
+      "centroid_x": 6,
+      "centroid_z": 20,
+      "cluster_id": "stone_002",
+      "def_names": [
+        "ChunkLimestone",
+        "ChunkSlate"
+      ],
+      "notes": [],
+      "provenance": "OBSERVED",
+      "stack_count": 6
+    },
+    {
+      "access": "DISTANT",
+      "amount": 2.0,
+      "approx_haul_distance": 235.0,
+      "category": "stone",
+      "centroid_x": 1,
+      "centroid_z": 31,
+      "cluster_id": "stone_003",
+      "def_names": [
+        "ChunkLimestone"
+      ],
+      "notes": [],
+      "provenance": "OBSERVED",
+      "stack_count": 2
+    },
+    {
+      "access": "DISTANT",
+      "amount": 2.0,
+      "approx_haul_distance": 234.0,
+      "category": "stone",
+      "centroid_x": 1,
+      "centroid_z": 32,
+      "cluster_id": "stone_004",
+      "def_names": [
+        "ChunkLimestone"
+      ],
+      "notes": [],
+      "provenance": "OBSERVED",
+      "stack_count": 2
+    }
+  ],
+  "size": {
+    "height": 250,
+    "width": 250
+  },
+  "topology_summary": {
+    "buildable_regions": 1,
+    "chokepoint_count": 0,
+    "fertile_cells": 51988,
+    "fertility_regions": 12,
+    "mountain_masses": 0,
+    "notes": [
+      "mountain masses UNKNOWN/empty \u2014 no rock payload and no rock tokens",
+      "water derived from palette tokens (water/marsh)",
+      "Approach corridors are broad edge\u2192colony approximations \u2014 not exact raid paths (C017).",
+      "enclosed_rooms_observed=25"
+    ],
+    "walkable_cells": 62017,
+    "walkable_regions": 1
+  }
+}

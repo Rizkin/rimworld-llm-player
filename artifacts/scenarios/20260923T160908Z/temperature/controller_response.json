@@ -1,0 +1,247 @@
+{
+  "temperature_detected": true,
+  "temperature_production_response": true,
+  "construction_priority_accepted": false,
+  "temperature_action_count": 6,
+  "action_intents": [
+    {
+      "source": "reflexes",
+      "kind": "goto",
+      "semantic": "seek_temperature_safety",
+      "tick": 4605
+    },
+    {
+      "source": "reflexes",
+      "kind": "goto",
+      "semantic": "seek_temperature_safety",
+      "tick": 4737
+    },
+    {
+      "source": "reflexes",
+      "kind": "goto",
+      "semantic": "seek_temperature_safety",
+      "tick": 4836
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 4937
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 5035
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 5134
+    },
+    {
+      "source": "production",
+      "kind": "safe_hunt",
+      "semantic": "safe_hunt",
+      "tick": 5235
+    },
+    {
+      "source": "production",
+      "kind": "growing_zone_create",
+      "semantic": "growing_zone_create",
+      "tick": 5332
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 5477
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 5556
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 5658
+    },
+    {
+      "source": "reflexes",
+      "kind": "goto",
+      "semantic": "seek_temperature_safety",
+      "tick": 5758
+    },
+    {
+      "source": "reflexes",
+      "kind": "goto",
+      "semantic": "seek_temperature_safety",
+      "tick": 5897
+    },
+    {
+      "source": "reflexes",
+      "kind": "goto",
+      "semantic": "seek_temperature_safety",
+      "tick": 5999
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 6099
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 6146
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 6198
+    }
+  ],
+  "executor_results": [
+    {
+      "kind": "goto",
+      "result": "ACCEPTED_PENDING",
+      "source": "reflexes"
+    },
+    {
+      "kind": "goto",
+      "result": "ACCEPTED_PENDING",
+      "source": "reflexes"
+    },
+    {
+      "kind": "goto",
+      "result": "ACCEPTED_PENDING",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "SUCCESS",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "SUCCESS",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "SUCCESS",
+      "source": "reflexes"
+    },
+    {
+      "kind": "safe_hunt",
+      "result": "ACCEPTED_PENDING",
+      "source": "production"
+    },
+    {
+      "kind": "growing_zone_create",
+      "result": "ACCEPTED_PENDING",
+      "source": "production"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "SUCCESS",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "goto",
+      "result": "ACCEPTED_PENDING",
+      "source": "reflexes"
+    },
+    {
+      "kind": "goto",
+      "result": "ACCEPTED_PENDING",
+      "source": "reflexes"
+    },
+    {
+      "kind": "goto",
+      "result": "ACCEPTED_PENDING",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    }
+  ],
+  "executor_routes": [
+    "/api/v1/pawn/job",
+    "/api/v1/pawn/job",
+    "/api/v1/pawn/job",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "/api/v1/pawn/job",
+    "/api/v1/pawn/job",
+    "/api/v1/pawn/job",
+    "",
+    "",
+    ""
+  ],
+  "harness_moved_pawns": false,
+  "forbidden_route_via_executor": false,
+  "detect_ticks": 935,
+  "response_ticks": 1211,
+  "effect_ticks": 1755,
+  "temperature_before": {
+    "temperature_c": 55.0,
+    "temperature_emergency": true,
+    "mode": "heat"
+  },
+  "temperature_after": {
+    "temperature_c": 55.0,
+    "temperature_emergency": true,
+    "mode": "heat",
+    "construction_priorities": {
+      "633": null,
+      "636": 3,
+      "639": null
+    }
+  },
+  "capable_pawn": {
+    "id": 633,
+    "priority": null,
+    "drafted": false
+  },
+  "mode": "heat",
+  "temperature_safety_goto_accepted": true,
+  "food_work_priority_accepted": true,
+  "food_production_response": true,
+  "food_action_count": 10,
+  "food_safe_hunt_accepted": true
+}

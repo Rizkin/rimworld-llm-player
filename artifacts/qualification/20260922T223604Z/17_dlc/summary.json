@@ -1,0 +1,14 @@
+{
+  "ok": false,
+  "run_id": "20260922T223604Z",
+  "result_level": "FAIL",
+  "failure_class": "AttributeError",
+  "failure_reasons": [
+    "AttributeError: 'Settings' object has no attribute 'rimapi_base_url'"
+  ],
+  "offline_ok": false,
+  "live_ok": false,
+  "dlcs": {},
+  "isolation_ok": true,
+  "artifact_dir": "artifacts\\qualification\\20260922T223604Z\\17_dlc"
+}

@@ -1,0 +1,119 @@
+{
+  "M001": {
+    "id": "M001",
+    "ok": true,
+    "classification": "FOOD_ACTION_SPAM_NO_JOB",
+    "note": "spam-with-no-target recorded; no plant/hunt invent",
+    "detail": {
+      "classification": "FOOD_ACTION_SPAM_NO_JOB",
+      "functional": "FOOD_NO_EFFECT",
+      "priority_actions": 32,
+      "productive": {
+        "ok": false,
+        "reasons": []
+      },
+      "note": "set_work_priority SUCCESS is response, not effect"
+    }
+  },
+  "M002": {
+    "id": "M002",
+    "ok": true,
+    "blocked": "TEMP_SAFETY_BLOCKED_NO_SAFE_LOCATION",
+    "intent_count": 0,
+    "candidate_count": 0,
+    "flow_wired": true
+  },
+  "M004": {
+    "id": "M004",
+    "ok": true,
+    "undraft": true,
+    "saw_goto": false,
+    "phase": "THREAT_CLEAR"
+  },
+  "M005": {
+    "id": "M005",
+    "ok": true,
+    "clears_combat_phase": true,
+    "no_tick_escape": true,
+    "requires_calm": true
+  },
+  "M003": {
+    "id": "M003",
+    "ok": true,
+    "deploy": {
+      "ok": true,
+      "sha256": "eab4ec773ad4d7c55f95c1d045eb8458c5708e6cdee3ae1594a815ba9fabfc55",
+      "skipped_identical": true,
+      "copied": false
+    },
+    "forbidden_fixture_routes": true,
+    "restarted": true,
+    "attached": false,
+    "pid": 78072,
+    "colony_ok": true,
+    "health": {
+      "ok": true,
+      "has_create": true,
+      "has_destroy": true,
+      "source_pref": null
+    },
+    "create": {
+      "ok": true,
+      "http": 200,
+      "error": null,
+      "consumer_powered": true,
+      "source_def": "WoodFiredGenerator",
+      "source_flickable": true,
+      "ids": {
+        "source_building_id": 37244,
+        "consumer_building_id": 37245
+      },
+      "picked": {
+        "ok": true,
+        "blocked": false,
+        "building_id": 37244,
+        "def_name": "WoodFiredGenerator",
+        "candidates": 1,
+        "from_fixture": true,
+        "power_on": true,
+        "flickable": true,
+        "role": "OUTAGE_INJECTION_TARGET",
+        "power_source_id": 37244,
+        "power_source_def_name": "WoodFiredGenerator"
+      },
+      "body_keys": [
+        "capability",
+        "consumer_building_id",
+        "consumer_def_name",
+        "consumer_power_on",
+        "consumer_powered",
+        "consumer_x",
+        "consumer_z",
+        "extension",
+        "map_id",
+        "outage_injection_target",
+        "source_building_id",
+        "source_def_name",
+        "source_flickable",
+        "source_power_on",
+        "source_x",
+        "source_z"
+      ]
+    },
+    "outage_injected": true,
+    "consumer_unpowered_field_missing": true,
+    "outage": {
+      "ok": true,
+      "error": null,
+      "consumer_unpowered": true,
+      "picked_def": "WoodFiredGenerator",
+      "vanometric_rejected": true
+    },
+    "destroy": {
+      "ok": true,
+      "http": 200,
+      "error": null
+    }
+  },
+  "all_ok": true
+}

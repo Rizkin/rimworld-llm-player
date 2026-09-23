@@ -1,0 +1,105 @@
+{
+  "save_name": "rimplayer_scenario_food_baseline",
+  "game_tick": 16282,
+  "colonist_ids": [
+    633,
+    636,
+    639
+  ],
+  "drafted_ids": [],
+  "alerts": [
+    {
+      "label": "Need colonist beds",
+      "explanation": "You have more colonists than you have colonist beds. Someone will lack a place to sleep.\n\nEither make more beds, or change a prisoner bed to a colonist bed.\n\nIf you have no resources, sleeping spots are free and can be placed instantly.",
+      "priority": "High",
+      "targets": [],
+      "cells": []
+    },
+    {
+      "label": "Hunter lacks suitable weapon",
+      "explanation": "A colonist is assigned to work as a hunter but does not have a ranged weapon appropriate for hunting.\n\nThey will not hunt until they are carrying an appropriate weapon.\n\nThe following colonists are assigned as hunters and need suitable ranged weapons:\n  - Adams\n  - Lucky",
+      "priority": "High",
+      "targets": [
+        633,
+        639
+      ],
+      "cells": []
+    },
+    {
+      "label": "Need recreation variety",
+      "explanation": "There are only 2 different recreation types available in Colony, but at the current expectations level (very low), colonists need 3 different kinds of recreation to remain satisfied. Provide recreation variety supplying a new, different kind of recreation.\n\nAvailable recreation types:\n  - Solitary relaxation\r\n  - Social interaction\n\nMissing recreation types:\n  - Dexterity play\n  - Cerebral play\n  - Television watching\n  - Telescope study\n  - Music\n  - Chemical consumption\n  - Food consumption\n  - Reading\n\nNote: You can check the recreation type of any item in its stats page, accessible with the 'i' button.",
+      "priority": "Medium",
+      "targets": [],
+      "cells": []
+    }
+  ],
+  "population": 3,
+  "map_id": 0,
+  "food": {
+    "food_days": 0.0,
+    "food_band": "CRITICAL",
+    "starving_colonists": 0,
+    "meal_stacks": 0,
+    "raw_food_stacks": 0,
+    "accessible_food_stacks": 0,
+    "food_alert": false,
+    "food_alerts": [],
+    "hunger_levels": [
+      0.367999077,
+      0.367999077,
+      0.363999069
+    ],
+    "hunger_min": 0.363999069,
+    "hunger_exposed": true,
+    "game_tick": 16282
+  },
+  "food_capable": [
+    {
+      "id": 633,
+      "works": [
+        "Cooking",
+        "Growing",
+        "Hunting"
+      ],
+      "priorities": {
+        "Cooking": 3,
+        "Growing": null,
+        "Hunting": 3
+      },
+      "hunger": 0.367999077,
+      "job": null
+    },
+    {
+      "id": 636,
+      "works": [
+        "Cooking",
+        "Growing",
+        "Hunting"
+      ],
+      "priorities": {
+        "Cooking": null,
+        "Growing": null,
+        "Hunting": null
+      },
+      "hunger": 0.367999077,
+      "job": null
+    },
+    {
+      "id": 639,
+      "works": [
+        "Cooking",
+        "Growing",
+        "Hunting"
+      ],
+      "priorities": {
+        "Cooking": null,
+        "Growing": 3,
+        "Hunting": 3
+      },
+      "hunger": 0.363999069,
+      "job": null
+    }
+  ],
+  "program_state": "Playing",
+  "heartbeat_healthy": true
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "category": "FIRE_NOT_DETECTED",
+    "message": "wall bound hit",
+    "bound": {
+      "kind": "wall",
+      "phase": "WAITING_FOR_DETECTION",
+      "wall_s": 34.498296400066465,
+      "tick_delta": 2125,
+      "pause_kind": null
+    }
+  }
+]

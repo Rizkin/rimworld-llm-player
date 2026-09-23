@@ -1,0 +1,739 @@
+{
+  "scenario": "temperature",
+  "scenario_id": "SCENARIO-05",
+  "verdict": "PASS",
+  "runner_verdict": "PASS",
+  "gate_9b_touched": false,
+  "normal_profile_touched": false,
+  "artifact_dir": "artifacts\\scenarios\\20260923T160908Z\\temperature",
+  "contract_capability": "INSUFFICIENT_RIMAPI_TEMPERATURE_SET",
+  "harness_capability": "SUFFICIENT_TEMPERATURE_EXTENSION",
+  "setup_calls": [
+    {
+      "tag": "TEST_SCENARIO_SETUP",
+      "method": "POST",
+      "route": "/api/extensions/rimplayer-test/create-temperature-shelter-fixture",
+      "body": {
+        "map_id": 0
+      },
+      "category": "TRANSPORT_SUCCESS",
+      "http_status": 200,
+      "ok": true,
+      "error_message": null
+    },
+    {
+      "tag": "TEST_SCENARIO_SETUP",
+      "method": "POST",
+      "route": "/api/extensions/rimplayer-test/set-temperature",
+      "body": {
+        "map_id": 0,
+        "temperature_c": 55.0,
+        "mode": "heat"
+      },
+      "category": "TRANSPORT_SUCCESS",
+      "http_status": 200,
+      "ok": true,
+      "error_message": null
+    }
+  ],
+  "cleanup_calls": [
+    {
+      "tag": "TEST_SCENARIO_CLEANUP",
+      "method": "POST",
+      "route": "/api/extensions/rimplayer-test/clear-temperature",
+      "body": {
+        "map_id": 0,
+        "temperature_c": 21.0,
+        "mode": "clear"
+      },
+      "category": "TRANSPORT_SUCCESS",
+      "http_status": 200,
+      "ok": true,
+      "error_message": null
+    },
+    {
+      "tag": "TEST_SCENARIO_CLEANUP",
+      "method": "POST",
+      "route": "/api/extensions/rimplayer-test/destroy-temperature-shelter-fixture",
+      "body": {
+        "map_id": 0,
+        "bed_building_id": 37711
+      },
+      "category": "TRANSPORT_SUCCESS",
+      "http_status": 200,
+      "ok": true,
+      "error_message": null
+    }
+  ],
+  "controller_response": {
+    "temperature_detected": true,
+    "temperature_production_response": true,
+    "construction_priority_accepted": false,
+    "temperature_action_count": 6,
+    "action_intents": [
+      {
+        "source": "reflexes",
+        "kind": "goto",
+        "semantic": "seek_temperature_safety",
+        "tick": 4605
+      },
+      {
+        "source": "reflexes",
+        "kind": "goto",
+        "semantic": "seek_temperature_safety",
+        "tick": 4737
+      },
+      {
+        "source": "reflexes",
+        "kind": "goto",
+        "semantic": "seek_temperature_safety",
+        "tick": 4836
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 4937
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 5035
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 5134
+      },
+      {
+        "source": "production",
+        "kind": "safe_hunt",
+        "semantic": "safe_hunt",
+        "tick": 5235
+      },
+      {
+        "source": "production",
+        "kind": "growing_zone_create",
+        "semantic": "growing_zone_create",
+        "tick": 5332
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 5477
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 5556
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 5658
+      },
+      {
+        "source": "reflexes",
+        "kind": "goto",
+        "semantic": "seek_temperature_safety",
+        "tick": 5758
+      },
+      {
+        "source": "reflexes",
+        "kind": "goto",
+        "semantic": "seek_temperature_safety",
+        "tick": 5897
+      },
+      {
+        "source": "reflexes",
+        "kind": "goto",
+        "semantic": "seek_temperature_safety",
+        "tick": 5999
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 6099
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 6146
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 6198
+      }
+    ],
+    "executor_results": [
+      {
+        "kind": "goto",
+        "result": "ACCEPTED_PENDING",
+        "source": "reflexes"
+      },
+      {
+        "kind": "goto",
+        "result": "ACCEPTED_PENDING",
+        "source": "reflexes"
+      },
+      {
+        "kind": "goto",
+        "result": "ACCEPTED_PENDING",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "safe_hunt",
+        "result": "ACCEPTED_PENDING",
+        "source": "production"
+      },
+      {
+        "kind": "growing_zone_create",
+        "result": "ACCEPTED_PENDING",
+        "source": "production"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "goto",
+        "result": "ACCEPTED_PENDING",
+        "source": "reflexes"
+      },
+      {
+        "kind": "goto",
+        "result": "ACCEPTED_PENDING",
+        "source": "reflexes"
+      },
+      {
+        "kind": "goto",
+        "result": "ACCEPTED_PENDING",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      }
+    ],
+    "executor_routes": [
+      "/api/v1/pawn/job",
+      "/api/v1/pawn/job",
+      "/api/v1/pawn/job",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "/api/v1/pawn/job",
+      "/api/v1/pawn/job",
+      "/api/v1/pawn/job",
+      "",
+      "",
+      ""
+    ],
+    "harness_moved_pawns": false,
+    "forbidden_route_via_executor": false,
+    "detect_ticks": 935,
+    "response_ticks": 1211,
+    "effect_ticks": 1755,
+    "temperature_before": {
+      "temperature_c": 55.0,
+      "temperature_emergency": true,
+      "mode": "heat"
+    },
+    "temperature_after": {
+      "temperature_c": 55.0,
+      "temperature_emergency": true,
+      "mode": "heat",
+      "construction_priorities": {
+        "633": null,
+        "636": 3,
+        "639": null
+      }
+    },
+    "capable_pawn": {
+      "id": 633,
+      "priority": null,
+      "drafted": false
+    },
+    "mode": "heat",
+    "temperature_safety_goto_accepted": true,
+    "food_work_priority_accepted": true,
+    "food_production_response": true,
+    "food_action_count": 10,
+    "food_safe_hunt_accepted": true
+  },
+  "cleanup": {
+    "attempted": true,
+    "ok": true,
+    "method": "clear-temperature+destroy_temperature_shelter_fixture",
+    "controller_success": false,
+    "http_status": 200,
+    "destroy_shelter_fixture": {
+      "ok": true,
+      "method": "destroy_temperature_shelter_fixture",
+      "http_status": 200
+    }
+  },
+  "baseline": {
+    "save_name": "rimplayer_scenario_temperature_baseline",
+    "game_tick": 2886,
+    "colonist_ids": [
+      633,
+      636,
+      639
+    ],
+    "drafted_ids": [],
+    "alerts": [],
+    "population": 3,
+    "map_id": 0,
+    "temperature": {
+      "temperature_c": 15.8285065,
+      "temperature_emergency": false,
+      "mode": null,
+      "temp_alerts": [],
+      "temp_alert": false,
+      "construction_priorities": {
+        "633": null,
+        "636": 3,
+        "639": null
+      },
+      "unfinished_critical_construction": 0,
+      "game_tick": 572,
+      "safe_cell": null,
+      "candidate_count": 0,
+      "unresolvable_indoor_rooms": 0,
+      "temperature_safety_blocked": null
+    },
+    "construction_capable": [
+      {
+        "id": 633,
+        "priority": null,
+        "drafted": false
+      },
+      {
+        "id": 636,
+        "priority": 3,
+        "drafted": false
+      },
+      {
+        "id": 639,
+        "priority": null,
+        "drafted": false
+      }
+    ],
+    "combat_phase": "NO_THREAT",
+    "program_state": "Playing",
+    "heartbeat_healthy": true,
+    "ticks_advancing": true,
+    "baseline_ready_status": "BASELINE_READY"
+  },
+  "temperature_setup": {
+    "ok": true,
+    "http_status": 200,
+    "body": {
+      "map_id": 0,
+      "temperature_c": 55.0,
+      "mode": "heat"
+    },
+    "response": {
+      "map_id": 0,
+      "temperature_c": 55.0,
+      "mode": "heat",
+      "outdoor_temp": 55.0,
+      "extension": "rimplayer-test",
+      "capability": "set-temperature"
+    },
+    "mode": "heat",
+    "temperature_c": 55.0,
+    "log_tag": "TEST_SCENARIO_SETUP",
+    "harness_moved_pawns": false
+  },
+  "effect_verification": {
+    "ok": true,
+    "before": {
+      "temperature_c": 55.0,
+      "temperature_emergency": true,
+      "mode": "heat",
+      "temp_alerts": [],
+      "temp_alert": false,
+      "construction_priorities": {
+        "633": null,
+        "636": 3,
+        "639": null
+      },
+      "unfinished_critical_construction": 0,
+      "game_tick": 5706,
+      "safe_cell": {
+        "x": 119,
+        "z": 122,
+        "score": 23.122970000000002,
+        "distance": 4,
+        "source": "room",
+        "mode": "heat"
+      },
+      "candidate_count": 2,
+      "unresolvable_indoor_rooms": 7,
+      "temperature_safety_blocked": null
+    },
+    "after": {
+      "temperature_c": 55.0,
+      "temperature_emergency": true,
+      "mode": "heat",
+      "temp_alerts": [],
+      "temp_alert": false,
+      "construction_priorities": {
+        "633": null,
+        "636": 3,
+        "639": null
+      },
+      "unfinished_critical_construction": 0,
+      "game_tick": 6250,
+      "safe_cell": {
+        "x": 119,
+        "z": 122,
+        "score": 17.5597,
+        "distance": 1,
+        "source": "room",
+        "mode": "heat"
+      },
+      "candidate_count": 2,
+      "unresolvable_indoor_rooms": 7,
+      "temperature_safety_blocked": null
+    },
+    "effect": {
+      "ok": true,
+      "reasons": [
+        "moved_toward_safe_cell"
+      ],
+      "job_labels_seen": [],
+      "accepted_action_result_alone_not_pass": true,
+      "admin_priority_alone_not_pass": false,
+      "stationary_goto_not_pass": false,
+      "pawns_before_count": 3,
+      "pawns_after_count": 3,
+      "still_unsafe": true
+    },
+    "accepted_action_result_alone_not_pass": true
+  },
+  "reset": {
+    "ok": true,
+    "baseline": "rimplayer_scenario_temperature_baseline",
+    "reload_tick": 3778,
+    "hostile_after": 0,
+    "hostile_presence_after": false,
+    "combat_phase_after": "NO_THREAT",
+    "population_after": 3,
+    "drafted_after": [],
+    "paused_after": false,
+    "windows_after": [
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      },
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      }
+    ],
+    "blocking_dialog": false,
+    "baseline_tick": 2886,
+    "baseline_colonist_ids": [
+      633,
+      636,
+      639
+    ],
+    "temperature_after_reload": {
+      "temperature_c": 17.1196823,
+      "temperature_emergency": false,
+      "mode": null,
+      "temp_alerts": [],
+      "temp_alert": false,
+      "construction_priorities": {
+        "633": null,
+        "636": 3,
+        "639": null
+      },
+      "unfinished_critical_construction": 0,
+      "game_tick": 3778,
+      "safe_cell": null,
+      "candidate_count": 0,
+      "unresolvable_indoor_rooms": 0,
+      "temperature_safety_blocked": null
+    }
+  },
+  "failures": [],
+  "ctrl001": [],
+  "harness_moved_pawns": false,
+  "subcases": {
+    "heat": true,
+    "cold": false
+  },
+  "catalogue": {
+    "SCN-001": "no-progress watchdog (30s)",
+    "TEMP-NOT-DETECTED": "heat emergency not observed within detection bound",
+    "TEMP-NO-RESPONSE": "no production temperature response (FAIL catalogue)",
+    "TEMP-NO-EFFECT": "response accepted but no colony effect observed",
+    "CTRL-001": "disabled Hauling/Hunting proposals (catalogue only)",
+    "UX-001": "banner ASCII (SCENARIO-05 temperature)"
+  },
+  "wall_time_s": 115.852,
+  "temperature_docs": {
+    "rimapi_has_documented_temperature_set": false,
+    "chosen_path": "rimplayer-test/set-temperature extension",
+    "set_route": "/api/extensions/rimplayer-test/set-temperature",
+    "clear_route": "/api/extensions/rimplayer-test/clear-temperature",
+    "heat_c": 55.0
+  },
+  "savedata": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+  "bot_disposable": true,
+  "run_id": "f0cf3571-9317-40d3-9efc-c00542864a1f",
+  "timeline_id": "f132a8e9-151b-4acb-8677-d7e97a5c0f8b",
+  "prepare": {
+    "ok": true,
+    "suite": "run_prepare",
+    "start_result": "SUCCESS",
+    "mode": "started",
+    "tile_id": "100781",
+    "world_seed": "backgammon",
+    "population": 3,
+    "game_tick": 266
+  },
+  "pre_baseline": {
+    "game_tick": 572,
+    "population": 3,
+    "hostile_presence": true,
+    "hostile_count": 0,
+    "combat_phase": "NO_THREAT",
+    "under_attack": true,
+    "colonist_ids": [
+      633,
+      636,
+      639
+    ],
+    "drafted_ids": [],
+    "alerts": [],
+    "paused": false,
+    "map_id": 0
+  },
+  "baseline_ready": {
+    "status": "BASELINE_READY",
+    "ready": true,
+    "reason": "BASELINE_READY",
+    "suite_continue": true,
+    "runner_verdict": null,
+    "program_state": "Playing",
+    "map_playable": true,
+    "heartbeat_healthy": true,
+    "ticks_advancing": true,
+    "dialogs_before": [],
+    "dialogs_after_resolve": [],
+    "windows_before": [
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false,
+        "title": null
+      },
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false,
+        "title": null
+      }
+    ],
+    "resolve_attempted": false,
+    "resolve_cleared": false,
+    "resolve_status": null,
+    "reload": null,
+    "game_tick": 2886,
+    "paused": false,
+    "population": 3
+  },
+  "temperature_capability": {
+    "ok": true,
+    "http_status": 200,
+    "route": "/api/extensions/rimplayer-test/health",
+    "error_message": null,
+    "body": {
+      "extension": "rimplayer-test",
+      "status": "ok",
+      "capability": "clear-raid,injure,fire,extinguish-fire,list-fires,food-deplete,clear-manhunters,set-temperature,clear-temperature,create-power-fixture,destroy-power-fixture,create-temperature-shelter-fixture,destroy-temperature-shelter-fixture",
+      "capabilities": [
+        "clear-raid",
+        "injure",
+        "fire",
+        "extinguish-fire",
+        "list-fires",
+        "food-deplete",
+        "clear-manhunters",
+        "set-temperature",
+        "clear-temperature",
+        "create-power-fixture",
+        "destroy-power-fixture",
+        "create-temperature-shelter-fixture",
+        "destroy-temperature-shelter-fixture"
+      ]
+    },
+    "has_set_temperature": true,
+    "has_clear_temperature": true,
+    "has_temperature_shelter_fixture": true
+  },
+  "temperature_shelter_fixture": {
+    "attempted": true,
+    "created": true,
+    "enabled": true,
+    "response": {
+      "map_id": 0,
+      "bed_building_id": 37711,
+      "bed_def_name": "Bed",
+      "safe_x": 119,
+      "safe_z": 122,
+      "reachable": true,
+      "enclosed": true,
+      "roofed": true,
+      "open_roof_count": 0,
+      "cells_count": 9,
+      "room_temperature_c": 17.1494617,
+      "extension": "rimplayer-test",
+      "capability": "create-temperature-shelter-fixture"
+    },
+    "bed_building_id": 37711,
+    "safe_x": 119,
+    "safe_z": 122,
+    "reachable": true,
+    "room_temperature_c": 17.1494617,
+    "def_name": "Bed"
+  },
+  "executor_still_forbids_set_temperature": true,
+  "executor_still_forbids_clear_temperature": true,
+  "forbidden_routes_pending_coordinator": false,
+  "reason": "heat_detected_response_effect",
+  "temperature_safety_blocked": null,
+  "temperature_candidate_count": null,
+  "temperature_unresolvable_indoor_rooms": null,
+  "post_reset_timeline_id": "7e17872a-0c37-41b1-a497-5a408b110f03",
+  "suite_continue": true,
+  "setup_not_gameplay_actions": true,
+  "phase_timeline": [
+    {
+      "from": "STARTING",
+      "to": "STARTING",
+      "game_tick": 0,
+      "wall_s": 0.0,
+      "note": "prepare_colony"
+    },
+    {
+      "from": "STARTING",
+      "to": "BASELINE",
+      "game_tick": 2886,
+      "wall_s": 65.344,
+      "note": ""
+    },
+    {
+      "from": "BASELINE",
+      "to": "TRIGGERING",
+      "game_tick": 2886,
+      "wall_s": 2.973,
+      "note": ""
+    },
+    {
+      "from": "TRIGGERING",
+      "to": "WAITING_FOR_DETECTION",
+      "game_tick": 4495,
+      "wall_s": 3.563,
+      "note": ""
+    },
+    {
+      "from": "WAITING_FOR_DETECTION",
+      "to": "WAITING_FOR_RESPONSE",
+      "game_tick": 5430,
+      "wall_s": 14.546,
+      "note": ""
+    },
+    {
+      "from": "WAITING_FOR_RESPONSE",
+      "to": "WAITING_FOR_RECOVERY",
+      "game_tick": 5706,
+      "wall_s": 4.672,
+      "note": ""
+    },
+    {
+      "from": "WAITING_FOR_RECOVERY",
+      "to": "TEST_CONDITION_CLEAR",
+      "game_tick": 6250,
+      "wall_s": 9.146,
+      "note": ""
+    },
+    {
+      "from": "TEST_CONDITION_CLEAR",
+      "to": "RESETTING",
+      "game_tick": 6250,
+      "wall_s": 0.1,
+      "note": ""
+    },
+    {
+      "from": "RESETTING",
+      "to": "VERIFYING_RESET",
+      "game_tick": 3778,
+      "wall_s": 15.154,
+      "note": ""
+    },
+    {
+      "from": "VERIFYING_RESET",
+      "to": "COMPLETE",
+      "game_tick": 3778,
+      "wall_s": 0.0,
+      "note": ""
+    }
+  ],
+  "no_progress_events": 0,
+  "pause_events": []
+}

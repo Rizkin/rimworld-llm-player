@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "passive_insectoids_not_hostile": true,
+  "passive_insectoids_no_draft": true,
+  "manhunter_alert_detected": true,
+  "wave_keys_change_on_redraft": true,
+  "draft_cap_stand_down": true,
+  "needs_override_fighters": true,
+  "ownership_releases_on_idle": true,
+  "no_threat_undrafts": true,
+  "needs_can_stand_down": true,
+  "wave1": 1,
+  "wave2": 2,
+  "keys_wave1": [
+    "draft:1:on:w1",
+    "draft:2:on:w1",
+    "draft:3:on:w1"
+  ],
+  "keys_wave2": [
+    "draft:1:on:w2",
+    "draft:2:on:w2",
+    "draft:3:on:w2"
+  ]
+}

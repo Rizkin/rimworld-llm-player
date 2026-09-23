@@ -1,0 +1,17 @@
+id: scenario_cold
+title: Cold growing season
+category: scenario
+game_version: "1.5"
+confidence: 0.75
+conditions:
+  environments:
+    - COLD
+    - EXTREME_COLD
+principles:
+  - Food stored below freezing spoils slowly, and outdoor items still deteriorate if they have no roof.
+  - Rice is the crop to sow when winter is close because it finishes sooner than corn.
+  - A roof and beds come before a large field the cold will kill.
+tradeoffs:
+  - A map with no growing season should not pretend a growing zone will feed the colony.
+sources:
+  - rimworld_wiki_food

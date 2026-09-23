@@ -1,0 +1,17 @@
+{
+  "run_id": "20260922T182139Z",
+  "rows": [
+    {
+      "feature": "Live phase:combat",
+      "implemented": true,
+      "offline": "OFFLINE_PASS",
+      "live_observed": "FAIL",
+      "live_exercised": "FAIL",
+      "e2e": "FAIL",
+      "artifact": "09_combat/REPORT.md",
+      "run_id": "20260922T182139Z",
+      "result": "FAIL",
+      "known_limitation": "failure_class=PLANNER_WRITES reason=tick_stalled"
+    }
+  ]
+}

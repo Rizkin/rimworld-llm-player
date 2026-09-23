@@ -1,0 +1,37 @@
+[
+  {
+    "from": "STARTING",
+    "to": "STARTING",
+    "game_tick": 0,
+    "wall_s": 0.0,
+    "note": "prepare_colony"
+  },
+  {
+    "from": "STARTING",
+    "to": "BASELINE",
+    "game_tick": 237503,
+    "wall_s": 8.778,
+    "note": ""
+  },
+  {
+    "from": "BASELINE",
+    "to": "TRIGGERING",
+    "game_tick": 237503,
+    "wall_s": 2.953,
+    "note": ""
+  },
+  {
+    "from": "TRIGGERING",
+    "to": "RESETTING",
+    "game_tick": 240060,
+    "wall_s": 0.025,
+    "note": ""
+  },
+  {
+    "from": "RESETTING",
+    "to": "COMPLETE",
+    "game_tick": 240807,
+    "wall_s": 14.684,
+    "note": ""
+  }
+]

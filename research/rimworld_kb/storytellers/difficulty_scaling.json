@@ -1,0 +1,51 @@
+{
+  "topic_key": "difficulty_scaling",
+  "name": "Difficulty and storyteller settings",
+  "versions": [
+    "1.5"
+  ],
+  "status": "RESEARCHED",
+  "confidence": 0.9,
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/AI_Storytellers"
+  ],
+  "verified_mechanics": {
+    "evidence_type": "MECHANIC_FACT",
+    "default_difficulties": [
+      "Peaceful",
+      "Community builder",
+      "Adventure story",
+      "Strive to survive",
+      "Blood and dust",
+      "Losing is fun"
+    ],
+    "threat_scale_defaults": {
+      "Peaceful": "10%",
+      "Community builder": "30%",
+      "Adventure story": "60%",
+      "Strive to survive": "100%",
+      "Blood and dust": "155%",
+      "Losing is fun": "220%"
+    },
+    "notes": [
+      "Custom difficulty exposes Threats, Economy, General, Player tools, Adaptation, and DLC sections.",
+      "Adaptation score grows over time and decreases when colony takes damage; growth rate and impact are separate sliders.",
+      "Wealth-independent progress mode replaces wealth threat scaling with a time-based curve from colony founding; years-until-max-threat slider 1-20 (default example 12 on Peaceful column in table).",
+      "Ideology section: Low pop conversion boost.",
+      "Biotech section: wastepack cocoon infestation chance, babies always healthy, disable children, child enemies, child/adult aging rates.",
+      "Anomaly section: Standard with monolith / Ambient horror / Anomaly incidents disabled; default wiki text for standard: 8% anomaly major threats while monolith inactive, 30% after investigated; at monolith levels 2-4 anomaly threat % uses active setting times 1.5x."
+    ],
+    "commitment_mode": "Chosen at creation; one save; cannot reload mistakes; irreversible in UI."
+  },
+  "strategic_implications": {
+    "evidence_type": "COMMON_STRATEGY",
+    "points": [
+      "New players often start Adventure story or Community builder with Cassandra (guides).",
+      "Raising threat scale without raising economy yields (harvest/mining) increases pressure asymmetrically.",
+      "Ambient horror Anomaly mode cannot reach monolith endgame — choose before start."
+    ]
+  },
+  "source_ids": [
+    "SRC-000001"
+  ]
+}

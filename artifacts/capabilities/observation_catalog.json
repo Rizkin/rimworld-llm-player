@@ -1,0 +1,194 @@
+{
+  "reads_by_category": {
+    "BillController": [
+      "/api/v1/buildings/bill",
+      "/api/v1/buildings/bills",
+      "/api/v1/buildings/recipes",
+      "/api/v1/map/work-tables"
+    ],
+    "CameraController": [
+      "/api/v1/camera/stream/status"
+    ],
+    "DevToolsController": [
+      "/api/v1/dev/endpoints",
+      "/api/v1/dev/materials-atlas"
+    ],
+    "DocumentationController": [
+      "/api/v1/core/docs/export",
+      "/api/v1/docs",
+      "/api/v1/docs/export",
+      "/api/v1/docs/extensions/{extensionId}",
+      "/api/v1/docs/health"
+    ],
+    "FactionController": [
+      "/api/v1/faction",
+      "/api/v1/faction/def",
+      "/api/v1/faction/icon",
+      "/api/v1/faction/player",
+      "/api/v1/faction/relation-with",
+      "/api/v1/faction/relations",
+      "/api/v1/factions"
+    ],
+    "GameController": [
+      "/api/v1/def/all",
+      "/api/v1/game/settings",
+      "/api/v1/game/settings/run-in-background",
+      "/api/v1/game/state",
+      "/api/v1/mods/info",
+      "/api/v1/mods/list",
+      "/api/v1/mods/preview",
+      "/api/v1/version"
+    ],
+    "GameEventsController": [
+      "/api/v1/incident/chance",
+      "/api/v1/incidents",
+      "/api/v1/incidents/top",
+      "/api/v1/lords",
+      "/api/v1/quests"
+    ],
+    "GlobalMapController": [
+      "/api/v1/world/caravan/path",
+      "/api/v1/world/caravans",
+      "/api/v1/world/grid",
+      "/api/v1/world/grid/area",
+      "/api/v1/world/player/settlements",
+      "/api/v1/world/settlements",
+      "/api/v1/world/sites",
+      "/api/v1/world/tile",
+      "/api/v1/world/tile/coordinates",
+      "/api/v1/world/tile/details"
+    ],
+    "ImageController": [
+      "/api/v1/item/image",
+      "/api/v1/terrain/image"
+    ],
+    "LearningController": [
+      "/api/v1/client/learning/active",
+      "/api/v1/client/learning/all",
+      "/api/v1/client/learning/concept",
+      "/api/v1/client/learning/defs"
+    ],
+    "MapController": [
+      "/api/v1/datetime",
+      "/api/v1/datetime/tile",
+      "/api/v1/map/animals",
+      "/api/v1/map/building/info",
+      "/api/v1/map/buildings",
+      "/api/v1/map/creatures/summary",
+      "/api/v1/map/farm/summary",
+      "/api/v1/map/fog-grid",
+      "/api/v1/map/ore",
+      "/api/v1/map/pawns",
+      "/api/v1/map/plants",
+      "/api/v1/map/power/info",
+      "/api/v1/map/rooms",
+      "/api/v1/map/terrain",
+      "/api/v1/map/things",
+      "/api/v1/map/things-at",
+      "/api/v1/map/things/radius",
+      "/api/v1/map/weather",
+      "/api/v1/map/zone/growing",
+      "/api/v1/map/zones",
+      "/api/v1/maps"
+    ],
+    "PawnController": [
+      "/api/v1/colonist",
+      "/api/v1/colonist/body/image",
+      "/api/v1/colonist/detailed",
+      "/api/v1/colonist/inventory",
+      "/api/v1/colonist/opinion-about",
+      "/api/v1/colonists",
+      "/api/v1/colonists/detailed",
+      "/api/v1/colonists/positions",
+      "/api/v1/outfits",
+      "/api/v1/pawn/portrait/image",
+      "/api/v1/time-assignments",
+      "/api/v1/trait-def",
+      "/api/v1/work-list",
+      "/api/v2/colonist/detailed",
+      "/api/v2/colonists/detailed"
+    ],
+    "PawnInfoController": [
+      "/api/v1/pawns/details",
+      "/api/v1/pawns/inventory"
+    ],
+    "PawnSocialController": [
+      "/api/v1/game/defs/interactions",
+      "/api/v1/pawns/interactions",
+      "/api/v1/pawns/interactions/log",
+      "/api/v1/pawns/opinions",
+      "/api/v1/pawns/relations"
+    ],
+    "ResearchController": [
+      "/api/v1/research/finished",
+      "/api/v1/research/progress",
+      "/api/v1/research/project",
+      "/api/v1/research/summary",
+      "/api/v1/research/tree"
+    ],
+    "ServerCacheController": [
+      "/api/v1/cache/status"
+    ],
+    "ThingController": [
+      "/api/v1/item/recipes",
+      "/api/v1/item/sources",
+      "/api/v1/resources/storages/summary",
+      "/api/v1/resources/stored",
+      "/api/v1/resources/summary"
+    ],
+    "TradeController": [
+      "/api/v1/traders/defs"
+    ],
+    "UIController": [
+      "/api/v1/ui/alerts",
+      "/api/v1/ui/windows"
+    ]
+  },
+  "derived_facts": [
+    "accessible_food_stacks",
+    "bed_capacity",
+    "bleeding_count",
+    "builder_candidates",
+    "colony_phase",
+    "combat_capable_colonists",
+    "cook_candidates",
+    "crop_food_projection",
+    "doctor_candidates",
+    "edible_nutrition",
+    "fire_emergency",
+    "food_band",
+    "food_days",
+    "forbidden_food_stacks",
+    "fresh_wounds",
+    "grower_candidates",
+    "hostile_count",
+    "hostile_presence",
+    "insectoid_count",
+    "lethal_needs_pawns",
+    "living_colonists",
+    "medicine",
+    "power_margin",
+    "shelter_capacity",
+    "starving_colonists",
+    "temperature_emergency",
+    "threat_alerts",
+    "under_attack",
+    "unfinished_critical_construction"
+  ],
+  "alert_kinds": [
+    "STARVATION",
+    "EXHAUSTION",
+    "MEDICAL_REQUIRED",
+    "RESCUE_REQUIRED",
+    "ACTIVE_EXTERNAL_THREAT",
+    "ACTIVE_LOCAL_THREAT",
+    "FIRE",
+    "LOW_FOOD",
+    "TEMPERATURE",
+    "BREAK_RISK",
+    "IDLE",
+    "UNBURIED",
+    "OTHER"
+  ],
+  "note": "Derived facts are computed by compute_derived from normalized observations. They are not RIMAPI fields."
+}

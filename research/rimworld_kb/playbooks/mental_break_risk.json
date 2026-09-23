@@ -1,0 +1,74 @@
+{
+  "id": "PLAYBOOK-MENTAL_BREAK-0001",
+  "name": "Mental Break Risk",
+  "trigger_conditions": [
+    "Mood CRITICAL or multiple pawns near break"
+  ],
+  "severity_levels": [
+    {
+      "level": "HIGH"
+    }
+  ],
+  "immediate_objectives": [
+    "Reduce labor pressure",
+    "Improve recreation/food/environment"
+  ],
+  "priority_order": [
+    "Prevent break cascade",
+    "Separate volatile social fights"
+  ],
+  "valid_responses": [
+    "Fine/lavish meals if affordable",
+    "Recreation buildings",
+    "Tian'an / joy schedules"
+  ],
+  "conditional_branches": [
+    {
+      "if": "Paste mood penalty contributing",
+      "then": "Temporary better meals for at-risk pawns",
+      "else": "Fix other mood drains"
+    },
+    {
+      "if": "Break already active",
+      "then": "Draft/arrest per break type; protect others",
+      "else": "Preventive mood care"
+    }
+  ],
+  "do_not_do": [
+    "Force painful surgery on near-break pawns without need"
+  ],
+  "failure_signals": [
+    "Mental break cascade; destructive breaks in power rooms"
+  ],
+  "exit_conditions": [
+    "Moods stabilized above break risk qualitative band"
+  ],
+  "followup_actions": [
+    "Address root: beauty, space, recreation, drugs policy"
+  ],
+  "grand_implications": [],
+  "commander_implications": [],
+  "needle_implications": [],
+  "reflex_implications": [],
+  "layer": [
+    "NEEDLE",
+    "COMMANDER",
+    "REFLEX"
+  ],
+  "ai_importance": "HIGH",
+  "versions": [
+    "1.5"
+  ],
+  "dlc_required": [],
+  "source_ids": [
+    "SRC-000009",
+    "SRC-000063"
+  ],
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/Basics",
+    "https://www.rimworldwiki.com/wiki/Food"
+  ],
+  "confidence": 0.72,
+  "threshold_source_supported": false,
+  "evidence_type": "COMMON_STRATEGY"
+}

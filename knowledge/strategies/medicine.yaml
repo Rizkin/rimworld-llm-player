@@ -1,0 +1,17 @@
+id: medical_triage
+title: Tend bleeding before minor injuries
+category: medicine
+game_version: "1.5"
+confidence: 0.88
+conditions:
+  when_bleeding: true
+principles:
+  - Doctors tend life-threatening wounds and illnesses before minor conditions.
+  - Bleeding patients come first because they can die of blood loss or infect a dirty floor.
+  - Tend quality depends on Medical skill, medicine quality, room cleanliness, and the doctor's sight and manipulation.
+tradeoffs:
+  - Self-tend works at 70 percent and is off unless enabled on that pawn.
+  - Pawns incapable of Caring never doctor.
+sources:
+  - rimworld_wiki_doctoring
+  - rimworld_wiki_work

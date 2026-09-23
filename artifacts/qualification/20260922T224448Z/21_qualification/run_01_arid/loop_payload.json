@@ -1,0 +1,162 @@
+{
+  "run_id": "e477900c-d2f8-4081-a1ea-7c6cc26bcea4",
+  "timeline_id": "bbb6cf96-b02e-45d0-a2b4-2428a05619a1",
+  "elapsed_s": 1194.9685764312744,
+  "start_day": 0,
+  "max_days": 5,
+  "day": 5,
+  "population": 1,
+  "food_days": 0.0,
+  "alerts": {
+    "1 colonists idle": {
+      "kind": "IDLE",
+      "opened": 2,
+      "active_ticks": 77293
+    },
+    "3 colonists idle": {
+      "kind": "IDLE",
+      "opened": 2,
+      "active_ticks": 82291
+    },
+    "Animal starvation": {
+      "kind": "STARVATION",
+      "opened": 1,
+      "active_ticks": 93436
+    },
+    "Colonist left unburied": {
+      "kind": "UNBURIED",
+      "opened": 2,
+      "active_ticks": 116136
+    },
+    "Colonists need rescue": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 2,
+      "active_ticks": 31826
+    },
+    "Hunter lacks suitable weapon": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 2,
+      "active_ticks": 160042
+    },
+    "Low food": {
+      "kind": "FOOD_LOW",
+      "opened": 1,
+      "active_ticks": 139350
+    },
+    "Low medicine": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 139350
+    },
+    "Major break risk": {
+      "kind": "MAJOR_BREAK_RISK",
+      "opened": 1,
+      "active_ticks": 21651
+    },
+    "Medical emergency": {
+      "kind": "MEDICAL_EMERGENCY",
+      "opened": 2,
+      "active_ticks": 31826
+    },
+    "Minor break risk": {
+      "kind": "MENTAL_BREAK_RISK",
+      "opened": 6,
+      "active_ticks": 88557
+    },
+    "Need colonist beds": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 299392
+    },
+    "Need defenses": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 179948
+    },
+    "Need meal source": {
+      "kind": "NO_FOOD_SOURCE",
+      "opened": 1,
+      "active_ticks": 179948
+    },
+    "Starvation": {
+      "kind": "STARVATION",
+      "opened": 3,
+      "active_ticks": 155714
+    }
+  },
+  "blocking_dialogs": {
+    "blocks_planning": false,
+    "pause_owner": "NONE",
+    "status": "NONE",
+    "events": [],
+    "resolutions": [],
+    "names": []
+  },
+  "strategic_epochs": {
+    "epochs_started": 5,
+    "epochs_completed": 4,
+    "commander_calls": 5,
+    "commander_scheduled": 1,
+    "commander_event": 4,
+    "commander_failures": 0,
+    "pause_failures": 0,
+    "resume_failures": 0,
+    "duplicate_reviews": 0,
+    "real_needle_calls": 22,
+    "heuristic_fallback_calls": 0,
+    "needle_empty_calls": 9,
+    "needle_escalations": 7,
+    "policy_rejections": 0,
+    "reflex_overrides": 0,
+    "needle_runtime": "REAL_LOCAL_AI_16L",
+    "commander_status": "OK",
+    "missed_boundary_count": 0,
+    "requested_model": "~deepseek/deepseek-flash-latest",
+    "resolved_model": "deepseek/deepseek-v4.1-flash",
+    "commander_provider": "Makora",
+    "cloud_failure_class": null,
+    "schema_repair_attempted": 0,
+    "schema_repair_failed": 0,
+    "last_response_hash": "8016d531c12e29f55cf1b78843293c998d588a05aa7cad90c4fe1261baf328d1",
+    "last_error_paths": [],
+    "last_commander_latency_ms": 8627.779999980703
+  },
+  "grand_strategy": {
+    "pause_calls": 5,
+    "resume_calls": 5,
+    "grand_calls": 4,
+    "grand_scheduled": 1,
+    "grand_event": 1,
+    "commander_calls": 5,
+    "commander_scheduled": 0,
+    "commander_event": 0,
+    "needle_briefs": 5,
+    "retries": 2,
+    "failures": 1,
+    "survival_overrides": 0,
+    "status_label": "ACTIVE",
+    "missed_boundary_count": 0
+  },
+  "needle_schedule": {
+    "scheduled_calls": 19,
+    "event_calls": 4,
+    "coalesced_events": 0,
+    "skipped_duplicates": 0,
+    "skipped_cooldown": 0,
+    "missed_boundary_count": 20
+  },
+  "pause_resume": {
+    "grand_pause": 5,
+    "grand_resume": 5,
+    "strategist_pause_failures": 0,
+    "strategist_resume_failures": 0
+  },
+  "start_tick": 1492,
+  "end_tick": 308359,
+  "epoch_length_days": 2.0,
+  "population_start": 3,
+  "food_start": 2.874999833333333,
+  "population_end": 1,
+  "food_end": 0.0,
+  "final_status": "PASS"
+}

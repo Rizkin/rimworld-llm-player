@@ -1,0 +1,73 @@
+{
+  "save_name": "rimplayer_scenario_power_baseline",
+  "game_tick": 564,
+  "colonist_ids": [
+    784,
+    787,
+    790
+  ],
+  "drafted_ids": [],
+  "population": 3,
+  "map_id": 0,
+  "power": {
+    "power_margin": 970.0,
+    "power_alert": false,
+    "power_alerts": [],
+    "current_power": 1000.0,
+    "total_consumption": 30.0,
+    "produce_power_buildings": [
+      37845
+    ],
+    "power_raw_keys": [
+      "consume_power_buildings",
+      "consumption_power_on",
+      "current_power",
+      "currently_stored_power",
+      "produce_power_buildings",
+      "store_power_buildings",
+      "total_consumption",
+      "total_possible_power",
+      "total_power_storage"
+    ],
+    "game_tick": 1455
+  },
+  "picked_source": {
+    "building_id": 37845,
+    "def_name": "WoodFiredGenerator",
+    "role": "OUTAGE_INJECTION_TARGET",
+    "flickable": true,
+    "power_source_id": 37845,
+    "power_source_def_name": "WoodFiredGenerator"
+  },
+  "fixture": {
+    "attempted": true,
+    "created": true,
+    "ok": true,
+    "consumer_powered": true,
+    "source_building_id": 37845,
+    "consumer_building_id": 37846,
+    "source_def_name": "WoodFiredGenerator",
+    "source_flickable": true,
+    "http_status": 200,
+    "payload": {
+      "map_id": 0,
+      "source_building_id": 37845,
+      "source_def_name": "WoodFiredGenerator",
+      "source_power_on": true,
+      "source_flickable": true,
+      "outage_injection_target": true,
+      "consumer_building_id": 37846,
+      "consumer_def_name": "StandingLamp",
+      "consumer_powered": true,
+      "consumer_power_on": true,
+      "source_x": 124,
+      "source_z": 143,
+      "consumer_x": 124,
+      "consumer_z": 142,
+      "extension": "rimplayer-test",
+      "capability": "create-power-fixture"
+    },
+    "pre_fixture_save": "rimplayer_scenario_power_baseline"
+  },
+  "consumer_powered_before_cut": true
+}

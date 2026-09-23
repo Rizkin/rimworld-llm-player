@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-09-23T16:36:00Z",
+  "status": "PASS",
+  "command": "python -m rimplayer smoke hierarchy",
+  "artifact": "artifacts/rimapi_live/hierarchy_smoke_32dd8b34-d11c-416e-83f5-5b342c9f35e9.json",
+  "run_id": "32dd8b34-d11c-416e-83f5-5b342c9f35e9",
+  "timeline_id": "95877d92-7f3e-4dcd-8e5f-cda8cff373eb",
+  "ok": true,
+  "failure_reasons": [],
+  "elapsed": {"start_tick": 2552, "end_tick": 180170, "game_day": 3},
+  "cadence": {"grand_days": 2, "commander_days": 1, "needle_hours": 6, "max_days": 3},
+  "grand": {"started": 3, "completed": 2, "provider_success": true, "fallbacks": 0},
+  "commander": {"started": 3, "completed": 2, "status": "OK", "fallbacks": 0},
+  "needle": {"runtime": "REAL_LOCAL_AI_16L", "real_calls": 13, "fallback_calls": 0},
+  "rag": {"grand": "SHADOW", "commander": "SHADOW", "needle": "OFF", "grand_rows": 3, "commander_rows": 3, "vector": false},
+  "planner_decisions": 13,
+  "population_end": 3,
+  "gate_9b_touched": false,
+  "isolation": "BOT_DISPOSABLE_TEST"
+}

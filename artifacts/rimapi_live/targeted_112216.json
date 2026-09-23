@@ -1,0 +1,232 @@
+{
+  "suite": "autopilot",
+  "ok": true,
+  "sse_required": false,
+  "sse_connected": false,
+  "ai_mode": "none",
+  "planner_invoked": false,
+  "climates": {
+    "targeted": {
+      "ok": true,
+      "climate": "targeted",
+      "tile_id": "112216",
+      "sse_required": false,
+      "start_result": "SUCCESS",
+      "start_tick": 1606,
+      "start_pid": 36912,
+      "start_population": 3,
+      "environment": [
+        "TEMPERATE",
+        "WOOD_SCARCE"
+      ],
+      "candidates": [
+        {
+          "name": "starter_shelter_A",
+          "valid": true,
+          "score": 0.9,
+          "reasons": [
+            "near colonists",
+            "compact starter"
+          ]
+        },
+        {
+          "name": "starter_shelter_B",
+          "valid": true,
+          "score": 0.7,
+          "reasons": [
+            "alternate near colony"
+          ]
+        },
+        {
+          "name": "stockpile_A",
+          "valid": true,
+          "score": 0.85,
+          "reasons": [
+            "stockpile adjacent"
+          ]
+        },
+        {
+          "name": "farm_A",
+          "valid": false,
+          "score": 0.8,
+          "reasons": [
+            "validated fertile non-water cells",
+            "check-zone occupied"
+          ]
+        },
+        {
+          "name": "farm_B",
+          "valid": false,
+          "score": 0.55,
+          "reasons": [
+            "validated fertile non-water cells",
+            "check-zone occupied"
+          ]
+        },
+        {
+          "name": "kitchen_A",
+          "valid": true,
+          "score": 0.75,
+          "reasons": [
+            "kitchen near stockpile"
+          ]
+        },
+        {
+          "name": "defense_rally_A",
+          "valid": true,
+          "score": 0.8,
+          "reasons": [
+            "cover rally"
+          ]
+        },
+        {
+          "name": "defense_rally_B",
+          "valid": true,
+          "score": 0.65,
+          "reasons": [
+            "alternate rally"
+          ]
+        }
+      ],
+      "end_tick": 62377,
+      "ticks_observed": 60771,
+      "target_ticks": 60000,
+      "end_population": 3,
+      "pid_bound": true,
+      "parser_errors": 0,
+      "mutation_attempts": 37,
+      "designation_posts": {
+        "/api/v1/map/zone/stockpile": 1,
+        "/api/v1/map/zone/growing": 0,
+        "/api/v1/builder/blueprint": 1
+      },
+      "result_counts": {
+        "SUCCESS": 33,
+        "ACCEPTED_PENDING": 2,
+        "REJECTED": 1
+      },
+      "last_cycle_already_satisfied_ratio": 1.0,
+      "completed_steps": [
+        "construction_resources",
+        "enclosed_shelter",
+        "food_strategy",
+        "growing_zone",
+        "sleeping_capacity",
+        "storage_exists",
+        "weapons_assigned",
+        "work_policy"
+      ],
+      "shelter_plan": true,
+      "sleep_plan": true,
+      "food_plan": true,
+      "growing_viable": false,
+      "weapons_handled": true,
+      "named_stockpile_count": 1,
+      "duplicate_runaway": false,
+      "sse_connected": false,
+      "save_name": "rimplayer_gate5_targeted",
+      "last_alive": {
+        "game_tick": 62377,
+        "day": 1,
+        "population": 3,
+        "food_days": 3.708333333333333,
+        "food_band": "STABLE",
+        "hostiles": false,
+        "hostile_count": 0,
+        "insectoids_on_map": 8,
+        "threat_alerts": 0,
+        "under_attack": false,
+        "lethal_needs_pawns": 0,
+        "combat_phase": "NO_THREAT",
+        "fresh_wounds": 0,
+        "bleeding": 0,
+        "starving": 0,
+        "forbidden_food_stacks": 0,
+        "accessible_food_stacks": 12,
+        "fire": false,
+        "temperature_emergency": false,
+        "alerts": [
+          "Hunter lacks suitable weapon",
+          "Need colonist beds",
+          "1 colonists idle"
+        ]
+      },
+      "alerts": {
+        "1 colonists idle": {
+          "kind": "IDLE",
+          "opened": 1,
+          "active_ticks": 0
+        },
+        "Hunter lacks suitable weapon": {
+          "kind": "OTHER",
+          "opened": 1,
+          "active_ticks": 60771
+        },
+        "Need colonist beds": {
+          "kind": "OTHER",
+          "opened": 1,
+          "active_ticks": 60771
+        }
+      },
+      "route_counts": {
+        "/api/v1/map/zones": 106,
+        "/api/v1/map/buildings": 106,
+        "/api/v1/game/state": 101,
+        "/api/v1/datetime": 101,
+        "/api/v1/colonists/positions": 101,
+        "/api/v1/colonists": 101,
+        "/api/v1/ui/alerts": 101,
+        "/api/v1/ui/windows": 101,
+        "/api/v1/map/weather": 101,
+        "/api/v1/map/creatures/summary": 101,
+        "/api/v1/colonist/work-priority": 30,
+        "/api/v1/things/set-forbidden": 4,
+        "/api/v1/map/zone/stockpile": 1,
+        "/api/v1/builder/blueprint": 1,
+        "/api/v2/colonists/detailed": 5,
+        "/api/v1/colonists/detailed": 5,
+        "/api/v1/resources/summary": 5,
+        "/api/v1/resources/stored": 5,
+        "/api/v1/map/farm/summary": 5,
+        "/api/v1/map/rooms": 5,
+        "/api/v1/map/power/info": 5,
+        "/api/v1/map/work-tables": 5,
+        "/api/v1/research/summary": 5,
+        "/api/v1/research/progress": 5,
+        "/api/v1/map/animals": 5,
+        "/api/v1/map/things": 5,
+        "/api/v1/game/save": 1
+      },
+      "ai_mode": "none",
+      "planner_invoked": false,
+      "food_days": 3.708333333333333,
+      "food_band": "STABLE",
+      "forbidden_supplies_remaining": 0,
+      "forbidden_food_stacks": 0,
+      "accessible_food_stacks": 12,
+      "starving": 0,
+      "combat_phase": "NO_THREAT",
+      "combat_waves": 0,
+      "combat_stand_downs": 0,
+      "insectoids_on_map": 8,
+      "hostile_count": 0
+    }
+  },
+  "targeted_tile": "112216",
+  "world_seed": "backgammon",
+  "tiles": {
+    "targeted": {
+      "id": 112216,
+      "biome": "TemperateForest",
+      "temperature": 15.3,
+      "rainfall": 821.0,
+      "hilliness": "Mountainous",
+      "classes": [
+        "TEMPERATE"
+      ]
+    }
+  },
+  "attached_day0_ok": false,
+  "elapsed_s": 195.143,
+  "run_id": "94b9ea25-7085-4baf-ad44-5196e7b88cfa"
+}

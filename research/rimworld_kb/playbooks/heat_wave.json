@@ -1,0 +1,70 @@
+{
+  "id": "PLAYBOOK-HEAT_WAVE-0001",
+  "name": "Heat Wave",
+  "trigger_conditions": [
+    "Heat wave event or lethal outdoor heat"
+  ],
+  "severity_levels": [
+    {
+      "level": "HIGH"
+    }
+  ],
+  "immediate_objectives": [
+    "Keep pawns indoors in cooled rooms",
+    "Check cooler capacity"
+  ],
+  "priority_order": [
+    "Prevent heatstroke",
+    "Protect freezer"
+  ],
+  "valid_responses": [
+    "Extra coolers",
+    "Strip parkas",
+    "Reduce outdoor work"
+  ],
+  "conditional_branches": [
+    {
+      "if": "Power unstable",
+      "then": "Passive cooling and reduced freezer size priority",
+      "else": "Increase cooler output"
+    }
+  ],
+  "do_not_do": [
+    "Long outdoor hauling in parkas"
+  ],
+  "failure_signals": [
+    "Heatstroke downs; meal spoil"
+  ],
+  "exit_conditions": [
+    "Event ended or indoor temps safe"
+  ],
+  "followup_actions": [
+    "Insulate walls; backup power"
+  ],
+  "grand_implications": [],
+  "commander_implications": [],
+  "needle_implications": [],
+  "reflex_implications": [],
+  "layer": [
+    "NEEDLE",
+    "REFLEX"
+  ],
+  "ai_importance": "HIGH",
+  "versions": [
+    "1.5"
+  ],
+  "dlc_required": [],
+  "source_ids": [
+    "SRC-000053",
+    "SRC-000154",
+    "SRC-000138"
+  ],
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/Events_Guide",
+    "https://www.rimworldwiki.com/wiki/Toxic_fallout",
+    "https://www.rimworldwiki.com/wiki/Solar_flare"
+  ],
+  "confidence": 0.74,
+  "threshold_source_supported": false,
+  "evidence_type": "COMMON_STRATEGY"
+}

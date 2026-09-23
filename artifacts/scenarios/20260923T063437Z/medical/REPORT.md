@@ -1,0 +1,21 @@
+# SCENARIO-03 - Deterministic medical emergency
+
+- runner_verdict: `PASS`
+- functional_verdict: `BLOCKED_API_CAPABILITY`
+- reason: `BLOCKED_API_CAPABILITY`
+- detect_ticks: `None`
+- response_ticks: `None`
+- treatment_ticks: `None`
+- doctor_id: `None`
+- bleeding_before: `None rate=None`
+- bleeding_after: `None rate=None tended=None`
+- harness_treated: `false`
+- reset_ok: `True`
+- runner_RESET_FAIL: `False`
+- suite_continue: `True`
+- no_progress_events: `0`
+- CTRL-001 count: `0`
+- wall_time_s: `25.148`
+- Gate 9B touched: `false`
+- Normal profile touched: `false`
+- artifact: `artifacts\scenarios\20260923T063437Z\medical`

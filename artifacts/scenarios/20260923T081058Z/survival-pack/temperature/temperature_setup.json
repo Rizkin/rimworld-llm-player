@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "http_status": 200,
+  "body": {
+    "map_id": 0,
+    "temperature_c": 55.0,
+    "mode": "heat"
+  },
+  "response": {
+    "map_id": 0,
+    "temperature_c": 55.0,
+    "mode": "heat",
+    "outdoor_temp": 55.0,
+    "extension": "rimplayer-test",
+    "capability": "set-temperature"
+  },
+  "mode": "heat",
+  "temperature_c": 55.0,
+  "log_tag": "TEST_SCENARIO_SETUP",
+  "harness_moved_pawns": false
+}

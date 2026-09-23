@@ -1,0 +1,484 @@
+{
+  "food_detected": true,
+  "food_production_response": true,
+  "food_work_priority_accepted": true,
+  "food_production_capability_unavailable": false,
+  "food_action_count": 19,
+  "action_intents": [
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 22405
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 22542
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 22646
+    },
+    {
+      "source": "production",
+      "kind": "set_forbidden",
+      "semantic": "set_forbidden",
+      "tick": 22757
+    },
+    {
+      "source": "production",
+      "kind": "safe_hunt",
+      "semantic": "safe_hunt",
+      "tick": 22873
+    },
+    {
+      "source": "production",
+      "kind": "growing_zone_create",
+      "semantic": "growing_zone_create",
+      "tick": 22975
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 23123
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 23201
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 23306
+    },
+    {
+      "source": "production",
+      "kind": "equip",
+      "semantic": "equip_generic_job",
+      "tick": 23358
+    },
+    {
+      "source": "production",
+      "kind": "equip",
+      "semantic": "equip_generic_job",
+      "tick": 23408
+    },
+    {
+      "source": "production",
+      "kind": "equip",
+      "semantic": "equip_generic_job",
+      "tick": 23456
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 23555
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 23633
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 23683
+    },
+    {
+      "source": "production",
+      "kind": "equip",
+      "semantic": "equip_generic_job",
+      "tick": 23731
+    },
+    {
+      "source": "production",
+      "kind": "equip",
+      "semantic": "equip_generic_job",
+      "tick": 23780
+    },
+    {
+      "source": "production",
+      "kind": "equip",
+      "semantic": "equip_generic_job",
+      "tick": 23830
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 24049
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 24133
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 24182
+    },
+    {
+      "source": "production",
+      "kind": "equip",
+      "semantic": "equip_generic_job",
+      "tick": 24234
+    },
+    {
+      "source": "production",
+      "kind": "equip",
+      "semantic": "equip_generic_job",
+      "tick": 24283
+    },
+    {
+      "source": "production",
+      "kind": "equip",
+      "semantic": "equip_generic_job",
+      "tick": 24331
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 24551
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 24628
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 24678
+    },
+    {
+      "source": "production",
+      "kind": "equip",
+      "semantic": "equip_generic_job",
+      "tick": 24734
+    },
+    {
+      "source": "production",
+      "kind": "equip",
+      "semantic": "equip_generic_job",
+      "tick": 24783
+    },
+    {
+      "source": "production",
+      "kind": "equip",
+      "semantic": "equip_generic_job",
+      "tick": 24838
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 25060
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 25140
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 25190
+    },
+    {
+      "source": "production",
+      "kind": "equip",
+      "semantic": "equip_generic_job",
+      "tick": 25240
+    },
+    {
+      "source": "production",
+      "kind": "equip",
+      "semantic": "equip_generic_job",
+      "tick": 25341
+    },
+    {
+      "source": "production",
+      "kind": "equip",
+      "semantic": "equip_generic_job",
+      "tick": 25389
+    }
+  ],
+  "executor_results": [
+    {
+      "kind": "set_work_priority",
+      "result": "SUCCESS",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "SUCCESS",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "SUCCESS",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_forbidden",
+      "result": "SUCCESS",
+      "source": "production"
+    },
+    {
+      "kind": "safe_hunt",
+      "result": "ACCEPTED_PENDING",
+      "source": "production"
+    },
+    {
+      "kind": "growing_zone_create",
+      "result": "ACCEPTED_PENDING",
+      "source": "production"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "SUCCESS",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "equip",
+      "result": "DEFERRED",
+      "source": "production"
+    },
+    {
+      "kind": "equip",
+      "result": "DEFERRED",
+      "source": "production"
+    },
+    {
+      "kind": "equip",
+      "result": "DEFERRED",
+      "source": "production"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "equip",
+      "result": "DEFERRED",
+      "source": "production"
+    },
+    {
+      "kind": "equip",
+      "result": "DEFERRED",
+      "source": "production"
+    },
+    {
+      "kind": "equip",
+      "result": "DEFERRED",
+      "source": "production"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "equip",
+      "result": "DEFERRED",
+      "source": "production"
+    },
+    {
+      "kind": "equip",
+      "result": "DEFERRED",
+      "source": "production"
+    },
+    {
+      "kind": "equip",
+      "result": "DEFERRED",
+      "source": "production"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "equip",
+      "result": "DEFERRED",
+      "source": "production"
+    },
+    {
+      "kind": "equip",
+      "result": "DEFERRED",
+      "source": "production"
+    },
+    {
+      "kind": "equip",
+      "result": "DEFERRED",
+      "source": "production"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "equip",
+      "result": "ACCEPTED_PENDING",
+      "source": "production"
+    },
+    {
+      "kind": "equip",
+      "result": "DEFERRED",
+      "source": "production"
+    },
+    {
+      "kind": "equip",
+      "result": "ACCEPTED_PENDING",
+      "source": "production"
+    }
+  ],
+  "executor_routes": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "catalogue": [],
+  "forbidden_route_via_executor": false,
+  "detect_ticks": 769,
+  "response_ticks": 1198,
+  "effect_ticks": 3358,
+  "food_before": {
+    "food_days": 0.0,
+    "food_band": "CRITICAL",
+    "starving_colonists": 0,
+    "meal_stacks": 0,
+    "raw_food_stacks": 0,
+    "accessible_food_stacks": 0,
+    "food_alert": false,
+    "food_alerts": [],
+    "hunger_levels": [
+      0.279998928,
+      0.279998928,
+      0.27599892
+    ],
+    "hunger_min": 0.27599892,
+    "hunger_exposed": true,
+    "game_tick": 19575
+  },
+  "capable_pawn": {
+    "id": 633,
+    "works": [
+      "Growing",
+      "Cooking",
+      "Hunting"
+    ],
+    "priorities": {
+      "Growing": null,
+      "Cooking": 3,
+      "Hunting": 3
+    },
+    "hunger": 0.279998928,
+    "job": null
+  },
+  "food_safe_hunt_accepted": true
+}

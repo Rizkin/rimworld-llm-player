@@ -1,0 +1,561 @@
+{
+  "Air conditioning": [
+    "ENTITY-RPROJ-0007"
+  ],
+  "Assault rifle": [
+    "ENTITY-WPN-0001"
+  ],
+  "Autocannon turret": [
+    "ENTITY-DEF-0004"
+  ],
+  "Autodoor": [
+    "ENTITY-BLDG-0003"
+  ],
+  "Barricade": [
+    "ENTITY-DEF-0002"
+  ],
+  "Battery": [
+    "CARD-0005",
+    "CARD-0020",
+    "ENTITY-PWR-0001",
+    "ENTITY-RPROJ-0005"
+  ],
+  "Bed": [
+    "ENTITY-FURN-0001"
+  ],
+  "Beer": [
+    "ENTITY-DRUG-0001"
+  ],
+  "Billiards table": [
+    "ENTITY-REC-0005"
+  ],
+  "Bolt-action rifle": [
+    "ENTITY-WPN-0002"
+  ],
+  "Boomalope": [
+    "ENTITY-ANM-0005"
+  ],
+  "Butcher table": [
+    "ENTITY-BENCH-0003"
+  ],
+  "Button-down shirt": [
+    "ENTITY-APL-0004"
+  ],
+  "Campfire": [
+    "ENTITY-BLDG-0011"
+  ],
+  "Charge rifle": [
+    "ENTITY-WPN-0008"
+  ],
+  "Chemfuel": [
+    "ENTITY-RES-0005"
+  ],
+  "Chemfuel powered generator": [
+    "ENTITY-PWR-0006"
+  ],
+  "Chess table": [
+    "ENTITY-REC-0003"
+  ],
+  "Chicken": [
+    "ENTITY-ANM-0001"
+  ],
+  "Cloth": [
+    "ENTITY-RES-0004"
+  ],
+  "Comms console": [
+    "ENTITY-BLDG-0012"
+  ],
+  "Complex clothing": [
+    "ENTITY-RPROJ-0003"
+  ],
+  "Complex furniture": [
+    "ENTITY-RPROJ-0002"
+  ],
+  "Component": [
+    "CARD-0019",
+    "ENTITY-RES-0002"
+  ],
+  "Cooler": [
+    "ENTITY-BLDG-0004"
+  ],
+  "Corn": [
+    "CARD-0002",
+    "ENTITY-FOOD-0008"
+  ],
+  "Corn plant": [
+    "ENTITY-PLT-0002"
+  ],
+  "Cotton plant": [
+    "ENTITY-PLT-0006"
+  ],
+  "Cow": [
+    "ENTITY-ANM-0002"
+  ],
+  "Cowboy hat": [
+    "ENTITY-APL-0006"
+  ],
+  "Devilstrand mushroom": [
+    "ENTITY-PLT-0007"
+  ],
+  "Dining chair": [
+    "ENTITY-FURN-0003"
+  ],
+  "Door": [
+    "ENTITY-BLDG-0002"
+  ],
+  "Dresser": [
+    "ENTITY-FURN-0005"
+  ],
+  "Drug lab": [
+    "ENTITY-BENCH-0010"
+  ],
+  "Duster": [
+    "ENTITY-APL-0002"
+  ],
+  "Electric smithy": [
+    "ENTITY-BENCH-0007"
+  ],
+  "Electric stove": [
+    "ENTITY-BENCH-0001"
+  ],
+  "Electric tailor bench": [
+    "ENTITY-BENCH-0008"
+  ],
+  "Electricity": [
+    "ENTITY-RPROJ-0001"
+  ],
+  "End table": [
+    "ENTITY-FURN-0006"
+  ],
+  "Fine meal": [
+    "ENTITY-FOOD-0002"
+  ],
+  "Flak helmet": [
+    "ENTITY-ARM-0004"
+  ],
+  "Flak jacket": [
+    "ENTITY-ARM-0003"
+  ],
+  "Flak pants": [
+    "ENTITY-ARM-0002"
+  ],
+  "Flak vest": [
+    "ENTITY-ARM-0001"
+  ],
+  "Flake": [
+    "ENTITY-DRUG-0003"
+  ],
+  "Fueled stove": [
+    "ENTITY-BENCH-0002"
+  ],
+  "Geothermal generator": [
+    "CARD-0005",
+    "ENTITY-PWR-0004"
+  ],
+  "Gladius": [
+    "ENTITY-WPN-0006"
+  ],
+  "Glitterworld medicine": [
+    "ENTITY-MED-0003"
+  ],
+  "Go-juice": [
+    "ENTITY-DRUG-0005"
+  ],
+  "Gold": [
+    "ENTITY-RES-0008"
+  ],
+  "Haygrass": [
+    "ENTITY-PLT-0005"
+  ],
+  "Healroot": [
+    "ENTITY-MED-0004"
+  ],
+  "Heater": [
+    "ENTITY-BLDG-0005"
+  ],
+  "Herbal medicine": [
+    "ENTITY-MED-0001"
+  ],
+  "Hi-tech research bench": [
+    "CARD-0009",
+    "ENTITY-BENCH-0005"
+  ],
+  "Hoopstone ring": [
+    "ENTITY-REC-0002"
+  ],
+  "Hopper": [
+    "ENTITY-BLDG-0008"
+  ],
+  "Horse": [
+    "ENTITY-ANM-0004"
+  ],
+  "Horseshoes pin": [
+    "ENTITY-REC-0001"
+  ],
+  "Hospital bed": [
+    "ENTITY-FURN-0007"
+  ],
+  "Hydroponics basin": [
+    "ENTITY-BLDG-0009"
+  ],
+  "Lavish meal": [
+    "ENTITY-FOOD-0003"
+  ],
+  "Longsword": [
+    "ENTITY-WPN-0007"
+  ],
+  "Machining table": [
+    "ENTITY-BENCH-0009"
+  ],
+  "Marine armor": [
+    "ENTITY-ARM-0006"
+  ],
+  "Meat": [
+    "ENTITY-FOOD-0010"
+  ],
+  "Medicine": [
+    "CARD-0006",
+    "ENTITY-MED-0002"
+  ],
+  "Microelectronics": [
+    "ENTITY-RPROJ-0008"
+  ],
+  "Mini-turret": [
+    "ENTITY-DEF-0003"
+  ],
+  "Mortar": [
+    "ENTITY-DEF-0005"
+  ],
+  "Muffalo": [
+    "ENTITY-ANM-0003"
+  ],
+  "Nutrient paste dispenser": [
+    "CARD-0002",
+    "ENTITY-BLDG-0007"
+  ],
+  "Nutrient paste meal": [
+    "ENTITY-FOOD-0004"
+  ],
+  "Nutrifungus": [
+    "ENTITY-PLT-0008"
+  ],
+  "Orbital trade beacon": [
+    "ENTITY-BLDG-0013"
+  ],
+  "Packaged survival meal": [
+    "ENTITY-FOOD-0006"
+  ],
+  "Pants": [
+    "ENTITY-APL-0003"
+  ],
+  "Parka": [
+    "ENTITY-APL-0001"
+  ],
+  "Passive cooler": [
+    "ENTITY-BLDG-0006"
+  ],
+  "Pemmican": [
+    "ENTITY-FOOD-0005",
+    "ENTITY-RPROJ-0009"
+  ],
+  "Penoxycyline": [
+    "ENTITY-DRUG-0007"
+  ],
+  "Plasteel": [
+    "ENTITY-RES-0006"
+  ],
+  "Plate armor": [
+    "ENTITY-ARM-0005"
+  ],
+  "Poker table": [
+    "ENTITY-REC-0004"
+  ],
+  "Potato plant": [
+    "ENTITY-PLT-0003"
+  ],
+  "Potatoes": [
+    "ENTITY-FOOD-0009"
+  ],
+  "Power conduit": [
+    "ENTITY-PWR-0007"
+  ],
+  "Psychite tea": [
+    "ENTITY-DRUG-0002"
+  ],
+  "Pump shotgun": [
+    "ENTITY-WPN-0003"
+  ],
+  "Revolver": [
+    "ENTITY-WPN-0004"
+  ],
+  "Rice": [
+    "CARD-0002",
+    "ENTITY-FOOD-0007"
+  ],
+  "Rice plant": [
+    "ENTITY-PLT-0001"
+  ],
+  "Sandbags": [
+    "ENTITY-DEF-0001"
+  ],
+  "Shelf": [
+    "ENTITY-FURN-0008"
+  ],
+  "Short bow": [
+    "ENTITY-WPN-0005"
+  ],
+  "Silver": [
+    "ENTITY-RES-0009"
+  ],
+  "Simple meal": [
+    "ENTITY-FOOD-0001"
+  ],
+  "Simple research bench": [
+    "CARD-0009",
+    "ENTITY-BENCH-0004"
+  ],
+  "Sleeping spot": [
+    "ENTITY-FURN-0002"
+  ],
+  "Smithing": [
+    "ENTITY-RPROJ-0010"
+  ],
+  "Solar generator": [
+    "CARD-0005",
+    "ENTITY-PWR-0002"
+  ],
+  "Solar panels": [
+    "ENTITY-RPROJ-0006"
+  ],
+  "Steel": [
+    "ENTITY-RES-0001"
+  ],
+  "Stone blocks": [
+    "ENTITY-RES-0010"
+  ],
+  "Stonecutter's table": [
+    "ENTITY-BENCH-0006"
+  ],
+  "Stonecutting": [
+    "ENTITY-RPROJ-0004"
+  ],
+  "Strawberry plant": [
+    "ENTITY-PLT-0004"
+  ],
+  "Sun lamp": [
+    "ENTITY-BLDG-0010"
+  ],
+  "Table (2x2)": [
+    "ENTITY-FURN-0004"
+  ],
+  "Telescope": [
+    "ENTITY-REC-0007"
+  ],
+  "Thrumbo": [
+    "ENTITY-ANM-0006"
+  ],
+  "Toxifier generator": [
+    "ENTITY-PWR-0009"
+  ],
+  "Toxipotato": [
+    "ENTITY-PLT-0009"
+  ],
+  "Trap": [
+    "CARD-0004"
+  ],
+  "Trap spike": [
+    "ENTITY-DEF-0006"
+  ],
+  "Tribalwear": [
+    "ENTITY-APL-0007"
+  ],
+  "Tube television": [
+    "ENTITY-REC-0006"
+  ],
+  "Tuque": [
+    "ENTITY-APL-0005"
+  ],
+  "Turret": [
+    "CARD-0004"
+  ],
+  "Uranium": [
+    "ENTITY-RES-0007"
+  ],
+  "Wake-up": [
+    "ENTITY-DRUG-0006"
+  ],
+  "Wall": [
+    "ENTITY-BLDG-0001"
+  ],
+  "Warg": [
+    "ENTITY-ANM-0007"
+  ],
+  "Watermill generator": [
+    "ENTITY-PWR-0008"
+  ],
+  "Wind turbine": [
+    "ENTITY-PWR-0003"
+  ],
+  "Wood": [
+    "ENTITY-RES-0003"
+  ],
+  "Wood-fired generator": [
+    "ENTITY-PWR-0005"
+  ],
+  "Yayo": [
+    "ENTITY-DRUG-0004"
+  ],
+  "animal": [
+    "ENTITY-ANM-0001",
+    "ENTITY-ANM-0002",
+    "ENTITY-ANM-0003",
+    "ENTITY-ANM-0004",
+    "ENTITY-ANM-0005",
+    "ENTITY-ANM-0006",
+    "ENTITY-ANM-0007"
+  ],
+  "apparel": [
+    "ENTITY-APL-0001",
+    "ENTITY-APL-0002",
+    "ENTITY-APL-0003",
+    "ENTITY-APL-0004",
+    "ENTITY-APL-0005",
+    "ENTITY-APL-0006",
+    "ENTITY-APL-0007",
+    "ENTITY-ARM-0001",
+    "ENTITY-ARM-0002",
+    "ENTITY-ARM-0003",
+    "ENTITY-ARM-0004",
+    "ENTITY-ARM-0005",
+    "ENTITY-ARM-0006"
+  ],
+  "building": [
+    "ENTITY-BLDG-0001",
+    "ENTITY-BLDG-0002",
+    "ENTITY-BLDG-0003",
+    "ENTITY-BLDG-0004",
+    "ENTITY-BLDG-0005",
+    "ENTITY-BLDG-0006",
+    "ENTITY-BLDG-0007",
+    "ENTITY-BLDG-0008",
+    "ENTITY-BLDG-0009",
+    "ENTITY-BLDG-0010",
+    "ENTITY-BLDG-0011",
+    "ENTITY-BLDG-0012",
+    "ENTITY-BLDG-0013",
+    "ENTITY-DEF-0001",
+    "ENTITY-DEF-0002",
+    "ENTITY-DEF-0003",
+    "ENTITY-DEF-0004",
+    "ENTITY-DEF-0005",
+    "ENTITY-DEF-0006",
+    "ENTITY-PWR-0001",
+    "ENTITY-PWR-0002",
+    "ENTITY-PWR-0003",
+    "ENTITY-PWR-0004",
+    "ENTITY-PWR-0005",
+    "ENTITY-PWR-0006",
+    "ENTITY-PWR-0007",
+    "ENTITY-PWR-0008",
+    "ENTITY-PWR-0009"
+  ],
+  "furniture": [
+    "ENTITY-FURN-0001",
+    "ENTITY-FURN-0002",
+    "ENTITY-FURN-0003",
+    "ENTITY-FURN-0004",
+    "ENTITY-FURN-0005",
+    "ENTITY-FURN-0006",
+    "ENTITY-FURN-0007",
+    "ENTITY-FURN-0008"
+  ],
+  "item": [
+    "ENTITY-DRUG-0001",
+    "ENTITY-DRUG-0002",
+    "ENTITY-DRUG-0003",
+    "ENTITY-DRUG-0004",
+    "ENTITY-DRUG-0005",
+    "ENTITY-DRUG-0006",
+    "ENTITY-DRUG-0007",
+    "ENTITY-FOOD-0001",
+    "ENTITY-FOOD-0002",
+    "ENTITY-FOOD-0003",
+    "ENTITY-FOOD-0004",
+    "ENTITY-FOOD-0005",
+    "ENTITY-FOOD-0006",
+    "ENTITY-FOOD-0007",
+    "ENTITY-FOOD-0008",
+    "ENTITY-FOOD-0009",
+    "ENTITY-FOOD-0010",
+    "ENTITY-MED-0001",
+    "ENTITY-MED-0002",
+    "ENTITY-MED-0003"
+  ],
+  "plant": [
+    "ENTITY-MED-0004",
+    "ENTITY-PLT-0001",
+    "ENTITY-PLT-0002",
+    "ENTITY-PLT-0003",
+    "ENTITY-PLT-0004",
+    "ENTITY-PLT-0005",
+    "ENTITY-PLT-0006",
+    "ENTITY-PLT-0007",
+    "ENTITY-PLT-0008",
+    "ENTITY-PLT-0009"
+  ],
+  "recreation": [
+    "ENTITY-REC-0001",
+    "ENTITY-REC-0002",
+    "ENTITY-REC-0003",
+    "ENTITY-REC-0004",
+    "ENTITY-REC-0005",
+    "ENTITY-REC-0006",
+    "ENTITY-REC-0007"
+  ],
+  "research_project": [
+    "ENTITY-RPROJ-0001",
+    "ENTITY-RPROJ-0002",
+    "ENTITY-RPROJ-0003",
+    "ENTITY-RPROJ-0004",
+    "ENTITY-RPROJ-0005",
+    "ENTITY-RPROJ-0006",
+    "ENTITY-RPROJ-0007",
+    "ENTITY-RPROJ-0008",
+    "ENTITY-RPROJ-0009",
+    "ENTITY-RPROJ-0010"
+  ],
+  "resource": [
+    "ENTITY-RES-0001",
+    "ENTITY-RES-0002",
+    "ENTITY-RES-0003",
+    "ENTITY-RES-0004",
+    "ENTITY-RES-0005",
+    "ENTITY-RES-0006",
+    "ENTITY-RES-0007",
+    "ENTITY-RES-0008",
+    "ENTITY-RES-0009",
+    "ENTITY-RES-0010"
+  ],
+  "weapon": [
+    "ENTITY-WPN-0001",
+    "ENTITY-WPN-0002",
+    "ENTITY-WPN-0003",
+    "ENTITY-WPN-0004",
+    "ENTITY-WPN-0005",
+    "ENTITY-WPN-0006",
+    "ENTITY-WPN-0007",
+    "ENTITY-WPN-0008"
+  ],
+  "workbench": [
+    "ENTITY-BENCH-0001",
+    "ENTITY-BENCH-0002",
+    "ENTITY-BENCH-0003",
+    "ENTITY-BENCH-0004",
+    "ENTITY-BENCH-0005",
+    "ENTITY-BENCH-0006",
+    "ENTITY-BENCH-0007",
+    "ENTITY-BENCH-0008",
+    "ENTITY-BENCH-0009",
+    "ENTITY-BENCH-0010"
+  ]
+}

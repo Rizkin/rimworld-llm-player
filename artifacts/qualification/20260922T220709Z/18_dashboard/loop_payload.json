@@ -1,0 +1,194 @@
+{
+  "run_id": "fe714509-a0b8-49d5-a698-2ca0df8081c7",
+  "timeline_id": "b83f907a-f076-46fe-a01e-77986fe70063",
+  "elapsed_s": 592.1157627105713,
+  "start_day": 4,
+  "max_days": 2,
+  "day": 6,
+  "population": 3,
+  "food_days": 1.0833333333333333,
+  "alerts": {
+    "1 colonists idle": {
+      "kind": "IDLE",
+      "opened": 2,
+      "active_ticks": 4554
+    },
+    "2 colonists idle": {
+      "kind": "IDLE",
+      "opened": 2,
+      "active_ticks": 14508
+    },
+    "3 colonists idle": {
+      "kind": "IDLE",
+      "opened": 4,
+      "active_ticks": 47413
+    },
+    "Hunter lacks suitable weapon": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 102687
+    },
+    "Low food": {
+      "kind": "FOOD_LOW",
+      "opened": 1,
+      "active_ticks": 102687
+    },
+    "Low medicine": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 102687
+    },
+    "Need defenses": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 102687
+    },
+    "Need meal source": {
+      "kind": "NO_FOOD_SOURCE",
+      "opened": 1,
+      "active_ticks": 102687
+    },
+    "Need recreation variety": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 102687
+    }
+  },
+  "blocking_dialogs": {
+    "blocks_planning": false,
+    "pause_owner": "NONE",
+    "status": "NONE",
+    "events": [
+      {
+        "event_id": "053c98cc-68aa-4993-b93e-a373df5d3eb3",
+        "run_id": "fe714509-a0b8-49d5-a698-2ca0df8081c7",
+        "timeline_id": "b83f907a-f076-46fe-a01e-77986fe70063",
+        "game_tick": 258476,
+        "day": 4,
+        "fingerprint": "d275d30351f96242efb98f5c",
+        "category": "NAMING",
+        "severity": "MEDIUM",
+        "title": "",
+        "body_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "body_summary": "",
+        "status": "RESOLVED",
+        "action": "submit_name",
+        "window_type": "Dialog_NamePlayerFactionAndSettlement",
+        "first_seen_tick": 258200,
+        "attempt_count": 1,
+        "escalated": 0,
+        "created_at": "2026-09-22T22:07:36.009222+00:00"
+      }
+    ],
+    "resolutions": [
+      {
+        "resolution_id": "3f8b8eb1-fc3d-4434-a32b-e529be58f755",
+        "event_id": "053c98cc-68aa-4993-b93e-a373df5d3eb3",
+        "run_id": "fe714509-a0b8-49d5-a698-2ca0df8081c7",
+        "timeline_id": "b83f907a-f076-46fe-a01e-77986fe70063",
+        "game_tick": 258476,
+        "day": 4,
+        "fingerprint": "d275d30351f96242efb98f5c",
+        "category": "NAMING",
+        "title": "",
+        "body_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "body_summary": "",
+        "status": "RESOLVED",
+        "action": "submit_name",
+        "success": 1,
+        "error": null,
+        "resolved_at": "2026-09-22T22:07:39.538347+00:00",
+        "escalated": 0,
+        "assigned_name": "Faction-001/Colony-001",
+        "created_at": "2026-09-22T22:07:39.538347+00:00"
+      }
+    ],
+    "names": [
+      {
+        "name_id": "526794e3-6905-4705-812a-d7e6a27c0847",
+        "run_id": "fe714509-a0b8-49d5-a698-2ca0df8081c7",
+        "timeline_id": "b83f907a-f076-46fe-a01e-77986fe70063",
+        "kind": "faction",
+        "assigned_name": "Faction-001",
+        "fingerprint": "d275d30351f96242efb98f5c:faction",
+        "created_at": "2026-09-22T22:07:36.010688+00:00"
+      },
+      {
+        "name_id": "624d59a1-8226-48ed-8b8e-ec4f813f7f18",
+        "run_id": "fe714509-a0b8-49d5-a698-2ca0df8081c7",
+        "timeline_id": "b83f907a-f076-46fe-a01e-77986fe70063",
+        "kind": "colony",
+        "assigned_name": "Colony-001",
+        "fingerprint": "d275d30351f96242efb98f5c:colony",
+        "created_at": "2026-09-22T22:07:36.011226+00:00"
+      }
+    ]
+  },
+  "strategic_epochs": {
+    "epochs_started": 3,
+    "epochs_completed": 2,
+    "commander_calls": 3,
+    "commander_scheduled": 1,
+    "commander_event": 2,
+    "commander_failures": 0,
+    "pause_failures": 0,
+    "resume_failures": 0,
+    "duplicate_reviews": 0,
+    "real_needle_calls": 6,
+    "heuristic_fallback_calls": 0,
+    "needle_empty_calls": 4,
+    "needle_escalations": 1,
+    "policy_rejections": 0,
+    "reflex_overrides": 0,
+    "needle_runtime": "REAL_LOCAL_AI_16L",
+    "commander_status": "OK",
+    "missed_boundary_count": 1,
+    "requested_model": "~deepseek/deepseek-flash-latest",
+    "resolved_model": "deepseek/deepseek-v4.1-flash",
+    "commander_provider": "Makora",
+    "cloud_failure_class": null,
+    "schema_repair_attempted": 0,
+    "schema_repair_failed": 0,
+    "last_response_hash": "f83e889b29868dd608a065052dcf5639e92aaf4a1908d0d6451b70152e4ad1de",
+    "last_error_paths": [],
+    "last_commander_latency_ms": 37847.01879997738
+  },
+  "grand_strategy": {
+    "pause_calls": 3,
+    "resume_calls": 3,
+    "grand_calls": 3,
+    "grand_scheduled": 1,
+    "grand_event": 1,
+    "commander_calls": 3,
+    "commander_scheduled": 0,
+    "commander_event": 0,
+    "needle_briefs": 3,
+    "retries": 1,
+    "failures": 0,
+    "survival_overrides": 0,
+    "status_label": "ACTIVE",
+    "missed_boundary_count": 0
+  },
+  "needle_schedule": {
+    "scheduled_calls": 4,
+    "event_calls": 2,
+    "coalesced_events": 0,
+    "skipped_duplicates": 0,
+    "skipped_cooldown": 0,
+    "missed_boundary_count": 4
+  },
+  "pause_resume": {
+    "grand_pause": 3,
+    "grand_resume": 3,
+    "strategist_pause_failures": 0,
+    "strategist_resume_failures": 0
+  },
+  "start_tick": 258476,
+  "end_tick": 365082,
+  "epoch_length_days": 1.0,
+  "population_start": 3,
+  "food_start": 0.0,
+  "population_end": 3,
+  "food_end": 1.0833333333333333,
+  "final_status": "PASS"
+}

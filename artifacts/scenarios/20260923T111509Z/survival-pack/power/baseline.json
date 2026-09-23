@@ -1,0 +1,59 @@
+{
+  "save_name": "rimplayer_survival_pack_baseline",
+  "game_tick": 282987,
+  "colonist_ids": [
+    65,
+    39615
+  ],
+  "drafted_ids": [],
+  "population": 2,
+  "map_id": 0,
+  "power": {
+    "power_margin": 0.0,
+    "power_alert": false,
+    "power_alerts": [],
+    "power_raw_keys": [
+      "consume_power_buildings",
+      "consumption_power_on",
+      "current_power",
+      "currently_stored_power",
+      "produce_power_buildings",
+      "store_power_buildings",
+      "total_consumption",
+      "total_possible_power",
+      "total_power_storage"
+    ],
+    "game_tick": 282987
+  },
+  "picked_source": {
+    "building_id": 66997,
+    "def_name": "VanometricPowerCell"
+  },
+  "fixture": {
+    "attempted": true,
+    "created": true,
+    "ok": true,
+    "consumer_powered": true,
+    "source_building_id": 66997,
+    "consumer_building_id": 66998,
+    "http_status": 200,
+    "payload": {
+      "map_id": 0,
+      "source_building_id": 66997,
+      "source_def_name": "VanometricPowerCell",
+      "source_power_on": true,
+      "consumer_building_id": 66998,
+      "consumer_def_name": "StandingLamp",
+      "consumer_powered": true,
+      "consumer_power_on": true,
+      "source_x": 55,
+      "source_z": 80,
+      "consumer_x": 56,
+      "consumer_z": 80,
+      "extension": "rimplayer-test",
+      "capability": "create-power-fixture"
+    },
+    "pre_fixture_save": "rimplayer_survival_pack_baseline"
+  },
+  "consumer_powered_before_cut": true
+}

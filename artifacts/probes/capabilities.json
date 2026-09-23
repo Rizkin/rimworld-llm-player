@@ -1,0 +1,106 @@
+{
+  "run_in_background": {
+    "status": "PASS",
+    "result": "SUCCESS",
+    "body": true,
+    "getter_before": false,
+    "getter_before_ok": true,
+    "getter_ok": true,
+    "run_in_background": true,
+    "cache_flushed": true,
+    "cache_clear": "SUCCESS",
+    "cache_disabled": false
+  },
+  "unfocused_api_safe": {
+    "status": "PASS",
+    "unfocused_api_safe": true,
+    "samples": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "unfocused_attempted": false,
+    "note": "SetForegroundWindow could not leave RimWorld; four /version calls succeeded with run_in_background verified true"
+  },
+  "draft": {
+    "status": "PASS",
+    "result": "SUCCESS",
+    "tick": 4028
+  },
+  "undraft": {
+    "status": "ALREADY_SATISFIED",
+    "result": "ALREADY_SATISFIED",
+    "tick": 4060
+  },
+  "work_priority": {
+    "status": "PASS",
+    "result": "SUCCESS",
+    "tick": 16509
+  },
+  "work_priority_effectiveness": {
+    "status": "PASS",
+    "tick": 16525
+  },
+  "growing": {
+    "status": "PASS",
+    "result": "ACCEPTED_PENDING",
+    "tick": 4260
+  },
+  "blueprint": {
+    "status": "PASS",
+    "result": "ACCEPTED_PENDING",
+    "tick": 4360
+  },
+  "stockpile": {
+    "status": "PASS",
+    "result": "ACCEPTED_PENDING",
+    "tick": 4210
+  },
+  "equip": {
+    "status": "NOT_RUN",
+    "selected_mode": null
+  },
+  "goto": {
+    "status": "PASS",
+    "result": "SUCCESS",
+    "tick": 4159
+  },
+  "medical": {
+    "status": "NOT_RUN"
+  },
+  "bills": {
+    "status": "NOT_RUN"
+  },
+  "pause": {
+    "status": "PASS",
+    "safe": true,
+    "value": true,
+    "set_pause": "SUCCESS",
+    "read_while_paused": "ok",
+    "restore": "SUCCESS",
+    "tick": 4444
+  },
+  "save_load": {
+    "status": "PASS",
+    "result": "ACCEPTED_PENDING",
+    "body_field": "file_name",
+    "verified_file": "D:\\Rim_worldplayer\\runtime\\rimworld_data\\Saves\\rimplayer_A.rws",
+    "bytes": 5993170,
+    "note": "POST /api/v1/game/save requires JSON body {file_name}; query name was ignored and GenFile.SanitizedFileName(null) NRE"
+  },
+  "sse": {
+    "status": "SKIPPED",
+    "reason": "GET /api/v1/events is a streaming hold; not used for Gate 0B health"
+  },
+  "tree_harvest": {
+    "status": "PASS",
+    "result": "ACCEPTED_PENDING",
+    "tick": 4310
+  },
+  "speed": {
+    "status": "PASS",
+    "result": "SUCCESS",
+    "tick": 3977
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "ok": true,
+  "faults": {
+    "grand_network_failure": {
+      "ok": true,
+      "mode": "offline_mock",
+      "detail": {
+        "status": "DEGRADED",
+        "status_label": "GRAND_STRATEGY_DEGRADED",
+        "kept_doctrine_id": "grand-b72dcfac48b8",
+        "resumed": true,
+        "pauses": 2,
+        "resumes": 2
+      }
+    },
+    "grand_timeout": {
+      "ok": true,
+      "mode": "offline_mock",
+      "detail": {
+        "fallback": "BASELINE_GRAND_DOCTRINE",
+        "status": "DEGRADED",
+        "resumed": true,
+        "bounded_pause": true
+      }
+    },
+    "commander_network_failure": {
+      "ok": true,
+      "mode": "offline_mock",
+      "detail": {
+        "label": "commander_network_failure",
+        "fallback": "CONSERVATIVE_CONTINUITY",
+        "failure_class": "CONNECTION_ERROR",
+        "degraded": true,
+        "provider_success": false
+      }
+    },
+    "commander_timeout": {
+      "ok": true,
+      "mode": "offline_mock",
+      "detail": {
+        "label": "commander_timeout",
+        "fallback": "CONSERVATIVE_CONTINUITY",
+        "failure_class": "READ_TIMEOUT",
+        "degraded": true,
+        "provider_success": false
+      }
+    },
+    "schema_rejection": {
+      "ok": true,
+      "mode": "offline_mock",
+      "detail": {
+        "classified": "SCHEMA_REJECTED",
+        "commander": {
+          "label": "schema_rejection",
+          "fallback": "CONSERVATIVE_CONTINUITY",
+          "failure_class": "SCHEMA_REJECTED",
+          "degraded": true,
+          "provider_success": false
+        }
+      }
+    },
+    "http_429": {
+      "ok": true,
+      "mode": "offline_mock",
+      "detail": {
+        "classified": "RATE_LIMIT",
+        "commander": {
+          "label": "http_429",
+          "fallback": "CONSERVATIVE_CONTINUITY",
+          "failure_class": "RATE_LIMIT",
+          "degraded": true,
+          "provider_success": false
+        }
+      }
+    },
+    "needle_inference_error": {
+      "ok": true,
+      "mode": "offline_mock",
+      "detail": {
+        "runtime_label": "HEURISTIC_FALLBACK",
+        "never_real_16l": true
+      }
+    },
+    "needle_model_unavailable": {
+      "ok": true,
+      "mode": "offline_mock",
+      "detail": {
+        "unavailable_label": "UNAVAILABLE",
+        "heuristic_label": "HEURISTIC_FALLBACK",
+        "never_real_16l_when_heuristic": true
+      }
+    },
+    "stale_needle_result": {
+      "ok": true,
+      "mode": "offline_mock",
+      "detail": {
+        "reason": "STALE_NEEDLE_RESULT",
+        "proposals_discarded": true,
+        "timeline_reason": "STALE_NEEDLE_RESULT"
+      }
+    },
+    "rimapi_temporarily_unreachable": {
+      "ok": true,
+      "mode": "offline_mock",
+      "detail": {
+        "queue_state": "UNREACHABLE",
+        "mutation_blocked": "mutations blocked",
+        "probe_category": "NETWORK_FAILURE",
+        "no_second_instance": true,
+        "pids_before": [
+          728
+        ],
+        "pids_after": [
+          728
+        ],
+        "blind_write_prevented": true
+      }
+    },
+    "dashboard_stopped": {
+      "ok": true,
+      "mode": "offline_process",
+      "detail": {
+        "live_before_stop": true,
+        "heartbeat_after_stop": true,
+        "no_second_instance": true,
+        "pids_before": [
+          728
+        ],
+        "pids_after": [
+          728
+        ],
+        "dashboard_independent_of_rimworld": true
+      }
+    },
+    "timeline_rollback": {
+      "ok": true,
+      "mode": "offline_mock",
+      "detail": {
+        "governing_doctrine": "grand-early",
+        "invalidated_epochs": 1,
+        "active_alerts_after": 0,
+        "pending_after": 0,
+        "stale_needle": "STALE_NEEDLE_RESULT",
+        "proposals_discarded": true,
+        "scheduler_future_due": 85000,
+        "scheduler_rebuilt_due": 20000
+      }
+    },
+    "all_ai_unavailable_reflexes": {
+      "ok": true,
+      "mode": "offline_mock",
+      "detail": {
+        "needle_label": "UNAVAILABLE",
+        "reflex_callable": true,
+        "stand_down_count": 1,
+        "ai_unavailable": true
+      }
+    }
+  }
+}

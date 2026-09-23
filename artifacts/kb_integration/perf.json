@@ -1,0 +1,12 @@
+{
+  "card_count": 50,
+  "cold_load_ms": 0.372,
+  "context_build_mean_ms": 0.0041,
+  "context_build_median_ms": 0.0031,
+  "corpus_fingerprint": "perf-mini",
+  "fixture": "mini_kb_mocks",
+  "iterations": 21,
+  "retrieval_max_ms": 0.2096,
+  "retrieval_median_ms": 0.0577,
+  "snapshot_load_ms": 0.4541
+}

@@ -1,0 +1,20 @@
+{
+  "requested_model": "openai/gpt-5.6-sol-pro",
+  "resolved_model": null,
+  "provider": "openrouter",
+  "http_status": null,
+  "latency_ms": 75601.1,
+  "ttft_ms": null,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cached_tokens": 0,
+  "cost_usd": null,
+  "schema_valid": false,
+  "conversion_valid": false,
+  "failure_class": "TIMEOUT",
+  "provider_success": false,
+  "outcome": "TimeoutError: ",
+  "objective_count": 0,
+  "has_fallback": null,
+  "plan_id": null
+}

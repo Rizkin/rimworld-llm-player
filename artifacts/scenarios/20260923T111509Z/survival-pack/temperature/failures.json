@@ -1,0 +1,13 @@
+[
+  {
+    "category": "TEMP_NO_RESPONSE",
+    "message": "wall bound hit",
+    "bound": {
+      "kind": "wall",
+      "phase": "WAITING_FOR_RESPONSE",
+      "wall_s": 65.9131474000169,
+      "tick_delta": 3918,
+      "pause_kind": null
+    }
+  }
+]

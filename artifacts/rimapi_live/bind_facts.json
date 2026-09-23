@@ -1,0 +1,29 @@
+{
+  "configured_url": "http://localhost:8765",
+  "resolved_listener": "::1:8765",
+  "ipv4_loopback": false,
+  "ipv6_literal_http_usable": false,
+  "hostname_usable": true,
+  "working_base_url": "http://localhost:8765",
+  "first_reachable_url": "http://localhost:8765",
+  "transport_note": "localhost works through httpx; IPv6 literal fails Host-header validation",
+  "pause_api_safe": true,
+  "core_docs_export": {
+    "registered": true,
+    "live_result": "UNPARSEABLE_RESPONSE http=200"
+  },
+  "run_in_background": true,
+  "unfocused_api_safe": true,
+  "unfocused_window_switch": false,
+  "save_load": "PASS",
+  "windows_runas_admin": true,
+  "last_probes": [
+    {
+      "url": "http://localhost:8765",
+      "ok": true,
+      "http_status": 200,
+      "category": "TRANSPORT_SUCCESS",
+      "error": null
+    }
+  ]
+}

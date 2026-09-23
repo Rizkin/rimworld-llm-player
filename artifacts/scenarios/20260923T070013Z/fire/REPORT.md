@@ -1,0 +1,25 @@
+# SCENARIO-04 - Deterministic fire emergency
+
+- runner_verdict: `PASS`
+- functional_verdict: `FAIL`
+- reason: `FIRE_NOT_DETECTED`
+- detect_ticks: `None`
+- response_ticks: `None`
+- effect_ticks: `None`
+- capable_pawn_id: `89`
+- fire_cell: `(137,135)`
+- fire_before: `count=None size=None alert=None`
+- fire_after: `count=None size=None alert=None`
+- effect_reasons: `[]`
+- firefighter_priority_accepted: `false`
+- harness_fought: `false`
+- cleanup_method: `extinguish-this-fire`
+- reset_ok: `True`
+- runner_RESET_FAIL: `False`
+- suite_continue: `True`
+- no_progress_events: `0`
+- CTRL-001 count: `0`
+- wall_time_s: `147.618`
+- Gate 9B touched: `false`
+- Normal profile touched: `false`
+- artifact: `artifacts\scenarios\20260923T070013Z\fire`

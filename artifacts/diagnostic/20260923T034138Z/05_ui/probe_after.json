@@ -1,0 +1,37 @@
+{
+  "captured_at": "2026-09-23T03:42:00Z",
+  "classification_after_fix": "UI_BACKEND_NOT_RUNNING resolved by starting uvicorn",
+  "bundle": [
+    "/assets/index-BI0ijaI1.js",
+    "/assets/index-awKtuxcP.css"
+  ],
+  "probes": {
+    "/": {
+      "http_code": 200,
+      "bytes": 419
+    },
+    "/api/dashboard/live": {
+      "http_code": 200,
+      "bytes": 3582
+    },
+    "/api/dashboard/runs": {
+      "http_code": 200,
+      "bytes": 12389
+    },
+    "/strategy": {
+      "http_code": 200,
+      "bytes": 419
+    },
+    "/ws/live": {
+      "http_code": 101
+    }
+  },
+  "hybrid_run_chain_sample": {
+    "run_id": "8aa58dbe-17ab-42e6-9855-7bb7bdb67ab0",
+    "doctrine_status": "ACTIVE",
+    "doctrine_title": "For the next 10 days, preserve the lone colonist and turn the empty, foodless start into a compact survival core. Food, shelter, temperature safety, medical continuity, and a fallback defensive position take precedence over population growth, wealth, research, quests, and DLC branches.",
+    "epoch_status": "OPEN",
+    "planner_accepted_summary": "Last chosen tool was increase_meal_production with no arguments. 3 additional tool(s) were also selected.",
+    "planner_rejected_summary": "Validator recorded result accepted."
+  }
+}

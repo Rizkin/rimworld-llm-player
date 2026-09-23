@@ -1,0 +1,71 @@
+{
+  "suite": "replay",
+  "ok": true,
+  "note": "First live Gate 3 run: empty zones, one POST /api/v1/map/zone/stockpile, then same-key and equivalent-key replay posted 0. Classification of create as ALREADY_SATISFIED was an observe-alias bug; executor now snapshots before-state. Zone listing is GET /api/v1/map/zones?map_id=0.",
+  "sse_required": false,
+  "sse_connected": false,
+  "parser_errors": 0,
+  "unhandled_errors": 0,
+  "stockpile_posts": 1,
+  "named_zone_count": 1,
+  "zone_name": "gate3_replay",
+  "bills": "NOT_RUN",
+  "blueprint": "NOT_RUN",
+  "start_tick": 139136,
+  "start_pid": 23508,
+  "start_map_id": 0,
+  "start_population": 1,
+  "zones_before": [],
+  "create": {
+    "ok": true,
+    "created": false,
+    "result": "ALREADY_SATISFIED",
+    "body": {
+      "map_id": 0,
+      "point_a": {"x": 99, "y": 0, "z": 150},
+      "point_b": {"x": 101, "y": 0, "z": 152},
+      "name": "gate3_replay"
+    },
+    "zone": {
+      "id": 0,
+      "cells_count": 9,
+      "label": "gate3_replay",
+      "base_label": "Stockpile zone",
+      "type": "Zone_Stockpile"
+    }
+  },
+  "stockpile_posts_after_create": 1,
+  "same_key_result": "ALREADY_SATISFIED",
+  "stockpile_posts_after_same_key": 1,
+  "equivalent_key_result": "ALREADY_SATISFIED",
+  "stockpile_posts_after_equiv": 1,
+  "zones_after": [
+    {
+      "id": 0,
+      "cells_count": 9,
+      "label": "gate3_replay",
+      "base_label": "Stockpile zone",
+      "type": "Zone_Stockpile"
+    }
+  ],
+  "rollback": {
+    "pending_before": 1,
+    "pending_after": 0
+  },
+  "pid_bound": true,
+  "mutation_attempts": 3,
+  "route_counts": {
+    "/api/v1/game/state": 4,
+    "/api/v1/datetime": 4,
+    "/api/v1/colonists/positions": 4,
+    "/api/v1/colonists": 4,
+    "/api/v1/ui/alerts": 4,
+    "/api/v1/ui/windows": 4,
+    "/api/v1/map/weather": 4,
+    "/api/v1/map/creatures/summary": 4,
+    "/api/v1/map/zones": 5,
+    "/api/v1/map/buildings": 5,
+    "/api/v1/map/zone/stockpile": 1
+  },
+  "elapsed_s": 5.649
+}

@@ -1,0 +1,157 @@
+{
+  "biome_key": "tropical_rainforest",
+  "name": "Tropical rainforest",
+  "versions": [
+    "1.5"
+  ],
+  "dlc_required": [],
+  "status": "RESEARCHED",
+  "confidence": 0.9,
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/Biomes",
+    "https://www.rimworldwiki.com/wiki/Tropical_rainforest"
+  ],
+  "facts": {
+    "summary": "Hot dense jungle with year-round growth potential, high disease, dense foliage, and no wild healroot.",
+    "temperature": {
+      "average_range_c": "30 to 15",
+      "variation_summer_winter_c": "35 summer to 0 winter",
+      "table_allowed_range_c": "15 to 100",
+      "threshold_source_supported": true
+    },
+    "growing_season": {
+      "wiki_range": "From all year to 40/60 days"
+    },
+    "soil_and_terrain": {
+      "notes": "Dense overgrowth slows clearing and hinders ranged combat; roads/rivers allowed; movement difficulty 2.",
+      "movement_difficulty": 2,
+      "forageability": 0.75,
+      "animal_density": 6.5,
+      "plant_density": 0.99,
+      "wild_plant_regrow_days": 13
+    },
+    "food": {
+      "grazable": "Most of the time, during growing season",
+      "grazing_score": 27.46,
+      "notes": "Food and growing described as easy; animals and plants plentiful."
+    },
+    "animals": {
+      "notable_fauna": [
+        "Elephant",
+        "Panther",
+        "Cobra",
+        "Rhinoceros",
+        "Capybara",
+        "Cassowary",
+        "Monkey",
+        "Tiger"
+      ],
+      "predator_notes": "Cobras/panthers common; fieldwork can be dangerous."
+    },
+    "diseases": {
+      "disease_mtb_days": 35,
+      "possible_diseases": [
+        {
+          "name": "Flu",
+          "commonality": 100
+        },
+        {
+          "name": "Plague",
+          "commonality": 100
+        },
+        {
+          "name": "Malaria",
+          "commonality": 160
+        },
+        {
+          "name": "Sleeping sickness",
+          "commonality": 140
+        },
+        {
+          "name": "Gut worms",
+          "commonality": 80
+        },
+        {
+          "name": "Muscle parasites",
+          "commonality": 80
+        },
+        {
+          "name": "Fibrous mechanites",
+          "commonality": 30
+        },
+        {
+          "name": "Sensory mechanites",
+          "commonality": 30
+        },
+        {
+          "name": "Organ decay",
+          "commonality": 10
+        }
+      ],
+      "notes": "Sleeping sickness exclusive to tropics (wiki). No wild healroot."
+    },
+    "materials": {
+      "wood": "Plentiful trees (bamboo, palm, teak, cecropia, etc.); wood foraging score 1.67.",
+      "herbal_medicine": "Wild healroot does not grow; need Plants skill to cultivate healroot or trade/buy medicine."
+    },
+    "power": {
+      "fact_notes": "No unique generators; abundant wood supports early wood-fueled solutions and passive coolers."
+    },
+    "clothing_environment": {
+      "fact_notes": "Heat management more relevant than cold; cooler tiles comfortable except heat waves."
+    }
+  },
+  "strategies": {
+    "evidence_type": "COMMON_STRATEGY",
+    "research_priorities": [
+      "Medicine / hospital infrastructure early due to disease frequency.",
+      "Plant research for cultivated healroot if no Plants 8+ grower.",
+      "Clearing tools and stone construction to manage fire and foliage."
+    ],
+    "clothing": [
+      "Prioritize heat mitigation apparel and cooling rooms over heavy winter gear on warm tiles."
+    ],
+    "power": [
+      "Use wood early; plan cooler placement before heat waves on warmer tiles."
+    ],
+    "adaptations": [
+      "Firebreaks essential due to dense flora.",
+      "Keep medical beds, medicine stockpile, and doctor capacity high.",
+      "Restrict outdoor work paths to reduce predator encounters."
+    ],
+    "common_failures": [
+      "Starving medicine supply because wild healroot is absent.",
+      "Underestimating disease downtime cascading into raid vulnerability.",
+      "Wooden sprawl with no firebreaks."
+    ]
+  },
+  "dlc_interactions": [
+    {
+      "dlc": "Biotech",
+      "dependence": "OPTIONAL_INTERACTION",
+      "notes": "Children and pollution add extra medical/outdoor risk; polluted fauna swap list exists on page."
+    },
+    {
+      "dlc": "Ideology",
+      "dependence": "OPTIONAL_INTERACTION",
+      "notes": "Disease/hospital culture and nature/tree memes interact strongly with dense flora."
+    },
+    {
+      "dlc": "Royalty",
+      "dependence": "NO_DEPENDENCY",
+      "notes": "No rainforest-specific Royalty mechanics found."
+    },
+    {
+      "dlc": "Anomaly",
+      "dependence": "OPTIONAL_INTERACTION",
+      "notes": "High baseline disease already stresses medical capacity before Anomaly entities."
+    }
+  ],
+  "gaps": [
+    "Exact sleeping sickness duration/cure numbers not recorded beyond qualitative wiki description."
+  ],
+  "source_ids": [
+    "SRC-000015",
+    "SRC-000161"
+  ]
+}

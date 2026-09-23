@@ -1,0 +1,224 @@
+{
+  "ok": true,
+  "index": 1,
+  "climate": "arid",
+  "slot": "arid",
+  "tile_id": "5407",
+  "max_days": 5,
+  "intervals": {
+    "grand_days": 10,
+    "strategist_days": 2.0,
+    "needle_hours": 6.0
+  },
+  "god_mode": false,
+  "devquick": false,
+  "run_id": "e477900c-d2f8-4081-a1ea-7c6cc26bcea4",
+  "timeline_id": "bbb6cf96-b02e-45d0-a2b4-2428a05619a1",
+  "elapsed_s": 1216.962,
+  "population_start": 3,
+  "population_end": 1,
+  "deaths": 2,
+  "recruits": 0,
+  "food_start": 2.874999833333333,
+  "food_end": 0.0,
+  "medicine_start": 34.0,
+  "medicine_end": 30.0,
+  "mood_start": 0.529,
+  "mood_end": 0.327,
+  "power_start": 0.0,
+  "power_end": 0.0,
+  "days_played": 5,
+  "day_start": 0,
+  "day_end": 5,
+  "start_tick": 1492,
+  "end_tick": 308359,
+  "alerts": {
+    "1 colonists idle": {
+      "kind": "IDLE",
+      "opened": 2,
+      "active_ticks": 77293
+    },
+    "3 colonists idle": {
+      "kind": "IDLE",
+      "opened": 2,
+      "active_ticks": 82291
+    },
+    "Animal starvation": {
+      "kind": "STARVATION",
+      "opened": 1,
+      "active_ticks": 93436
+    },
+    "Colonist left unburied": {
+      "kind": "UNBURIED",
+      "opened": 2,
+      "active_ticks": 116136
+    },
+    "Colonists need rescue": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 2,
+      "active_ticks": 31826
+    },
+    "Hunter lacks suitable weapon": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 2,
+      "active_ticks": 160042
+    },
+    "Low food": {
+      "kind": "FOOD_LOW",
+      "opened": 1,
+      "active_ticks": 139350
+    },
+    "Low medicine": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 139350
+    },
+    "Major break risk": {
+      "kind": "MAJOR_BREAK_RISK",
+      "opened": 1,
+      "active_ticks": 21651
+    },
+    "Medical emergency": {
+      "kind": "MEDICAL_EMERGENCY",
+      "opened": 2,
+      "active_ticks": 31826
+    },
+    "Minor break risk": {
+      "kind": "MENTAL_BREAK_RISK",
+      "opened": 6,
+      "active_ticks": 88557
+    },
+    "Need colonist beds": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 299392
+    },
+    "Need defenses": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 179948
+    },
+    "Need meal source": {
+      "kind": "NO_FOOD_SOURCE",
+      "opened": 1,
+      "active_ticks": 179948
+    },
+    "Starvation": {
+      "kind": "STARVATION",
+      "opened": 3,
+      "active_ticks": 155714
+    }
+  },
+  "blocking_dialogs": {
+    "blocks_planning": false,
+    "pause_owner": "NONE",
+    "status": "NONE",
+    "events": [],
+    "resolutions": [],
+    "names": []
+  },
+  "grand_calls": 4,
+  "grand_scheduled": 1,
+  "commander_calls": 5,
+  "needle_real_calls": 22,
+  "needle_event_calls": 4,
+  "combat_waves": 0,
+  "combat_stand_downs": 0,
+  "drafted_pawn_count": 0,
+  "parser_errors": 0,
+  "api_load": {
+    "route_counts": {
+      "/api/v1/game/state": 685,
+      "/api/v1/datetime": 679,
+      "/api/v1/colonists/positions": 679,
+      "/api/v1/colonists": 679,
+      "/api/v1/ui/alerts": 679,
+      "/api/v1/ui/windows": 681,
+      "/api/v1/map/weather": 679,
+      "/api/v1/map/creatures/summary": 679,
+      "/api/v1/map/zones": 551,
+      "/api/v1/map/buildings": 551,
+      "/api/v1/game/main-menu": 1,
+      "/api/v1/game/start": 1,
+      "/api/v1/maps": 8,
+      "/api/v1/world/player/settlements": 2,
+      "/api/v1/game/speed": 11,
+      "/api/v1/game/save": 9,
+      "/api/v1/colonist/work-priority": 85,
+      "/api/v1/order/designate/area": 2,
+      "/api/v1/map/zone/growing": 1,
+      "/api/v1/pawn/medical/tend": 5,
+      "/api/v2/colonists/detailed": 1,
+      "/api/v1/colonists/detailed": 1,
+      "/api/v1/resources/summary": 1,
+      "/api/v1/resources/stored": 1,
+      "/api/v1/map/farm/summary": 1,
+      "/api/v1/map/rooms": 1,
+      "/api/v1/map/power/info": 1,
+      "/api/v1/map/work-tables": 1,
+      "/api/v1/research/summary": 1,
+      "/api/v1/research/progress": 1,
+      "/api/v1/map/animals": 1,
+      "/api/v1/map/things": 1,
+      "/api/v1/map/terrain": 1,
+      "/api/v1/map/ore": 1,
+      "/api/v1/world/tile": 1,
+      "/api/v1/def/all": 1
+    },
+    "mutation_requests": 115,
+    "mutation_attempts": 448,
+    "max_concurrent_reads": 1,
+    "parser_errors": 0
+  },
+  "rss_start": {
+    "rss_mb": null,
+    "cpu_percent": null
+  },
+  "rss_end": {
+    "rss_mb": null,
+    "cpu_percent": null
+  },
+  "restarts": 0,
+  "duplicate_rimworld": false,
+  "rimworld_pid": 728,
+  "assignment": {
+    "index": 1,
+    "climate": "arid",
+    "slot": "arid",
+    "tile_id": "5407",
+    "biome": "Desert",
+    "temperature": 19.9,
+    "rainfall": 565.0,
+    "hilliness": "Flat",
+    "match": "gate4"
+  },
+  "actions_total": 445,
+  "executor_failures": 4,
+  "draft_posts": 0,
+  "undraft_posts": 0,
+  "result_counts": {
+    "SUCCESS": 96,
+    "ALREADY_SATISFIED": 331,
+    "ACCEPTED_PENDING": 12,
+    "REJECTED": 4,
+    "DEFERRED": 2
+  },
+  "needle_tools_offered": 0,
+  "needle_tools_selected": 0,
+  "needle_tools_executed": 13,
+  "needle_tools_verified": 0,
+  "planner_decisions": 22,
+  "grand_reviews": 4,
+  "cloud_cost_usd": 0.480708,
+  "cloud_latency_ms_mean": 101232.7,
+  "saves_total": 9,
+  "saves_verified": 9,
+  "classification": {
+    "bucket": "gameplay_pass",
+    "outcome": "SURVIVAL_PASS",
+    "failure": null,
+    "controller_critical": false,
+    "gameplay_loss": false,
+    "population_delta": -2
+  }
+}

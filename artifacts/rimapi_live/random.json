@@ -1,0 +1,247 @@
+{
+  "suite": "random",
+  "ok": true,
+  "sse_required": false,
+  "sse_connected": false,
+  "ai_mode": "none",
+  "god_mode": false,
+  "climates": {
+    "temperate": {
+      "ok": true,
+      "climate": "temperate",
+      "tile_id": "17943",
+      "requested_seed": "backgammon",
+      "start_result": "SUCCESS",
+      "population": 3,
+      "food_days": 0.0,
+      "day": 0,
+      "game_tick": 268,
+      "biome": "TemperateForest",
+      "temperature": 10.2,
+      "rainfall": 1768.0,
+      "hilliness": "Flat",
+      "save_name": "rimplayer_gate9a_temperate",
+      "sse_connected": false
+    },
+    "tropical": {
+      "ok": true,
+      "climate": "tropical",
+      "tile_id": "100462",
+      "requested_seed": "backgammon",
+      "start_result": "SUCCESS",
+      "population": 3,
+      "food_days": 0.0,
+      "day": 0,
+      "game_tick": 269,
+      "biome": "TropicalRainforest",
+      "temperature": 20.8,
+      "rainfall": 3742.0,
+      "hilliness": "Flat",
+      "save_name": "rimplayer_gate9a_tropical",
+      "sse_connected": false
+    },
+    "arid": {
+      "ok": true,
+      "climate": "arid",
+      "tile_id": "119652",
+      "requested_seed": "backgammon",
+      "start_result": "SUCCESS",
+      "population": 3,
+      "food_days": 0.0,
+      "day": 0,
+      "game_tick": 266,
+      "biome": "TemperateForest",
+      "temperature": 19.6,
+      "rainfall": 662.0,
+      "hilliness": "Flat",
+      "save_name": "rimplayer_gate9a_arid",
+      "sse_connected": false
+    },
+    "desert": {
+      "ok": true,
+      "climate": "desert",
+      "tile_id": "81320",
+      "requested_seed": "backgammon",
+      "start_result": "SUCCESS",
+      "population": 3,
+      "food_days": 0.0,
+      "day": 0,
+      "game_tick": 157,
+      "biome": "TemperateForest",
+      "temperature": 17.8,
+      "rainfall": 649.0,
+      "hilliness": "Flat",
+      "save_name": "rimplayer_gate9a_desert",
+      "sse_connected": false
+    },
+    "boreal": {
+      "ok": true,
+      "climate": "boreal",
+      "tile_id": "107813",
+      "requested_seed": "backgammon",
+      "start_result": "SUCCESS",
+      "population": 3,
+      "food_days": 0.0,
+      "day": 0,
+      "game_tick": 407,
+      "biome": "Tundra",
+      "temperature": -10.8,
+      "rainfall": 820.0,
+      "hilliness": "SmallHills",
+      "save_name": "rimplayer_gate9a_boreal",
+      "sse_connected": false
+    },
+    "tundra": {
+      "ok": true,
+      "climate": "tundra",
+      "tile_id": "54902",
+      "requested_seed": "backgammon",
+      "start_result": "SUCCESS",
+      "population": 3,
+      "food_days": 0.0,
+      "day": 0,
+      "game_tick": 427,
+      "biome": "Tundra",
+      "temperature": -18.1,
+      "rainfall": 168.0,
+      "hilliness": "Mountainous",
+      "save_name": "rimplayer_gate9a_tundra",
+      "sse_connected": false
+    },
+    "extreme_hot_resource_poor": {
+      "ok": true,
+      "climate": "extreme_hot_resource_poor",
+      "tile_id": "5813",
+      "requested_seed": "backgammon",
+      "start_result": "SUCCESS",
+      "population": 3,
+      "food_days": 0.0,
+      "day": 0,
+      "game_tick": 426,
+      "biome": "Desert",
+      "temperature": 0.8,
+      "rainfall": 503.0,
+      "hilliness": "Mountainous",
+      "save_name": "rimplayer_gate9a_extreme_hot_resource_poor",
+      "sse_connected": false
+    },
+    "extreme_cold_resource_poor": {
+      "ok": true,
+      "climate": "extreme_cold_resource_poor",
+      "tile_id": "98695",
+      "requested_seed": "backgammon",
+      "start_result": "SUCCESS",
+      "population": 3,
+      "food_days": 0.0,
+      "day": 0,
+      "game_tick": 396,
+      "biome": "Tundra",
+      "temperature": -17.3,
+      "rainfall": 379.0,
+      "hilliness": "Flat",
+      "save_name": "rimplayer_gate9a_extreme_cold_resource_poor",
+      "sse_connected": false
+    }
+  },
+  "rng_seed": 577191964,
+  "world_seed": "backgammon",
+  "tiles": {
+    "temperate": {
+      "id": 17943,
+      "biome": "TemperateForest",
+      "temperature": 10.2,
+      "rainfall": 1768.0,
+      "hilliness": "Flat",
+      "classes": [
+        "TEMPERATE"
+      ],
+      "match": "absolute"
+    },
+    "tropical": {
+      "id": 100462,
+      "biome": "TropicalRainforest",
+      "temperature": 20.8,
+      "rainfall": 3742.0,
+      "hilliness": "Flat",
+      "classes": [
+        "TEMPERATE"
+      ],
+      "match": "absolute"
+    },
+    "arid": {
+      "id": 119652,
+      "biome": "TemperateForest",
+      "temperature": 19.6,
+      "rainfall": 662.0,
+      "hilliness": "Flat",
+      "classes": [
+        "TEMPERATE",
+        "ARID"
+      ],
+      "match": "absolute"
+    },
+    "boreal": {
+      "id": 107813,
+      "biome": "Tundra",
+      "temperature": -10.8,
+      "rainfall": 820.0,
+      "hilliness": "SmallHills",
+      "classes": [
+        "COLD"
+      ],
+      "match": "absolute"
+    },
+    "tundra": {
+      "id": 54902,
+      "biome": "Tundra",
+      "temperature": -18.1,
+      "rainfall": 168.0,
+      "hilliness": "Mountainous",
+      "classes": [
+        "COLD",
+        "ARID",
+        "NO_PRACTICAL_FARMING"
+      ],
+      "match": "absolute"
+    },
+    "extreme_cold_resource_poor": {
+      "id": 98695,
+      "biome": "Tundra",
+      "temperature": -17.3,
+      "rainfall": 379.0,
+      "hilliness": "Flat",
+      "classes": [
+        "COLD",
+        "ARID",
+        "NO_PRACTICAL_FARMING"
+      ],
+      "match": "absolute"
+    },
+    "desert": {
+      "id": 81320,
+      "biome": "TemperateForest",
+      "temperature": 17.8,
+      "rainfall": 649.0,
+      "hilliness": "Flat",
+      "classes": [
+        "TEMPERATE",
+        "ARID"
+      ],
+      "match": "relative"
+    },
+    "extreme_hot_resource_poor": {
+      "id": 5813,
+      "biome": "Desert",
+      "temperature": 0.8,
+      "rainfall": 503.0,
+      "hilliness": "Mountainous",
+      "classes": [
+        "TEMPERATE",
+        "ARID"
+      ],
+      "match": "relative"
+    }
+  },
+  "elapsed_s": 183.346,
+  "run_id": "1a52bd3c-1a45-45ef-98b2-186387cd737c"
+}

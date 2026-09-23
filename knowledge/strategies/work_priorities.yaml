@@ -1,0 +1,16 @@
+id: early_work_assignment
+title: Early work assignment
+category: work
+game_version: "1.5"
+confidence: 0.9
+conditions:
+  day_max: 5
+  population_max: 8
+principles:
+  - Manual priority 1 is finished before any priority 2. Do not leave Hauling at 1 or the pawn hauls the map first.
+  - Keep Firefight, Patient, Bed rest, and Basic available. Patient should not be disabled.
+  - Give Construction, Growing, Cooking, and Doctor to the pawn whose skill outline is brightest and who has a passion.
+tradeoffs:
+  - One pawn given every critical job at priority 1 will ignore the others until that job type is clear.
+sources:
+  - rimworld_wiki_work

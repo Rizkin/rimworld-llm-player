@@ -1,0 +1,25 @@
+{
+  "captured_at": "2026-09-23T03:30:00Z",
+  "note": "Reproduce BEFORE restart/rebuild",
+  "port_8787_owner": null,
+  "stale_dashboard_process": false,
+  "dist_present": true,
+  "dist_index": "dashboard/dist/index.html",
+  "dist_assets": [
+    "dashboard/dist/assets/index--cvZB8km.js",
+    "dashboard/dist/assets/index-BaIVVw7t.css"
+  ],
+  "probes": {
+    "/": { "http_code": 0, "error": "connection_refused" },
+    "/api/dashboard/live": { "http_code": 0, "error": "connection_refused" },
+    "/api/dashboard/runs": { "http_code": 0, "error": "connection_refused" },
+    "/ws/live": { "http_code": 0, "error": "connection_refused" }
+  },
+  "classification": "UI_BACKEND_NOT_RUNNING",
+  "ruled_out": [
+    "UI_PORT_CONFLICT",
+    "UI_BUNDLE_MISSING",
+    "UI_INDEX_MISSING",
+    "UI_BUNDLE_STALE"
+  ]
+}

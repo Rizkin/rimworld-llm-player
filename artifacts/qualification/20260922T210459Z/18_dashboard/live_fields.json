@@ -1,0 +1,69 @@
+{
+  "ok": true,
+  "changed": {
+    "tick": [
+      null,
+      null
+    ],
+    "day": [
+      null,
+      null
+    ],
+    "population": [
+      null,
+      null
+    ],
+    "food_days": [
+      null,
+      null
+    ],
+    "badge": [
+      "CONTROLLER_ALIVE_STATE_STALE",
+      "CONTROLLER_ALIVE_STATE_STALE"
+    ],
+    "grand_phase": [
+      null,
+      null
+    ],
+    "epoch_phase": [
+      null,
+      null
+    ],
+    "alerts_n": [
+      0,
+      0
+    ],
+    "concerns_n": [
+      0,
+      0
+    ],
+    "actions_n": [
+      0,
+      1
+    ],
+    "dialogs": [
+      "NOT_INSTRUMENTED",
+      "NOT_INSTRUMENTED"
+    ],
+    "heartbeat_age": [
+      0.178464,
+      2.273828
+    ],
+    "owners": {
+      "planner_route": "none",
+      "epoch_phase": null,
+      "grand_strategy_phase": null,
+      "ai_mode": "hybrid"
+    },
+    "owners_later": {
+      "planner_route": "none",
+      "epoch_phase": null,
+      "grand_strategy_phase": null,
+      "ai_mode": "hybrid"
+    }
+  },
+  "tick_moved": false,
+  "other_moved": true,
+  "heartbeat_fresh": true,
+  "run_id": "9756c992-0eaf-4c5c-b02a-c076c0ec8c1b"
+}

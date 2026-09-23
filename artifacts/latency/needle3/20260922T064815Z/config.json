@@ -1,0 +1,18 @@
+{
+  "requests": 500,
+  "warmup": 20,
+  "seed": 42,
+  "concurrency": 1,
+  "max_new_tokens": 256,
+  "categories": [
+    "SIMPLE",
+    "NORMAL_RIMWORLD",
+    "LARGE_RIMWORLD",
+    "TOOL_STRESS",
+    "CORPUS_REALISTIC"
+  ],
+  "runtime": "CactusNeedleRuntime",
+  "weights": "runtime\\models\\needle3.cact",
+  "started_utc": "2026-09-22T06:48:15.674137+00:00",
+  "tool_stress_embeds_production_schemas": true
+}

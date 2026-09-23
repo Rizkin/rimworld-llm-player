@@ -1,0 +1,1395 @@
+{
+  "backend_equals_projection": true,
+  "dossier_ids": {
+    "candidate_ids": [
+      "base_000"
+    ],
+    "grand_synthesis_ids": [
+      "str.food_ok",
+      "str.roles_coverage",
+      "str.map_candidate",
+      "str.res.silver",
+      "str.res.steel",
+      "str.res.stone",
+      "str.res.wood",
+      "weak.spf.ranged",
+      "weak.spf.melee",
+      "weak.res.components",
+      "weak.res.food",
+      "weak.res.medicine",
+      "opp.recruit.melee",
+      "opp.recruit.ranged",
+      "opp.recruit.grower",
+      "opp.recruit.social_warden",
+      "opp.map_expand",
+      "opp.quest_posture",
+      "threat.hostiles_present",
+      "threat.fire",
+      "threat.predators",
+      "threat.dangerous_hunt",
+      "threat.faction.TribeRoughNeanderthal",
+      "threat.faction.PirateYttakin",
+      "threat.faction.TribeSavageImpid",
+      "threat.faction.OutlanderRoughPig",
+      "threat.faction.PirateWaster",
+      "threat.faction.AncientsHostile",
+      "threat.faction.Mechanoid",
+      "threat.faction.Insect",
+      "threat.faction.HoraxCult",
+      "threat.faction.Entities",
+      "hc.dlc.ideology_not_exposed",
+      "hc.dlc.royalty_not_exposed",
+      "hc.dlc.biotech_not_exposed",
+      "hc.dlc.anomaly_not_exposed",
+      "spf.ranged",
+      "spf.melee",
+      "dep.bn.food.buffer",
+      "bn.bn.food.buffer",
+      "bn.impossible.proj.storage.freezer",
+      "bn.impossible.proj.production.fabrication"
+    ],
+    "map_fingerprint": "54b4146b632a648e79aea63d",
+    "pawn_ids": [
+      817,
+      820,
+      823
+    ],
+    "synthesis_item_ids": [
+      "str.food_ok",
+      "str.roles_coverage",
+      "str.map_candidate",
+      "str.res.silver",
+      "str.res.steel",
+      "str.res.stone",
+      "str.res.wood",
+      "weak.spf.ranged",
+      "weak.spf.melee",
+      "weak.res.components",
+      "weak.res.food",
+      "weak.res.medicine",
+      "opp.recruit.melee",
+      "opp.recruit.ranged",
+      "opp.recruit.grower",
+      "opp.recruit.social_warden",
+      "opp.map_expand",
+      "opp.quest_posture",
+      "threat.hostiles_present",
+      "threat.fire",
+      "threat.predators",
+      "threat.dangerous_hunt",
+      "threat.faction.TribeRoughNeanderthal",
+      "threat.faction.PirateYttakin",
+      "threat.faction.TribeSavageImpid",
+      "threat.faction.OutlanderRoughPig",
+      "threat.faction.PirateWaster",
+      "threat.faction.AncientsHostile",
+      "threat.faction.Mechanoid",
+      "threat.faction.Insect",
+      "threat.faction.HoraxCult",
+      "threat.faction.Entities",
+      "hc.dlc.ideology_not_exposed",
+      "hc.dlc.royalty_not_exposed",
+      "hc.dlc.biotech_not_exposed",
+      "hc.dlc.anomaly_not_exposed",
+      "spf.ranged",
+      "spf.melee",
+      "dep.bn.food.buffer",
+      "bn.bn.food.buffer",
+      "bn.impossible.proj.storage.freezer",
+      "bn.impossible.proj.production.fabrication"
+    ],
+    "world_tick": 233000
+  },
+  "note": "HTTP/UI live browser check deferred; SQLite\u2192panel projection truth recorded here (LIV010 PARTIAL if UI not opened).",
+  "panel": {
+    "calendar_deadlines": [],
+    "capability_roles": [
+      {
+        "capable_count": 3,
+        "coverage": "ADEQUATE",
+        "fragility": 0.3333333333333333,
+        "notes": [],
+        "primary_name": "Jarf",
+        "primary_pawn_id": 817,
+        "role": "doctor"
+      },
+      {
+        "capable_count": 2,
+        "coverage": "ADEQUATE",
+        "fragility": 0.55,
+        "notes": [],
+        "primary_name": "Van",
+        "primary_pawn_id": 820,
+        "role": "cook"
+      },
+      {
+        "capable_count": 3,
+        "coverage": "ADEQUATE",
+        "fragility": 0.3333333333333333,
+        "notes": [],
+        "primary_name": "Hiore",
+        "primary_pawn_id": 823,
+        "role": "builder"
+      },
+      {
+        "capable_count": 2,
+        "coverage": "WEAK_BACKUP",
+        "fragility": 0.55,
+        "notes": [],
+        "primary_name": "Hiore",
+        "primary_pawn_id": 823,
+        "role": "grower"
+      },
+      {
+        "capable_count": 2,
+        "coverage": "ADEQUATE",
+        "fragility": 0.55,
+        "notes": [],
+        "primary_name": "Jarf",
+        "primary_pawn_id": 817,
+        "role": "researcher"
+      },
+      {
+        "capable_count": 2,
+        "coverage": "ADEQUATE",
+        "fragility": 0.55,
+        "notes": [],
+        "primary_name": "Van",
+        "primary_pawn_id": 820,
+        "role": "crafter"
+      },
+      {
+        "capable_count": 3,
+        "coverage": "STRONG",
+        "fragility": 0.3333333333333333,
+        "notes": [],
+        "primary_name": "Hiore",
+        "primary_pawn_id": 823,
+        "role": "miner"
+      },
+      {
+        "capable_count": 3,
+        "coverage": "WEAK_BACKUP",
+        "fragility": 0.3333333333333333,
+        "notes": [],
+        "primary_name": "Van",
+        "primary_pawn_id": 820,
+        "role": "social_warden"
+      },
+      {
+        "capable_count": 3,
+        "coverage": "ADEQUATE",
+        "fragility": 0.3333333333333333,
+        "notes": [],
+        "primary_name": "Van",
+        "primary_pawn_id": 820,
+        "role": "animal_handler"
+      },
+      {
+        "capable_count": 3,
+        "coverage": "ADEQUATE",
+        "fragility": 0.3333333333333333,
+        "notes": [],
+        "primary_name": "Van",
+        "primary_pawn_id": 820,
+        "role": "hunter"
+      },
+      {
+        "capable_count": 1,
+        "coverage": "SINGLE_POINT_FAILURE",
+        "fragility": 1.0,
+        "notes": [],
+        "primary_name": "Hiore",
+        "primary_pawn_id": 823,
+        "role": "ranged"
+      },
+      {
+        "capable_count": 1,
+        "coverage": "SINGLE_POINT_FAILURE",
+        "fragility": 1.0,
+        "notes": [],
+        "primary_name": "Jarf",
+        "primary_pawn_id": 817,
+        "role": "melee"
+      },
+      {
+        "capable_count": 3,
+        "coverage": "ADEQUATE",
+        "fragility": 0.3333333333333333,
+        "notes": [],
+        "primary_name": "Jarf",
+        "primary_pawn_id": 817,
+        "role": "hauler"
+      },
+      {
+        "capable_count": 3,
+        "coverage": "ADEQUATE",
+        "fragility": 0.3333333333333333,
+        "notes": [],
+        "primary_name": "Jarf",
+        "primary_pawn_id": 817,
+        "role": "firefighter"
+      },
+      {
+        "capable_count": 0,
+        "coverage": "UNKNOWN",
+        "fragility": null,
+        "notes": [
+          "DLC field NOT_EXPOSED on all pawns"
+        ],
+        "primary_name": null,
+        "primary_pawn_id": null,
+        "role": "psycaster"
+      },
+      {
+        "capable_count": 0,
+        "coverage": "UNKNOWN",
+        "fragility": null,
+        "notes": [
+          "DLC field NOT_EXPOSED on all pawns"
+        ],
+        "primary_name": null,
+        "primary_pawn_id": null,
+        "role": "moral_guide"
+      },
+      {
+        "capable_count": 0,
+        "coverage": "UNKNOWN",
+        "fragility": null,
+        "notes": [
+          "DLC field NOT_EXPOSED on all pawns"
+        ],
+        "primary_name": null,
+        "primary_pawn_id": null,
+        "role": "leader"
+      },
+      {
+        "capable_count": 0,
+        "coverage": "UNKNOWN",
+        "fragility": null,
+        "notes": [
+          "DLC field NOT_EXPOSED on all pawns"
+        ],
+        "primary_name": null,
+        "primary_pawn_id": null,
+        "role": "ideology_specialist"
+      },
+      {
+        "capable_count": 0,
+        "coverage": "UNKNOWN",
+        "fragility": null,
+        "notes": [
+          "DLC field NOT_EXPOSED on all pawns"
+        ],
+        "primary_name": null,
+        "primary_pawn_id": null,
+        "role": "mechanitor"
+      }
+    ],
+    "colonist_cards": [
+      {
+        "avoid_roles": [
+          "researcher",
+          "melee"
+        ],
+        "backup_roles": [
+          "miner",
+          "ranged"
+        ],
+        "development_targets": [
+          "Shooting>=5",
+          "Melee>=5"
+        ],
+        "equipment_risk_posture": "STANDARD",
+        "name": "Hiore",
+        "pawn_id": 823,
+        "primary_role": "grower",
+        "reason_codes": [
+          "PRIMARY_GROWER",
+          "SECONDARY_BUILDER",
+          "HAS_DEVELOPMENT_TARGETS"
+        ],
+        "secondary_role": "builder"
+      },
+      {
+        "avoid_roles": [
+          "ranged",
+          "melee"
+        ],
+        "backup_roles": [
+          "crafter",
+          "animal_handler",
+          "social_warden",
+          "hunter"
+        ],
+        "development_targets": [
+          "Cooking>=5"
+        ],
+        "equipment_risk_posture": "STANDARD",
+        "name": "Van",
+        "pawn_id": 820,
+        "primary_role": "cook",
+        "reason_codes": [
+          "PRIMARY_COOK",
+          "SECONDARY_FIREFIGHTER",
+          "HAS_DEVELOPMENT_TARGETS"
+        ],
+        "secondary_role": "firefighter"
+      },
+      {
+        "avoid_roles": [
+          "cook",
+          "grower",
+          "crafter",
+          "ranged"
+        ],
+        "backup_roles": [
+          "researcher",
+          "melee"
+        ],
+        "development_targets": [
+          "Shooting>=5",
+          "Melee>=5",
+          "Medicine>=5"
+        ],
+        "equipment_risk_posture": "PROTECT_FROM_FRONTLINE",
+        "name": "Jarf",
+        "pawn_id": 817,
+        "primary_role": "doctor",
+        "reason_codes": [
+          "PRIMARY_DOCTOR",
+          "SECONDARY_HAULER",
+          "HAS_DEVELOPMENT_TARGETS"
+        ],
+        "secondary_role": "hauler"
+      }
+    ],
+    "combat_frozen_note": "Combat remains FROZEN \u2014 defense panel is analysis only.",
+    "construction": {
+      "deferred": [
+        "Research infrastructure",
+        "Cold storage / freezer",
+        "Fabrication bench",
+        "Recreation room",
+        "Throne room",
+        "Hospitality suite"
+      ],
+      "labor_note": null,
+      "later": [
+        "Prepare defensive geometry at chokepoint/candidate",
+        "Sculpture garden",
+        "Grand dining room"
+      ],
+      "material_note": null,
+      "must": [],
+      "next": [],
+      "note": null,
+      "phase": "STABILIZATION"
+    },
+    "evidence_gaps": [
+      {
+        "domain": "WORLD",
+        "gap_id": "world-0",
+        "label": "WORLD_DIPLOMACY=NEEDS_PROBE",
+        "status": "PARTIAL"
+      },
+      {
+        "domain": "WORLD",
+        "gap_id": "world-1",
+        "label": "ROADS_RIVERS=NOT_EXPOSED",
+        "status": "PARTIAL"
+      },
+      {
+        "domain": "WORLD",
+        "gap_id": "world-2",
+        "label": "SCENARIO=NEEDS_PROBE",
+        "status": "PARTIAL"
+      },
+      {
+        "domain": "MAP",
+        "gap_id": "map-0",
+        "label": "rooms[].open_roof_count observed; per-cell roof / fog-grid UNKNOWN",
+        "status": "OK"
+      },
+      {
+        "domain": "MAP",
+        "gap_id": "map-1",
+        "label": "Coarse terrain approx only; roof/support rules UNKNOWN \u2014 no zone_validate polls.",
+        "status": "OK"
+      },
+      {
+        "domain": "CAPABILITIES",
+        "gap_id": "capabilities-0",
+        "label": "Coverage uses skill/passion/incap/health \u2014 not highest-skill-only (F006).",
+        "status": "OK"
+      },
+      {
+        "domain": "CAPABILITIES",
+        "gap_id": "capabilities-1",
+        "label": "DLC roles UNKNOWN when ideology/mechanitor/psylink fields null.",
+        "status": "OK"
+      },
+      {
+        "domain": "ECONOMY",
+        "gap_id": "economy-0",
+        "label": "Read-only collector; no RIMAPI writes.",
+        "status": "OK"
+      },
+      {
+        "domain": "ECONOMY",
+        "gap_id": "economy-1",
+        "label": "Bottleneck IDs are stable for food anti-spam (G019).",
+        "status": "OK"
+      },
+      {
+        "domain": "CONSTRUCTION",
+        "gap_id": "construction-0",
+        "label": "day<5 \u2192 STABILIZATION",
+        "status": "OK"
+      },
+      {
+        "domain": "DEFENSE",
+        "gap_id": "defense-0",
+        "label": "Combat FROZEN \u2014 intelligence does not fight.",
+        "status": "OK"
+      },
+      {
+        "domain": "DEFENSE",
+        "gap_id": "defense-1",
+        "label": "Combat FROZEN \u2014 dossier analysis only; no draft/equip/combat intents",
+        "status": "OK"
+      },
+      {
+        "domain": "QUESTS",
+        "gap_id": "quests-0",
+        "label": "Quest rewards never invented; UNKNOWN when unobserved.",
+        "status": "NO_DATA"
+      },
+      {
+        "domain": "DLC",
+        "gap_id": "dlc-0",
+        "label": "Ideology/Royalty/Biotech/Anomaly detail often NOT_EXPOSED.",
+        "status": "NOT_EXPOSED"
+      },
+      {
+        "domain": "RISKS",
+        "gap_id": "risks-0",
+        "label": "Is psycaster exposed for this colony?",
+        "status": "OK"
+      },
+      {
+        "domain": "RISKS",
+        "gap_id": "risks-1",
+        "label": "Is moral_guide exposed for this colony?",
+        "status": "OK"
+      },
+      {
+        "domain": "RISKS",
+        "gap_id": "risks-2",
+        "label": "Is leader exposed for this colony?",
+        "status": "OK"
+      },
+      {
+        "domain": "SYNTHESIS",
+        "gap_id": "synth-20",
+        "label": "Is ideology_specialist exposed for this colony?",
+        "status": "PARTIAL"
+      },
+      {
+        "domain": "SYNTHESIS",
+        "gap_id": "synth-21",
+        "label": "Is mechanitor exposed for this colony?",
+        "status": "PARTIAL"
+      },
+      {
+        "domain": "SYNTHESIS",
+        "gap_id": "synth-22",
+        "label": "What mineable ores are present on this map?",
+        "status": "PARTIAL"
+      },
+      {
+        "domain": "FACTIONS",
+        "gap_id": "diplomacy",
+        "label": "Diplomacy status=NEEDS_PROBE",
+        "status": "NEEDS_PROBE"
+      }
+    ],
+    "factions": [
+      {
+        "faction_id": "OutlanderCivil",
+        "goodwill": 0,
+        "name": "Wasus",
+        "notes": [],
+        "posture": "NEUTRAL",
+        "trade_relevant": null
+      },
+      {
+        "faction_id": "TribeCivil",
+        "goodwill": 0,
+        "name": "The Breixo Covenant",
+        "notes": [],
+        "posture": "NEUTRAL",
+        "trade_relevant": null
+      },
+      {
+        "faction_id": "Empire",
+        "goodwill": 0,
+        "name": "The Broken Empire",
+        "notes": [],
+        "posture": "NEUTRAL",
+        "trade_relevant": null
+      },
+      {
+        "faction_id": "TribeRoughNeanderthal",
+        "goodwill": -80,
+        "name": "People of Kisthuuman",
+        "notes": [],
+        "posture": "HOSTILE",
+        "trade_relevant": null
+      },
+      {
+        "faction_id": "PirateYttakin",
+        "goodwill": -100,
+        "name": "Kuhawytt",
+        "notes": [],
+        "posture": "HOSTILE",
+        "trade_relevant": null
+      },
+      {
+        "faction_id": "TribeSavageImpid",
+        "goodwill": -100,
+        "name": "Vzkachess",
+        "notes": [],
+        "posture": "HOSTILE",
+        "trade_relevant": null
+      },
+      {
+        "faction_id": "OutlanderRoughPig",
+        "goodwill": -80,
+        "name": "Poikpoink Pact",
+        "notes": [],
+        "posture": "HOSTILE",
+        "trade_relevant": null
+      },
+      {
+        "faction_id": "PirateWaster",
+        "goodwill": -100,
+        "name": "Garbage Trash",
+        "notes": [],
+        "posture": "HOSTILE",
+        "trade_relevant": null
+      },
+      {
+        "faction_id": "Ancients",
+        "goodwill": 0,
+        "name": "Ancients",
+        "notes": [],
+        "posture": "NEUTRAL",
+        "trade_relevant": null
+      },
+      {
+        "faction_id": "AncientsHostile",
+        "goodwill": -100,
+        "name": "Ancients",
+        "notes": [],
+        "posture": "HOSTILE",
+        "trade_relevant": null
+      },
+      {
+        "faction_id": "Mechanoid",
+        "goodwill": -100,
+        "name": "Armzen Mechhive",
+        "notes": [],
+        "posture": "HOSTILE",
+        "trade_relevant": null
+      },
+      {
+        "faction_id": "Insect",
+        "goodwill": -100,
+        "name": "Sorne Geneline",
+        "notes": [],
+        "posture": "HOSTILE",
+        "trade_relevant": null
+      },
+      {
+        "faction_id": "HoraxCult",
+        "goodwill": -100,
+        "name": "The Servants of Horax",
+        "notes": [],
+        "posture": "HOSTILE",
+        "trade_relevant": null
+      },
+      {
+        "faction_id": "Entities",
+        "goodwill": -100,
+        "name": "Dark entities",
+        "notes": [],
+        "posture": "HOSTILE",
+        "trade_relevant": null
+      },
+      {
+        "faction_id": "PlayerColony",
+        "goodwill": 0,
+        "name": "New Arrivals",
+        "notes": [],
+        "posture": "NEUTRAL",
+        "trade_relevant": null
+      }
+    ],
+    "freshness_label": "OBSERVED",
+    "map_candidates": [
+      {
+        "buildable_score": 1.0,
+        "candidate_id": "base_000",
+        "defense_score": 0.6,
+        "fertility_score": 0.8383,
+        "reasons": [
+          "buildable_cells=62017",
+          "fertile_fraction=0.84",
+          "haul_chebyshev_approx=19"
+        ],
+        "risks": [
+          "open_approach_no_local_choke"
+        ]
+      }
+    ],
+    "metrics": [
+      {
+        "band": "ABUNDANT",
+        "display": "5.999999999999997",
+        "key": "food_days",
+        "label": "Food days",
+        "numeric_value": 5.999999999999997,
+        "provenance": "DERIVED"
+      },
+      {
+        "band": "UNKNOWN",
+        "display": "UNKNOWN",
+        "key": "medicine",
+        "label": "Medicine",
+        "numeric_value": null,
+        "provenance": "UNKNOWN"
+      },
+      {
+        "band": "UNKNOWN",
+        "display": "0.0",
+        "key": "power_margin",
+        "label": "Power margin",
+        "numeric_value": 0.0,
+        "provenance": "DERIVED"
+      }
+    ],
+    "observation_tick": 233000,
+    "overview": [
+      {
+        "domain": "WORLD",
+        "evidence_gaps": [
+          "WORLD_DIPLOMACY=NEEDS_PROBE",
+          "ROADS_RIVERS=NOT_EXPOSED",
+          "SCENARIO=NEEDS_PROBE"
+        ],
+        "freshness_label": "OBSERVED",
+        "highlights": [
+          "Quest posture: NO_ACTIVE_QUESTS_OR_UNOBSERVED"
+        ],
+        "observation_tick": 233000,
+        "provenance_note": null,
+        "status": "PARTIAL",
+        "summary": "World \u00b7 day=3 \u00b7 season=UNKNOWN \u00b7 factions=PARTIAL",
+        "title": "World"
+      },
+      {
+        "domain": "MAP",
+        "evidence_gaps": [
+          "rooms[].open_roof_count observed; per-cell roof / fog-grid UNKNOWN",
+          "Coarse terrain approx only; roof/support rules UNKNOWN \u2014 no zone_validate polls."
+        ],
+        "freshness_label": "OBSERVED",
+        "highlights": [
+          "Candidate base_000",
+          "Fingerprint 54b4146b632a\u2026"
+        ],
+        "observation_tick": 233000,
+        "provenance_note": null,
+        "status": "OK",
+        "summary": "Map candidates=1 \u00b7 chokepoints=0 \u00b7 cell grids omitted.",
+        "title": "Map"
+      },
+      {
+        "domain": "CAPABILITIES",
+        "evidence_gaps": [
+          "Coverage uses skill/passion/incap/health \u2014 not highest-skill-only (F006).",
+          "DLC roles UNKNOWN when ideology/mechanitor/psylink fields null."
+        ],
+        "freshness_label": "OBSERVED",
+        "highlights": [
+          "SPF:ranged",
+          "SPF:melee"
+        ],
+        "observation_tick": 233000,
+        "provenance_note": null,
+        "status": "OK",
+        "summary": "SPF=2 \u00b7 missing=0 \u00b7 pawns=3",
+        "title": "Capabilities"
+      },
+      {
+        "domain": "PAWNS",
+        "evidence_gaps": [],
+        "freshness_label": "OBSERVED",
+        "highlights": [
+          "Jarf \u2192 doctor",
+          "Van \u2192 cook",
+          "Hiore \u2192 grower"
+        ],
+        "observation_tick": 233000,
+        "provenance_note": null,
+        "status": "OK",
+        "summary": "3 development plan(s).",
+        "title": "Pawns"
+      },
+      {
+        "domain": "ECONOMY",
+        "evidence_gaps": [
+          "Read-only collector; no RIMAPI writes.",
+          "Bottleneck IDs are stable for food anti-spam (G019)."
+        ],
+        "freshness_label": "OBSERVED",
+        "highlights": [
+          "food:ABUNDANT",
+          "RESOURCE"
+        ],
+        "observation_tick": 233000,
+        "provenance_note": null,
+        "status": "OK",
+        "summary": "Food reserve=ABUNDANT \u00b7 food_days=5.999999999999997 (null stays UNKNOWN, never coerced to 0).",
+        "title": "Economy"
+      },
+      {
+        "domain": "CONSTRUCTION",
+        "evidence_gaps": [
+          "day<5 \u2192 STABILIZATION"
+        ],
+        "freshness_label": "OBSERVED",
+        "highlights": [
+          "LATER: proj.defense.chokepoint_prep, proj.luxury.sculpture_garden, proj.luxury.grand_dining",
+          "DEFERRED: proj.research.bench, proj.storage.freezer, proj.production.fabrication"
+        ],
+        "observation_tick": 233000,
+        "provenance_note": null,
+        "status": "OK",
+        "summary": "Phase=STABILIZATION \u00b7 MUST=0",
+        "title": "Construction"
+      },
+      {
+        "domain": "DEFENSE",
+        "evidence_gaps": [
+          "Combat FROZEN \u2014 intelligence does not fight.",
+          "Combat FROZEN \u2014 dossier analysis only; no draft/equip/combat intents"
+        ],
+        "freshness_label": "OBSERVED",
+        "highlights": [
+          "Raid paths: NOT_CLAIMED",
+          "Fire map: NOT_EXPOSED"
+        ],
+        "observation_tick": 233000,
+        "provenance_note": null,
+        "status": "OK",
+        "summary": "Progression=BASIC \u00b7 hostiles=1 \u00b7 fighters=3",
+        "title": "Defense"
+      },
+      {
+        "domain": "FACTIONS",
+        "evidence_gaps": [],
+        "freshness_label": "OBSERVED",
+        "highlights": [
+          "Wasus:NEUTRAL",
+          "The Breixo Covenant:NEUTRAL",
+          "The Broken Empire:NEUTRAL",
+          "People of Kisthuuman:HOSTILE",
+          "Kuhawytt:HOSTILE"
+        ],
+        "observation_tick": 233000,
+        "provenance_note": null,
+        "status": "PARTIAL",
+        "summary": "Factions status=PARTIAL.",
+        "title": "Factions"
+      },
+      {
+        "domain": "QUESTS",
+        "evidence_gaps": [
+          "Quest rewards never invented; UNKNOWN when unobserved."
+        ],
+        "freshness_label": "OBSERVED",
+        "highlights": [],
+        "observation_tick": 233000,
+        "provenance_note": "Missing dossier \u2014 not a zeroed healthy default.",
+        "status": "NO_DATA",
+        "summary": "Quests status=PARTIAL. Auto-accept forbidden.",
+        "title": "Quests"
+      },
+      {
+        "domain": "DLC",
+        "evidence_gaps": [
+          "Ideology/Royalty/Biotech/Anomaly detail often NOT_EXPOSED."
+        ],
+        "freshness_label": "OBSERVED",
+        "highlights": [],
+        "observation_tick": 233000,
+        "provenance_note": null,
+        "status": "NOT_EXPOSED",
+        "summary": "DLC detail mostly NOT_EXPOSED \u00b7 posture=DEFER.",
+        "title": "Dlc"
+      },
+      {
+        "domain": "RISKS",
+        "evidence_gaps": [
+          "Is psycaster exposed for this colony?",
+          "Is moral_guide exposed for this colony?",
+          "Is leader exposed for this colony?",
+          "Is ideology_specialist exposed for this colony?",
+          "Is mechanitor exposed for this colony?",
+          "What mineable ores are present on this map?",
+          "What defensive approaches are preferred without claiming raid paths?",
+          "Resolve world data gap: WORLD_DIPLOMACY=NEEDS_PROBE"
+        ],
+        "freshness_label": "OBSERVED",
+        "highlights": [
+          "Hostiles observed on map",
+          "Fire emergency observed",
+          "Predator risk PRESENT",
+          "Dangerous hunt-class wildlife present",
+          "Hostile faction: People of Kisthuuman",
+          "Hostile faction: Kuhawytt",
+          "Fragile coverage for ranged",
+          "Fragile coverage for melee"
+        ],
+        "observation_tick": 233000,
+        "provenance_note": null,
+        "status": "OK",
+        "summary": "16 risk item(s) from evidence \u00b7 wildlife notes=0.",
+        "title": "Risks"
+      },
+      {
+        "domain": "OPPORTUNITIES",
+        "evidence_gaps": [],
+        "freshness_label": "OBSERVED",
+        "highlights": [
+          "Recruitment need: melee (P1)",
+          "Recruitment need: ranged (P1)",
+          "Recruitment need: grower (P2)",
+          "Recruitment need: social_warden (P2)",
+          "Expand using named base candidates",
+          "Grand quest posture: NO_ACTIVE_QUESTS_OR_UNOBSERVED",
+          "Food reserve adequate",
+          "Multiple roles adequately covered"
+        ],
+        "observation_tick": 233000,
+        "provenance_note": null,
+        "status": "OK",
+        "summary": "6 opportunity item(s) from evidence.",
+        "title": "Opportunities"
+      }
+    ],
+    "present": true,
+    "quests": [],
+    "recruitment_needs": [
+      {
+        "coverage": "SINGLE_POINT_FAILURE",
+        "priority": "P1",
+        "reason_codes": [
+          "SPF_MELEE"
+        ],
+        "role": "melee"
+      },
+      {
+        "coverage": "SINGLE_POINT_FAILURE",
+        "priority": "P1",
+        "reason_codes": [
+          "SPF_RANGED"
+        ],
+        "role": "ranged"
+      },
+      {
+        "coverage": "WEAK_BACKUP",
+        "priority": "P2",
+        "reason_codes": [
+          "WEAK_BACKUP_GROWER"
+        ],
+        "role": "grower"
+      },
+      {
+        "coverage": "WEAK_BACKUP",
+        "priority": "P2",
+        "reason_codes": [
+          "WEAK_BACKUP_SOCIAL_WARDEN"
+        ],
+        "role": "social_warden"
+      }
+    ],
+    "status": "PARTIAL",
+    "store_path": "D:\\Rim_worldplayer\\runtime\\intelligence\\intelligence_live.db",
+    "store_reachable": true,
+    "swot": {
+      "bottlenecks": [
+        {
+          "category": "resource",
+          "evidence": [
+            "food_band=STABLE",
+            "food_days=5.999999999999997",
+            "alert_pressure=True"
+          ],
+          "item_id": "bn.bn.food.buffer",
+          "kind": "BOTTLENECK",
+          "provenance": "DERIVED",
+          "severity": "HIGH",
+          "title": "Food buffer thin"
+        },
+        {
+          "category": "construction",
+          "evidence": [
+            "NO_POWER_FOR_FREEZER"
+          ],
+          "item_id": "bn.impossible.proj.storage.freezer",
+          "kind": "BOTTLENECK",
+          "provenance": "DERIVED",
+          "severity": "HIGH",
+          "title": "Impossible project: Cold storage / freezer"
+        },
+        {
+          "category": "construction",
+          "evidence": [
+            "RESEARCH_PREREQ_FABRICATION"
+          ],
+          "item_id": "bn.impossible.proj.production.fabrication",
+          "kind": "BOTTLENECK",
+          "provenance": "DERIVED",
+          "severity": "HIGH",
+          "title": "Impossible project: Fabrication bench"
+        }
+      ],
+      "hard_constraints": [
+        {
+          "category": "dlc",
+          "evidence": [
+            "availability=NOT_EXPOSED",
+            "posture=DEFER"
+          ],
+          "item_id": "hc.dlc.ideology_not_exposed",
+          "kind": "HARD_CONSTRAINT",
+          "provenance": "NOT_EXPOSED",
+          "severity": "LOW",
+          "title": "ideology detail NOT_EXPOSED \u2014 defer progression"
+        },
+        {
+          "category": "dlc",
+          "evidence": [
+            "availability=NOT_EXPOSED",
+            "posture=DEFER"
+          ],
+          "item_id": "hc.dlc.royalty_not_exposed",
+          "kind": "HARD_CONSTRAINT",
+          "provenance": "NOT_EXPOSED",
+          "severity": "LOW",
+          "title": "royalty detail NOT_EXPOSED \u2014 defer progression"
+        },
+        {
+          "category": "dlc",
+          "evidence": [
+            "availability=NOT_EXPOSED",
+            "posture=DEFER"
+          ],
+          "item_id": "hc.dlc.biotech_not_exposed",
+          "kind": "HARD_CONSTRAINT",
+          "provenance": "NOT_EXPOSED",
+          "severity": "LOW",
+          "title": "biotech detail NOT_EXPOSED \u2014 defer progression"
+        },
+        {
+          "category": "dlc",
+          "evidence": [
+            "availability=NOT_EXPOSED",
+            "posture=DEFER"
+          ],
+          "item_id": "hc.dlc.anomaly_not_exposed",
+          "kind": "HARD_CONSTRAINT",
+          "provenance": "NOT_EXPOSED",
+          "severity": "LOW",
+          "title": "anomaly detail NOT_EXPOSED \u2014 defer progression"
+        }
+      ],
+      "note": "Evidence-backed synthesis only; UNKNOWN/NOT_EXPOSED domains stay degraded.; No ActionIntent / RIMAPI writes from intelligence.",
+      "opportunities": [
+        {
+          "category": "recruitment",
+          "evidence": [
+            "SPF_MELEE"
+          ],
+          "item_id": "opp.recruit.melee",
+          "kind": "OPPORTUNITY",
+          "provenance": "DERIVED",
+          "severity": "MEDIUM",
+          "title": "Recruitment need: melee (P1)"
+        },
+        {
+          "category": "recruitment",
+          "evidence": [
+            "SPF_RANGED"
+          ],
+          "item_id": "opp.recruit.ranged",
+          "kind": "OPPORTUNITY",
+          "provenance": "DERIVED",
+          "severity": "MEDIUM",
+          "title": "Recruitment need: ranged (P1)"
+        },
+        {
+          "category": "recruitment",
+          "evidence": [
+            "WEAK_BACKUP_GROWER"
+          ],
+          "item_id": "opp.recruit.grower",
+          "kind": "OPPORTUNITY",
+          "provenance": "DERIVED",
+          "severity": "MEDIUM",
+          "title": "Recruitment need: grower (P2)"
+        },
+        {
+          "category": "recruitment",
+          "evidence": [
+            "WEAK_BACKUP_SOCIAL_WARDEN"
+          ],
+          "item_id": "opp.recruit.social_warden",
+          "kind": "OPPORTUNITY",
+          "provenance": "DERIVED",
+          "severity": "MEDIUM",
+          "title": "Recruitment need: social_warden (P2)"
+        },
+        {
+          "category": "map",
+          "evidence": [
+            "base_000"
+          ],
+          "item_id": "opp.map_expand",
+          "kind": "OPPORTUNITY",
+          "provenance": "DERIVED",
+          "severity": "MEDIUM",
+          "title": "Expand using named base candidates"
+        },
+        {
+          "category": "quests",
+          "evidence": [
+            "NO_ACTIVE_QUESTS_OR_UNOBSERVED"
+          ],
+          "item_id": "opp.quest_posture",
+          "kind": "OPPORTUNITY",
+          "provenance": "DERIVED",
+          "severity": "LOW",
+          "title": "Grand quest posture: NO_ACTIVE_QUESTS_OR_UNOBSERVED"
+        }
+      ],
+      "present": true,
+      "single_point_failures": [
+        {
+          "category": "capability",
+          "evidence": [
+            "role=ranged",
+            "coverage=SINGLE_POINT_FAILURE"
+          ],
+          "item_id": "spf.ranged",
+          "kind": "SINGLE_POINT_FAILURE",
+          "provenance": "DERIVED",
+          "severity": "HIGH",
+          "title": "Single-point failure: ranged"
+        },
+        {
+          "category": "capability",
+          "evidence": [
+            "role=melee",
+            "coverage=SINGLE_POINT_FAILURE"
+          ],
+          "item_id": "spf.melee",
+          "kind": "SINGLE_POINT_FAILURE",
+          "provenance": "DERIVED",
+          "severity": "HIGH",
+          "title": "Single-point failure: melee"
+        }
+      ],
+      "strengths": [
+        {
+          "category": "food",
+          "evidence": [
+            "food_band=STABLE",
+            "food_days=5.999999999999997",
+            "reserve_band=ABUNDANT"
+          ],
+          "item_id": "str.food_ok",
+          "kind": "STRENGTH",
+          "provenance": "DERIVED",
+          "severity": "LOW",
+          "title": "Food reserve adequate"
+        },
+        {
+          "category": "capability",
+          "evidence": [
+            "adequate_or_strong=10"
+          ],
+          "item_id": "str.roles_coverage",
+          "kind": "STRENGTH",
+          "provenance": "DERIVED",
+          "severity": "LOW",
+          "title": "Multiple roles adequately covered"
+        },
+        {
+          "category": "map",
+          "evidence": [
+            "candidate_id=base_000",
+            "candidates=1"
+          ],
+          "item_id": "str.map_candidate",
+          "kind": "STRENGTH",
+          "provenance": "DERIVED",
+          "severity": "LOW",
+          "title": "Base site candidate available"
+        },
+        {
+          "category": "resources",
+          "evidence": [
+            "band=ADEQUATE"
+          ],
+          "item_id": "str.res.silver",
+          "kind": "STRENGTH",
+          "provenance": "DERIVED",
+          "severity": "LOW",
+          "title": "Resource adequate: silver"
+        },
+        {
+          "category": "resources",
+          "evidence": [
+            "band=ADEQUATE"
+          ],
+          "item_id": "str.res.steel",
+          "kind": "STRENGTH",
+          "provenance": "DERIVED",
+          "severity": "LOW",
+          "title": "Resource adequate: steel"
+        },
+        {
+          "category": "resources",
+          "evidence": [
+            "band=ABUNDANT"
+          ],
+          "item_id": "str.res.stone",
+          "kind": "STRENGTH",
+          "provenance": "DERIVED",
+          "severity": "LOW",
+          "title": "Resource abundant: stone"
+        },
+        {
+          "category": "resources",
+          "evidence": [
+            "band=ADEQUATE"
+          ],
+          "item_id": "str.res.wood",
+          "kind": "STRENGTH",
+          "provenance": "DERIVED",
+          "severity": "LOW",
+          "title": "Resource adequate: wood"
+        }
+      ],
+      "threats": [
+        {
+          "category": "defense",
+          "evidence": [
+            "hostile_count=1"
+          ],
+          "item_id": "threat.hostiles_present",
+          "kind": "THREAT",
+          "provenance": "DERIVED",
+          "severity": "HIGH",
+          "title": "Hostiles observed on map"
+        },
+        {
+          "category": "fire",
+          "evidence": [
+            "fire_emergency=True"
+          ],
+          "item_id": "threat.fire",
+          "kind": "THREAT",
+          "provenance": "DERIVED",
+          "severity": "CRITICAL",
+          "title": "Fire emergency observed"
+        },
+        {
+          "category": "wildlife",
+          "evidence": [
+            "predator_risk=PRESENT",
+            "count=0"
+          ],
+          "item_id": "threat.predators",
+          "kind": "THREAT",
+          "provenance": "DERIVED",
+          "severity": "MEDIUM",
+          "title": "Predator risk PRESENT"
+        },
+        {
+          "category": "wildlife",
+          "evidence": [
+            "dangerous_hunt_ids=[37734]"
+          ],
+          "item_id": "threat.dangerous_hunt",
+          "kind": "THREAT",
+          "provenance": "DERIVED",
+          "severity": "HIGH",
+          "title": "Dangerous hunt-class wildlife present"
+        },
+        {
+          "category": "factions",
+          "evidence": [
+            "posture=HOSTILE"
+          ],
+          "item_id": "threat.faction.TribeRoughNeanderthal",
+          "kind": "THREAT",
+          "provenance": "DERIVED",
+          "severity": "HIGH",
+          "title": "Hostile faction: People of Kisthuuman"
+        },
+        {
+          "category": "factions",
+          "evidence": [
+            "posture=HOSTILE"
+          ],
+          "item_id": "threat.faction.PirateYttakin",
+          "kind": "THREAT",
+          "provenance": "DERIVED",
+          "severity": "HIGH",
+          "title": "Hostile faction: Kuhawytt"
+        },
+        {
+          "category": "factions",
+          "evidence": [
+            "posture=HOSTILE"
+          ],
+          "item_id": "threat.faction.TribeSavageImpid",
+          "kind": "THREAT",
+          "provenance": "DERIVED",
+          "severity": "HIGH",
+          "title": "Hostile faction: Vzkachess"
+        },
+        {
+          "category": "factions",
+          "evidence": [
+            "posture=HOSTILE"
+          ],
+          "item_id": "threat.faction.OutlanderRoughPig",
+          "kind": "THREAT",
+          "provenance": "DERIVED",
+          "severity": "HIGH",
+          "title": "Hostile faction: Poikpoink Pact"
+        },
+        {
+          "category": "factions",
+          "evidence": [
+            "posture=HOSTILE"
+          ],
+          "item_id": "threat.faction.PirateWaster",
+          "kind": "THREAT",
+          "provenance": "DERIVED",
+          "severity": "HIGH",
+          "title": "Hostile faction: Garbage Trash"
+        },
+        {
+          "category": "factions",
+          "evidence": [
+            "posture=HOSTILE"
+          ],
+          "item_id": "threat.faction.AncientsHostile",
+          "kind": "THREAT",
+          "provenance": "DERIVED",
+          "severity": "HIGH",
+          "title": "Hostile faction: Ancients"
+        },
+        {
+          "category": "factions",
+          "evidence": [
+            "posture=HOSTILE"
+          ],
+          "item_id": "threat.faction.Mechanoid",
+          "kind": "THREAT",
+          "provenance": "DERIVED",
+          "severity": "HIGH",
+          "title": "Hostile faction: Armzen Mechhive"
+        },
+        {
+          "category": "factions",
+          "evidence": [
+            "posture=HOSTILE"
+          ],
+          "item_id": "threat.faction.Insect",
+          "kind": "THREAT",
+          "provenance": "DERIVED",
+          "severity": "HIGH",
+          "title": "Hostile faction: Sorne Geneline"
+        }
+      ],
+      "weaknesses": [
+        {
+          "category": "capability",
+          "evidence": [
+            "role=ranged"
+          ],
+          "item_id": "weak.spf.ranged",
+          "kind": "WEAKNESS",
+          "provenance": "DERIVED",
+          "severity": "HIGH",
+          "title": "Fragile coverage for ranged"
+        },
+        {
+          "category": "capability",
+          "evidence": [
+            "role=melee"
+          ],
+          "item_id": "weak.spf.melee",
+          "kind": "WEAKNESS",
+          "provenance": "DERIVED",
+          "severity": "HIGH",
+          "title": "Fragile coverage for melee"
+        },
+        {
+          "category": "resources",
+          "evidence": [
+            "band=SCARCE"
+          ],
+          "item_id": "weak.res.components",
+          "kind": "WEAKNESS",
+          "provenance": "DERIVED",
+          "severity": "HIGH",
+          "title": "Resource scarce: components"
+        },
+        {
+          "category": "resources",
+          "evidence": [
+            "band=SCARCE"
+          ],
+          "item_id": "weak.res.food",
+          "kind": "WEAKNESS",
+          "provenance": "DERIVED",
+          "severity": "HIGH",
+          "title": "Resource scarce: food"
+        },
+        {
+          "category": "resources",
+          "evidence": [
+            "band=SCARCE"
+          ],
+          "item_id": "weak.res.medicine",
+          "kind": "WEAKNESS",
+          "provenance": "DERIVED",
+          "severity": "HIGH",
+          "title": "Resource scarce: medicine"
+        }
+      ]
+    },
+    "truth_note": "Intelligence freshness=OBSERVED; tick=233000. UNKNOWN/NOT_EXPOSED shown explicitly \u2014 zeros are not invented."
+  },
+  "run_id": "intel-live-20260923T174528Z",
+  "store_path": "runtime\\intelligence\\intelligence_live.db"
+}

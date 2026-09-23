@@ -1,0 +1,178 @@
+{
+  "population_start": 3,
+  "population_end": 1,
+  "deaths": 2,
+  "recruits": 0,
+  "food": {
+    "start": 0.0,
+    "end": 0.0
+  },
+  "medicine": {
+    "start": 30.0,
+    "end": 30.0
+  },
+  "mood": {
+    "start": 0.51,
+    "end": 0.457
+  },
+  "power": {
+    "start": 0.0,
+    "end": 0.0
+  },
+  "alerts": {
+    "1 colonists idle": {
+      "kind": "IDLE",
+      "opened": 4,
+      "active_ticks": 99145
+    },
+    "2 colonists idle": {
+      "kind": "IDLE",
+      "opened": 1,
+      "active_ticks": 16674
+    },
+    "3 colonists idle": {
+      "kind": "IDLE",
+      "opened": 2,
+      "active_ticks": 48576
+    },
+    "Colonist left unburied": {
+      "kind": "UNBURIED",
+      "opened": 1,
+      "active_ticks": 109373
+    },
+    "Colonists need rescue": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 2,
+      "active_ticks": 26146
+    },
+    "Hunter lacks suitable weapon": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 147438
+    },
+    "Low food": {
+      "kind": "FOOD_LOW",
+      "opened": 1,
+      "active_ticks": 135519
+    },
+    "Low medicine": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 135519
+    },
+    "Medical emergency": {
+      "kind": "MEDICAL_EMERGENCY",
+      "opened": 2,
+      "active_ticks": 26146
+    },
+    "Medical treatment needed": {
+      "kind": "NEEDS_TREATMENT",
+      "opened": 1,
+      "active_ticks": 13824
+    },
+    "Minor break risk": {
+      "kind": "MENTAL_BREAK_RISK",
+      "opened": 1,
+      "active_ticks": 19575
+    },
+    "Need colonist beds": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 282957
+    },
+    "Need defenses": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 171768
+    },
+    "Need meal source": {
+      "kind": "NO_FOOD_SOURCE",
+      "opened": 1,
+      "active_ticks": 171768
+    },
+    "Pen needed": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 282957
+    },
+    "Starvation": {
+      "kind": "STARVATION",
+      "opened": 2,
+      "active_ticks": 132175
+    }
+  },
+  "combat": {
+    "waves": 0,
+    "stand_downs": 0,
+    "draft_posts": 0,
+    "undraft_posts": 0
+  },
+  "ai_calls": {
+    "grand": 3,
+    "commander": 5,
+    "needle_real": 18,
+    "needle_events": 1
+  },
+  "needle_tools": {
+    "offered": 0,
+    "selected": 0,
+    "executed": 17,
+    "verified": 0
+  },
+  "dialogs": {
+    "blocks_planning": false,
+    "pause_owner": "NONE",
+    "status": "NONE",
+    "events": [],
+    "resolutions": [],
+    "names": []
+  },
+  "actions_total": 545,
+  "executor_failures": 2,
+  "cloud": {
+    "cost_usd": 0.482978,
+    "latency_ms_mean": 78902.7,
+    "commander_latency_ms": 9854.994800058194
+  },
+  "api_load": {
+    "route_counts": {
+      "/api/v1/game/state": 746,
+      "/api/v1/datetime": 741,
+      "/api/v1/colonists/positions": 741,
+      "/api/v1/colonists": 741,
+      "/api/v1/ui/alerts": 741,
+      "/api/v1/ui/windows": 742,
+      "/api/v1/map/weather": 741,
+      "/api/v1/map/creatures/summary": 741,
+      "/api/v1/map/zones": 661,
+      "/api/v1/map/buildings": 661,
+      "/api/v1/game/main-menu": 1,
+      "/api/v1/game/start": 1,
+      "/api/v1/maps": 7,
+      "/api/v1/world/player/settlements": 2,
+      "/api/v1/game/speed": 11,
+      "/api/v1/colonist/work-priority": 94,
+      "/api/v1/pawn/medical/tend": 6,
+      "/api/v1/things/set-forbidden": 2,
+      "/api/v1/game/save": 8
+    },
+    "mutation_requests": 123,
+    "mutation_attempts": 548,
+    "max_concurrent_reads": 1,
+    "parser_errors": 0
+  },
+  "rss_cpu": {
+    "start": {
+      "rss_mb": null,
+      "cpu_percent": null
+    },
+    "end": {
+      "rss_mb": null,
+      "cpu_percent": null
+    }
+  },
+  "saves": {
+    "saves_total": 8,
+    "saves_verified": 8
+  }
+}

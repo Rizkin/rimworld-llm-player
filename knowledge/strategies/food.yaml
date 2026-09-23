@@ -1,0 +1,16 @@
+id: food_buffer
+title: Food buffer and simple meals
+category: food
+game_version: "1.5"
+confidence: 0.9
+conditions:
+  food_days_below: 4
+principles:
+  - An adult needs about 1.6 nutrition per day, roughly two 0.9-nutrition meals.
+  - A simple meal costs 0.5 nutrition of ingredients and returns 0.9, so cook when a cook exists.
+  - Raw food gives most colonists an ate-raw mood penalty and can poison; berries and milk skip the mood penalty but can still poison.
+tradeoffs:
+  - Nutrient paste is more efficient and cannot poison, and it applies an ate-paste mood penalty.
+  - Fine meals need meat and vegetables for the same nutrition as a simple meal plus a mood bonus.
+sources:
+  - rimworld_wiki_food

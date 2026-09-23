@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "run_id": "9756c992-0eaf-4c5c-b02a-c076c0ec8c1b",
+  "game_tick": 358617,
+  "badge": "CONTROLLER_DISCONNECTED",
+  "active_preset": "Survivalist",
+  "cadence": {
+    "grand_strategy_days": 10.0,
+    "strategic_epoch_days": 2.0,
+    "needle_interval_hours": 6.0
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "generated_at": "2026-09-21T18:53:01.602338+00:00",
+  "mode": "artifact_evidence",
+  "reason": "OBSERVED means a previous live report counted the route. It is not a staged arrange/read/act/verify pass. This command does not POST.",
+  "actions": [
+    {
+      "semantic": "set_draft",
+      "status": "NOT_TESTABLE",
+      "reason": "no saved route_counts for this route; certify does not POST",
+      "evidence": []
+    },
+    {
+      "semantic": "set_work_priority",
+      "status": "OBSERVED",
+      "reason": "a saved report counted this route in day0.json",
+      "evidence": [
+        "day0.json",
+        "day0_arid_cold_resource.json",
+        "day0_arid_cold_resource.json"
+      ]
+    },
+    {
+      "semantic": "equip_specialized",
+      "status": "NOT_TESTABLE",
+      "reason": "no saved route_counts for this route; certify does not POST",
+      "evidence": []
+    },
+    {
+      "semantic": "attack",
+      "status": "NOT_TESTABLE",
+      "reason": "no saved route_counts for this route; certify does not POST",
+      "evidence": []
+    },
+    {
+      "semantic": "direct_pawn_job",
+      "status": "NOT_TESTABLE",
+      "reason": "no saved route_counts for this route; certify does not POST",
+      "evidence": []
+    },
+    {
+      "semantic": "equip_generic_job",
+      "status": "NOT_TESTABLE",
+      "reason": "no saved route_counts for this route; certify does not POST",
+      "evidence": []
+    },
+    {
+      "semantic": "goto",
+      "status": "NOT_TESTABLE",
+      "reason": "no saved route_counts for this route; certify does not POST",
+      "evidence": []
+    },
+    {
+      "semantic": "medical_tend",
+      "status": "NOT_TESTABLE",
+      "reason": "no saved route_counts for this route; certify does not POST",
+      "evidence": []
+    },
+    {
+      "semantic": "bed_rest",
+      "status": "NOT_TESTABLE",
+      "reason": "no saved route_counts for this route; certify does not POST",
+      "evidence": []
+    },
+    {
+      "semantic": "stockpile_create",
+      "status": "OBSERVED",
+      "reason": "a saved report counted this route in day0.json",
+      "evidence": [
+        "day0.json",
+        "day0_arid_cold_resource.json",
+        "day0_arid_cold_resource.json"
+      ]
+    },
+    {
+      "semantic": "stockpile_update",
+      "status": "NOT_TESTABLE",
+      "reason": "no saved route_counts for this route; certify does not POST",
+      "evidence": []
+    },
+    {
+      "semantic": "stockpile_delete",
+      "status": "NOT_TESTABLE",
+      "reason": "no saved route_counts for this route; certify does not POST",
+      "evidence": []
+    },
+    {
+      "semantic": "growing_zone_create",
+      "status": "OBSERVED",
+      "reason": "a saved report counted this route in day0_arid_cold_resource.json",
+      "evidence": [
+        "day0_arid_cold_resource.json",
+        "day0_temperate.json"
+      ]
+    },
+    {
+      "semantic": "blueprint_place",
+      "status": "OBSERVED",
+      "reason": "a saved report counted this route in day0.json",
+      "evidence": [
+        "day0.json",
+        "day0_arid_cold_resource.json",
+        "day0_arid_cold_resource.json"
+      ]
+    },
+    {
+      "semantic": "zone_validate",
+      "status": "NOT_TESTABLE",
+      "reason": "no saved route_counts for this route; certify does not POST",
+      "evidence": []
+    },
+    {
+      "semantic": "designate_area",
+      "status": "OBSERVED",
+      "reason": "a saved report counted this route in gate5_temperate_pass_arid_start_fail.json",
+      "evidence": [
+        "gate5_temperate_pass_arid_start_fail.json"
+      ]
+    },
+    {
+      "semantic": "safe_hunt",
+      "status": "OBSERVED",
+      "reason": "a saved report counted this route in gate5_temperate_pass_arid_start_fail.json",
+      "evidence": [
+        "gate5_temperate_pass_arid_start_fail.json"
+      ]
+    },
+    {
+      "semantic": "tree_harvest",
+      "status": "OBSERVED",
+      "reason": "a saved report counted this route in gate5_temperate_pass_arid_start_fail.json",
+      "evidence": [
+        "gate5_temperate_pass_arid_start_fail.json"
+      ]
+    },
+    {
+      "semantic": "bill_add",
+      "status": "NOT_TESTABLE",
+      "reason": "no saved route_counts for this route; certify does not POST",
+      "evidence": []
+    },
+    {
+      "semantic": "bill_update",
+      "status": "NOT_TESTABLE",
+      "reason": "no saved route_counts for this route; certify does not POST",
+      "evidence": []
+    },
+    {
+      "semantic": "bill_suspend",
+      "status": "NOT_TESTABLE",
+      "reason": "no saved route_counts for this route; certify does not POST",
+      "evidence": []
+    },
+    {
+      "semantic": "bill_delete",
+      "status": "NOT_TESTABLE",
+      "reason": "no saved route_counts for this route; certify does not POST",
+      "evidence": []
+    },
+    {
+      "semantic": "pause",
+      "status": "NOT_TESTABLE",
+      "reason": "no saved route_counts for this route; certify does not POST",
+      "evidence": []
+    },
+    {
+      "semantic": "set_speed",
+      "status": "NOT_TESTABLE",
+      "reason": "no saved route_counts for this route; certify does not POST",
+      "evidence": []
+    },
+    {
+      "semantic": "save_game",
+      "status": "OBSERVED",
+      "reason": "a saved report counted this route in day0.json",
+      "evidence": [
+        "day0.json",
+        "day0_arid_cold_resource.json",
+        "day0_arid_cold_resource.json"
+      ]
+    },
+    {
+      "semantic": "load_game",
+      "status": "NOT_TESTABLE",
+      "reason": "no saved route_counts for this route; certify does not POST",
+      "evidence": []
+    },
+    {
+      "semantic": "start_game",
+      "status": "NOT_TESTABLE",
+      "reason": "no saved route_counts for this route; certify does not POST",
+      "evidence": []
+    },
+    {
+      "semantic": "main_menu",
+      "status": "NOT_TESTABLE",
+      "reason": "no saved route_counts for this route; certify does not POST",
+      "evidence": []
+    },
+    {
+      "semantic": "quit_game",
+      "status": "NOT_TESTABLE",
+      "reason": "no saved route_counts for this route; certify does not POST",
+      "evidence": []
+    },
+    {
+      "semantic": "close_window",
+      "status": "NOT_TESTABLE",
+      "reason": "no saved route_counts for this route; certify does not POST",
+      "evidence": []
+    },
+    {
+      "semantic": "set_research",
+      "status": "NOT_TESTABLE",
+      "reason": "no saved route_counts for this route; certify does not POST",
+      "evidence": []
+    },
+    {
+      "semantic": "stop_research",
+      "status": "NOT_TESTABLE",
+      "reason": "no saved route_counts for this route; certify does not POST",
+      "evidence": []
+    },
+    {
+      "semantic": "toggle_building_power",
+      "status": "NOT_TESTABLE",
+      "reason": "no saved route_counts for this route; certify does not POST",
+      "evidence": []
+    },
+    {
+      "semantic": "set_forbidden",
+      "status": "OBSERVED",
+      "reason": "a saved report counted this route in day0.json",
+      "evidence": [
+        "day0.json",
+        "targeted_112216.json"
+      ]
+    },
+    {
+      "semantic": "run_in_background",
+      "status": "NOT_TESTABLE",
+      "reason": "no saved route_counts for this route; certify does not POST",
+      "evidence": []
+    },
+    {
+      "semantic": "cache_clear",
+      "status": "NOT_TESTABLE",
+      "reason": "no saved route_counts for this route; certify does not POST",
+      "evidence": []
+    },
+    {
+      "semantic": "cache_disable",
+      "status": "NOT_TESTABLE",
+      "reason": "no saved route_counts for this route; certify does not POST",
+      "evidence": []
+    },
+    {
+      "semantic": "cache_enable",
+      "status": "NOT_TESTABLE",
+      "reason": "no saved route_counts for this route; certify does not POST",
+      "evidence": []
+    }
+  ]
+}

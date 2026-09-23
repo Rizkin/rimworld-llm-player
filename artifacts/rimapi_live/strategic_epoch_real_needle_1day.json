@@ -1,0 +1,84 @@
+{
+  "run_id": "116eb9b7-42de-4bf7-89db-b5365625f9d1",
+  "elapsed_s": 1092.9487662315369,
+  "start_day": 1,
+  "max_days": 3,
+  "day": 4,
+  "population": 3,
+  "food_days": 1.0833333333333333,
+  "alerts": {
+    "1 colonists idle": {
+      "kind": "IDLE",
+      "opened": 5,
+      "active_ticks": 15763
+    },
+    "2 colonists idle": {
+      "kind": "IDLE",
+      "opened": 7,
+      "active_ticks": 18041
+    },
+    "3 colonists idle": {
+      "kind": "IDLE",
+      "opened": 7,
+      "active_ticks": 84999
+    },
+    "Hunter lacks suitable weapon": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 2,
+      "active_ticks": 177842
+    },
+    "Low food": {
+      "kind": "FOOD_LOW",
+      "opened": 2,
+      "active_ticks": 99067
+    },
+    "Low medicine": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 2,
+      "active_ticks": 99067
+    },
+    "Need defenses": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 2,
+      "active_ticks": 127685
+    },
+    "Need meal source": {
+      "kind": "NO_FOOD_SOURCE",
+      "opened": 2,
+      "active_ticks": 127685
+    }
+  },
+  "blocking_dialogs": {
+    "blocks_planning": false,
+    "pause_owner": "NONE",
+    "status": "NONE",
+    "events": [],
+    "resolutions": [],
+    "names": []
+  },
+  "strategic_epochs": {
+    "epochs_started": 3,
+    "epochs_completed": 2,
+    "commander_calls": 3,
+    "commander_failures": 3,
+    "pause_failures": 0,
+    "resume_failures": 0,
+    "duplicate_reviews": 0,
+    "real_needle_calls": 6,
+    "heuristic_fallback_calls": 0,
+    "needle_empty_calls": 0,
+    "needle_escalations": 0,
+    "policy_rejections": 0,
+    "reflex_overrides": 0,
+    "needle_runtime": "REAL_LOCAL_AI_16L",
+    "commander_status": "DEGRADED"
+  },
+  "start_tick": 70510,
+  "end_tick": 240260,
+  "epoch_length_days": 1,
+  "population_start": 3,
+  "food_start": 0.0,
+  "population_end": 3,
+  "food_end": 1.0833333333333333,
+  "final_status": "RECORDED"
+}

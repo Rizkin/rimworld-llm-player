@@ -1,0 +1,233 @@
+{
+  "scenario": "fire",
+  "scenario_id": "SCENARIO-04",
+  "verdict": "FAIL",
+  "runner_verdict": "FAIL",
+  "gate_9b_touched": false,
+  "normal_profile_touched": false,
+  "artifact_dir": "artifacts\\scenarios\\20260923T070653Z\\fire",
+  "contract_capability": "INSUFFICIENT_RIMAPI_IGNITE",
+  "harness_capability": "SUFFICIENT_FIRE_EXTENSION",
+  "setup_calls": [
+    {
+      "tag": "TEST_SCENARIO_SETUP",
+      "method": "POST",
+      "route": "/api/extensions/rimplayer-test/fire",
+      "body": {
+        "map_id": 0,
+        "x": 131,
+        "z": 144,
+        "size": 0.5
+      },
+      "category": "API_FAILURE",
+      "http_status": 500,
+      "ok": false,
+      "error_message": "cell not standable"
+    }
+  ],
+  "cleanup_calls": [],
+  "controller_response": {},
+  "cleanup": {
+    "ok": false,
+    "method": null,
+    "attempted": false,
+    "note": "extinguish-this-fire if available, else baseline reload; not controller success"
+  },
+  "baseline": {
+    "save_name": "rimplayer_scenario_fire_baseline",
+    "game_tick": 619,
+    "colonist_ids": [
+      797,
+      800,
+      803
+    ],
+    "drafted_ids": [],
+    "alerts": [
+      {
+        "label": "Need colonist beds",
+        "explanation": "You have more colonists than you have colonist beds. Someone will lack a place to sleep.\n\nEither make more beds, or change a prisoner bed to a colonist bed.\n\nIf you have no resources, sleeping spots are free and can be placed instantly.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      }
+    ],
+    "population": 3,
+    "map_id": 0,
+    "fire": {
+      "fire_count": 0,
+      "fire_size_sum": 0.0,
+      "fire_cells": [],
+      "fire_alert": false,
+      "fire_alerts": [],
+      "fire_emergency": false,
+      "game_tick": 619,
+      "job_exposure": "unknown"
+    },
+    "firefighter_capable": [
+      {
+        "id": 797,
+        "priority": 3,
+        "drafted": false,
+        "position": {
+          "x": 137,
+          "z": 139
+        },
+        "job": null
+      },
+      {
+        "id": 800,
+        "priority": 3,
+        "drafted": false,
+        "position": {
+          "x": 137,
+          "z": 142
+        },
+        "job": null
+      },
+      {
+        "id": 803,
+        "priority": 3,
+        "drafted": false,
+        "position": {
+          "x": 127,
+          "z": 140
+        },
+        "job": null
+      }
+    ],
+    "combat_phase": "NO_THREAT",
+    "program_state": "Playing",
+    "heartbeat_healthy": true
+  },
+  "fire_setup": {},
+  "effect_verification": {},
+  "reset": {},
+  "failures": [
+    {
+      "category": "SCENARIO_TRIGGER_REJECTED",
+      "message": "cell not standable"
+    }
+  ],
+  "ctrl001": [],
+  "harness_fought": false,
+  "catalogue": {
+    "SCN-001": "no-progress watchdog (30s)",
+    "FIRE-CTRL-001": "incapable Firefighter chosen (catalogue only)",
+    "FIRE-CTRL-002": "disabled Firefighter priority repeated (catalogue only)",
+    "FIRE-CTRL-003": "priority change with no pawn response (catalogue only)",
+    "FIRE-CTRL-004": "drafted pawn not released during fire (catalogue only)",
+    "FIRE-CTRL-005": "observer fire gone while game may still show fire (catalogue only)",
+    "CTRL-001": "disabled Hauling/Hunting proposals (catalogue only)",
+    "UX-001": "banner ASCII (SCENARIO-04)"
+  },
+  "wall_time_s": 91.823,
+  "fire_docs": {
+    "rimapi_has_documented_ignite": false,
+    "chosen_path": "rimplayer-test/fire extension",
+    "fire_route": "/api/extensions/rimplayer-test/fire",
+    "extinguish_route": "/api/extensions/rimplayer-test/extinguish-fire"
+  },
+  "savedata": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+  "bot_disposable": true,
+  "run_id": "deddee7b-0ec0-45d1-b4a2-d4eb5308249d",
+  "timeline_id": "07dd0ae2-1b61-49be-9e3b-19c29997e087",
+  "prepare": {
+    "ok": true,
+    "suite": "run_prepare",
+    "start_result": "SUCCESS",
+    "mode": "started",
+    "tile_id": "100781",
+    "world_seed": "backgammon",
+    "population": 3,
+    "game_tick": 324
+  },
+  "pre_baseline": {
+    "game_tick": 619,
+    "population": 3,
+    "hostile_presence": true,
+    "hostile_count": 0,
+    "combat_phase": "NO_THREAT",
+    "under_attack": true,
+    "colonist_ids": [
+      797,
+      800,
+      803
+    ],
+    "drafted_ids": [],
+    "alerts": [
+      {
+        "label": "Need colonist beds",
+        "explanation": "You have more colonists than you have colonist beds. Someone will lack a place to sleep.\n\nEither make more beds, or change a prisoner bed to a colonist bed.\n\nIf you have no resources, sleeping spots are free and can be placed instantly.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      }
+    ],
+    "paused": false,
+    "map_id": 0
+  },
+  "fire_capability": {
+    "ok": true,
+    "http_status": 200,
+    "route": "/api/extensions/rimplayer-test/health",
+    "error_message": null,
+    "body": {
+      "extension": "rimplayer-test",
+      "status": "ok",
+      "capability": "clear-raid,injure,fire,extinguish-fire,list-fires",
+      "capabilities": [
+        "clear-raid",
+        "injure",
+        "fire",
+        "extinguish-fire",
+        "list-fires"
+      ]
+    },
+    "has_fire": true,
+    "has_extinguish": true
+  },
+  "safe_cell": {
+    "ok": true,
+    "x": 131,
+    "z": 144,
+    "reasons": [
+      "near_colonists_r2",
+      "terrain:Soil",
+      "not_on_pawn",
+      "not_critical_stockpile",
+      "not_adjacent_chemfuel_explosives"
+    ],
+    "center": {
+      "x": 133,
+      "z": 144
+    },
+    "candidates_considered": 16
+  },
+  "reason": "cell not standable",
+  "setup_not_gameplay_actions": true,
+  "phase_timeline": [
+    {
+      "from": "STARTING",
+      "to": "STARTING",
+      "game_tick": 0,
+      "wall_s": 0.0,
+      "note": "prepare_colony"
+    },
+    {
+      "from": "STARTING",
+      "to": "BASELINE",
+      "game_tick": 619,
+      "wall_s": 88.516,
+      "note": ""
+    },
+    {
+      "from": "BASELINE",
+      "to": "TRIGGERING",
+      "game_tick": 619,
+      "wall_s": 2.952,
+      "note": ""
+    }
+  ],
+  "no_progress_events": 0,
+  "pause_events": []
+}

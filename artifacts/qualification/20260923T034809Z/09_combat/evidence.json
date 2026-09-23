@@ -1,0 +1,19 @@
+{
+  "wave1_draft": false,
+  "stand_down": false,
+  "wave2_redraft": false,
+  "wave_ids": [],
+  "draft_keys_wave1": [],
+  "draft_keys_wave2": [],
+  "keys_disjoint": false,
+  "ownership_released": false,
+  "permanently_drafted": false,
+  "passive_insectoid_engaged": false,
+  "stand_down_reason": "",
+  "ownership_during_draft": false,
+  "eligible_fighters_at_threat_start": [
+    841,
+    844,
+    847
+  ]
+}

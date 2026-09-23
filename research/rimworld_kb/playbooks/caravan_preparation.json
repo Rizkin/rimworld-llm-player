@@ -1,0 +1,78 @@
+{
+  "id": "PLAYBOOK-CARAVAN_PREP-0001",
+  "name": "Caravan Preparation",
+  "trigger_conditions": [
+    "Need to form caravan for trade/quest/relocation"
+  ],
+  "severity_levels": [
+    {
+      "level": "MEDIUM"
+    },
+    {
+      "level": "HIGH",
+      "if": "Long dangerous route"
+    }
+  ],
+  "immediate_objectives": [
+    "Select non-critical pawns",
+    "Pack food/medicine/weapons"
+  ],
+  "priority_order": [
+    "Base still defended",
+    "Caravan combat viable",
+    "Pack capacity"
+  ],
+  "valid_responses": [
+    "Add pack animals",
+    "Bring spoilage-safe food",
+    "Check weather/season"
+  ],
+  "conditional_branches": [
+    {
+      "if": "Toxic fallout on home map",
+      "then": "Relocation caravan may be survival tool",
+      "else": "Standard trade caravan"
+    },
+    {
+      "if": "Only doctor would leave",
+      "then": "Abort or wait",
+      "else": "Proceed"
+    }
+  ],
+  "do_not_do": [
+    "Send all fighters leaving base empty during high alert"
+  ],
+  "failure_signals": [
+    "Caravan lost; base raid while gone"
+  ],
+  "exit_conditions": [
+    "Caravan launched with checklist complete"
+  ],
+  "followup_actions": [
+    "Monitor ambush readiness"
+  ],
+  "grand_implications": [],
+  "commander_implications": [],
+  "needle_implications": [],
+  "reflex_implications": [],
+  "layer": [
+    "COMMANDER",
+    "NEEDLE"
+  ],
+  "ai_importance": "HIGH",
+  "versions": [
+    "1.5"
+  ],
+  "dlc_required": [],
+  "source_ids": [
+    "SRC-000023",
+    "SRC-000053"
+  ],
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/Caravan",
+    "https://www.rimworldwiki.com/wiki/Events_Guide"
+  ],
+  "confidence": 0.74,
+  "threshold_source_supported": false,
+  "evidence_type": "COMMON_STRATEGY"
+}

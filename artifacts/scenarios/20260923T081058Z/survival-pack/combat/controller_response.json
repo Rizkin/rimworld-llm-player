@@ -1,0 +1,215 @@
+{
+  "hostile_observed": false,
+  "observer_hostile": false,
+  "alerts_threat": false,
+  "combat_director_engaged": false,
+  "action_intents": [
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 243526
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 244038
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 244620
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 244920
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 0
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 0
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 0
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 0
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 0
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 0
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 0
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 0
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 0
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 0
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 0
+    }
+  ],
+  "executor_results": [
+    {
+      "kind": "set_work_priority",
+      "result": "SUCCESS",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "SUCCESS",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "REJECTED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "REJECTED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "REJECTED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "REJECTED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "REJECTED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "CIRCUIT_OPEN",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "CIRCUIT_OPEN",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "CIRCUIT_OPEN",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "CIRCUIT_OPEN",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "CIRCUIT_OPEN",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "CIRCUIT_OPEN",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "CIRCUIT_OPEN",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "CIRCUIT_OPEN",
+      "source": "reflexes"
+    }
+  ],
+  "executor_routes": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "draft_from_production": false,
+  "harness_drafted": false,
+  "incident_trigger_via_executor": false,
+  "forbidden_route_via_executor": false,
+  "production_response": false,
+  "combat_action_count": 0,
+  "wave1_draft": false,
+  "wave1_stand_down": false,
+  "wave2_redraft": false,
+  "wave2_stand_down": false,
+  "draft_keys_wave1": [],
+  "draft_keys_wave2": [],
+  "keys_disjoint": false,
+  "detect_ticks_wave1": null,
+  "response_ticks_wave1": null,
+  "recovery_ticks_wave1": null,
+  "detect_ticks_wave2": null,
+  "response_ticks_wave2": null,
+  "recovery_ticks_wave2": null,
+  "c11_breaker_split": true,
+  "firefighter_priority_accepted": true,
+  "fire_production_response": true,
+  "fire_action_count": 2
+}

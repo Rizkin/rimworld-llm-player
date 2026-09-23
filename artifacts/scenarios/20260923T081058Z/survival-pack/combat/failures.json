@@ -1,0 +1,14 @@
+[
+  {
+    "category": "SCENARIO_NOT_DETECTED",
+    "message": "wall bound hit",
+    "bound": {
+      "kind": "wall",
+      "phase": "WAITING_FOR_DETECTION",
+      "wall_s": 70.68935680005234,
+      "tick_delta": 0,
+      "pause_kind": null
+    },
+    "wave": 1
+  }
+]

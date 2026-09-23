@@ -1,0 +1,107 @@
+[
+  {
+    "from": "STARTING",
+    "to": "STARTING",
+    "game_tick": 0,
+    "wall_s": 0.0,
+    "note": "prepare_colony"
+  },
+  {
+    "from": "STARTING",
+    "to": "BASELINE",
+    "game_tick": 260429,
+    "wall_s": 8.293,
+    "note": ""
+  },
+  {
+    "from": "BASELINE",
+    "to": "TRIGGERING",
+    "game_tick": 260429,
+    "wall_s": 3.381,
+    "note": ""
+  },
+  {
+    "from": "TRIGGERING",
+    "to": "WAITING_FOR_DETECTION",
+    "game_tick": 261778,
+    "wall_s": 0.035,
+    "note": ""
+  },
+  {
+    "from": "WAITING_FOR_DETECTION",
+    "to": "WAITING_FOR_RESPONSE",
+    "game_tick": 265993,
+    "wall_s": 19.875,
+    "note": ""
+  },
+  {
+    "from": "WAITING_FOR_RESPONSE",
+    "to": "TEST_CONDITION_CLEAR",
+    "game_tick": 266838,
+    "wall_s": 14.184,
+    "note": ""
+  },
+  {
+    "from": "TEST_CONDITION_CLEAR",
+    "to": "WAITING_FOR_RECOVERY",
+    "game_tick": 266838,
+    "wall_s": 0.057,
+    "note": ""
+  },
+  {
+    "from": "WAITING_FOR_RECOVERY",
+    "to": "TRIGGERING",
+    "game_tick": 267275,
+    "wall_s": 7.297,
+    "note": ""
+  },
+  {
+    "from": "TRIGGERING",
+    "to": "WAITING_FOR_DETECTION",
+    "game_tick": 267275,
+    "wall_s": 0.053,
+    "note": ""
+  },
+  {
+    "from": "WAITING_FOR_DETECTION",
+    "to": "WAITING_FOR_RESPONSE",
+    "game_tick": 267511,
+    "wall_s": 3.923,
+    "note": ""
+  },
+  {
+    "from": "WAITING_FOR_RESPONSE",
+    "to": "TEST_CONDITION_CLEAR",
+    "game_tick": 269644,
+    "wall_s": 14.418,
+    "note": ""
+  },
+  {
+    "from": "TEST_CONDITION_CLEAR",
+    "to": "WAITING_FOR_RECOVERY",
+    "game_tick": 269644,
+    "wall_s": 0.05,
+    "note": ""
+  },
+  {
+    "from": "WAITING_FOR_RECOVERY",
+    "to": "RESETTING",
+    "game_tick": 270092,
+    "wall_s": 7.436,
+    "note": ""
+  },
+  {
+    "from": "RESETTING",
+    "to": "VERIFYING_RESET",
+    "game_tick": 262198,
+    "wall_s": 7.429,
+    "note": ""
+  },
+  {
+    "from": "VERIFYING_RESET",
+    "to": "COMPLETE",
+    "game_tick": 262198,
+    "wall_s": 0.0,
+    "note": ""
+  }
+]

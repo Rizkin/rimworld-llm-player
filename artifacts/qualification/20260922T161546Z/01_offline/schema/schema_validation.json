@@ -1,0 +1,11 @@
+{
+  "all_objects_complete_required": true,
+  "additional_properties_false": true,
+  "nesting_within_limit": true,
+  "property_count_within_limit": true,
+  "unsupported_keywords": [],
+  "max_depth": 4,
+  "property_count": 67,
+  "issues": [],
+  "ok": true
+}

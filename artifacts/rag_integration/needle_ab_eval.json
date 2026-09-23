@@ -1,0 +1,757 @@
+{
+  "budget_ok_rate": 1.0,
+  "case_count": 32,
+  "cases": [
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "expand_crops",
+        "cook_meals",
+        "hunt_local",
+        "hold_current_plan"
+      ],
+      "case_id": "NEEDLE-01",
+      "forbidden_class_leak": false,
+      "latency_ms": 3.131899982690811,
+      "packed_chars": 252,
+      "preferred_class_hit": true,
+      "selected_ids": [
+        "CARD-0197",
+        "CARD-0192",
+        "CARD-0017"
+      ],
+      "selected_types": [
+        "FACT",
+        "OTHER"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "change_research_priority",
+        "prioritize_survival_tech",
+        "hold_current_plan"
+      ],
+      "case_id": "NEEDLE-02",
+      "forbidden_class_leak": false,
+      "latency_ms": 2.540700021199882,
+      "packed_chars": 252,
+      "preferred_class_hit": false,
+      "selected_ids": [
+        "CARD-0218",
+        "CARD-0217",
+        "CARD-0133"
+      ],
+      "selected_types": [
+        "FACT",
+        "FAILURE_MODE"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "draft_colonists",
+        "man_turrets",
+        "hold_current_plan"
+      ],
+      "case_id": "NEEDLE-03",
+      "forbidden_class_leak": false,
+      "latency_ms": 2.7423000428825617,
+      "packed_chars": 252,
+      "preferred_class_hit": false,
+      "selected_ids": [
+        "CARD-0194",
+        "CARD-0204",
+        "CARD-0184"
+      ],
+      "selected_types": [
+        "FACT"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "tend_wounded",
+        "clean_filth",
+        "haul_corpses",
+        "hold_current_plan"
+      ],
+      "case_id": "NEEDLE-04",
+      "forbidden_class_leak": false,
+      "latency_ms": 3.8145999424159527,
+      "packed_chars": 252,
+      "preferred_class_hit": false,
+      "selected_ids": [
+        "CARD-0208",
+        "CARD-0218",
+        "CARD-0253"
+      ],
+      "selected_types": [
+        "DOCTRINE",
+        "FACT"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "fight_fire",
+        "create_firebreak",
+        "hold_current_plan"
+      ],
+      "case_id": "NEEDLE-05",
+      "forbidden_class_leak": false,
+      "latency_ms": 3.5599999828264117,
+      "packed_chars": 252,
+      "preferred_class_hit": true,
+      "selected_ids": [
+        "CARD-0213",
+        "CARD-0214",
+        "CARD-0017"
+      ],
+      "selected_types": [
+        "FACT",
+        "OTHER"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "build_cooler",
+        "open_vents",
+        "hold_current_plan"
+      ],
+      "case_id": "NEEDLE-06",
+      "forbidden_class_leak": false,
+      "latency_ms": 2.564899972639978,
+      "packed_chars": 252,
+      "preferred_class_hit": false,
+      "selected_ids": [
+        "CARD-0197",
+        "CARD-0195",
+        "CARD-0205"
+      ],
+      "selected_types": [
+        "FACT"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "build_heater",
+        "craft_parkas",
+        "hold_current_plan"
+      ],
+      "case_id": "NEEDLE-07",
+      "forbidden_class_leak": false,
+      "latency_ms": 2.8843999607488513,
+      "packed_chars": 252,
+      "preferred_class_hit": false,
+      "selected_ids": [
+        "CARD-0185",
+        "CARD-0209",
+        "CARD-0122"
+      ],
+      "selected_types": [
+        "FACT",
+        "FAILURE_MODE"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "rebalance_work",
+        "build_battery",
+        "emergency_generator",
+        "hold_current_plan"
+      ],
+      "case_id": "NEEDLE-08",
+      "forbidden_class_leak": false,
+      "latency_ms": 3.8265999173745513,
+      "packed_chars": 252,
+      "preferred_class_hit": true,
+      "selected_ids": [
+        "CARD-0201",
+        "CARD-0194",
+        "CARD-0168"
+      ],
+      "selected_types": [
+        "FACT",
+        "FAILURE_MODE"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "schedule_recreation",
+        "serve_fine_meals",
+        "hold_current_plan"
+      ],
+      "case_id": "NEEDLE-09",
+      "forbidden_class_leak": true,
+      "latency_ms": 3.593800007365644,
+      "packed_chars": 252,
+      "preferred_class_hit": false,
+      "selected_ids": [
+        "CARD-0181",
+        "CARD-0215",
+        "CARD-0103"
+      ],
+      "selected_types": [
+        "FACT",
+        "FAILURE_MODE"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "smelt_weapons",
+        "sell_excess",
+        "hold_current_plan"
+      ],
+      "case_id": "NEEDLE-10",
+      "forbidden_class_leak": false,
+      "latency_ms": 2.823699964210391,
+      "packed_chars": 252,
+      "preferred_class_hit": false,
+      "selected_ids": [
+        "CARD-0199",
+        "CARD-0204",
+        "CARD-0109"
+      ],
+      "selected_types": [
+        "FACT",
+        "FAILURE_MODE"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "rebalance_work",
+        "prioritize_construction",
+        "hold_current_plan"
+      ],
+      "case_id": "NEEDLE-11",
+      "forbidden_class_leak": false,
+      "latency_ms": 2.915899967774749,
+      "packed_chars": 252,
+      "preferred_class_hit": false,
+      "selected_ids": [
+        "CARD-0210",
+        "CARD-0207",
+        "CARD-0176"
+      ],
+      "selected_types": [
+        "FACT",
+        "FAILURE_MODE"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "assign_warden",
+        "improve_prison",
+        "hold_current_plan"
+      ],
+      "case_id": "NEEDLE-12",
+      "forbidden_class_leak": false,
+      "latency_ms": 3.6733000306412578,
+      "packed_chars": 252,
+      "preferred_class_hit": false,
+      "selected_ids": [
+        "CARD-0200",
+        "CARD-0197",
+        "CARD-0017"
+      ],
+      "selected_types": [
+        "FACT",
+        "OTHER"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "expand_crops",
+        "build_hydroponics",
+        "hold_current_plan"
+      ],
+      "case_id": "NEEDLE-13",
+      "forbidden_class_leak": false,
+      "latency_ms": 3.593500005081296,
+      "packed_chars": 252,
+      "preferred_class_hit": true,
+      "selected_ids": [
+        "CARD-0193",
+        "CARD-0219",
+        "CARD-0303"
+      ],
+      "selected_types": [
+        "FACT",
+        "STRATEGY"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "form_caravan",
+        "pack_animals",
+        "hold_current_plan"
+      ],
+      "case_id": "NEEDLE-14",
+      "forbidden_class_leak": false,
+      "latency_ms": 2.619400038383901,
+      "packed_chars": 252,
+      "preferred_class_hit": false,
+      "selected_ids": [
+        "CARD-0195",
+        "CARD-0181",
+        "CARD-0017"
+      ],
+      "selected_types": [
+        "FACT",
+        "OTHER"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "build_cooler",
+        "reduce_work_outdoors",
+        "hold_current_plan"
+      ],
+      "case_id": "NEEDLE-15",
+      "forbidden_class_leak": false,
+      "latency_ms": 2.255000057630241,
+      "packed_chars": 252,
+      "preferred_class_hit": false,
+      "selected_ids": [
+        "CARD-0187",
+        "CARD-0210",
+        "CARD-0255"
+      ],
+      "selected_types": [
+        "DOCTRINE",
+        "FACT"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "build_throne_room",
+        "satisfy_psylink",
+        "hold_current_plan"
+      ],
+      "case_id": "NEEDLE-16",
+      "forbidden_class_leak": false,
+      "latency_ms": 6.412999937310815,
+      "packed_chars": 252,
+      "preferred_class_hit": true,
+      "selected_ids": [
+        "CARD-0181",
+        "CARD-0193",
+        "CARD-0017"
+      ],
+      "selected_types": [
+        "FACT",
+        "OTHER"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "start_ritual",
+        "improve_temple",
+        "hold_current_plan"
+      ],
+      "case_id": "NEEDLE-17",
+      "forbidden_class_leak": false,
+      "latency_ms": 5.1417999202385545,
+      "packed_chars": 252,
+      "preferred_class_hit": false,
+      "selected_ids": [
+        "CARD-0214",
+        "CARD-0215",
+        "CARD-0170"
+      ],
+      "selected_types": [
+        "FACT",
+        "FAILURE_MODE"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "recall_mechs",
+        "upgrade_bandwidth",
+        "hold_current_plan"
+      ],
+      "case_id": "NEEDLE-18",
+      "forbidden_class_leak": false,
+      "latency_ms": 6.572099984623492,
+      "packed_chars": 252,
+      "preferred_class_hit": true,
+      "selected_ids": [
+        "CARD-0217",
+        "CARD-0189",
+        "CARD-0017"
+      ],
+      "selected_types": [
+        "FACT",
+        "OTHER"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "reinforce_containment",
+        "study_entity",
+        "hold_current_plan"
+      ],
+      "case_id": "NEEDLE-19",
+      "forbidden_class_leak": false,
+      "latency_ms": 5.784900044091046,
+      "packed_chars": 252,
+      "preferred_class_hit": false,
+      "selected_ids": [
+        "CARD-0214",
+        "CARD-0204",
+        "CARD-0017"
+      ],
+      "selected_types": [
+        "FACT",
+        "OTHER"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "tend_wounded",
+        "administer_medicine",
+        "hold_current_plan"
+      ],
+      "case_id": "NEEDLE-20",
+      "forbidden_class_leak": false,
+      "latency_ms": 2.7329999720677733,
+      "packed_chars": 252,
+      "preferred_class_hit": true,
+      "selected_ids": [
+        "CARD-0218",
+        "CARD-0189",
+        "CARD-0116"
+      ],
+      "selected_types": [
+        "FACT",
+        "FAILURE_MODE"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "change_research_priority",
+        "assign_researcher",
+        "hold_current_plan"
+      ],
+      "case_id": "NEEDLE-21",
+      "forbidden_class_leak": false,
+      "latency_ms": 2.6735999854281545,
+      "packed_chars": 252,
+      "preferred_class_hit": false,
+      "selected_ids": [
+        "CARD-0219",
+        "CARD-0201",
+        "CARD-0148"
+      ],
+      "selected_types": [
+        "FACT",
+        "FAILURE_MODE"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "haul_to_trade",
+        "set_prices",
+        "hold_current_plan"
+      ],
+      "case_id": "NEEDLE-22",
+      "forbidden_class_leak": false,
+      "latency_ms": 3.0538999708369374,
+      "packed_chars": 252,
+      "preferred_class_hit": false,
+      "selected_ids": [
+        "CARD-0198",
+        "CARD-0184",
+        "CARD-0017"
+      ],
+      "selected_types": [
+        "FACT",
+        "OTHER"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "snipe_mortars",
+        "melee_rush",
+        "hold_current_plan"
+      ],
+      "case_id": "NEEDLE-23",
+      "forbidden_class_leak": false,
+      "latency_ms": 3.8460000650957227,
+      "packed_chars": 252,
+      "preferred_class_hit": false,
+      "selected_ids": [
+        "CARD-0205",
+        "CARD-0197",
+        "CARD-0098"
+      ],
+      "selected_types": [
+        "FACT",
+        "FAILURE_MODE"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "move_chemfuel",
+        "fight_fire",
+        "hold_current_plan"
+      ],
+      "case_id": "NEEDLE-24",
+      "forbidden_class_leak": false,
+      "latency_ms": 2.9511000029742718,
+      "packed_chars": 252,
+      "preferred_class_hit": true,
+      "selected_ids": [
+        "CARD-0199",
+        "CARD-0204",
+        "CARD-0017"
+      ],
+      "selected_types": [
+        "FACT",
+        "OTHER"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "hold_funeral",
+        "schedule_recreation",
+        "hold_current_plan"
+      ],
+      "case_id": "NEEDLE-25",
+      "forbidden_class_leak": false,
+      "latency_ms": 2.6382000651210546,
+      "packed_chars": 252,
+      "preferred_class_hit": false,
+      "selected_ids": [
+        "CARD-0183",
+        "CARD-0214",
+        "CARD-0001"
+      ],
+      "selected_types": [
+        "FACT",
+        "OTHER"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "build_heater",
+        "indoor_grow",
+        "hold_current_plan"
+      ],
+      "case_id": "NEEDLE-26",
+      "forbidden_class_leak": false,
+      "latency_ms": 2.472899970598519,
+      "packed_chars": 252,
+      "preferred_class_hit": true,
+      "selected_ids": [
+        "CARD-0220",
+        "CARD-0207",
+        "CARD-0171"
+      ],
+      "selected_types": [
+        "FACT",
+        "FAILURE_MODE"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "draft_caravan",
+        "flee_tile",
+        "hold_current_plan"
+      ],
+      "case_id": "NEEDLE-27",
+      "forbidden_class_leak": false,
+      "latency_ms": 3.4311000490561128,
+      "packed_chars": 252,
+      "preferred_class_hit": false,
+      "selected_ids": [
+        "CARD-0199",
+        "CARD-0204",
+        "CARD-0043"
+      ],
+      "selected_types": [
+        "FACT",
+        "STRATEGY"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "clean_pollution",
+        "relocate_industry",
+        "hold_current_plan"
+      ],
+      "case_id": "NEEDLE-28",
+      "forbidden_class_leak": false,
+      "latency_ms": 5.989599972963333,
+      "packed_chars": 252,
+      "preferred_class_hit": false,
+      "selected_ids": [
+        "CARD-0183",
+        "CARD-0201",
+        "CARD-0017"
+      ],
+      "selected_types": [
+        "FACT",
+        "OTHER"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "assign_moral_guide",
+        "improve_social",
+        "hold_current_plan"
+      ],
+      "case_id": "NEEDLE-29",
+      "forbidden_class_leak": false,
+      "latency_ms": 5.545500083826482,
+      "packed_chars": 252,
+      "preferred_class_hit": false,
+      "selected_ids": [
+        "CARD-0210",
+        "CARD-0219",
+        "CARD-0017"
+      ],
+      "selected_types": [
+        "FACT",
+        "OTHER"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "hold_current_plan",
+        "rebalance_work"
+      ],
+      "case_id": "NEEDLE-30",
+      "forbidden_class_leak": false,
+      "latency_ms": 3.6208999808877707,
+      "packed_chars": 252,
+      "preferred_class_hit": false,
+      "selected_ids": [
+        "CARD-0182",
+        "CARD-0191",
+        "CARD-0017"
+      ],
+      "selected_types": [
+        "FACT",
+        "OTHER"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "hold_current_plan",
+        "rebalance_work"
+      ],
+      "case_id": "NEEDLE-31",
+      "forbidden_class_leak": false,
+      "latency_ms": 2.8366000624373555,
+      "packed_chars": 252,
+      "preferred_class_hit": false,
+      "selected_ids": [
+        "CARD-0215",
+        "CARD-0199",
+        "CARD-0017"
+      ],
+      "selected_types": [
+        "FACT",
+        "OTHER"
+      ]
+    },
+    {
+      "budget_ok": true,
+      "candidate_surface_unchanged": true,
+      "candidates": [
+        "tend_wounded",
+        "build_beds",
+        "hold_current_plan"
+      ],
+      "case_id": "NEEDLE-32",
+      "forbidden_class_leak": false,
+      "latency_ms": 2.535099978558719,
+      "packed_chars": 252,
+      "preferred_class_hit": false,
+      "selected_ids": [
+        "CARD-0218",
+        "CARD-0199",
+        "CARD-0177"
+      ],
+      "selected_types": [
+        "FACT",
+        "FAILURE_MODE"
+      ]
+    }
+  ],
+  "deployment": {
+    "note": "Keep OFF unless verdict=YES (then SHADOW only, never ACTIVE)",
+    "rag_needle": "off"
+  },
+  "forbidden_class_leak_rate": 0.03125,
+  "latency_ms": {
+    "median": 3.0928999767638743,
+    "p95": 6.1801299569197
+  },
+  "preferred_class_hit_rate": 0.28125,
+  "rationale": [
+    "No live Needle-3 / cloud model AB harness was available to measure planner_output_changed_vs_shadow or tool-choice lift.",
+    "Retrieval hygiene recorded for candidate-first cases only.",
+    "Default remains rag_needle=OFF; SHADOW requires YES."
+  ],
+  "verdict": "NOT_ENOUGH_EVIDENCE"
+}

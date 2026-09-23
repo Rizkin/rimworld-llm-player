@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "baseline": "rimplayer_scenario_fire_baseline",
+  "reload_tick": 2710,
+  "hostile_after": 0,
+  "hostile_presence_after": false,
+  "combat_phase_after": "NO_THREAT",
+  "population_after": 3,
+  "drafted_after": [],
+  "paused_after": false,
+  "windows_after": [
+    {
+      "window_type": "ImmediateWindow",
+      "force_pause": false
+    },
+    {
+      "window_type": "EditWindow_Log",
+      "force_pause": false
+    },
+    {
+      "window_type": "ImmediateWindow",
+      "force_pause": false
+    }
+  ],
+  "blocking_dialog": false,
+  "baseline_tick": 555,
+  "baseline_colonist_ids": [
+    89,
+    92,
+    95
+  ],
+  "fire_after_reload": {
+    "fire_count": 0,
+    "fire_size_sum": 0.0,
+    "fire_cells": [],
+    "fire_alert": false,
+    "fire_alerts": [],
+    "fire_emergency": false,
+    "game_tick": 2710,
+    "job_exposure": "unknown"
+  }
+}

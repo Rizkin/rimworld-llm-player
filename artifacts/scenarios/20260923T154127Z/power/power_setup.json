@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "http_status": 200,
+  "query": {
+    "buildingId": "37283",
+    "powerOn": "false"
+  },
+  "building_id": 37283,
+  "def_name": "WoodFiredGenerator",
+  "role": "OUTAGE_INJECTION_TARGET",
+  "flickable": true,
+  "log_tag": "TEST_SCENARIO_SETUP",
+  "fixture": {
+    "attempted": true,
+    "created": true,
+    "ok": true,
+    "consumer_powered": true,
+    "source_building_id": 37283,
+    "consumer_building_id": 37284,
+    "source_def_name": "WoodFiredGenerator",
+    "source_flickable": true,
+    "http_status": 200,
+    "payload": {
+      "map_id": 0,
+      "source_building_id": 37283,
+      "source_def_name": "WoodFiredGenerator",
+      "source_power_on": true,
+      "source_flickable": true,
+      "outage_injection_target": true,
+      "consumer_building_id": 37284,
+      "consumer_def_name": "StandingLamp",
+      "consumer_powered": true,
+      "consumer_power_on": true,
+      "source_x": 131,
+      "source_z": 136,
+      "consumer_x": 131,
+      "consumer_z": 135,
+      "extension": "rimplayer-test",
+      "capability": "create-power-fixture"
+    },
+    "pre_fixture_save": "rimplayer_scenario_power_baseline"
+  }
+}

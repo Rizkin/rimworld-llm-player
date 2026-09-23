@@ -1,0 +1,2166 @@
+{
+  "generated_at": "2026-09-21T18:53:01.592630+00:00",
+  "source": "artifacts\\rimapi_live\\endpoints.json",
+  "authority": "live GET /api/v1/dev/endpoints dump; classification from the allowlist and FORBIDDEN_ROUTES",
+  "class_counts": {
+    "UNKNOWN": 21,
+    "READ": 105,
+    "PLAYER_ACTION": 32,
+    "ADMIN_FORBIDDEN": 33
+  },
+  "player_actions": [
+    {
+      "semantic": "set_draft",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/pawn/edit/status",
+      "request_dto": "DraftStatusRequest",
+      "query_dto": null,
+      "allowed_enums": null,
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": "DraftStatusRequest allows only pawn_id and is_drafted.",
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "set_work_priority",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/colonist/work-priority",
+      "request_dto": "WorkPriorityRequest",
+      "query_dto": null,
+      "allowed_enums": null,
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": null,
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "equip_specialized",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/jobs/make/equip",
+      "request_dto": "EmptyJsonBody",
+      "query_dto": "EquipJobQuery",
+      "allowed_enums": null,
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": null,
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "attack",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/pawn/job",
+      "request_dto": "PawnJobRequest",
+      "query_dto": null,
+      "allowed_enums": {
+        "job_def": [
+          "AttackMelee",
+          "AttackStatic",
+          "Equip",
+          "Goto",
+          "Wait_Combat"
+        ]
+      },
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": null,
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "direct_pawn_job",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/pawn/job",
+      "request_dto": "PawnJobRequest",
+      "query_dto": null,
+      "allowed_enums": {
+        "job_def": [
+          "AttackMelee",
+          "AttackStatic",
+          "Equip",
+          "Goto",
+          "Wait_Combat"
+        ]
+      },
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": "job_def is limited to Goto, Equip, AttackMelee, AttackStatic, Wait_Combat.",
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "equip_generic_job",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/pawn/job",
+      "request_dto": "PawnJobRequest",
+      "query_dto": null,
+      "allowed_enums": {
+        "job_def": [
+          "AttackMelee",
+          "AttackStatic",
+          "Equip",
+          "Goto",
+          "Wait_Combat"
+        ]
+      },
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": "job_def Equip on POST /pawn/job; specialized /jobs/make/equip is a separate semantic.",
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "goto",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/pawn/job",
+      "request_dto": "PawnJobRequest",
+      "query_dto": null,
+      "allowed_enums": {
+        "job_def": [
+          "AttackMelee",
+          "AttackStatic",
+          "Equip",
+          "Goto",
+          "Wait_Combat"
+        ]
+      },
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": null,
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "medical_tend",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/pawn/medical/tend",
+      "request_dto": "MedicalTendRequest",
+      "query_dto": null,
+      "allowed_enums": null,
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": null,
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "bed_rest",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/pawn/medical/bed-rest",
+      "request_dto": "BedRestRequest",
+      "query_dto": null,
+      "allowed_enums": null,
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": null,
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "stockpile_create",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/map/zone/stockpile",
+      "request_dto": "StockpileCreateRequest",
+      "query_dto": null,
+      "allowed_enums": null,
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": null,
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "stockpile_update",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/map/zone/stockpile/update",
+      "request_dto": "StockpileUpdateRequest",
+      "query_dto": null,
+      "allowed_enums": null,
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": null,
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "stockpile_delete",
+      "read_or_write": "write",
+      "method": "DELETE",
+      "path": "/api/v1/map/zone/stockpile/delete",
+      "request_dto": "EmptyJsonBody",
+      "query_dto": "StockpileDeleteQuery",
+      "allowed_enums": null,
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": null,
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "growing_zone_create",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/map/zone/growing",
+      "request_dto": "GrowingZoneCreateRequest",
+      "query_dto": null,
+      "allowed_enums": null,
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": null,
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "blueprint_place",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/builder/blueprint",
+      "request_dto": "BlueprintPlaceRequest",
+      "query_dto": null,
+      "allowed_enums": null,
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": null,
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "zone_validate",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/builder/check-zone",
+      "request_dto": "ZoneCheckRequest",
+      "query_dto": null,
+      "allowed_enums": null,
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": null,
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "designate_area",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/order/designate/area",
+      "request_dto": "DesignateAreaRequest",
+      "query_dto": null,
+      "allowed_enums": {
+        "type": [
+          "deconstruct",
+          "harvest",
+          "hunt",
+          "mine"
+        ]
+      },
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": "type is limited to harvest, hunt, mine, deconstruct.",
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "safe_hunt",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/order/designate/area",
+      "request_dto": "DesignateAreaRequest",
+      "query_dto": null,
+      "allowed_enums": {
+        "type": [
+          "deconstruct",
+          "harvest",
+          "hunt",
+          "mine"
+        ]
+      },
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": null,
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "tree_harvest",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/order/designate/area",
+      "request_dto": "DesignateAreaRequest",
+      "query_dto": null,
+      "allowed_enums": {
+        "type": [
+          "deconstruct",
+          "harvest",
+          "hunt",
+          "mine"
+        ]
+      },
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": null,
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "bill_add",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/buildings/bills/add",
+      "request_dto": "BillAddRequest",
+      "query_dto": null,
+      "allowed_enums": null,
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": "Allowlist has no query model, so a building id cannot be authorized.",
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "bill_update",
+      "read_or_write": "write",
+      "method": "PUT",
+      "path": "/api/v1/buildings/bill/update",
+      "request_dto": "BillUpdateRequest",
+      "query_dto": null,
+      "allowed_enums": null,
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": null,
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "bill_suspend",
+      "read_or_write": "write",
+      "method": "PUT",
+      "path": "/api/v1/buildings/bill/suspend",
+      "request_dto": "BillSuspendRequest",
+      "query_dto": null,
+      "allowed_enums": null,
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": null,
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "bill_delete",
+      "read_or_write": "write",
+      "method": "DELETE",
+      "path": "/api/v1/buildings/bill/remove",
+      "request_dto": "EmptyJsonBody",
+      "query_dto": "BillRemoveQuery",
+      "allowed_enums": null,
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": null,
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "pause",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/game/speed",
+      "request_dto": "EmptyJsonBody",
+      "query_dto": "GameSpeedQuery",
+      "allowed_enums": null,
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": null,
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "set_speed",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/game/speed",
+      "request_dto": "EmptyJsonBody",
+      "query_dto": "GameSpeedQuery",
+      "allowed_enums": null,
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": null,
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "save_game",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/game/save",
+      "request_dto": "GameSaveRequest",
+      "query_dto": null,
+      "allowed_enums": null,
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": null,
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "load_game",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/game/load",
+      "request_dto": "GameLoadRequest",
+      "query_dto": null,
+      "allowed_enums": null,
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": null,
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "start_game",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/game/start",
+      "request_dto": "GameStartRequest",
+      "query_dto": null,
+      "allowed_enums": null,
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": null,
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "main_menu",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/game/main-menu",
+      "request_dto": "EmptyJsonBody",
+      "query_dto": null,
+      "allowed_enums": null,
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": null,
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "quit_game",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/game/quit",
+      "request_dto": "EmptyJsonBody",
+      "query_dto": null,
+      "allowed_enums": null,
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": null,
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "close_window",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/ui/window/close",
+      "request_dto": "WindowCloseRequest",
+      "query_dto": null,
+      "allowed_enums": null,
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": null,
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "set_research",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/research/target",
+      "request_dto": "EmptyJsonBody",
+      "query_dto": "ResearchTargetQuery",
+      "allowed_enums": null,
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": null,
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "stop_research",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/research/stop",
+      "request_dto": "EmptyJsonBody",
+      "query_dto": null,
+      "allowed_enums": null,
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": null,
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "toggle_building_power",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/map/building/power",
+      "request_dto": "EmptyJsonBody",
+      "query_dto": "BuildingPowerQuery",
+      "allowed_enums": null,
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": "BuildingPowerQuery.buildingId is StrictStr (allowlist exception to integer ids).",
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "set_forbidden",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/things/set-forbidden",
+      "request_dto": "ForbiddenToggleRequest",
+      "query_dto": null,
+      "allowed_enums": null,
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": null,
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "run_in_background",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/game/settings/toggle/run-in-background",
+      "request_dto": "JsonBoolBody",
+      "query_dto": null,
+      "allowed_enums": null,
+      "diagnostic_only": false,
+      "player_equivalent": true,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": null,
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "cache_clear",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/cache/clear",
+      "request_dto": "EmptyJsonBody",
+      "query_dto": null,
+      "allowed_enums": null,
+      "diagnostic_only": true,
+      "player_equivalent": false,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": "diagnostic_only; not a gameplay action.",
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "cache_disable",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/cache/disable",
+      "request_dto": "EmptyJsonBody",
+      "query_dto": null,
+      "allowed_enums": null,
+      "diagnostic_only": true,
+      "player_equivalent": false,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": "diagnostic_only; not a gameplay action.",
+      "certification": "NOT_TESTABLE"
+    },
+    {
+      "semantic": "cache_enable",
+      "read_or_write": "write",
+      "method": "POST",
+      "path": "/api/v1/cache/enable",
+      "request_dto": "EmptyJsonBody",
+      "query_dto": null,
+      "allowed_enums": null,
+      "diagnostic_only": true,
+      "player_equivalent": false,
+      "allowed_by_bot": true,
+      "live_tested": false,
+      "known_limitations": "diagnostic_only; not a gameplay action.",
+      "certification": "NOT_TESTABLE"
+    }
+  ],
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/api/v1/camera/change/zoom",
+      "description": "Change game camera zoom",
+      "category": "CameraController",
+      "classification": "UNKNOWN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/camera/change/position",
+      "description": "Change game camera position",
+      "category": "CameraController",
+      "classification": "UNKNOWN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/camera/follow/pawn",
+      "description": "Jump/follow the camera to a pawn by id (cinematic capture).",
+      "category": "CameraController",
+      "classification": "UNKNOWN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/camera/screenshot",
+      "description": "Capture a screenshot of the game view. Supports resizing and format changes.",
+      "category": "CameraController",
+      "classification": "UNKNOWN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/camera/screenshot/native",
+      "description": "Moves the camera and saves a high-quality screenshot directly to the host machine's hard drive.",
+      "category": "CameraController",
+      "classification": "UNKNOWN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/camera/stream/start",
+      "description": "Start game camera stream",
+      "category": "CameraController",
+      "classification": "UNKNOWN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/camera/stream/stop",
+      "description": "Stop game camera stream",
+      "category": "CameraController",
+      "classification": "UNKNOWN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/camera/stream/setup",
+      "description": "Set game camera stream configuration",
+      "category": "CameraController",
+      "classification": "UNKNOWN",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/camera/stream/status",
+      "description": "Get game camera stream status",
+      "category": "CameraController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ui/alerts",
+      "description": "Retrieve a list of all currently active right-hand screen alerts (e.g., 'Need Defenses', 'Major Break Risk').",
+      "category": "UIController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ui/message",
+      "description": null,
+      "category": "UIController",
+      "classification": "UNKNOWN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ui/dialog",
+      "description": null,
+      "category": "UIController",
+      "classification": "UNKNOWN",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ui/windows",
+      "description": "List currently open windows and whether each force-pauses the game.",
+      "category": "UIController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ui/window/close",
+      "description": "Close open windows by type name, or (default) every force-pause window \u2014 used to auto-dismiss the colony-name and debug-log popups during unattended runs.",
+      "category": "UIController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/cache/enable",
+      "description": null,
+      "category": "ServerCacheController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/cache/disable",
+      "description": null,
+      "category": "ServerCacheController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cache/status",
+      "description": null,
+      "category": "ServerCacheController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/cache/clear",
+      "description": null,
+      "category": "ServerCacheController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/lords/create",
+      "description": null,
+      "category": "LordController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/item/image",
+      "description": null,
+      "category": "ImageController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/terrain/image",
+      "description": null,
+      "category": "ImageController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/item/change/image",
+      "description": null,
+      "category": "ImageController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/client/learning/defs",
+      "description": null,
+      "category": "LearningController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/client/learning/all",
+      "description": null,
+      "category": "LearningController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/client/learning/active",
+      "description": null,
+      "category": "LearningController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/client/learning/concept",
+      "description": null,
+      "category": "LearningController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/client/learning/mark-learned",
+      "description": null,
+      "category": "LearningController",
+      "classification": "UNKNOWN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ui/announce",
+      "description": null,
+      "category": "OverlayController",
+      "classification": "UNKNOWN",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/buildings/bills",
+      "description": "List all bills on a work table",
+      "category": "BillController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/buildings/bills/add",
+      "description": "Create a new bill on a work table",
+      "category": "BillController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/buildings/bills/remove",
+      "description": "Clear all bills from a work table",
+      "category": "BillController",
+      "classification": "UNKNOWN",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/buildings/bill",
+      "description": "Get a specific bill on a work table",
+      "category": "BillController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/buildings/bill/update",
+      "description": "Update a bill on a work table",
+      "category": "BillController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/buildings/bill/remove",
+      "description": "Delete a bill from a work table",
+      "category": "BillController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/buildings/bill/reorder",
+      "description": "Reorder a bill on a work table",
+      "category": "BillController",
+      "classification": "UNKNOWN",
+      "deprecated": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/buildings/bill/suspend",
+      "description": "Suspend or resume a bill on a work table",
+      "category": "BillController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/buildings/recipes",
+      "description": "Get available recipes for a work table",
+      "category": "BillController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/work-tables",
+      "description": "Get all work tables on a map",
+      "category": "BillController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/builder/copy",
+      "description": null,
+      "category": "BuilderController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/builder/paste",
+      "description": null,
+      "category": "BuilderController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/builder/blueprint",
+      "description": null,
+      "category": "BuilderController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/builder/check-zone",
+      "description": null,
+      "category": "BuilderController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/quests",
+      "description": null,
+      "category": "GameEventsController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/incidents",
+      "description": "Get map incidents",
+      "category": "GameEventsController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lords",
+      "description": "Get lords on map (AI raid managing objects)",
+      "category": "GameEventsController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/incident/trigger",
+      "description": "Trigger game incident",
+      "category": "GameEventsController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/incidents/top",
+      "description": null,
+      "category": "GameEventsController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/incident/chance",
+      "description": null,
+      "category": "GameEventsController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/order/designate/area",
+      "description": null,
+      "category": "OrderController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/research/progress",
+      "description": null,
+      "category": "ResearchController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/research/finished",
+      "description": null,
+      "category": "ResearchController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/research/tree",
+      "description": null,
+      "category": "ResearchController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/research/project",
+      "description": null,
+      "category": "ResearchController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/research/summary",
+      "description": null,
+      "category": "ResearchController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/research/target",
+      "description": "Set the current research project by defName",
+      "category": "ResearchController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/research/stop",
+      "description": "Stop the currently active research project",
+      "category": "ResearchController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/traders/defs",
+      "description": null,
+      "category": "TradeController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/colonists",
+      "description": null,
+      "category": "PawnController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/colonists/positions",
+      "description": null,
+      "category": "PawnController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/colonist",
+      "description": null,
+      "category": "PawnController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/colonists/detailed",
+      "description": null,
+      "category": "PawnController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/colonist/detailed",
+      "description": null,
+      "category": "PawnController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/colonists/detailed",
+      "description": null,
+      "category": "PawnController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/colonist/detailed",
+      "description": null,
+      "category": "PawnController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/colonist/opinion-about",
+      "description": null,
+      "category": "PawnController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/colonist/inventory",
+      "description": null,
+      "category": "PawnController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/colonist/body/image",
+      "description": null,
+      "category": "PawnController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/pawn/portrait/image",
+      "description": null,
+      "category": "PawnController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/trait-def",
+      "description": null,
+      "category": "PawnController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/time-assignments",
+      "description": null,
+      "category": "PawnController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/colonist/time-assignment",
+      "description": "Schedule pawn assignment during provided hour",
+      "category": "PawnController",
+      "classification": "UNKNOWN",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/outfits",
+      "description": null,
+      "category": "PawnController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/work-list",
+      "description": null,
+      "category": "PawnController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/colonist/work-priority",
+      "description": "Set pawn work priorities",
+      "category": "PawnController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/colonists/work-priority",
+      "description": "Set multiple work priorities to several pawns",
+      "category": "PawnController",
+      "classification": "UNKNOWN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/make/equip",
+      "description": "Set multiple work priorities to several pawns",
+      "category": "PawnController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawn/edit/basic",
+      "description": null,
+      "category": "PawnEditController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawn/edit/health",
+      "description": null,
+      "category": "PawnEditController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawn/edit/needs",
+      "description": null,
+      "category": "PawnEditController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawn/edit/skills",
+      "description": null,
+      "category": "PawnEditController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawn/edit/traits",
+      "description": null,
+      "category": "PawnEditController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawn/edit/inventory",
+      "description": null,
+      "category": "PawnEditController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawn/edit/apparel",
+      "description": null,
+      "category": "PawnEditController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawn/edit/status",
+      "description": null,
+      "category": "PawnEditController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawn/edit/position",
+      "description": null,
+      "category": "PawnEditController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawn/edit/faction",
+      "description": null,
+      "category": "PawnEditController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/pawns/details",
+      "description": null,
+      "category": "PawnInfoController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/pawns/inventory",
+      "description": null,
+      "category": "PawnInfoController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawn/job",
+      "description": "Assign a job to a pawn by JobDef name, with optional target",
+      "category": "PawnJobController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawn/medical/tend",
+      "description": "Assign a doctor to tend a patient",
+      "category": "PawnJobController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawn/medical/bed-rest",
+      "description": "Assign a pawn to bed rest, optionally specifying a bed",
+      "category": "PawnJobController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/game/defs/interactions",
+      "description": "Retrieves a list of all valid InteractionDef names in the game.",
+      "category": "PawnSocialController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/pawns/interactions",
+      "description": "Gets the real-time interaction readiness of a specific pawn.",
+      "category": "PawnSocialController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/pawns/interactions/log",
+      "description": "Retrieves the recent interaction history for a specific pawn.",
+      "category": "PawnSocialController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/pawns/relations",
+      "description": "Retrieves all established familial and romantic relationships for this pawn.",
+      "category": "PawnSocialController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/pawns/opinions",
+      "description": "Retrieves a list of this pawn's numerical opinion toward every other colonist on the map.",
+      "category": "PawnSocialController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawns/interactions/force",
+      "description": "Forces a specific social interaction to occur immediately between two pawns.",
+      "category": "PawnSocialController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawns/relations/add",
+      "description": "Instantly creates a permanent social bond between two pawns.",
+      "category": "PawnSocialController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/pawns/relations/remove",
+      "description": "Severs a specific social bond between two pawns.",
+      "category": "PawnSocialController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawn/spawn",
+      "description": null,
+      "category": "PawnSpawnController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/dev/console",
+      "description": "Send message to the debug console",
+      "category": "DevToolsController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/dev/materials-atlas",
+      "description": null,
+      "category": "DevToolsController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/dev/materials-atlas/clear",
+      "description": null,
+      "category": "DevToolsController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/dev/stuff/color",
+      "description": "Change stuff color",
+      "category": "DevToolsController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/dev/endpoints",
+      "description": "Get list of all registered endpoints",
+      "category": "DevToolsController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/version",
+      "description": "Get versions of: game, mod, API",
+      "category": "GameController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/game/state",
+      "description": null,
+      "category": "GameController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/mods/configure",
+      "description": null,
+      "category": "GameController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mods/list",
+      "description": "Get list of active mods or single mod info if package_id/uid is provided",
+      "category": "GameController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mods/info",
+      "description": "Get single mod info by package_id or uid",
+      "category": "GameController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mods/preview",
+      "description": "Get mod preview image as base64",
+      "category": "GameController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/game/select-area",
+      "description": "Select an area on the map",
+      "category": "GameController",
+      "classification": "UNKNOWN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/select",
+      "description": "Select game object",
+      "category": "GameController",
+      "classification": "UNKNOWN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/deselect",
+      "description": "Clear game selection",
+      "category": "GameController",
+      "classification": "UNKNOWN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/open-tab",
+      "description": "Open interface tab",
+      "category": "GameController",
+      "classification": "UNKNOWN",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/def/all",
+      "description": "Get all game definitions with optional filtering",
+      "category": "GameController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/game/send/letter",
+      "description": null,
+      "category": "GameController",
+      "classification": "UNKNOWN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/game/speed",
+      "description": null,
+      "category": "GameController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/game/save",
+      "description": null,
+      "category": "GameController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/game/load",
+      "description": null,
+      "category": "GameController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/game/main-menu",
+      "description": "Return to the main menu from an active game",
+      "category": "GameController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/game/quit",
+      "description": "Completely close and exit the RimWorld application",
+      "category": "GameController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/game/start/devquick",
+      "description": null,
+      "category": "GameController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/game/start",
+      "description": null,
+      "category": "GameController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/game/settings",
+      "description": null,
+      "category": "GameController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/game/settings/toggle/run-in-background",
+      "description": null,
+      "category": "GameController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/game/settings/run-in-background",
+      "description": null,
+      "category": "GameController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/resources/summary",
+      "description": null,
+      "category": "ThingController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/resources/stored",
+      "description": null,
+      "category": "ThingController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/resources/storages/summary",
+      "description": null,
+      "category": "ThingController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/item/spawn",
+      "description": null,
+      "category": "ThingController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/item/recipes",
+      "description": null,
+      "category": "ThingController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/item/sources",
+      "description": null,
+      "category": "ThingController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/things/set-forbidden",
+      "description": "Set forbidden status on one or more things",
+      "category": "ThingController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/factions",
+      "description": null,
+      "category": "FactionController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/faction/player",
+      "description": null,
+      "category": "FactionController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/faction",
+      "description": null,
+      "category": "FactionController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/faction/relation-with",
+      "description": null,
+      "category": "FactionController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/faction/relations",
+      "description": null,
+      "category": "FactionController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/faction/def",
+      "description": null,
+      "category": "FactionController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/faction/change/goodwill",
+      "description": null,
+      "category": "FactionController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/faction/goodwill",
+      "description": null,
+      "category": "FactionController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/faction/icon",
+      "description": null,
+      "category": "FactionController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/world/caravans",
+      "description": null,
+      "category": "GlobalMapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/world/caravan/path",
+      "description": null,
+      "category": "GlobalMapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/world/settlements",
+      "description": null,
+      "category": "GlobalMapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/world/player/settlements",
+      "description": null,
+      "category": "GlobalMapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/world/sites",
+      "description": null,
+      "category": "GlobalMapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/world/tile",
+      "description": null,
+      "category": "GlobalMapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/world/tile/coordinates",
+      "description": null,
+      "category": "GlobalMapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/world/tile/details",
+      "description": null,
+      "category": "GlobalMapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/world/grid",
+      "description": null,
+      "category": "GlobalMapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/world/grid/area",
+      "description": null,
+      "category": "GlobalMapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/maps",
+      "description": "Get all generated maps list the in game session",
+      "category": "MapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/things",
+      "description": null,
+      "category": "MapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/things-at",
+      "description": null,
+      "category": "MapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/things/radius",
+      "description": null,
+      "category": "MapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/plants",
+      "description": "Get all plants (trees, bushes, crops) on the map",
+      "category": "MapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/weather",
+      "description": "Get weather on the map",
+      "category": "MapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/power/info",
+      "description": null,
+      "category": "MapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/ore",
+      "description": null,
+      "category": "MapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/animals",
+      "description": "Get animals on the map",
+      "category": "MapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/creatures/summary",
+      "description": null,
+      "category": "MapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/farm/summary",
+      "description": null,
+      "category": "MapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/zone/growing",
+      "description": null,
+      "category": "MapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/map/zone/growing",
+      "description": "Create a new growing zone with the specified plant and cells",
+      "category": "MapController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/zones",
+      "description": "Get zones on the map",
+      "category": "MapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/rooms",
+      "description": null,
+      "category": "MapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/terrain",
+      "description": null,
+      "category": "MapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/fog-grid",
+      "description": null,
+      "category": "MapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/buildings",
+      "description": null,
+      "category": "MapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/building/info",
+      "description": "Get building info",
+      "category": "MapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/map/building/power",
+      "description": "Toggle power on/off for a flickable building",
+      "category": "MapController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/map/weather/change",
+      "description": "Set weather on the map",
+      "category": "MapController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/map/destroy/corpses",
+      "description": null,
+      "category": "MapController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/map/destroy/forbidden",
+      "description": null,
+      "category": "MapController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/map/destroy/rect",
+      "description": null,
+      "category": "MapController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/map/repair/positions",
+      "description": null,
+      "category": "MapController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/map/repair/rect",
+      "description": null,
+      "category": "MapController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/map/droppod",
+      "description": null,
+      "category": "MapController",
+      "classification": "ADMIN_FORBIDDEN",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/pawns",
+      "description": null,
+      "category": "MapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/map/zone/stockpile",
+      "description": "Create a new stockpile zone on the map",
+      "category": "MapController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/map/zone/stockpile/delete",
+      "description": "Delete a stockpile zone by zone ID",
+      "category": "MapController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/map/zone/stockpile/update",
+      "description": "Update stockpile zone parameters by zone ID",
+      "category": "MapController",
+      "classification": "PLAYER_ACTION",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/datetime",
+      "description": "Get in-game date and time",
+      "category": "MapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/datetime/tile",
+      "description": "Get in-game date and time in global map tile",
+      "category": "MapController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/core/docs/export",
+      "description": null,
+      "category": "DocumentationController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/docs",
+      "description": null,
+      "category": "DocumentationController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/docs/extensions/{extensionId}",
+      "description": null,
+      "category": "DocumentationController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/docs/health",
+      "description": null,
+      "category": "DocumentationController",
+      "classification": "READ",
+      "deprecated": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/docs/export",
+      "description": null,
+      "category": "DocumentationController",
+      "classification": "READ",
+      "deprecated": false
+    }
+  ]
+}

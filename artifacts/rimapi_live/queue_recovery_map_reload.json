@@ -1,0 +1,18 @@
+{
+  "event": "queue_recovery",
+  "action": "map_reload",
+  "result": "failed",
+  "observed_at": "2026-09-20T06:32:00Z",
+  "process_id": 18368,
+  "process_start": "2026-09-20T05:56:32Z",
+  "listener": "::1:8765",
+  "last_method": "GET",
+  "last_route": "/api/v1/version",
+  "last_was_mutation": false,
+  "player_log": "Initializing new game (same PID; no process restart)",
+  "health_probes": [
+    {"timeout_sec": 5, "result": "ReadTimeout"},
+    {"backoff_sec": 10, "timeout_sec": 5, "result": "ReadTimeout"}
+  ],
+  "note": "Same RimWorldWin64 PID survived the reload. Isolated Saves folder is empty so there is no verified save to load after restart."
+}

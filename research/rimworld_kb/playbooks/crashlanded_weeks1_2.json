@@ -1,0 +1,86 @@
+{
+  "id": "PLAYBOOK-CRASH_W1_2-0001",
+  "name": "Crashlanded Weeks 1-2",
+  "trigger_conditions": [
+    "Past first week; first raids likely depending on storyteller"
+  ],
+  "severity_levels": [
+    {
+      "level": "HIGH"
+    }
+  ],
+  "immediate_objectives": [
+    "Fighting positions",
+    "Medicine stock awareness",
+    "Hospital bed"
+  ],
+  "priority_order": [
+    "Defense feasibility",
+    "Medical readiness",
+    "Mood furniture"
+  ],
+  "valid_responses": [
+    "Sandbags/cover",
+    "Trap hallway optional",
+    "Draft rehearsal"
+  ],
+  "conditional_branches": [
+    {
+      "if": "Phoebe low threat",
+      "then": "Lean into production/research",
+      "else": "Invest earlier in cover and weapons"
+    },
+    {
+      "if": "Mountain base",
+      "then": "Plan infestation response space",
+      "else": "Open-field choke planning"
+    }
+  ],
+  "do_not_do": [
+    "Ignore wealth spike from loot without defense update"
+  ],
+  "failure_signals": [
+    "Undersized first serious raid",
+    "Untended bleeds"
+  ],
+  "exit_conditions": [
+    "Documented fallback fighting plan exists"
+  ],
+  "followup_actions": [
+    "Trade good production; recruitment criteria"
+  ],
+  "grand_implications": [],
+  "commander_implications": [],
+  "needle_implications": [],
+  "reflex_implications": [],
+  "layer": [
+    "COMMANDER",
+    "GRAND"
+  ],
+  "ai_importance": "HIGH",
+  "versions": [
+    "1.5"
+  ],
+  "dlc_required": [],
+  "source_ids": [
+    "SRC-000009",
+    "SRC-000120",
+    "SRC-000179",
+    "SRC-000178",
+    "SRC-000040",
+    "SRC-000121",
+    "SRC-000170"
+  ],
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/Basics",
+    "https://www.rimworldwiki.com/wiki/Quickstart_guide",
+    "https://www.pcgamer.com/rimworld-guide/",
+    "https://www.bigbossbattle.com/first-days-rimworld/",
+    "https://www.rimworldwiki.com/wiki/Defense_tactics",
+    "https://www.rimworldwiki.com/wiki/Raid_points",
+    "https://www.rimworldwiki.com/wiki/Wealth"
+  ],
+  "confidence": 0.75,
+  "threshold_source_supported": false,
+  "evidence_type": "COMMON_STRATEGY"
+}

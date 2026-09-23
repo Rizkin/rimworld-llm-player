@@ -1,0 +1,13 @@
+[
+  {
+    "category": "MEDICAL_NOT_DETECTED",
+    "message": "ticks bound hit",
+    "bound": {
+      "kind": "ticks",
+      "phase": "WAITING_FOR_DETECTION",
+      "wall_s": 16.873088799999095,
+      "tick_delta": 6990,
+      "pause_kind": null
+    }
+  }
+]

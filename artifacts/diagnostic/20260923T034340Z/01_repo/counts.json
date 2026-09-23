@@ -1,0 +1,21 @@
+{
+  "mypy": {
+    "files": 167,
+    "ok_message": true
+  },
+  "pytest": {
+    "passed": 417,
+    "skipped": 1,
+    "failed": 0
+  },
+  "vitest": {
+    "passed": 8,
+    "failed": null
+  },
+  "dashboard_bundles": [
+    "index-BI0ijaI1.js",
+    "index-awKtuxcP.css",
+    "index.html"
+  ],
+  "offline_ok": true
+}

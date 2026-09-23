@@ -1,0 +1,10 @@
+{
+  "food": ["CARD-FIX-0015"],
+  "stockpile": ["CARD-FIX-0015"],
+  "pathing": ["CARD-FIX-0016"],
+  "royalty": ["CARD-FIX-ROYAL"],
+  "mechanitor": ["CARD-FIX-BIO"],
+  "containment": ["CARD-FIX-ANOM"],
+  "injection": ["CARD-FIX-INJECT"],
+  "MODDED_ONLY": ["CARD-FIX-MODDED"]
+}

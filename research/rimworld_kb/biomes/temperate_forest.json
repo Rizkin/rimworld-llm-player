@@ -1,0 +1,166 @@
+{
+  "biome_key": "temperate_forest",
+  "name": "Temperate forest",
+  "versions": [
+    "1.5"
+  ],
+  "dlc_required": [],
+  "status": "RESEARCHED",
+  "confidence": 0.88,
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/Biomes",
+    "https://www.rimworldwiki.com/wiki/Temperate_forest",
+    "https://steamcommunity.com/sharedfiles/filedetails/?id=932615648",
+    "https://steamcommunity.com/sharedfiles/filedetails/?id=2779784000"
+  ],
+  "facts": {
+    "summary": "Deciduous forest with fertile clearings; wiki describes it as one of the most hospitable biomes with abundant soil, wood, and wildlife.",
+    "temperature": {
+      "average_range_c": "25 to 0 (wiki biome stats list)",
+      "variation_summer_winter_c": "35 summer to -25 winter (wiki biome stats list)",
+      "table_allowed_range_c": "-10 to 100 (comparison table min/max)",
+      "threshold_source_supported": true
+    },
+    "growing_season": {
+      "wiki_range": "From all year to 20/60 days",
+      "notes": "Often long or year-round depending on tile latitude/temperature."
+    },
+    "soil_and_terrain": {
+      "notes": "Copious fertile soil; few low terrain-affordance areas; roads and rivers allowed.",
+      "movement_difficulty": 1,
+      "forageability": 1.0,
+      "animal_density": 3.7,
+      "plant_density": 0.65,
+      "wild_plant_regrow_days": 20
+    },
+    "food": {
+      "grazable": "Only during growing season",
+      "foraging_notes": "Berry bushes and wild plants present; food foraging score moderate relative to other biomes (table).",
+      "grazing_score": 12.2
+    },
+    "animals": {
+      "notable_fauna": [
+        "Deer",
+        "Muffalo",
+        "Wild boar",
+        "Grizzly bear",
+        "Timber wolf",
+        "Warg",
+        "Boomalope",
+        "Horse"
+      ],
+      "predator_notes": "Grizzly bears can appear; wiki analysis says predators rarely hungry enough to attack unless nearby.",
+      "pollution_variant_fauna_if_biotech": [
+        "Toxalope",
+        "Waste rat",
+        "Boomalope",
+        "Boomrat",
+        "Raccoon",
+        "Rat",
+        "Warg"
+      ]
+    },
+    "diseases": {
+      "disease_mtb_days": 50,
+      "disease_frequency_per_year_alt_wording": "Listed as Disease MTB 50 days on Temperate forest page; overview also mentions disease frequency wording on some biomes.",
+      "possible_diseases": [
+        {
+          "name": "Flu",
+          "commonality": 100
+        },
+        {
+          "name": "Plague",
+          "commonality": 100
+        },
+        {
+          "name": "Malaria",
+          "commonality": 100
+        },
+        {
+          "name": "Gut worms",
+          "commonality": 50
+        },
+        {
+          "name": "Fibrous mechanites",
+          "commonality": 30
+        },
+        {
+          "name": "Sensory mechanites",
+          "commonality": 30
+        },
+        {
+          "name": "Muscle parasites",
+          "commonality": 50
+        },
+        {
+          "name": "Organ decay",
+          "commonality": 10
+        }
+      ],
+      "notes": "Malaria possible; wild healroot grows naturally."
+    },
+    "materials": {
+      "wood": "Abundant oak/poplar and other trees; wood foraging score 0.88 (table).",
+      "stone_ores": "Not biome-unique; depends on hilliness/map features.",
+      "herbal_medicine": "Wild healroot present (medicine foraging score 0.11)."
+    },
+    "power": {
+      "fact_notes": "No biome-unique power generators. Geothermal vents and solar/wind availability follow map/weather, not a special temperate rule documented on the biome page."
+    },
+    "clothing_environment": {
+      "fact_notes": "Comfortable most of the year; winters and cold snaps still require warm apparel on colder tiles."
+    }
+  },
+  "strategies": {
+    "evidence_type": "COMMON_STRATEGY",
+    "research_priorities": [
+      "Standard early research path (complex furniture / electricity as needed); biome does not force hydroponics early.",
+      "Medicine production optional early because wild healroot exists, but cultivated medicine still valued."
+    ],
+    "clothing": [
+      "Keep a stock of parkas/jackets for winter and cold snaps even on year-round tiles."
+    ],
+    "power": [
+      "Wood is plentiful for early fueled generators/campfires; transition to solar/wind/chemfuel as usual."
+    ],
+    "adaptations": [
+      "Recommended starter biome for new players (wiki analysis + Steam beginner guides).",
+      "Build firebreaks; dense flora makes fire a moderate risk."
+    ],
+    "common_failures": [
+      "Underpreparing winter clothing on non-year-round tiles.",
+      "Ignoring firebreaks after wooden early base expansion."
+    ]
+  },
+  "dlc_interactions": [
+    {
+      "dlc": "Biotech",
+      "dependence": "OPTIONAL_INTERACTION",
+      "notes": "Polluted maps may spawn tox-adapted wildlife list (wiki Temperate forest)."
+    },
+    {
+      "dlc": "Ideology",
+      "dependence": "OPTIONAL_INTERACTION",
+      "notes": "Tree-connection / nature memes interact with abundant trees; not biome-exclusive."
+    },
+    {
+      "dlc": "Royalty",
+      "dependence": "NO_DEPENDENCY",
+      "notes": "No temperate-specific Royalty mechanics found."
+    },
+    {
+      "dlc": "Anomaly",
+      "dependence": "NO_DEPENDENCY",
+      "notes": "Anomaly threats are not biome-gated in wiki overview; progression is monolith/settings dependent."
+    }
+  ],
+  "gaps": [
+    "Exact tile-temperature formulas for growing season length not copied beyond wiki qualitative ranges."
+  ],
+  "source_ids": [
+    "SRC-000015",
+    "SRC-000147",
+    "SRC-000189",
+    "SRC-000187"
+  ]
+}

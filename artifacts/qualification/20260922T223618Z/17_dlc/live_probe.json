@@ -1,0 +1,26 @@
+{
+  "ok": false,
+  "reachable": false,
+  "pids": [
+    728
+  ],
+  "per_dlc": {
+    "royalty": {
+      "observed": false,
+      "signals": []
+    },
+    "ideology": {
+      "observed": false,
+      "signals": []
+    },
+    "biotech": {
+      "observed": false,
+      "signals": []
+    },
+    "anomaly": {
+      "observed": false,
+      "signals": []
+    }
+  },
+  "health_status": 404
+}

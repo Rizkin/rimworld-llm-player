@@ -1,0 +1,45 @@
+{
+  "description": "Minimal RagDocument/RagQuery contract fixture for Phase 1 agents (not a full corpus).",
+  "documents": [
+    {
+      "document_id": "CARD-FIXTURE-0001",
+      "source_record_id": "STRAT-FOOD-0001",
+      "title": "Low food with raw ingredients available",
+      "knowledge_type": "STRATEGY",
+      "text": "TITLE:\nLow food with raw ingredients available\n\nTYPE:\nSTRATEGY\n\nSUMMARY:\nCook available meals from raw food before hunger spikes.\n",
+      "topics": ["food", "food_shortage"],
+      "entities": ["MealSimple"],
+      "keywords": ["food", "cook", "meals"],
+      "layers": ["COMMANDER", "NEEDLE"],
+      "versions": ["1.5"],
+      "dlc_required": [],
+      "biomes": [],
+      "colony_phases": ["early"],
+      "storytellers": [],
+      "confidence": 0.8,
+      "evidence_type": "COMMON_STRATEGY",
+      "source_ids": ["SRC-000001"],
+      "contested": false,
+      "version_sensitive": false,
+      "metadata": {}
+    }
+  ],
+  "queries": [
+    {
+      "topics": ["food", "food_shortage"],
+      "entities": [],
+      "semantic_query": "Short-term food shortage with limited prepared meals.",
+      "layer": "COMMANDER",
+      "phase": "early",
+      "biome": "temperate_forest",
+      "storyteller": "Cassie",
+      "active_dlcs": ["Royalty", "Ideology", "Biotech", "Anomaly"],
+      "version": "1.5",
+      "urgency": "high",
+      "current_objective": "stabilize_food",
+      "current_blockers": ["no_cook"],
+      "recent_failures": [],
+      "needle_candidate_names": []
+    }
+  ]
+}

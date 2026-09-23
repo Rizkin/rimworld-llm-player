@@ -1,0 +1,138 @@
+{
+  "runtime": "REAL_LOCAL_AI",
+  "snapshots": 12,
+  "valid_semantic_calls": 11,
+  "rows": [
+    {
+      "id": "critical_food",
+      "route": "needle",
+      "tools": [
+        "prioritize_defenses"
+      ],
+      "legal": true,
+      "issues": [],
+      "escalation_reason": null,
+      "confidence": 0.9461
+    },
+    {
+      "id": "stable_food_idle_research",
+      "route": "needle",
+      "tools": [
+        "prioritize_defenses"
+      ],
+      "legal": true,
+      "issues": [],
+      "escalation_reason": null,
+      "confidence": 0.943
+    },
+    {
+      "id": "winter_approaching",
+      "route": "needle",
+      "tools": [
+        "choose_research_goal",
+        "choose_research_goal"
+      ],
+      "legal": true,
+      "issues": [],
+      "escalation_reason": null,
+      "confidence": 0.1564
+    },
+    {
+      "id": "low_power",
+      "route": "needle",
+      "tools": [
+        "prioritize_defenses"
+      ],
+      "legal": true,
+      "issues": [],
+      "escalation_reason": null,
+      "confidence": 0.9757
+    },
+    {
+      "id": "injured_workforce",
+      "route": "needle",
+      "tools": [
+        "choose_research_goal"
+      ],
+      "legal": true,
+      "issues": [],
+      "escalation_reason": null,
+      "confidence": 0.7674
+    },
+    {
+      "id": "construction_overload",
+      "route": "needle",
+      "tools": [
+        "set_expansion_posture"
+      ],
+      "legal": true,
+      "issues": [],
+      "escalation_reason": null,
+      "confidence": 0.9173
+    },
+    {
+      "id": "research_overload",
+      "route": "needle",
+      "tools": [
+        "prioritize_defenses"
+      ],
+      "legal": true,
+      "issues": [],
+      "escalation_reason": null,
+      "confidence": 0.9324
+    },
+    {
+      "id": "weak_defense",
+      "route": "needle",
+      "tools": [],
+      "legal": true,
+      "issues": [],
+      "escalation_reason": "needle_empty_call",
+      "confidence": 0.0876
+    },
+    {
+      "id": "wood_scarcity",
+      "route": "needle",
+      "tools": [
+        "prioritize_defenses"
+      ],
+      "legal": true,
+      "issues": [],
+      "escalation_reason": null,
+      "confidence": 0.9713
+    },
+    {
+      "id": "farming_impossible",
+      "route": "needle",
+      "tools": [
+        "prioritize_defenses"
+      ],
+      "legal": true,
+      "issues": [],
+      "escalation_reason": null,
+      "confidence": 0.9756
+    },
+    {
+      "id": "thermal_emergency_recovering",
+      "route": "needle",
+      "tools": [
+        "prioritize_defenses"
+      ],
+      "legal": true,
+      "issues": [],
+      "escalation_reason": null,
+      "confidence": 0.972
+    },
+    {
+      "id": "post_raid_recovery",
+      "route": "needle",
+      "tools": [
+        "set_expansion_posture"
+      ],
+      "legal": true,
+      "issues": [],
+      "escalation_reason": null,
+      "confidence": 0.919
+    }
+  ]
+}

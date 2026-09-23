@@ -1,0 +1,6 @@
+{
+  "ok": false,
+  "method": "baseline_reload",
+  "attempted": false,
+  "note": "No admin meal restore; reset is checkpoint reload."
+}

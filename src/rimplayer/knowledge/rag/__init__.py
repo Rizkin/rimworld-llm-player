@@ -1,0 +1,125 @@
+"""Hybrid RAG package: typed contracts + fusion / packing / service (Phase 2)."""
+
+from __future__ import annotations
+
+from rimplayer.knowledge.rag.context import (
+    NEEDLE_RAG_CHARS_MAX,
+    NEEDLE_RAG_CHARS_MIN,
+    RAG_UNTRUSTED_PREFACE,
+    RAG_WRAPPER_CLOSE,
+    RAG_WRAPPER_OPEN,
+    RagContextPacker,
+    RagPackedContext,
+)
+from rimplayer.knowledge.rag.embeddings import (
+    PINNED_EMBEDDING_DIMENSION,
+    PINNED_EMBEDDING_MODEL_ID,
+    PINNED_EMBEDDING_MODEL_REVISION,
+    PINNED_EMBEDDING_ONNX_SHA256,
+    EmbeddingModelSpec,
+    EmbeddingProviderError,
+    FakeEmbeddingProvider,
+    OnnxEmbeddingProvider,
+    default_embedding_cache_dir,
+    probe_onnx_runtime,
+)
+from rimplayer.knowledge.rag.fallback import (
+    VectorLaneOutcome,
+    empty_vector_outcome,
+    lexical_fallback_required,
+    run_vector_lane,
+)
+from rimplayer.knowledge.rag.hybrid import (
+    RAG_DEADLINE_EXCEEDED,
+    HybridFusionConfig,
+    HybridRetrieveOptions,
+    HybridRetriever,
+    compare_fusion_methods_on_fakes,
+)
+from rimplayer.knowledge.rag.models import (
+    FusionMethod,
+    RagCompileExclusion,
+    RagCompileManifest,
+    RagComponentScores,
+    RagDocument,
+    RagQuery,
+    RagRetrievalDiagnostics,
+    RagRetrievalResult,
+    RagScoredDocument,
+    SemanticRagDecision,
+    VectorIndexStatus,
+)
+from rimplayer.knowledge.rag.modes import effective_rag_mode, layer_rag_mode
+from rimplayer.knowledge.rag.protocols import (
+    EmbeddingProviderProtocol,
+    LexicalRetrieverProtocol,
+    VectorRetrieverProtocol,
+)
+from rimplayer.knowledge.rag.query_builder import RagQueryBuilder
+from rimplayer.knowledge.rag.service import RagService, RagServiceStatus
+from rimplayer.knowledge.rag.vector import (
+    RAG_INDEX_FINGERPRINT_MISMATCH,
+    VectorCompileFingerprints,
+    VectorIndexArtifacts,
+    VectorLoadResult,
+    VectorRetriever,
+    compile_vector_index,
+    cosine_search,
+    load_vector_index,
+)
+
+__all__ = [
+    "NEEDLE_RAG_CHARS_MAX",
+    "NEEDLE_RAG_CHARS_MIN",
+    "PINNED_EMBEDDING_DIMENSION",
+    "PINNED_EMBEDDING_MODEL_ID",
+    "PINNED_EMBEDDING_MODEL_REVISION",
+    "PINNED_EMBEDDING_ONNX_SHA256",
+    "RAG_DEADLINE_EXCEEDED",
+    "RAG_INDEX_FINGERPRINT_MISMATCH",
+    "RAG_UNTRUSTED_PREFACE",
+    "RAG_WRAPPER_CLOSE",
+    "RAG_WRAPPER_OPEN",
+    "EmbeddingModelSpec",
+    "EmbeddingProviderError",
+    "EmbeddingProviderProtocol",
+    "FakeEmbeddingProvider",
+    "FusionMethod",
+    "HybridFusionConfig",
+    "HybridRetrieveOptions",
+    "HybridRetriever",
+    "LexicalRetrieverProtocol",
+    "OnnxEmbeddingProvider",
+    "RagCompileExclusion",
+    "RagCompileManifest",
+    "RagComponentScores",
+    "RagContextPacker",
+    "RagDocument",
+    "RagPackedContext",
+    "RagQuery",
+    "RagQueryBuilder",
+    "RagRetrievalDiagnostics",
+    "RagRetrievalResult",
+    "RagScoredDocument",
+    "RagService",
+    "RagServiceStatus",
+    "SemanticRagDecision",
+    "VectorCompileFingerprints",
+    "VectorIndexArtifacts",
+    "VectorIndexStatus",
+    "VectorLaneOutcome",
+    "VectorLoadResult",
+    "VectorRetriever",
+    "VectorRetrieverProtocol",
+    "compare_fusion_methods_on_fakes",
+    "compile_vector_index",
+    "cosine_search",
+    "default_embedding_cache_dir",
+    "effective_rag_mode",
+    "empty_vector_outcome",
+    "layer_rag_mode",
+    "lexical_fallback_required",
+    "load_vector_index",
+    "probe_onnx_runtime",
+    "run_vector_lane",
+]

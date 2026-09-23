@@ -1,0 +1,276 @@
+{
+  "scenario": "power",
+  "scenario_id": "SCENARIO-08",
+  "verdict": "BLOCKED",
+  "runner_verdict": "PASS",
+  "gate_9b_touched": false,
+  "normal_profile_touched": false,
+  "artifact_dir": "artifacts\\scenarios\\20260923T104651Z\\survival-pack\\power",
+  "contract_capability": "SUFFICIENT_RIMAPI_POWER_DISABLE",
+  "harness_capability": "NEEDS_TRANSPORT_POWER_FIXTURE_AND_DISABLE",
+  "setup_calls": [
+    {
+      "tag": "TEST_SCENARIO_SETUP",
+      "method": "POST",
+      "route": "/api/extensions/rimplayer-test/create-power-fixture",
+      "body": {
+        "map_id": 0
+      },
+      "category": "TRANSPORT_SUCCESS",
+      "http_status": 200,
+      "ok": true,
+      "error_message": null
+    }
+  ],
+  "cleanup_calls": [
+    {
+      "tag": "TEST_SCENARIO_CLEANUP",
+      "method": "POST",
+      "route": "/api/extensions/rimplayer-test/destroy-power-fixture",
+      "body": {
+        "map_id": 0,
+        "source_building_id": 53262,
+        "consumer_building_id": 53263
+      },
+      "category": "TRANSPORT_SUCCESS",
+      "http_status": 200,
+      "ok": true,
+      "error_message": null
+    }
+  ],
+  "controller_response": {},
+  "cleanup": {
+    "ok": false,
+    "method": null,
+    "attempted": false
+  },
+  "baseline": {},
+  "power_setup": {
+    "attempted": true,
+    "created": true,
+    "ok": true,
+    "consumer_powered": true,
+    "source_building_id": 53262,
+    "consumer_building_id": 53263,
+    "http_status": 200,
+    "payload": {
+      "map_id": 0,
+      "source_building_id": 53262,
+      "source_def_name": "VanometricPowerCell",
+      "source_power_on": true,
+      "consumer_building_id": 53263,
+      "consumer_def_name": "StandingLamp",
+      "consumer_powered": true,
+      "consumer_power_on": true,
+      "source_x": 55,
+      "source_z": 80,
+      "consumer_x": 56,
+      "consumer_z": 80,
+      "extension": "rimplayer-test",
+      "capability": "create-power-fixture"
+    },
+    "pre_fixture_save": "rimplayer_survival_pack_baseline"
+  },
+  "effect_verification": {},
+  "reset": {
+    "ok": true,
+    "baseline": "rimplayer_survival_pack_baseline",
+    "reload_tick": 265959,
+    "hostile_after": 0,
+    "hostile_presence_after": false,
+    "combat_phase_after": "NO_THREAT",
+    "population_after": 2,
+    "drafted_after": [],
+    "paused_after": false,
+    "windows_after": [
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      },
+      {
+        "window_type": "EditWindow_Log",
+        "force_pause": false
+      },
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      },
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      }
+    ],
+    "blocking_dialog": false,
+    "baseline_tick": 266636,
+    "baseline_colonist_ids": [
+      65,
+      39615
+    ]
+  },
+  "failures": [
+    {
+      "category": "POWER_NO_SOURCE_ON_MAP",
+      "message": "Fixture created but no flickable source visible to observer"
+    }
+  ],
+  "ctrl001": [],
+  "catalogue": [
+    {
+      "id": "POWER_NO_SOURCE_ON_MAP",
+      "severity": "P1",
+      "count": 1
+    }
+  ],
+  "wall_time_s": 22.237,
+  "savedata": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+  "bot_disposable": true,
+  "run_id": "b565c2a6-1b49-48fa-ac08-d6c2b7e823a9",
+  "timeline_id": "542e1fc7-5bea-4594-9a9d-ffa268f0a243",
+  "prepare": {
+    "ok": true,
+    "suite": "run_prepare",
+    "mode": "attached",
+    "tile_id": null,
+    "population": 2,
+    "game_tick": 266296
+  },
+  "pre_baseline": {
+    "game_tick": 266636,
+    "population": 2,
+    "hostile_presence": false,
+    "hostile_count": 0,
+    "combat_phase": "NO_THREAT",
+    "under_attack": false,
+    "colonist_ids": [
+      65,
+      39615
+    ],
+    "drafted_ids": [],
+    "alerts": [
+      {
+        "label": "Colonist needs rescue",
+        "explanation": "These colonists are incapacitated on the ground:\n  - Elsbeth\r\n\nSend another colonist to rescue them and carry them back to bed.\n\n(To rescue, select another colonist, then right click on the victim and select Rescue.)",
+        "priority": "Critical",
+        "targets": [
+          65
+        ],
+        "cells": []
+      },
+      {
+        "label": "Low food",
+        "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 2\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "1 colonists idle",
+        "explanation": "These colonists are wandering idly:\n  - Eduard\n\nYou should probably find them something productive to do.",
+        "priority": "Medium",
+        "targets": [
+          39615
+        ],
+        "cells": []
+      },
+      {
+        "label": "Low medicine",
+        "explanation": "You have no medicine left in storage.\n\nBuy more medicine from traders.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Need colonist beds",
+        "explanation": "You have more colonists than you have colonist beds. Someone will lack a place to sleep.\n\nEither make more beds, or change a prisoner bed to a colonist bed.\n\nIf you have no resources, sleeping spots are free and can be placed instantly.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Pen needed",
+        "explanation": "Some of your tame animals are roamers. If not kept in a pen or roped to a caravan hitching spot, they will wander away.\r\n\r\nCreate an animal pen by building a pen marker inside a fenced, barricaded, or walled area. Select the pen marker to see which animals it accepts and how many its pen can support.\n\nYour animal handlers will bring animals to their assigned pen automatically.\n\nA pen needs a door or gate to admit animals.",
+        "priority": "Medium",
+        "targets": [
+          37538,
+          37539,
+          37540,
+          37541,
+          37542,
+          37543,
+          37544,
+          37545
+        ],
+        "cells": []
+      },
+      {
+        "label": "Colonist left unburied",
+        "explanation": "A colonist is left unburied.\n\nThis may negatively affect your colonists' mood.",
+        "priority": "High",
+        "targets": [
+          38419,
+          39066
+        ],
+        "cells": []
+      },
+      {
+        "label": "Need meal source",
+        "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+        "priority": "Medium",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Medical treatment needed",
+        "explanation": "These people need medical treatment. Without it, they may die of their wounds, or their wounds may become permanent.\n  - Eduard\n\nTreat them by sending them to a medical bed.\n\n(First, assign a medical bed by selecting it and toggling it into a medical bed. Then, select the wounded person and right-click on the medical bed to make them a patient.)",
+        "priority": "High",
+        "targets": [
+          39615
+        ],
+        "cells": []
+      },
+      {
+        "label": "Need recreation variety",
+        "explanation": "There are only 2 different recreation types available in Stasston, but at the current expectations level (very low), colonists need 3 different kinds of recreation to remain satisfied. Provide recreation variety supplying a new, different kind of recreation.\n\nAvailable recreation types:\n  - Solitary relaxation\r\n  - Social interaction\n\nMissing recreation types:\n  - Dexterity play\n  - Cerebral play\n  - Television watching\n  - Telescope study\n  - Music\n  - Chemical consumption\n  - Food consumption\n  - Reading\n\nNote: You can check the recreation type of any item in its stats page, accessible with the 'i' button.",
+        "priority": "Medium",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Need defenses",
+        "explanation": "You've been here some time and have probably been seen. Pirate raids will start soon.\n\nYou should prepare defenses, like sandbags or traps.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      }
+    ],
+    "paused": false,
+    "map_id": 0
+  },
+  "reason": "POWER_NO_SOURCE_ON_MAP",
+  "suite_continue": true,
+  "phase_timeline": [
+    {
+      "from": "STARTING",
+      "to": "STARTING",
+      "game_tick": 0,
+      "wall_s": 0.0,
+      "note": "prepare_colony"
+    },
+    {
+      "from": "STARTING",
+      "to": "BASELINE",
+      "game_tick": 266636,
+      "wall_s": 7.558,
+      "note": ""
+    },
+    {
+      "from": "BASELINE",
+      "to": "COMPLETE",
+      "game_tick": 265959,
+      "wall_s": 14.433,
+      "note": ""
+    }
+  ],
+  "no_progress_events": 0,
+  "pause_events": []
+}

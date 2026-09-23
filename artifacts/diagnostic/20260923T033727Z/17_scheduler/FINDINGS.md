@@ -1,0 +1,1 @@
+# Scheduler requalify\n\nstatus: OFFLINE_PASS\n\n- exact boundary: current_tick >= next_due_tick → due; advance once\n- multi-interval jump: missed_boundary_count=3, one catch-up (not N calls)\n- NeedleScheduler.mark_started once after jump → scheduled_calls=1\n

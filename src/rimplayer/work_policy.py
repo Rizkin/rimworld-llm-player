@@ -1,0 +1,191 @@
+from __future__ import annotations
+
+from typing import Any
+
+# Live Core WorkTypeDefs. BedRest is not a WorkTypeDef (live refusal).
+SAFE_FLOOR = {
+    "Firefighter": 1,
+    "Patient": 1,
+    "PatientBedRest": 1,
+}
+
+DAY0_PRIORITIES = {
+    "Firefighter": 1,
+    "Patient": 1,
+    "PatientBedRest": 1,
+    "Doctor": 1,
+    "Hauling": 2,
+    "Growing": 2,
+    "Cooking": 2,
+    "Construction": 3,
+    "Mining": 4,
+    "Research": 4,
+}
+
+
+def apply_safety_floor(priorities: dict[str, int]) -> dict[str, int]:
+    merged = dict(priorities)
+    for key, value in SAFE_FLOOR.items():
+        current = int(merged.get(key, 4))
+        if current == 0 or current > value:
+            merged[key] = value
+    return merged
+
+
+def work_type_def_names(defs: object) -> set[str] | None:
+    """Return live WorkTypeDef names from GET /api/v1/def/all, or None if unknown."""
+    payload = defs
+    if isinstance(defs, dict):
+        payload = defs.get("work_type_defs") or defs.get("workTypes") or defs
+    if not isinstance(payload, list) or not payload:
+        return None
+    names: set[str] = set()
+    for item in payload:
+        if isinstance(item, str) and item.strip():
+            names.add(item.strip())
+            continue
+        if not isinstance(item, dict):
+            continue
+        name = item.get("def_name") or item.get("defName") or item.get("name")
+        if name:
+            names.add(str(name).strip())
+    return names or None
+
+
+def _pawn_payload(pawn: dict[str, Any]) -> dict[str, Any]:
+    nested = pawn.get("pawn") or pawn.get("colonist")
+    if isinstance(nested, dict):
+        info = pawn.get("detailes") or pawn.get("details") or pawn
+        if isinstance(info, dict):
+            merged = dict(nested)
+            merged.update({k: v for k, v in info.items() if k not in {"pawn", "colonist"}})
+            return merged
+        return nested
+    return pawn
+
+
+def pawn_work_rows(pawn: dict[str, Any]) -> list[dict[str, Any]]:
+    info = _pawn_payload(pawn)
+    work_info = info.get("work_info") if isinstance(info.get("work_info"), dict) else info
+    rows = work_info.get("work_priorities") if isinstance(work_info, dict) else None
+    if isinstance(rows, list):
+        return [row for row in rows if isinstance(row, dict)]
+    return []
+
+
+# WorkTypeDef → incapability / WorkTag aliases (case-insensitive).
+# Covers CTRL-001 Hunting/Hauling plus Firefighter/Cooking food+fire reflexes.
+_WORK_INCAP_ALIASES: dict[str, frozenset[str]] = {
+    "firefighter": frozenset({"firefighter", "firefighting"}),
+    "hauling": frozenset({"hauling", "manualdumb", "dumb labor", "dumb_labor"}),
+    "hunting": frozenset({"hunting", "violence", "violent"}),
+    "cooking": frozenset({"cooking"}),
+    "growing": frozenset({"growing", "plantwork", "plants"}),
+    "construction": frozenset({"construction", "manualskilled", "skilled labor"}),
+    "doctor": frozenset({"doctor", "caring"}),
+}
+
+
+def pawn_disabled_work_types(pawn: dict[str, Any]) -> set[str]:
+    info = _pawn_payload(pawn)
+    raw = info.get("disabled_work_types") or info.get("disabledWorkTypes") or []
+    names: set[str] = set()
+    if isinstance(raw, list):
+        for item in raw:
+            if isinstance(item, str) and item.strip():
+                names.add(item.strip())
+            elif isinstance(item, dict):
+                name = item.get("def_name") or item.get("work_type") or item.get("name")
+                if name:
+                    names.add(str(name).strip())
+    return names
+
+
+def pawn_incapability_tokens(pawn: dict[str, Any]) -> set[str]:
+    info = _pawn_payload(pawn)
+    raw = (
+        info.get("incapabilities")
+        or info.get("incapable_of")
+        or info.get("disabled_work")
+        or []
+    )
+    tokens: set[str] = set()
+    if isinstance(raw, list):
+        for item in raw:
+            if isinstance(item, str) and item.strip():
+                tokens.add(item.strip().lower())
+            elif isinstance(item, dict):
+                name = item.get("def_name") or item.get("name") or item.get("label")
+                if name:
+                    tokens.add(str(name).strip().lower())
+    return tokens
+
+
+def work_type_blocked(pawn: dict[str, Any], work: str) -> bool:
+    """True when set_work_priority for this WorkTypeDef must not be emitted."""
+    work_key = work.strip().lower()
+    if not work_key:
+        return True
+    disabled = {name.lower() for name in pawn_disabled_work_types(pawn)}
+    if work_key in disabled:
+        return True
+    for row in pawn_work_rows(pawn):
+        name = str(row.get("work_type") or row.get("work") or row.get("def_name") or "")
+        if name.lower() == work_key and row.get("is_totally_disabled"):
+            return True
+    incap = pawn_incapability_tokens(pawn)
+    if work_key in incap:
+        return True
+    aliases = _WORK_INCAP_ALIASES.get(work_key, frozenset())
+    if incap & aliases:
+        return True
+    return False
+
+
+def pawn_enabled_work_types(
+    pawn: dict[str, Any],
+    live_names: set[str] | None = None,
+) -> list[str]:
+    """Live WorkTypeDef names this pawn can receive a priority for."""
+    disabled = {name.lower() for name in pawn_disabled_work_types(pawn)}
+    enabled: list[str] = []
+    seen: set[str] = set()
+    rows = pawn_work_rows(pawn)
+    if rows:
+        for row in rows:
+            if row.get("is_totally_disabled"):
+                continue
+            name = row.get("work_type") or row.get("work") or row.get("def_name")
+            if not name:
+                continue
+            text = str(name).strip()
+            key = text.lower()
+            if not text or key in seen or key in disabled:
+                continue
+            if live_names is not None and text not in live_names:
+                continue
+            seen.add(key)
+            enabled.append(text)
+        return enabled
+    if live_names:
+        return [name for name in live_names if name.lower() not in disabled]
+    return []
+
+
+def day0_work_priorities(
+    pawn: dict[str, Any],
+    live_names: set[str] | None = None,
+) -> dict[str, int]:
+    capable = {name.lower(): name for name in pawn_enabled_work_types(pawn, live_names)}
+    if not capable:
+        return {}
+    chosen: dict[str, int] = {}
+    for work, priority in DAY0_PRIORITIES.items():
+        actual = capable.get(work.lower())
+        if actual is None:
+            continue
+        chosen[actual] = priority
+    if not chosen:
+        return {}
+    floored = apply_safety_floor(chosen)
+    return {name: value for name, value in floored.items() if name.lower() in capable}

@@ -1,0 +1,13 @@
+{
+  "active_would_contain_rag": true,
+  "conclusion": "SHADOW keeps prompts byte-stable without RAG injection. ACTIVE would inject reference text, but no offline harness measured improved objective/candidate/hold decisions. Retrieval alone does not justify ACTIVE.",
+  "decision_quality_improved": "unknown",
+  "harness_available": true,
+  "packed_chars": 1890,
+  "planner_output_changed_vs_shadow": "false",
+  "prompt_differs_shadow_vs_active_injection": true,
+  "recommend_active": false,
+  "retrieved_count": 6,
+  "shadow_contains_rag": false,
+  "shadow_identical_to_baseline": true
+}

@@ -1,0 +1,18 @@
+{
+  "ok": false,
+  "result_level": "FAIL",
+  "savedata": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+  "ai_mode": "hybrid",
+  "god_mode": false,
+  "devquick": false,
+  "checks": {
+    "dashboard_never_calls_rimapi": true,
+    "openapi_config_only": true,
+    "routes_ok": true
+  },
+  "failure_reasons": [
+    "TimeoutError: live_snapshot timed out after 180s last={\"generated_at\": \"2026-09-22T21:02:54.240205Z\", \"run\": {\"run_id\": \"fa5c0b2e-681f-4b6c-a5cb-ef6eb1dc6933\", \"timeline_id\": \"5801ac9a-12d4-42c5-b28d-3ca8d2d069f1\", \"ai_mode\": \"hybrid\", \"storyteller\": null, \"difficulty\": null, \"world_seed\": null, \"starting_tile\": null, \"environment_classes\": [], \"started_at\": \"2026-09-22T20:59:52.844885+00:00\", \"game_day\": null, \"game_tick\": null, \"outcome\": null, \"ba"
+  ],
+  "failure_class": "TimeoutError",
+  "reason": "live_snapshot timed out after 180s last={\"generated_at\": \"2026-09-22T21:02:54.240205Z\", \"run\": {\"run_id\": \"fa5c0b2e-681f-4b6c-a5cb-ef6eb1dc6933\", \"timeline_id\": \"5801ac9a-12d4-42c5-b28d-3ca8d2d069f1\", \"ai_mode\": \"hybrid\", \"storyteller\": null, \"difficulty\": null, \"world_seed\": null, \"starting_tile\": null, \"environment_classes\": [], \"started_at\": \"2026-09-22T20:59:52.844885+00:00\", \"game_day\": null, \"game_tick\": null, \"outcome\": null, \"ba"
+}

@@ -1,0 +1,111 @@
+{
+  "$id": "https://rimplayer.local/kb/schemas/playbook.schema.json",
+  "title": "Playbook",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "id",
+    "name",
+    "versions",
+    "confidence",
+    "source_ids"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^PLAYBOOK-[A-Z0-9_]+-\\d{4}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trigger_conditions": {
+      "type": "array"
+    },
+    "severity_levels": {
+      "type": "array"
+    },
+    "immediate_objectives": {
+      "type": "array"
+    },
+    "priority_order": {
+      "type": "array"
+    },
+    "valid_responses": {
+      "type": "array"
+    },
+    "conditional_branches": {
+      "type": "array"
+    },
+    "do_not_do": {
+      "type": "array"
+    },
+    "failure_signals": {
+      "type": "array"
+    },
+    "exit_conditions": {
+      "type": "array"
+    },
+    "followup_actions": {
+      "type": "array"
+    },
+    "grand_implications": {
+      "type": "array"
+    },
+    "commander_implications": {
+      "type": "array"
+    },
+    "needle_implications": {
+      "type": "array"
+    },
+    "reflex_implications": {
+      "type": "array"
+    },
+    "layer": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "GRAND",
+          "COMMANDER",
+          "NEEDLE",
+          "REFLEX"
+        ]
+      }
+    },
+    "ai_importance": {
+      "type": "string",
+      "enum": [
+        "CRITICAL",
+        "HIGH",
+        "MEDIUM",
+        "LOW"
+      ]
+    },
+    "versions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dlc_required": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^SRC-\\d{6}$"
+      }
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

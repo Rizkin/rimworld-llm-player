@@ -1,0 +1,26 @@
+{
+  "attempted": true,
+  "created": true,
+  "enabled": true,
+  "response": {
+    "map_id": 0,
+    "bed_building_id": 37711,
+    "bed_def_name": "Bed",
+    "safe_x": 119,
+    "safe_z": 122,
+    "reachable": true,
+    "enclosed": true,
+    "roofed": true,
+    "open_roof_count": 0,
+    "cells_count": 9,
+    "room_temperature_c": 17.1494617,
+    "extension": "rimplayer-test",
+    "capability": "create-temperature-shelter-fixture"
+  },
+  "bed_building_id": 37711,
+  "safe_x": 119,
+  "safe_z": 122,
+  "reachable": true,
+  "room_temperature_c": 17.1494617,
+  "def_name": "Bed"
+}

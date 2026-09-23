@@ -1,0 +1,46 @@
+{
+  "ok": false,
+  "result_level": "NOT_TESTABLE",
+  "god_mode": false,
+  "incident_spawned": false,
+  "devquick": false,
+  "evidence": {
+    "wave1_draft": false,
+    "stand_down": false,
+    "wave2_redraft": false,
+    "wave_ids": [],
+    "draft_keys_wave1": [],
+    "draft_keys_wave2": [],
+    "keys_disjoint": false,
+    "ownership_released": false,
+    "permanently_drafted": false,
+    "passive_insectoid_engaged": false,
+    "stand_down_reason": "",
+    "ownership_during_draft": false
+  },
+  "events": [],
+  "prepare": {
+    "ok": true,
+    "suite": "run_prepare",
+    "mode": "attached",
+    "tile_id": null,
+    "population": 1,
+    "game_tick": 243802
+  },
+  "loaded_save": "attached",
+  "reason": "no_natural_threat_wave1_within_bound",
+  "failure_class": "NOT_TESTABLE",
+  "hostiles_seen": true,
+  "insectoids_seen": 0,
+  "saw_insectoids_only": false,
+  "final_phase": "ENGAGE",
+  "final_wave": 2,
+  "stand_downs": 1,
+  "ownership": {
+    "39162": "medical"
+  },
+  "population": 1,
+  "save_name": "rimplayer_qualify_combat",
+  "phase_after_stand_down": null,
+  "still_drafted_pawn_ids": []
+}

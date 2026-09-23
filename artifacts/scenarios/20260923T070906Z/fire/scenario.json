@@ -1,0 +1,1303 @@
+{
+  "scenario": "fire",
+  "scenario_id": "SCENARIO-04",
+  "verdict": "PASS",
+  "runner_verdict": "PASS",
+  "gate_9b_touched": false,
+  "normal_profile_touched": false,
+  "artifact_dir": "artifacts\\scenarios\\20260923T070906Z\\fire",
+  "contract_capability": "INSUFFICIENT_RIMAPI_IGNITE",
+  "harness_capability": "SUFFICIENT_FIRE_EXTENSION",
+  "setup_calls": [
+    {
+      "tag": "TEST_SCENARIO_SETUP",
+      "method": "POST",
+      "route": "/api/extensions/rimplayer-test/fire",
+      "body": {
+        "map_id": 0,
+        "x": 121,
+        "z": 165,
+        "size": 0.8
+      },
+      "category": "TRANSPORT_SUCCESS",
+      "http_status": 200,
+      "ok": true,
+      "error_message": null
+    }
+  ],
+  "cleanup_calls": [
+    {
+      "tag": "TEST_SCENARIO_CLEANUP",
+      "method": "POST",
+      "route": "/api/extensions/rimplayer-test/extinguish-fire",
+      "body": {
+        "map_id": 0,
+        "x": 121,
+        "z": 165
+      },
+      "category": "TRANSPORT_SUCCESS",
+      "http_status": 200,
+      "ok": true,
+      "error_message": null
+    }
+  ],
+  "controller_response": {
+    "fire_detected": true,
+    "fire_production_response": true,
+    "firefighter_priority_accepted": true,
+    "fire_action_count": 3,
+    "action_intents": [
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 22078
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 22202
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 22303
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 22400
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 22497
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 22595
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 22694
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 22739
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 22843
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 22940
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 23036
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 23132
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 23229
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 23327
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 23422
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 23564
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 23640
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 23689
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 23737
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 23786
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 23837
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 23886
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 23934
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 23983
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 24032
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 24081
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 24129
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 24228
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 24310
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 24358
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 24406
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 24457
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 24506
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 24554
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 24602
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 24652
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 24703
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 24757
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 24807
+      }
+    ],
+    "executor_results": [
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "REJECTED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      }
+    ],
+    "executor_routes": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "harness_fought": false,
+    "forbidden_route_via_executor": false,
+    "detect_ticks": 1544,
+    "response_ticks": 2204,
+    "effect_ticks": 2883,
+    "fire_before": {
+      "fire_count": 2,
+      "fire_size_sum": 0.689,
+      "fire_alert": false
+    },
+    "fire_after": {
+      "fire_count": 0,
+      "fire_size_sum": 0.0,
+      "fire_alert": false
+    },
+    "capable_pawn": {
+      "id": 797,
+      "priority": 3,
+      "drafted": false,
+      "position": {
+        "x": 111,
+        "z": 156
+      },
+      "job": null
+    },
+    "fire_cell": {
+      "x": 121,
+      "z": 165
+    }
+  },
+  "cleanup": {
+    "attempted": true,
+    "ok": true,
+    "method": "extinguish-this-fire",
+    "controller_success": false,
+    "http_status": 200,
+    "data": {
+      "map_id": 0,
+      "x": 121,
+      "z": 165,
+      "destroyed_count": 0,
+      "fires_remaining_at_cell": 0,
+      "extension": "rimplayer-test",
+      "capability": "extinguish-fire"
+    }
+  },
+  "baseline": {
+    "save_name": "rimplayer_scenario_fire_baseline",
+    "game_tick": 19421,
+    "colonist_ids": [
+      797,
+      800,
+      803
+    ],
+    "drafted_ids": [],
+    "alerts": [
+      {
+        "label": "Need colonist beds",
+        "explanation": "You have more colonists than you have colonist beds. Someone will lack a place to sleep.\n\nEither make more beds, or change a prisoner bed to a colonist bed.\n\nIf you have no resources, sleeping spots are free and can be placed instantly.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Hunter lacks suitable weapon",
+        "explanation": "A colonist is assigned to work as a hunter but does not have a ranged weapon appropriate for hunting.\n\nThey will not hunt until they are carrying an appropriate weapon.\n\nThe following colonists are assigned as hunters and need suitable ranged weapons:\n  - Evan",
+        "priority": "High",
+        "targets": [
+          800
+        ],
+        "cells": []
+      },
+      {
+        "label": "Need recreation variety",
+        "explanation": "There are only 2 different recreation types available in Colony, but at the current expectations level (very low), colonists need 3 different kinds of recreation to remain satisfied. Provide recreation variety supplying a new, different kind of recreation.\n\nAvailable recreation types:\n  - Solitary relaxation\r\n  - Social interaction\n\nMissing recreation types:\n  - Dexterity play\n  - Cerebral play\n  - Television watching\n  - Telescope study\n  - Music\n  - Chemical consumption\n  - Food consumption\n  - Reading\n\nNote: You can check the recreation type of any item in its stats page, accessible with the 'i' button.",
+        "priority": "Medium",
+        "targets": [],
+        "cells": []
+      }
+    ],
+    "population": 3,
+    "map_id": 0,
+    "fire": {
+      "fire_count": 0,
+      "fire_size_sum": 0.0,
+      "fire_cells": [],
+      "fire_alert": false,
+      "fire_alerts": [],
+      "fire_emergency": false,
+      "game_tick": 19421,
+      "job_exposure": "unknown"
+    },
+    "firefighter_capable": [
+      {
+        "id": 797,
+        "priority": 3,
+        "drafted": false,
+        "position": {
+          "x": 111,
+          "z": 156
+        },
+        "job": null
+      },
+      {
+        "id": 800,
+        "priority": 3,
+        "drafted": false,
+        "position": {
+          "x": 135,
+          "z": 162
+        },
+        "job": null
+      },
+      {
+        "id": 803,
+        "priority": 3,
+        "drafted": false,
+        "position": {
+          "x": 139,
+          "z": 156
+        },
+        "job": null
+      }
+    ],
+    "combat_phase": "NO_THREAT",
+    "program_state": "Playing",
+    "heartbeat_healthy": true
+  },
+  "fire_setup": {
+    "ok": true,
+    "http_status": 200,
+    "body": {
+      "map_id": 0,
+      "x": 121,
+      "z": 165,
+      "size": 0.8
+    },
+    "response": {
+      "map_id": 0,
+      "x": 121,
+      "z": 165,
+      "size": 0.8,
+      "fires_at_cell_before": 0,
+      "fires_at_cell_after": 1,
+      "started": true,
+      "home_marked": 25,
+      "extension": "rimplayer-test",
+      "capability": "fire"
+    },
+    "safe_cell": {
+      "ok": true,
+      "x": 121,
+      "z": 165,
+      "reasons": [
+        "near_colonists_r2",
+        "terrain:SoilRich",
+        "not_on_pawn",
+        "not_critical_stockpile",
+        "not_adjacent_chemfuel_explosives"
+      ],
+      "center": {
+        "x": 123,
+        "z": 165
+      },
+      "candidates_considered": 15,
+      "candidates": [
+        {
+          "x": 121,
+          "z": 165,
+          "reasons": [
+            "near_colonists_r2",
+            "terrain:SoilRich",
+            "not_on_pawn",
+            "not_critical_stockpile",
+            "not_adjacent_chemfuel_explosives"
+          ]
+        },
+        {
+          "x": 123,
+          "z": 163,
+          "reasons": [
+            "near_colonists_r2",
+            "terrain:SoilRich",
+            "not_on_pawn",
+            "not_critical_stockpile",
+            "not_adjacent_chemfuel_explosives"
+          ]
+        },
+        {
+          "x": 123,
+          "z": 167,
+          "reasons": [
+            "near_colonists_r2",
+            "terrain:SoilRich",
+            "not_on_pawn",
+            "not_critical_stockpile",
+            "not_adjacent_chemfuel_explosives"
+          ]
+        },
+        {
+          "x": 125,
+          "z": 165,
+          "reasons": [
+            "near_colonists_r2",
+            "terrain:SoilRich",
+            "not_on_pawn",
+            "not_critical_stockpile",
+            "not_adjacent_chemfuel_explosives"
+          ]
+        },
+        {
+          "x": 121,
+          "z": 164,
+          "reasons": [
+            "near_colonists_r2",
+            "terrain:SoilRich",
+            "not_on_pawn",
+            "not_critical_stockpile",
+            "not_adjacent_chemfuel_explosives"
+          ]
+        },
+        {
+          "x": 121,
+          "z": 166,
+          "reasons": [
+            "near_colonists_r2",
+            "terrain:SoilRich",
+            "not_on_pawn",
+            "not_critical_stockpile",
+            "not_adjacent_chemfuel_explosives"
+          ]
+        },
+        {
+          "x": 122,
+          "z": 163,
+          "reasons": [
+            "near_colonists_r2",
+            "terrain:SoilRich",
+            "not_on_pawn",
+            "not_critical_stockpile",
+            "not_adjacent_chemfuel_explosives"
+          ]
+        },
+        {
+          "x": 122,
+          "z": 167,
+          "reasons": [
+            "near_colonists_r2",
+            "terrain:SoilRich",
+            "not_on_pawn",
+            "not_critical_stockpile",
+            "not_adjacent_chemfuel_explosives"
+          ]
+        },
+        {
+          "x": 124,
+          "z": 163,
+          "reasons": [
+            "near_colonists_r2",
+            "terrain:SoilRich",
+            "not_on_pawn",
+            "not_critical_stockpile",
+            "not_adjacent_chemfuel_explosives"
+          ]
+        },
+        {
+          "x": 124,
+          "z": 167,
+          "reasons": [
+            "near_colonists_r2",
+            "terrain:Mud",
+            "not_on_pawn",
+            "not_critical_stockpile",
+            "not_adjacent_chemfuel_explosives"
+          ]
+        },
+        {
+          "x": 125,
+          "z": 166,
+          "reasons": [
+            "near_colonists_r2",
+            "terrain:SoilRich",
+            "not_on_pawn",
+            "not_critical_stockpile",
+            "not_adjacent_chemfuel_explosives"
+          ]
+        },
+        {
+          "x": 121,
+          "z": 163,
+          "reasons": [
+            "near_colonists_r2",
+            "terrain:SoilRich",
+            "not_on_pawn",
+            "not_critical_stockpile",
+            "not_adjacent_chemfuel_explosives"
+          ]
+        },
+        {
+          "x": 121,
+          "z": 167,
+          "reasons": [
+            "near_colonists_r2",
+            "terrain:SoilRich",
+            "not_on_pawn",
+            "not_critical_stockpile",
+            "not_adjacent_chemfuel_explosives"
+          ]
+        },
+        {
+          "x": 125,
+          "z": 163,
+          "reasons": [
+            "near_colonists_r2",
+            "terrain:Gravel",
+            "not_on_pawn",
+            "not_critical_stockpile",
+            "not_adjacent_chemfuel_explosives"
+          ]
+        },
+        {
+          "x": 125,
+          "z": 167,
+          "reasons": [
+            "near_colonists_r2",
+            "terrain:SoilRich",
+            "not_on_pawn",
+            "not_critical_stockpile",
+            "not_adjacent_chemfuel_explosives"
+          ]
+        }
+      ],
+      "chosen_from_candidates": true
+    },
+    "ignite_errors": [],
+    "log_tag": "TEST_SCENARIO_SETUP",
+    "harness_fought": false
+  },
+  "effect_verification": {
+    "ok": true,
+    "before": {
+      "fire_count": 0,
+      "fire_size_sum": 0.0,
+      "fire_cells": [],
+      "fire_alert": false,
+      "fire_alerts": [],
+      "fire_emergency": false,
+      "game_tick": 24177,
+      "job_exposure": "unknown"
+    },
+    "after": {
+      "fire_count": 0,
+      "fire_size_sum": 0.0,
+      "fire_cells": [],
+      "fire_alert": false,
+      "fire_alerts": [],
+      "fire_emergency": false,
+      "game_tick": 24856,
+      "job_exposure": "unknown"
+    },
+    "effect": {
+      "ok": true,
+      "reasons": [
+        "capable_pawn_moved_to_fire"
+      ],
+      "NOT_EXPOSED": [
+        "current_job"
+      ],
+      "job_labels_seen": []
+    },
+    "accepted_priority_alone_not_pass": true
+  },
+  "reset": {
+    "ok": true,
+    "baseline": "rimplayer_scenario_fire_baseline",
+    "reload_tick": 21494,
+    "hostile_after": 0,
+    "hostile_presence_after": false,
+    "combat_phase_after": "NO_THREAT",
+    "population_after": 3,
+    "drafted_after": [],
+    "paused_after": false,
+    "windows_after": [
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      },
+      {
+        "window_type": "EditWindow_Log",
+        "force_pause": false
+      },
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      }
+    ],
+    "blocking_dialog": false,
+    "baseline_tick": 19421,
+    "baseline_colonist_ids": [
+      797,
+      800,
+      803
+    ],
+    "fire_after_reload": {
+      "fire_count": 0,
+      "fire_size_sum": 0.0,
+      "fire_cells": [],
+      "fire_alert": false,
+      "fire_alerts": [],
+      "fire_emergency": false,
+      "game_tick": 21494,
+      "job_exposure": "unknown"
+    }
+  },
+  "failures": [],
+  "ctrl001": [
+    {
+      "pawn_id": 0,
+      "work_type": "Hunting",
+      "count": 3,
+      "first_tick": 22739,
+      "last_tick": 24457,
+      "result": "REJECTED"
+    }
+  ],
+  "harness_fought": false,
+  "catalogue": {
+    "SCN-001": "no-progress watchdog (30s)",
+    "FIRE-CTRL-001": "incapable Firefighter chosen (catalogue only)",
+    "FIRE-CTRL-002": "disabled Firefighter priority repeated (catalogue only)",
+    "FIRE-CTRL-003": "priority change with no pawn response (catalogue only)",
+    "FIRE-CTRL-004": "drafted pawn not released during fire (catalogue only)",
+    "FIRE-CTRL-005": "observer fire gone while game may still show fire (catalogue only)",
+    "CTRL-001": "disabled Hauling/Hunting proposals (catalogue only)",
+    "UX-001": "banner ASCII (SCENARIO-04)"
+  },
+  "wall_time_s": 75.874,
+  "fire_docs": {
+    "rimapi_has_documented_ignite": false,
+    "chosen_path": "rimplayer-test/fire extension",
+    "fire_route": "/api/extensions/rimplayer-test/fire",
+    "extinguish_route": "/api/extensions/rimplayer-test/extinguish-fire"
+  },
+  "savedata": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+  "bot_disposable": true,
+  "run_id": "937da0c4-0dcc-4ea7-af1e-e92cbe60f0fe",
+  "timeline_id": "4edef642-8363-4c03-831c-1171c1d59bfd",
+  "prepare": {
+    "ok": true,
+    "suite": "run_prepare",
+    "mode": "attached",
+    "tile_id": null,
+    "population": 3,
+    "game_tick": 19133
+  },
+  "pre_baseline": {
+    "game_tick": 19421,
+    "population": 3,
+    "hostile_presence": false,
+    "hostile_count": 0,
+    "combat_phase": "NO_THREAT",
+    "under_attack": false,
+    "colonist_ids": [
+      797,
+      800,
+      803
+    ],
+    "drafted_ids": [],
+    "alerts": [
+      {
+        "label": "Need colonist beds",
+        "explanation": "You have more colonists than you have colonist beds. Someone will lack a place to sleep.\n\nEither make more beds, or change a prisoner bed to a colonist bed.\n\nIf you have no resources, sleeping spots are free and can be placed instantly.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Hunter lacks suitable weapon",
+        "explanation": "A colonist is assigned to work as a hunter but does not have a ranged weapon appropriate for hunting.\n\nThey will not hunt until they are carrying an appropriate weapon.\n\nThe following colonists are assigned as hunters and need suitable ranged weapons:\n  - Evan",
+        "priority": "High",
+        "targets": [
+          800
+        ],
+        "cells": []
+      },
+      {
+        "label": "Need recreation variety",
+        "explanation": "There are only 2 different recreation types available in Colony, but at the current expectations level (very low), colonists need 3 different kinds of recreation to remain satisfied. Provide recreation variety supplying a new, different kind of recreation.\n\nAvailable recreation types:\n  - Solitary relaxation\r\n  - Social interaction\n\nMissing recreation types:\n  - Dexterity play\n  - Cerebral play\n  - Television watching\n  - Telescope study\n  - Music\n  - Chemical consumption\n  - Food consumption\n  - Reading\n\nNote: You can check the recreation type of any item in its stats page, accessible with the 'i' button.",
+        "priority": "Medium",
+        "targets": [],
+        "cells": []
+      }
+    ],
+    "paused": false,
+    "map_id": 0
+  },
+  "fire_capability": {
+    "ok": true,
+    "http_status": 200,
+    "route": "/api/extensions/rimplayer-test/health",
+    "error_message": null,
+    "body": {
+      "extension": "rimplayer-test",
+      "status": "ok",
+      "capability": "clear-raid,injure,fire,extinguish-fire,list-fires",
+      "capabilities": [
+        "clear-raid",
+        "injure",
+        "fire",
+        "extinguish-fire",
+        "list-fires"
+      ]
+    },
+    "has_fire": true,
+    "has_extinguish": true
+  },
+  "safe_cell": {
+    "ok": true,
+    "x": 121,
+    "z": 165,
+    "reasons": [
+      "near_colonists_r2",
+      "terrain:SoilRich",
+      "not_on_pawn",
+      "not_critical_stockpile",
+      "not_adjacent_chemfuel_explosives"
+    ],
+    "center": {
+      "x": 123,
+      "z": 165
+    },
+    "candidates_considered": 15,
+    "candidates": [
+      {
+        "x": 121,
+        "z": 165,
+        "reasons": [
+          "near_colonists_r2",
+          "terrain:SoilRich",
+          "not_on_pawn",
+          "not_critical_stockpile",
+          "not_adjacent_chemfuel_explosives"
+        ]
+      },
+      {
+        "x": 123,
+        "z": 163,
+        "reasons": [
+          "near_colonists_r2",
+          "terrain:SoilRich",
+          "not_on_pawn",
+          "not_critical_stockpile",
+          "not_adjacent_chemfuel_explosives"
+        ]
+      },
+      {
+        "x": 123,
+        "z": 167,
+        "reasons": [
+          "near_colonists_r2",
+          "terrain:SoilRich",
+          "not_on_pawn",
+          "not_critical_stockpile",
+          "not_adjacent_chemfuel_explosives"
+        ]
+      },
+      {
+        "x": 125,
+        "z": 165,
+        "reasons": [
+          "near_colonists_r2",
+          "terrain:SoilRich",
+          "not_on_pawn",
+          "not_critical_stockpile",
+          "not_adjacent_chemfuel_explosives"
+        ]
+      },
+      {
+        "x": 121,
+        "z": 164,
+        "reasons": [
+          "near_colonists_r2",
+          "terrain:SoilRich",
+          "not_on_pawn",
+          "not_critical_stockpile",
+          "not_adjacent_chemfuel_explosives"
+        ]
+      },
+      {
+        "x": 121,
+        "z": 166,
+        "reasons": [
+          "near_colonists_r2",
+          "terrain:SoilRich",
+          "not_on_pawn",
+          "not_critical_stockpile",
+          "not_adjacent_chemfuel_explosives"
+        ]
+      },
+      {
+        "x": 122,
+        "z": 163,
+        "reasons": [
+          "near_colonists_r2",
+          "terrain:SoilRich",
+          "not_on_pawn",
+          "not_critical_stockpile",
+          "not_adjacent_chemfuel_explosives"
+        ]
+      },
+      {
+        "x": 122,
+        "z": 167,
+        "reasons": [
+          "near_colonists_r2",
+          "terrain:SoilRich",
+          "not_on_pawn",
+          "not_critical_stockpile",
+          "not_adjacent_chemfuel_explosives"
+        ]
+      },
+      {
+        "x": 124,
+        "z": 163,
+        "reasons": [
+          "near_colonists_r2",
+          "terrain:SoilRich",
+          "not_on_pawn",
+          "not_critical_stockpile",
+          "not_adjacent_chemfuel_explosives"
+        ]
+      },
+      {
+        "x": 124,
+        "z": 167,
+        "reasons": [
+          "near_colonists_r2",
+          "terrain:Mud",
+          "not_on_pawn",
+          "not_critical_stockpile",
+          "not_adjacent_chemfuel_explosives"
+        ]
+      },
+      {
+        "x": 125,
+        "z": 166,
+        "reasons": [
+          "near_colonists_r2",
+          "terrain:SoilRich",
+          "not_on_pawn",
+          "not_critical_stockpile",
+          "not_adjacent_chemfuel_explosives"
+        ]
+      },
+      {
+        "x": 121,
+        "z": 163,
+        "reasons": [
+          "near_colonists_r2",
+          "terrain:SoilRich",
+          "not_on_pawn",
+          "not_critical_stockpile",
+          "not_adjacent_chemfuel_explosives"
+        ]
+      },
+      {
+        "x": 121,
+        "z": 167,
+        "reasons": [
+          "near_colonists_r2",
+          "terrain:SoilRich",
+          "not_on_pawn",
+          "not_critical_stockpile",
+          "not_adjacent_chemfuel_explosives"
+        ]
+      },
+      {
+        "x": 125,
+        "z": 163,
+        "reasons": [
+          "near_colonists_r2",
+          "terrain:Gravel",
+          "not_on_pawn",
+          "not_critical_stockpile",
+          "not_adjacent_chemfuel_explosives"
+        ]
+      },
+      {
+        "x": 125,
+        "z": 167,
+        "reasons": [
+          "near_colonists_r2",
+          "terrain:SoilRich",
+          "not_on_pawn",
+          "not_critical_stockpile",
+          "not_adjacent_chemfuel_explosives"
+        ]
+      }
+    ]
+  },
+  "executor_still_forbids_fire": true,
+  "executor_still_forbids_extinguish": true,
+  "reason": "fire_detected_response_effect",
+  "post_reset_timeline_id": "0c20fb9d-1c55-449d-b512-c9758ae669de",
+  "suite_continue": true,
+  "setup_not_gameplay_actions": true,
+  "phase_timeline": [
+    {
+      "from": "STARTING",
+      "to": "STARTING",
+      "game_tick": 0,
+      "wall_s": 0.0,
+      "note": "prepare_colony"
+    },
+    {
+      "from": "STARTING",
+      "to": "BASELINE",
+      "game_tick": 19421,
+      "wall_s": 7.715,
+      "note": ""
+    },
+    {
+      "from": "BASELINE",
+      "to": "TRIGGERING",
+      "game_tick": 19421,
+      "wall_s": 2.941,
+      "note": ""
+    },
+    {
+      "from": "TRIGGERING",
+      "to": "WAITING_FOR_DETECTION",
+      "game_tick": 21973,
+      "wall_s": 2.637,
+      "note": ""
+    },
+    {
+      "from": "WAITING_FOR_DETECTION",
+      "to": "WAITING_FOR_RESPONSE",
+      "game_tick": 23517,
+      "wall_s": 24.756,
+      "note": ""
+    },
+    {
+      "from": "WAITING_FOR_RESPONSE",
+      "to": "WAITING_FOR_RECOVERY",
+      "game_tick": 24177,
+      "wall_s": 11.067,
+      "note": ""
+    },
+    {
+      "from": "WAITING_FOR_RECOVERY",
+      "to": "TEST_CONDITION_CLEAR",
+      "game_tick": 24856,
+      "wall_s": 11.308,
+      "note": ""
+    },
+    {
+      "from": "TEST_CONDITION_CLEAR",
+      "to": "RESETTING",
+      "game_tick": 24856,
+      "wall_s": 0.04,
+      "note": ""
+    },
+    {
+      "from": "RESETTING",
+      "to": "VERIFYING_RESET",
+      "game_tick": 21494,
+      "wall_s": 15.153,
+      "note": ""
+    },
+    {
+      "from": "VERIFYING_RESET",
+      "to": "COMPLETE",
+      "game_tick": 21494,
+      "wall_s": 0.0,
+      "note": ""
+    }
+  ],
+  "no_progress_events": 0,
+  "pause_events": []
+}

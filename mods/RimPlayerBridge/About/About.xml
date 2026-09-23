@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>RimPlayerBridge</name>
+  <author>RimPlayer</author>
+  <packageId>rimplayer.bridge</packageId>
+  <supportedVersions>
+    <li>1.5</li>
+  </supportedVersions>
+  <description>Tiny RIMAPI extension for player-action contracts missing from core RIMAPI. Health probe plus naming.</description>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+    </li>
+    <li>
+      <packageId>redeyedev.rimapi</packageId>
+      <displayName>RIMAPI</displayName>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>redeyedev.rimapi</li>
+  </loadAfter>
+</ModMetaData>

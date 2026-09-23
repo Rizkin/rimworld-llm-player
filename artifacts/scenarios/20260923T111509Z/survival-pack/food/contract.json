@@ -1,0 +1,60 @@
+{
+  "rimapi_food_deplete": {
+    "documented": false,
+    "can_deplete_meals": false,
+    "can_set_hunger": false,
+    "reason": "Live endpoints have no meal-deplete route. Needs editing and arbitrary item destroy are FORBIDDEN god-mode for ActionExecutor. Qualification uses rimplayer-test/food-deplete only.",
+    "sources": [
+      "artifacts/rimapi_live/endpoints.json",
+      "src/rimplayer/authorization.py FORBIDDEN_STATUS_FIELDS (needs)",
+      "src/rimplayer/authorization.py FORBIDDEN_ROUTES (item destroy / spawn)"
+    ]
+  },
+  "observation": {
+    "food_days": "state.derived.food_days (accessible nutrition / daily need)",
+    "food_band": "CRITICAL when food_days < 0.5 or starvation alert present",
+    "starvation_alert": "GET /ui/alerts label \"Starvation\"",
+    "hunger": "colonist hunger / food need 0..1 when exposed",
+    "things": "GET /map/things Food* categories (meals vs raw)"
+  },
+  "chosen_path": "rimplayer-test/food-deplete extension",
+  "food_deplete_extension": {
+    "route": "/api/extensions/rimplayer-test/food-deplete",
+    "method": "POST",
+    "dto": "FoodDepleteRequest",
+    "fields": {
+      "map_id": "int (optional, 0=current)",
+      "remove_meals": "bool \u2014 destroy/reduce Meal* stacks",
+      "keep_raw": "bool \u2014 leave Raw* / non-meal food",
+      "hunger_level": "float in [0.25, 0.45] \u2014 non-lethal Need_Food.CurLevel"
+    },
+    "behavior": "Leave raw food available; remove cooked meals so food_days / meal count drops; nudge hunger into a hungry-but-alive band. Never lethal.",
+    "action_executor": false,
+    "log_tag": "TEST_SCENARIO_SETUP"
+  },
+  "cleanup": {
+    "method": "baseline_reload",
+    "note": "No admin meal restore; reset is checkpoint reload."
+  },
+  "phase_bounds": {
+    "detection": {
+      "wall_s": 30.0,
+      "ticks": 5000
+    },
+    "response": {
+      "wall_s": 60.0,
+      "ticks": 10000
+    },
+    "effect": {
+      "wall_s": 90.0,
+      "ticks": 15000
+    }
+  },
+  "bill_add": {
+    "note": "bill_add allowlist has no query model for building_id \u2014 production must not select it. Use hunt/harvest designations. If somehow emitted, catalogue FOOD_PRODUCTION_CAPABILITY_UNAVAILABLE and continue.",
+    "hidden_tool": "increase_meal_production routed=False until bill_add works",
+    "production_path": "tree_harvest / safe_hunt (not bill_add)"
+  },
+  "capability": "INSUFFICIENT_RIMAPI_FOOD_DEPLETE",
+  "harness_capability": "SUFFICIENT_FOOD_DEPLETE_EXTENSION"
+}

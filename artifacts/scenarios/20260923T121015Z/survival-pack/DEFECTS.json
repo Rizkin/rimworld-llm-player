@@ -1,0 +1,61 @@
+{
+  "defects": [
+    {
+      "id": "FOOD_NO_EFFECT",
+      "severity": "P1",
+      "occurrence_count": 2,
+      "scenarios": [
+        "food"
+      ],
+      "ticks": [
+        {
+          "detect_ticks": 784,
+          "scenario": "food"
+        },
+        {
+          "response_ticks": 1182,
+          "scenario": "food"
+        },
+        {
+          "detect_ticks": 784,
+          "scenario": "food"
+        },
+        {
+          "response_ticks": 1182,
+          "scenario": "food"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "POWER_DETECTION_TIMEOUT",
+      "severity": "P1",
+      "occurrence_count": 4,
+      "scenarios": [
+        "power"
+      ],
+      "ticks": [],
+      "notes": []
+    },
+    {
+      "id": "TEMP_SAFETY_BLOCKED_NO_SAFE_LOCATION",
+      "severity": "P1",
+      "occurrence_count": 2,
+      "scenarios": [
+        "temperature"
+      ],
+      "ticks": [
+        {
+          "detect_ticks": 779,
+          "scenario": "temperature"
+        },
+        {
+          "detect_ticks": 779,
+          "scenario": "temperature"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "count": 3
+}

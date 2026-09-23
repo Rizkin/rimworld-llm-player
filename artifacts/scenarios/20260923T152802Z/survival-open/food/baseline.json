@@ -1,0 +1,88 @@
+{
+  "save_name": "rimplayer_survival_pack_baseline",
+  "game_tick": 695,
+  "colonist_ids": [
+    73,
+    76,
+    79
+  ],
+  "drafted_ids": [],
+  "alerts": [
+    {
+      "label": "Need colonist beds",
+      "explanation": "You have more colonists than you have colonist beds. Someone will lack a place to sleep.\n\nEither make more beds, or change a prisoner bed to a colonist bed.\n\nIf you have no resources, sleeping spots are free and can be placed instantly.",
+      "priority": "High",
+      "targets": [],
+      "cells": []
+    }
+  ],
+  "population": 3,
+  "map_id": 0,
+  "food": {
+    "food_days": 0.0,
+    "food_band": "CRITICAL",
+    "starving_colonists": 0,
+    "meal_stacks": 0,
+    "raw_food_stacks": 0,
+    "accessible_food_stacks": 0,
+    "food_alert": false,
+    "food_alerts": [],
+    "hunger_levels": [
+      0.78,
+      0.78,
+      0.78
+    ],
+    "hunger_min": 0.78,
+    "hunger_exposed": true,
+    "game_tick": 695
+  },
+  "food_capable": [
+    {
+      "id": 73,
+      "works": [
+        "Hunting",
+        "Cooking",
+        "Growing"
+      ],
+      "priorities": {
+        "Hunting": 3,
+        "Cooking": null,
+        "Growing": null
+      },
+      "hunger": 0.78,
+      "job": null
+    },
+    {
+      "id": 76,
+      "works": [
+        "Hunting",
+        "Cooking",
+        "Growing"
+      ],
+      "priorities": {
+        "Hunting": null,
+        "Cooking": 3,
+        "Growing": 3
+      },
+      "hunger": 0.78,
+      "job": null
+    },
+    {
+      "id": 79,
+      "works": [
+        "Hunting",
+        "Cooking",
+        "Growing"
+      ],
+      "priorities": {
+        "Hunting": null,
+        "Cooking": null,
+        "Growing": null
+      },
+      "hunger": 0.78,
+      "job": null
+    }
+  ],
+  "program_state": "Playing",
+  "heartbeat_healthy": true
+}

@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "path": [
+    "attach_or_cold_start",
+    "start_game",
+    "main_menu",
+    "playing"
+  ],
+  "world_seed": "backgammon",
+  "tile_id": "100781",
+  "start_posted": "ACCEPTED_PENDING",
+  "wait": {
+    "ok": true,
+    "seen": [
+      "mapinitializing",
+      "playing"
+    ],
+    "naming_seen": [],
+    "handler_log": [],
+    "tile": "100781"
+  },
+  "naming_seen": []
+}

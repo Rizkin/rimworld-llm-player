@@ -1,0 +1,1290 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/v1/camera/change/zoom",
+    "description": "Change game camera zoom",
+    "category": "CameraController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/camera/change/position",
+    "description": "Change game camera position",
+    "category": "CameraController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/camera/follow/pawn",
+    "description": "Jump/follow the camera to a pawn by id (cinematic capture).",
+    "category": "CameraController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/camera/screenshot",
+    "description": "Capture a screenshot of the game view. Supports resizing and format changes.",
+    "category": "CameraController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/camera/screenshot/native",
+    "description": "Moves the camera and saves a high-quality screenshot directly to the host machine's hard drive.",
+    "category": "CameraController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/camera/stream/start",
+    "description": "Start game camera stream",
+    "category": "CameraController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/camera/stream/stop",
+    "description": "Stop game camera stream",
+    "category": "CameraController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/camera/stream/setup",
+    "description": "Set game camera stream configuration",
+    "category": "CameraController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/camera/stream/status",
+    "description": "Get game camera stream status",
+    "category": "CameraController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ui/alerts",
+    "description": "Retrieve a list of all currently active right-hand screen alerts (e.g., 'Need Defenses', 'Major Break Risk').",
+    "category": "UIController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ui/message",
+    "category": "UIController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ui/dialog",
+    "category": "UIController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ui/windows",
+    "description": "List currently open windows and whether each force-pauses the game.",
+    "category": "UIController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ui/window/close",
+    "description": "Close open windows by type name, or (default) every force-pause window \u2014 used to auto-dismiss the colony-name and debug-log popups during unattended runs.",
+    "category": "UIController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cache/enable",
+    "category": "ServerCacheController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cache/disable",
+    "category": "ServerCacheController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/cache/status",
+    "category": "ServerCacheController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/cache/clear",
+    "category": "ServerCacheController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/lords/create",
+    "category": "LordController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/item/image",
+    "category": "ImageController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/terrain/image",
+    "category": "ImageController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/item/change/image",
+    "category": "ImageController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/client/learning/defs",
+    "category": "LearningController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/client/learning/all",
+    "category": "LearningController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/client/learning/active",
+    "category": "LearningController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/client/learning/concept",
+    "category": "LearningController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/client/learning/mark-learned",
+    "category": "LearningController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/ui/announce",
+    "category": "OverlayController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/buildings/bills",
+    "description": "List all bills on a work table",
+    "category": "BillController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/buildings/bills/add",
+    "description": "Create a new bill on a work table",
+    "category": "BillController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/v1/buildings/bills/remove",
+    "description": "Clear all bills from a work table",
+    "category": "BillController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/buildings/bill",
+    "description": "Get a specific bill on a work table",
+    "category": "BillController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/buildings/bill/update",
+    "description": "Update a bill on a work table",
+    "category": "BillController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/v1/buildings/bill/remove",
+    "description": "Delete a bill from a work table",
+    "category": "BillController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/buildings/bill/reorder",
+    "description": "Reorder a bill on a work table",
+    "category": "BillController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/buildings/bill/suspend",
+    "description": "Suspend or resume a bill on a work table",
+    "category": "BillController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/buildings/recipes",
+    "description": "Get available recipes for a work table",
+    "category": "BillController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/map/work-tables",
+    "description": "Get all work tables on a map",
+    "category": "BillController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/builder/copy",
+    "category": "BuilderController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/builder/paste",
+    "category": "BuilderController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/builder/blueprint",
+    "category": "BuilderController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/builder/check-zone",
+    "category": "BuilderController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/quests",
+    "category": "GameEventsController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/incidents",
+    "description": "Get map incidents",
+    "category": "GameEventsController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/lords",
+    "description": "Get lords on map (AI raid managing objects)",
+    "category": "GameEventsController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/incident/trigger",
+    "description": "Trigger game incident",
+    "category": "GameEventsController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/incidents/top",
+    "category": "GameEventsController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/incident/chance",
+    "category": "GameEventsController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/order/designate/area",
+    "category": "OrderController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/research/progress",
+    "category": "ResearchController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/research/finished",
+    "category": "ResearchController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/research/tree",
+    "category": "ResearchController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/research/project",
+    "category": "ResearchController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/research/summary",
+    "category": "ResearchController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/research/target",
+    "description": "Set the current research project by defName",
+    "category": "ResearchController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/research/stop",
+    "description": "Stop the currently active research project",
+    "category": "ResearchController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/traders/defs",
+    "category": "TradeController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/colonists",
+    "category": "PawnController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/colonists/positions",
+    "category": "PawnController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/colonist",
+    "category": "PawnController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/colonists/detailed",
+    "category": "PawnController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/colonist/detailed",
+    "category": "PawnController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v2/colonists/detailed",
+    "category": "PawnController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v2/colonist/detailed",
+    "category": "PawnController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/colonist/opinion-about",
+    "category": "PawnController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/colonist/inventory",
+    "category": "PawnController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/colonist/body/image",
+    "category": "PawnController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/pawn/portrait/image",
+    "category": "PawnController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/trait-def",
+    "category": "PawnController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/time-assignments",
+    "category": "PawnController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/colonist/time-assignment",
+    "description": "Schedule pawn assignment during provided hour",
+    "category": "PawnController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/outfits",
+    "category": "PawnController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/work-list",
+    "category": "PawnController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/colonist/work-priority",
+    "description": "Set pawn work priorities",
+    "category": "PawnController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/colonists/work-priority",
+    "description": "Set multiple work priorities to several pawns",
+    "category": "PawnController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/jobs/make/equip",
+    "description": "Set multiple work priorities to several pawns",
+    "category": "PawnController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/pawn/edit/basic",
+    "category": "PawnEditController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/pawn/edit/health",
+    "category": "PawnEditController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/pawn/edit/needs",
+    "category": "PawnEditController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/pawn/edit/skills",
+    "category": "PawnEditController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/pawn/edit/traits",
+    "category": "PawnEditController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/pawn/edit/inventory",
+    "category": "PawnEditController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/pawn/edit/apparel",
+    "category": "PawnEditController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/pawn/edit/status",
+    "category": "PawnEditController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/pawn/edit/position",
+    "category": "PawnEditController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/pawn/edit/faction",
+    "category": "PawnEditController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/pawns/details",
+    "category": "PawnInfoController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/pawns/inventory",
+    "category": "PawnInfoController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/pawn/job",
+    "description": "Assign a job to a pawn by JobDef name, with optional target",
+    "category": "PawnJobController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/pawn/medical/tend",
+    "description": "Assign a doctor to tend a patient",
+    "category": "PawnJobController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/pawn/medical/bed-rest",
+    "description": "Assign a pawn to bed rest, optionally specifying a bed",
+    "category": "PawnJobController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/game/defs/interactions",
+    "description": "Retrieves a list of all valid InteractionDef names in the game.",
+    "category": "PawnSocialController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/pawns/interactions",
+    "description": "Gets the real-time interaction readiness of a specific pawn.",
+    "category": "PawnSocialController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/pawns/interactions/log",
+    "description": "Retrieves the recent interaction history for a specific pawn.",
+    "category": "PawnSocialController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/pawns/relations",
+    "description": "Retrieves all established familial and romantic relationships for this pawn.",
+    "category": "PawnSocialController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/pawns/opinions",
+    "description": "Retrieves a list of this pawn's numerical opinion toward every other colonist on the map.",
+    "category": "PawnSocialController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/pawns/interactions/force",
+    "description": "Forces a specific social interaction to occur immediately between two pawns.",
+    "category": "PawnSocialController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/pawns/relations/add",
+    "description": "Instantly creates a permanent social bond between two pawns.",
+    "category": "PawnSocialController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/v1/pawns/relations/remove",
+    "description": "Severs a specific social bond between two pawns.",
+    "category": "PawnSocialController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/pawn/spawn",
+    "category": "PawnSpawnController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/dev/console",
+    "description": "Send message to the debug console",
+    "category": "DevToolsController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/dev/materials-atlas",
+    "category": "DevToolsController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/dev/materials-atlas/clear",
+    "category": "DevToolsController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/dev/stuff/color",
+    "description": "Change stuff color",
+    "category": "DevToolsController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/dev/endpoints",
+    "description": "Get list of all registered endpoints",
+    "category": "DevToolsController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/version",
+    "description": "Get versions of: game, mod, API",
+    "category": "GameController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/game/state",
+    "category": "GameController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/mods/configure",
+    "category": "GameController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/mods/list",
+    "description": "Get list of active mods or single mod info if package_id/uid is provided",
+    "category": "GameController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/mods/info",
+    "description": "Get single mod info by package_id or uid",
+    "category": "GameController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/mods/preview",
+    "description": "Get mod preview image as base64",
+    "category": "GameController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/game/select-area",
+    "description": "Select an area on the map",
+    "category": "GameController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/select",
+    "description": "Select game object",
+    "category": "GameController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/deselect",
+    "description": "Clear game selection",
+    "category": "GameController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/open-tab",
+    "description": "Open interface tab",
+    "category": "GameController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/def/all",
+    "description": "Get all game definitions with optional filtering",
+    "category": "GameController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/game/send/letter",
+    "category": "GameController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/game/speed",
+    "category": "GameController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/game/save",
+    "category": "GameController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/game/load",
+    "category": "GameController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/game/main-menu",
+    "description": "Return to the main menu from an active game",
+    "category": "GameController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/game/quit",
+    "description": "Completely close and exit the RimWorld application",
+    "category": "GameController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/game/start/devquick",
+    "category": "GameController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/game/start",
+    "category": "GameController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/game/settings",
+    "category": "GameController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/game/settings/toggle/run-in-background",
+    "category": "GameController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/game/settings/run-in-background",
+    "category": "GameController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/resources/summary",
+    "category": "ThingController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/resources/stored",
+    "category": "ThingController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/resources/storages/summary",
+    "category": "ThingController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/item/spawn",
+    "category": "ThingController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/item/recipes",
+    "category": "ThingController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/item/sources",
+    "category": "ThingController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/things/set-forbidden",
+    "description": "Set forbidden status on one or more things",
+    "category": "ThingController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/factions",
+    "category": "FactionController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/faction/player",
+    "category": "FactionController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/faction",
+    "category": "FactionController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/faction/relation-with",
+    "category": "FactionController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/faction/relations",
+    "category": "FactionController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/faction/def",
+    "category": "FactionController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/faction/change/goodwill",
+    "category": "FactionController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/faction/goodwill",
+    "category": "FactionController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/faction/icon",
+    "category": "FactionController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/world/caravans",
+    "category": "GlobalMapController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/world/caravan/path",
+    "category": "GlobalMapController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/world/settlements",
+    "category": "GlobalMapController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/world/player/settlements",
+    "category": "GlobalMapController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/world/sites",
+    "category": "GlobalMapController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/world/tile",
+    "category": "GlobalMapController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/world/tile/coordinates",
+    "category": "GlobalMapController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/world/tile/details",
+    "category": "GlobalMapController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/world/grid",
+    "category": "GlobalMapController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/world/grid/area",
+    "category": "GlobalMapController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/maps",
+    "description": "Get all generated maps list the in game session",
+    "category": "MapController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/map/things",
+    "category": "MapController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/map/things-at",
+    "category": "MapController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/map/things/radius",
+    "category": "MapController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/map/plants",
+    "description": "Get all plants (trees, bushes, crops) on the map",
+    "category": "MapController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/map/weather",
+    "description": "Get weather on the map",
+    "category": "MapController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/map/power/info",
+    "category": "MapController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/map/ore",
+    "category": "MapController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/map/animals",
+    "description": "Get animals on the map",
+    "category": "MapController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/map/creatures/summary",
+    "category": "MapController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/map/farm/summary",
+    "category": "MapController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/map/zone/growing",
+    "category": "MapController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/map/zone/growing",
+    "description": "Create a new growing zone with the specified plant and cells",
+    "category": "MapController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/map/zones",
+    "description": "Get zones on the map",
+    "category": "MapController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/map/rooms",
+    "category": "MapController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/map/terrain",
+    "category": "MapController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/map/fog-grid",
+    "category": "MapController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/map/buildings",
+    "category": "MapController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/map/building/info",
+    "description": "Get building info",
+    "category": "MapController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/map/building/power",
+    "description": "Toggle power on/off for a flickable building",
+    "category": "MapController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/map/weather/change",
+    "description": "Set weather on the map",
+    "category": "MapController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/map/destroy/corpses",
+    "category": "MapController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/map/destroy/forbidden",
+    "category": "MapController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/map/destroy/rect",
+    "category": "MapController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/map/repair/positions",
+    "category": "MapController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/map/repair/rect",
+    "category": "MapController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/map/droppod",
+    "category": "MapController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/map/pawns",
+    "category": "MapController",
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/map/zone/stockpile",
+    "description": "Create a new stockpile zone on the map",
+    "category": "MapController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/v1/map/zone/stockpile/delete",
+    "description": "Delete a stockpile zone by zone ID",
+    "category": "MapController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/map/zone/stockpile/update",
+    "description": "Update stockpile zone parameters by zone ID",
+    "category": "MapController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/datetime",
+    "description": "Get in-game date and time",
+    "category": "MapController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/datetime/tile",
+    "description": "Get in-game date and time in global map tile",
+    "category": "MapController",
+    "tags": [],
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/core/docs/export",
+    "category": "DocumentationController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/docs",
+    "category": "DocumentationController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/docs/extensions/{extensionId}",
+    "category": "DocumentationController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/docs/health",
+    "category": "DocumentationController",
+    "is_deprecated": false
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/docs/export",
+    "category": "DocumentationController",
+    "is_deprecated": false
+  }
+]

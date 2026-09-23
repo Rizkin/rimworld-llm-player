@@ -1,0 +1,330 @@
+{
+  "ok": false,
+  "savedata": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+  "run_id": "f6b2f5d7-d7b5-4b7b-8956-0f7276f63430",
+  "timeline_id": "1cffaf06-b382-4b8b-8f68-fb8363eb4927",
+  "bridge_health": {
+    "ok": true,
+    "route": "/api/extensions/rimplayer-bridge/health",
+    "http_status": 200,
+    "category": "TRANSPORT_SUCCESS",
+    "error_message": null,
+    "body": {
+      "extension": "rimplayer-bridge",
+      "status": "ok"
+    }
+  },
+  "offline": {
+    "ok": true,
+    "write_timeout_reconcile_ok": true,
+    "no_blind_retry_ok": true,
+    "offline_idempotency_ok": true,
+    "offline_draft_reconciled": "SUCCESS",
+    "offline_draft_again": "ALREADY_SATISFIED",
+    "offline_stockpile_first": "ACCEPTED_PENDING",
+    "offline_stockpile_second": "ALREADY_SATISFIED",
+    "posts_draft": 1,
+    "posts_stockpile": 1
+  },
+  "actions": {
+    "speed": {
+      "status": "PASS",
+      "result": "SUCCESS",
+      "verified": true,
+      "auth": {
+        "ok": true,
+        "semantic": "set_speed",
+        "method": "POST",
+        "route": "/api/v1/game/speed"
+      },
+      "tick_before": 209675,
+      "tick_after": 210153,
+      "idempotency_key": "qualify:speed:209411",
+      "semantic": "set_speed",
+      "path": "proposal\u2192validator\u2192ActionIntent\u2192ActionExecutor\u2192POST\u2192fresh GET/state\u2192verified",
+      "verify": {}
+    },
+    "pause_resume": {
+      "status": "PASS",
+      "result": "pause=SUCCESS;resume=SUCCESS",
+      "verified": true,
+      "pause": {
+        "status": "PASS",
+        "result": "SUCCESS",
+        "verified": true,
+        "auth": {
+          "ok": true,
+          "semantic": "pause",
+          "method": "POST",
+          "route": "/api/v1/game/speed"
+        },
+        "tick_before": 210197,
+        "tick_after": 210268,
+        "idempotency_key": "qualify:pause:210153",
+        "semantic": "pause",
+        "path": "proposal\u2192validator\u2192ActionIntent\u2192ActionExecutor\u2192POST\u2192fresh GET/state\u2192verified",
+        "verify": {}
+      },
+      "resume": {
+        "status": "PASS",
+        "result": "SUCCESS",
+        "verified": true,
+        "auth": {
+          "ok": true,
+          "semantic": "set_speed",
+          "method": "POST",
+          "route": "/api/v1/game/speed"
+        },
+        "tick_before": 210268,
+        "tick_after": 210315,
+        "idempotency_key": "qualify:resume:210268",
+        "semantic": "set_speed",
+        "path": "proposal\u2192validator\u2192ActionIntent\u2192ActionExecutor\u2192POST\u2192fresh GET/state\u2192verified",
+        "verify": {}
+      },
+      "path": "proposal\u2192validator\u2192ActionIntent\u2192ActionExecutor\u2192POST\u2192fresh GET/state\u2192verified"
+    },
+    "draft": {
+      "status": "PASS",
+      "result": "SUCCESS",
+      "verified": true,
+      "auth": {
+        "ok": true,
+        "semantic": "set_draft",
+        "method": "POST",
+        "route": "/api/v1/pawn/edit/status"
+      },
+      "tick_before": 210359,
+      "tick_after": 210475,
+      "idempotency_key": "qualify:draft:39162:on",
+      "semantic": "set_draft",
+      "path": "proposal\u2192validator\u2192ActionIntent\u2192ActionExecutor\u2192POST\u2192fresh GET/state\u2192verified",
+      "verify": {
+        "is_drafted": null
+      }
+    },
+    "undraft": {
+      "status": "PASS",
+      "result": "SUCCESS",
+      "verified": true,
+      "auth": {
+        "ok": true,
+        "semantic": "set_draft",
+        "method": "POST",
+        "route": "/api/v1/pawn/edit/status"
+      },
+      "tick_before": 210524,
+      "tick_after": 210644,
+      "idempotency_key": "qualify:draft:39162:off",
+      "semantic": "set_draft",
+      "path": "proposal\u2192validator\u2192ActionIntent\u2192ActionExecutor\u2192POST\u2192fresh GET/state\u2192verified",
+      "verify": {
+        "is_drafted": null
+      }
+    },
+    "movement": {
+      "status": "PASS",
+      "result": "ACCEPTED_PENDING",
+      "verified": true,
+      "auth": {
+        "ok": true,
+        "semantic": "goto",
+        "method": "POST",
+        "route": "/api/v1/pawn/job"
+      },
+      "tick_before": 210688,
+      "tick_after": 210808,
+      "idempotency_key": "qualify:goto:39162:102:162",
+      "semantic": "goto",
+      "path": "proposal\u2192validator\u2192ActionIntent\u2192ActionExecutor\u2192POST\u2192fresh GET/state\u2192verified",
+      "verify": {}
+    },
+    "work_priority": {
+      "status": "PASS",
+      "result": "SUCCESS",
+      "verified": true,
+      "auth": {
+        "ok": true,
+        "semantic": "set_work_priority",
+        "method": "POST",
+        "route": "/api/v1/colonist/work-priority"
+      },
+      "tick_before": 210854,
+      "tick_after": 210970,
+      "idempotency_key": "qualify:work:39162:Firefighter:1",
+      "semantic": "set_work_priority",
+      "path": "proposal\u2192validator\u2192ActionIntent\u2192ActionExecutor\u2192POST\u2192fresh GET/state\u2192verified",
+      "verify": {},
+      "work": "Firefighter"
+    },
+    "stockpile": {
+      "status": "PASS",
+      "result": "ACCEPTED_PENDING",
+      "verified": true,
+      "auth": {
+        "ok": true,
+        "semantic": "stockpile_create",
+        "method": "POST",
+        "route": "/api/v1/map/zone/stockpile"
+      },
+      "tick_before": 211013,
+      "tick_after": 211130,
+      "idempotency_key": "qualify:stockpile:v1",
+      "semantic": "stockpile_create",
+      "path": "proposal\u2192validator\u2192ActionIntent\u2192ActionExecutor\u2192POST\u2192fresh GET/state\u2192verified",
+      "verify": {
+        "zone_count": 1,
+        "name": "qualify_actions_stockpile"
+      }
+    },
+    "growing_zone": {
+      "status": "PASS",
+      "result": "ACCEPTED_PENDING",
+      "verified": true,
+      "auth": {
+        "ok": true,
+        "semantic": "growing_zone_create",
+        "method": "POST",
+        "route": "/api/v1/map/zone/growing"
+      },
+      "tick_before": 211262,
+      "tick_after": 211380,
+      "idempotency_key": "qualify:growing:v1",
+      "semantic": "growing_zone_create",
+      "path": "proposal\u2192validator\u2192ActionIntent\u2192ActionExecutor\u2192POST\u2192fresh GET/state\u2192verified",
+      "verify": {
+        "found": true
+      }
+    },
+    "blueprint": {
+      "status": "PASS",
+      "result": "ACCEPTED_PENDING",
+      "verified": true,
+      "auth": {
+        "ok": true,
+        "semantic": "blueprint_place",
+        "method": "POST",
+        "route": "/api/v1/builder/blueprint"
+      },
+      "tick_before": 211423,
+      "tick_after": 211540,
+      "idempotency_key": "qualify:blueprint:v1",
+      "semantic": "blueprint_place",
+      "path": "proposal\u2192validator\u2192ActionIntent\u2192ActionExecutor\u2192POST\u2192fresh GET/state\u2192verified",
+      "verify": {
+        "blueprints_before": 0,
+        "blueprints_after": 0
+      }
+    },
+    "research": {
+      "status": "PASS",
+      "result": "SUCCESS",
+      "verified": true,
+      "auth": {
+        "ok": true,
+        "semantic": "set_research",
+        "method": "POST",
+        "route": "/api/v1/research/target"
+      },
+      "tick_before": 211584,
+      "tick_after": 211706,
+      "idempotency_key": "qualify:research:RecurveBow",
+      "semantic": "set_research",
+      "path": "proposal\u2192validator\u2192ActionIntent\u2192ActionExecutor\u2192POST\u2192fresh GET/state\u2192verified",
+      "verify": {}
+    },
+    "set_forbidden": {
+      "status": "NOT_TESTABLE",
+      "reason": "no_thing_target",
+      "verified": false
+    },
+    "save": {
+      "status": "PASS",
+      "result": "ACCEPTED_PENDING",
+      "verified": true,
+      "auth": {
+        "ok": true,
+        "semantic": "save_game",
+        "method": "POST",
+        "route": "/api/v1/game/save"
+      },
+      "tick_before": 211750,
+      "tick_after": 211823,
+      "idempotency_key": "qualify:save:211706",
+      "semantic": "save_game",
+      "path": "proposal\u2192validator\u2192ActionIntent\u2192ActionExecutor\u2192POST\u2192fresh GET/state\u2192verified",
+      "verify": {},
+      "save_exists": true
+    },
+    "equipment": {
+      "status": "NOT_TESTABLE",
+      "reason": "no_unequipped_pawn_with_weapon",
+      "verified": false
+    },
+    "medical": {
+      "status": "NOT_TESTABLE",
+      "reason": "no_bleeding_patient",
+      "verified": false
+    },
+    "bills": {
+      "status": "NOT_TESTABLE",
+      "reason": "no_stove",
+      "verified": false
+    }
+  },
+  "idempotency": {
+    "ok": true,
+    "second_result": "ALREADY_SATISFIED",
+    "zones_before": 1,
+    "zones_after": 1,
+    "mutation_attempts_delta": 1,
+    "key": "qualify:stockpile:v1"
+  },
+  "idempotency_ok": true,
+  "write_timeout_reconcile_ok": true,
+  "required_pass": [
+    "pause_resume",
+    "speed",
+    "save",
+    "stockpile",
+    "growing_zone",
+    "blueprint",
+    "research",
+    "work_priority",
+    "draft",
+    "undraft",
+    "movement"
+  ],
+  "required_fail": [
+    "set_forbidden"
+  ],
+  "not_testable": [
+    "set_forbidden",
+    "equipment",
+    "medical",
+    "bills"
+  ],
+  "prepare": {
+    "ok": true,
+    "suite": "run_prepare",
+    "mode": "attached",
+    "tile_id": null,
+    "population": 1,
+    "game_tick": 209146
+  },
+  "planner_writes": [],
+  "pids": [
+    728
+  ],
+  "duplicate_rimworld": false,
+  "user_profile_path_used": false,
+  "failure_class": "ACTION_FAIL",
+  "artifact_dir": "artifacts\\qualification\\20260922T175425Z\\05_actions",
+  "allowed_action_sources": [
+    "demo",
+    "dialogs",
+    "lifecycle",
+    "qualify_actions",
+    "saves"
+  ]
+}

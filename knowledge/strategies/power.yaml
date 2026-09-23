@@ -1,0 +1,14 @@
+id: power_after_shelter
+title: Power after the first room
+category: power
+game_version: "1.5"
+confidence: 0.45
+conditions:
+  day_max: 5
+principles:
+  - A fueled stove or campfire can cook before a generator exists.
+  - Do not spend the first days on extra power buildings while meals are still forbidden or absent.
+tradeoffs:
+  - This card is a sequencing heuristic. It does not state generator watt numbers.
+sources:
+  - rimworld_wiki_food

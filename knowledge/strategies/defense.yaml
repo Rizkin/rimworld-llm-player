@@ -1,0 +1,15 @@
+id: early_shelter
+title: Shelter before a killbox
+category: defense
+game_version: "1.5"
+confidence: 0.7
+conditions:
+  day_max: 5
+  scenario: crashlanded
+principles:
+  - Close a small room and put down beds before building extra defenses.
+  - A bed blueprint is not a bed. The need-beds alert stays up until furniture exists.
+tradeoffs:
+  - A wall that covers the bed footprint or the food path traps pawns. Place beds inside the room, off the wall line.
+sources:
+  - rimplayer_hive_day1

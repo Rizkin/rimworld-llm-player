@@ -1,0 +1,162 @@
+{
+  "anomaly": {
+    "anomaly_hediff_def_names": null,
+    "availability": "NOT_EXPOSED",
+    "containment": null,
+    "dlc_installed": true,
+    "entities": null,
+    "escape_risk": null,
+    "hediff_probe_availability": "NEEDS_PROBE",
+    "insectoid_availability": "UNKNOWN",
+    "insectoid_count": null,
+    "monolith_progression": null,
+    "notes": [
+      "RIMAPI has no ideology/royalty/biotech/anomaly GET surface in the verified endpoint dump; detail fields remain UNKNOWN (matrix NOT_EXPOSED).",
+      "insectoid_count is a creatures/summary map proxy only \u2014 not monolith/study/containment progression (matrix #120).",
+      "Anomaly DLC installed; monolith/containment/research remain NOT_EXPOSED."
+    ],
+    "observation_tick": 233000,
+    "progression_posture": "DEFER",
+    "provenance": {
+      "fields": {
+        "anomaly_hediff_def_names": "NEEDS_PROBE",
+        "containment": "NOT_EXPOSED",
+        "entities": "NOT_EXPOSED",
+        "escape_risk": "NOT_EXPOSED",
+        "insectoid_count": "UNKNOWN",
+        "monolith_progression": "NOT_EXPOSED",
+        "research": "NOT_EXPOSED",
+        "rituals": "NOT_EXPOSED"
+      }
+    },
+    "research": null,
+    "rituals": null
+  },
+  "auto_progress_disabled": true,
+  "biotech": {
+    "availability": "NOT_EXPOSED",
+    "bandwidth": null,
+    "children_count": null,
+    "dlc_installed": true,
+    "genes": null,
+    "mechanitor": null,
+    "mechanitor_availability": "NEEDS_PROBE",
+    "mechs": null,
+    "notes": [
+      "RIMAPI has no ideology/royalty/biotech/anomaly GET surface in the verified endpoint dump; detail fields remain UNKNOWN (matrix NOT_EXPOSED).",
+      "Mechanitor/mechs have no dedicated GET; incidental creatures/buildings probe still required (matrix #117 NEEDS_PROBE).",
+      "Biotech DLC installed; genes/xenotypes/pollution stay NOT_EXPOSED."
+    ],
+    "observation_tick": 233000,
+    "pollution": null,
+    "progression_posture": "DEFER",
+    "provenance": {
+      "fields": {
+        "bandwidth": "NOT_EXPOSED",
+        "genes": "NOT_EXPOSED",
+        "pollution": "NOT_EXPOSED",
+        "waste": "NOT_EXPOSED",
+        "xenotypes": "NOT_EXPOSED"
+      }
+    },
+    "waste": null,
+    "xenotypes": null
+  },
+  "ideology": {
+    "availability": "NOT_EXPOSED",
+    "certainty": null,
+    "constraints": [],
+    "dlc_installed": true,
+    "ideoligion": null,
+    "memes": null,
+    "notes": [
+      "RIMAPI has no ideology/royalty/biotech/anomaly GET surface in the verified endpoint dump; detail fields remain UNKNOWN (matrix NOT_EXPOSED).",
+      "Ideology DLC installed on mods/list, but ideoligion/memes/precepts/roles/rituals are NOT_EXPOSED \u2014 not invented from install flag."
+    ],
+    "observation_tick": 233000,
+    "precepts": null,
+    "preferred_xenotype": null,
+    "progression_posture": "DEFER",
+    "provenance": {
+      "fields": {
+        "certainty": "NOT_EXPOSED",
+        "ideoligion": "NOT_EXPOSED",
+        "memes": "NOT_EXPOSED",
+        "precepts": "NOT_EXPOSED",
+        "preferred_xenotype": "NOT_EXPOSED",
+        "requirements": "NOT_EXPOSED",
+        "ritual_cooldown_ticks": "NOT_EXPOSED",
+        "rituals": "NOT_EXPOSED",
+        "roles": "NOT_EXPOSED"
+      }
+    },
+    "requirements": null,
+    "ritual_cooldown_ticks": null,
+    "ritual_opportunities": [],
+    "rituals": null,
+    "role_opportunities": [],
+    "roles": null
+  },
+  "installs": [
+    {
+      "availability": "AVAILABLE",
+      "dlc": "Royalty",
+      "installed": true,
+      "package_id": "ludeon.rimworld.royalty",
+      "provenance": "OBSERVED"
+    },
+    {
+      "availability": "AVAILABLE",
+      "dlc": "Ideology",
+      "installed": true,
+      "package_id": "ludeon.rimworld.ideology",
+      "provenance": "OBSERVED"
+    },
+    {
+      "availability": "AVAILABLE",
+      "dlc": "Biotech",
+      "installed": true,
+      "package_id": "ludeon.rimworld.biotech",
+      "provenance": "OBSERVED"
+    },
+    {
+      "availability": "AVAILABLE",
+      "dlc": "Anomaly",
+      "installed": true,
+      "package_id": "ludeon.rimworld.anomaly",
+      "provenance": "OBSERVED"
+    }
+  ],
+  "notes": [
+    "I105: auto DLC progression disabled on intelligence surfaces."
+  ],
+  "observation_tick": 233000,
+  "royalty": {
+    "availability": "NOT_EXPOSED",
+    "dlc_installed": true,
+    "empire_relation": null,
+    "honor": null,
+    "notes": [
+      "RIMAPI has no ideology/royalty/biotech/anomaly GET surface in the verified endpoint dump; detail fields remain UNKNOWN (matrix NOT_EXPOSED).",
+      "Royalty DLC installed, but titles/honor/psycasts remain NOT_EXPOSED."
+    ],
+    "observation_tick": 233000,
+    "permits": null,
+    "progression_posture": "DEFER",
+    "provenance": {
+      "fields": {
+        "empire_relation": "NOT_EXPOSED",
+        "honor": "NOT_EXPOSED",
+        "permits": "NOT_EXPOSED",
+        "psycasts": "NOT_EXPOSED",
+        "psylinks": "NOT_EXPOSED",
+        "throne_requirements": "NOT_EXPOSED",
+        "titles": "NOT_EXPOSED"
+      }
+    },
+    "psycasts": null,
+    "psylinks": null,
+    "throne_requirements": null,
+    "titles": null
+  }
+}

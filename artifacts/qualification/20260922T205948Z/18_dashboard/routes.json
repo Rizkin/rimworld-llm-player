@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "pages": {
+    "/": 200,
+    "/strategy": 200,
+    "/colonists": 200,
+    "/timeline": 200,
+    "/dialogs": 200,
+    "/system": 200,
+    "/runs": 200
+  },
+  "run_page": 200
+}

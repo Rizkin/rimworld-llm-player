@@ -1,0 +1,687 @@
+{
+  "scenario": "power",
+  "scenario_id": "SCENARIO-08",
+  "verdict": "FAIL",
+  "runner_verdict": "PASS",
+  "gate_9b_touched": false,
+  "normal_profile_touched": false,
+  "artifact_dir": "artifacts\\scenarios\\20260923T121015Z\\survival-pack\\power",
+  "contract_capability": "SUFFICIENT_RIMAPI_POWER_DISABLE",
+  "harness_capability": "NEEDS_TRANSPORT_POWER_FIXTURE_AND_DISABLE",
+  "setup_calls": [
+    {
+      "tag": "TEST_SCENARIO_SETUP",
+      "method": "POST",
+      "route": "/api/extensions/rimplayer-test/create-power-fixture",
+      "body": {
+        "map_id": 0
+      },
+      "category": "TRANSPORT_SUCCESS",
+      "http_status": 200,
+      "ok": true,
+      "error_message": null
+    },
+    {
+      "tag": "TEST_SCENARIO_SETUP",
+      "method": "POST",
+      "route": "/api/v1/map/building/power",
+      "query": {
+        "buildingId": "50800",
+        "powerOn": "false"
+      },
+      "body": {},
+      "category": "TRANSPORT_SUCCESS",
+      "http_status": 200,
+      "ok": true,
+      "error_message": null
+    }
+  ],
+  "cleanup_calls": [
+    {
+      "tag": "TEST_SCENARIO_CLEANUP",
+      "method": "POST",
+      "route": "/api/v1/map/building/power",
+      "query": {
+        "buildingId": "50800",
+        "powerOn": "true"
+      },
+      "body": {},
+      "category": "TRANSPORT_SUCCESS",
+      "http_status": 200,
+      "ok": true,
+      "error_message": null
+    },
+    {
+      "tag": "TEST_SCENARIO_CLEANUP",
+      "method": "POST",
+      "route": "/api/extensions/rimplayer-test/destroy-power-fixture",
+      "body": {
+        "map_id": 0,
+        "source_building_id": 50800,
+        "consumer_building_id": 50801
+      },
+      "category": "TRANSPORT_SUCCESS",
+      "http_status": 200,
+      "ok": true,
+      "error_message": null
+    }
+  ],
+  "controller_response": {
+    "outage_observed": false,
+    "power_alert": false,
+    "action_intents": [
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 22792
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 22921
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 23023
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 23123
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 23222
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 23323
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 23585
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 23660
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 23708
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 23755
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 23803
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 23850
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 24064
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 24145
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 24193
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 24240
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 24287
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 24338
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 24561
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 24643
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 24697
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 24748
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 24803
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 24861
+      }
+    ],
+    "executor_results": [
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      }
+    ],
+    "executor_routes": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "power_production_response": false,
+    "harness_toggled_via_executor": false,
+    "forbidden_route_via_executor": false,
+    "power_action_count": 0,
+    "disabled_building_id": 50800,
+    "disabled_def_name": "WoodFiredGenerator",
+    "detect_ticks": null,
+    "response_ticks": null,
+    "recovery_ticks": null,
+    "catalogue": [
+      "POWER_DETECTION_TIMEOUT"
+    ],
+    "fixture_created": false,
+    "fixture_source_id": null,
+    "fixture_consumer_id": null,
+    "food_work_priority_accepted": true,
+    "food_production_response": true,
+    "food_action_count": 12
+  },
+  "cleanup": {
+    "attempted": true,
+    "ok": true,
+    "method": "restore_power_source+destroy_power_fixture",
+    "controller_success": false,
+    "http_status": 200,
+    "destroy_fixture": {
+      "ok": true,
+      "http_status": 200,
+      "method": "destroy_power_fixture"
+    }
+  },
+  "baseline": {
+    "save_name": "rimplayer_survival_pack_baseline",
+    "game_tick": 20637,
+    "colonist_ids": [
+      211,
+      214,
+      217
+    ],
+    "drafted_ids": [],
+    "population": 3,
+    "map_id": 0,
+    "power": {
+      "power_margin": 0.0,
+      "power_alert": false,
+      "power_alerts": [],
+      "power_raw_keys": [
+        "consume_power_buildings",
+        "consumption_power_on",
+        "current_power",
+        "currently_stored_power",
+        "produce_power_buildings",
+        "store_power_buildings",
+        "total_consumption",
+        "total_possible_power",
+        "total_power_storage"
+      ],
+      "game_tick": 20637
+    },
+    "picked_source": {
+      "building_id": 50800,
+      "def_name": "WoodFiredGenerator",
+      "role": "OUTAGE_INJECTION_TARGET",
+      "flickable": true,
+      "power_source_id": 50800,
+      "power_source_def_name": "WoodFiredGenerator"
+    },
+    "fixture": {
+      "attempted": true,
+      "created": true,
+      "ok": true,
+      "consumer_powered": true,
+      "source_building_id": 50800,
+      "consumer_building_id": 50801,
+      "source_def_name": "WoodFiredGenerator",
+      "source_flickable": true,
+      "http_status": 200,
+      "payload": {
+        "map_id": 0,
+        "source_building_id": 50800,
+        "source_def_name": "WoodFiredGenerator",
+        "source_power_on": true,
+        "source_flickable": true,
+        "outage_injection_target": true,
+        "consumer_building_id": 50801,
+        "consumer_def_name": "StandingLamp",
+        "consumer_powered": true,
+        "consumer_power_on": true,
+        "source_x": 123,
+        "source_z": 161,
+        "consumer_x": 123,
+        "consumer_z": 160,
+        "extension": "rimplayer-test",
+        "capability": "create-power-fixture"
+      },
+      "pre_fixture_save": "rimplayer_survival_pack_baseline"
+    },
+    "consumer_powered_before_cut": true
+  },
+  "power_setup": {
+    "ok": true,
+    "http_status": 200,
+    "query": {
+      "buildingId": "50800",
+      "powerOn": "false"
+    },
+    "building_id": 50800,
+    "def_name": "WoodFiredGenerator",
+    "role": "OUTAGE_INJECTION_TARGET",
+    "flickable": true,
+    "log_tag": "TEST_SCENARIO_SETUP",
+    "fixture": {
+      "attempted": true,
+      "created": true,
+      "ok": true,
+      "consumer_powered": true,
+      "source_building_id": 50800,
+      "consumer_building_id": 50801,
+      "source_def_name": "WoodFiredGenerator",
+      "source_flickable": true,
+      "http_status": 200,
+      "payload": {
+        "map_id": 0,
+        "source_building_id": 50800,
+        "source_def_name": "WoodFiredGenerator",
+        "source_power_on": true,
+        "source_flickable": true,
+        "outage_injection_target": true,
+        "consumer_building_id": 50801,
+        "consumer_def_name": "StandingLamp",
+        "consumer_powered": true,
+        "consumer_power_on": true,
+        "source_x": 123,
+        "source_z": 161,
+        "consumer_x": 123,
+        "consumer_z": 160,
+        "extension": "rimplayer-test",
+        "capability": "create-power-fixture"
+      },
+      "pre_fixture_save": "rimplayer_survival_pack_baseline"
+    }
+  },
+  "effect_verification": {},
+  "reset": {
+    "ok": true,
+    "baseline": "rimplayer_survival_pack_baseline",
+    "reload_tick": 20042,
+    "hostile_after": 0,
+    "hostile_presence_after": false,
+    "combat_phase_after": "NO_THREAT",
+    "population_after": 3,
+    "drafted_after": [],
+    "paused_after": false,
+    "windows_after": [
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      },
+      {
+        "window_type": "EditWindow_Log",
+        "force_pause": false
+      },
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      }
+    ],
+    "blocking_dialog": false,
+    "baseline_tick": 20637,
+    "baseline_colonist_ids": [
+      211,
+      214,
+      217
+    ]
+  },
+  "failures": [
+    {
+      "category": "POWER_DETECTION_TIMEOUT",
+      "message": "wall bound hit",
+      "bound": {
+        "kind": "wall",
+        "phase": "WAITING_FOR_DETECTION",
+        "wall_s": 36.50684359995648,
+        "tick_delta": 2215,
+        "pause_kind": null
+      }
+    }
+  ],
+  "ctrl001": [],
+  "catalogue": [
+    {
+      "id": "POWER_DETECTION_TIMEOUT",
+      "severity": "P2",
+      "count": 1,
+      "functional": "FAIL_DETECTION",
+      "note": null
+    }
+  ],
+  "wall_time_s": 62.608,
+  "savedata": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+  "bot_disposable": true,
+  "run_id": "984419fa-64c7-4429-8696-74f4aaf8741b",
+  "timeline_id": "70f958c2-0bca-41e7-b460-285474e78bd5",
+  "prepare": {
+    "ok": true,
+    "suite": "run_prepare",
+    "mode": "attached",
+    "tile_id": null,
+    "population": 3,
+    "game_tick": 20354
+  },
+  "pre_baseline": {
+    "game_tick": 20637,
+    "population": 3,
+    "hostile_presence": false,
+    "hostile_count": 0,
+    "combat_phase": "NO_THREAT",
+    "under_attack": false,
+    "colonist_ids": [
+      211,
+      214,
+      217
+    ],
+    "drafted_ids": [],
+    "alerts": [
+      {
+        "label": "Need colonist beds",
+        "explanation": "You have more colonists than you have colonist beds. Someone will lack a place to sleep.\n\nEither make more beds, or change a prisoner bed to a colonist bed.\n\nIf you have no resources, sleeping spots are free and can be placed instantly.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Hunter lacks suitable weapon",
+        "explanation": "A colonist is assigned to work as a hunter but does not have a ranged weapon appropriate for hunting.\n\nThey will not hunt until they are carrying an appropriate weapon.\n\nThe following colonists are assigned as hunters and need suitable ranged weapons:\n  - Galina",
+        "priority": "High",
+        "targets": [
+          217
+        ],
+        "cells": []
+      },
+      {
+        "label": "Need recreation variety",
+        "explanation": "There are only 2 different recreation types available in Colony, but at the current expectations level (very low), colonists need 3 different kinds of recreation to remain satisfied. Provide recreation variety supplying a new, different kind of recreation.\n\nAvailable recreation types:\n  - Solitary relaxation\r\n  - Social interaction\n\nMissing recreation types:\n  - Dexterity play\n  - Cerebral play\n  - Television watching\n  - Telescope study\n  - Music\n  - Chemical consumption\n  - Food consumption\n  - Reading\n\nNote: You can check the recreation type of any item in its stats page, accessible with the 'i' button.",
+        "priority": "Medium",
+        "targets": [],
+        "cells": []
+      }
+    ],
+    "paused": false,
+    "map_id": 0
+  },
+  "reason": "POWER_DETECTION_TIMEOUT",
+  "power_outcome": {
+    "verdict": "FAIL",
+    "defect": "POWER_DETECTION_TIMEOUT",
+    "suite_continue": true,
+    "functional": "FAIL_DETECTION"
+  },
+  "post_reset_timeline_id": "95b03d96-01ed-45ce-b53b-0987218874a0",
+  "suite_continue": true,
+  "phase_timeline": [
+    {
+      "from": "STARTING",
+      "to": "STARTING",
+      "game_tick": 0,
+      "wall_s": 0.0,
+      "note": "prepare_colony"
+    },
+    {
+      "from": "STARTING",
+      "to": "BASELINE",
+      "game_tick": 20637,
+      "wall_s": 8.696,
+      "note": ""
+    },
+    {
+      "from": "BASELINE",
+      "to": "TRIGGERING",
+      "game_tick": 20637,
+      "wall_s": 0.001,
+      "note": ""
+    },
+    {
+      "from": "TRIGGERING",
+      "to": "WAITING_FOR_DETECTION",
+      "game_tick": 22697,
+      "wall_s": 2.484,
+      "note": ""
+    },
+    {
+      "from": "WAITING_FOR_DETECTION",
+      "to": "TEST_CONDITION_CLEAR",
+      "game_tick": 24912,
+      "wall_s": 36.508,
+      "note": ""
+    },
+    {
+      "from": "TEST_CONDITION_CLEAR",
+      "to": "RESETTING",
+      "game_tick": 24912,
+      "wall_s": 0.09,
+      "note": ""
+    },
+    {
+      "from": "RESETTING",
+      "to": "VERIFYING_RESET",
+      "game_tick": 20042,
+      "wall_s": 14.605,
+      "note": ""
+    },
+    {
+      "from": "VERIFYING_RESET",
+      "to": "COMPLETE",
+      "game_tick": 20042,
+      "wall_s": 0.0,
+      "note": ""
+    }
+  ],
+  "no_progress_events": 0,
+  "pause_events": []
+}

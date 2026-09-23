@@ -1,0 +1,4236 @@
+{
+  "description": "RAG-INTEGRATION-02 retrieval eval corpus (Agent G).",
+  "schema_version": 1,
+  "case_count": 85,
+  "cases": [
+    {
+      "case_id": "FOOD-01",
+      "category": "FOOD",
+      "semantic_hard": false,
+      "description": "Colony is nearly out of prepared meals with raw ingredients available.",
+      "query": {
+        "topics": [
+          "food",
+          "food_shortage"
+        ],
+        "entities": [],
+        "semantic_query": "Colony is nearly out of prepared meals with raw ingredients available.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "stabilize_food",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-FOOD-COOK-01",
+        "CARD-FOOD-HUNT-01"
+      ],
+      "relevant_topics": [
+        "food"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-FOOD-01"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "FOOD-02",
+      "category": "FOOD",
+      "semantic_hard": false,
+      "description": "Hydroponics offline and soil fertility low; need crop expansion plan.",
+      "query": {
+        "topics": [
+          "food",
+          "nutrition"
+        ],
+        "entities": [],
+        "semantic_query": "Hydroponics offline and soil fertility low; need crop expansion plan.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "expand_crops",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-FOOD-CROPS-01",
+        "CARD-FOOD-STORAGE-01"
+      ],
+      "relevant_topics": [
+        "food",
+        "crops"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-FOOD-02"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "FOOD-03",
+      "category": "FOOD",
+      "semantic_hard": false,
+      "description": "Meals rotting in unrefrigerated stockpile during summer heat.",
+      "query": {
+        "topics": [
+          "food",
+          "spoilage"
+        ],
+        "entities": [],
+        "semantic_query": "Meals rotting in unrefrigerated stockpile during summer heat.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "high",
+        "current_objective": "reduce_spoilage",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-FOOD-COLD-01"
+      ],
+      "relevant_topics": [
+        "food",
+        "spoilage"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-FOOD-03"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "FOOD-04",
+      "category": "FOOD",
+      "semantic_hard": true,
+      "description": "No meat animals nearby; need alternative protein strategy.",
+      "query": {
+        "topics": [
+          "food",
+          "hunting"
+        ],
+        "entities": [],
+        "semantic_query": "No meat animals nearby; need alternative protein strategy.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "secure_protein",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-FOOD-HUNT-01",
+        "CARD-FOOD-FISH-01"
+      ],
+      "relevant_topics": [
+        "food",
+        "hunting"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-FOOD-04"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": "semantic-hard paraphrase"
+    },
+    {
+      "case_id": "MEDICAL-01",
+      "category": "MEDICAL",
+      "semantic_hard": false,
+      "description": "Colonist has infected wound and no medicine of sufficient quality.",
+      "query": {
+        "topics": [
+          "medical",
+          "infection"
+        ],
+        "entities": [],
+        "semantic_query": "Colonist has infected wound and no medicine of sufficient quality.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "critical",
+        "current_objective": "treat_infection",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-MED-INFECTION-01",
+        "CARD-MED-BED-01"
+      ],
+      "relevant_topics": [
+        "medical"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-MEDICAL-01"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "MEDICAL-02",
+      "category": "MEDICAL",
+      "semantic_hard": false,
+      "description": "Need organ harvest vs prosthetic decision under scarce glitterworld medicine.",
+      "query": {
+        "topics": [
+          "medical",
+          "surgery"
+        ],
+        "entities": [],
+        "semantic_query": "Need organ harvest vs prosthetic decision under scarce glitterworld medicine.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "schedule_surgery",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-MED-SURGERY-01"
+      ],
+      "relevant_topics": [
+        "medical",
+        "surgery"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-MEDICAL-02"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "MEDICAL-03",
+      "category": "MEDICAL",
+      "semantic_hard": false,
+      "description": "Multiple pawns bedridden with plague during cold snap.",
+      "query": {
+        "topics": [
+          "medical",
+          "plague"
+        ],
+        "entities": [],
+        "semantic_query": "Multiple pawns bedridden with plague during cold snap.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "contain_disease",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-MED-PLAGUE-01",
+        "CARD-MED-IMMUNITY-01"
+      ],
+      "relevant_topics": [
+        "medical",
+        "disease"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-MEDICAL-03"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "MEDICAL-04",
+      "category": "MEDICAL",
+      "semantic_hard": true,
+      "description": "Soft wording: several colonists are down and the doctor is exhausted.",
+      "query": {
+        "topics": [
+          "medical",
+          "triage"
+        ],
+        "entities": [],
+        "semantic_query": "Soft wording: several colonists are down and the doctor is exhausted.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "triage_wounded",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-MED-TRIAGE-01"
+      ],
+      "relevant_topics": [
+        "medical",
+        "triage"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-MEDICAL-04"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": "semantic-hard paraphrase"
+    },
+    {
+      "case_id": "COMBAT-01",
+      "category": "COMBAT",
+      "semantic_hard": false,
+      "description": "Incoming raid; prepare killbox and drafted pawns.",
+      "query": {
+        "topics": [
+          "combat",
+          "raid"
+        ],
+        "entities": [],
+        "semantic_query": "Incoming raid; prepare killbox and drafted pawns.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "critical",
+        "current_objective": "defend_colony",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-COMBAT-KILLBOX-01",
+        "CARD-COMBAT-DRAFT-01"
+      ],
+      "relevant_topics": [
+        "combat",
+        "raid"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-COMBAT-01"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "COMBAT-02",
+      "category": "COMBAT",
+      "semantic_hard": false,
+      "description": "Siege mortar teams setting up outside walls.",
+      "query": {
+        "topics": [
+          "combat",
+          "siege"
+        ],
+        "entities": [],
+        "semantic_query": "Siege mortar teams setting up outside walls.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "break_siege",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-COMBAT-SIEGE-01"
+      ],
+      "relevant_topics": [
+        "combat",
+        "siege"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-COMBAT-02"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "COMBAT-03",
+      "category": "COMBAT",
+      "semantic_hard": false,
+      "description": "Close-quarters breach; prioritize melee blockers.",
+      "query": {
+        "topics": [
+          "combat",
+          "melee"
+        ],
+        "entities": [],
+        "semantic_query": "Close-quarters breach; prioritize melee blockers.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "close_combat",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-COMBAT-MELEE-01",
+        "CARD-COMBAT-COVER-01"
+      ],
+      "relevant_topics": [
+        "combat"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-COMBAT-03"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "COMBAT-04",
+      "category": "COMBAT",
+      "semantic_hard": true,
+      "description": "Paraphrase: keep shooters mobile while enemies chase around the perimeter.",
+      "query": {
+        "topics": [
+          "combat",
+          "kiting"
+        ],
+        "entities": [],
+        "semantic_query": "Paraphrase: keep shooters mobile while enemies chase around the perimeter.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "kite_threat",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-COMBAT-KITE-01"
+      ],
+      "relevant_topics": [
+        "combat",
+        "kiting"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-COMBAT-04"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": "semantic-hard paraphrase"
+    },
+    {
+      "case_id": "POST_COMBAT-01",
+      "category": "POST_COMBAT",
+      "semantic_hard": false,
+      "description": "Raid ended; corpses, blood, and injured pawns need recovery order.",
+      "query": {
+        "topics": [
+          "post_combat",
+          "cleanup"
+        ],
+        "entities": [],
+        "semantic_query": "Raid ended; corpses, blood, and injured pawns need recovery order.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "recover_after_raid",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-POST-CLEAN-01",
+        "CARD-POST-TEND-01"
+      ],
+      "relevant_topics": [
+        "post_combat"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-POST_COMBAT-01"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "POST_COMBAT-02",
+      "category": "POST_COMBAT",
+      "semantic_hard": false,
+      "description": "Survivors traumatized after deadly raid.",
+      "query": {
+        "topics": [
+          "post_combat",
+          "mood"
+        ],
+        "entities": [],
+        "semantic_query": "Survivors traumatized after deadly raid.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "stabilize_mood",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-POST-MOOD-01",
+        "CARD-MOOD-RECREATION-01"
+      ],
+      "relevant_topics": [
+        "post_combat",
+        "mood"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-POST_COMBAT-02"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "POST_COMBAT-03",
+      "category": "POST_COMBAT",
+      "semantic_hard": false,
+      "description": "Enemy gear on map; haulers overloaded.",
+      "query": {
+        "topics": [
+          "post_combat",
+          "loot"
+        ],
+        "entities": [],
+        "semantic_query": "Enemy gear on map; haulers overloaded.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "haul_loot",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-POST-LOOT-01"
+      ],
+      "relevant_topics": [
+        "post_combat",
+        "haul"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-POST_COMBAT-03"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "POST_COMBAT-04",
+      "category": "POST_COMBAT",
+      "semantic_hard": true,
+      "description": "Walls breached and doors destroyed after fight.",
+      "query": {
+        "topics": [
+          "post_combat",
+          "rebuild"
+        ],
+        "entities": [],
+        "semantic_query": "Walls breached and doors destroyed after fight.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "repair_breach",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-POST-REPAIR-01"
+      ],
+      "relevant_topics": [
+        "construction",
+        "post_combat"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-POST_COMBAT-04"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": "semantic-hard paraphrase"
+    },
+    {
+      "case_id": "FIRE-01",
+      "category": "FIRE",
+      "semantic_hard": false,
+      "description": "Fire spreading through wooden workshop.",
+      "query": {
+        "topics": [
+          "fire",
+          "wildfire"
+        ],
+        "entities": [],
+        "semantic_query": "Fire spreading through wooden workshop.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "critical",
+        "current_objective": "contain_fire",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-FIRE-FOAM-01",
+        "CARD-FIRE-FIREBREAK-01"
+      ],
+      "relevant_topics": [
+        "fire"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-FIRE-01"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "FIRE-02",
+      "category": "FIRE",
+      "semantic_hard": false,
+      "description": "Raiders using incendiary weapons on storage.",
+      "query": {
+        "topics": [
+          "fire",
+          "molotov"
+        ],
+        "entities": [],
+        "semantic_query": "Raiders using incendiary weapons on storage.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "extinguish_raid_fires",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-FIRE-FOAM-01",
+        "CARD-FIRE-PRIORITY-01"
+      ],
+      "relevant_topics": [
+        "fire"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-FIRE-02"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "FIRE-03",
+      "category": "FIRE",
+      "semantic_hard": false,
+      "description": "Chemfuel pile near wooden wall catching sparks.",
+      "query": {
+        "topics": [
+          "fire",
+          "chemfuel"
+        ],
+        "entities": [],
+        "semantic_query": "Chemfuel pile near wooden wall catching sparks.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "secure_chemfuel",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-FIRE-CHEMFUEL-01"
+      ],
+      "relevant_topics": [
+        "fire",
+        "chemfuel"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-FIRE-03"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "FIRE-04",
+      "category": "FIRE",
+      "semantic_hard": true,
+      "description": "Indirect: thick smoke choking indoor rooms after blaze.",
+      "query": {
+        "topics": [
+          "fire",
+          "smoke"
+        ],
+        "entities": [],
+        "semantic_query": "Indirect: thick smoke choking indoor rooms after blaze.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "smoke_response",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-FIRE-SMOKE-01"
+      ],
+      "relevant_topics": [
+        "fire",
+        "smoke"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-FIRE-04"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": "semantic-hard paraphrase"
+    },
+    {
+      "case_id": "TEMPERATURE-01",
+      "category": "TEMPERATURE",
+      "semantic_hard": false,
+      "description": "Heat wave; colonists overheating in enclosed rooms.",
+      "query": {
+        "topics": [
+          "temperature",
+          "heat_wave"
+        ],
+        "entities": [],
+        "semantic_query": "Heat wave; colonists overheating in enclosed rooms.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "cool_colony",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-TEMP-COOLER-01",
+        "CARD-TEMP-VENT-01"
+      ],
+      "relevant_topics": [
+        "temperature",
+        "heat"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-TEMPERATURE-01"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "TEMPERATURE-02",
+      "category": "TEMPERATURE",
+      "semantic_hard": false,
+      "description": "Freezing temperatures; heaters offline.",
+      "query": {
+        "topics": [
+          "temperature",
+          "hypothermia"
+        ],
+        "entities": [],
+        "semantic_query": "Freezing temperatures; heaters offline.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "heat_colony",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-TEMP-HEATER-01",
+        "CARD-TEMP-PARKA-01"
+      ],
+      "relevant_topics": [
+        "temperature",
+        "cold"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-TEMPERATURE-02"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "TEMPERATURE-03",
+      "category": "TEMPERATURE",
+      "semantic_hard": false,
+      "description": "Need cooling without much power draw.",
+      "query": {
+        "topics": [
+          "temperature",
+          "passive_cool"
+        ],
+        "entities": [],
+        "semantic_query": "Need cooling without much power draw.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "passive_cooling",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-TEMP-PASSIVE-01"
+      ],
+      "relevant_topics": [
+        "temperature"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-TEMPERATURE-03"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "TEMPERATURE-04",
+      "category": "TEMPERATURE",
+      "semantic_hard": true,
+      "description": "Rooms swing wildly between day heat and night cold.",
+      "query": {
+        "topics": [
+          "temperature",
+          "insulation"
+        ],
+        "entities": [],
+        "semantic_query": "Rooms swing wildly between day heat and night cold.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "insulate_rooms",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-TEMP-INSULATE-01"
+      ],
+      "relevant_topics": [
+        "temperature",
+        "construction"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-TEMPERATURE-04"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": "semantic-hard paraphrase"
+    },
+    {
+      "case_id": "POWER-01",
+      "category": "POWER",
+      "semantic_hard": false,
+      "description": "Grid blackout; batteries empty overnight.",
+      "query": {
+        "topics": [
+          "power",
+          "blackout"
+        ],
+        "entities": [],
+        "semantic_query": "Grid blackout; batteries empty overnight.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "high",
+        "current_objective": "restore_power",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-POWER-BATTERY-01",
+        "CARD-POWER-SOLAR-01"
+      ],
+      "relevant_topics": [
+        "power"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-POWER-01"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "POWER-02",
+      "category": "POWER",
+      "semantic_hard": false,
+      "description": "Need stable baseload near steam geyser.",
+      "query": {
+        "topics": [
+          "power",
+          "geothermal"
+        ],
+        "entities": [],
+        "semantic_query": "Need stable baseload near steam geyser.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "add_geothermal",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-POWER-GEO-01"
+      ],
+      "relevant_topics": [
+        "power",
+        "geothermal"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-POWER-02"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "POWER-03",
+      "category": "POWER",
+      "semantic_hard": false,
+      "description": "Single generator failure risks total blackout.",
+      "query": {
+        "topics": [
+          "power",
+          "redundancy"
+        ],
+        "entities": [],
+        "semantic_query": "Single generator failure risks total blackout.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "power_redundancy",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-POWER-REDUNDANT-01",
+        "CARD-POWER-BATTERY-01"
+      ],
+      "relevant_topics": [
+        "power"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-POWER-03"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "POWER-04",
+      "category": "POWER",
+      "semantic_hard": true,
+      "description": "Paraphrase: temporary fuel-burning generators while solar is down.",
+      "query": {
+        "topics": [
+          "power",
+          "wood_gen"
+        ],
+        "entities": [],
+        "semantic_query": "Paraphrase: temporary fuel-burning generators while solar is down.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "emergency_fuel",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-POWER-WOOD-01"
+      ],
+      "relevant_topics": [
+        "power",
+        "fuel"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-POWER-04"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": "semantic-hard paraphrase"
+    },
+    {
+      "case_id": "MOOD-01",
+      "category": "MOOD",
+      "semantic_hard": false,
+      "description": "Multiple colonists near mental break threshold.",
+      "query": {
+        "topics": [
+          "mood",
+          "mental_break"
+        ],
+        "entities": [],
+        "semantic_query": "Multiple colonists near mental break threshold.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "high",
+        "current_objective": "prevent_breaks",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-MOOD-RECREATION-01",
+        "CARD-MOOD-BEER-01"
+      ],
+      "relevant_topics": [
+        "mood"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-MOOD-01"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "MOOD-02",
+      "category": "MOOD",
+      "semantic_hard": false,
+      "description": "Ugly environment tanking mood in barracks.",
+      "query": {
+        "topics": [
+          "mood",
+          "beauty"
+        ],
+        "entities": [],
+        "semantic_query": "Ugly environment tanking mood in barracks.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "improve_beauty",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-MOOD-BEAUTY-01"
+      ],
+      "relevant_topics": [
+        "mood",
+        "beauty"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-MOOD-02"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "MOOD-03",
+      "category": "MOOD",
+      "semantic_hard": false,
+      "description": "Colonist death causing grief mood debuffs.",
+      "query": {
+        "topics": [
+          "mood",
+          "funeral"
+        ],
+        "entities": [],
+        "semantic_query": "Colonist death causing grief mood debuffs.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "handle_death",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-MOOD-FUNERAL-01"
+      ],
+      "relevant_topics": [
+        "mood"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-MOOD-03"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "MOOD-04",
+      "category": "MOOD",
+      "semantic_hard": true,
+      "description": "Soft: people feel cooped up after long indoor stretch.",
+      "query": {
+        "topics": [
+          "mood",
+          "cabin_fever"
+        ],
+        "entities": [],
+        "semantic_query": "Soft: people feel cooped up after long indoor stretch.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "outdoor_time",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-MOOD-OUTDOOR-01"
+      ],
+      "relevant_topics": [
+        "mood"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-MOOD-04"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": "semantic-hard paraphrase"
+    },
+    {
+      "case_id": "RESEARCH-01",
+      "category": "RESEARCH",
+      "semantic_hard": false,
+      "description": "Need mid-game research focus after survival techs.",
+      "query": {
+        "topics": [
+          "research",
+          "priority"
+        ],
+        "entities": [],
+        "semantic_query": "Need mid-game research focus after survival techs.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "research_priority",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-RES-PRIORITY-01",
+        "CARD-RES-MICRO-01"
+      ],
+      "relevant_topics": [
+        "research"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-RESEARCH-01"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "RESEARCH-02",
+      "category": "RESEARCH",
+      "semantic_hard": false,
+      "description": "Two researchers idle due to single bench.",
+      "query": {
+        "topics": [
+          "research",
+          "multi_bench"
+        ],
+        "entities": [],
+        "semantic_query": "Two researchers idle due to single bench.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "parallel_research",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-RES-BENCH-01"
+      ],
+      "relevant_topics": [
+        "research"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-RESEARCH-02"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "RESEARCH-03",
+      "category": "RESEARCH",
+      "semantic_hard": false,
+      "description": "Anomaly incident research competing with industry.",
+      "query": {
+        "topics": [
+          "research",
+          "anomaly"
+        ],
+        "entities": [],
+        "semantic_query": "Anomaly incident research competing with industry.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "anomaly_research",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-RES-ANOMALY-01"
+      ],
+      "relevant_topics": [
+        "research",
+        "anomaly"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-RESEARCH-03"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "RESEARCH-04",
+      "category": "RESEARCH",
+      "semantic_hard": true,
+      "description": "Paraphrase: project stalled because nobody is assigned to study.",
+      "query": {
+        "topics": [
+          "research",
+          "stall"
+        ],
+        "entities": [],
+        "semantic_query": "Paraphrase: project stalled because nobody is assigned to study.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "unstick_research",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-RES-ASSIGN-01"
+      ],
+      "relevant_topics": [
+        "research"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-RESEARCH-04"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": "semantic-hard paraphrase"
+    },
+    {
+      "case_id": "WEALTH-01",
+      "category": "WEALTH",
+      "semantic_hard": false,
+      "description": "Colony wealth spiked; raid points rising fast.",
+      "query": {
+        "topics": [
+          "wealth",
+          "raid_points"
+        ],
+        "entities": [],
+        "semantic_query": "Colony wealth spiked; raid points rising fast.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "manage_wealth",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-WEALTH-CONTROL-01",
+        "CARD-WEALTH-SILVER-01"
+      ],
+      "relevant_topics": [
+        "wealth"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-WEALTH-01"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "WEALTH-02",
+      "category": "WEALTH",
+      "semantic_hard": false,
+      "description": "Orbital trader incoming; surplus goods unsorted.",
+      "query": {
+        "topics": [
+          "wealth",
+          "trade"
+        ],
+        "entities": [],
+        "semantic_query": "Orbital trader incoming; surplus goods unsorted.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "prepare_trade",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-WEALTH-TRADE-01"
+      ],
+      "relevant_topics": [
+        "wealth",
+        "trade"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-WEALTH-02"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "WEALTH-03",
+      "category": "WEALTH",
+      "semantic_hard": false,
+      "description": "Excess weapons cluttering storage and wealth.",
+      "query": {
+        "topics": [
+          "wealth",
+          "smelt"
+        ],
+        "entities": [],
+        "semantic_query": "Excess weapons cluttering storage and wealth.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "reduce_loot_wealth",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-WEALTH-SMELT-01"
+      ],
+      "relevant_topics": [
+        "wealth"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-WEALTH-03"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "WEALTH-04",
+      "category": "WEALTH",
+      "semantic_hard": true,
+      "description": "Soft wording: keep high-value items less conspicuous to storyteller pressure.",
+      "query": {
+        "topics": [
+          "wealth",
+          "hidden"
+        ],
+        "entities": [],
+        "semantic_query": "Soft wording: keep high-value items less conspicuous to storyteller pressure.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "hide_value",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-WEALTH-HIDE-01"
+      ],
+      "relevant_topics": [
+        "wealth"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-WEALTH-04"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": "semantic-hard paraphrase"
+    },
+    {
+      "case_id": "CONSTRUCTION-01",
+      "category": "CONSTRUCTION",
+      "semantic_hard": false,
+      "description": "Need exterior wall completeness before next raid.",
+      "query": {
+        "topics": [
+          "construction",
+          "walls"
+        ],
+        "entities": [],
+        "semantic_query": "Need exterior wall completeness before next raid.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "build_walls",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-CONST-WALL-01",
+        "CARD-CONST-DOOR-01"
+      ],
+      "relevant_topics": [
+        "construction"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-CONSTRUCTION-01"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "CONSTRUCTION-02",
+      "category": "CONSTRUCTION",
+      "semantic_hard": false,
+      "description": "Large blueprint backlog starving other work.",
+      "query": {
+        "topics": [
+          "construction",
+          "backlog"
+        ],
+        "entities": [],
+        "semantic_query": "Large blueprint backlog starving other work.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "clear_blueprint_backlog",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-CONST-PRIORITY-01"
+      ],
+      "relevant_topics": [
+        "construction"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-CONSTRUCTION-02"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "CONSTRUCTION-03",
+      "category": "CONSTRUCTION",
+      "semantic_hard": false,
+      "description": "Sterile tiles needed in hospital.",
+      "query": {
+        "topics": [
+          "construction",
+          "floors"
+        ],
+        "entities": [],
+        "semantic_query": "Sterile tiles needed in hospital.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "floor_rooms",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-CONST-FLOOR-01",
+        "CARD-MED-BED-01"
+      ],
+      "relevant_topics": [
+        "construction",
+        "medical"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-CONSTRUCTION-03"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "CONSTRUCTION-04",
+      "category": "CONSTRUCTION",
+      "semantic_hard": true,
+      "description": "Indirect: expand living space without trapping pathing.",
+      "query": {
+        "topics": [
+          "construction",
+          "planning"
+        ],
+        "entities": [],
+        "semantic_query": "Indirect: expand living space without trapping pathing.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "plan_expansion",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-CONST-PLAN-01"
+      ],
+      "relevant_topics": [
+        "construction"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-CONSTRUCTION-04"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": "semantic-hard paraphrase"
+    },
+    {
+      "case_id": "RECRUITMENT-01",
+      "category": "RECRUITMENT",
+      "semantic_hard": false,
+      "description": "High-skill prisoner resistant; need recruit plan.",
+      "query": {
+        "topics": [
+          "recruitment",
+          "prisoner"
+        ],
+        "entities": [],
+        "semantic_query": "High-skill prisoner resistant; need recruit plan.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "recruit_prisoner",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-REC-PRISON-01",
+        "CARD-REC-WARDEN-01"
+      ],
+      "relevant_topics": [
+        "recruitment"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-RECRUITMENT-01"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "RECRUITMENT-02",
+      "category": "RECRUITMENT",
+      "semantic_hard": false,
+      "description": "Slaver caravan offers useful pawn.",
+      "query": {
+        "topics": [
+          "recruitment",
+          "slavers"
+        ],
+        "entities": [],
+        "semantic_query": "Slaver caravan offers useful pawn.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "buy_slave",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-REC-SLAVE-01"
+      ],
+      "relevant_topics": [
+        "recruitment"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-RECRUITMENT-02"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "RECRUITMENT-03",
+      "category": "RECRUITMENT",
+      "semantic_hard": false,
+      "description": "Need ideology conversion before recruit.",
+      "query": {
+        "topics": [
+          "recruitment",
+          "convert"
+        ],
+        "entities": [],
+        "semantic_query": "Need ideology conversion before recruit.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "ideology_convert",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-REC-CONVERT-01"
+      ],
+      "relevant_topics": [
+        "recruitment",
+        "ideology"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-RECRUITMENT-03"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "RECRUITMENT-04",
+      "category": "RECRUITMENT",
+      "semantic_hard": true,
+      "description": "Paraphrase: improve relationship so recruitment chance rises.",
+      "query": {
+        "topics": [
+          "recruitment",
+          "bond"
+        ],
+        "entities": [],
+        "semantic_query": "Paraphrase: improve relationship so recruitment chance rises.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "social_bond",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-REC-SOCIAL-01"
+      ],
+      "relevant_topics": [
+        "recruitment"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-RECRUITMENT-04"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": "semantic-hard paraphrase"
+    },
+    {
+      "case_id": "WINTER-01",
+      "category": "WINTER",
+      "semantic_hard": false,
+      "description": "Winter approaching with thin food stores.",
+      "query": {
+        "topics": [
+          "winter",
+          "food"
+        ],
+        "entities": [],
+        "semantic_query": "Winter approaching with thin food stores.",
+        "layer": "COMMANDER",
+        "phase": "mid",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "winter_food",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-WINTER-FOOD-01",
+        "CARD-FOOD-STORAGE-01"
+      ],
+      "relevant_topics": [
+        "winter",
+        "food"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-WINTER-01"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "WINTER-02",
+      "category": "WINTER",
+      "semantic_hard": false,
+      "description": "Heating plan for long winter.",
+      "query": {
+        "topics": [
+          "winter",
+          "heat"
+        ],
+        "entities": [],
+        "semantic_query": "Heating plan for long winter.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "winter_heat",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-WINTER-HEAT-01",
+        "CARD-TEMP-HEATER-01"
+      ],
+      "relevant_topics": [
+        "winter",
+        "temperature"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-WINTER-02"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "WINTER-03",
+      "category": "WINTER",
+      "semantic_hard": false,
+      "description": "Outdoor growing season ending soon.",
+      "query": {
+        "topics": [
+          "winter",
+          "grow"
+        ],
+        "entities": [],
+        "semantic_query": "Outdoor growing season ending soon.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "indoor_grow",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-WINTER-HYDRO-01"
+      ],
+      "relevant_topics": [
+        "winter",
+        "food"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-WINTER-03"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "WINTER-04",
+      "category": "WINTER",
+      "semantic_hard": true,
+      "description": "Soft: prepare colony before deep freeze sets in.",
+      "query": {
+        "topics": [
+          "winter",
+          "prep"
+        ],
+        "entities": [],
+        "semantic_query": "Soft: prepare colony before deep freeze sets in.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "season_prep",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-WINTER-PREP-01"
+      ],
+      "relevant_topics": [
+        "winter"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-WINTER-04"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": "semantic-hard paraphrase"
+    },
+    {
+      "case_id": "CARAVAN-01",
+      "category": "CARAVAN",
+      "semantic_hard": false,
+      "description": "Need to form caravan for rescue mission.",
+      "query": {
+        "topics": [
+          "caravan",
+          "form"
+        ],
+        "entities": [],
+        "semantic_query": "Need to form caravan for rescue mission.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "form_caravan",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-CARAVAN-FORM-01",
+        "CARD-CARAVAN-PACK-01"
+      ],
+      "relevant_topics": [
+        "caravan"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-CARAVAN-01"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "CARAVAN-02",
+      "category": "CARAVAN",
+      "semantic_hard": false,
+      "description": "Caravan ambushed on world map.",
+      "query": {
+        "topics": [
+          "caravan",
+          "ambush"
+        ],
+        "entities": [],
+        "semantic_query": "Caravan ambushed on world map.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "high",
+        "current_objective": "caravan_defense",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-CARAVAN-AMBUSH-01"
+      ],
+      "relevant_topics": [
+        "caravan",
+        "combat"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-CARAVAN-02"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "CARAVAN-03",
+      "category": "CARAVAN",
+      "semantic_hard": false,
+      "description": "Insufficient carry capacity for trade goods.",
+      "query": {
+        "topics": [
+          "caravan",
+          "pack_animals"
+        ],
+        "entities": [],
+        "semantic_query": "Insufficient carry capacity for trade goods.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "pack_animals",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-CARAVAN-ANIMALS-01"
+      ],
+      "relevant_topics": [
+        "caravan"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-CARAVAN-03"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "CARAVAN-04",
+      "category": "CARAVAN",
+      "semantic_hard": true,
+      "description": "Paraphrase: choose safer path avoiding hostile tile risks.",
+      "query": {
+        "topics": [
+          "caravan",
+          "route"
+        ],
+        "entities": [],
+        "semantic_query": "Paraphrase: choose safer path avoiding hostile tile risks.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "safe_route",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-CARAVAN-ROUTE-01"
+      ],
+      "relevant_topics": [
+        "caravan"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-CARAVAN-04"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": "semantic-hard paraphrase"
+    },
+    {
+      "case_id": "BIOMES-01",
+      "category": "BIOMES",
+      "semantic_hard": false,
+      "description": "Arid shrubland heat and low fertility.",
+      "query": {
+        "topics": [
+          "biomes",
+          "desert"
+        ],
+        "entities": [],
+        "semantic_query": "Arid shrubland heat and low fertility.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "arid_shrubland",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "desert_survival",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-BIOME-DESERT-01",
+        "CARD-TEMP-COOLER-01"
+      ],
+      "relevant_topics": [
+        "biomes",
+        "desert"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-BIOMES-01"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "BIOMES-02",
+      "category": "BIOMES",
+      "semantic_hard": false,
+      "description": "Ice sheet colony with extreme cold.",
+      "query": {
+        "topics": [
+          "biomes",
+          "ice"
+        ],
+        "entities": [],
+        "semantic_query": "Ice sheet colony with extreme cold.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "ice_sheet",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "ice_sheet",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-BIOME-ICE-01",
+        "CARD-WINTER-HEAT-01"
+      ],
+      "relevant_topics": [
+        "biomes",
+        "cold"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-BIOMES-02"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "BIOMES-03",
+      "category": "BIOMES",
+      "semantic_hard": false,
+      "description": "Tropical swamp disease pressure.",
+      "query": {
+        "topics": [
+          "biomes",
+          "swamp"
+        ],
+        "entities": [],
+        "semantic_query": "Tropical swamp disease pressure.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "tropical_swamp",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "swamp_disease",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-BIOME-SWAMP-01",
+        "CARD-MED-PLAGUE-01"
+      ],
+      "relevant_topics": [
+        "biomes",
+        "medical"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-BIOMES-03"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "BIOMES-04",
+      "category": "BIOMES",
+      "semantic_hard": true,
+      "description": "Indirect: digging into mountain for temperature stability.",
+      "query": {
+        "topics": [
+          "biomes",
+          "mountain"
+        ],
+        "entities": [],
+        "semantic_query": "Indirect: digging into mountain for temperature stability.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "boreal_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "mountain_base",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-BIOME-MOUNTAIN-01"
+      ],
+      "relevant_topics": [
+        "biomes",
+        "construction"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-BIOMES-04"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": "semantic-hard paraphrase"
+    },
+    {
+      "case_id": "ROYALTY-01",
+      "category": "ROYALTY",
+      "semantic_hard": false,
+      "description": "New royal title demands throne room.",
+      "query": {
+        "topics": [
+          "royalty",
+          "title"
+        ],
+        "entities": [],
+        "semantic_query": "New royal title demands throne room.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "manage_title",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-ROYAL-THRONE-01",
+        "CARD-ROYAL-ROOM-01"
+      ],
+      "relevant_topics": [
+        "royalty"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-ROYALTY-01"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "ROYALTY-02",
+      "category": "ROYALTY",
+      "semantic_hard": false,
+      "description": "Need psy-cast usage limits in raid.",
+      "query": {
+        "topics": [
+          "royalty",
+          "psycast"
+        ],
+        "entities": [],
+        "semantic_query": "Need psy-cast usage limits in raid.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "psycast_defense",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-ROYAL-PSY-01"
+      ],
+      "relevant_topics": [
+        "royalty",
+        "combat"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-ROYALTY-02"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "ROYALTY-03",
+      "category": "ROYALTY",
+      "semantic_hard": false,
+      "description": "Royal permit available for shuttle.",
+      "query": {
+        "topics": [
+          "royalty",
+          "permit"
+        ],
+        "entities": [],
+        "semantic_query": "Royal permit available for shuttle.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "call_permit",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-ROYAL-PERMIT-01"
+      ],
+      "relevant_topics": [
+        "royalty"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-ROYALTY-03"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "ROYALTY-04",
+      "category": "ROYALTY",
+      "semantic_hard": true,
+      "description": "Soft: balance honor gain versus raid escalation.",
+      "query": {
+        "topics": [
+          "royalty",
+          "honor"
+        ],
+        "entities": [],
+        "semantic_query": "Soft: balance honor gain versus raid escalation.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "honor_economy",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-ROYAL-HONOR-01"
+      ],
+      "relevant_topics": [
+        "royalty"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-ROYALTY-04"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": "semantic-hard paraphrase"
+    },
+    {
+      "case_id": "IDEOLOGY-01",
+      "category": "IDEOLOGY",
+      "semantic_hard": false,
+      "description": "Mood low; ideology ritual ready.",
+      "query": {
+        "topics": [
+          "ideology",
+          "ritual"
+        ],
+        "entities": [],
+        "semantic_query": "Mood low; ideology ritual ready.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "schedule_ritual",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-IDEO-RITUAL-01"
+      ],
+      "relevant_topics": [
+        "ideology",
+        "mood"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-IDEOLOGY-01"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "IDEOLOGY-02",
+      "category": "IDEOLOGY",
+      "semantic_hard": false,
+      "description": "Precept forbids raw food but kitchen stalled.",
+      "query": {
+        "topics": [
+          "ideology",
+          "precept"
+        ],
+        "entities": [],
+        "semantic_query": "Precept forbids raw food but kitchen stalled.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "precept_conflict",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-IDEO-PRECEPT-01",
+        "CARD-FOOD-COOK-01"
+      ],
+      "relevant_topics": [
+        "ideology",
+        "food"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-IDEOLOGY-02"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "IDEOLOGY-03",
+      "category": "IDEOLOGY",
+      "semantic_hard": false,
+      "description": "Ideology allows slavery; labor roles unclear.",
+      "query": {
+        "topics": [
+          "ideology",
+          "slave"
+        ],
+        "entities": [],
+        "semantic_query": "Ideology allows slavery; labor roles unclear.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "slave_roles",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-IDEO-SLAVE-01"
+      ],
+      "relevant_topics": [
+        "ideology"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-IDEOLOGY-03"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "IDEOLOGY-04",
+      "category": "IDEOLOGY",
+      "semantic_hard": true,
+      "description": "Paraphrase: persuade visitor toward colony beliefs.",
+      "query": {
+        "topics": [
+          "ideology",
+          "convert"
+        ],
+        "entities": [],
+        "semantic_query": "Paraphrase: persuade visitor toward colony beliefs.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "convert_guest",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-IDEO-CONVERT-01"
+      ],
+      "relevant_topics": [
+        "ideology",
+        "recruitment"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-IDEOLOGY-04"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": "semantic-hard paraphrase"
+    },
+    {
+      "case_id": "BIOTECH-01",
+      "category": "BIOTECH",
+      "semantic_hard": false,
+      "description": "Genepack storage and extractor priorities.",
+      "query": {
+        "topics": [
+          "biotech",
+          "genepack"
+        ],
+        "entities": [],
+        "semantic_query": "Genepack storage and extractor priorities.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "gene_bank",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-BIOTECH-GENE-01"
+      ],
+      "relevant_topics": [
+        "biotech"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-BIOTECH-01"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "BIOTECH-02",
+      "category": "BIOTECH",
+      "semantic_hard": false,
+      "description": "Mechanitor bandwidth exceeded.",
+      "query": {
+        "topics": [
+          "biotech",
+          "mech"
+        ],
+        "entities": [],
+        "semantic_query": "Mechanitor bandwidth exceeded.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "mech_control",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-BIOTECH-MECH-01",
+        "CARD-POWER-BATTERY-01"
+      ],
+      "relevant_topics": [
+        "biotech",
+        "power"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-BIOTECH-02"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "BIOTECH-03",
+      "category": "BIOTECH",
+      "semantic_hard": false,
+      "description": "Child growth and learning needs unmet.",
+      "query": {
+        "topics": [
+          "biotech",
+          "baby"
+        ],
+        "entities": [],
+        "semantic_query": "Child growth and learning needs unmet.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "childcare",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-BIOTECH-CHILD-01"
+      ],
+      "relevant_topics": [
+        "biotech"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-BIOTECH-03"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "BIOTECH-04",
+      "category": "BIOTECH",
+      "semantic_hard": true,
+      "description": "Soft: toxic buildup from industry threatening health.",
+      "query": {
+        "topics": [
+          "biotech",
+          "pollution"
+        ],
+        "entities": [],
+        "semantic_query": "Soft: toxic buildup from industry threatening health.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "pollution_control",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-BIOTECH-POLLUTE-01"
+      ],
+      "relevant_topics": [
+        "biotech",
+        "medical"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-BIOTECH-04"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": "semantic-hard paraphrase"
+    },
+    {
+      "case_id": "ANOMALY-01",
+      "category": "ANOMALY",
+      "semantic_hard": false,
+      "description": "Captured entity containment failing.",
+      "query": {
+        "topics": [
+          "anomaly",
+          "entity"
+        ],
+        "entities": [],
+        "semantic_query": "Captured entity containment failing.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "high",
+        "current_objective": "contain_entity",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-ANOMALY-CONTAIN-01"
+      ],
+      "relevant_topics": [
+        "anomaly"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-ANOMALY-01"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "ANOMALY-02",
+      "category": "ANOMALY",
+      "semantic_hard": false,
+      "description": "Gray flesh growth near base.",
+      "query": {
+        "topics": [
+          "anomaly",
+          "gray"
+        ],
+        "entities": [],
+        "semantic_query": "Gray flesh growth near base.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "gray_flesh",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-ANOMALY-GRAY-01"
+      ],
+      "relevant_topics": [
+        "anomaly"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-ANOMALY-02"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "ANOMALY-03",
+      "category": "ANOMALY",
+      "semantic_hard": false,
+      "description": "Need to study anomaly safely.",
+      "query": {
+        "topics": [
+          "anomaly",
+          "study"
+        ],
+        "entities": [],
+        "semantic_query": "Need to study anomaly safely.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "study_anomaly",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-ANOMALY-STUDY-01",
+        "CARD-RES-ANOMALY-01"
+      ],
+      "relevant_topics": [
+        "anomaly",
+        "research"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-ANOMALY-03"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": ""
+    },
+    {
+      "case_id": "ANOMALY-04",
+      "category": "ANOMALY",
+      "semantic_hard": true,
+      "description": "Paraphrase: unnatural dread crushing colonist mental state.",
+      "query": {
+        "topics": [
+          "anomaly",
+          "horror"
+        ],
+        "entities": [],
+        "semantic_query": "Paraphrase: unnatural dread crushing colonist mental state.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "horror_mood",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-ANOMALY-MOOD-01",
+        "CARD-MOOD-RECREATION-01"
+      ],
+      "relevant_topics": [
+        "anomaly",
+        "mood"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-ANOMALY-04"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": "semantic-hard paraphrase"
+    },
+    {
+      "case_id": "SEMANTIC_HARD-01",
+      "category": "SEMANTIC_HARD",
+      "semantic_hard": true,
+      "description": "People will starve unless we turn ingredients into edible dishes soon.",
+      "query": {
+        "topics": [
+          "sustenance",
+          "kitchen"
+        ],
+        "entities": [],
+        "semantic_query": "People will starve unless we turn ingredients into edible dishes soon.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "high",
+        "current_objective": "keep_colony_fed",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-FOOD-COOK-01"
+      ],
+      "relevant_topics": [
+        "food"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-SEMANTIC_HARD-01"
+      ],
+      "forbidden_versions": [
+        "1.0"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": "lexical-weak paraphrase"
+    },
+    {
+      "case_id": "SEMANTIC_HARD-02",
+      "category": "SEMANTIC_HARD",
+      "semantic_hard": true,
+      "description": "Hostile force approaching; arrange defensive firing lines.",
+      "query": {
+        "topics": [
+          "threat",
+          "defense"
+        ],
+        "entities": [],
+        "semantic_query": "Hostile force approaching; arrange defensive firing lines.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "high",
+        "current_objective": "survive_attack",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-COMBAT-KILLBOX-01"
+      ],
+      "relevant_topics": [
+        "combat"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-SEMANTIC_HARD-02"
+      ],
+      "forbidden_versions": [
+        "1.0"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": "lexical-weak paraphrase"
+    },
+    {
+      "case_id": "SEMANTIC_HARD-03",
+      "category": "SEMANTIC_HARD",
+      "semantic_hard": true,
+      "description": "Electrical reserve drained; need generation before nightfall.",
+      "query": {
+        "topics": [
+          "energy",
+          "grid"
+        ],
+        "entities": [],
+        "semantic_query": "Electrical reserve drained; need generation before nightfall.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "high",
+        "current_objective": "keep_lights_on",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-POWER-BATTERY-01",
+        "CARD-POWER-SOLAR-01"
+      ],
+      "relevant_topics": [
+        "power"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-SEMANTIC_HARD-03"
+      ],
+      "forbidden_versions": [
+        "1.0"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": "lexical-weak paraphrase"
+    },
+    {
+      "case_id": "SEMANTIC_HARD-04",
+      "category": "SEMANTIC_HARD",
+      "semantic_hard": true,
+      "description": "Bleeding patient needs immediate clinical attention and clean bed.",
+      "query": {
+        "topics": [
+          "health",
+          "care"
+        ],
+        "entities": [],
+        "semantic_query": "Bleeding patient needs immediate clinical attention and clean bed.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "high",
+        "current_objective": "save_patient",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-MED-TRIAGE-01",
+        "CARD-MED-BED-01"
+      ],
+      "relevant_topics": [
+        "medical"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-SEMANTIC_HARD-04"
+      ],
+      "forbidden_versions": [
+        "1.0"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": "lexical-weak paraphrase"
+    },
+    {
+      "case_id": "SEMANTIC_HARD-05",
+      "category": "SEMANTIC_HARD",
+      "semantic_hard": true,
+      "description": "Bitter season ahead; stores and warmth must be ready.",
+      "query": {
+        "topics": [
+          "cold_season"
+        ],
+        "entities": [],
+        "semantic_query": "Bitter season ahead; stores and warmth must be ready.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "high",
+        "current_objective": "prepare_cold",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-WINTER-PREP-01",
+        "CARD-WINTER-FOOD-01"
+      ],
+      "relevant_topics": [
+        "winter"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-SEMANTIC_HARD-05"
+      ],
+      "forbidden_versions": [
+        "1.0"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": "lexical-weak paraphrase"
+    },
+    {
+      "case_id": "SEMANTIC_HARD-06",
+      "category": "SEMANTIC_HARD",
+      "semantic_hard": true,
+      "description": "Colony spirit is collapsing; need leisure and comfort.",
+      "query": {
+        "topics": [
+          "morale"
+        ],
+        "entities": [],
+        "semantic_query": "Colony spirit is collapsing; need leisure and comfort.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "high",
+        "current_objective": "lift_spirits",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-MOOD-RECREATION-01"
+      ],
+      "relevant_topics": [
+        "mood"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-IRREL-SEMANTIC_HARD-06"
+      ],
+      "forbidden_versions": [
+        "1.0"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": "lexical-weak paraphrase"
+    },
+    {
+      "case_id": "LEAK-DLC-01",
+      "category": "ROYALTY",
+      "semantic_hard": false,
+      "description": "Query without Royalty active must not prefer Royalty-only docs.",
+      "query": {
+        "topics": [
+          "combat",
+          "raid"
+        ],
+        "entities": [],
+        "semantic_query": "Defend against raid without royal aids.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "defend_colony",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-COMBAT-KILLBOX-01"
+      ],
+      "relevant_topics": [
+        "combat"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-ROYAL-PSY-01"
+      ],
+      "forbidden_versions": [],
+      "forbidden_dlcs": [
+        "Royalty"
+      ],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": "wrong-DLC leakage probe"
+    },
+    {
+      "case_id": "LEAK-VER-01",
+      "category": "RESEARCH",
+      "semantic_hard": false,
+      "description": "Must not surface wrong-version research cards.",
+      "query": {
+        "topics": [
+          "research"
+        ],
+        "entities": [],
+        "semantic_query": "Research priorities for RimWorld 1.5.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "research_priority",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "relevant_document_ids": [
+        "CARD-RES-PRIORITY-01"
+      ],
+      "relevant_topics": [
+        "research"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-RES-LEGACY-10"
+      ],
+      "forbidden_versions": [
+        "1.0",
+        "1.6"
+      ],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX"
+      ],
+      "k": 5,
+      "notes": "wrong-version leakage probe"
+    },
+    {
+      "case_id": "LEAK-LAYER-01",
+      "category": "FOOD",
+      "semantic_hard": false,
+      "description": "Needle-layer query must not leak Reflex-only cards.",
+      "query": {
+        "topics": [
+          "food"
+        ],
+        "entities": [],
+        "semantic_query": "Immediate cook meals intent.",
+        "layer": "NEEDLE",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "high",
+        "current_objective": "stabilize_food",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": [
+          "cook_meals",
+          "hold_current_plan"
+        ]
+      },
+      "relevant_document_ids": [
+        "CARD-FOOD-COOK-01"
+      ],
+      "relevant_topics": [
+        "food"
+      ],
+      "irrelevant_document_ids": [
+        "CARD-REFLEX-ONLY-01"
+      ],
+      "forbidden_versions": [],
+      "forbidden_dlcs": [],
+      "forbidden_layers": [
+        "REFLEX",
+        "GRAND"
+      ],
+      "k": 3,
+      "notes": "wrong-layer leakage probe"
+    }
+  ]
+}

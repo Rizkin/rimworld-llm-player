@@ -1,0 +1,31 @@
+{
+  "recorded_at": "2026-09-23T03:50:12.659385+00:00",
+  "status": "OFFLINE_PASS",
+  "exact_boundary": {
+    "case": "current_tick_equals_next_due",
+    "next_due_before": 115000,
+    "current_tick": 115000,
+    "interval": 15000,
+    "next_due_after": 130000,
+    "missed_boundary_count": 0,
+    "ok": true
+  },
+  "multi_interval": {
+    "case": "multi_interval_jump_one_catchup",
+    "next_due_before": 115000,
+    "current_tick": 160000,
+    "intervals_crossed": 3,
+    "next_due_after": 175000,
+    "missed_boundary_count": 3,
+    "ok": true,
+    "note": "callers perform one catch-up review regardless of missed count"
+  },
+  "needle_scheduler": {
+    "due_before_ok": true,
+    "due_at_exact": true,
+    "due_after_multi_jump": true,
+    "scheduled_calls_after_one_mark": 1,
+    "next_scheduled_after": 160000,
+    "ok": true
+  }
+}

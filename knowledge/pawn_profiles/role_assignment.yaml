@@ -1,0 +1,16 @@
+id: one_primary_role
+title: One primary role per pawn
+category: roles
+game_version: "1.5"
+confidence: 0.8
+conditions:
+  day_max: 5
+  population_max: 8
+principles:
+  - Give each pawn one primary skilled job and at most one secondary.
+  - The best Medical pawn is the doctor. If they are also the best shot, keep them undrafted unless the colony is under attack.
+  - Hauling stays temporarily useful while unpacking, then drops below the skilled jobs.
+tradeoffs:
+  - A three-pawn start cannot cover every job. Cooking and construction outrank research.
+sources:
+  - rimworld_wiki_work

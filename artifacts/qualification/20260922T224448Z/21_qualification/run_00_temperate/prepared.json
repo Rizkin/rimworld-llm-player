@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "start_result": "SUCCESS",
+  "tile_id": "100781",
+  "climate": "temperate",
+  "world_seed": "backgammon",
+  "population_start": 3,
+  "game_tick": 216,
+  "day_start": 0,
+  "medicine_start": 0.0,
+  "food_start": 0.0,
+  "power_start": 0.0,
+  "mood_start": 0.512
+}

@@ -1,0 +1,83 @@
+{
+  "id": "PLAYBOOK-LOW_FOOD-0001",
+  "name": "Low Food",
+  "trigger_conditions": [
+    "Food buffer LOW; malnutrition risk emerging"
+  ],
+  "severity_levels": [
+    {
+      "level": "HIGH"
+    },
+    {
+      "level": "CRITICAL",
+      "if": "No harvest soon"
+    }
+  ],
+  "immediate_objectives": [
+    "Stop luxury meals",
+    "Survey raw nutrition",
+    "Force grower focus"
+  ],
+  "priority_order": [
+    "Calories now",
+    "Preserve seed crops",
+    "Trade/hunt bridge"
+  ],
+  "valid_responses": [
+    "Rice emergency plant",
+    "Hunt safe animals",
+    "Buy food from traders"
+  ],
+  "conditional_branches": [
+    {
+      "if": "Raw food available but no meals",
+      "then": "Cook simple or enable paste",
+      "else": "Hunt/forage/trade"
+    },
+    {
+      "if": "Growing season ending",
+      "then": "Prioritize fast rice last harvest",
+      "else": "Balance rice/corn labor"
+    }
+  ],
+  "do_not_do": [
+    "Start lavish meal bills",
+    "Slaughter all breeders immediately without plan"
+  ],
+  "failure_signals": [
+    "Progression into starvation playbook"
+  ],
+  "exit_conditions": [
+    "Food buffer restored above LOW qualitative level"
+  ],
+  "followup_actions": [
+    "Fix freezer/power root cause"
+  ],
+  "grand_implications": [],
+  "commander_implications": [],
+  "needle_implications": [],
+  "reflex_implications": [],
+  "layer": [
+    "COMMANDER",
+    "NEEDLE",
+    "REFLEX"
+  ],
+  "ai_importance": "CRITICAL",
+  "versions": [
+    "1.5"
+  ],
+  "dlc_required": [],
+  "source_ids": [
+    "SRC-000063",
+    "SRC-000100",
+    "SRC-000053"
+  ],
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/Food",
+    "https://www.rimworldwiki.com/wiki/Nutrient_paste_meal",
+    "https://www.rimworldwiki.com/wiki/Events_Guide"
+  ],
+  "confidence": 0.8,
+  "threshold_source_supported": false,
+  "evidence_type": "COMMON_STRATEGY"
+}

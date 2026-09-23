@@ -1,0 +1,15 @@
+id: mood_basics
+title: Mood from food, rest, and shelter
+category: mood
+game_version: "1.5"
+confidence: 0.55
+conditions:
+  day_max: 15
+principles:
+  - Ate raw food is a mood penalty for an ordinary colonist. Cooked meals avoid it.
+  - Nutrient paste trades a mood penalty for food efficiency and no food poisoning.
+  - A pawn who cannot rest or reach a bed will stack needs problems on top of food.
+tradeoffs:
+  - The mood wiki page was not retrieved on 2026-09-22, so this card does not state recreation or beauty numbers.
+sources:
+  - rimworld_wiki_food

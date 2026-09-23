@@ -1,0 +1,308 @@
+{
+  "by_kind": {
+    "biome_change_sensitive": {
+      "failed": 2,
+      "passed": 0,
+      "total": 2
+    },
+    "dlc_change_sensitive": {
+      "failed": 0,
+      "passed": 2,
+      "total": 2
+    },
+    "exact_repeat": {
+      "failed": 0,
+      "passed": 2,
+      "total": 2
+    },
+    "irrelevant_state_stable": {
+      "failed": 0,
+      "passed": 2,
+      "total": 2
+    },
+    "numeric_noise_stable": {
+      "failed": 0,
+      "passed": 2,
+      "total": 2
+    },
+    "objective_change_sensitive": {
+      "failed": 2,
+      "passed": 0,
+      "total": 2
+    }
+  },
+  "case_count": 12,
+  "cases": [
+    {
+      "base_top": [
+        "CARD-0202",
+        "CARD-0199",
+        "CARD-0303",
+        "CARD-0002",
+        "CARD-0201"
+      ],
+      "case_id": "META-STABLE-01",
+      "exact_top_k": true,
+      "jaccard_at_k": 1.0,
+      "kind": "irrelevant_state_stable",
+      "passed": true,
+      "reasons": [],
+      "variant_top": [
+        "CARD-0202",
+        "CARD-0199",
+        "CARD-0303",
+        "CARD-0002",
+        "CARD-0201"
+      ]
+    },
+    {
+      "base_top": [
+        "CARD-0201",
+        "CARD-0187",
+        "CARD-0143",
+        "CARD-0005",
+        "CARD-0144"
+      ],
+      "case_id": "META-STABLE-02",
+      "exact_top_k": true,
+      "jaccard_at_k": 1.0,
+      "kind": "irrelevant_state_stable",
+      "passed": true,
+      "reasons": [],
+      "variant_top": [
+        "CARD-0201",
+        "CARD-0187",
+        "CARD-0143",
+        "CARD-0005",
+        "CARD-0144"
+      ]
+    },
+    {
+      "base_top": [
+        "CARD-0220",
+        "CARD-0214",
+        "CARD-0018",
+        "CARD-0012",
+        "CARD-0008"
+      ],
+      "case_id": "META-BIOME-01",
+      "exact_top_k": true,
+      "jaccard_at_k": 1.0,
+      "kind": "biome_change_sensitive",
+      "passed": false,
+      "reasons": [
+        "relevant_subset_did_not_change"
+      ],
+      "variant_top": [
+        "CARD-0220",
+        "CARD-0214",
+        "CARD-0018",
+        "CARD-0012",
+        "CARD-0008"
+      ]
+    },
+    {
+      "base_top": [
+        "CARD-0185",
+        "CARD-0211",
+        "CARD-0012",
+        "CARD-0222",
+        "CARD-0179"
+      ],
+      "case_id": "META-BIOME-02",
+      "exact_top_k": true,
+      "jaccard_at_k": 1.0,
+      "kind": "biome_change_sensitive",
+      "passed": false,
+      "reasons": [
+        "relevant_subset_did_not_change"
+      ],
+      "variant_top": [
+        "CARD-0185",
+        "CARD-0211",
+        "CARD-0012",
+        "CARD-0222",
+        "CARD-0179"
+      ]
+    },
+    {
+      "base_top": [
+        "CARD-0190",
+        "CARD-0183",
+        "CARD-0004",
+        "CARD-0026",
+        "CARD-0125"
+      ],
+      "case_id": "META-DLC-01",
+      "exact_top_k": false,
+      "jaccard_at_k": 0.25,
+      "kind": "dlc_change_sensitive",
+      "passed": true,
+      "reasons": [],
+      "variant_top": [
+        "CARD-0190",
+        "CARD-0183",
+        "CARD-0013",
+        "CARD-0263",
+        "CARD-0270"
+      ]
+    },
+    {
+      "base_top": [
+        "CARD-0189",
+        "CARD-0182",
+        "CARD-0146",
+        "CARD-0005",
+        "CARD-0015"
+      ],
+      "case_id": "META-DLC-02",
+      "exact_top_k": false,
+      "jaccard_at_k": 0.6666666666666666,
+      "kind": "dlc_change_sensitive",
+      "passed": true,
+      "reasons": [],
+      "variant_top": [
+        "CARD-0189",
+        "CARD-0182",
+        "CARD-0146",
+        "CARD-0005",
+        "CARD-0144"
+      ]
+    },
+    {
+      "base_top": [
+        "CARD-0301",
+        "CARD-0198",
+        "CARD-0009",
+        "CARD-0061",
+        "CARD-0140"
+      ],
+      "case_id": "META-OBJ-01",
+      "exact_top_k": true,
+      "jaccard_at_k": 1.0,
+      "kind": "objective_change_sensitive",
+      "passed": false,
+      "reasons": [
+        "relevant_subset_did_not_change"
+      ],
+      "variant_top": [
+        "CARD-0301",
+        "CARD-0198",
+        "CARD-0009",
+        "CARD-0061",
+        "CARD-0140"
+      ]
+    },
+    {
+      "base_top": [
+        "CARD-0183",
+        "CARD-0184",
+        "CARD-0026",
+        "CARD-0127",
+        "CARD-0024"
+      ],
+      "case_id": "META-OBJ-02",
+      "exact_top_k": true,
+      "jaccard_at_k": 1.0,
+      "kind": "objective_change_sensitive",
+      "passed": false,
+      "reasons": [
+        "relevant_subset_did_not_change"
+      ],
+      "variant_top": [
+        "CARD-0183",
+        "CARD-0184",
+        "CARD-0026",
+        "CARD-0127",
+        "CARD-0024"
+      ]
+    },
+    {
+      "base_top": [
+        "CARD-0197",
+        "CARD-0211",
+        "CARD-0140",
+        "CARD-0224",
+        "CARD-0298"
+      ],
+      "case_id": "META-REPEAT-01",
+      "exact_top_k": true,
+      "jaccard_at_k": 1.0,
+      "kind": "exact_repeat",
+      "passed": true,
+      "reasons": [],
+      "variant_top": [
+        "CARD-0197",
+        "CARD-0211",
+        "CARD-0140",
+        "CARD-0224",
+        "CARD-0298"
+      ]
+    },
+    {
+      "base_top": [
+        "CARD-0194",
+        "CARD-0191",
+        "CARD-0006"
+      ],
+      "case_id": "META-REPEAT-02",
+      "exact_top_k": true,
+      "jaccard_at_k": 1.0,
+      "kind": "exact_repeat",
+      "passed": true,
+      "reasons": [],
+      "variant_top": [
+        "CARD-0194",
+        "CARD-0191",
+        "CARD-0006"
+      ]
+    },
+    {
+      "base_top": [
+        "CARD-0197",
+        "CARD-0202",
+        "CARD-0002",
+        "CARD-0109",
+        "CARD-0044"
+      ],
+      "case_id": "META-NOISE-01",
+      "exact_top_k": true,
+      "jaccard_at_k": 1.0,
+      "kind": "numeric_noise_stable",
+      "passed": true,
+      "reasons": [],
+      "variant_top": [
+        "CARD-0197",
+        "CARD-0202",
+        "CARD-0002",
+        "CARD-0109",
+        "CARD-0044"
+      ]
+    },
+    {
+      "base_top": [
+        "CARD-0203",
+        "CARD-0207",
+        "CARD-0088",
+        "CARD-0123",
+        "CARD-0086"
+      ],
+      "case_id": "META-NOISE-02",
+      "exact_top_k": true,
+      "jaccard_at_k": 1.0,
+      "kind": "numeric_noise_stable",
+      "passed": true,
+      "reasons": [],
+      "variant_top": [
+        "CARD-0203",
+        "CARD-0207",
+        "CARD-0088",
+        "CARD-0123",
+        "CARD-0086"
+      ]
+    }
+  ],
+  "failed": 4,
+  "pass_rate": 0.6666666666666666,
+  "passed": 8
+}

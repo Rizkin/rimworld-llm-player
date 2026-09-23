@@ -1,0 +1,8 @@
+{
+  "ok": false,
+  "route": "/api/extensions/rimplayer-bridge/health",
+  "http_status": null,
+  "category": "NETWORK_FAILURE",
+  "error_message": "All connection attempts failed",
+  "body": null
+}

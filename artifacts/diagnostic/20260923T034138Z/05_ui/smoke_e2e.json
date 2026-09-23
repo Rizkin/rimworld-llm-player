@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "result_level": "SMOKE_PASS",
+  "note": "Route/live/runs/ws smoke after UI_BACKEND_NOT_RUNNING fix. Full qualify dashboard blocked by D-20260923-002 (port conflict) then RIMAPI not ready; artifact artifacts/qualification/20260923T033636Z left as FAIL. Historical 20260922T220709Z not replaced.",
+  "checks": {
+    "routes_home_200": true,
+    "live_200": true,
+    "runs_200": true,
+    "strategy_200": true,
+    "ws_upgrade": true,
+    "new_bundle_served": true,
+    "ai_chain_projection_plain_tool": true,
+    "dashboard_never_calls_rimapi": true
+  },
+  "qualify_dashboard_blocker": {
+    "attempt_artifact": "artifacts/qualification/20260923T033636Z",
+    "failure_class": "RuntimeError",
+    "ui_code": "UI_PORT_CONFLICT",
+    "detail": "Qualifier could not bind 8787 while diagnostic dashboard was running; RIMAPI also failed to answer after RimWorld launch."
+  },
+  "ai_chain_files": [
+    "dashboard/src/model.ts",
+    "dashboard/src/components.tsx",
+    "dashboard/src/pages.tsx",
+    "dashboard/src/types.ts",
+    "dashboard/src/styles.css",
+    "dashboard/src/deck.test.tsx",
+    "src/rimplayer/dashboard/projection.py"
+  ]
+}

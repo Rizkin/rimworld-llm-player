@@ -1,0 +1,17 @@
+{
+  "run_id": "20260922T203602Z",
+  "rows": [
+    {
+      "feature": "Live phase:hierarchy",
+      "implemented": true,
+      "offline": "NOT_TESTABLE",
+      "live_observed": "LIVE_OBSERVED",
+      "live_exercised": "LIVE_EXERCISED",
+      "e2e": "E2E_PASS",
+      "artifact": "20_integrated/REPORT.md",
+      "run_id": "20260922T203602Z",
+      "result": "E2E_PASS",
+      "known_limitation": "grand_real=1 commander_real=3 needle_real=14 shared=1/1"
+    }
+  ]
+}

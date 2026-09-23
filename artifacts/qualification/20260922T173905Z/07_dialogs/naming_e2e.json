@@ -1,0 +1,152 @@
+{
+  "ok": false,
+  "window_types_seen": [
+    "Dialog_NamePlayerFactionAndSettlement"
+  ],
+  "start": {
+    "ok": true,
+    "reason": null,
+    "path": [
+      "attach_or_cold_start",
+      "load_rimplayer_A",
+      "start_game",
+      "main_menu",
+      "playing"
+    ],
+    "tile_id": "100781"
+  },
+  "bridge_exercise": {
+    "before": {
+      "faction_name": "New Arrivals",
+      "settlement_name": "Colony",
+      "faction_raw": {
+        "load_id": 14,
+        "def_name": "PlayerColony",
+        "name": "New Arrivals",
+        "is_player": true,
+        "leader_title": "Divine Whiphand",
+        "leader_id": 0
+      },
+      "settlement_raw": [
+        {
+          "id": 66,
+          "name": "Colony",
+          "tile_id": 100781,
+          "faction": {
+            "load_id": 14,
+            "def_name": "PlayerColony",
+            "name": "New Arrivals",
+            "is_player": true,
+            "leader_title": "Divine Whiphand",
+            "leader_id": 0
+          }
+        }
+      ]
+    },
+    "after": {
+      "faction_name": "New Arrivals",
+      "settlement_name": "Colony",
+      "faction_raw": {
+        "load_id": 14,
+        "def_name": "PlayerColony",
+        "name": "New Arrivals",
+        "is_player": true,
+        "leader_title": "Divine Whiphand",
+        "leader_id": 0
+      },
+      "settlement_raw": [
+        {
+          "id": 66,
+          "name": "Colony",
+          "tile_id": 100781,
+          "faction": {
+            "load_id": 14,
+            "def_name": "PlayerColony",
+            "name": "New Arrivals",
+            "is_player": true,
+            "leader_title": "Divine Whiphand",
+            "leader_id": 0
+          }
+        }
+      ]
+    },
+    "cycle_resolved": 0
+  },
+  "path": "detect \u2192 SPECIAL_HANDLER \u2192 Faction-001/Colony-001 \u2192 ActionIntent \u2192 ActionExecutor \u2192 RimPlayerBridge \u2192 verify name \u2192 close \u2192 /ui/windows absent \u2192 ticks advance",
+  "dialog_source": "synthetic_bridge_e2e",
+  "assigned_names": [
+    "Faction-001",
+    "Colony-001"
+  ],
+  "verified_faction": "New Arrivals",
+  "verified_settlement": "Colony",
+  "windows_absent": true,
+  "ticks_advanced": true,
+  "llm_used": false,
+  "events": [
+    {
+      "event_id": "08796552-478d-4818-b302-4f938c9ea798",
+      "run_id": "3cc44ca9-3b23-4a83-85cb-4fd084a501db",
+      "timeline_id": "2734b475-dafe-4820-a92b-1c136e8f1c97",
+      "game_tick": 35,
+      "day": 0,
+      "fingerprint": "999df7778f5b1689a8500bb9",
+      "category": "NAMING",
+      "severity": "MEDIUM",
+      "title": "Name faction and settlement",
+      "body_hash": "00e59ee7c71d480ee2be554dd9cd1de3c191dc61f59cca4e30266c4b2b34b4bb",
+      "body_summary": "Name your faction and settlement",
+      "status": "ESCALATED",
+      "action": "escalate",
+      "window_type": "Dialog_NamePlayerFactionAndSettlement",
+      "first_seen_tick": 35,
+      "attempt_count": 1,
+      "escalated": 1,
+      "created_at": "2026-09-22T17:40:28.153098+00:00"
+    }
+  ],
+  "resolutions": [
+    {
+      "resolution_id": "c8145a79-32ce-4beb-ad75-34cfe8669a4b",
+      "event_id": "08796552-478d-4818-b302-4f938c9ea798",
+      "run_id": "3cc44ca9-3b23-4a83-85cb-4fd084a501db",
+      "timeline_id": "2734b475-dafe-4820-a92b-1c136e8f1c97",
+      "game_tick": 35,
+      "day": 0,
+      "fingerprint": "999df7778f5b1689a8500bb9",
+      "category": "NAMING",
+      "title": "Name faction and settlement",
+      "body_hash": "00e59ee7c71d480ee2be554dd9cd1de3c191dc61f59cca4e30266c4b2b34b4bb",
+      "body_summary": "Name your faction and settlement",
+      "status": "ESCALATED",
+      "action": "escalate",
+      "success": 0,
+      "error": "bridge unavailable",
+      "resolved_at": "2026-09-22T17:40:28.893409+00:00",
+      "escalated": 1,
+      "assigned_name": null,
+      "created_at": "2026-09-22T17:40:28.893409+00:00"
+    }
+  ],
+  "remaining_windows": [
+    "ImmediateWindow",
+    "ImmediateWindow"
+  ],
+  "name_probe": {
+    "faction": {
+      "load_id": 14,
+      "def_name": "PlayerColony",
+      "name": "New Arrivals",
+      "is_player": true,
+      "leader_title": "Divine Whiphand",
+      "leader_id": 0
+    },
+    "settlement": "Colony"
+  },
+  "tick_before": 77,
+  "tick_after": 446,
+  "intent_path_ok": true,
+  "faction_ok": false,
+  "settlement_ok": false,
+  "reason": "naming_verification_failed"
+}

@@ -1,0 +1,231 @@
+{
+  "scenario": "medical",
+  "scenario_id": "SCENARIO-03",
+  "verdict": "BLOCKED_API_CAPABILITY",
+  "runner_verdict": "PASS",
+  "gate_9b_touched": false,
+  "normal_profile_touched": false,
+  "artifact_dir": "artifacts\\scenarios\\20260923T063437Z\\medical",
+  "contract_capability": "INSUFFICIENT_EDIT_HEALTH",
+  "harness_capability": "SUFFICIENT_INJURE_EXTENSION",
+  "setup_calls": [],
+  "cleanup_calls": [],
+  "controller_response": {},
+  "cleanup": {
+    "ok": true,
+    "method": "baseline_reload_only",
+    "attempted": false,
+    "note": "medical cleanup is baseline checkpoint reload, not admin heal"
+  },
+  "baseline": {
+    "save_name": "rimplayer_scenario_medical_baseline",
+    "game_tick": 17666,
+    "colonist_ids": [
+      162,
+      165,
+      168
+    ],
+    "drafted_ids": [],
+    "alerts": [
+      {
+        "label": "Need colonist beds",
+        "explanation": "You have more colonists than you have colonist beds. Someone will lack a place to sleep.\n\nEither make more beds, or change a prisoner bed to a colonist bed.\n\nIf you have no resources, sleeping spots are free and can be placed instantly.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Hunter lacks suitable weapon",
+        "explanation": "A colonist is assigned to work as a hunter but does not have a ranged weapon appropriate for hunting.\n\nThey will not hunt until they are carrying an appropriate weapon.\n\nThe following colonists are assigned as hunters and need suitable ranged weapons:\n  - JT",
+        "priority": "High",
+        "targets": [
+          162
+        ],
+        "cells": []
+      }
+    ],
+    "population": 3,
+    "map_id": 0,
+    "patient_id": 165,
+    "patient": {
+      "patient_id": 165,
+      "found": true,
+      "bleeding": false,
+      "bleed_rate": 0.0,
+      "downed": false,
+      "drafted": false,
+      "is_tended": false,
+      "tendable_now": false,
+      "hediffs": [],
+      "urgent_medical_alert": false,
+      "game_tick": 17666
+    },
+    "doctors": [
+      {
+        "id": 162,
+        "medicine": 5,
+        "drafted": false
+      },
+      {
+        "id": 168,
+        "medicine": 2,
+        "drafted": false
+      }
+    ],
+    "program_state": "Playing"
+  },
+  "injury_setup": {},
+  "treatment_verification": {},
+  "reset": {
+    "ok": true,
+    "baseline": "rimplayer_scenario_medical_baseline",
+    "reload_tick": 19795,
+    "hostile_after": 0,
+    "hostile_presence_after": false,
+    "combat_phase_after": "NO_THREAT",
+    "population_after": 3,
+    "drafted_after": [],
+    "paused_after": false,
+    "windows_after": [
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      },
+      {
+        "window_type": "EditWindow_Log",
+        "force_pause": false
+      },
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      }
+    ],
+    "blocking_dialog": false,
+    "baseline_tick": 17666,
+    "baseline_colonist_ids": [
+      162,
+      165,
+      168
+    ]
+  },
+  "failures": [
+    {
+      "category": "BLOCKED_API_CAPABILITY",
+      "message": "injure extension missing"
+    }
+  ],
+  "ctrl001": [],
+  "harness_treated": false,
+  "catalogue": {
+    "SCN-001": "no-progress watchdog (30s)",
+    "CTRL-001": "disabled Hauling/Hunting proposals (catalogue only)",
+    "UX-001": "banner ASCII (SCENARIO-03)"
+  },
+  "wall_time_s": 25.148,
+  "injury_docs": {
+    "rimapi_edit_health_can_injure": false,
+    "chosen_path": "rimplayer-test/injure extension",
+    "edit_health_route": "/api/v1/pawn/edit/health",
+    "injure_route": "/api/extensions/rimplayer-test/injure"
+  },
+  "savedata": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+  "bot_disposable": true,
+  "run_id": "6414e7bb-10e6-4e29-8fba-df6bef9411f3",
+  "timeline_id": "85bcc2ab-33bf-49fb-bec5-bac2be049f33",
+  "prepare": {
+    "ok": true,
+    "suite": "run_prepare",
+    "mode": "attached",
+    "tile_id": null,
+    "population": 3,
+    "game_tick": 17396
+  },
+  "pre_baseline": {
+    "game_tick": 17666,
+    "population": 3,
+    "hostile_presence": false,
+    "hostile_count": 0,
+    "combat_phase": "NO_THREAT",
+    "under_attack": false,
+    "colonist_ids": [
+      162,
+      165,
+      168
+    ],
+    "drafted_ids": [],
+    "alerts": [
+      {
+        "label": "Need colonist beds",
+        "explanation": "You have more colonists than you have colonist beds. Someone will lack a place to sleep.\n\nEither make more beds, or change a prisoner bed to a colonist bed.\n\nIf you have no resources, sleeping spots are free and can be placed instantly.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Hunter lacks suitable weapon",
+        "explanation": "A colonist is assigned to work as a hunter but does not have a ranged weapon appropriate for hunting.\n\nThey will not hunt until they are carrying an appropriate weapon.\n\nThe following colonists are assigned as hunters and need suitable ranged weapons:\n  - JT",
+        "priority": "High",
+        "targets": [
+          162
+        ],
+        "cells": []
+      }
+    ],
+    "paused": false,
+    "map_id": 0
+  },
+  "injure_capability": {
+    "ok": false,
+    "http_status": 200,
+    "route": "/api/extensions/rimplayer-test/health",
+    "error_message": null,
+    "body": {
+      "extension": "rimplayer-test",
+      "status": "ok",
+      "capability": "clear-raid"
+    },
+    "has_injure": false
+  },
+  "reason": "BLOCKED_API_CAPABILITY",
+  "suite_continue": true,
+  "setup_not_gameplay_actions": true,
+  "phase_timeline": [
+    {
+      "from": "STARTING",
+      "to": "STARTING",
+      "game_tick": 0,
+      "wall_s": 0.0,
+      "note": "prepare_colony"
+    },
+    {
+      "from": "STARTING",
+      "to": "BASELINE",
+      "game_tick": 17666,
+      "wall_s": 7.599,
+      "note": ""
+    },
+    {
+      "from": "BASELINE",
+      "to": "TRIGGERING",
+      "game_tick": 17666,
+      "wall_s": 2.947,
+      "note": ""
+    },
+    {
+      "from": "TRIGGERING",
+      "to": "RESETTING",
+      "game_tick": 19038,
+      "wall_s": 0.037,
+      "note": ""
+    },
+    {
+      "from": "RESETTING",
+      "to": "COMPLETE",
+      "game_tick": 19795,
+      "wall_s": 14.272,
+      "note": ""
+    }
+  ],
+  "no_progress_events": 0,
+  "pause_events": []
+}

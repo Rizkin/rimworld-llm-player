@@ -1,0 +1,220 @@
+{
+  "BASE_DESIGN": [
+    "STRAT-BASE-0001",
+    "STRAT-BASE-0002"
+  ],
+  "CARAVAN": [
+    "STRAT-CARAVAN-0001"
+  ],
+  "EARLY_GAME": [
+    "STRAT-EARLY-0001",
+    "STRAT-EARLY-0002",
+    "STRAT-EARLY-0003",
+    "STRAT-EARLY-0004"
+  ],
+  "ECONOMY": [
+    "STRAT-ECON-0001",
+    "STRAT-ECON-0002"
+  ],
+  "FOOD": [
+    "STRAT-FOOD-0001",
+    "STRAT-FOOD-0002",
+    "STRAT-FOOD-0003",
+    "STRAT-FOOD-0004"
+  ],
+  "LATE_GAME": [
+    "STRAT-LATE-0001",
+    "STRAT-LATE-0002",
+    "STRAT-LATE-0003"
+  ],
+  "LIBRARY": [
+    "STRAT-LIB-0001"
+  ],
+  "LIBRARY_INDEX": [
+    "STRAT-CATALOG-0001",
+    "STRAT-CATALOG-0002",
+    "STRAT-CATALOG-0003",
+    "STRAT-CATALOG-0004",
+    "STRAT-CATALOG-0005",
+    "STRAT-CATALOG-0006",
+    "STRAT-CATALOG-0007",
+    "STRAT-CATALOG-0008",
+    "STRAT-CATALOG-0009",
+    "STRAT-CATALOG-0010",
+    "STRAT-CATALOG-0011",
+    "STRAT-CATALOG-0012",
+    "STRAT-CATALOG-0013",
+    "STRAT-CATALOG-0014",
+    "STRAT-CATALOG-0015",
+    "STRAT-CATALOG-0016",
+    "STRAT-CATALOG-0017",
+    "STRAT-CATALOG-0018",
+    "STRAT-CATALOG-0019",
+    "STRAT-CATALOG-0020",
+    "STRAT-CATALOG-0021"
+  ],
+  "MID_GAME": [
+    "STRAT-MID-0001",
+    "STRAT-MID-0002",
+    "STRAT-MID-0003",
+    "STRAT-MID-0004"
+  ],
+  "RECRUITMENT": [
+    "STRAT-RECRUIT-0001"
+  ],
+  "TRADE": [
+    "STRAT-TRADE-0001"
+  ],
+  "combat": [
+    "CARD-0004",
+    "CARD-0017",
+    "CARD-0024",
+    "CARD-0025",
+    "CARD-0026",
+    "CARD-0027",
+    "CARD-0028",
+    "CARD-0182",
+    "CARD-0183",
+    "CARD-0184",
+    "CARD-0185",
+    "CARD-0186",
+    "CARD-0187",
+    "CARD-0188",
+    "CARD-0189",
+    "CARD-0190",
+    "CARD-0191",
+    "STRAT-COMBAT-0001",
+    "STRAT-COMBAT-0002",
+    "STRAT-COMBAT-0003",
+    "STRAT-COMBAT-0004",
+    "STRAT-COMBAT-0005"
+  ],
+  "defense": [
+    "CARD-0004",
+    "CARD-0029",
+    "CARD-0030",
+    "CARD-0031",
+    "CARD-0032",
+    "CARD-0033",
+    "STRAT-DEFENSE-0001",
+    "STRAT-DEFENSE-0002",
+    "STRAT-DEFENSE-0003",
+    "STRAT-DEFENSE-0004",
+    "STRAT-DEFENSE-0005"
+  ],
+  "economy": [
+    "CARD-0002",
+    "CARD-0003",
+    "CARD-0019"
+  ],
+  "food": [
+    "CARD-0002",
+    "CARD-0018",
+    "CARD-0197",
+    "CARD-0198",
+    "CARD-0199",
+    "CARD-0200",
+    "CARD-0201",
+    "CARD-0202",
+    "CARD-0203"
+  ],
+  "health": [
+    "STRAT-HEALTH-0001",
+    "STRAT-HEALTH-0002"
+  ],
+  "mood": [
+    "STRAT-MOOD-0001",
+    "STRAT-MOOD-0002",
+    "STRAT-MOOD-0003"
+  ],
+  "power": [
+    "STRAT-POW-0001",
+    "STRAT-POWER-0001",
+    "STRAT-POWER-0002",
+    "STRAT-POWER-0003"
+  ],
+  "research": [
+    "STRAT-RESEARCH-0001",
+    "STRAT-RESEARCH-0002",
+    "STRAT-RESEARCH-0003"
+  ],
+  "strategy_cards": [
+    "CARD-0021",
+    "CARD-0022",
+    "CARD-0023",
+    "CARD-0024",
+    "CARD-0025",
+    "CARD-0026",
+    "CARD-0027",
+    "CARD-0028",
+    "CARD-0029",
+    "CARD-0030",
+    "CARD-0031",
+    "CARD-0032",
+    "CARD-0033",
+    "CARD-0034",
+    "CARD-0035",
+    "CARD-0036",
+    "CARD-0037",
+    "CARD-0038",
+    "CARD-0039",
+    "CARD-0040",
+    "CARD-0041",
+    "CARD-0042",
+    "CARD-0043",
+    "CARD-0044",
+    "CARD-0045",
+    "CARD-0046",
+    "CARD-0047",
+    "CARD-0048",
+    "CARD-0049",
+    "CARD-0050",
+    "CARD-0051",
+    "CARD-0052",
+    "CARD-0053",
+    "CARD-0054",
+    "CARD-0055",
+    "CARD-0056",
+    "CARD-0057",
+    "CARD-0058",
+    "CARD-0059",
+    "CARD-0060",
+    "CARD-0061",
+    "CARD-0062",
+    "CARD-0063",
+    "CARD-0064",
+    "CARD-0065",
+    "CARD-0066",
+    "CARD-0067",
+    "CARD-0068",
+    "CARD-0069",
+    "CARD-0070",
+    "CARD-0071",
+    "CARD-0072",
+    "CARD-0073",
+    "CARD-0074",
+    "CARD-0075",
+    "CARD-0076",
+    "CARD-0077",
+    "CARD-0078",
+    "CARD-0079",
+    "CARD-0080",
+    "CARD-0081",
+    "CARD-0082",
+    "CARD-0083",
+    "CARD-0084",
+    "CARD-0085",
+    "CARD-0086",
+    "CARD-0087",
+    "CARD-0088"
+  ],
+  "wealth": [
+    "CARD-0003",
+    "CARD-0086",
+    "CARD-0087",
+    "CARD-0088",
+    "STRAT-WEALTH-0001",
+    "STRAT-WEALTH-0002",
+    "STRAT-WEALTH-0003"
+  ]
+}

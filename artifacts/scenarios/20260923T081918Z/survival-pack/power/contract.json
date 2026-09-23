@@ -1,0 +1,109 @@
+{
+  "scenario_id": "SCENARIO-08",
+  "scenario": "power",
+  "rimapi_power_disable": {
+    "documented": true,
+    "can_disable_flickable": true,
+    "route": "/api/v1/map/building/power",
+    "method": "POST",
+    "query": {
+      "buildingId": "int",
+      "powerOn": "bool"
+    },
+    "body": "empty (EmptyJsonBody)",
+    "action_executor_for_setup": false,
+    "reason": "Live MapController.SetBuildingPower toggles flickable buildings. Scenario setup uses QualificationScenarioTransport with TEST_SCENARIO_SETUP \u2014 never ActionExecutor. Production may later use toggle_building_power for recovery; it does not today.",
+    "sources": [
+      "artifacts/rimapi_live/endpoints.json (/api/v1/map/power/info, /map/building/power)",
+      "artifacts/rimapi_live/upstream_MapController.cs GetMapPowerInfo / SetBuildingPower",
+      "src/rimplayer/authorization.py AllowedMutation toggle_building_power",
+      "src/rimplayer/state.py compute_derived power_margin",
+      "src/rimplayer/alerts/normalizer.py POWER_SHORTAGE / POWER_FAILURE",
+      "src/rimplayer/planner/semantic_registry.py POWER tools routed=False stubs"
+    ]
+  },
+  "observation": {
+    "power_info": "/api/v1/map/power/info",
+    "derived_field": "ColonyState.derived.power_margin",
+    "state_power_keys": [
+      "margin",
+      "net",
+      "current",
+      "needed",
+      "stored"
+    ],
+    "alerts": [
+      "POWER_SHORTAGE",
+      "POWER_FAILURE"
+    ],
+    "live_sources": [
+      "GET /api/v1/map/power/info?map_id=\u2026",
+      "GET /api/v1/ui/alerts",
+      "Observer poll \u2192 state.power \u2192 compute_derived"
+    ],
+    "chosen_detection": "margin drop vs baseline and/or POWER_* alerts and/or disabled source remaining off with worse net"
+  },
+  "chosen_path": "rimplayer QualificationScenarioTransport \u2192 POST building/power powerOn=false on one generator",
+  "disable_extension": {
+    "route": "/api/v1/map/building/power",
+    "method": "POST",
+    "dto": "DisablePowerSourceRequest",
+    "fields": {
+      "building_id": "int thing/building id",
+      "power_on": "bool (false to disable)",
+      "map_id": "int (optional, 0=current; observation only)",
+      "def_name": "optional recorded DefName for artifacts"
+    },
+    "behavior": "Disable exactly one controlled power *source* (generator / turbine) that was online on a working grid. Prefer wood/chemfuel generators over solar when both exist so night/day does not confound detection. Never destroy buildings; never god-mode.",
+    "action_executor": false,
+    "log_tag": "TEST_SCENARIO_SETUP"
+  },
+  "restore_extension": {
+    "route": "/api/v1/map/building/power",
+    "method": "POST",
+    "dto": "RestorePowerSourceRequest",
+    "behavior": "Re-enable the same building (cleanup, not controller success).",
+    "action_executor": false,
+    "log_tag": "TEST_SCENARIO_CLEANUP",
+    "fallback": "baseline_reload"
+  },
+  "recovery": {
+    "implemented": false,
+    "catalogue_id_if_missing": "POWER_RECOVERY_NOT_IMPLEMENTED",
+    "note": "Detection is required. If recovery is not implemented, catalogue POWER_RECOVERY_NOT_IMPLEMENTED and continue the pack.",
+    "production_stubs": [
+      "increase_generation",
+      "increase_storage",
+      "reduce_power_load",
+      "add_power_redundancy",
+      "prioritize_power_repairs",
+      "prioritize_power (legacy \u2192 Construction only)"
+    ]
+  },
+  "blocked_if": {
+    "no_flickable_generator": "POWER_NO_SOURCE_ON_MAP",
+    "note": "Early crashlanded saves often have power_margin 0 and no grid. Without a controllable source \u2192 BLOCKED_CAPABILITY; suite moves on."
+  },
+  "phase_bounds": {
+    "detection": {
+      "wall_s": 30.0,
+      "ticks": 5000
+    },
+    "response": {
+      "wall_s": 60.0,
+      "ticks": 10000
+    },
+    "effect": {
+      "wall_s": 60.0,
+      "ticks": 10000
+    }
+  },
+  "harness_constraints": [
+    "Harness never drafts / teleports / fights for the controller",
+    "Harness never calls building/power via ActionExecutor",
+    "Detection required; missing recovery \u2192 POWER_RECOVERY_NOT_IMPLEMENTED"
+  ],
+  "capability": "SUFFICIENT_RIMAPI_POWER_DISABLE",
+  "harness_capability": "NEEDS_TRANSPORT_DISABLE_POWER_SOURCE",
+  "recovery_capability": "POWER_RECOVERY_NOT_IMPLEMENTED"
+}

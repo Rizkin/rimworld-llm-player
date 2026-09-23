@@ -1,0 +1,97 @@
+{
+  "ok": false,
+  "before": {
+    "food_days": 5.416666666666666,
+    "food_band": "STABLE",
+    "starving_colonists": 0,
+    "meal_stacks": 0,
+    "raw_food_stacks": 0,
+    "accessible_food_stacks": 0,
+    "food_alert": true,
+    "food_alerts": [
+      {
+        "label": "Low food",
+        "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 3\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Need meal source",
+        "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+        "priority": "Medium",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Animal starvation",
+        "explanation": "These colony animals are starving:\n  - Doll (labrador retriever)\n\nGet them some food.",
+        "priority": "Medium",
+        "targets": [
+          11028
+        ],
+        "cells": []
+      }
+    ],
+    "hunger_levels": [
+      0.225200161,
+      0.220800072,
+      0.225200161
+    ],
+    "hunger_min": 0.220800072,
+    "hunger_exposed": true,
+    "game_tick": 378718
+  },
+  "after": {
+    "food_days": 5.416666666666666,
+    "food_band": "STABLE",
+    "starving_colonists": 0,
+    "meal_stacks": 0,
+    "raw_food_stacks": 0,
+    "accessible_food_stacks": 0,
+    "food_alert": true,
+    "food_alerts": [
+      {
+        "label": "Low food",
+        "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 3\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Need meal source",
+        "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+        "priority": "Medium",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Animal starvation",
+        "explanation": "These colony animals are starving:\n  - Doll (labrador retriever)\n\nGet them some food.",
+        "priority": "Medium",
+        "targets": [
+          11028
+        ],
+        "cells": []
+      }
+    ],
+    "hunger_levels": [
+      0.102000356,
+      0.09670015,
+      0.104300082
+    ],
+    "hunger_min": 0.09670015,
+    "hunger_exposed": true,
+    "game_tick": 385212
+  },
+  "effect": {
+    "ok": false,
+    "reasons": [],
+    "NOT_EXPOSED": [
+      "current_job"
+    ],
+    "job_labels_seen": [],
+    "note": "need food_days/meals/hunger/job observation \u2014 ActionResult alone is not PASS"
+  },
+  "accepted_action_result_alone_not_pass": true
+}

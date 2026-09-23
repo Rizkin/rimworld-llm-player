@@ -1,0 +1,652 @@
+{
+  "$defs": {
+    "ConstraintCode": {
+      "enum": [
+        "MAX_POPULATION_UNTIL_FOOD",
+        "NO_RECRUIT",
+        "NO_RISKY_COMBAT",
+        "NO_WEALTH_SPIKE"
+      ],
+      "title": "ConstraintCode",
+      "type": "string"
+    },
+    "Doctrine": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "bullets": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Bullets",
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "bullets"
+      ],
+      "title": "Doctrine",
+      "type": "object"
+    },
+    "EpochAssessment": {
+      "enum": [
+        "SUCCESS",
+        "PARTIAL",
+        "FAILED",
+        "CANCELLED",
+        "INVALIDATED_BY_REGIME_CHANGE"
+      ],
+      "title": "EpochAssessment",
+      "type": "string"
+    },
+    "EpochReview": {
+      "additionalProperties": false,
+      "properties": {
+        "scores": {
+          "items": {
+            "$ref": "#/$defs/ObjectiveScore"
+          },
+          "title": "Scores",
+          "type": "array"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scores",
+        "summary"
+      ],
+      "title": "EpochReview",
+      "type": "object"
+    },
+    "HardConstraint": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/ConstraintCode"
+        },
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        },
+        "max_population": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Population"
+        },
+        "min_food_days": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Food Days"
+        }
+      },
+      "required": [
+        "code",
+        "statement",
+        "max_population",
+        "min_food_days"
+      ],
+      "title": "HardConstraint",
+      "type": "object"
+    },
+    "ObjectiveCategory": {
+      "enum": [
+        "SURVIVAL",
+        "INFRASTRUCTURE",
+        "ECONOMY",
+        "COMBAT_DEFENSE",
+        "TECHNOLOGY",
+        "SOCIAL_RECRUITMENT",
+        "DLC_SPECIAL"
+      ],
+      "title": "ObjectiveCategory",
+      "type": "string"
+    },
+    "ObjectiveScore": {
+      "additionalProperties": false,
+      "properties": {
+        "objective_id": {
+          "title": "Objective Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        },
+        "result": {
+          "title": "Result",
+          "type": "string"
+        },
+        "assessment": {
+          "$ref": "#/$defs/EpochAssessment"
+        },
+        "short_rationale": {
+          "title": "Short Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "objective_id",
+        "title",
+        "target",
+        "result",
+        "assessment",
+        "short_rationale"
+      ],
+      "title": "ObjectiveScore",
+      "type": "object"
+    },
+    "ObjectiveStatus": {
+      "enum": [
+        "PROPOSED",
+        "ACTIVE",
+        "AT_RISK",
+        "BLOCKED",
+        "SUCCESS",
+        "PARTIAL",
+        "FAILED",
+        "CANCELLED",
+        "INVALIDATED_BY_REGIME_CHANGE"
+      ],
+      "title": "ObjectiveStatus",
+      "type": "string"
+    },
+    "PolicyVector": {
+      "additionalProperties": false,
+      "properties": {
+        "survival_priority": {
+          "title": "Survival Priority",
+          "type": "integer"
+        },
+        "expansion_appetite": {
+          "title": "Expansion Appetite",
+          "type": "integer"
+        },
+        "combat_aggression": {
+          "title": "Combat Aggression",
+          "type": "integer"
+        },
+        "research_ambition": {
+          "title": "Research Ambition",
+          "type": "integer"
+        },
+        "recruitment_appetite": {
+          "title": "Recruitment Appetite",
+          "type": "integer"
+        },
+        "wealth_tolerance": {
+          "title": "Wealth Tolerance",
+          "type": "integer"
+        },
+        "comfort_investment": {
+          "title": "Comfort Investment",
+          "type": "integer"
+        },
+        "redundancy_preference": {
+          "title": "Redundancy Preference",
+          "type": "integer"
+        },
+        "quest_appetite": {
+          "title": "Quest Appetite",
+          "type": "integer"
+        },
+        "stockpile_conservatism": {
+          "title": "Stockpile Conservatism",
+          "type": "integer"
+        },
+        "construction_ambition": {
+          "title": "Construction Ambition",
+          "type": "integer"
+        },
+        "trade_appetite": {
+          "title": "Trade Appetite",
+          "type": "integer"
+        },
+        "medicine_conservation": {
+          "title": "Medicine Conservation",
+          "type": "integer"
+        },
+        "crop_diversification": {
+          "title": "Crop Diversification",
+          "type": "integer"
+        },
+        "hunting_reliance": {
+          "title": "Hunting Reliance",
+          "type": "integer"
+        },
+        "prisoner_recruitment": {
+          "title": "Prisoner Recruitment",
+          "type": "integer"
+        },
+        "weak_pawn_acceptance": {
+          "title": "Weak Pawn Acceptance",
+          "type": "integer"
+        },
+        "passion_first_bias": {
+          "title": "Passion First Bias",
+          "type": "integer"
+        },
+        "trait_strictness": {
+          "title": "Trait Strictness",
+          "type": "integer"
+        },
+        "ideology_purity": {
+          "title": "Ideology Purity",
+          "type": "integer"
+        },
+        "retreat_threshold": {
+          "title": "Retreat Threshold",
+          "type": "integer"
+        },
+        "injury_risk_tolerance": {
+          "title": "Injury Risk Tolerance",
+          "type": "integer"
+        },
+        "enemy_pursuit": {
+          "title": "Enemy Pursuit",
+          "type": "integer"
+        },
+        "defense_investment": {
+          "title": "Defense Investment",
+          "type": "integer"
+        },
+        "ranged_bias": {
+          "title": "Ranged Bias",
+          "type": "integer"
+        },
+        "royalty_interest": {
+          "title": "Royalty Interest",
+          "type": "integer"
+        },
+        "ideology_interest": {
+          "title": "Ideology Interest",
+          "type": "integer"
+        },
+        "biotech_interest": {
+          "title": "Biotech Interest",
+          "type": "integer"
+        },
+        "mech_interest": {
+          "title": "Mech Interest",
+          "type": "integer"
+        },
+        "anomaly_risk": {
+          "title": "Anomaly Risk",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "survival_priority",
+        "expansion_appetite",
+        "combat_aggression",
+        "research_ambition",
+        "recruitment_appetite",
+        "wealth_tolerance",
+        "comfort_investment",
+        "redundancy_preference",
+        "quest_appetite",
+        "stockpile_conservatism",
+        "construction_ambition",
+        "trade_appetite",
+        "medicine_conservation",
+        "crop_diversification",
+        "hunting_reliance",
+        "prisoner_recruitment",
+        "weak_pawn_acceptance",
+        "passion_first_bias",
+        "trait_strictness",
+        "ideology_purity",
+        "retreat_threshold",
+        "injury_risk_tolerance",
+        "enemy_pursuit",
+        "defense_investment",
+        "ranged_bias",
+        "royalty_interest",
+        "ideology_interest",
+        "biotech_interest",
+        "mech_interest",
+        "anomaly_risk"
+      ],
+      "title": "PolicyVector",
+      "type": "object"
+    },
+    "StrategicLesson": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "StrategicLesson",
+      "type": "object"
+    },
+    "StrategicObjective": {
+      "additionalProperties": false,
+      "properties": {
+        "objective_id": {
+          "title": "Objective Id",
+          "type": "string"
+        },
+        "category": {
+          "$ref": "#/$defs/ObjectiveCategory"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "priority": {
+          "title": "Priority",
+          "type": "integer"
+        },
+        "status": {
+          "$ref": "#/$defs/ObjectiveStatus",
+          "default": "ACTIVE"
+        },
+        "success_metric": {
+          "$ref": "#/$defs/SuccessMetric"
+        },
+        "target_day": {
+          "title": "Target Day",
+          "type": "number"
+        },
+        "hard_dependencies": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Hard Dependencies",
+          "type": "array"
+        },
+        "blocked_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Blocked Reason"
+        },
+        "created_day": {
+          "title": "Created Day",
+          "type": "number"
+        },
+        "completed_day": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Completed Day"
+        }
+      },
+      "required": [
+        "objective_id",
+        "category",
+        "title",
+        "description",
+        "priority",
+        "status",
+        "success_metric",
+        "target_day",
+        "hard_dependencies",
+        "blocked_reason",
+        "created_day",
+        "completed_day"
+      ],
+      "title": "StrategicObjective",
+      "type": "object"
+    },
+    "StrategicRisk": {
+      "additionalProperties": false,
+      "properties": {
+        "risk_id": {
+          "title": "Risk Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "severity": {
+          "title": "Severity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "risk_id",
+        "title",
+        "severity"
+      ],
+      "title": "StrategicRisk",
+      "type": "object"
+    },
+    "SuccessMetric": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "target_value": {
+          "title": "Target Value",
+          "type": "number"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "target_value",
+        "unit"
+      ],
+      "title": "SuccessMetric",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "epoch_id": {
+      "title": "Epoch Id",
+      "type": "string"
+    },
+    "start_day": {
+      "title": "Start Day",
+      "type": "number"
+    },
+    "target_end_day": {
+      "title": "Target End Day",
+      "type": "number"
+    },
+    "personality_name": {
+      "title": "Personality Name",
+      "type": "string"
+    },
+    "policy_vector": {
+      "$ref": "#/$defs/PolicyVector"
+    },
+    "previous_epoch_review": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EpochReview"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "lessons": {
+      "items": {
+        "$ref": "#/$defs/StrategicLesson"
+      },
+      "title": "Lessons",
+      "type": "array"
+    },
+    "objectives": {
+      "items": {
+        "$ref": "#/$defs/StrategicObjective"
+      },
+      "title": "Objectives",
+      "type": "array"
+    },
+    "hard_constraints": {
+      "items": {
+        "$ref": "#/$defs/HardConstraint"
+      },
+      "title": "Hard Constraints",
+      "type": "array"
+    },
+    "soft_preferences": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Soft Preferences",
+      "type": "array"
+    },
+    "risk_register": {
+      "items": {
+        "$ref": "#/$defs/StrategicRisk"
+      },
+      "title": "Risk Register",
+      "type": "array"
+    },
+    "combat_doctrine": {
+      "$ref": "#/$defs/Doctrine"
+    },
+    "recruitment_doctrine": {
+      "$ref": "#/$defs/Doctrine"
+    },
+    "wealth_doctrine": {
+      "$ref": "#/$defs/Doctrine"
+    },
+    "research_doctrine": {
+      "$ref": "#/$defs/Doctrine"
+    },
+    "economy_doctrine": {
+      "$ref": "#/$defs/Doctrine"
+    },
+    "dlc_doctrine": {
+      "$ref": "#/$defs/Doctrine"
+    },
+    "success_metrics": {
+      "items": {
+        "$ref": "#/$defs/SuccessMetric"
+      },
+      "title": "Success Metrics",
+      "type": "array"
+    },
+    "early_review_triggers": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Early Review Triggers",
+      "type": "array"
+    },
+    "needle_operating_brief": {
+      "title": "Needle Operating Brief",
+      "type": "string"
+    },
+    "short_rationale": {
+      "title": "Short Rationale",
+      "type": "string"
+    },
+    "commander_model": {
+      "default": "~deepseek/deepseek-flash-latest",
+      "title": "Commander Model",
+      "type": "string"
+    },
+    "fallback": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fallback"
+    },
+    "grand_strategy_id": {
+      "default": "",
+      "title": "Grand Strategy Id",
+      "type": "string"
+    },
+    "grand_hard_constraints": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Grand Hard Constraints",
+      "type": "array"
+    }
+  },
+  "required": [
+    "epoch_id",
+    "start_day",
+    "target_end_day",
+    "personality_name",
+    "policy_vector",
+    "previous_epoch_review",
+    "lessons",
+    "objectives",
+    "hard_constraints",
+    "soft_preferences",
+    "risk_register",
+    "combat_doctrine",
+    "recruitment_doctrine",
+    "wealth_doctrine",
+    "research_doctrine",
+    "economy_doctrine",
+    "dlc_doctrine",
+    "success_metrics",
+    "early_review_triggers",
+    "needle_operating_brief",
+    "short_rationale",
+    "commander_model",
+    "fallback",
+    "grand_strategy_id",
+    "grand_hard_constraints"
+  ],
+  "title": "StrategicEpochPlan",
+  "type": "object"
+}

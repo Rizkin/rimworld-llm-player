@@ -1,0 +1,135 @@
+{
+  "cycle_resolved": 1,
+  "cycle_status": "NONE",
+  "window_type": "Dialog_NamePlayerFactionAndSettlement",
+  "dialog_source": "synthetic_bridge_e2e",
+  "before": {
+    "faction_name": "New Arrivals",
+    "settlement_name": "Colony",
+    "faction_raw": {
+      "load_id": 14,
+      "def_name": "PlayerColony",
+      "name": "New Arrivals",
+      "is_player": true,
+      "leader_title": "Divine Whiphand",
+      "leader_id": 0
+    },
+    "settlement_raw": [
+      {
+        "id": 66,
+        "name": "Colony",
+        "tile_id": 100781,
+        "faction": {
+          "load_id": 14,
+          "def_name": "PlayerColony",
+          "name": "New Arrivals",
+          "is_player": true,
+          "leader_title": "Divine Whiphand",
+          "leader_id": 0
+        }
+      }
+    ]
+  },
+  "after": {
+    "faction_name": "Faction-001",
+    "settlement_name": "Colony-001",
+    "faction_raw": {
+      "load_id": 14,
+      "def_name": "PlayerColony",
+      "name": "Faction-001",
+      "is_player": true,
+      "leader_title": "Divine Whiphand",
+      "leader_id": 0
+    },
+    "settlement_raw": [
+      {
+        "id": 66,
+        "name": "Colony-001",
+        "tile_id": 100781,
+        "faction": {
+          "load_id": 14,
+          "def_name": "PlayerColony",
+          "name": "Faction-001",
+          "is_player": true,
+          "leader_title": "Divine Whiphand",
+          "leader_id": 0
+        }
+      }
+    ]
+  },
+  "windows_absent": true,
+  "assigned_names": [
+    "Faction-001",
+    "Colony-001"
+  ],
+  "summary": {
+    "blocks_planning": false,
+    "pause_owner": "NONE",
+    "status": "NONE",
+    "events": [
+      {
+        "event_id": "ac735679-4baf-4b45-8de6-7045ebb7579d",
+        "run_id": "1209e9cb-99ff-4f7b-b5fe-103801f25d88",
+        "timeline_id": "43d7f0cb-964d-41a2-a223-8f94a03e8758",
+        "game_tick": 58,
+        "day": 0,
+        "fingerprint": "999df7778f5b1689a8500bb9",
+        "category": "NAMING",
+        "severity": "MEDIUM",
+        "title": "Name faction and settlement",
+        "body_hash": "00e59ee7c71d480ee2be554dd9cd1de3c191dc61f59cca4e30266c4b2b34b4bb",
+        "body_summary": "Name your faction and settlement",
+        "status": "RESOLVED",
+        "action": "submit_name",
+        "window_type": "Dialog_NamePlayerFactionAndSettlement",
+        "first_seen_tick": 58,
+        "attempt_count": 1,
+        "escalated": 0,
+        "created_at": "2026-09-23T03:59:59.787554+00:00"
+      }
+    ],
+    "resolutions": [
+      {
+        "resolution_id": "edd771e5-fabc-44db-aa90-1694d185cabb",
+        "event_id": "ac735679-4baf-4b45-8de6-7045ebb7579d",
+        "run_id": "1209e9cb-99ff-4f7b-b5fe-103801f25d88",
+        "timeline_id": "43d7f0cb-964d-41a2-a223-8f94a03e8758",
+        "game_tick": 58,
+        "day": 0,
+        "fingerprint": "999df7778f5b1689a8500bb9",
+        "category": "NAMING",
+        "title": "Name faction and settlement",
+        "body_hash": "00e59ee7c71d480ee2be554dd9cd1de3c191dc61f59cca4e30266c4b2b34b4bb",
+        "body_summary": "Name your faction and settlement",
+        "status": "RESOLVED",
+        "action": "submit_name",
+        "success": 1,
+        "error": null,
+        "resolved_at": "2026-09-23T04:00:03.158717+00:00",
+        "escalated": 0,
+        "assigned_name": "Faction-001/Colony-001",
+        "created_at": "2026-09-23T04:00:03.158717+00:00"
+      }
+    ],
+    "names": [
+      {
+        "name_id": "f4c6d74b-f621-4cae-980b-19cb8a43a5a3",
+        "run_id": "1209e9cb-99ff-4f7b-b5fe-103801f25d88",
+        "timeline_id": "43d7f0cb-964d-41a2-a223-8f94a03e8758",
+        "kind": "faction",
+        "assigned_name": "Faction-001",
+        "fingerprint": "999df7778f5b1689a8500bb9:faction",
+        "created_at": "2026-09-23T03:59:59.790048+00:00"
+      },
+      {
+        "name_id": "c04d6188-1f1c-40c6-a018-d19c552f9935",
+        "run_id": "1209e9cb-99ff-4f7b-b5fe-103801f25d88",
+        "timeline_id": "43d7f0cb-964d-41a2-a223-8f94a03e8758",
+        "kind": "colony",
+        "assigned_name": "Colony-001",
+        "fingerprint": "999df7778f5b1689a8500bb9:colony",
+        "created_at": "2026-09-23T03:59:59.790727+00:00"
+      }
+    ]
+  }
+}

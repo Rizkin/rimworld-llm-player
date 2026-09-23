@@ -1,0 +1,200 @@
+{
+  "$id": "https://rimplayer.local/kb/schemas/strategy.schema.json",
+  "title": "Strategy",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "id",
+    "name",
+    "category",
+    "layer",
+    "versions",
+    "confidence",
+    "evidence_type",
+    "source_ids"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^STRAT-[A-Z0-9]+-\\d{4}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "type": "string"
+    },
+    "layer": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "GRAND",
+          "COMMANDER",
+          "NEEDLE",
+          "REFLEX"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "versions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "dlc_required": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "colony_phase": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "EARLY",
+          "MID",
+          "LATE"
+        ]
+      }
+    },
+    "biomes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "storytellers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "difficulty_context": {
+      "type": "array"
+    },
+    "conditions": {
+      "type": "array"
+    },
+    "objectives": {
+      "type": "array"
+    },
+    "recommended_actions": {
+      "type": "array"
+    },
+    "avoid": {
+      "type": "array"
+    },
+    "exit_conditions": {
+      "type": "array"
+    },
+    "fallbacks": {
+      "type": "array"
+    },
+    "benefits": {
+      "type": "array"
+    },
+    "costs": {
+      "type": "array"
+    },
+    "risks": {
+      "type": "array"
+    },
+    "failure_signals": {
+      "type": "array"
+    },
+    "synergies": {
+      "type": "array"
+    },
+    "conflicts": {
+      "type": "array"
+    },
+    "prerequisites": {
+      "type": "array"
+    },
+    "commonality": {
+      "type": "string",
+      "enum": [
+        "MECHANIC_FACT",
+        "GAME_DATA",
+        "OFFICIAL_STATEMENT",
+        "COMMON_CONSENSUS",
+        "COMMON_STRATEGY",
+        "NICHE_STRATEGY",
+        "CONTESTED",
+        "VERSION_SENSITIVE",
+        "ANECDOTAL",
+        "INFERENCE"
+      ]
+    },
+    "ai_importance": {
+      "type": "string",
+      "enum": [
+        "CRITICAL",
+        "HIGH",
+        "MEDIUM",
+        "LOW"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "evidence_type": {
+      "type": "string",
+      "enum": [
+        "MECHANIC_FACT",
+        "GAME_DATA",
+        "OFFICIAL_STATEMENT",
+        "COMMON_CONSENSUS",
+        "COMMON_STRATEGY",
+        "NICHE_STRATEGY",
+        "CONTESTED",
+        "VERSION_SENSITIVE",
+        "ANECDOTAL",
+        "INFERENCE"
+      ]
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^SRC-\\d{6}$"
+      }
+    },
+    "contradicting_source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^SRC-\\d{6}$"
+      }
+    },
+    "related_mechanic_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^MECH-[A-Z0-9]+-\\d{4}$"
+      }
+    },
+    "related_entity_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^ENTITY-[A-Z0-9]+-\\d{4}$"
+      }
+    },
+    "version_notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

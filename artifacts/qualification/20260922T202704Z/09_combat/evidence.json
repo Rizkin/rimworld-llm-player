@@ -1,0 +1,26 @@
+{
+  "wave1_draft": true,
+  "stand_down": true,
+  "wave2_redraft": true,
+  "wave_ids": [
+    1,
+    2
+  ],
+  "draft_keys_wave1": [
+    "draft:961:on:w1",
+    "draft:967:on:w1"
+  ],
+  "draft_keys_wave2": [
+    "draft:55013:on:w2"
+  ],
+  "keys_disjoint": true,
+  "ownership_released": true,
+  "permanently_drafted": false,
+  "passive_insectoid_engaged": false,
+  "stand_down_reason": "enemies",
+  "ownership_during_draft": true,
+  "eligible_fighters_at_threat_start": [
+    961,
+    967
+  ]
+}

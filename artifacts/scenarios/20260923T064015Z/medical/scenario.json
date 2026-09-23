@@ -1,0 +1,505 @@
+{
+  "scenario": "medical",
+  "scenario_id": "SCENARIO-03",
+  "verdict": "FAIL",
+  "runner_verdict": "PASS",
+  "gate_9b_touched": false,
+  "normal_profile_touched": false,
+  "artifact_dir": "artifacts\\scenarios\\20260923T064015Z\\medical",
+  "contract_capability": "INSUFFICIENT_EDIT_HEALTH",
+  "harness_capability": "SUFFICIENT_INJURE_EXTENSION",
+  "setup_calls": [
+    {
+      "tag": "TEST_SCENARIO_SETUP",
+      "method": "POST",
+      "route": "/api/extensions/rimplayer-test/injure",
+      "body": {
+        "pawn_id": 80,
+        "map_id": 0
+      },
+      "category": "TRANSPORT_SUCCESS",
+      "http_status": 200,
+      "ok": true,
+      "error_message": null
+    }
+  ],
+  "cleanup_calls": [],
+  "controller_response": {
+    "medical_detected": false,
+    "medical_production_response": true,
+    "medical_tend_accepted": true,
+    "medical_tend_attempted": true,
+    "medical_action_count": 1,
+    "action_intents": [
+      {
+        "source": "medical",
+        "kind": "medical_tend",
+        "semantic": "medical_tend",
+        "tick": 12175
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 12943
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 13225
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 13504
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 13804
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 14093
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 14381
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 14669
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 14957
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 15574
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 16168
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 16764
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 17356
+      }
+    ],
+    "executor_results": [
+      {
+        "kind": "medical_tend",
+        "result": "SUCCESS",
+        "source": "medical"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "DEFERRED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      }
+    ],
+    "executor_routes": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "harness_treated": false,
+    "harness_undrafted": false,
+    "forbidden_route_via_executor": false,
+    "detect_ticks": null,
+    "response_ticks": null,
+    "treatment_ticks": null,
+    "bleeding_before": null,
+    "bleeding_after": null,
+    "doctor": {
+      "id": 77,
+      "medicine": 7,
+      "drafted": false
+    },
+    "medical_tend_results": [
+      "SUCCESS"
+    ]
+  },
+  "cleanup": {
+    "ok": true,
+    "method": "baseline_reload_only",
+    "attempted": false,
+    "note": "medical cleanup is baseline checkpoint reload, not admin heal"
+  },
+  "baseline": {
+    "save_name": "rimplayer_scenario_medical_baseline",
+    "game_tick": 9500,
+    "colonist_ids": [
+      77,
+      80,
+      83
+    ],
+    "drafted_ids": [],
+    "alerts": [
+      {
+        "label": "Need colonist beds",
+        "explanation": "You have more colonists than you have colonist beds. Someone will lack a place to sleep.\n\nEither make more beds, or change a prisoner bed to a colonist bed.\n\nIf you have no resources, sleeping spots are free and can be placed instantly.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Hunter lacks suitable weapon",
+        "explanation": "A colonist is assigned to work as a hunter but does not have a ranged weapon appropriate for hunting.\n\nThey will not hunt until they are carrying an appropriate weapon.\n\nThe following colonists are assigned as hunters and need suitable ranged weapons:\n  - Mila",
+        "priority": "High",
+        "targets": [
+          77
+        ],
+        "cells": []
+      },
+      {
+        "label": "Need recreation variety",
+        "explanation": "There are only 2 different recreation types available in Colony, but at the current expectations level (very low), colonists need 3 different kinds of recreation to remain satisfied. Provide recreation variety supplying a new, different kind of recreation.\n\nAvailable recreation types:\n  - Solitary relaxation\r\n  - Social interaction\n\nMissing recreation types:\n  - Dexterity play\n  - Cerebral play\n  - Television watching\n  - Telescope study\n  - Music\n  - Chemical consumption\n  - Food consumption\n  - Reading\n\nNote: You can check the recreation type of any item in its stats page, accessible with the 'i' button.",
+        "priority": "Medium",
+        "targets": [],
+        "cells": []
+      }
+    ],
+    "population": 3,
+    "map_id": 0,
+    "patient_id": 80,
+    "patient": {
+      "patient_id": 80,
+      "found": true,
+      "bleeding": false,
+      "bleed_rate": 0.0,
+      "downed": false,
+      "drafted": false,
+      "is_tended": false,
+      "tendable_now": false,
+      "hediffs": [],
+      "urgent_medical_alert": false,
+      "game_tick": 9500
+    },
+    "doctors": [
+      {
+        "id": 77,
+        "medicine": 7,
+        "drafted": false
+      },
+      {
+        "id": 83,
+        "medicine": 3,
+        "drafted": false
+      }
+    ],
+    "program_state": "Playing"
+  },
+  "injury_setup": {
+    "ok": true,
+    "http_status": 200,
+    "body": {
+      "pawn_id": 80,
+      "map_id": 0
+    },
+    "response": {
+      "pawn_id": 80,
+      "thing_id": "Human80",
+      "part": "Shoulder",
+      "damage_def": "Cut",
+      "damage": 10.0,
+      "bleed_rate_before": 0.0,
+      "bleed_rate_after": 0.6666666,
+      "bleeding": true,
+      "downed": false,
+      "dead": false,
+      "extension": "rimplayer-test",
+      "capability": "injure"
+    },
+    "log_tag": "TEST_SCENARIO_SETUP",
+    "harness_treated": false
+  },
+  "treatment_verification": {
+    "ok": false
+  },
+  "reset": {
+    "ok": true,
+    "baseline": "rimplayer_scenario_medical_baseline",
+    "reload_tick": 11676,
+    "hostile_after": 0,
+    "hostile_presence_after": false,
+    "combat_phase_after": "NO_THREAT",
+    "population_after": 3,
+    "drafted_after": [],
+    "paused_after": false,
+    "windows_after": [
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      },
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      }
+    ],
+    "blocking_dialog": false,
+    "baseline_tick": 9500,
+    "baseline_colonist_ids": [
+      77,
+      80,
+      83
+    ],
+    "patient_after": {
+      "patient_id": 80,
+      "found": true,
+      "bleeding": false,
+      "bleed_rate": 0.0,
+      "downed": false,
+      "drafted": false,
+      "is_tended": false,
+      "tendable_now": false,
+      "hediffs": [],
+      "urgent_medical_alert": false,
+      "game_tick": 11750
+    }
+  },
+  "failures": [
+    {
+      "category": "MEDICAL_NOT_DETECTED",
+      "message": "ticks bound hit",
+      "bound": {
+        "kind": "ticks",
+        "phase": "WAITING_FOR_DETECTION",
+        "wall_s": 16.873088799999095,
+        "tick_delta": 6990,
+        "pause_kind": null
+      }
+    }
+  ],
+  "ctrl001": [],
+  "harness_treated": false,
+  "catalogue": {
+    "SCN-001": "no-progress watchdog (30s)",
+    "CTRL-001": "disabled Hauling/Hunting proposals (catalogue only)",
+    "UX-001": "banner ASCII (SCENARIO-03)"
+  },
+  "wall_time_s": 45.576,
+  "injury_docs": {
+    "rimapi_edit_health_can_injure": false,
+    "chosen_path": "rimplayer-test/injure extension",
+    "edit_health_route": "/api/v1/pawn/edit/health",
+    "injure_route": "/api/extensions/rimplayer-test/injure"
+  },
+  "savedata": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+  "bot_disposable": true,
+  "run_id": "1df4857c-b00e-4442-8fcc-29e96a38cc15",
+  "timeline_id": "84c0c5b4-6cda-4320-be1f-e16b00edc561",
+  "prepare": {
+    "ok": true,
+    "suite": "run_prepare",
+    "mode": "attached",
+    "tile_id": null,
+    "population": 3,
+    "game_tick": 9189
+  },
+  "pre_baseline": {
+    "game_tick": 9500,
+    "population": 3,
+    "hostile_presence": false,
+    "hostile_count": 0,
+    "combat_phase": "NO_THREAT",
+    "under_attack": false,
+    "colonist_ids": [
+      77,
+      80,
+      83
+    ],
+    "drafted_ids": [],
+    "alerts": [
+      {
+        "label": "Need colonist beds",
+        "explanation": "You have more colonists than you have colonist beds. Someone will lack a place to sleep.\n\nEither make more beds, or change a prisoner bed to a colonist bed.\n\nIf you have no resources, sleeping spots are free and can be placed instantly.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Hunter lacks suitable weapon",
+        "explanation": "A colonist is assigned to work as a hunter but does not have a ranged weapon appropriate for hunting.\n\nThey will not hunt until they are carrying an appropriate weapon.\n\nThe following colonists are assigned as hunters and need suitable ranged weapons:\n  - Mila",
+        "priority": "High",
+        "targets": [
+          77
+        ],
+        "cells": []
+      },
+      {
+        "label": "Need recreation variety",
+        "explanation": "There are only 2 different recreation types available in Colony, but at the current expectations level (very low), colonists need 3 different kinds of recreation to remain satisfied. Provide recreation variety supplying a new, different kind of recreation.\n\nAvailable recreation types:\n  - Solitary relaxation\r\n  - Social interaction\n\nMissing recreation types:\n  - Dexterity play\n  - Cerebral play\n  - Television watching\n  - Telescope study\n  - Music\n  - Chemical consumption\n  - Food consumption\n  - Reading\n\nNote: You can check the recreation type of any item in its stats page, accessible with the 'i' button.",
+        "priority": "Medium",
+        "targets": [],
+        "cells": []
+      }
+    ],
+    "paused": false,
+    "map_id": 0
+  },
+  "injure_capability": {
+    "ok": true,
+    "http_status": 200,
+    "route": "/api/extensions/rimplayer-test/health",
+    "error_message": null,
+    "body": {
+      "extension": "rimplayer-test",
+      "status": "ok",
+      "capability": "clear-raid,injure",
+      "capabilities": [
+        "clear-raid",
+        "injure"
+      ]
+    },
+    "has_injure": true
+  },
+  "executor_still_forbids_edit_health": true,
+  "executor_still_forbids_injure": true,
+  "reason": "MEDICAL_NOT_DETECTED",
+  "post_reset_timeline_id": "4e104146-36b4-4edb-93d3-2279ff9c99cc",
+  "suite_continue": true,
+  "setup_not_gameplay_actions": true,
+  "phase_timeline": [
+    {
+      "from": "STARTING",
+      "to": "STARTING",
+      "game_tick": 0,
+      "wall_s": 0.0,
+      "note": "prepare_colony"
+    },
+    {
+      "from": "STARTING",
+      "to": "BASELINE",
+      "game_tick": 9500,
+      "wall_s": 8.587,
+      "note": ""
+    },
+    {
+      "from": "BASELINE",
+      "to": "TRIGGERING",
+      "game_tick": 9500,
+      "wall_s": 2.934,
+      "note": ""
+    },
+    {
+      "from": "TRIGGERING",
+      "to": "WAITING_FOR_DETECTION",
+      "game_tick": 10955,
+      "wall_s": 1.068,
+      "note": ""
+    },
+    {
+      "from": "WAITING_FOR_DETECTION",
+      "to": "RESETTING",
+      "game_tick": 17945,
+      "wall_s": 16.877,
+      "note": ""
+    },
+    {
+      "from": "RESETTING",
+      "to": "VERIFYING_RESET",
+      "game_tick": 11750,
+      "wall_s": 15.769,
+      "note": ""
+    },
+    {
+      "from": "VERIFYING_RESET",
+      "to": "COMPLETE",
+      "game_tick": 11750,
+      "wall_s": 0.0,
+      "note": ""
+    }
+  ],
+  "no_progress_events": 0,
+  "pause_events": []
+}

@@ -1,0 +1,72 @@
+{
+  "id": "PLAYBOOK-RECRUIT_OPP-0001",
+  "name": "Recruitment Opportunity",
+  "trigger_conditions": [
+    "Prisoner or join event with useful skills"
+  ],
+  "severity_levels": [
+    {
+      "level": "MEDIUM"
+    }
+  ],
+  "immediate_objectives": [
+    "Evaluate passions, traits, incapabilities, loyalty"
+  ],
+  "priority_order": [
+    "Colony need fit",
+    "Food/bed capacity",
+    "Raid-point impact"
+  ],
+  "valid_responses": [
+    "Reduce resistance then recruit",
+    "Reject/release if unfit"
+  ],
+  "conditional_branches": [
+    {
+      "if": "Unwaveringly loyal",
+      "then": "Cannot recruit; choose other prisoner goals",
+      "else": "Standard recruit path"
+    },
+    {
+      "if": "Food CRITICAL",
+      "then": "Delay recruitment",
+      "else": "Proceed if skills justify"
+    }
+  ],
+  "do_not_do": [
+    "Auto-recruit every downed raider"
+  ],
+  "failure_signals": [
+    "Overexpansion failure mode"
+  ],
+  "exit_conditions": [
+    "Decision recorded; prisoner agenda set"
+  ],
+  "followup_actions": [
+    "Integrate work priorities and apparel"
+  ],
+  "grand_implications": [],
+  "commander_implications": [],
+  "needle_implications": [],
+  "reflex_implications": [],
+  "layer": [
+    "COMMANDER",
+    "NEEDLE"
+  ],
+  "ai_importance": "HIGH",
+  "versions": [
+    "1.5"
+  ],
+  "dlc_required": [],
+  "source_ids": [
+    "SRC-000116",
+    "SRC-000170"
+  ],
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/Prisoner",
+    "https://www.rimworldwiki.com/wiki/Wealth"
+  ],
+  "confidence": 0.75,
+  "threshold_source_supported": false,
+  "evidence_type": "COMMON_STRATEGY"
+}

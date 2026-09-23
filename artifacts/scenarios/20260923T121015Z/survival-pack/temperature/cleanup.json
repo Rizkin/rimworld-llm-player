@@ -1,0 +1,7 @@
+{
+  "attempted": true,
+  "ok": true,
+  "method": "clear-temperature",
+  "controller_success": false,
+  "http_status": 200
+}

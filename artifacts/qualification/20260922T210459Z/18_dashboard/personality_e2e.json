@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "request_id": "cfg-8f87593e6a92",
+  "applied": true,
+  "grand_review": true,
+  "new_doctrine_personality": "Survivalist",
+  "strategist_review": false,
+  "needle_rebrief": true,
+  "active_preset": "Survivalist",
+  "before_cycles": 1,
+  "before_epochs": 0,
+  "before_needle_events": 0,
+  "put_status": "PENDING",
+  "needle_event_calls": 1,
+  "error": "personality_chain_incomplete"
+}

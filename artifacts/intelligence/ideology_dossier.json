@@ -1,0 +1,35 @@
+{
+  "availability": "NOT_EXPOSED",
+  "certainty": null,
+  "constraints": [],
+  "dlc_installed": true,
+  "ideoligion": null,
+  "memes": null,
+  "notes": [
+    "RIMAPI has no ideology/royalty/biotech/anomaly GET surface in the verified endpoint dump; detail fields remain UNKNOWN (matrix NOT_EXPOSED).",
+    "Ideology DLC installed on mods/list, but ideoligion/memes/precepts/roles/rituals are NOT_EXPOSED \u2014 not invented from install flag."
+  ],
+  "observation_tick": 233000,
+  "precepts": null,
+  "preferred_xenotype": null,
+  "progression_posture": "DEFER",
+  "provenance": {
+    "fields": {
+      "certainty": "NOT_EXPOSED",
+      "ideoligion": "NOT_EXPOSED",
+      "memes": "NOT_EXPOSED",
+      "precepts": "NOT_EXPOSED",
+      "preferred_xenotype": "NOT_EXPOSED",
+      "requirements": "NOT_EXPOSED",
+      "ritual_cooldown_ticks": "NOT_EXPOSED",
+      "rituals": "NOT_EXPOSED",
+      "roles": "NOT_EXPOSED"
+    }
+  },
+  "requirements": null,
+  "ritual_cooldown_ticks": null,
+  "ritual_opportunities": [],
+  "rituals": null,
+  "role_opportunities": [],
+  "roles": null
+}

@@ -1,0 +1,58 @@
+{
+  "save_name": "rimplayer_scenario_fire_baseline",
+  "game_tick": 555,
+  "colonist_ids": [
+    89,
+    92,
+    95
+  ],
+  "drafted_ids": [],
+  "alerts": [],
+  "population": 3,
+  "map_id": 0,
+  "fire": {
+    "fire_count": 0,
+    "fire_size_sum": 0.0,
+    "fire_cells": [],
+    "fire_alert": false,
+    "fire_alerts": [],
+    "fire_emergency": false,
+    "game_tick": 555,
+    "job_exposure": "unknown"
+  },
+  "firefighter_capable": [
+    {
+      "id": 89,
+      "priority": 3,
+      "drafted": false,
+      "position": {
+        "x": 139,
+        "z": 135
+      },
+      "job": null
+    },
+    {
+      "id": 92,
+      "priority": 3,
+      "drafted": false,
+      "position": {
+        "x": 133,
+        "z": 129
+      },
+      "job": null
+    },
+    {
+      "id": 95,
+      "priority": 3,
+      "drafted": false,
+      "position": {
+        "x": 127,
+        "z": 141
+      },
+      "job": null
+    }
+  ],
+  "combat_phase": "NO_THREAT",
+  "program_state": "Playing",
+  "heartbeat_healthy": true
+}

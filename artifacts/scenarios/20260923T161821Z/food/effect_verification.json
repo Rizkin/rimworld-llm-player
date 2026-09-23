@@ -1,0 +1,58 @@
+{
+  "ok": true,
+  "before": {
+    "food_days": 1.427083333333333,
+    "food_band": "LOW",
+    "starving_colonists": 0,
+    "meal_stacks": 0,
+    "raw_food_stacks": 0,
+    "accessible_food_stacks": 0,
+    "food_alert": false,
+    "food_alerts": [],
+    "hunger_levels": [
+      0.3099999,
+      0.3099999,
+      0.3059999
+    ],
+    "hunger_min": 0.3059999,
+    "hunger_exposed": true,
+    "game_tick": 23504
+  },
+  "after": {
+    "food_days": 1.5312499999999998,
+    "food_band": "BUILD_BUFFER",
+    "starving_colonists": 0,
+    "meal_stacks": 0,
+    "raw_food_stacks": 10,
+    "accessible_food_stacks": 0,
+    "food_alert": false,
+    "food_alerts": [],
+    "hunger_levels": [
+      0.2499998,
+      0.2499998,
+      0.2499998
+    ],
+    "hunger_min": 0.2499998,
+    "hunger_exposed": true,
+    "game_tick": 25664
+  },
+  "effect": {
+    "ok": true,
+    "reasons": [
+      "food_days_up",
+      "raw_food_appeared"
+    ],
+    "NOT_EXPOSED": [
+      "current_job"
+    ],
+    "job_labels_seen": [],
+    "productive": {
+      "ok": true,
+      "reasons": [
+        "food_days_up",
+        "raw_food_appeared"
+      ]
+    }
+  },
+  "accepted_action_result_alone_not_pass": true
+}

@@ -1,0 +1,281 @@
+{
+  "bottlenecks": [
+    {
+      "affected_systems": [
+        "food",
+        "production"
+      ],
+      "anti_spam_key": "bn.food.buffer",
+      "bottleneck_id": "bn.food.buffer",
+      "evidence": [
+        "food_band=STABLE",
+        "food_days=5.999999999999997",
+        "alert_pressure=True"
+      ],
+      "kind": "RESOURCE",
+      "observation_tick": 233000,
+      "provenance": "DERIVED",
+      "severity": "HIGH",
+      "title": "Food buffer thin"
+    }
+  ],
+  "degraded": [],
+  "food": {
+    "accessible_food_stacks": {
+      "provenance": "DERIVED",
+      "source_path": "derived.accessible_food_stacks",
+      "value": 11
+    },
+    "crop_food_projection": {
+      "provenance": "DERIVED",
+      "source_path": "derived.crop_food_projection",
+      "value": 4.0
+    },
+    "edible_nutrition": {
+      "provenance": "DERIVED",
+      "source_path": "derived.edible_nutrition",
+      "value": 28.79999999999999
+    },
+    "food_alert_pressure": true,
+    "food_band": "STABLE",
+    "food_band_provenance": "DERIVED",
+    "food_days": {
+      "provenance": "DERIVED",
+      "source_path": "derived.food_days",
+      "value": 5.999999999999997
+    },
+    "forbidden_food_stacks": {
+      "provenance": "DERIVED",
+      "source_path": "derived.forbidden_food_stacks",
+      "value": 0
+    },
+    "notes": [
+      "FoodBand thresholds from state.food_band (existing controller heuristic)."
+    ],
+    "reserve_band": "ABUNDANT",
+    "starving_colonists": {
+      "provenance": "DERIVED",
+      "source_path": "derived.starving_colonists",
+      "value": 0
+    }
+  },
+  "logistics": {
+    "approx_haul_distance": {
+      "provenance": "UNKNOWN",
+      "source_path": "DEFERRED G008/G009",
+      "value": null
+    },
+    "notes": [
+      "Logistics approximations deferred; no expensive full pathing every tick."
+    ],
+    "status": "DEFERRED"
+  },
+  "medical": {
+    "bleeding_count": {
+      "provenance": "DERIVED",
+      "source_path": "derived.bleeding_count",
+      "value": 0
+    },
+    "doctor_candidates": {
+      "provenance": "DERIVED",
+      "source_path": "derived.doctor_candidates",
+      "value": 0
+    },
+    "medicine": {
+      "provenance": "DERIVED",
+      "source_path": "derived.medicine",
+      "value": 33.0
+    },
+    "notes": [
+      "Medicine reserve_band is relative to living_colonists."
+    ],
+    "reserve_band": "ABUNDANT"
+  },
+  "notes": [
+    "Read-only collector; no RIMAPI writes.",
+    "Bottleneck IDs are stable for food anti-spam (G019)."
+  ],
+  "observation_tick": 233000,
+  "power": {
+    "consume_building_count": {
+      "provenance": "OBSERVED",
+      "source_path": "power.consume_power_buildings",
+      "value": 0
+    },
+    "consumption": {
+      "provenance": "OBSERVED",
+      "source_path": "power.total_consumption",
+      "value": 0.0
+    },
+    "generation": {
+      "provenance": "OBSERVED",
+      "source_path": "power.current_power",
+      "value": 0.0
+    },
+    "margin": {
+      "provenance": "DERIVED",
+      "source_path": "derived.power_margin",
+      "value": 0.0
+    },
+    "notes": [],
+    "produce_building_count": {
+      "provenance": "OBSERVED",
+      "source_path": "power.produce_power_buildings",
+      "value": 0
+    }
+  },
+  "production": {
+    "bill_count": {
+      "provenance": "OBSERVED",
+      "source_path": "state.bills",
+      "value": 0
+    },
+    "bills": [],
+    "chains": [],
+    "notes": [],
+    "work_table_count": {
+      "provenance": "OBSERVED",
+      "source_path": "/api/v1/map/work-tables",
+      "value": 0
+    }
+  },
+  "reserves": [
+    {
+      "amount": {
+        "provenance": "DERIVED",
+        "source_path": "derived.edible_nutrition",
+        "value": 28.79999999999999
+      },
+      "name": "food",
+      "notes": [
+        "mapped from derived food_band / food_days"
+      ],
+      "reserve_band": "ABUNDANT"
+    },
+    {
+      "amount": {
+        "provenance": "DERIVED",
+        "source_path": "derived.medicine",
+        "value": 33.0
+      },
+      "name": "medicine",
+      "notes": [
+        "relative heuristic vs living_colonists; not universal"
+      ],
+      "reserve_band": "ABUNDANT"
+    },
+    {
+      "amount": {
+        "provenance": "UNKNOWN",
+        "source_path": "resources.steel",
+        "value": null
+      },
+      "name": "steel",
+      "notes": [],
+      "reserve_band": "UNKNOWN"
+    },
+    {
+      "amount": {
+        "provenance": "UNKNOWN",
+        "source_path": "resources.wood",
+        "value": null
+      },
+      "name": "wood",
+      "notes": [],
+      "reserve_band": "UNKNOWN"
+    },
+    {
+      "amount": {
+        "provenance": "UNKNOWN",
+        "source_path": "resources.components",
+        "value": null
+      },
+      "name": "components",
+      "notes": [],
+      "reserve_band": "UNKNOWN"
+    },
+    {
+      "amount": {
+        "provenance": "UNKNOWN",
+        "source_path": "resources.silver",
+        "value": null
+      },
+      "name": "silver",
+      "notes": [],
+      "reserve_band": "UNKNOWN"
+    }
+  ],
+  "silver": {
+    "provenance": "UNKNOWN",
+    "source_path": "resources.silver",
+    "value": null
+  },
+  "storage": {
+    "capacity_summary": {
+      "provenance": "UNKNOWN",
+      "source_path": "GET /api/v1/resources/storages/summary (not polled)",
+      "value": null
+    },
+    "notes": [
+      "resources/storages/summary not polled by Observer \u2014 capacity UNKNOWN (matrix #88)."
+    ],
+    "stockpile_zone_count": {
+      "provenance": "DERIVED",
+      "source_path": "zones[stockpile]",
+      "value": 1
+    },
+    "stored_present": true,
+    "stored_provenance": "OBSERVED"
+  },
+  "wealth": {
+    "allocation_band": "UNKNOWN",
+    "category_breakdown": null,
+    "category_breakdown_provenance": "UNKNOWN",
+    "current": {
+      "provenance": "OBSERVED",
+      "source_path": "game/state.colony_wealth",
+      "value": 19309.7773
+    },
+    "delta": {
+      "provenance": "UNKNOWN",
+      "source_path": "requires WAVE 2 snapshot history",
+      "value": null
+    },
+    "notes": [
+      "Category breakdown UNKNOWN until live probe confirms exposed fields (matrix #124).",
+      "Wealth growth delta UNKNOWN without persisted snapshots (matrix #123)."
+    ],
+    "previous": {
+      "provenance": "UNKNOWN",
+      "source_path": "requires WAVE 2 snapshot history",
+      "value": null
+    }
+  },
+  "wealth_defense": {
+    "combat_capable": {
+      "provenance": "DERIVED",
+      "source_path": "derived.combat_capable_colonists",
+      "value": 3
+    },
+    "evidence": [
+      "wealth=19309.7773",
+      "combat_capable=3",
+      "living=3",
+      "majority combat-capable among living"
+    ],
+    "living_colonists": {
+      "provenance": "DERIVED",
+      "source_path": "derived.living_colonists",
+      "value": 3
+    },
+    "notes": [
+      "Raid-point / storyteller threat math is not computed; qualitative only."
+    ],
+    "posture": "BALANCED",
+    "wealth": {
+      "provenance": "OBSERVED",
+      "source_path": "game/state.colony_wealth",
+      "value": 19309.7773
+    }
+  }
+}

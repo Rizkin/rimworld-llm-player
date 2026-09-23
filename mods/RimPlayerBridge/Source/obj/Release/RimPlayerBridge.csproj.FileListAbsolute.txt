@@ -1,0 +1,7 @@
+D:\Rim_worldplayer\mods\RimPlayerBridge\1.5\Assemblies\RimPlayerBridge.dll
+D:\Rim_worldplayer\mods\RimPlayerBridge\Source\obj\Release\RimPlayerBridge.csproj.AssemblyReference.cache
+D:\Rim_worldplayer\mods\RimPlayerBridge\Source\obj\Release\RimPlayerBridge.GeneratedMSBuildEditorConfig.editorconfig
+D:\Rim_worldplayer\mods\RimPlayerBridge\Source\obj\Release\RimPlayerBridge.AssemblyInfoInputs.cache
+D:\Rim_worldplayer\mods\RimPlayerBridge\Source\obj\Release\RimPlayerBridge.AssemblyInfo.cs
+D:\Rim_worldplayer\mods\RimPlayerBridge\Source\obj\Release\RimPlayerBridge.csproj.CoreCompileInputs.cache
+D:\Rim_worldplayer\mods\RimPlayerBridge\Source\obj\Release\RimPlayerBridge.dll

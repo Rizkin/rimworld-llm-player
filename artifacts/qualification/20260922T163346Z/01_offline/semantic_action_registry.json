@@ -1,0 +1,24 @@
+{
+  "registered": 93,
+  "routed": 27,
+  "domains": [
+    "ANOMALY",
+    "BIOTECH",
+    "DEFENSE",
+    "FOOD",
+    "GENERAL",
+    "IDEOLOGY",
+    "LABOUR",
+    "MEDICAL",
+    "META",
+    "MOOD",
+    "POWER",
+    "PRODUCTION",
+    "RECRUITMENT",
+    "RESEARCH",
+    "ROYALTY",
+    "SHELTER",
+    "TRADE"
+  ],
+  "note": "LIVE presentation/selection counts require later Needle qualification phases."
+}

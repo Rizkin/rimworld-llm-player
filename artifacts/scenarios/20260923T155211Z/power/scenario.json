@@ -1,0 +1,523 @@
+{
+  "scenario": "power",
+  "scenario_id": "SCENARIO-08",
+  "verdict": "PASS",
+  "runner_verdict": "RESET_FAIL",
+  "gate_9b_touched": false,
+  "normal_profile_touched": false,
+  "artifact_dir": "artifacts\\scenarios\\20260923T155211Z\\power",
+  "contract_capability": "SUFFICIENT_RIMAPI_POWER_DISABLE",
+  "harness_capability": "NEEDS_TRANSPORT_POWER_FIXTURE_AND_DISABLE",
+  "setup_calls": [
+    {
+      "tag": "TEST_SCENARIO_SETUP",
+      "method": "POST",
+      "route": "/api/extensions/rimplayer-test/create-power-fixture",
+      "body": {
+        "map_id": 0
+      },
+      "category": "TRANSPORT_SUCCESS",
+      "http_status": 200,
+      "ok": true,
+      "error_message": null
+    },
+    {
+      "tag": "TEST_SCENARIO_SETUP",
+      "method": "POST",
+      "route": "/api/v1/map/building/power",
+      "query": {
+        "buildingId": "37845",
+        "powerOn": "false"
+      },
+      "body": {},
+      "category": "TRANSPORT_SUCCESS",
+      "http_status": 200,
+      "ok": true,
+      "error_message": null
+    }
+  ],
+  "cleanup_calls": [
+    {
+      "tag": "TEST_SCENARIO_CLEANUP",
+      "method": "POST",
+      "route": "/api/v1/map/building/power",
+      "query": {
+        "buildingId": "37845",
+        "powerOn": "true"
+      },
+      "body": {},
+      "category": "TRANSPORT_SUCCESS",
+      "http_status": 200,
+      "ok": true,
+      "error_message": null
+    },
+    {
+      "tag": "TEST_SCENARIO_CLEANUP",
+      "method": "POST",
+      "route": "/api/extensions/rimplayer-test/destroy-power-fixture",
+      "body": {
+        "map_id": 0,
+        "source_building_id": 37845,
+        "consumer_building_id": 37846
+      },
+      "category": "TRANSPORT_SUCCESS",
+      "http_status": 200,
+      "ok": true,
+      "error_message": null
+    }
+  ],
+  "controller_response": {
+    "outage_observed": true,
+    "power_alert": false,
+    "action_intents": [
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 3767
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 3914
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 4025
+      },
+      {
+        "source": "production",
+        "kind": "toggle_building_power",
+        "semantic": "toggle_building_power",
+        "tick": 4142
+      },
+      {
+        "source": "production",
+        "kind": "growing_zone_create",
+        "semantic": "growing_zone_create",
+        "tick": 4254
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 4418
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 4503
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 4618
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 4782
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 4868
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 4925
+      }
+    ],
+    "executor_results": [
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "toggle_building_power",
+        "result": "SUCCESS",
+        "source": "production"
+      },
+      {
+        "kind": "growing_zone_create",
+        "result": "ACCEPTED_PENDING",
+        "source": "production"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      }
+    ],
+    "executor_routes": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "power_production_response": true,
+    "harness_toggled_via_executor": false,
+    "forbidden_route_via_executor": false,
+    "power_action_count": 1,
+    "disabled_building_id": 37845,
+    "disabled_def_name": "WoodFiredGenerator",
+    "detect_ticks": 700,
+    "response_ticks": 1065,
+    "recovery_ticks": 1318,
+    "catalogue": [],
+    "fixture_created": false,
+    "fixture_source_id": null,
+    "fixture_consumer_id": null,
+    "food_work_priority_accepted": true,
+    "food_production_response": true,
+    "food_action_count": 9,
+    "power_response_kind": "toggle_building_power",
+    "power_response_source": "production",
+    "power_response_semantic": "toggle_building_power"
+  },
+  "cleanup": {
+    "attempted": true,
+    "ok": true,
+    "method": "restore_power_source+destroy_power_fixture",
+    "controller_success": false,
+    "http_status": 200,
+    "destroy_fixture": {
+      "ok": true,
+      "http_status": 200,
+      "method": "destroy_power_fixture"
+    }
+  },
+  "baseline": {
+    "save_name": "rimplayer_scenario_power_baseline",
+    "game_tick": 564,
+    "colonist_ids": [
+      784,
+      787,
+      790
+    ],
+    "drafted_ids": [],
+    "population": 3,
+    "map_id": 0,
+    "power": {
+      "power_margin": 970.0,
+      "power_alert": false,
+      "power_alerts": [],
+      "current_power": 1000.0,
+      "total_consumption": 30.0,
+      "produce_power_buildings": [
+        37845
+      ],
+      "power_raw_keys": [
+        "consume_power_buildings",
+        "consumption_power_on",
+        "current_power",
+        "currently_stored_power",
+        "produce_power_buildings",
+        "store_power_buildings",
+        "total_consumption",
+        "total_possible_power",
+        "total_power_storage"
+      ],
+      "game_tick": 1455
+    },
+    "picked_source": {
+      "building_id": 37845,
+      "def_name": "WoodFiredGenerator",
+      "role": "OUTAGE_INJECTION_TARGET",
+      "flickable": true,
+      "power_source_id": 37845,
+      "power_source_def_name": "WoodFiredGenerator"
+    },
+    "fixture": {
+      "attempted": true,
+      "created": true,
+      "ok": true,
+      "consumer_powered": true,
+      "source_building_id": 37845,
+      "consumer_building_id": 37846,
+      "source_def_name": "WoodFiredGenerator",
+      "source_flickable": true,
+      "http_status": 200,
+      "payload": {
+        "map_id": 0,
+        "source_building_id": 37845,
+        "source_def_name": "WoodFiredGenerator",
+        "source_power_on": true,
+        "source_flickable": true,
+        "outage_injection_target": true,
+        "consumer_building_id": 37846,
+        "consumer_def_name": "StandingLamp",
+        "consumer_powered": true,
+        "consumer_power_on": true,
+        "source_x": 124,
+        "source_z": 143,
+        "consumer_x": 124,
+        "consumer_z": 142,
+        "extension": "rimplayer-test",
+        "capability": "create-power-fixture"
+      },
+      "pre_fixture_save": "rimplayer_scenario_power_baseline"
+    },
+    "consumer_powered_before_cut": true
+  },
+  "power_setup": {
+    "ok": true,
+    "http_status": 200,
+    "query": {
+      "buildingId": "37845",
+      "powerOn": "false"
+    },
+    "building_id": 37845,
+    "def_name": "WoodFiredGenerator",
+    "role": "OUTAGE_INJECTION_TARGET",
+    "flickable": true,
+    "log_tag": "TEST_SCENARIO_SETUP",
+    "fixture": {
+      "attempted": true,
+      "created": true,
+      "ok": true,
+      "consumer_powered": true,
+      "source_building_id": 37845,
+      "consumer_building_id": 37846,
+      "source_def_name": "WoodFiredGenerator",
+      "source_flickable": true,
+      "http_status": 200,
+      "payload": {
+        "map_id": 0,
+        "source_building_id": 37845,
+        "source_def_name": "WoodFiredGenerator",
+        "source_power_on": true,
+        "source_flickable": true,
+        "outage_injection_target": true,
+        "consumer_building_id": 37846,
+        "consumer_def_name": "StandingLamp",
+        "consumer_powered": true,
+        "consumer_power_on": true,
+        "source_x": 124,
+        "source_z": 143,
+        "consumer_x": 124,
+        "consumer_z": 142,
+        "extension": "rimplayer-test",
+        "capability": "create-power-fixture"
+      },
+      "pre_fixture_save": "rimplayer_scenario_power_baseline"
+    }
+  },
+  "effect_verification": {
+    "ok": true,
+    "reasons": [
+      "margin_improved",
+      "margin_non_negative",
+      "generation_restored",
+      "generation_positive"
+    ],
+    "accepted_action_result_alone_not_pass": true
+  },
+  "reset": {
+    "ok": false,
+    "baseline": "rimplayer_scenario_power_baseline",
+    "reload_tick": 2221,
+    "hostile_after": 0,
+    "hostile_presence_after": true,
+    "combat_phase_after": "NO_THREAT",
+    "population_after": 3,
+    "drafted_after": [],
+    "paused_after": false,
+    "windows_after": [
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      },
+      {
+        "window_type": "EditWindow_Log",
+        "force_pause": false
+      },
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      }
+    ],
+    "blocking_dialog": false,
+    "baseline_tick": 564,
+    "baseline_colonist_ids": [
+      784,
+      787,
+      790
+    ]
+  },
+  "failures": [
+    {
+      "category": "SCENARIO_RESET_FAILED",
+      "message": "reset_failed_stops_suite"
+    }
+  ],
+  "ctrl001": [],
+  "catalogue": [],
+  "wall_time_s": 138.184,
+  "savedata": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+  "bot_disposable": true,
+  "run_id": "e1f27a89-bd0e-4c10-83c2-3febbe6e0f7f",
+  "timeline_id": "fcf4b2e3-1cd3-469c-a0e5-9b54f944ecb9",
+  "prepare": {
+    "ok": true,
+    "suite": "run_prepare",
+    "start_result": "SUCCESS",
+    "mode": "started",
+    "tile_id": "100781",
+    "world_seed": "backgammon",
+    "population": 3,
+    "game_tick": 222
+  },
+  "pre_baseline": {
+    "game_tick": 564,
+    "population": 3,
+    "hostile_presence": true,
+    "hostile_count": 0,
+    "combat_phase": "NO_THREAT",
+    "under_attack": true,
+    "colonist_ids": [
+      784,
+      787,
+      790
+    ],
+    "drafted_ids": [],
+    "alerts": [],
+    "paused": false,
+    "map_id": 0
+  },
+  "power_outcome": {
+    "verdict": "PASS",
+    "defect": null,
+    "suite_continue": true,
+    "functional": "PASS"
+  },
+  "reason": "power_outage_detected_recovered",
+  "post_reset_timeline_id": "c1508835-a01b-42a6-b0a2-1d33ac77174b",
+  "suite_continue": false,
+  "phase_timeline": [
+    {
+      "from": "STARTING",
+      "to": "STARTING",
+      "game_tick": 0,
+      "wall_s": 0.0,
+      "note": "prepare_colony"
+    },
+    {
+      "from": "STARTING",
+      "to": "BASELINE",
+      "game_tick": 564,
+      "wall_s": 99.126,
+      "note": ""
+    },
+    {
+      "from": "BASELINE",
+      "to": "TRIGGERING",
+      "game_tick": 564,
+      "wall_s": 0.001,
+      "note": ""
+    },
+    {
+      "from": "TRIGGERING",
+      "to": "WAITING_FOR_DETECTION",
+      "game_tick": 3665,
+      "wall_s": 2.732,
+      "note": ""
+    },
+    {
+      "from": "WAITING_FOR_DETECTION",
+      "to": "WAITING_FOR_RESPONSE",
+      "game_tick": 4365,
+      "wall_s": 10.86,
+      "note": ""
+    },
+    {
+      "from": "WAITING_FOR_RESPONSE",
+      "to": "WAITING_FOR_RECOVERY",
+      "game_tick": 4730,
+      "wall_s": 6.066,
+      "note": ""
+    },
+    {
+      "from": "WAITING_FOR_RECOVERY",
+      "to": "TEST_CONDITION_CLEAR",
+      "game_tick": 4983,
+      "wall_s": 4.29,
+      "note": ""
+    },
+    {
+      "from": "TEST_CONDITION_CLEAR",
+      "to": "RESETTING",
+      "game_tick": 4983,
+      "wall_s": 0.094,
+      "note": ""
+    },
+    {
+      "from": "RESETTING",
+      "to": "VERIFYING_RESET",
+      "game_tick": 2221,
+      "wall_s": 14.717,
+      "note": ""
+    },
+    {
+      "from": "VERIFYING_RESET",
+      "to": "COMPLETE",
+      "game_tick": 2221,
+      "wall_s": 0.0,
+      "note": ""
+    }
+  ],
+  "no_progress_events": 0,
+  "pause_events": []
+}

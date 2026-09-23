@@ -1,0 +1,124 @@
+{
+  "biome_key": "arid_shrubland",
+  "name": "Arid shrubland",
+  "versions": [
+    "1.5"
+  ],
+  "dlc_required": [],
+  "status": "RESEARCHED",
+  "confidence": 0.88,
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/Biomes",
+    "https://www.rimworldwiki.com/wiki/Arid_shrubland"
+  ],
+  "facts": {
+    "summary": "Dry plains with grasses/bushes and scattered trees; arable soil scarce relative to temperate biomes; moderate animals.",
+    "temperature": {
+      "average_range_c": "30 to 15",
+      "variation_summer_winter_c": "35 summer to 0 winter",
+      "table_allowed_range_c": "-10 to 100",
+      "threshold_source_supported": true
+    },
+    "growing_season": {
+      "wiki_range": "From all year to 40/60 days"
+    },
+    "soil_and_terrain": {
+      "notes": "Arable soil hard to find; open plains; movement difficulty 1; roads/rivers yes.",
+      "movement_difficulty": 1,
+      "forageability": 0.5,
+      "animal_density": 1.8,
+      "plant_density": 0.24,
+      "wild_plant_regrow_days": 27
+    },
+    "food": {
+      "grazable": "Most of the time, during growing season",
+      "grazing_score": 3.83,
+      "food_foraging_score": 0.16
+    },
+    "animals": {
+      "notable_fauna": [
+        "Dromedary",
+        "Elephant",
+        "Ostrich",
+        "Emu",
+        "Cougar",
+        "Gazelle",
+        "Horse",
+        "Boomalope"
+      ]
+    },
+    "diseases": {
+      "disease_mtb_days": 65,
+      "disease_frequency_per_year_alt_wording": "0.9 per year on biome list",
+      "notes": "Lower disease pressure than wet biomes; no wild healroot in medicine foraging column (table shows –). | Per-disease commonality filled from biome wiki extract 2026-09-23.",
+      "commonality": {
+        "Flu": 100,
+        "Plague": 100,
+        "Gut worms": 60,
+        "Muscle parasites": 60,
+        "Fibrous mechanites": 30,
+        "Sensory mechanites": 30,
+        "Animal flu": 100,
+        "Animal plague": 80,
+        "Organ decay": 10
+      },
+      "threshold_source_supported": true
+    },
+    "materials": {
+      "wood": "Limited trees (drago etc.); wood foraging score 0.07 — wood scarcity is a key constraint.",
+      "herbal_medicine": "Wild healroot not indicated in foraging score column."
+    },
+    "power": {
+      "fact_notes": "Clear weather common among dry biomes (analysis ranks arid as easy for weather/wildfire relative to grasslands)."
+    },
+    "clothing_environment": {
+      "fact_notes": "Warm biome; heat waves matter; winters milder than boreal/tundra."
+    }
+  },
+  "strategies": {
+    "evidence_type": "COMMON_STRATEGY",
+    "research_priorities": [
+      "Stone cutting early; conserve wood; medicine cultivation if needed."
+    ],
+    "clothing": [
+      "Heat-oriented apparel; still keep some cold gear for snaps."
+    ],
+    "power": [
+      "Do not burn scarce wood for power long-term; chemfuel/solar preferred once available."
+    ],
+    "adaptations": [
+      "Site farms on scarce fertile patches; stone construction default."
+    ],
+    "common_failures": [
+      "Running out of wood for early beds/doors/passive coolers.",
+      "Overhunting sparse game."
+    ]
+  },
+  "dlc_interactions": [
+    {
+      "dlc": "Biotech",
+      "dependence": "OPTIONAL_INTERACTION",
+      "notes": "Pollution further reduces plant viability; tox-resistant genetics help if embracing pollution."
+    },
+    {
+      "dlc": "Ideology",
+      "dependence": "OPTIONAL_INTERACTION",
+      "notes": "Rancher meme may fit grazing plains; tree-cutting precepts interact with scarce wood."
+    },
+    {
+      "dlc": "Royalty",
+      "dependence": "NO_DEPENDENCY",
+      "notes": null
+    },
+    {
+      "dlc": "Anomaly",
+      "dependence": "NO_DEPENDENCY",
+      "notes": null
+    }
+  ],
+  "gaps": [],
+  "source_ids": [
+    "SRC-000015",
+    "SRC-000004"
+  ]
+}

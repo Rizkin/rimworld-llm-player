@@ -1,0 +1,5423 @@
+{
+  "categories": {
+    "components": {
+      "accessible_amount": 30.0,
+      "band": "SCARCE",
+      "category": "components",
+      "clusters": [
+        {
+          "access": "ACCESSIBLE",
+          "amount": 30.0,
+          "approx_haul_distance": 6.0,
+          "category": "components",
+          "centroid_x": 133,
+          "centroid_z": 140,
+          "cluster_id": "components_000",
+          "def_names": [
+            "ComponentIndustrial"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        }
+      ],
+      "dangerous_amount": null,
+      "distant_amount": null,
+      "forbidden_amount": 0.0,
+      "notes": [
+        "relative_scarce_vs_peer_categories"
+      ],
+      "observed_def_names": [
+        "ComponentIndustrial"
+      ],
+      "provenance": "OBSERVED",
+      "stack_accessible": 1,
+      "stack_forbidden": 0,
+      "stack_total": 1,
+      "summary_amount": null,
+      "total_amount": 30.0
+    },
+    "food": {
+      "accessible_amount": 32.0,
+      "band": "SCARCE",
+      "category": "food",
+      "clusters": [
+        {
+          "access": "ACCESSIBLE",
+          "amount": 25.0,
+          "approx_haul_distance": 7.0,
+          "category": "food",
+          "centroid_x": 134,
+          "centroid_z": 140,
+          "cluster_id": "food_000",
+          "def_names": [
+            "MealSurvivalPack"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 2.0,
+          "approx_haul_distance": 65.0,
+          "category": "food",
+          "centroid_x": 165,
+          "centroid_z": 167,
+          "cluster_id": "food_001",
+          "def_names": [
+            "MealSurvivalPack"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 2.0,
+          "approx_haul_distance": 65.0,
+          "category": "food",
+          "centroid_x": 163,
+          "centroid_z": 169,
+          "cluster_id": "food_002",
+          "def_names": [
+            "MealSurvivalPack"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 3.0,
+          "approx_haul_distance": 140.0,
+          "category": "food",
+          "centroid_x": 186,
+          "centroid_z": 221,
+          "cluster_id": "food_003",
+          "def_names": [
+            "MealSurvivalPack"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        }
+      ],
+      "dangerous_amount": null,
+      "distant_amount": 3.0,
+      "forbidden_amount": 0.0,
+      "notes": [
+        "relative_scarce_vs_peer_categories"
+      ],
+      "observed_def_names": [
+        "MealSurvivalPack"
+      ],
+      "provenance": "OBSERVED",
+      "stack_accessible": 11,
+      "stack_forbidden": 0,
+      "stack_total": 11,
+      "summary_amount": null,
+      "total_amount": 32.0
+    },
+    "medicine": {
+      "accessible_amount": 33.0,
+      "band": "SCARCE",
+      "category": "medicine",
+      "clusters": [
+        {
+          "access": "ACCESSIBLE",
+          "amount": 4.0,
+          "approx_haul_distance": 62.0,
+          "category": "medicine",
+          "centroid_x": 121,
+          "centroid_z": 84,
+          "cluster_id": "medicine_000",
+          "def_names": [
+            "MedicineUltratech"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 29.0,
+          "approx_haul_distance": 1.0,
+          "category": "medicine",
+          "centroid_x": 126,
+          "centroid_z": 140,
+          "cluster_id": "medicine_001",
+          "def_names": [
+            "MedicineIndustrial"
+          ],
+          "notes": [
+            "near_candidate=base_000 haul\u224818"
+          ],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        }
+      ],
+      "dangerous_amount": null,
+      "distant_amount": null,
+      "forbidden_amount": 0.0,
+      "notes": [
+        "relative_scarce_vs_peer_categories"
+      ],
+      "observed_def_names": [
+        "MedicineIndustrial",
+        "MedicineUltratech"
+      ],
+      "provenance": "OBSERVED",
+      "stack_accessible": 3,
+      "stack_forbidden": 0,
+      "stack_total": 3,
+      "summary_amount": 33.0,
+      "total_amount": 33.0
+    },
+    "silver": {
+      "accessible_amount": 800.0,
+      "band": "ADEQUATE",
+      "category": "silver",
+      "clusters": [
+        {
+          "access": "ACCESSIBLE",
+          "amount": 800.0,
+          "approx_haul_distance": 4.0,
+          "category": "silver",
+          "centroid_x": 131,
+          "centroid_z": 140,
+          "cluster_id": "silver_000",
+          "def_names": [
+            "Silver"
+          ],
+          "notes": [
+            "near_candidate=base_000 haul\u224823"
+          ],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        }
+      ],
+      "dangerous_amount": null,
+      "distant_amount": null,
+      "forbidden_amount": 0.0,
+      "notes": [],
+      "observed_def_names": [
+        "Silver"
+      ],
+      "provenance": "OBSERVED",
+      "stack_accessible": 2,
+      "stack_forbidden": 0,
+      "stack_total": 2,
+      "summary_amount": null,
+      "total_amount": 800.0
+    },
+    "steel": {
+      "accessible_amount": 1170.0,
+      "band": "ADEQUATE",
+      "category": "steel",
+      "clusters": [
+        {
+          "access": "DISTANT",
+          "amount": 165.0,
+          "approx_haul_distance": 221.0,
+          "category": "steel",
+          "centroid_x": 5,
+          "centroid_z": 239,
+          "cluster_id": "steel_000",
+          "def_names": [
+            "Steel"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 49.0,
+          "approx_haul_distance": 224.0,
+          "category": "steel",
+          "centroid_x": 8,
+          "centroid_z": 245,
+          "cluster_id": "steel_001",
+          "def_names": [
+            "Steel"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 159.0,
+          "approx_haul_distance": 35.0,
+          "category": "steel",
+          "centroid_x": 106,
+          "centroid_z": 126,
+          "cluster_id": "steel_002",
+          "def_names": [
+            "Steel"
+          ],
+          "notes": [
+            "near_candidate=base_000 haul\u224820"
+          ],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 69.0,
+          "approx_haul_distance": 31.0,
+          "category": "steel",
+          "centroid_x": 107,
+          "centroid_z": 129,
+          "cluster_id": "steel_003",
+          "def_names": [
+            "Steel"
+          ],
+          "notes": [
+            "near_candidate=base_000 haul\u224822"
+          ],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 221.0,
+          "approx_haul_distance": 21.0,
+          "category": "steel",
+          "centroid_x": 113,
+          "centroid_z": 133,
+          "cluster_id": "steel_004",
+          "def_names": [
+            "Steel"
+          ],
+          "notes": [
+            "near_candidate=base_000 haul\u224820"
+          ],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 59.0,
+          "approx_haul_distance": 22.0,
+          "category": "steel",
+          "centroid_x": 127,
+          "centroid_z": 118,
+          "cluster_id": "steel_005",
+          "def_names": [
+            "Steel"
+          ],
+          "notes": [
+            "near_candidate=base_000 haul\u22489"
+          ],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 60.0,
+          "approx_haul_distance": 27.0,
+          "category": "steel",
+          "centroid_x": 133,
+          "centroid_z": 119,
+          "cluster_id": "steel_006",
+          "def_names": [
+            "Steel"
+          ],
+          "notes": [
+            "near_candidate=base_000 haul\u224814"
+          ],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 110.0,
+          "approx_haul_distance": 25.0,
+          "category": "steel",
+          "centroid_x": 132,
+          "centroid_z": 120,
+          "cluster_id": "steel_007",
+          "def_names": [
+            "Steel"
+          ],
+          "notes": [
+            "near_candidate=base_000 haul\u224812"
+          ],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 53.0,
+          "approx_haul_distance": 129.0,
+          "category": "steel",
+          "centroid_x": 219,
+          "centroid_z": 103,
+          "cluster_id": "steel_008",
+          "def_names": [
+            "Steel"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "DISTANT",
+          "amount": 180.0,
+          "approx_haul_distance": 125.0,
+          "category": "steel",
+          "centroid_x": 219,
+          "centroid_z": 107,
+          "cluster_id": "steel_009",
+          "def_names": [
+            "Steel"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 45.0,
+          "approx_haul_distance": 165.0,
+          "category": "steel",
+          "centroid_x": 240,
+          "centroid_z": 192,
+          "cluster_id": "steel_010",
+          "def_names": [
+            "Steel"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        }
+      ],
+      "dangerous_amount": null,
+      "distant_amount": 492.0,
+      "forbidden_amount": 0.0,
+      "notes": [
+        "stored steel observed; mineable steel deposits UNKNOWN until /map/ore schema probed"
+      ],
+      "observed_def_names": [
+        "Steel"
+      ],
+      "provenance": "OBSERVED",
+      "stack_accessible": 21,
+      "stack_forbidden": 0,
+      "stack_total": 21,
+      "summary_amount": null,
+      "total_amount": 1170.0
+    },
+    "stone": {
+      "accessible_amount": 1534.0,
+      "band": "ABUNDANT",
+      "category": "stone",
+      "clusters": [
+        {
+          "access": "DISTANT",
+          "amount": 7.0,
+          "approx_haul_distance": 259.0,
+          "category": "stone",
+          "centroid_x": 3,
+          "centroid_z": 5,
+          "cluster_id": "stone_000",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 7
+        },
+        {
+          "access": "DISTANT",
+          "amount": 18.0,
+          "approx_haul_distance": 253.0,
+          "category": "stone",
+          "centroid_x": 3,
+          "centroid_z": 11,
+          "cluster_id": "stone_001",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 18
+        },
+        {
+          "access": "DISTANT",
+          "amount": 6.0,
+          "approx_haul_distance": 241.0,
+          "category": "stone",
+          "centroid_x": 6,
+          "centroid_z": 20,
+          "cluster_id": "stone_002",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 6
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 235.0,
+          "category": "stone",
+          "centroid_x": 1,
+          "centroid_z": 31,
+          "cluster_id": "stone_003",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 234.0,
+          "category": "stone",
+          "centroid_x": 1,
+          "centroid_z": 32,
+          "cluster_id": "stone_004",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 1.0,
+          "approx_haul_distance": 196.0,
+          "category": "stone",
+          "centroid_x": 7,
+          "centroid_z": 64,
+          "cluster_id": "stone_005",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "DISTANT",
+          "amount": 4.0,
+          "approx_haul_distance": 178.0,
+          "category": "stone",
+          "centroid_x": 3,
+          "centroid_z": 86,
+          "cluster_id": "stone_006",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 154.0,
+          "category": "stone",
+          "centroid_x": 1,
+          "centroid_z": 112,
+          "cluster_id": "stone_007",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 1.0,
+          "approx_haul_distance": 146.0,
+          "category": "stone",
+          "centroid_x": 7,
+          "centroid_z": 166,
+          "cluster_id": "stone_008",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "DISTANT",
+          "amount": 3.0,
+          "approx_haul_distance": 170.0,
+          "category": "stone",
+          "centroid_x": 5,
+          "centroid_z": 188,
+          "cluster_id": "stone_009",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 209.0,
+          "category": "stone",
+          "centroid_x": 5,
+          "centroid_z": 227,
+          "cluster_id": "stone_010",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 13.0,
+          "approx_haul_distance": 229.0,
+          "category": "stone",
+          "centroid_x": 2,
+          "centroid_z": 244,
+          "cluster_id": "stone_011",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 13
+        },
+        {
+          "access": "DISTANT",
+          "amount": 3.0,
+          "approx_haul_distance": 243.0,
+          "category": "stone",
+          "centroid_x": 12,
+          "centroid_z": 12,
+          "cluster_id": "stone_012",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 11.0,
+          "approx_haul_distance": 240.0,
+          "category": "stone",
+          "centroid_x": 9,
+          "centroid_z": 18,
+          "cluster_id": "stone_013",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 11
+        },
+        {
+          "access": "DISTANT",
+          "amount": 4.0,
+          "approx_haul_distance": 225.0,
+          "category": "stone",
+          "centroid_x": 12,
+          "centroid_z": 30,
+          "cluster_id": "stone_014",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "DISTANT",
+          "amount": 9.0,
+          "approx_haul_distance": 222.0,
+          "category": "stone",
+          "centroid_x": 10,
+          "centroid_z": 35,
+          "cluster_id": "stone_015",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 9
+        },
+        {
+          "access": "DISTANT",
+          "amount": 1.0,
+          "approx_haul_distance": 145.0,
+          "category": "stone",
+          "centroid_x": 8,
+          "centroid_z": 166,
+          "cluster_id": "stone_016",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "DISTANT",
+          "amount": 11.0,
+          "approx_haul_distance": 217.0,
+          "category": "stone",
+          "centroid_x": 12,
+          "centroid_z": 242,
+          "cluster_id": "stone_017",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 11
+        },
+        {
+          "access": "DISTANT",
+          "amount": 4.0,
+          "approx_haul_distance": 234.0,
+          "category": "stone",
+          "centroid_x": 16,
+          "centroid_z": 17,
+          "cluster_id": "stone_018",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "DISTANT",
+          "amount": 1.0,
+          "approx_haul_distance": 216.0,
+          "category": "stone",
+          "centroid_x": 20,
+          "centroid_z": 31,
+          "cluster_id": "stone_019",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "DISTANT",
+          "amount": 12.0,
+          "approx_haul_distance": 213.0,
+          "category": "stone",
+          "centroid_x": 19,
+          "centroid_z": 35,
+          "cluster_id": "stone_020",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 12
+        },
+        {
+          "access": "DISTANT",
+          "amount": 7.0,
+          "approx_haul_distance": 146.0,
+          "category": "stone",
+          "centroid_x": 21,
+          "centroid_z": 180,
+          "cluster_id": "stone_021",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 7
+        },
+        {
+          "access": "DISTANT",
+          "amount": 5.0,
+          "approx_haul_distance": 153.0,
+          "category": "stone",
+          "centroid_x": 20,
+          "centroid_z": 186,
+          "cluster_id": "stone_022",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 5
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 212.0,
+          "category": "stone",
+          "centroid_x": 17,
+          "centroid_z": 242,
+          "cluster_id": "stone_023",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 222.0,
+          "category": "stone",
+          "centroid_x": 30,
+          "centroid_z": 15,
+          "cluster_id": "stone_024",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 4.0,
+          "approx_haul_distance": 191.0,
+          "category": "stone",
+          "centroid_x": 30,
+          "centroid_z": 46,
+          "cluster_id": "stone_025",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "DISTANT",
+          "amount": 1.0,
+          "approx_haul_distance": 110.0,
+          "category": "stone",
+          "centroid_x": 31,
+          "centroid_z": 154,
+          "cluster_id": "stone_026",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "DISTANT",
+          "amount": 4.0,
+          "approx_haul_distance": 180.0,
+          "category": "stone",
+          "centroid_x": 28,
+          "centroid_z": 221,
+          "cluster_id": "stone_027",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "DISTANT",
+          "amount": 12.0,
+          "approx_haul_distance": 220.0,
+          "category": "stone",
+          "centroid_x": 34,
+          "centroid_z": 13,
+          "cluster_id": "stone_028",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 12
+        },
+        {
+          "access": "DISTANT",
+          "amount": 9.0,
+          "approx_haul_distance": 215.0,
+          "category": "stone",
+          "centroid_x": 35,
+          "centroid_z": 17,
+          "cluster_id": "stone_029",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 9
+        },
+        {
+          "access": "DISTANT",
+          "amount": 8.0,
+          "approx_haul_distance": 196.0,
+          "category": "stone",
+          "centroid_x": 35,
+          "centroid_z": 36,
+          "cluster_id": "stone_030",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 8
+        },
+        {
+          "access": "DISTANT",
+          "amount": 6.0,
+          "approx_haul_distance": 189.0,
+          "category": "stone",
+          "centroid_x": 34,
+          "centroid_z": 44,
+          "cluster_id": "stone_031",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 6
+        },
+        {
+          "access": "DISTANT",
+          "amount": 6.0,
+          "approx_haul_distance": 108.0,
+          "category": "stone",
+          "centroid_x": 34,
+          "centroid_z": 125,
+          "cluster_id": "stone_032",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 6
+        },
+        {
+          "access": "DISTANT",
+          "amount": 3.0,
+          "approx_haul_distance": 103.0,
+          "category": "stone",
+          "centroid_x": 36,
+          "centroid_z": 128,
+          "cluster_id": "stone_033",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkMechanoidSlag"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 4.0,
+          "approx_haul_distance": 110.0,
+          "category": "stone",
+          "centroid_x": 32,
+          "centroid_z": 155,
+          "cluster_id": "stone_034",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "DISTANT",
+          "amount": 10.0,
+          "approx_haul_distance": 124.0,
+          "category": "stone",
+          "centroid_x": 36,
+          "centroid_z": 173,
+          "cluster_id": "stone_035",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 10
+        },
+        {
+          "access": "DISTANT",
+          "amount": 5.0,
+          "approx_haul_distance": 148.0,
+          "category": "stone",
+          "centroid_x": 37,
+          "centroid_z": 198,
+          "cluster_id": "stone_036",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 5
+        },
+        {
+          "access": "DISTANT",
+          "amount": 3.0,
+          "approx_haul_distance": 153.0,
+          "category": "stone",
+          "centroid_x": 39,
+          "centroid_z": 205,
+          "cluster_id": "stone_037",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 216.0,
+          "category": "stone",
+          "centroid_x": 44,
+          "centroid_z": 7,
+          "cluster_id": "stone_038",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 6.0,
+          "approx_haul_distance": 217.0,
+          "category": "stone",
+          "centroid_x": 42,
+          "centroid_z": 8,
+          "cluster_id": "stone_039",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 6
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 179.0,
+          "category": "stone",
+          "centroid_x": 47,
+          "centroid_z": 41,
+          "cluster_id": "stone_040",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 6.0,
+          "approx_haul_distance": 164.0,
+          "category": "stone",
+          "centroid_x": 45,
+          "centroid_z": 58,
+          "cluster_id": "stone_041",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 6
+        },
+        {
+          "access": "DISTANT",
+          "amount": 3.0,
+          "approx_haul_distance": 94.0,
+          "category": "stone",
+          "centroid_x": 41,
+          "centroid_z": 132,
+          "cluster_id": "stone_042",
+          "def_names": [
+            "ChunkMechanoidSlag"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 1.0,
+          "approx_haul_distance": 83.0,
+          "category": "stone",
+          "centroid_x": 46,
+          "centroid_z": 142,
+          "cluster_id": "stone_043",
+          "def_names": [
+            "ChunkMechanoidSlag"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 87.0,
+          "category": "stone",
+          "centroid_x": 44,
+          "centroid_z": 144,
+          "cluster_id": "stone_044",
+          "def_names": [
+            "ChunkMechanoidSlag"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 121.0,
+          "category": "stone",
+          "centroid_x": 40,
+          "centroid_z": 174,
+          "cluster_id": "stone_045",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 160.0,
+          "category": "stone",
+          "centroid_x": 44,
+          "centroid_z": 217,
+          "cluster_id": "stone_046",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 5.0,
+          "approx_haul_distance": 181.0,
+          "category": "stone",
+          "centroid_x": 52,
+          "centroid_z": 34,
+          "cluster_id": "stone_047",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 5
+        },
+        {
+          "access": "DISTANT",
+          "amount": 6.0,
+          "approx_haul_distance": 177.0,
+          "category": "stone",
+          "centroid_x": 49,
+          "centroid_z": 41,
+          "cluster_id": "stone_048",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 6
+        },
+        {
+          "access": "DISTANT",
+          "amount": 8.0,
+          "approx_haul_distance": 164.0,
+          "category": "stone",
+          "centroid_x": 50,
+          "centroid_z": 53,
+          "cluster_id": "stone_049",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 8
+        },
+        {
+          "access": "DISTANT",
+          "amount": 9.0,
+          "approx_haul_distance": 140.0,
+          "category": "stone",
+          "centroid_x": 53,
+          "centroid_z": 74,
+          "cluster_id": "stone_050",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 9
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 111.0,
+          "category": "stone",
+          "centroid_x": 50,
+          "centroid_z": 174,
+          "cluster_id": "stone_051",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 4.0,
+          "approx_haul_distance": 187.0,
+          "category": "stone",
+          "centroid_x": 59,
+          "centroid_z": 21,
+          "cluster_id": "stone_052",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "DISTANT",
+          "amount": 5.0,
+          "approx_haul_distance": 174.0,
+          "category": "stone",
+          "centroid_x": 60,
+          "centroid_z": 33,
+          "cluster_id": "stone_053",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 5
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 145.0,
+          "category": "stone",
+          "centroid_x": 60,
+          "centroid_z": 62,
+          "cluster_id": "stone_054",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 4.0,
+          "approx_haul_distance": 90.0,
+          "category": "stone",
+          "centroid_x": 62,
+          "centroid_z": 115,
+          "cluster_id": "stone_055",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 96.0,
+          "category": "stone",
+          "centroid_x": 57,
+          "centroid_z": 166,
+          "cluster_id": "stone_056",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 152.0,
+          "category": "stone",
+          "centroid_x": 60,
+          "centroid_z": 225,
+          "cluster_id": "stone_057",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 164.0,
+          "category": "stone",
+          "centroid_x": 62,
+          "centroid_z": 239,
+          "cluster_id": "stone_058",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 166.0,
+          "category": "stone",
+          "centroid_x": 61,
+          "centroid_z": 240,
+          "cluster_id": "stone_059",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 3.0,
+          "approx_haul_distance": 196.0,
+          "category": "stone",
+          "centroid_x": 70,
+          "centroid_z": 1,
+          "cluster_id": "stone_060",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 9.0,
+          "approx_haul_distance": 179.0,
+          "category": "stone",
+          "centroid_x": 66,
+          "centroid_z": 22,
+          "cluster_id": "stone_061",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 9
+        },
+        {
+          "access": "DISTANT",
+          "amount": 5.0,
+          "approx_haul_distance": 175.0,
+          "category": "stone",
+          "centroid_x": 67,
+          "centroid_z": 25,
+          "cluster_id": "stone_062",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 5
+        },
+        {
+          "access": "DISTANT",
+          "amount": 10.0,
+          "approx_haul_distance": 148.0,
+          "category": "stone",
+          "centroid_x": 66,
+          "centroid_z": 53,
+          "cluster_id": "stone_063",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 10
+        },
+        {
+          "access": "DISTANT",
+          "amount": 3.0,
+          "approx_haul_distance": 140.0,
+          "category": "stone",
+          "centroid_x": 70,
+          "centroid_z": 223,
+          "cluster_id": "stone_064",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 1.0,
+          "approx_haul_distance": 140.0,
+          "category": "stone",
+          "centroid_x": 71,
+          "centroid_z": 224,
+          "cluster_id": "stone_065",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "DISTANT",
+          "amount": 9.0,
+          "approx_haul_distance": 158.0,
+          "category": "stone",
+          "centroid_x": 66,
+          "centroid_z": 237,
+          "cluster_id": "stone_066",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 9
+        },
+        {
+          "access": "DISTANT",
+          "amount": 5.0,
+          "approx_haul_distance": 161.0,
+          "category": "stone",
+          "centroid_x": 70,
+          "centroid_z": 244,
+          "cluster_id": "stone_067",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 5
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 183.0,
+          "category": "stone",
+          "centroid_x": 74,
+          "centroid_z": 10,
+          "cluster_id": "stone_068",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 173.0,
+          "category": "stone",
+          "centroid_x": 72,
+          "centroid_z": 22,
+          "cluster_id": "stone_069",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 11.0,
+          "approx_haul_distance": 157.0,
+          "category": "stone",
+          "centroid_x": 76,
+          "centroid_z": 34,
+          "cluster_id": "stone_070",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 11
+        },
+        {
+          "access": "DISTANT",
+          "amount": 4.0,
+          "approx_haul_distance": 98.0,
+          "category": "stone",
+          "centroid_x": 76,
+          "centroid_z": 93,
+          "cluster_id": "stone_071",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 2.0,
+          "approx_haul_distance": 78.0,
+          "category": "stone",
+          "centroid_x": 78,
+          "centroid_z": 111,
+          "cluster_id": "stone_072",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 6.0,
+          "approx_haul_distance": 76.0,
+          "category": "stone",
+          "centroid_x": 78,
+          "centroid_z": 113,
+          "cluster_id": "stone_073",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 6
+        },
+        {
+          "access": "DISTANT",
+          "amount": 6.0,
+          "approx_haul_distance": 105.0,
+          "category": "stone",
+          "centroid_x": 75,
+          "centroid_z": 193,
+          "cluster_id": "stone_074",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 6
+        },
+        {
+          "access": "DISTANT",
+          "amount": 5.0,
+          "approx_haul_distance": 137.0,
+          "category": "stone",
+          "centroid_x": 75,
+          "centroid_z": 225,
+          "cluster_id": "stone_075",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 5
+        },
+        {
+          "access": "DISTANT",
+          "amount": 5.0,
+          "approx_haul_distance": 151.0,
+          "category": "stone",
+          "centroid_x": 74,
+          "centroid_z": 238,
+          "cluster_id": "stone_076",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 5
+        },
+        {
+          "access": "DISTANT",
+          "amount": 8.0,
+          "approx_haul_distance": 156.0,
+          "category": "stone",
+          "centroid_x": 73,
+          "centroid_z": 242,
+          "cluster_id": "stone_077",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 8
+        },
+        {
+          "access": "DISTANT",
+          "amount": 1.0,
+          "approx_haul_distance": 155.0,
+          "category": "stone",
+          "centroid_x": 80,
+          "centroid_z": 32,
+          "cluster_id": "stone_078",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "DISTANT",
+          "amount": 10.0,
+          "approx_haul_distance": 92.0,
+          "category": "stone",
+          "centroid_x": 84,
+          "centroid_z": 91,
+          "cluster_id": "stone_079",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 10
+        },
+        {
+          "access": "DISTANT",
+          "amount": 12.0,
+          "approx_haul_distance": 86.0,
+          "category": "stone",
+          "centroid_x": 81,
+          "centroid_z": 100,
+          "cluster_id": "stone_080",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 12
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 5.0,
+          "approx_haul_distance": 74.0,
+          "category": "stone",
+          "centroid_x": 83,
+          "centroid_z": 110,
+          "cluster_id": "stone_081",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 5
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 81.0,
+          "category": "stone",
+          "centroid_x": 82,
+          "centroid_z": 104,
+          "cluster_id": "stone_082",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 11.0,
+          "approx_haul_distance": 73.0,
+          "category": "stone",
+          "centroid_x": 81,
+          "centroid_z": 113,
+          "cluster_id": "stone_083",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 11
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 3.0,
+          "approx_haul_distance": 58.0,
+          "category": "stone",
+          "centroid_x": 85,
+          "centroid_z": 124,
+          "cluster_id": "stone_084",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 5.0,
+          "approx_haul_distance": 91.0,
+          "category": "stone",
+          "centroid_x": 84,
+          "centroid_z": 188,
+          "cluster_id": "stone_085",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 5
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 122.0,
+          "category": "stone",
+          "centroid_x": 86,
+          "centroid_z": 221,
+          "cluster_id": "stone_086",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 1.0,
+          "approx_haul_distance": 167.0,
+          "category": "stone",
+          "centroid_x": 93,
+          "centroid_z": 7,
+          "cluster_id": "stone_087",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "DISTANT",
+          "amount": 4.0,
+          "approx_haul_distance": 163.0,
+          "category": "stone",
+          "centroid_x": 93,
+          "centroid_z": 11,
+          "cluster_id": "stone_088",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "DISTANT",
+          "amount": 10.0,
+          "approx_haul_distance": 155.0,
+          "category": "stone",
+          "centroid_x": 92,
+          "centroid_z": 20,
+          "cluster_id": "stone_089",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 10
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 151.0,
+          "category": "stone",
+          "centroid_x": 92,
+          "centroid_z": 24,
+          "cluster_id": "stone_090",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 9.0,
+          "approx_haul_distance": 87.0,
+          "category": "stone",
+          "centroid_x": 89,
+          "centroid_z": 91,
+          "cluster_id": "stone_091",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 9
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 4.0,
+          "approx_haul_distance": 69.0,
+          "category": "stone",
+          "centroid_x": 90,
+          "centroid_z": 108,
+          "cluster_id": "stone_092",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 2.0,
+          "approx_haul_distance": 39.0,
+          "category": "stone",
+          "centroid_x": 95,
+          "centroid_z": 133,
+          "cluster_id": "stone_093",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 11.0,
+          "approx_haul_distance": 36.0,
+          "category": "stone",
+          "centroid_x": 92,
+          "centroid_z": 139,
+          "cluster_id": "stone_094",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 11
+        },
+        {
+          "access": "DISTANT",
+          "amount": 7.0,
+          "approx_haul_distance": 93.0,
+          "category": "stone",
+          "centroid_x": 91,
+          "centroid_z": 197,
+          "cluster_id": "stone_095",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 7
+        },
+        {
+          "access": "DISTANT",
+          "amount": 5.0,
+          "approx_haul_distance": 109.0,
+          "category": "stone",
+          "centroid_x": 91,
+          "centroid_z": 213,
+          "cluster_id": "stone_096",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 5
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 120.0,
+          "category": "stone",
+          "centroid_x": 88,
+          "centroid_z": 221,
+          "cluster_id": "stone_097",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 4.0,
+          "approx_haul_distance": 170.0,
+          "category": "stone",
+          "centroid_x": 97,
+          "centroid_z": 0,
+          "cluster_id": "stone_098",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "DISTANT",
+          "amount": 8.0,
+          "approx_haul_distance": 147.0,
+          "category": "stone",
+          "centroid_x": 101,
+          "centroid_z": 19,
+          "cluster_id": "stone_099",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 8
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 84.0,
+          "category": "stone",
+          "centroid_x": 99,
+          "centroid_z": 84,
+          "cluster_id": "stone_100",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 5.0,
+          "approx_haul_distance": 74.0,
+          "category": "stone",
+          "centroid_x": 101,
+          "centroid_z": 92,
+          "cluster_id": "stone_101",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 5
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 6.0,
+          "approx_haul_distance": 50.0,
+          "category": "stone",
+          "centroid_x": 102,
+          "centroid_z": 115,
+          "cluster_id": "stone_102",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 6
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 6.0,
+          "approx_haul_distance": 38.0,
+          "category": "stone",
+          "centroid_x": 98,
+          "centroid_z": 131,
+          "cluster_id": "stone_103",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 6
+        },
+        {
+          "access": "DISTANT",
+          "amount": 5.0,
+          "approx_haul_distance": 89.0,
+          "category": "stone",
+          "centroid_x": 96,
+          "centroid_z": 198,
+          "cluster_id": "stone_104",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 5
+        },
+        {
+          "access": "DISTANT",
+          "amount": 3.0,
+          "approx_haul_distance": 127.0,
+          "category": "stone",
+          "centroid_x": 102,
+          "centroid_z": 242,
+          "cluster_id": "stone_105",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 1.0,
+          "approx_haul_distance": 151.0,
+          "category": "stone",
+          "centroid_x": 111,
+          "centroid_z": 5,
+          "cluster_id": "stone_106",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "DISTANT",
+          "amount": 3.0,
+          "approx_haul_distance": 146.0,
+          "category": "stone",
+          "centroid_x": 109,
+          "centroid_z": 12,
+          "cluster_id": "stone_107",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 9.0,
+          "approx_haul_distance": 138.0,
+          "category": "stone",
+          "centroid_x": 108,
+          "centroid_z": 21,
+          "cluster_id": "stone_108",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 9
+        },
+        {
+          "access": "DISTANT",
+          "amount": 8.0,
+          "approx_haul_distance": 132.0,
+          "category": "stone",
+          "centroid_x": 108,
+          "centroid_z": 27,
+          "cluster_id": "stone_109",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 8
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 8.0,
+          "approx_haul_distance": 44.0,
+          "category": "stone",
+          "centroid_x": 106,
+          "centroid_z": 117,
+          "cluster_id": "stone_110",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 8
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 1.0,
+          "approx_haul_distance": 37.0,
+          "category": "stone",
+          "centroid_x": 110,
+          "centroid_z": 120,
+          "cluster_id": "stone_111",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [
+            "near_candidate=base_000 haul\u224818"
+          ],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 3.0,
+          "approx_haul_distance": 29.0,
+          "category": "stone",
+          "centroid_x": 110,
+          "centroid_z": 128,
+          "cluster_id": "stone_112",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [
+            "near_candidate=base_000 haul\u224818"
+          ],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 10.0,
+          "approx_haul_distance": 27.0,
+          "category": "stone",
+          "centroid_x": 108,
+          "centroid_z": 148,
+          "cluster_id": "stone_113",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 10
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 13.0,
+          "approx_haul_distance": 37.0,
+          "category": "stone",
+          "centroid_x": 106,
+          "centroid_z": 156,
+          "cluster_id": "stone_114",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 13
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 2.0,
+          "approx_haul_distance": 43.0,
+          "category": "stone",
+          "centroid_x": 104,
+          "centroid_z": 160,
+          "cluster_id": "stone_115",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 10.0,
+          "approx_haul_distance": 85.0,
+          "category": "stone",
+          "centroid_x": 105,
+          "centroid_z": 203,
+          "cluster_id": "stone_116",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 10
+        },
+        {
+          "access": "DISTANT",
+          "amount": 1.0,
+          "approx_haul_distance": 126.0,
+          "category": "stone",
+          "centroid_x": 104,
+          "centroid_z": 243,
+          "cluster_id": "stone_117",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "DISTANT",
+          "amount": 4.0,
+          "approx_haul_distance": 149.0,
+          "category": "stone",
+          "centroid_x": 113,
+          "centroid_z": 5,
+          "cluster_id": "stone_118",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "DISTANT",
+          "amount": 6.0,
+          "approx_haul_distance": 122.0,
+          "category": "stone",
+          "centroid_x": 115,
+          "centroid_z": 30,
+          "cluster_id": "stone_119",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 6
+        },
+        {
+          "access": "DISTANT",
+          "amount": 6.0,
+          "approx_haul_distance": 120.0,
+          "category": "stone",
+          "centroid_x": 115,
+          "centroid_z": 32,
+          "cluster_id": "stone_120",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 6
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 109.0,
+          "category": "stone",
+          "centroid_x": 115,
+          "centroid_z": 43,
+          "cluster_id": "stone_121",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 1.0,
+          "approx_haul_distance": 28.0,
+          "category": "stone",
+          "centroid_x": 112,
+          "centroid_z": 127,
+          "cluster_id": "stone_122",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [
+            "near_candidate=base_000 haul\u224815"
+          ],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 1.0,
+          "approx_haul_distance": 27.0,
+          "category": "stone",
+          "centroid_x": 112,
+          "centroid_z": 128,
+          "cluster_id": "stone_123",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [
+            "near_candidate=base_000 haul\u224816"
+          ],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 6.0,
+          "approx_haul_distance": 15.0,
+          "category": "stone",
+          "centroid_x": 116,
+          "centroid_z": 144,
+          "cluster_id": "stone_124",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 6
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 1.0,
+          "approx_haul_distance": 25.0,
+          "category": "stone",
+          "centroid_x": 119,
+          "centroid_z": 157,
+          "cluster_id": "stone_125",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 3.0,
+          "approx_haul_distance": 77.0,
+          "category": "stone",
+          "centroid_x": 116,
+          "centroid_z": 206,
+          "cluster_id": "stone_126",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 4.0,
+          "approx_haul_distance": 78.0,
+          "category": "stone",
+          "centroid_x": 117,
+          "centroid_z": 208,
+          "cluster_id": "stone_127",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "DISTANT",
+          "amount": 1.0,
+          "approx_haul_distance": 80.0,
+          "category": "stone",
+          "centroid_x": 116,
+          "centroid_z": 209,
+          "cluster_id": "stone_128",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 88.0,
+          "category": "stone",
+          "centroid_x": 115,
+          "centroid_z": 216,
+          "cluster_id": "stone_129",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 4.0,
+          "approx_haul_distance": 101.0,
+          "category": "stone",
+          "centroid_x": 118,
+          "centroid_z": 232,
+          "cluster_id": "stone_130",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "DISTANT",
+          "amount": 3.0,
+          "approx_haul_distance": 136.0,
+          "category": "stone",
+          "centroid_x": 125,
+          "centroid_z": 6,
+          "cluster_id": "stone_131",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 11.0,
+          "approx_haul_distance": 98.0,
+          "category": "stone",
+          "centroid_x": 125,
+          "centroid_z": 44,
+          "cluster_id": "stone_132",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 11
+        },
+        {
+          "access": "DISTANT",
+          "amount": 10.0,
+          "approx_haul_distance": 95.0,
+          "category": "stone",
+          "centroid_x": 121,
+          "centroid_z": 51,
+          "cluster_id": "stone_133",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 10
+        },
+        {
+          "access": "DISTANT",
+          "amount": 4.0,
+          "approx_haul_distance": 85.0,
+          "category": "stone",
+          "centroid_x": 120,
+          "centroid_z": 62,
+          "cluster_id": "stone_134",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 3.0,
+          "approx_haul_distance": 77.0,
+          "category": "stone",
+          "centroid_x": 123,
+          "centroid_z": 67,
+          "cluster_id": "stone_135",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 81.0,
+          "category": "stone",
+          "centroid_x": 122,
+          "centroid_z": 64,
+          "cluster_id": "stone_136",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 4.0,
+          "approx_haul_distance": 55.0,
+          "category": "stone",
+          "centroid_x": 125,
+          "centroid_z": 87,
+          "cluster_id": "stone_137",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 1.0,
+          "approx_haul_distance": 52.0,
+          "category": "stone",
+          "centroid_x": 127,
+          "centroid_z": 88,
+          "cluster_id": "stone_138",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 4.0,
+          "approx_haul_distance": 38.0,
+          "category": "stone",
+          "centroid_x": 121,
+          "centroid_z": 108,
+          "cluster_id": "stone_139",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [
+            "near_candidate=base_000 haul\u224819"
+          ],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 1.0,
+          "approx_haul_distance": 22.0,
+          "category": "stone",
+          "centroid_x": 126,
+          "centroid_z": 119,
+          "cluster_id": "stone_140",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [
+            "near_candidate=base_000 haul\u22487"
+          ],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 6.0,
+          "approx_haul_distance": 21.0,
+          "category": "stone",
+          "centroid_x": 125,
+          "centroid_z": 121,
+          "cluster_id": "stone_141",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [
+            "near_candidate=base_000 haul\u22484"
+          ],
+          "provenance": "OBSERVED",
+          "stack_count": 6
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 5.0,
+          "approx_haul_distance": 12.0,
+          "category": "stone",
+          "centroid_x": 124,
+          "centroid_z": 131,
+          "cluster_id": "stone_142",
+          "def_names": [
+            "ChunkSlagSteel"
+          ],
+          "notes": [
+            "near_candidate=base_000 haul\u22487"
+          ],
+          "provenance": "OBSERVED",
+          "stack_count": 5
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 5.0,
+          "approx_haul_distance": 25.0,
+          "category": "stone",
+          "centroid_x": 120,
+          "centroid_z": 158,
+          "cluster_id": "stone_143",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 5
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 2.0,
+          "approx_haul_distance": 26.0,
+          "category": "stone",
+          "centroid_x": 121,
+          "centroid_z": 160,
+          "cluster_id": "stone_144",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 3.0,
+          "approx_haul_distance": 47.0,
+          "category": "stone",
+          "centroid_x": 126,
+          "centroid_z": 186,
+          "cluster_id": "stone_145",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 8.0,
+          "approx_haul_distance": 97.0,
+          "category": "stone",
+          "centroid_x": 133,
+          "centroid_z": 49,
+          "cluster_id": "stone_146",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 8
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 1.0,
+          "approx_haul_distance": 69.0,
+          "category": "stone",
+          "centroid_x": 135,
+          "centroid_z": 79,
+          "cluster_id": "stone_147",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 3.0,
+          "approx_haul_distance": 61.0,
+          "category": "stone",
+          "centroid_x": 134,
+          "centroid_z": 86,
+          "cluster_id": "stone_148",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 2.0,
+          "approx_haul_distance": 53.0,
+          "category": "stone",
+          "centroid_x": 128,
+          "centroid_z": 88,
+          "cluster_id": "stone_149",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 2.0,
+          "approx_haul_distance": 43.0,
+          "category": "stone",
+          "centroid_x": 135,
+          "centroid_z": 105,
+          "cluster_id": "stone_150",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 8.0,
+          "approx_haul_distance": 23.0,
+          "category": "stone",
+          "centroid_x": 131,
+          "centroid_z": 121,
+          "cluster_id": "stone_151",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [
+            "near_candidate=base_000 haul\u224810"
+          ],
+          "provenance": "OBSERVED",
+          "stack_count": 8
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 16.0,
+          "approx_haul_distance": 13.0,
+          "category": "stone",
+          "centroid_x": 131,
+          "centroid_z": 131,
+          "cluster_id": "stone_152",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlagSteel"
+          ],
+          "notes": [
+            "near_candidate=base_000 haul\u224814"
+          ],
+          "provenance": "OBSERVED",
+          "stack_count": 16
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 2.0,
+          "approx_haul_distance": 6.0,
+          "category": "stone",
+          "centroid_x": 132,
+          "centroid_z": 139,
+          "cluster_id": "stone_153",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [
+            "near_candidate=base_000 haul\u224823"
+          ],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 4.0,
+          "approx_haul_distance": 8.0,
+          "category": "stone",
+          "centroid_x": 130,
+          "centroid_z": 145,
+          "cluster_id": "stone_154",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 7.0,
+          "approx_haul_distance": 49.0,
+          "category": "stone",
+          "centroid_x": 130,
+          "centroid_z": 186,
+          "cluster_id": "stone_155",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 7
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 6.0,
+          "approx_haul_distance": 59.0,
+          "category": "stone",
+          "centroid_x": 129,
+          "centroid_z": 197,
+          "cluster_id": "stone_156",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 6
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 13.0,
+          "approx_haul_distance": 68.0,
+          "category": "stone",
+          "centroid_x": 131,
+          "centroid_z": 204,
+          "cluster_id": "stone_157",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 13
+        },
+        {
+          "access": "DISTANT",
+          "amount": 8.0,
+          "approx_haul_distance": 111.0,
+          "category": "stone",
+          "centroid_x": 133,
+          "centroid_z": 245,
+          "cluster_id": "stone_158",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 8
+        },
+        {
+          "access": "DISTANT",
+          "amount": 4.0,
+          "approx_haul_distance": 150.0,
+          "category": "stone",
+          "centroid_x": 137,
+          "centroid_z": 0,
+          "cluster_id": "stone_159",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "DISTANT",
+          "amount": 9.0,
+          "approx_haul_distance": 112.0,
+          "category": "stone",
+          "centroid_x": 142,
+          "centroid_z": 43,
+          "cluster_id": "stone_160",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 9
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 108.0,
+          "category": "stone",
+          "centroid_x": 143,
+          "centroid_z": 48,
+          "cluster_id": "stone_161",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 11.0,
+          "approx_haul_distance": 93.0,
+          "category": "stone",
+          "centroid_x": 140,
+          "centroid_z": 60,
+          "cluster_id": "stone_162",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 11
+        },
+        {
+          "access": "DISTANT",
+          "amount": 5.0,
+          "approx_haul_distance": 85.0,
+          "category": "stone",
+          "centroid_x": 140,
+          "centroid_z": 68,
+          "cluster_id": "stone_163",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 5
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 7.0,
+          "approx_haul_distance": 75.0,
+          "category": "stone",
+          "centroid_x": 137,
+          "centroid_z": 75,
+          "cluster_id": "stone_164",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 7
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 80.0,
+          "category": "stone",
+          "centroid_x": 140,
+          "centroid_z": 73,
+          "cluster_id": "stone_165",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 6.0,
+          "approx_haul_distance": 66.0,
+          "category": "stone",
+          "centroid_x": 138,
+          "centroid_z": 85,
+          "cluster_id": "stone_166",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 6
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 4.0,
+          "approx_haul_distance": 44.0,
+          "category": "stone",
+          "centroid_x": 137,
+          "centroid_z": 106,
+          "cluster_id": "stone_167",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 2.0,
+          "approx_haul_distance": 38.0,
+          "category": "stone",
+          "centroid_x": 139,
+          "centroid_z": 114,
+          "cluster_id": "stone_168",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 1.0,
+          "approx_haul_distance": 27.0,
+          "category": "stone",
+          "centroid_x": 136,
+          "centroid_z": 122,
+          "cluster_id": "stone_169",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [
+            "near_candidate=base_000 haul\u224814"
+          ],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 5.0,
+          "approx_haul_distance": 38.0,
+          "category": "stone",
+          "centroid_x": 139,
+          "centroid_z": 166,
+          "cluster_id": "stone_170",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 5
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 5.0,
+          "approx_haul_distance": 42.0,
+          "category": "stone",
+          "centroid_x": 141,
+          "centroid_z": 168,
+          "cluster_id": "stone_171",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 5
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 1.0,
+          "approx_haul_distance": 67.0,
+          "category": "stone",
+          "centroid_x": 143,
+          "centroid_z": 191,
+          "cluster_id": "stone_172",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 1.0,
+          "approx_haul_distance": 68.0,
+          "category": "stone",
+          "centroid_x": 143,
+          "centroid_z": 192,
+          "cluster_id": "stone_173",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 83.0,
+          "category": "stone",
+          "centroid_x": 140,
+          "centroid_z": 210,
+          "cluster_id": "stone_174",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 8.0,
+          "approx_haul_distance": 94.0,
+          "category": "stone",
+          "centroid_x": 140,
+          "centroid_z": 221,
+          "cluster_id": "stone_175",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 8
+        },
+        {
+          "access": "DISTANT",
+          "amount": 5.0,
+          "approx_haul_distance": 129.0,
+          "category": "stone",
+          "centroid_x": 149,
+          "centroid_z": 33,
+          "cluster_id": "stone_176",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 5
+        },
+        {
+          "access": "DISTANT",
+          "amount": 9.0,
+          "approx_haul_distance": 115.0,
+          "category": "stone",
+          "centroid_x": 145,
+          "centroid_z": 43,
+          "cluster_id": "stone_177",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 9
+        },
+        {
+          "access": "DISTANT",
+          "amount": 12.0,
+          "approx_haul_distance": 109.0,
+          "category": "stone",
+          "centroid_x": 147,
+          "centroid_z": 51,
+          "cluster_id": "stone_178",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 12
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 93.0,
+          "category": "stone",
+          "centroid_x": 144,
+          "centroid_z": 64,
+          "cluster_id": "stone_179",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 4.0,
+          "approx_haul_distance": 53.0,
+          "category": "stone",
+          "centroid_x": 147,
+          "centroid_z": 107,
+          "cluster_id": "stone_180",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 8.0,
+          "approx_haul_distance": 28.0,
+          "category": "stone",
+          "centroid_x": 147,
+          "centroid_z": 132,
+          "cluster_id": "stone_181",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 8
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 20.0,
+          "approx_haul_distance": 21.0,
+          "category": "stone",
+          "centroid_x": 148,
+          "centroid_z": 140,
+          "cluster_id": "stone_182",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 20
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 8.0,
+          "approx_haul_distance": 28.0,
+          "category": "stone",
+          "centroid_x": 146,
+          "centroid_z": 149,
+          "cluster_id": "stone_183",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 8
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 8.0,
+          "approx_haul_distance": 68.0,
+          "category": "stone",
+          "centroid_x": 146,
+          "centroid_z": 189,
+          "cluster_id": "stone_184",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 8
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 6.0,
+          "approx_haul_distance": 70.0,
+          "category": "stone",
+          "centroid_x": 145,
+          "centroid_z": 192,
+          "cluster_id": "stone_185",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 6
+        },
+        {
+          "access": "DISTANT",
+          "amount": 3.0,
+          "approx_haul_distance": 82.0,
+          "category": "stone",
+          "centroid_x": 150,
+          "centroid_z": 199,
+          "cluster_id": "stone_186",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 1.0,
+          "approx_haul_distance": 84.0,
+          "category": "stone",
+          "centroid_x": 151,
+          "centroid_z": 200,
+          "cluster_id": "stone_187",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "DISTANT",
+          "amount": 3.0,
+          "approx_haul_distance": 117.0,
+          "category": "stone",
+          "centroid_x": 150,
+          "centroid_z": 234,
+          "cluster_id": "stone_188",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 148.0,
+          "category": "stone",
+          "centroid_x": 157,
+          "centroid_z": 22,
+          "cluster_id": "stone_189",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 5.0,
+          "approx_haul_distance": 139.0,
+          "category": "stone",
+          "centroid_x": 156,
+          "centroid_z": 30,
+          "cluster_id": "stone_190",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 5
+        },
+        {
+          "access": "DISTANT",
+          "amount": 10.0,
+          "approx_haul_distance": 131.0,
+          "category": "stone",
+          "centroid_x": 155,
+          "centroid_z": 37,
+          "cluster_id": "stone_191",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 10
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 129.0,
+          "category": "stone",
+          "centroid_x": 156,
+          "centroid_z": 40,
+          "cluster_id": "stone_192",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 112.0,
+          "category": "stone",
+          "centroid_x": 152,
+          "centroid_z": 53,
+          "cluster_id": "stone_193",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 1.0,
+          "approx_haul_distance": 64.0,
+          "category": "stone",
+          "centroid_x": 154,
+          "centroid_z": 103,
+          "cluster_id": "stone_194",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 8.0,
+          "approx_haul_distance": 64.0,
+          "category": "stone",
+          "centroid_x": 156,
+          "centroid_z": 105,
+          "cluster_id": "stone_195",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 8
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 12.0,
+          "approx_haul_distance": 54.0,
+          "category": "stone",
+          "centroid_x": 156,
+          "centroid_z": 115,
+          "cluster_id": "stone_196",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 12
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 3.0,
+          "approx_haul_distance": 50.0,
+          "category": "stone",
+          "centroid_x": 157,
+          "centroid_z": 120,
+          "cluster_id": "stone_197",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 7.0,
+          "approx_haul_distance": 27.0,
+          "category": "stone",
+          "centroid_x": 153,
+          "centroid_z": 141,
+          "cluster_id": "stone_198",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 7
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 3.0,
+          "approx_haul_distance": 37.0,
+          "category": "stone",
+          "centroid_x": 158,
+          "centroid_z": 146,
+          "cluster_id": "stone_199",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 4.0,
+          "approx_haul_distance": 109.0,
+          "category": "stone",
+          "centroid_x": 157,
+          "centroid_z": 219,
+          "cluster_id": "stone_200",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "DISTANT",
+          "amount": 6.0,
+          "approx_haul_distance": 121.0,
+          "category": "stone",
+          "centroid_x": 152,
+          "centroid_z": 236,
+          "cluster_id": "stone_201",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 6
+        },
+        {
+          "access": "DISTANT",
+          "amount": 8.0,
+          "approx_haul_distance": 173.0,
+          "category": "stone",
+          "centroid_x": 166,
+          "centroid_z": 6,
+          "cluster_id": "stone_202",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 8
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 169.0,
+          "category": "stone",
+          "centroid_x": 164,
+          "centroid_z": 8,
+          "cluster_id": "stone_203",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 8.0,
+          "approx_haul_distance": 159.0,
+          "category": "stone",
+          "centroid_x": 165,
+          "centroid_z": 19,
+          "cluster_id": "stone_204",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 8
+        },
+        {
+          "access": "DISTANT",
+          "amount": 8.0,
+          "approx_haul_distance": 150.0,
+          "category": "stone",
+          "centroid_x": 163,
+          "centroid_z": 26,
+          "cluster_id": "stone_205",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 8
+        },
+        {
+          "access": "DISTANT",
+          "amount": 6.0,
+          "approx_haul_distance": 139.0,
+          "category": "stone",
+          "centroid_x": 161,
+          "centroid_z": 35,
+          "cluster_id": "stone_206",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 6
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 1.0,
+          "approx_haul_distance": 77.0,
+          "category": "stone",
+          "centroid_x": 167,
+          "centroid_z": 103,
+          "cluster_id": "stone_207",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 10.0,
+          "approx_haul_distance": 71.0,
+          "category": "stone",
+          "centroid_x": 163,
+          "centroid_z": 105,
+          "cluster_id": "stone_208",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 10
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 2.0,
+          "approx_haul_distance": 60.0,
+          "category": "stone",
+          "centroid_x": 164,
+          "centroid_z": 117,
+          "cluster_id": "stone_209",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 2.0,
+          "approx_haul_distance": 44.0,
+          "category": "stone",
+          "centroid_x": 167,
+          "centroid_z": 136,
+          "cluster_id": "stone_210",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 4.0,
+          "approx_haul_distance": 93.0,
+          "category": "stone",
+          "centroid_x": 165,
+          "centroid_z": 195,
+          "cluster_id": "stone_211",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 144.0,
+          "category": "stone",
+          "centroid_x": 166,
+          "centroid_z": 245,
+          "cluster_id": "stone_212",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 4.0,
+          "approx_haul_distance": 172.0,
+          "category": "stone",
+          "centroid_x": 173,
+          "centroid_z": 14,
+          "cluster_id": "stone_213",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 152.0,
+          "category": "stone",
+          "centroid_x": 169,
+          "centroid_z": 30,
+          "cluster_id": "stone_214",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 8.0,
+          "approx_haul_distance": 152.0,
+          "category": "stone",
+          "centroid_x": 171,
+          "centroid_z": 32,
+          "cluster_id": "stone_215",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 8
+        },
+        {
+          "access": "DISTANT",
+          "amount": 12.0,
+          "approx_haul_distance": 144.0,
+          "category": "stone",
+          "centroid_x": 172,
+          "centroid_z": 41,
+          "cluster_id": "stone_216",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 12
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 2.0,
+          "approx_haul_distance": 78.0,
+          "category": "stone",
+          "centroid_x": 168,
+          "centroid_z": 103,
+          "cluster_id": "stone_217",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 7.0,
+          "approx_haul_distance": 82.0,
+          "category": "stone",
+          "centroid_x": 170,
+          "centroid_z": 101,
+          "cluster_id": "stone_218",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 7
+        },
+        {
+          "access": "DISTANT",
+          "amount": 3.0,
+          "approx_haul_distance": 83.0,
+          "category": "stone",
+          "centroid_x": 174,
+          "centroid_z": 104,
+          "cluster_id": "stone_219",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 7.0,
+          "approx_haul_distance": 68.0,
+          "category": "stone",
+          "centroid_x": 170,
+          "centroid_z": 115,
+          "cluster_id": "stone_220",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 7
+        },
+        {
+          "access": "DISTANT",
+          "amount": 6.0,
+          "approx_haul_distance": 102.0,
+          "category": "stone",
+          "centroid_x": 171,
+          "centroid_z": 198,
+          "cluster_id": "stone_221",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 6
+        },
+        {
+          "access": "DISTANT",
+          "amount": 5.0,
+          "approx_haul_distance": 107.0,
+          "category": "stone",
+          "centroid_x": 174,
+          "centroid_z": 200,
+          "cluster_id": "stone_222",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 5
+        },
+        {
+          "access": "DISTANT",
+          "amount": 12.0,
+          "approx_haul_distance": 181.0,
+          "category": "stone",
+          "centroid_x": 179,
+          "centroid_z": 11,
+          "cluster_id": "stone_223",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 12
+        },
+        {
+          "access": "DISTANT",
+          "amount": 8.0,
+          "approx_haul_distance": 149.0,
+          "category": "stone",
+          "centroid_x": 180,
+          "centroid_z": 44,
+          "cluster_id": "stone_224",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 8
+        },
+        {
+          "access": "DISTANT",
+          "amount": 1.0,
+          "approx_haul_distance": 148.0,
+          "category": "stone",
+          "centroid_x": 183,
+          "centroid_z": 48,
+          "cluster_id": "stone_225",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 106.0,
+          "category": "stone",
+          "centroid_x": 182,
+          "centroid_z": 89,
+          "cluster_id": "stone_226",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 7.0,
+          "approx_haul_distance": 95.0,
+          "category": "stone",
+          "centroid_x": 181,
+          "centroid_z": 99,
+          "cluster_id": "stone_227",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 7
+        },
+        {
+          "access": "DISTANT",
+          "amount": 3.0,
+          "approx_haul_distance": 86.0,
+          "category": "stone",
+          "centroid_x": 178,
+          "centroid_z": 105,
+          "cluster_id": "stone_228",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 4.0,
+          "approx_haul_distance": 77.0,
+          "category": "stone",
+          "centroid_x": 182,
+          "centroid_z": 118,
+          "cluster_id": "stone_229",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 17.0,
+          "approx_haul_distance": 69.0,
+          "category": "stone",
+          "centroid_x": 178,
+          "centroid_z": 122,
+          "cluster_id": "stone_230",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 17
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 4.0,
+          "approx_haul_distance": 63.0,
+          "category": "stone",
+          "centroid_x": 178,
+          "centroid_z": 128,
+          "cluster_id": "stone_231",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "DISTANT",
+          "amount": 6.0,
+          "approx_haul_distance": 92.0,
+          "category": "stone",
+          "centroid_x": 180,
+          "centroid_z": 179,
+          "cluster_id": "stone_232",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 6
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 96.0,
+          "category": "stone",
+          "centroid_x": 177,
+          "centroid_z": 186,
+          "cluster_id": "stone_233",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 3.0,
+          "approx_haul_distance": 111.0,
+          "category": "stone",
+          "centroid_x": 176,
+          "centroid_z": 202,
+          "cluster_id": "stone_234",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 3.0,
+          "approx_haul_distance": 125.0,
+          "category": "stone",
+          "centroid_x": 183,
+          "centroid_z": 209,
+          "cluster_id": "stone_235",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 136.0,
+          "category": "stone",
+          "centroid_x": 179,
+          "centroid_z": 224,
+          "cluster_id": "stone_236",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 7.0,
+          "approx_haul_distance": 161.0,
+          "category": "stone",
+          "centroid_x": 182,
+          "centroid_z": 246,
+          "cluster_id": "stone_237",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 7
+        },
+        {
+          "access": "DISTANT",
+          "amount": 3.0,
+          "approx_haul_distance": 160.0,
+          "category": "stone",
+          "centroid_x": 179,
+          "centroid_z": 248,
+          "cluster_id": "stone_238",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 5.0,
+          "approx_haul_distance": 195.0,
+          "category": "stone",
+          "centroid_x": 190,
+          "centroid_z": 8,
+          "cluster_id": "stone_239",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 5
+        },
+        {
+          "access": "DISTANT",
+          "amount": 4.0,
+          "approx_haul_distance": 163.0,
+          "category": "stone",
+          "centroid_x": 185,
+          "centroid_z": 35,
+          "cluster_id": "stone_240",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "DISTANT",
+          "amount": 5.0,
+          "approx_haul_distance": 156.0,
+          "category": "stone",
+          "centroid_x": 187,
+          "centroid_z": 44,
+          "cluster_id": "stone_241",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 5
+        },
+        {
+          "access": "DISTANT",
+          "amount": 1.0,
+          "approx_haul_distance": 149.0,
+          "category": "stone",
+          "centroid_x": 184,
+          "centroid_z": 48,
+          "cluster_id": "stone_242",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "DISTANT",
+          "amount": 4.0,
+          "approx_haul_distance": 109.0,
+          "category": "stone",
+          "centroid_x": 184,
+          "centroid_z": 88,
+          "cluster_id": "stone_243",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "DISTANT",
+          "amount": 4.0,
+          "approx_haul_distance": 94.0,
+          "category": "stone",
+          "centroid_x": 188,
+          "centroid_z": 107,
+          "cluster_id": "stone_244",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 2.0,
+          "approx_haul_distance": 78.0,
+          "category": "stone",
+          "centroid_x": 184,
+          "centroid_z": 119,
+          "cluster_id": "stone_245",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 11.0,
+          "approx_haul_distance": 83.0,
+          "category": "stone",
+          "centroid_x": 186,
+          "centroid_z": 116,
+          "cluster_id": "stone_246",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 11
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 1.0,
+          "approx_haul_distance": 77.0,
+          "category": "stone",
+          "centroid_x": 184,
+          "centroid_z": 120,
+          "cluster_id": "stone_247",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 1.0,
+          "approx_haul_distance": 66.0,
+          "category": "stone",
+          "centroid_x": 191,
+          "centroid_z": 138,
+          "cluster_id": "stone_248",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 4.0,
+          "approx_haul_distance": 78.0,
+          "category": "stone",
+          "centroid_x": 190,
+          "centroid_z": 155,
+          "cluster_id": "stone_249",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "DISTANT",
+          "amount": 3.0,
+          "approx_haul_distance": 80.0,
+          "category": "stone",
+          "centroid_x": 190,
+          "centroid_z": 157,
+          "cluster_id": "stone_250",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 9.0,
+          "approx_haul_distance": 100.0,
+          "category": "stone",
+          "centroid_x": 188,
+          "centroid_z": 179,
+          "cluster_id": "stone_251",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 9
+        },
+        {
+          "access": "DISTANT",
+          "amount": 3.0,
+          "approx_haul_distance": 105.0,
+          "category": "stone",
+          "centroid_x": 187,
+          "centroid_z": 185,
+          "cluster_id": "stone_252",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 8.0,
+          "approx_haul_distance": 130.0,
+          "category": "stone",
+          "centroid_x": 185,
+          "centroid_z": 212,
+          "cluster_id": "stone_253",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 8
+        },
+        {
+          "access": "DISTANT",
+          "amount": 7.0,
+          "approx_haul_distance": 136.0,
+          "category": "stone",
+          "centroid_x": 185,
+          "centroid_z": 218,
+          "cluster_id": "stone_254",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 7
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 145.0,
+          "category": "stone",
+          "centroid_x": 188,
+          "centroid_z": 224,
+          "cluster_id": "stone_255",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 7.0,
+          "approx_haul_distance": 158.0,
+          "category": "stone",
+          "centroid_x": 187,
+          "centroid_z": 238,
+          "cluster_id": "stone_256",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 7
+        },
+        {
+          "access": "DISTANT",
+          "amount": 9.0,
+          "approx_haul_distance": 159.0,
+          "category": "stone",
+          "centroid_x": 184,
+          "centroid_z": 242,
+          "cluster_id": "stone_257",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 9
+        },
+        {
+          "access": "DISTANT",
+          "amount": 10.0,
+          "approx_haul_distance": 193.0,
+          "category": "stone",
+          "centroid_x": 192,
+          "centroid_z": 12,
+          "cluster_id": "stone_258",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 10
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 154.0,
+          "category": "stone",
+          "centroid_x": 194,
+          "centroid_z": 53,
+          "cluster_id": "stone_259",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 1.0,
+          "approx_haul_distance": 130.0,
+          "category": "stone",
+          "centroid_x": 199,
+          "centroid_z": 82,
+          "cluster_id": "stone_260",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "DISTANT",
+          "amount": 3.0,
+          "approx_haul_distance": 108.0,
+          "category": "stone",
+          "centroid_x": 192,
+          "centroid_z": 97,
+          "cluster_id": "stone_261",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 1.0,
+          "approx_haul_distance": 97.0,
+          "category": "stone",
+          "centroid_x": 192,
+          "centroid_z": 108,
+          "cluster_id": "stone_262",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 94.0,
+          "category": "stone",
+          "centroid_x": 199,
+          "centroid_z": 118,
+          "cluster_id": "stone_263",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 4.0,
+          "approx_haul_distance": 90.0,
+          "category": "stone",
+          "centroid_x": 198,
+          "centroid_z": 121,
+          "cluster_id": "stone_264",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 1.0,
+          "approx_haul_distance": 72.0,
+          "category": "stone",
+          "centroid_x": 194,
+          "centroid_z": 135,
+          "cluster_id": "stone_265",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 5.0,
+          "approx_haul_distance": 69.0,
+          "category": "stone",
+          "centroid_x": 192,
+          "centroid_z": 136,
+          "cluster_id": "stone_266",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 5
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 82.0,
+          "category": "stone",
+          "centroid_x": 198,
+          "centroid_z": 151,
+          "cluster_id": "stone_267",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 1.0,
+          "approx_haul_distance": 79.0,
+          "category": "stone",
+          "centroid_x": 192,
+          "centroid_z": 154,
+          "cluster_id": "stone_268",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "DISTANT",
+          "amount": 6.0,
+          "approx_haul_distance": 82.0,
+          "category": "stone",
+          "centroid_x": 195,
+          "centroid_z": 154,
+          "cluster_id": "stone_269",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 6
+        },
+        {
+          "access": "DISTANT",
+          "amount": 10.0,
+          "approx_haul_distance": 92.0,
+          "category": "stone",
+          "centroid_x": 196,
+          "centroid_z": 163,
+          "cluster_id": "stone_270",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 10
+        },
+        {
+          "access": "DISTANT",
+          "amount": 1.0,
+          "approx_haul_distance": 108.0,
+          "category": "stone",
+          "centroid_x": 192,
+          "centroid_z": 183,
+          "cluster_id": "stone_271",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "DISTANT",
+          "amount": 1.0,
+          "approx_haul_distance": 110.0,
+          "category": "stone",
+          "centroid_x": 193,
+          "centroid_z": 184,
+          "cluster_id": "stone_272",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "DISTANT",
+          "amount": 1.0,
+          "approx_haul_distance": 166.0,
+          "category": "stone",
+          "centroid_x": 194,
+          "centroid_z": 239,
+          "cluster_id": "stone_273",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "DISTANT",
+          "amount": 6.0,
+          "approx_haul_distance": 168.0,
+          "category": "stone",
+          "centroid_x": 195,
+          "centroid_z": 240,
+          "cluster_id": "stone_274",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 6
+        },
+        {
+          "access": "DISTANT",
+          "amount": 7.0,
+          "approx_haul_distance": 204.0,
+          "category": "stone",
+          "centroid_x": 202,
+          "centroid_z": 11,
+          "cluster_id": "stone_275",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 7
+        },
+        {
+          "access": "DISTANT",
+          "amount": 3.0,
+          "approx_haul_distance": 193.0,
+          "category": "stone",
+          "centroid_x": 204,
+          "centroid_z": 24,
+          "cluster_id": "stone_276",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 4.0,
+          "approx_haul_distance": 177.0,
+          "category": "stone",
+          "centroid_x": 200,
+          "centroid_z": 36,
+          "cluster_id": "stone_277",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "DISTANT",
+          "amount": 5.0,
+          "approx_haul_distance": 159.0,
+          "category": "stone",
+          "centroid_x": 203,
+          "centroid_z": 57,
+          "cluster_id": "stone_278",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 5
+        },
+        {
+          "access": "DISTANT",
+          "amount": 3.0,
+          "approx_haul_distance": 131.0,
+          "category": "stone",
+          "centroid_x": 200,
+          "centroid_z": 82,
+          "cluster_id": "stone_279",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 5.0,
+          "approx_haul_distance": 96.0,
+          "category": "stone",
+          "centroid_x": 201,
+          "centroid_z": 118,
+          "cluster_id": "stone_280",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 5
+        },
+        {
+          "access": "DISTANT",
+          "amount": 4.0,
+          "approx_haul_distance": 95.0,
+          "category": "stone",
+          "centroid_x": 202,
+          "centroid_z": 120,
+          "cluster_id": "stone_281",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 3.0,
+          "approx_haul_distance": 78.0,
+          "category": "stone",
+          "centroid_x": 204,
+          "centroid_z": 141,
+          "cluster_id": "stone_282",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 6.0,
+          "approx_haul_distance": 81.0,
+          "category": "stone",
+          "centroid_x": 206,
+          "centroid_z": 142,
+          "cluster_id": "stone_283",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 6
+        },
+        {
+          "access": "DISTANT",
+          "amount": 15.0,
+          "approx_haul_distance": 83.0,
+          "category": "stone",
+          "centroid_x": 203,
+          "centroid_z": 147,
+          "cluster_id": "stone_284",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 15
+        },
+        {
+          "access": "DISTANT",
+          "amount": 11.0,
+          "approx_haul_distance": 98.0,
+          "category": "stone",
+          "centroid_x": 203,
+          "centroid_z": 162,
+          "cluster_id": "stone_285",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 11
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 145.0,
+          "category": "stone",
+          "centroid_x": 207,
+          "centroid_z": 205,
+          "cluster_id": "stone_286",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 3.0,
+          "approx_haul_distance": 179.0,
+          "category": "stone",
+          "centroid_x": 205,
+          "centroid_z": 241,
+          "cluster_id": "stone_287",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 159.0,
+          "category": "stone",
+          "centroid_x": 215,
+          "centroid_z": 69,
+          "cluster_id": "stone_288",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 10.0,
+          "approx_haul_distance": 107.0,
+          "category": "stone",
+          "centroid_x": 210,
+          "centroid_z": 116,
+          "cluster_id": "stone_289",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 10
+        },
+        {
+          "access": "DISTANT",
+          "amount": 4.0,
+          "approx_haul_distance": 102.0,
+          "category": "stone",
+          "centroid_x": 210,
+          "centroid_z": 121,
+          "cluster_id": "stone_290",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "DISTANT",
+          "amount": 4.0,
+          "approx_haul_distance": 85.0,
+          "category": "stone",
+          "centroid_x": 211,
+          "centroid_z": 141,
+          "cluster_id": "stone_291",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "DISTANT",
+          "amount": 1.0,
+          "approx_haul_distance": 85.0,
+          "category": "stone",
+          "centroid_x": 208,
+          "centroid_z": 144,
+          "cluster_id": "stone_292",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "DISTANT",
+          "amount": 17.0,
+          "approx_haul_distance": 106.0,
+          "category": "stone",
+          "centroid_x": 211,
+          "centroid_z": 162,
+          "cluster_id": "stone_293",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 17
+        },
+        {
+          "access": "DISTANT",
+          "amount": 1.0,
+          "approx_haul_distance": 147.0,
+          "category": "stone",
+          "centroid_x": 208,
+          "centroid_z": 206,
+          "cluster_id": "stone_294",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "DISTANT",
+          "amount": 1.0,
+          "approx_haul_distance": 188.0,
+          "category": "stone",
+          "centroid_x": 208,
+          "centroid_z": 247,
+          "cluster_id": "stone_295",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 189.0,
+          "category": "stone",
+          "centroid_x": 208,
+          "centroid_z": 248,
+          "cluster_id": "stone_296",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 230.0,
+          "category": "stone",
+          "centroid_x": 220,
+          "centroid_z": 3,
+          "cluster_id": "stone_297",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 6.0,
+          "approx_haul_distance": 212.0,
+          "category": "stone",
+          "centroid_x": 221,
+          "centroid_z": 22,
+          "cluster_id": "stone_298",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 6
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 211.0,
+          "category": "stone",
+          "centroid_x": 222,
+          "centroid_z": 24,
+          "cluster_id": "stone_299",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 115.0,
+          "category": "stone",
+          "centroid_x": 216,
+          "centroid_z": 114,
+          "cluster_id": "stone_300",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 5.0,
+          "approx_haul_distance": 110.0,
+          "category": "stone",
+          "centroid_x": 221,
+          "centroid_z": 124,
+          "cluster_id": "stone_301",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 5
+        },
+        {
+          "access": "DISTANT",
+          "amount": 4.0,
+          "approx_haul_distance": 96.0,
+          "category": "stone",
+          "centroid_x": 221,
+          "centroid_z": 142,
+          "cluster_id": "stone_302",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "DISTANT",
+          "amount": 3.0,
+          "approx_haul_distance": 118.0,
+          "category": "stone",
+          "centroid_x": 220,
+          "centroid_z": 165,
+          "cluster_id": "stone_303",
+          "def_names": [
+            "ChunkLimestone",
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 3.0,
+          "approx_haul_distance": 179.0,
+          "category": "stone",
+          "centroid_x": 216,
+          "centroid_z": 230,
+          "cluster_id": "stone_304",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 1.0,
+          "approx_haul_distance": 181.0,
+          "category": "stone",
+          "centroid_x": 216,
+          "centroid_z": 232,
+          "cluster_id": "stone_305",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "DISTANT",
+          "amount": 1.0,
+          "approx_haul_distance": 213.0,
+          "category": "stone",
+          "centroid_x": 224,
+          "centroid_z": 24,
+          "cluster_id": "stone_306",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "DISTANT",
+          "amount": 3.0,
+          "approx_haul_distance": 166.0,
+          "category": "stone",
+          "centroid_x": 227,
+          "centroid_z": 74,
+          "cluster_id": "stone_307",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 8.0,
+          "approx_haul_distance": 120.0,
+          "category": "stone",
+          "centroid_x": 224,
+          "centroid_z": 163,
+          "cluster_id": "stone_308",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 8
+        },
+        {
+          "access": "DISTANT",
+          "amount": 5.0,
+          "approx_haul_distance": 138.0,
+          "category": "stone",
+          "centroid_x": 238,
+          "centroid_z": 113,
+          "cluster_id": "stone_309",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 5
+        },
+        {
+          "access": "DISTANT",
+          "amount": 6.0,
+          "approx_haul_distance": 119.0,
+          "category": "stone",
+          "centroid_x": 236,
+          "centroid_z": 150,
+          "cluster_id": "stone_310",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 6
+        },
+        {
+          "access": "DISTANT",
+          "amount": 3.0,
+          "approx_haul_distance": 151.0,
+          "category": "stone",
+          "centroid_x": 238,
+          "centroid_z": 180,
+          "cluster_id": "stone_311",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 4.0,
+          "approx_haul_distance": 250.0,
+          "category": "stone",
+          "centroid_x": 240,
+          "centroid_z": 3,
+          "cluster_id": "stone_312",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 4
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 249.0,
+          "category": "stone",
+          "centroid_x": 245,
+          "centroid_z": 9,
+          "cluster_id": "stone_313",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 3.0,
+          "approx_haul_distance": 131.0,
+          "category": "stone",
+          "centroid_x": 247,
+          "centroid_z": 129,
+          "cluster_id": "stone_314",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 3
+        },
+        {
+          "access": "DISTANT",
+          "amount": 2.0,
+          "approx_haul_distance": 151.0,
+          "category": "stone",
+          "centroid_x": 247,
+          "centroid_z": 171,
+          "cluster_id": "stone_315",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "DISTANT",
+          "amount": 1.0,
+          "approx_haul_distance": 154.0,
+          "category": "stone",
+          "centroid_x": 240,
+          "centroid_z": 181,
+          "cluster_id": "stone_316",
+          "def_names": [
+            "ChunkLimestone"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "DISTANT",
+          "amount": 1.0,
+          "approx_haul_distance": 134.0,
+          "category": "stone",
+          "centroid_x": 248,
+          "centroid_z": 127,
+          "cluster_id": "stone_317",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "DISTANT",
+          "amount": 1.0,
+          "approx_haul_distance": 133.0,
+          "category": "stone",
+          "centroid_x": 248,
+          "centroid_z": 128,
+          "cluster_id": "stone_318",
+          "def_names": [
+            "ChunkSlate"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        }
+      ],
+      "dangerous_amount": null,
+      "distant_amount": 1135.0,
+      "forbidden_amount": 0.0,
+      "notes": [
+        "relative_abundant_vs_peer_categories"
+      ],
+      "observed_def_names": [
+        "ChunkLimestone",
+        "ChunkMechanoidSlag",
+        "ChunkSlagSteel",
+        "ChunkSlate"
+      ],
+      "provenance": "OBSERVED",
+      "stack_accessible": 1534,
+      "stack_forbidden": 0,
+      "stack_total": 1534,
+      "summary_amount": null,
+      "total_amount": 1534.0
+    },
+    "wood": {
+      "accessible_amount": 179.0,
+      "band": "ADEQUATE",
+      "category": "wood",
+      "clusters": [
+        {
+          "access": "ACCESSIBLE",
+          "amount": 30.0,
+          "approx_haul_distance": 26.0,
+          "category": "wood",
+          "centroid_x": 131,
+          "centroid_z": 118,
+          "cluster_id": "wood_000",
+          "def_names": [
+            "WoodLog"
+          ],
+          "notes": [
+            "near_candidate=base_000 haul\u224813"
+          ],
+          "provenance": "OBSERVED",
+          "stack_count": 2
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 22.0,
+          "approx_haul_distance": 2.0,
+          "category": "wood",
+          "centroid_x": 129,
+          "centroid_z": 140,
+          "cluster_id": "wood_001",
+          "def_names": [
+            "WoodLog"
+          ],
+          "notes": [
+            "near_candidate=base_000 haul\u224821"
+          ],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 54.0,
+          "approx_haul_distance": 20.0,
+          "category": "wood",
+          "centroid_x": 130,
+          "centroid_z": 157,
+          "cluster_id": "wood_002",
+          "def_names": [
+            "WoodLog"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 49.0,
+          "approx_haul_distance": 29.0,
+          "category": "wood",
+          "centroid_x": 145,
+          "centroid_z": 151,
+          "cluster_id": "wood_003",
+          "def_names": [
+            "WoodLog"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        },
+        {
+          "access": "ACCESSIBLE",
+          "amount": 24.0,
+          "approx_haul_distance": 39.0,
+          "category": "wood",
+          "centroid_x": 148,
+          "centroid_z": 158,
+          "cluster_id": "wood_004",
+          "def_names": [
+            "WoodLog"
+          ],
+          "notes": [],
+          "provenance": "OBSERVED",
+          "stack_count": 1
+        }
+      ],
+      "dangerous_amount": null,
+      "distant_amount": null,
+      "forbidden_amount": 0.0,
+      "notes": [],
+      "observed_def_names": [
+        "WoodLog"
+      ],
+      "provenance": "OBSERVED",
+      "stack_accessible": 6,
+      "stack_forbidden": 0,
+      "stack_total": 6,
+      "summary_amount": null,
+      "total_amount": 179.0
+    }
+  },
+  "degraded": false,
+  "fertile_farmland_cells": 51988,
+  "fertile_farmland_provenance": "DERIVED",
+  "geothermal_count": null,
+  "geothermal_provenance": "UNKNOWN",
+  "geothermal_status": "NEEDS_PROBE",
+  "map_id": 0,
+  "notes": [
+    "/map/plants deliberately not polled (C003)",
+    "SteamGeyser/geothermal DefName not observed in things/buildings"
+  ],
+  "observation_tick": 233000,
+  "ore_labels": [],
+  "ore_provenance": "UNKNOWN",
+  "ore_status": "NEEDS_PROBE",
+  "plants_polled": false,
+  "unknown_thing_def_names": [
+    "Apparel_AdvancedHelmet",
+    "Apparel_FlakPants",
+    "Apparel_FlakVest",
+    "BiomutationPulser",
+    "ComponentSpacer",
+    "Corpse_Human",
+    "MeleeWeapon_Knife",
+    "Neurotrainer_Cooking",
+    "ShardAnimalPulser"
+  ]
+}

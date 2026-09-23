@@ -1,0 +1,20 @@
+{
+  "requested_model": "openai/gpt-5.6-sol-pro",
+  "resolved_model": "openai/gpt-5.6-sol-pro",
+  "provider": "OpenAI",
+  "http_status": 200,
+  "latency_ms": 77768.4,
+  "ttft_ms": 77352.7,
+  "input_tokens": 31116,
+  "output_tokens": 11271,
+  "cached_tokens": 11908,
+  "cost_usd": 0.1553911,
+  "schema_valid": true,
+  "conversion_valid": true,
+  "failure_class": null,
+  "provider_success": true,
+  "outcome": "ok",
+  "objective_count": 7,
+  "has_fallback": false,
+  "plan_id": "grand-dbd4966e8e22"
+}

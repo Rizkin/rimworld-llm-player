@@ -1,0 +1,104 @@
+{
+  "dlc": "ideology",
+  "ok": true,
+  "level": "OFFLINE_PASS",
+  "checks": {
+    "observation_parses": {
+      "ok": true,
+      "detail": {
+        "pawn_keys": [
+          "id",
+          "ideo_role",
+          "ideology_role",
+          "name",
+          "skills",
+          "traits"
+        ],
+        "ok_parse": true
+      }
+    },
+    "grand_dossier_accepts": {
+      "ok": true,
+      "detail": {
+        "section_enabled": true,
+        "section_summary": "Ideology planning is enabled",
+        "baseline_doctrine": "DLC",
+        "wire_ok": true
+      }
+    },
+    "commander_doctrine_accepts": {
+      "ok": true,
+      "detail": {
+        "problems": [],
+        "dlc_doctrine": "Ideology"
+      }
+    },
+    "needle_domain_builds": {
+      "ok": true,
+      "detail": {
+        "domain": "IDEOLOGY",
+        "context_chars": 265,
+        "retrieval_names": [
+          "hold_current_plan",
+          "assign_backup_role",
+          "increase_cleaning",
+          "increase_hauling",
+          "protect_critical_specialist",
+          "rebalance_work",
+          "mark_objective_blocked",
+          "request_strategic_review"
+        ],
+        "stripped_unrouted_ok": true
+      }
+    },
+    "semantic_tools_validate": {
+      "ok": true,
+      "detail": {
+        "tools": [
+          {
+            "tool": "prepare_ritual",
+            "ok": true,
+            "intents": 0,
+            "issues": []
+          },
+          {
+            "tool": "resolve_ideology_pressure",
+            "ok": true,
+            "intents": 0,
+            "issues": []
+          },
+          {
+            "tool": "improve_ideology_facilities",
+            "ok": true,
+            "intents": 0,
+            "issues": []
+          }
+        ]
+      }
+    },
+    "dashboard_renders": {
+      "ok": true,
+      "detail": {
+        "flag": "plan_ideology",
+        "presets_have_flag": true,
+        "api_status": 200,
+        "api_flag": true,
+        "dossier_section": {
+          "enabled": true,
+          "summary": "Ideology planning is enabled"
+        }
+      }
+    },
+    "unknown_alerts_no_crash": {
+      "ok": true,
+      "detail": {
+        "classified": [
+          "UNKNOWN_RIMWORLD_ALERT",
+          "UNKNOWN_RIMWORLD_ALERT"
+        ],
+        "unknown_count": 1,
+        "active": 1
+      }
+    }
+  }
+}

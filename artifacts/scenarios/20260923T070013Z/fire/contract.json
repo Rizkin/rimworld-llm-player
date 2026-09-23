@@ -1,0 +1,50 @@
+{
+  "rimapi_ignite": {
+    "documented": false,
+    "can_ignite": false,
+    "reason": "Live endpoints.json has no fire/ignite route. POST /item/spawn and /pawn/spawn are FORBIDDEN god-mode. No documented narrow start-fire body for ActionExecutor.",
+    "sources": [
+      "artifacts/rimapi_live/endpoints.json",
+      "src/rimplayer/authorization.py FORBIDDEN_ROUTES (item/pawn spawn)"
+    ]
+  },
+  "observation": {
+    "state_fires_populated_by_observer_historically": false,
+    "live_sources": [
+      "GET /api/v1/ui/alerts (label substring 'fire' \u2192 fire_emergency)",
+      "GET /api/v1/map/things rows with def_name Fire \u2192 state.fires"
+    ],
+    "chosen_detection": "alerts and/or map/things Fire rows (no invented fields)"
+  },
+  "chosen_path": "rimplayer-test/fire extension",
+  "fire_extension": {
+    "route": "/api/extensions/rimplayer-test/fire",
+    "method": "POST",
+    "dto": "FireIgniteRequest",
+    "fields": {
+      "map_id": "int (optional, 0=current)",
+      "x": "int cell",
+      "z": "int cell",
+      "size": "float optional small fire size (default 0.5)"
+    },
+    "behavior": "Start one small Fire at a standable cell via FireUtility.TryStartFireIn (or GenSpawn Fire fallback). Qualification-only; BOT_DISPOSABLE + scenario mode.",
+    "action_executor": false,
+    "log_tag": "TEST_SCENARIO_SETUP"
+  },
+  "extinguish_extension": {
+    "route": "/api/extensions/rimplayer-test/extinguish-fire",
+    "method": "POST",
+    "dto": "FireExtinguishRequest",
+    "fields": {
+      "map_id": "int",
+      "x": "int",
+      "z": "int"
+    },
+    "behavior": "Destroy Fire things only at the given cell (cleanup, not controller success).",
+    "action_executor": false,
+    "log_tag": "TEST_SCENARIO_CLEANUP",
+    "fallback": "baseline_reload"
+  },
+  "capability": "INSUFFICIENT_RIMAPI_IGNITE",
+  "harness_capability": "SUFFICIENT_FIRE_EXTENSION"
+}

@@ -1,0 +1,33 @@
+{
+  "captured_at": "2026-09-20T19:35:00Z",
+  "note": "Live colonist GETs omit draft. Do not coerce missing is_drafted to False.",
+  "base_url": "http://localhost:8765",
+  "routes": {
+    "/api/v1/colonists": {
+      "http": 200,
+      "shape": "list",
+      "keys": ["id", "name", "gender", "age", "health", "mood", "hunger", "position"],
+      "draft_keys": []
+    },
+    "/api/v1/colonists/positions": {
+      "http": 200,
+      "shape": "list",
+      "keys": ["id", "x", "z", "map_id"],
+      "draft_keys": []
+    },
+    "/api/v1/colonists/detailed": {
+      "http": 200,
+      "shape": "list",
+      "wrap": "colonist + colonist_work_info/medical/policies/social",
+      "draft_keys": []
+    },
+    "/api/v2/colonists/detailed": {
+      "http": 200,
+      "shape": "list",
+      "wrap": "pawn + detailes",
+      "draft_keys": []
+    },
+    "/api/v1/colonist": {"http": 404, "note": "bare route 404; query not guessed"},
+    "/api/v1/pawns/details": {"http": 404, "note": "bare route 404; query not guessed"}
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "ok": false,
+  "before": {
+    "food_days": 1.0833333333333333,
+    "food_band": "LOW",
+    "starving_colonists": 0,
+    "meal_stacks": 0,
+    "raw_food_stacks": 0,
+    "accessible_food_stacks": 0,
+    "food_alert": false,
+    "food_alerts": [],
+    "hunger_levels": [
+      0.3059999,
+      0.3099999,
+      0.3099999
+    ],
+    "hunger_min": 0.3059999,
+    "hunger_exposed": true,
+    "game_tick": 15052
+  },
+  "after": {
+    "food_days": 1.0833333333333333,
+    "food_band": "LOW",
+    "starving_colonists": 0,
+    "meal_stacks": 0,
+    "raw_food_stacks": 0,
+    "accessible_food_stacks": 0,
+    "food_alert": false,
+    "food_alerts": [],
+    "hunger_levels": [
+      0.197999746,
+      0.19999975,
+      0.19999975
+    ],
+    "hunger_min": 0.197999746,
+    "hunger_exposed": true,
+    "game_tick": 20641
+  },
+  "effect": {
+    "ok": false,
+    "reasons": [],
+    "NOT_EXPOSED": [
+      "current_job"
+    ],
+    "job_labels_seen": [],
+    "productive": {
+      "ok": false,
+      "reasons": []
+    },
+    "note": "need food_days/meals/hunger/job observation \u2014 ActionResult alone is not PASS"
+  },
+  "classification": {
+    "classification": "FOOD_ACTION_SPAM_NO_JOB",
+    "functional": "FOOD_NO_EFFECT",
+    "priority_actions": 39,
+    "productive": {
+      "ok": false,
+      "reasons": []
+    },
+    "note": "set_work_priority SUCCESS is response, not effect"
+  },
+  "accepted_action_result_alone_not_pass": true
+}

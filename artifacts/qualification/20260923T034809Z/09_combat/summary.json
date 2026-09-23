@@ -1,0 +1,201 @@
+{
+  "ok": false,
+  "result_level": "FAIL",
+  "savedata": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+  "run_id": "866ed868-4a52-4334-b169-4e09a8e94437",
+  "timeline_id": "0fed2d31-8d0c-4cc9-9ca2-2273733eada7",
+  "bridge_health": {
+    "ok": false,
+    "route": "/api/extensions/rimplayer-bridge/health",
+    "http_status": null,
+    "category": "NETWORK_FAILURE",
+    "error_message": "All connection attempts failed",
+    "body": null
+  },
+  "offline": {
+    "ok": true,
+    "passive_insectoids_not_hostile": true,
+    "passive_insectoids_no_draft": true,
+    "manhunter_alert_detected": true,
+    "wave_keys_change_on_redraft": true,
+    "draft_cap_stand_down": true,
+    "needs_override_fighters": true,
+    "ownership_releases_on_idle": true,
+    "no_threat_undrafts": true,
+    "needs_can_stand_down": true,
+    "wave1": 1,
+    "wave2": 2,
+    "keys_wave1": [
+      "draft:1:on:w1",
+      "draft:2:on:w1",
+      "draft:3:on:w1"
+    ],
+    "keys_wave2": [
+      "draft:1:on:w2",
+      "draft:2:on:w2",
+      "draft:3:on:w2"
+    ]
+  },
+  "live": {
+    "ok": false,
+    "result_level": "FAIL",
+    "god_mode": false,
+    "incident_spawned": false,
+    "devquick": false,
+    "evidence": {
+      "wave1_draft": false,
+      "stand_down": false,
+      "wave2_redraft": false,
+      "wave_ids": [],
+      "draft_keys_wave1": [],
+      "draft_keys_wave2": [],
+      "keys_disjoint": false,
+      "ownership_released": false,
+      "permanently_drafted": false,
+      "passive_insectoid_engaged": false,
+      "stand_down_reason": "",
+      "ownership_during_draft": false,
+      "eligible_fighters_at_threat_start": [
+        841,
+        844,
+        847
+      ]
+    },
+    "events": [],
+    "prepare": {
+      "ok": true,
+      "mode": "attached",
+      "loaded_save": "attached",
+      "population": 3,
+      "potential_fighters": 3,
+      "eligible_fighters": 3,
+      "game_tick": 12019
+    },
+    "loaded_save": "attached",
+    "food_precondition": {
+      "ok": true,
+      "steps": [
+        "already_eligible"
+      ],
+      "unforbid_posts": 0,
+      "bill_posts": 0,
+      "work_priority_posts": 0,
+      "wait_s": 600.0,
+      "before": {
+        "forbidden_supply_ids": 49,
+        "forbidden_food_stacks": 12,
+        "accessible_food_stacks": 0,
+        "starving_colonists": 0,
+        "lethal_needs_ids": [],
+        "food_band": "CRITICAL"
+      },
+      "eligible_fighters_before": [
+        841,
+        844,
+        847
+      ],
+      "potential_fighters": [
+        841,
+        844,
+        847
+      ],
+      "after": {
+        "forbidden_supply_ids": 49,
+        "forbidden_food_stacks": 12,
+        "accessible_food_stacks": 0,
+        "starving_colonists": 0,
+        "lethal_needs_ids": [],
+        "food_band": "CRITICAL"
+      },
+      "eligible_fighters_after": [
+        841,
+        844,
+        847
+      ]
+    },
+    "reason": "stale_pid",
+    "failure_class": "STALE_PID",
+    "hostiles_seen": false,
+    "insectoids_seen": 0,
+    "saw_insectoids_only": false,
+    "final_phase": "NO_THREAT",
+    "final_wave": 0,
+    "stand_downs": 0,
+    "ownership": {
+      "43879": "medical",
+      "43868": "medical",
+      "43882": "medical"
+    },
+    "population": 3,
+    "save_name": "rimplayer_qualify_combat",
+    "phase_after_stand_down": null,
+    "still_drafted_pawn_ids": []
+  },
+  "food_precondition": {
+    "ok": true,
+    "steps": [
+      "already_eligible"
+    ],
+    "unforbid_posts": 0,
+    "bill_posts": 0,
+    "work_priority_posts": 0,
+    "wait_s": 600.0,
+    "before": {
+      "forbidden_supply_ids": 49,
+      "forbidden_food_stacks": 12,
+      "accessible_food_stacks": 0,
+      "starving_colonists": 0,
+      "lethal_needs_ids": [],
+      "food_band": "CRITICAL"
+    },
+    "eligible_fighters_before": [
+      841,
+      844,
+      847
+    ],
+    "potential_fighters": [
+      841,
+      844,
+      847
+    ],
+    "after": {
+      "forbidden_supply_ids": 49,
+      "forbidden_food_stacks": 12,
+      "accessible_food_stacks": 0,
+      "starving_colonists": 0,
+      "lethal_needs_ids": [],
+      "food_band": "CRITICAL"
+    },
+    "eligible_fighters_after": [
+      841,
+      844,
+      847
+    ]
+  },
+  "god_mode": false,
+  "incident_spawned": false,
+  "devquick": false,
+  "planner_writes": [],
+  "pids": [],
+  "duplicate_rimworld": false,
+  "user_profile_path_used": false,
+  "failure_class": "BRIDGE_HEALTH",
+  "artifact_dir": "artifacts\\qualification\\20260923T034809Z\\09_combat",
+  "allowed_action_sources": [
+    "blocking_dialog",
+    "combat",
+    "day0",
+    "demo",
+    "dialogs",
+    "gate6",
+    "lifecycle",
+    "medical",
+    "production",
+    "qualify_combat",
+    "reflexes",
+    "saves"
+  ],
+  "wave1_wait_s": 1800.0,
+  "wave2_wait_s": 1800.0,
+  "food_recovery_wait_s": 600.0
+}

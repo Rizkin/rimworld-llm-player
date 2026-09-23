@@ -1,0 +1,14 @@
+[
+  {
+    "category": "SCENARIO_TIMEOUT",
+    "message": "recovery ticks bound",
+    "bound": {
+      "kind": "ticks",
+      "phase": "WAITING_FOR_RECOVERY",
+      "wall_s": 46.70347279997077,
+      "tick_delta": 15803,
+      "pause_kind": null
+    },
+    "wave": 2
+  }
+]

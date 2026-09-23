@@ -1,0 +1,13 @@
+[
+  {
+    "category": "POWER_DETECTION_TIMEOUT",
+    "message": "wall bound hit",
+    "bound": {
+      "kind": "wall",
+      "phase": "WAITING_FOR_DETECTION",
+      "wall_s": 36.50684359995648,
+      "tick_delta": 2215,
+      "pause_kind": null
+    }
+  }
+]

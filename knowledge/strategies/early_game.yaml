@@ -1,0 +1,18 @@
+id: early_crashlanded
+title: First days of a crashlanded colony
+category: early_game
+game_version: "1.5"
+confidence: 0.8
+conditions:
+  day_max: 3
+  population_max: 8
+  scenario: crashlanded
+principles:
+  - Secure starting supplies before trusting the food reading.
+  - Put up a small shelter and sleeping spots before research or extra rooms.
+  - Keep a food buffer near two meals per colonist per day.
+tradeoffs:
+  - Expanding rooms before food is accessible leaves pawns working away from meals.
+sources:
+  - rimworld_wiki_food
+  - rimplayer_hive_day1

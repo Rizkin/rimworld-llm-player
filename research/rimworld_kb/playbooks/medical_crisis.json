@@ -1,0 +1,80 @@
+{
+  "id": "PLAYBOOK-MEDICAL_CRISIS-0001",
+  "name": "Medical Crisis",
+  "trigger_conditions": [
+    "Multiple casualties; disease outbreak; doctor unavailable"
+  ],
+  "severity_levels": [
+    {
+      "level": "HIGH"
+    },
+    {
+      "level": "CRITICAL",
+      "if": "Bleeding uncontrolled"
+    }
+  ],
+  "immediate_objectives": [
+    "Tend bleeds",
+    "Assign best doctor",
+    "Clean hospital beds"
+  ],
+  "priority_order": [
+    "Bleeding",
+    "Infection risk wounds",
+    "Disease immunity support"
+  ],
+  "valid_responses": [
+    "Draft nonessential to firefight/rescue",
+    "Use best medicine on lethal cases"
+  ],
+  "conditional_branches": [
+    {
+      "if": "No doctor capable",
+      "then": "Anyone with Medical does emergency tend; recruit/capture doctor ASAP",
+      "else": "Specialize wards"
+    },
+    {
+      "if": "Medicine LOW",
+      "then": "Reserve herbal for minor; glitter/industrial for surgeries/lethal",
+      "else": "Standard tend"
+    }
+  ],
+  "do_not_do": [
+    "Elective surgeries during crisis",
+    "Leave patients in filthy rooms"
+  ],
+  "failure_signals": [
+    "Deaths from bleed-out; infection cascade"
+  ],
+  "exit_conditions": [
+    "No critical untreated bleeds; diseases trending down"
+  ],
+  "followup_actions": [
+    "Restock medicine; train medical"
+  ],
+  "grand_implications": [],
+  "commander_implications": [],
+  "needle_implications": [],
+  "reflex_implications": [],
+  "layer": [
+    "REFLEX",
+    "NEEDLE",
+    "COMMANDER"
+  ],
+  "ai_importance": "CRITICAL",
+  "versions": [
+    "1.5"
+  ],
+  "dlc_required": [],
+  "source_ids": [
+    "SRC-000009",
+    "SRC-000040"
+  ],
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/Basics",
+    "https://www.rimworldwiki.com/wiki/Defense_tactics"
+  ],
+  "confidence": 0.76,
+  "threshold_source_supported": false,
+  "evidence_type": "COMMON_STRATEGY"
+}

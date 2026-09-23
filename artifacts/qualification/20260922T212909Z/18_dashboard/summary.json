@@ -1,0 +1,160 @@
+{
+  "ok": false,
+  "result_level": "FAIL",
+  "savedata": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+  "ai_mode": "hybrid",
+  "run_id": "24a1a124-8b15-4152-b2aa-0ce4f7a90d3f",
+  "timeline_id": "dbe2a827-2980-42ba-821d-9ed2f84ffdfc",
+  "attach_mode": "attached",
+  "prepared": {
+    "ok": true,
+    "suite": "run_prepare",
+    "mode": "attached",
+    "tile_id": null,
+    "population": 3,
+    "game_tick": 576002
+  },
+  "bridge_health": {
+    "ok": true,
+    "route": "/api/extensions/rimplayer-bridge/health",
+    "http_status": 200,
+    "category": "TRANSPORT_SUCCESS",
+    "error_message": null,
+    "body": {
+      "extension": "rimplayer-bridge",
+      "status": "ok"
+    }
+  },
+  "checks": {
+    "dashboard_never_calls_rimapi": true,
+    "openapi_config_only": true,
+    "routes_ok": true,
+    "live_fields_change": true,
+    "initial_grand": true,
+    "cadence_e2e": false,
+    "kill_dashboard_only": true,
+    "restart_reconstructs": true,
+    "personality_e2e": true,
+    "heartbeat_paused_ai_review": true
+  },
+  "personality": {
+    "ok": true,
+    "request_id": "cfg-9e99f478f6b9",
+    "applied": true,
+    "grand_review": true,
+    "new_doctrine_personality": "Survivalist",
+    "strategist_review": true,
+    "needle_rebrief": true,
+    "active_preset": "Survivalist",
+    "before_cycles": 1,
+    "before_epochs": 1,
+    "before_needle_events": 0,
+    "before_epochs_started": 1,
+    "before_commander_event": 0,
+    "put_status": "PENDING",
+    "strategist_stats": {
+      "epochs_started": 1,
+      "epochs_completed": 0,
+      "commander_calls": 1,
+      "commander_scheduled": 1,
+      "commander_event": 0,
+      "commander_failures": 0,
+      "pause_failures": 0,
+      "resume_failures": 0,
+      "duplicate_reviews": 0,
+      "real_needle_calls": 3,
+      "heuristic_fallback_calls": 0,
+      "needle_empty_calls": 1,
+      "needle_escalations": 0,
+      "policy_rejections": 0,
+      "reflex_overrides": 0,
+      "needle_runtime": "REAL_LOCAL_AI_16L",
+      "commander_status": "OK",
+      "missed_boundary_count": 0,
+      "requested_model": "~deepseek/deepseek-flash-latest",
+      "resolved_model": "deepseek/deepseek-v4.1-flash",
+      "commander_provider": "Makora",
+      "cloud_failure_class": null,
+      "schema_repair_attempted": 0,
+      "schema_repair_failed": 0,
+      "last_response_hash": "b2b617cb9d313a0ab92dd829ad9dfc382debf8d86c0f4c3b4ace531dcf977ef6",
+      "last_error_paths": [],
+      "last_commander_latency_ms": 7346.2177000474185
+    },
+    "needle_event_calls": 1
+  },
+  "cadence": {
+    "ok": false,
+    "request_id": "cfg-fd09a21cbcb3",
+    "applied": false,
+    "next_due_updated": false,
+    "countdown_present": false,
+    "desired": {
+      "grand_strategy_days": 4.0,
+      "strategic_epoch_days": 1.0,
+      "needle_interval_hours": 6.0
+    },
+    "active": null,
+    "before_due": null,
+    "after_due": null,
+    "error": "cadence_not_applied"
+  },
+  "heartbeat": {
+    "ok": true,
+    "observed_badge": "GAME_PAUSED_AI_REVIEW",
+    "heartbeat_age": 0.509664,
+    "samples": [
+      {
+        "badge": "LIVE",
+        "heartbeat_age_seconds": 4.995303,
+        "paused": false,
+        "grand_phase": "DEGRADED"
+      },
+      {
+        "badge": "LIVE",
+        "heartbeat_age_seconds": 2.037495,
+        "paused": false,
+        "grand_phase": "DEGRADED"
+      },
+      {
+        "badge": "LIVE",
+        "heartbeat_age_seconds": 4.31571,
+        "paused": false,
+        "grand_phase": "DEGRADED"
+      },
+      {
+        "badge": "LIVE",
+        "heartbeat_age_seconds": 1.374087,
+        "paused": false,
+        "grand_phase": "DEGRADED"
+      },
+      {
+        "badge": "LIVE",
+        "heartbeat_age_seconds": 3.654574,
+        "paused": false,
+        "grand_phase": "DEGRADED"
+      },
+      {
+        "badge": "GAME_PAUSED_AI_REVIEW",
+        "heartbeat_age_seconds": 0.509664,
+        "paused": false,
+        "grand_phase": "DEGRADED"
+      }
+    ]
+  },
+  "failure_reasons": [
+    "CADENCE_E2E_FAIL"
+  ],
+  "failure_class": "CADENCE_E2E_FAIL",
+  "god_mode": false,
+  "devquick": false,
+  "pids": [
+    728
+  ],
+  "artifact_dir": "artifacts\\qualification\\20260922T212909Z\\18_dashboard",
+  "loop": {
+    "elapsed_s": 601.0807414054871,
+    "day": 10,
+    "population": 2
+  }
+}

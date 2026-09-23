@@ -1,0 +1,123 @@
+{
+  "biome_key": "extreme_desert",
+  "name": "Extreme desert",
+  "versions": [
+    "1.5"
+  ],
+  "dlc_required": [],
+  "status": "RESEARCHED",
+  "confidence": 0.88,
+  "cited_urls": [
+    "https://www.rimworldwiki.com/wiki/Biomes",
+    "https://www.rimworldwiki.com/wiki/Extreme_desert"
+  ],
+  "facts": {
+    "summary": "Extremely hot/dry; near-total lack of arable land and life; soft sand; forageability 0; never grazable.",
+    "temperature": {
+      "average_range_c": "30 to 10",
+      "variation_summer_winter_c": "35 summer to -5 winter",
+      "table_allowed_range_c": "4.82 to 100",
+      "threshold_source_supported": true
+    },
+    "growing_season": {
+      "wiki_range": "From all year to 30/60 days",
+      "notes": "Warm enough outdoors but planting limited to stony patches near hills/mountains."
+    },
+    "soil_and_terrain": {
+      "movement_difficulty": 1,
+      "forageability": 0.0,
+      "animal_density": 0.1,
+      "plant_density": 0.002,
+      "wild_plant_regrow_days": 35,
+      "notes": "Soft sand blocks building; moisture pumps remove it."
+    },
+    "food": {
+      "grazable": "Never",
+      "grazing_score": 0.02,
+      "notes": "Wiki suggests rice first then potatoes on stony soil; strawberries if no wood for cooking; later hydroponics."
+    },
+    "animals": {
+      "notable_fauna": [
+        "Donkey",
+        "Dromedary",
+        "Fennec fox",
+        "Guinea pig",
+        "Iguana"
+      ],
+      "notes": "Animal migrations may occur about once every other year."
+    },
+    "diseases": {
+      "disease_mtb_days": 90,
+      "disease_frequency_per_year_alt_wording": "0.7 per year",
+      "commonality": {
+        "Flu": 100,
+        "Plague": 80,
+        "Gut worms": 40,
+        "Muscle parasites": 40,
+        "Fibrous mechanites": 30,
+        "Sensory mechanites": 30,
+        "Animal flu": 100,
+        "Animal plague": 80,
+        "Organ decay": 10
+      },
+      "threshold_source_supported": true,
+      "notes": "Per-disease commonality filled from biome wiki extract 2026-09-23."
+    },
+    "materials": {
+      "wood": "Effectively none (wood foraging 0).",
+      "herbal_medicine": "None wild."
+    },
+    "power": {
+      "fact_notes": "No wood; solar/geothermal/chemfuel essential path."
+    },
+    "clothing_environment": {
+      "fact_notes": "Searing heat is primary environmental threat."
+    }
+  },
+  "strategies": {
+    "evidence_type": "COMMON_STRATEGY",
+    "research_priorities": [
+      "Hydroponics and power tech early relative to temperate starts; stone everything."
+    ],
+    "clothing": [
+      "Heat protection first."
+    ],
+    "power": [
+      "Cannot rely on wood fuel; plan chemfuel/solar/geothermal."
+    ],
+    "adaptations": [
+      "Trade/caravan for wood and food buffers; moisture pumps for soft sand."
+    ],
+    "common_failures": [
+      "Cooking dependency without wood.",
+      "Delayed hydroponics causing starvation."
+    ]
+  },
+  "dlc_interactions": [
+    {
+      "dlc": "Biotech",
+      "dependence": "OPTIONAL_INTERACTION",
+      "notes": "Mechanoids ignore heat/food but create wastepacks needing freezers."
+    },
+    {
+      "dlc": "Ideology",
+      "dependence": "OPTIONAL_INTERACTION",
+      "notes": "Transhumanist / high-tech precepts align with hydroponics dependency."
+    },
+    {
+      "dlc": "Royalty",
+      "dependence": "OPTIONAL_INTERACTION",
+      "notes": "Mech clusters still possible threats; no biome-unique Royalty rule found."
+    },
+    {
+      "dlc": "Anomaly",
+      "dependence": "NO_DEPENDENCY",
+      "notes": null
+    }
+  ],
+  "gaps": [],
+  "source_ids": [
+    "SRC-000015",
+    "SRC-000054"
+  ]
+}

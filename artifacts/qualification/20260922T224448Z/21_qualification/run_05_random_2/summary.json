@@ -1,0 +1,219 @@
+{
+  "ok": true,
+  "index": 5,
+  "climate": "tropical",
+  "slot": "random_2",
+  "tile_id": "92936",
+  "max_days": 5,
+  "intervals": {
+    "grand_days": 10,
+    "strategist_days": 2.0,
+    "needle_hours": 6.0
+  },
+  "god_mode": false,
+  "devquick": false,
+  "run_id": "8aa58dbe-17ab-42e6-9855-7bb7bdb67ab0",
+  "timeline_id": "20d6c1a7-8ad4-42bf-aaa6-dd0918d21f4c",
+  "elapsed_s": 1034.676,
+  "population_start": 3,
+  "population_end": 1,
+  "deaths": 2,
+  "recruits": 0,
+  "food_start": 0.0,
+  "food_end": 0.0,
+  "medicine_start": 30.0,
+  "medicine_end": 30.0,
+  "mood_start": 0.517,
+  "mood_end": 0.328,
+  "power_start": 0.0,
+  "power_end": 0.0,
+  "days_played": 5,
+  "day_start": 0,
+  "day_end": 5,
+  "start_tick": 7835,
+  "end_tick": 306094,
+  "alerts": {
+    "1 colonists idle": {
+      "kind": "IDLE",
+      "opened": 5,
+      "active_ticks": 96788
+    },
+    "2 colonists idle": {
+      "kind": "IDLE",
+      "opened": 1,
+      "active_ticks": 9564
+    },
+    "3 colonists idle": {
+      "kind": "IDLE",
+      "opened": 2,
+      "active_ticks": 49449
+    },
+    "Colonist left unburied": {
+      "kind": "UNBURIED",
+      "opened": 2,
+      "active_ticks": 130566
+    },
+    "Colonist needs rescue": {
+      "kind": "COLONIST_DOWNED",
+      "opened": 2,
+      "active_ticks": 21733
+    },
+    "Colonists need rescue": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 2,
+      "active_ticks": 19950
+    },
+    "Heatstroke": {
+      "kind": "LETHAL_HEAT",
+      "opened": 2,
+      "active_ticks": 76123
+    },
+    "Hunter lacks suitable weapon": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 3,
+      "active_ticks": 148435
+    },
+    "Low food": {
+      "kind": "FOOD_LOW",
+      "opened": 1,
+      "active_ticks": 150516
+    },
+    "Low medicine": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 150516
+    },
+    "Medical emergency": {
+      "kind": "MEDICAL_EMERGENCY",
+      "opened": 4,
+      "active_ticks": 41683
+    },
+    "Minor break risk": {
+      "kind": "MENTAL_BREAK_RISK",
+      "opened": 3,
+      "active_ticks": 90025
+    },
+    "Need colonist beds": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 292577
+    },
+    "Need defenses": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 171587
+    },
+    "Need meal source": {
+      "kind": "NO_FOOD_SOURCE",
+      "opened": 1,
+      "active_ticks": 171587
+    },
+    "Need recreation variety": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 2,
+      "active_ticks": 255075
+    },
+    "Starvation": {
+      "kind": "STARVATION",
+      "opened": 2,
+      "active_ticks": 123778
+    }
+  },
+  "blocking_dialogs": {
+    "blocks_planning": false,
+    "pause_owner": "NONE",
+    "status": "NONE",
+    "events": [],
+    "resolutions": [],
+    "names": []
+  },
+  "grand_calls": 3,
+  "grand_scheduled": 1,
+  "commander_calls": 5,
+  "needle_real_calls": 19,
+  "needle_event_calls": 1,
+  "combat_waves": 0,
+  "combat_stand_downs": 0,
+  "drafted_pawn_count": 0,
+  "parser_errors": 0,
+  "api_load": {
+    "route_counts": {
+      "/api/v1/game/state": 767,
+      "/api/v1/datetime": 760,
+      "/api/v1/colonists/positions": 760,
+      "/api/v1/colonists": 760,
+      "/api/v1/ui/alerts": 760,
+      "/api/v1/ui/windows": 762,
+      "/api/v1/map/weather": 760,
+      "/api/v1/map/creatures/summary": 760,
+      "/api/v1/map/zones": 672,
+      "/api/v1/map/buildings": 672,
+      "/api/v1/game/main-menu": 1,
+      "/api/v1/game/start": 1,
+      "/api/v1/maps": 8,
+      "/api/v1/world/player/settlements": 2,
+      "/api/v1/game/speed": 11,
+      "/api/v1/colonist/work-priority": 85,
+      "/api/v1/things/set-forbidden": 2,
+      "/api/v1/game/save": 8,
+      "/api/v1/pawn/medical/tend": 7
+    },
+    "mutation_requests": 115,
+    "mutation_attempts": 569,
+    "max_concurrent_reads": 1,
+    "parser_errors": 0
+  },
+  "rss_start": {
+    "rss_mb": null,
+    "cpu_percent": null
+  },
+  "rss_end": {
+    "rss_mb": null,
+    "cpu_percent": null
+  },
+  "restarts": 0,
+  "duplicate_rimworld": false,
+  "rimworld_pid": 728,
+  "assignment": {
+    "index": 5,
+    "climate": "tropical",
+    "slot": "random_2",
+    "tile_id": "92936",
+    "biome": "TropicalRainforest",
+    "temperature": 20.8,
+    "rainfall": 3804.0,
+    "hilliness": "Flat",
+    "match": "random"
+  },
+  "actions_total": 566,
+  "executor_failures": 6,
+  "draft_posts": 0,
+  "undraft_posts": 0,
+  "result_counts": {
+    "SUCCESS": 98,
+    "REJECTED": 4,
+    "ALREADY_SATISFIED": 451,
+    "PARTIAL_ACCEPTANCE": 2,
+    "ACCEPTED_PENDING": 8,
+    "CIRCUIT_OPEN": 2,
+    "DEFERRED": 1
+  },
+  "needle_tools_offered": 0,
+  "needle_tools_selected": 0,
+  "needle_tools_executed": 13,
+  "needle_tools_verified": 0,
+  "planner_decisions": 19,
+  "grand_reviews": 3,
+  "cloud_cost_usd": 0.485173,
+  "cloud_latency_ms_mean": 73220.0,
+  "saves_total": 8,
+  "saves_verified": 8,
+  "classification": {
+    "bucket": "gameplay_pass",
+    "outcome": "SURVIVAL_PASS",
+    "failure": null,
+    "controller_critical": false,
+    "gameplay_loss": false,
+    "population_delta": -2
+  }
+}

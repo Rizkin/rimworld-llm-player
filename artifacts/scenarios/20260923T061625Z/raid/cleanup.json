@@ -1,0 +1,49 @@
+{
+  "attempted": true,
+  "ok": true,
+  "blocked": false,
+  "log_tag": "TEST_SCENARIO_CLEANUP",
+  "tracked": {
+    "pawn_thing_ids": [
+      "Trispike10264",
+      "Toughspike10265",
+      "Bulbfreak10266",
+      "Trispike10267",
+      "Human37241",
+      "Human37235"
+    ],
+    "lord_load_ids": [
+      0,
+      1
+    ],
+    "lords_seen": 2
+  },
+  "production_response_before_cleanup": true,
+  "capability": {
+    "ok": true,
+    "http_status": 200,
+    "route": "/api/extensions/rimplayer-test/health",
+    "error_message": null,
+    "body": {
+      "extension": "rimplayer-test",
+      "status": "ok",
+      "capability": "clear-raid"
+    }
+  },
+  "http_status": 200,
+  "data": {
+    "destroyed_count": 2,
+    "destroyed": [
+      {
+        "thing_id": "Human37235",
+        "pawn_id": 37235
+      },
+      {
+        "thing_id": "Human37241",
+        "pawn_id": 37241
+      }
+    ],
+    "skipped": [],
+    "extension": "rimplayer-test"
+  }
+}

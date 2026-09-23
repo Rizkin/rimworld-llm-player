@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "mode": "live_probe",
+  "detail": {
+    "dead_port_category": "NETWORK_FAILURE",
+    "live_health": "API_FAILURE",
+    "live_ok": false,
+    "queue_after": "UNREACHABLE",
+    "no_second_instance": true,
+    "pids": [
+      728
+    ],
+    "bot_disposable": true
+  }
+}

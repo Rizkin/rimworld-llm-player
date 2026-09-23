@@ -1,0 +1,130 @@
+{
+  "$id": "https://rimplayer.local/kb/schemas/mechanic.schema.json",
+  "title": "Mechanic",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "id",
+    "name",
+    "category",
+    "description",
+    "versions",
+    "evidence_type",
+    "confidence",
+    "source_ids"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^MECH-[A-Z0-9]+-\\d{4}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "versions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "dlc_required": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "mechanic_type": {
+      "type": "string"
+    },
+    "formula": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "formula_variables": {
+      "type": "object"
+    },
+    "thresholds": {
+      "type": "array"
+    },
+    "inputs": {
+      "type": "array"
+    },
+    "outputs": {
+      "type": "array"
+    },
+    "interactions": {
+      "type": "array"
+    },
+    "exceptions": {
+      "type": "array"
+    },
+    "important_for_ai": {
+      "type": "boolean"
+    },
+    "ai_importance": {
+      "type": "string",
+      "enum": [
+        "CRITICAL",
+        "HIGH",
+        "MEDIUM",
+        "LOW"
+      ]
+    },
+    "ai_implications": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_type": {
+      "type": "string",
+      "enum": [
+        "MECHANIC_FACT",
+        "GAME_DATA",
+        "OFFICIAL_STATEMENT",
+        "COMMON_CONSENSUS",
+        "COMMON_STRATEGY",
+        "NICHE_STRATEGY",
+        "CONTESTED",
+        "VERSION_SENSITIVE",
+        "ANECDOTAL",
+        "INFERENCE"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^SRC-\\d{6}$"
+      }
+    },
+    "version_notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

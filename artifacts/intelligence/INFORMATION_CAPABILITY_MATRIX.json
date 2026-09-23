@@ -1,0 +1,4401 @@
+{
+  "meta": {
+    "generated_at": "2026-09-23T16:40:53.840901+00:00",
+    "project": "COLONY-INTELLIGENCE-01",
+    "wave": "WAVE_0",
+    "agent": "A",
+    "concept_count": 155,
+    "status_counts": {
+      "PARTIAL": 44,
+      "AVAILABLE": 27,
+      "NEEDS_PROBE": 22,
+      "DEFERRED": 47,
+      "NOT_EXPOSED": 15
+    },
+    "source_counts": {
+      "OBSERVED_RIMAPI": 44,
+      "NEEDS_LIVE_PROBE": 22,
+      "DERIVED_PYTHON": 71,
+      "RESEARCH_KB": 3,
+      "NOT_EXPOSED": 15
+    },
+    "pass_a012": true,
+    "combat_frozen": true,
+    "mutating_probes": false,
+    "evidence": [
+      "artifacts/rimapi_live/endpoints.json",
+      "artifacts/capabilities/observation_catalog.json",
+      "artifacts/probes/colonists_detailed_v2.json",
+      "artifacts/probes/capabilities_readonly.json",
+      "artifacts/rimapi_live/colonist_schema.json",
+      "artifacts/rimapi_live/events_endpoints_probe.json",
+      "CAPABILITY_MATRIX.md",
+      "IMPLEMENTATION_STATUS.md"
+    ]
+  },
+  "concepts": [
+    {
+      "id": 1,
+      "domain": "WORLD",
+      "field": "Game/scenario rules",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/version; GET /api/v1/mods/list; GET /api/v1/game/state",
+      "raw_path": "version.*; mods/list[]; game/state.{storyteller,program_state,colony_wealth}",
+      "verified_live": "YES",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STARTUP_ONCE",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "PARTIAL",
+      "notes": "Live mods/list + version + game/state storyteller observed (capabilities_readonly). Scenario name/rules DefName not observed in polled payloads \u2014 leave UNKNOWN until probed. Difficulty present on ColonyState when set by lifecycle, not always on game/state."
+    },
+    {
+      "id": 2,
+      "domain": "WORLD",
+      "field": "World geography",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/world/grid",
+      "raw_path": "world/grid[]|{tiles}[:].{biome,temperature,rainfall,hilliness,id}",
+      "verified_live": "YES",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STARTUP_ONCE",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "AVAILABLE",
+      "notes": "tile_select.py documents live grid fields biome/temperature/rainfall/hilliness; used for Day0/benchmark tile pick. Do not invent roads/rivers from names alone."
+    },
+    {
+      "id": 3,
+      "domain": "WORLD",
+      "field": "Current settlement tile",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/world/player/settlements; GET /api/v1/world/tile",
+      "raw_path": "world/player/settlements[].tile_id; world/tile?id=",
+      "verified_live": "YES",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STARTUP_ONCE",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "AVAILABLE",
+      "notes": "Observer poll_config hits player/settlements; WorldCache fetches /world/tile (+details fallback). starting_tile on ColonyState."
+    },
+    {
+      "id": 4,
+      "domain": "WORLD",
+      "field": "Regional climate",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/world/grid; GET /api/v1/world/tile; GET /api/v1/map/weather",
+      "raw_path": "tile.temperature/rainfall/biome; weather.temperature",
+      "verified_live": "YES",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "STATIC_PER_MAP",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "NEEDLE",
+        "DASHBOARD"
+      ],
+      "status": "AVAILABLE",
+      "notes": "Climate class derived via classify_environment from observed temp/rain; outdoor temp from /map/weather."
+    },
+    {
+      "id": 5,
+      "domain": "WORLD",
+      "field": "Factions",
+      "importance": "P1",
+      "source": "NEEDS_LIVE_PROBE",
+      "rimapi_endpoint": "GET /api/v1/factions; GET /api/v1/faction; GET /api/v1/faction/player; GET /api/v1/faction/def",
+      "raw_path": "UNKNOWN until probe",
+      "verified_live": "NO",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STARTUP_ONCE",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "NEEDS_PROBE",
+      "notes": "Routes listed in endpoints dump + observation_catalog. No saved live payload fields in repo \u2014 do not infer schema from names. GET-only probe required."
+    },
+    {
+      "id": 6,
+      "domain": "WORLD",
+      "field": "Diplomacy/goodwill",
+      "importance": "P1",
+      "source": "NEEDS_LIVE_PROBE",
+      "rimapi_endpoint": "GET /api/v1/faction/relations; GET /api/v1/faction/relation-with",
+      "raw_path": "UNKNOWN until probe",
+      "verified_live": "NO",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "NEEDS_PROBE",
+      "notes": "GET routes exist. POST /faction/goodwill and /faction/change/goodwill are ADMIN_FORBIDDEN \u2014 intelligence must never mutate. Read payload unverified."
+    },
+    {
+      "id": 7,
+      "domain": "WORLD",
+      "field": "Faction settlements",
+      "importance": "P1",
+      "source": "NEEDS_LIVE_PROBE",
+      "rimapi_endpoint": "GET /api/v1/world/settlements",
+      "raw_path": "UNKNOWN until probe",
+      "verified_live": "NO",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STARTUP_ONCE",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "NEEDS_PROBE",
+      "notes": "Endpoint in dump. Distinct from observed /world/player/settlements. Field set unknown."
+    },
+    {
+      "id": 8,
+      "domain": "WORLD",
+      "field": "World sites",
+      "importance": "P1",
+      "source": "NEEDS_LIVE_PROBE",
+      "rimapi_endpoint": "GET /api/v1/world/sites",
+      "raw_path": "UNKNOWN until probe",
+      "verified_live": "NO",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "NEEDS_PROBE",
+      "notes": "Endpoint listed; no live sample artifact."
+    },
+    {
+      "id": 9,
+      "domain": "WORLD",
+      "field": "Quests",
+      "importance": "P1",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/quests?map_id=",
+      "raw_path": "data.{active_quests,historical_quests}",
+      "verified_live": "PARTIAL",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "PARTIAL",
+      "notes": "Live fact (IMPLEMENTATION_STATUS/CHECKLIST): bare /quests 404; ?map_id=0 returns {active_quests,historical_quests}. Nested quest field schema not dumped \u2014 probe for title/expiry/rewards before claiming AVAILABLE."
+    },
+    {
+      "id": 10,
+      "domain": "WORLD",
+      "field": "Trade destinations",
+      "importance": "P1",
+      "source": "NEEDS_LIVE_PROBE",
+      "rimapi_endpoint": "GET /api/v1/traders/defs; GET /api/v1/world/settlements",
+      "raw_path": "UNKNOWN until probe",
+      "verified_live": "NO",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "NEEDS_PROBE",
+      "notes": "traders/defs in dump (TradeController). Settlement tradeability not verified. No travel cost invention."
+    },
+    {
+      "id": 11,
+      "domain": "WORLD",
+      "field": "Caravan routes",
+      "importance": "P2",
+      "source": "NEEDS_LIVE_PROBE",
+      "rimapi_endpoint": "GET /api/v1/world/caravans; GET /api/v1/world/caravan/path",
+      "raw_path": "UNKNOWN until probe",
+      "verified_live": "NO",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "NEEDS_PROBE",
+      "notes": "Endpoints exist. No live path-cost sample. B013: no guessed travel math."
+    },
+    {
+      "id": 12,
+      "domain": "WORLD",
+      "field": "Expansion / second-colony candidates",
+      "importance": "P2",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "GET /api/v1/world/grid (+ settlements when probed)",
+      "raw_path": "derived from grid climate ranks",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "GRAND_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": false,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND"
+      ],
+      "status": "DEFERRED",
+      "notes": "Can rank tiles from observed grid; second-colony strategy is P2. Mark UNKNOWN if settlements/sites missing."
+    },
+    {
+      "id": 13,
+      "domain": "LOCAL_MAP",
+      "field": "Map dimensions",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/map/terrain; GET /api/v1/maps",
+      "raw_path": "terrain.{width|map_width,height|map_height}",
+      "verified_live": "YES",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STATIC_PER_MAP",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "AVAILABLE",
+      "notes": "WorldCache.dimensions from live terrain payload."
+    },
+    {
+      "id": 14,
+      "domain": "LOCAL_MAP",
+      "field": "Terrain topology",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/map/terrain",
+      "raw_path": "terrain.{palette,grid,width,height}",
+      "verified_live": "YES",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STATIC_PER_MAP",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "AVAILABLE",
+      "notes": "RLE palette+grid decoded by farm.decode_terrain_grid. Never re-poll /map/plants for topology."
+    },
+    {
+      "id": 15,
+      "domain": "LOCAL_MAP",
+      "field": "Walkability",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "GET /api/v1/map/terrain (+ def/all terrain_defs)",
+      "raw_path": "derived: non-water/marsh/ice cells approx",
+      "verified_live": "PARTIAL",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "STATIC_PER_MAP",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "NEEDLE"
+      ],
+      "status": "PARTIAL",
+      "notes": "No explicit walkable bit observed. farm._blocking_terrain uses water/ice/marsh tokens only \u2014 not full pathfinding. UNKNOWN where def fertility/pathCost absent."
+    },
+    {
+      "id": 16,
+      "domain": "LOCAL_MAP",
+      "field": "Buildability",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "GET /api/v1/map/terrain; POST /api/v1/builder/check-zone (mutation \u2014 not for intel poll)",
+      "raw_path": "derived approx from terrain",
+      "verified_live": "NO",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "STATIC_PER_MAP",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "PARTIAL",
+      "notes": "Intelligence must not call zone_validate repeatedly. Derive coarse buildable regions from terrain; leave UNKNOWN if roof/support rules not exposed."
+    },
+    {
+      "id": 17,
+      "domain": "LOCAL_MAP",
+      "field": "Fertility",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/map/terrain; GET /api/v1/def/all",
+      "raw_path": "terrain.fertility OR terrain_defs[].fertility via palette",
+      "verified_live": "YES",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "STATIC_PER_MAP",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": "WorldCache reads terrain.fertility when present; else fertility looked up from def/all. map_analyst averages values."
+    },
+    {
+      "id": 18,
+      "domain": "LOCAL_MAP",
+      "field": "Water/marsh",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "GET /api/v1/map/terrain",
+      "raw_path": "terrain.water|water_grid OR palette tokens",
+      "verified_live": "YES",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "STATIC_PER_MAP",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "AVAILABLE",
+      "notes": "WorldCache.water from terrain; blocking tokens include water/marsh."
+    },
+    {
+      "id": 19,
+      "domain": "LOCAL_MAP",
+      "field": "Mountains/rock",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/map/terrain; GET /api/v1/map/ore",
+      "raw_path": "terrain.rock|mountain; ore payload",
+      "verified_live": "PARTIAL",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "STATIC_PER_MAP",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": "WorldCache.mountains from terrain rock/mountain keys. /map/ore fetched but ore schema not artifacted \u2014 NEEDS_PROBE for deposit labels."
+    },
+    {
+      "id": 20,
+      "domain": "LOCAL_MAP",
+      "field": "Roof topology",
+      "importance": "P1",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/map/rooms; GET /api/v1/map/fog-grid",
+      "raw_path": "rooms[].open_roof_count; fog-grid UNKNOWN",
+      "verified_live": "PARTIAL",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": false,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "COMMANDER",
+        "NEEDLE",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": "Room open_roof_count observed in temperature fixtures/live DTO notes. Full per-cell roof grid not observed. fog-grid listed but unprobed."
+    },
+    {
+      "id": 21,
+      "domain": "LOCAL_MAP",
+      "field": "Existing enclosed areas",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/map/rooms",
+      "raw_path": "rooms[] (cells_count, temperature, open_roof_count\u2026)",
+      "verified_live": "YES",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "NEEDLE",
+        "DASHBOARD"
+      ],
+      "status": "AVAILABLE",
+      "notes": "Observer strategic poll; temperature_safety documents live rooms DTO."
+    },
+    {
+      "id": 22,
+      "domain": "LOCAL_MAP",
+      "field": "Natural chokepoints",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "GET /api/v1/map/terrain",
+      "raw_path": "derived candidate regions (not raid path)",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "STATIC_PER_MAP",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "DEFERRED",
+      "notes": "C015 candidates from topology; C017 forbids claiming exact raid paths. Analyzer not built in WAVE 0."
+    },
+    {
+      "id": 23,
+      "domain": "LOCAL_MAP",
+      "field": "Attack approaches",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "GET /api/v1/map/terrain",
+      "raw_path": "derived corridors / UNKNOWN",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "STATIC_PER_MAP",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "DEFERRED",
+      "notes": "Broad approach corridors only; never exact raid prediction."
+    },
+    {
+      "id": 24,
+      "domain": "LOCAL_MAP",
+      "field": "Edge/caravan access",
+      "importance": "P1",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "GET /api/v1/map/terrain; GET /api/v1/maps",
+      "raw_path": "derived map-edge walkable approx",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "STATIC_PER_MAP",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "PARTIAL",
+      "notes": "Coarse edge access can be derived; caravan entry cells not separately exposed."
+    },
+    {
+      "id": 25,
+      "domain": "LOCAL_MAP",
+      "field": "Base-site candidates",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "GET /api/v1/map/terrain (+ fertility/ore/water)",
+      "raw_path": "derived BaseSiteCandidate IDs",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "STATIC_PER_MAP",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "DEFERRED",
+      "notes": "Schema planned; WAVE 0 does not implement analyzer. Planners get candidate IDs only once built."
+    },
+    {
+      "id": 26,
+      "domain": "MAP_RESOURCES",
+      "field": "Steel",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/resources/summary; GET /api/v1/map/things; GET /api/v1/map/ore",
+      "raw_path": "resources.steel|critical_resources; things[def_name=Steel]",
+      "verified_live": "YES",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "NEEDLE",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "PARTIAL",
+      "notes": "Stored steel via resources/things observed in live food/start runs. Mineable steel deposits need /map/ore field confirmation."
+    },
+    {
+      "id": 27,
+      "domain": "MAP_RESOURCES",
+      "field": "Components / compact machinery",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/resources/summary; GET /api/v1/map/things",
+      "raw_path": "resources.components; things Component*",
+      "verified_live": "YES",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "NEEDLE",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": "Grand dossier aliases components/advanced_components. Compact machinery DefName presence = UNKNOWN until things sample confirms."
+    },
+    {
+      "id": 28,
+      "domain": "MAP_RESOURCES",
+      "field": "Other mineable resources",
+      "importance": "P0",
+      "source": "NEEDS_LIVE_PROBE",
+      "rimapi_endpoint": "GET /api/v1/map/ore",
+      "raw_path": "UNKNOWN until probe",
+      "verified_live": "NO",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STATIC_PER_MAP",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "NEEDS_PROBE",
+      "notes": "WorldCache fetches /map/ore but no schema artifact. Do not invent ore DefNames."
+    },
+    {
+      "id": 29,
+      "domain": "MAP_RESOURCES",
+      "field": "Wood",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/resources/summary; GET /api/v1/map/things",
+      "raw_path": "resources.wood; things WoodLog",
+      "verified_live": "YES",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "NEEDLE",
+        "DASHBOARD"
+      ],
+      "status": "AVAILABLE",
+      "notes": "Observed via resources/things in Day0/survival runs. Standing trees are /map/plants \u2014 do not unbounded poll."
+    },
+    {
+      "id": 30,
+      "domain": "MAP_RESOURCES",
+      "field": "Stone/chunks",
+      "importance": "P1",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/map/things; GET /api/v1/resources/summary",
+      "raw_path": "things Chunk*; resources.stone",
+      "verified_live": "PARTIAL",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": "Thing rows expose def_name/stack; category banding is derived. Leave UNKNOWN if summary omits stone."
+    },
+    {
+      "id": 31,
+      "domain": "MAP_RESOURCES",
+      "field": "Wild food",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/map/things; GET /api/v1/map/plants (bounded/avoid)",
+      "raw_path": "things Food*; plants harvestable",
+      "verified_live": "PARTIAL",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": false,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": true,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "COMMANDER",
+        "NEEDLE",
+        "REFLEX",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": "Accessible nutrition from things is live-proven. Full plants dump is deliberately avoided (C003)."
+    },
+    {
+      "id": 32,
+      "domain": "MAP_RESOURCES",
+      "field": "Healroot",
+      "importance": "P1",
+      "source": "NEEDS_LIVE_PROBE",
+      "rimapi_endpoint": "GET /api/v1/map/things; GET /api/v1/map/plants",
+      "raw_path": "def_name Plant_Healroot / RawHealroot UNKNOWN until seen",
+      "verified_live": "NO",
+      "derived": false,
+      "kb": true,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": false,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "NEEDS_PROBE",
+      "notes": "No artifacted healroot rows. KB may describe use once DefName observed."
+    },
+    {
+      "id": 33,
+      "domain": "MAP_RESOURCES",
+      "field": "Fertile farmland",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "GET /api/v1/map/terrain; GET /api/v1/map/farm/summary",
+      "raw_path": "derived growable cells; farm/summary",
+      "verified_live": "YES",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "STATIC_PER_MAP",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "AVAILABLE",
+      "notes": "farm.cell_growable + farm/summary polled strategically."
+    },
+    {
+      "id": 34,
+      "domain": "MAP_RESOURCES",
+      "field": "Geothermal vents",
+      "importance": "P1",
+      "source": "NEEDS_LIVE_PROBE",
+      "rimapi_endpoint": "GET /api/v1/map/things; GET /api/v1/map/buildings",
+      "raw_path": "SteamGeyser / geothermal UNKNOWN until observed",
+      "verified_live": "NO",
+      "derived": true,
+      "kb": true,
+      "refresh_cadence": "STATIC_PER_MAP",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "NEEDS_PROBE",
+      "notes": "map_analysis.geothermal_count exists but needs verified thing/building DefNames. power.py knows GeothermalGenerator building only."
+    },
+    {
+      "id": 35,
+      "domain": "MAP_RESOURCES",
+      "field": "Water-power opportunities",
+      "importance": "P2",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "GET /api/v1/map/terrain",
+      "raw_path": "derived water adjacency + KB watermill",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": true,
+      "refresh_cadence": "STATIC_PER_MAP",
+      "consumers": {
+        "Grand": true,
+        "Commander": false,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND"
+      ],
+      "status": "DEFERRED",
+      "notes": "No dedicated RIMAPI field. Opportunity = derived + KB; never invent river flow."
+    },
+    {
+      "id": 36,
+      "domain": "MAP_RESOURCES",
+      "field": "Special DLC resources",
+      "importance": "P2",
+      "source": "NEEDS_LIVE_PROBE",
+      "rimapi_endpoint": "GET /api/v1/map/things; GET /api/v1/resources/summary",
+      "raw_path": "UNKNOWN DLC DefNames until observed",
+      "verified_live": "NO",
+      "derived": false,
+      "kb": true,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "NEEDS_PROBE",
+      "notes": "Do not guess Anomaly/Biotech resource DefNames. KB cards only after DefName seen."
+    },
+    {
+      "id": 37,
+      "domain": "WILDLIFE",
+      "field": "Wild animals",
+      "importance": "P1",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/map/animals",
+      "raw_path": "animals[] position/def/faction flags",
+      "verified_live": "YES",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": true,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "NEEDLE",
+        "REFLEX",
+        "DASHBOARD"
+      ],
+      "status": "AVAILABLE",
+      "notes": "Observer strategic poll. Live position axis quirk documented in production._pawn_cell."
+    },
+    {
+      "id": 38,
+      "domain": "WILDLIFE",
+      "field": "Safe hunt candidates",
+      "importance": "P1",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "GET /api/v1/map/animals",
+      "raw_path": "derived: not manhunter/predator/hostile + KB",
+      "verified_live": "PARTIAL",
+      "derived": true,
+      "kb": true,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": false,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "COMMANDER",
+        "NEEDLE"
+      ],
+      "status": "PARTIAL",
+      "notes": "production._is_dangerous_animal uses live flags; SAFE/CAUTION/DANGEROUS/UNKNOWN needs KB enrichment. Intel does not designate."
+    },
+    {
+      "id": 39,
+      "domain": "WILDLIFE",
+      "field": "Dangerous hunt candidates",
+      "importance": "P1",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "GET /api/v1/map/animals",
+      "raw_path": "derived + KB",
+      "verified_live": "PARTIAL",
+      "derived": true,
+      "kb": true,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": false,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": true,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "COMMANDER",
+        "NEEDLE",
+        "REFLEX"
+      ],
+      "status": "PARTIAL",
+      "notes": "Same as 38 with dangerous class."
+    },
+    {
+      "id": 40,
+      "domain": "WILDLIFE",
+      "field": "Predator risk",
+      "importance": "P1",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "GET /api/v1/map/animals; GET /api/v1/map/creatures/summary",
+      "raw_path": "animals.predator|manhunter; creatures/summary",
+      "verified_live": "PARTIAL",
+      "derived": true,
+      "kb": true,
+      "refresh_cadence": "FAST_STATE",
+      "consumers": {
+        "Grand": false,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": true,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "COMMANDER",
+        "NEEDLE",
+        "REFLEX",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": "Flags when present; else UNKNOWN. creatures/summary enemies/insectoids observed live."
+    },
+    {
+      "id": 41,
+      "domain": "WILDLIFE",
+      "field": "Taming opportunities",
+      "importance": "P1",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "GET /api/v1/map/animals",
+      "raw_path": "derived + RESEARCH_KB",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": true,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "DEFERRED",
+      "notes": "Requires KB taming chance; no auto-tame intent from intel."
+    },
+    {
+      "id": 42,
+      "domain": "WILDLIFE",
+      "field": "Caravan-animal opportunities",
+      "importance": "P2",
+      "source": "RESEARCH_KB",
+      "rimapi_endpoint": "GET /api/v1/map/animals",
+      "raw_path": "KB pack-animal traits after species known",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": true,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "DEFERRED",
+      "notes": "Species from animals; utility from KB only."
+    },
+    {
+      "id": 43,
+      "domain": "WILDLIFE",
+      "field": "Livestock opportunities",
+      "importance": "P2",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "GET /api/v1/map/animals",
+      "raw_path": "derived owned/wild + KB",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": true,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "DEFERRED",
+      "notes": ""
+    },
+    {
+      "id": 44,
+      "domain": "WILDLIFE",
+      "field": "Animal product opportunities",
+      "importance": "P2",
+      "source": "RESEARCH_KB",
+      "rimapi_endpoint": "GET /api/v1/map/animals",
+      "raw_path": "KB products by species",
+      "verified_live": "N/A",
+      "derived": false,
+      "kb": true,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "DEFERRED",
+      "notes": "FACT vs STRATEGY separation required."
+    },
+    {
+      "id": 45,
+      "domain": "WILDLIFE",
+      "field": "Owned-animal economy",
+      "importance": "P1",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "GET /api/v1/map/animals",
+      "raw_path": "animals with player faction",
+      "verified_live": "PARTIAL",
+      "derived": true,
+      "kb": true,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": "Faction string used to exclude owned from hunt. Sex/age/training/pregnancy fields = UNKNOWN until payload demonstrates them."
+    },
+    {
+      "id": 46,
+      "domain": "PAWNS",
+      "field": "Pawn identity",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/colonists; GET /api/v2/colonists/detailed",
+      "raw_path": "pawn.{id,name,gender}",
+      "verified_live": "YES",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "FAST_STATE",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": true,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "NEEDLE",
+        "REFLEX",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "AVAILABLE",
+      "notes": "colonist_schema + probes/colonists_detailed_v2.json."
+    },
+    {
+      "id": 47,
+      "domain": "PAWNS",
+      "field": "Age",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/colonists; GET /api/v2/colonists/detailed",
+      "raw_path": "pawn.age",
+      "verified_live": "YES",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "AVAILABLE",
+      "notes": "Observed numeric age on fast + detailed rows."
+    },
+    {
+      "id": 48,
+      "domain": "PAWNS",
+      "field": "Backstories",
+      "importance": "P1",
+      "source": "NEEDS_LIVE_PROBE",
+      "rimapi_endpoint": "GET /api/v1/colonists/detailed; GET /api/v1/colonist/detailed; GET /api/v1/pawns/details",
+      "raw_path": "UNKNOWN \u2014 absent from v2 detailes wrap",
+      "verified_live": "NO",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STARTUP_ONCE",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "NEEDS_PROBE",
+      "notes": "v2 detailed probe has no backstory keys. Bare /pawns/details 404 without query (colonist_schema). Probe documented query only."
+    },
+    {
+      "id": 49,
+      "domain": "PAWNS",
+      "field": "Skills",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v2/colonists/detailed",
+      "raw_path": "detailes.work_info.skills[]",
+      "verified_live": "YES",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "NEEDLE",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "AVAILABLE",
+      "notes": "Full skill rows with level/passion/disabled flags in live probe."
+    },
+    {
+      "id": 50,
+      "domain": "PAWNS",
+      "field": "Passions",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v2/colonists/detailed",
+      "raw_path": "work_info.skills[].passion",
+      "verified_live": "YES",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "AVAILABLE",
+      "notes": "passion int observed (0/1/2)."
+    },
+    {
+      "id": 51,
+      "domain": "PAWNS",
+      "field": "Traits",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v2/colonists/detailed",
+      "raw_path": "work_info.traits[]",
+      "verified_live": "YES",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "AVAILABLE",
+      "notes": "name/label/disabled_work_tags observed."
+    },
+    {
+      "id": 52,
+      "domain": "PAWNS",
+      "field": "Incapabilities",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "GET /api/v2/colonists/detailed",
+      "raw_path": "skills.disabled_work_tags; work_priorities.is_totally_disabled",
+      "verified_live": "YES",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "NEEDLE",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": "No separate incapabilities array in probe; derive from disabled flags. Explicit incapable_of list = UNKNOWN if absent."
+    },
+    {
+      "id": 53,
+      "domain": "PAWNS",
+      "field": "Health",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v2/colonists/detailed",
+      "raw_path": "detailes.medical_info.{health,is_downed,hediffs,moving,consciousness}",
+      "verified_live": "YES",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": true,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "NEEDLE",
+        "REFLEX",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "AVAILABLE",
+      "notes": "medical_info observed; note consciousness/moving may be 0.0 even when active \u2014 do not invent healthy defaults."
+    },
+    {
+      "id": 54,
+      "domain": "PAWNS",
+      "field": "Body-part status",
+      "importance": "P1",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v2/colonists/detailed",
+      "raw_path": "hediffs[].{part_label,part_def_name}",
+      "verified_live": "YES",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": "Parts appear via hediffs only \u2014 not a full body-part efficiency map. Missing parts = UNKNOWN."
+    },
+    {
+      "id": 55,
+      "domain": "PAWNS",
+      "field": "Chronic conditions",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "GET /api/v2/colonists/detailed",
+      "raw_path": "hediffs where is_permanent or chronic defs",
+      "verified_live": "YES",
+      "derived": true,
+      "kb": true,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": "is_permanent observed (e.g. old gunshot). Chronic classification may use KB labels."
+    },
+    {
+      "id": 56,
+      "domain": "PAWNS",
+      "field": "Needs",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v2/colonists/detailed; GET /api/v1/colonists",
+      "raw_path": "pawn.hunger; detailes.{sleep,comfort,joy,beauty,energy,drugs_desire}",
+      "verified_live": "YES",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "FAST_STATE",
+      "consumers": {
+        "Grand": false,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": true,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "COMMANDER",
+        "NEEDLE",
+        "REFLEX",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": "hunger/mood on fast row; richer needs on detailed. energy=0.0 observed \u2014 treat as observed value, not coerce."
+    },
+    {
+      "id": 57,
+      "domain": "PAWNS",
+      "field": "Mood",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/colonists; GET /api/v2/colonists/detailed",
+      "raw_path": "pawn.mood",
+      "verified_live": "YES",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "FAST_STATE",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": true,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "NEEDLE",
+        "REFLEX",
+        "DASHBOARD"
+      ],
+      "status": "AVAILABLE",
+      "notes": ""
+    },
+    {
+      "id": 58,
+      "domain": "PAWNS",
+      "field": "Current job",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v2/colonists/detailed",
+      "raw_path": "work_info.current_job",
+      "verified_live": "YES",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "FAST_STATE",
+      "consumers": {
+        "Grand": false,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": true,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "COMMANDER",
+        "NEEDLE",
+        "REFLEX",
+        "DASHBOARD"
+      ],
+      "status": "AVAILABLE",
+      "notes": "String job def observed (e.g. Wait_Combat)."
+    },
+    {
+      "id": 59,
+      "domain": "PAWNS",
+      "field": "Work priorities",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v2/colonists/detailed",
+      "raw_path": "work_info.work_priorities[]",
+      "verified_live": "YES",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": false,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "COMMANDER",
+        "NEEDLE",
+        "DASHBOARD"
+      ],
+      "status": "AVAILABLE",
+      "notes": "work_type/priority/is_totally_disabled observed."
+    },
+    {
+      "id": 60,
+      "domain": "PAWNS",
+      "field": "Equipment",
+      "importance": "P0",
+      "source": "NEEDS_LIVE_PROBE",
+      "rimapi_endpoint": "GET /api/v1/colonist/inventory; GET /api/v1/pawns/inventory",
+      "raw_path": "UNKNOWN \u2014 not in v2 detailes wrap",
+      "verified_live": "NO",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": true,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "NEEDLE",
+        "REFLEX",
+        "DASHBOARD"
+      ],
+      "status": "NEEDS_PROBE",
+      "notes": "Playbooks read pawn.equipment but observer merge does not populate it from detailed. Inventory GETs listed; probe required. Missing stays UNKNOWN."
+    },
+    {
+      "id": 61,
+      "domain": "PAWNS",
+      "field": "Apparel",
+      "importance": "P1",
+      "source": "NEEDS_LIVE_PROBE",
+      "rimapi_endpoint": "GET /api/v1/colonist/inventory; GET /api/v1/pawns/inventory; GET /api/v1/outfits",
+      "raw_path": "UNKNOWN",
+      "verified_live": "NO",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "NEEDS_PROBE",
+      "notes": "Absent from v2 detailed probe."
+    },
+    {
+      "id": 62,
+      "domain": "PAWNS",
+      "field": "Combat capability",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "GET /api/v2/colonists/detailed (+ inventory when probed)",
+      "raw_path": "derived from Shooting/Melee + equipment + health",
+      "verified_live": "PARTIAL",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": true,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "NEEDLE",
+        "REFLEX",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": "Skills/health observed; equipment unknown until probe. Combat Director remains FROZEN \u2014 intel scores only."
+    },
+    {
+      "id": 63,
+      "domain": "PAWNS",
+      "field": "Relationships",
+      "importance": "P1",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v2/colonists/detailed; GET /api/v1/pawns/relations; GET /api/v1/pawns/opinions",
+      "raw_path": "social_info.direct_relations[]; children_count",
+      "verified_live": "YES",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "PARTIAL",
+      "notes": "direct_relations Parent/Lover observed. Friend/rival opinions need /pawns/opinions probe. Mutation POSTs forbidden."
+    },
+    {
+      "id": 64,
+      "domain": "PAWNS",
+      "field": "Ideology",
+      "importance": "P1",
+      "source": "NOT_EXPOSED",
+      "rimapi_endpoint": "(no ideology GET in endpoints dump)",
+      "raw_path": "null",
+      "verified_live": "NO",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STARTUP_ONCE",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "NOT_EXPOSED",
+      "notes": "No /ideology* routes among 105 GETs. v2 detailed has no ideo fields. Remain UNKNOWN \u2014 do not invent from DLC enabled."
+    },
+    {
+      "id": 65,
+      "domain": "PAWNS",
+      "field": "Royalty status",
+      "importance": "P1",
+      "source": "NOT_EXPOSED",
+      "rimapi_endpoint": "(no royalty/title GET)",
+      "raw_path": "null",
+      "verified_live": "NO",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STARTUP_ONCE",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "NOT_EXPOSED",
+      "notes": "Absent from detailed probe. Grand dossier reads optional keys if ever present; currently UNKNOWN."
+    },
+    {
+      "id": 66,
+      "domain": "PAWNS",
+      "field": "Genes / xenotype",
+      "importance": "P1",
+      "source": "NOT_EXPOSED",
+      "rimapi_endpoint": "(no gene/xenotype GET)",
+      "raw_path": "null",
+      "verified_live": "NO",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STARTUP_ONCE",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "NOT_EXPOSED",
+      "notes": "Not in v2 detailed keys. Biotech active in mods/list does not expose pawn genes."
+    },
+    {
+      "id": 67,
+      "domain": "PAWNS",
+      "field": "Mechanitor status",
+      "importance": "P2",
+      "source": "NOT_EXPOSED",
+      "rimapi_endpoint": "(no mechanitor GET)",
+      "raw_path": "null",
+      "verified_live": "NO",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STARTUP_ONCE",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "NOT_EXPOSED",
+      "notes": ""
+    },
+    {
+      "id": 68,
+      "domain": "PAWNS",
+      "field": "Children / growth",
+      "importance": "P2",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v2/colonists/detailed",
+      "raw_path": "social_info.children_count; growth fields UNKNOWN",
+      "verified_live": "PARTIAL",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "PARTIAL",
+      "notes": "children_count observed. Pregnancy/growth stage not in probe \u2014 UNKNOWN."
+    },
+    {
+      "id": 69,
+      "domain": "PAWNS",
+      "field": "Anomaly-relevant pawn state",
+      "importance": "P2",
+      "source": "NEEDS_LIVE_PROBE",
+      "rimapi_endpoint": "GET /api/v2/colonists/detailed (hediffs)",
+      "raw_path": "hediffs may carry anomaly defs \u2014 unconfirmed",
+      "verified_live": "NO",
+      "derived": true,
+      "kb": true,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "NEEDS_PROBE",
+      "notes": "No dedicated anomaly pawn route. Only possible via hediff DefNames if present."
+    },
+    {
+      "id": 70,
+      "domain": "HUMAN_CAPITAL",
+      "field": "Pawn role assignment",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "colonists/detailed skills/traits/incap",
+      "raw_path": "derived ColonyCapabilityMatrix roles",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "DEFERRED",
+      "notes": "WAVE 2 Agent F. Inputs AVAILABLE (skills etc.)."
+    },
+    {
+      "id": 71,
+      "domain": "HUMAN_CAPITAL",
+      "field": "Primary specialization",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "(derived)",
+      "raw_path": "PawnDevelopmentPlan.primary",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "DEFERRED",
+      "notes": ""
+    },
+    {
+      "id": 72,
+      "domain": "HUMAN_CAPITAL",
+      "field": "Secondary specialization",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "(derived)",
+      "raw_path": "PawnDevelopmentPlan.secondary",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "DEFERRED",
+      "notes": ""
+    },
+    {
+      "id": 73,
+      "domain": "HUMAN_CAPITAL",
+      "field": "Backup specialization",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "(derived)",
+      "raw_path": "PawnDevelopmentPlan.backup",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "DEFERRED",
+      "notes": ""
+    },
+    {
+      "id": 74,
+      "domain": "HUMAN_CAPITAL",
+      "field": "Capability matrix",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "(derived from pawn dossiers)",
+      "raw_path": "ColonyCapabilityMatrix",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "NEEDLE",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "DEFERRED",
+      "notes": "Coverage bands NONE..STRONG \u2014 not highest-skill-only."
+    },
+    {
+      "id": 75,
+      "domain": "HUMAN_CAPITAL",
+      "field": "Single points of failure",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "(derived)",
+      "raw_path": "RoleCoverage.SINGLE_POINT_FAILURE",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "DEFERRED",
+      "notes": ""
+    },
+    {
+      "id": 76,
+      "domain": "HUMAN_CAPITAL",
+      "field": "Role conflicts",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "(derived)",
+      "raw_path": "RoleConflict[]",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "DEFERRED",
+      "notes": ""
+    },
+    {
+      "id": 77,
+      "domain": "HUMAN_CAPITAL",
+      "field": "Recruitment needs",
+      "importance": "P1",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "(derived)",
+      "raw_path": "RecruitmentNeeds",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "GRAND_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "DEFERRED",
+      "notes": "No recruit mutation from intel."
+    },
+    {
+      "id": 78,
+      "domain": "HUMAN_CAPITAL",
+      "field": "Prisoner/recruit evaluation",
+      "importance": "P1",
+      "source": "NEEDS_LIVE_PROBE",
+      "rimapi_endpoint": "GET /api/v1/map/pawns (+ detailed)",
+      "raw_path": "prisoners UNKNOWN until map/pawns schema probed",
+      "verified_live": "NO",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "NEEDS_PROBE",
+      "notes": "/map/pawns listed; not in Observer strategic set. Prisoner fields unobserved."
+    },
+    {
+      "id": 79,
+      "domain": "HUMAN_CAPITAL",
+      "field": "Pawn development plans",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "(derived)",
+      "raw_path": "PawnDevelopmentPlan",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "DEFERRED",
+      "notes": ""
+    },
+    {
+      "id": 80,
+      "domain": "COLONY_SYSTEMS",
+      "field": "Food",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/resources/summary; GET /api/v1/map/things; GET /api/v1/ui/alerts",
+      "raw_path": "resources nutrition; things food stacks; alerts",
+      "verified_live": "YES",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "FAST_STATE",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": true,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "NEEDLE",
+        "REFLEX",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "AVAILABLE",
+      "notes": "compute_derived food_days/bands; forbidden vs accessible stacks live-proven."
+    },
+    {
+      "id": 81,
+      "domain": "COLONY_SYSTEMS",
+      "field": "Medicine",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/resources/summary; GET /api/v1/map/things",
+      "raw_path": "resources medicine; things Medicine*",
+      "verified_live": "YES",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": true,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "NEEDLE",
+        "REFLEX",
+        "DASHBOARD"
+      ],
+      "status": "AVAILABLE",
+      "notes": ""
+    },
+    {
+      "id": 82,
+      "domain": "COLONY_SYSTEMS",
+      "field": "Mood (colony)",
+      "importance": "P1",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "GET /api/v1/colonists",
+      "raw_path": "aggregate pawn.mood + BREAK_RISK alerts",
+      "verified_live": "YES",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "FAST_STATE",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": "No separate colony mood endpoint."
+    },
+    {
+      "id": 83,
+      "domain": "COLONY_SYSTEMS",
+      "field": "Housing",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "GET /api/v1/map/rooms; GET /api/v1/map/buildings; GET /api/v1/ui/alerts",
+      "raw_path": "beds/rooms vs living_colonists",
+      "verified_live": "YES",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": "bed_capacity/shelter_capacity derived facts in observation_catalog."
+    },
+    {
+      "id": 84,
+      "domain": "COLONY_SYSTEMS",
+      "field": "Temperature",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/map/weather; GET /api/v1/map/rooms; GET /api/v1/ui/alerts",
+      "raw_path": "weather.temperature; rooms[].temperature",
+      "verified_live": "YES",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "FAST_STATE",
+      "consumers": {
+        "Grand": false,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": true,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "COMMANDER",
+        "NEEDLE",
+        "REFLEX",
+        "DASHBOARD"
+      ],
+      "status": "AVAILABLE",
+      "notes": "temperature_emergency derived; safe Goto logic separate (combat frozen N/A)."
+    },
+    {
+      "id": 85,
+      "domain": "COLONY_SYSTEMS",
+      "field": "Power",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/map/power/info",
+      "raw_path": "power.{current_power,total_consumption,\u2026}",
+      "verified_live": "YES",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "FAST_STATE",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": true,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "NEEDLE",
+        "REFLEX",
+        "DASHBOARD"
+      ],
+      "status": "AVAILABLE",
+      "notes": "power_margin derived; live PRE50 power scenario evidence."
+    },
+    {
+      "id": 86,
+      "domain": "COLONY_SYSTEMS",
+      "field": "Research",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/research/summary; /progress; /tree; /finished",
+      "raw_path": "research.*",
+      "verified_live": "YES",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "AVAILABLE",
+      "notes": "Observer strategic polls summary/progress/tree."
+    },
+    {
+      "id": 87,
+      "domain": "COLONY_SYSTEMS",
+      "field": "Production",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/map/work-tables; GET /api/v1/buildings/bills",
+      "raw_path": "work-tables[]; bills[]",
+      "verified_live": "YES",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": "Tables+bills polled. Full ProductionChainState analyzer deferred to WAVE 1/2."
+    },
+    {
+      "id": 88,
+      "domain": "COLONY_SYSTEMS",
+      "field": "Storage",
+      "importance": "P1",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/resources/stored; GET /api/v1/resources/storages/summary; GET /api/v1/map/zones",
+      "raw_path": "stored; storages/summary; zones stockpile",
+      "verified_live": "PARTIAL",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": "stored + zones observed via Observer. storages/summary listed but not polled \u2014 probe for capacity."
+    },
+    {
+      "id": 89,
+      "domain": "COLONY_SYSTEMS",
+      "field": "Logistics",
+      "importance": "P1",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "things positions + stockpile zones",
+      "raw_path": "approx haul distance \u2014 no full pathing every tick",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "DEFERRED",
+      "notes": "G008/G009: no expensive full pathing."
+    },
+    {
+      "id": 90,
+      "domain": "COLONY_SYSTEMS",
+      "field": "Animals (colony system)",
+      "importance": "P1",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "GET /api/v1/map/animals",
+      "raw_path": "owned animals food burden",
+      "verified_live": "PARTIAL",
+      "derived": true,
+      "kb": true,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": "Overlaps wildlife owned-economy."
+    },
+    {
+      "id": 91,
+      "domain": "COLONY_SYSTEMS",
+      "field": "Apparel (colony stores)",
+      "importance": "P2",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/map/things; GET /api/v1/outfits",
+      "raw_path": "things apparel defs; outfits",
+      "verified_live": "PARTIAL",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": false,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": "outfits GET unprobed."
+    },
+    {
+      "id": 92,
+      "domain": "COLONY_SYSTEMS",
+      "field": "Drugs",
+      "importance": "P2",
+      "source": "NEEDS_LIVE_PROBE",
+      "rimapi_endpoint": "GET /api/v1/map/things; GET /api/v1/resources/summary",
+      "raw_path": "drug DefNames UNKNOWN until seen",
+      "verified_live": "NO",
+      "derived": false,
+      "kb": true,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": false,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "NEEDS_PROBE",
+      "notes": "drugs_desire need observed on pawns; colony drug stocks not artifacted."
+    },
+    {
+      "id": 93,
+      "domain": "COLONY_SYSTEMS",
+      "field": "Policies",
+      "importance": "P1",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v2/colonists/detailed; GET /api/v1/outfits",
+      "raw_path": "policies_info.{food_policy_id,hostility_response,medical_policy_id}",
+      "verified_live": "YES",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": "IDs observed, not full policy contents. No policy mutation unless allowlisted."
+    },
+    {
+      "id": 94,
+      "domain": "COLONY_SYSTEMS",
+      "field": "Schedules",
+      "importance": "P1",
+      "source": "NEEDS_LIVE_PROBE",
+      "rimapi_endpoint": "GET /api/v1/time-assignments",
+      "raw_path": "UNKNOWN until probe",
+      "verified_live": "NO",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": false,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "NEEDS_PROBE",
+      "notes": "GET listed. POST colonist/time-assignment is UNKNOWN write (not allowlisted) \u2014 plan-only until allowed."
+    },
+    {
+      "id": 95,
+      "domain": "COLONY_SYSTEMS",
+      "field": "Rooms",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/map/rooms",
+      "raw_path": "rooms[]",
+      "verified_live": "YES",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "NEEDLE",
+        "DASHBOARD"
+      ],
+      "status": "AVAILABLE",
+      "notes": ""
+    },
+    {
+      "id": 96,
+      "domain": "CONSTRUCTION",
+      "field": "Master base plan",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "(synthesis over map candidates)",
+      "raw_path": "ConstructionMasterPlan",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "GRAND_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "DEFERRED",
+      "notes": "WAVE 2 Agent H. No planner coordinates."
+    },
+    {
+      "id": 97,
+      "domain": "CONSTRUCTION",
+      "field": "District plan",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "(derived)",
+      "raw_path": "DistrictPlan bound to candidate IDs",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "GRAND_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "DEFERRED",
+      "notes": ""
+    },
+    {
+      "id": 98,
+      "domain": "CONSTRUCTION",
+      "field": "Building projects",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "GET /api/v1/map/buildings (+ blueprints)",
+      "raw_path": "ConstructionProject + observed unfinished",
+      "verified_live": "PARTIAL",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "PARTIAL",
+      "notes": "Buildings observed; project model not built. unfinished_critical_construction derived fact exists."
+    },
+    {
+      "id": 99,
+      "domain": "CONSTRUCTION",
+      "field": "Project dependency graph",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "(derived + RESEARCH_KB research prereqs)",
+      "raw_path": "DAG",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": true,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "DEFERRED",
+      "notes": ""
+    },
+    {
+      "id": 100,
+      "domain": "CONSTRUCTION",
+      "field": "Construction queue/portfolio",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "(derived)",
+      "raw_path": "ConstructionPortfolio MUST/NEXT/LATER/DEFERRED",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "DEFERRED",
+      "notes": ""
+    },
+    {
+      "id": 101,
+      "domain": "CONSTRUCTION",
+      "field": "Expansion phases",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "(derived)",
+      "raw_path": "SURVIVAL\u2192\u2026\u2192SPECIALIZATION",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "GRAND_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "DEFERRED",
+      "notes": "colony_phase derived fact exists at coarse level."
+    },
+    {
+      "id": 102,
+      "domain": "CONSTRUCTION",
+      "field": "Material budget",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "resources/summary + things",
+      "raw_path": "derived vs project costs (KB)",
+      "verified_live": "PARTIAL",
+      "derived": true,
+      "kb": true,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": "Stock levels observed; recipe costs need KB/item recipes probe."
+    },
+    {
+      "id": 103,
+      "domain": "CONSTRUCTION",
+      "field": "Labor budget",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "colonists skills/work priorities",
+      "raw_path": "derived builder coverage",
+      "verified_live": "YES",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": "builder_candidates already derived."
+    },
+    {
+      "id": 104,
+      "domain": "SECURITY",
+      "field": "Defense geometry",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "map terrain + buildings",
+      "raw_path": "DefenseDossier topology",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": true,
+      "refresh_cadence": "STATIC_PER_MAP",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "DEFERRED",
+      "notes": "Combat FROZEN. No forced killbox. Topology-only until WAVE 2."
+    },
+    {
+      "id": 105,
+      "domain": "SECURITY",
+      "field": "Combat roster",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "colonists detailed + equipment probe",
+      "raw_path": "derived capable fighters",
+      "verified_live": "PARTIAL",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": true,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "NEEDLE",
+        "REFLEX",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": "combat_capable_colonists derived today from skills/health without reliable equipment."
+    },
+    {
+      "id": 106,
+      "domain": "SECURITY",
+      "field": "Safe zones",
+      "importance": "P1",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "map/zones + rooms",
+      "raw_path": "derived",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": false,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "COMMANDER",
+        "NEEDLE"
+      ],
+      "status": "DEFERRED",
+      "notes": ""
+    },
+    {
+      "id": 107,
+      "domain": "SECURITY",
+      "field": "Civilian retreat zones",
+      "importance": "P1",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "(derived)",
+      "raw_path": "derived",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": false,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "COMMANDER",
+        "NEEDLE"
+      ],
+      "status": "DEFERRED",
+      "notes": ""
+    },
+    {
+      "id": 108,
+      "domain": "SECURITY",
+      "field": "Fire safety",
+      "importance": "P1",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/ui/alerts; map things/buildings",
+      "raw_path": "FIRE alerts; fire emergency derived",
+      "verified_live": "YES",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "FAST_STATE",
+      "consumers": {
+        "Grand": false,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": true,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "COMMANDER",
+        "NEEDLE",
+        "REFLEX",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": "fire_emergency in derived facts. Full fire-spread map NOT_EXPOSED."
+    },
+    {
+      "id": 109,
+      "domain": "SECURITY",
+      "field": "Raid fallback positions",
+      "importance": "P1",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "map topology",
+      "raw_path": "derived candidates",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "STATIC_PER_MAP",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "DEFERRED",
+      "notes": "Combat FROZEN \u2014 dossier only."
+    },
+    {
+      "id": 110,
+      "domain": "SECURITY",
+      "field": "Critical asset protection",
+      "importance": "P1",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "buildings + power + research",
+      "raw_path": "derived asset list",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "DEFERRED",
+      "notes": ""
+    },
+    {
+      "id": 111,
+      "domain": "DLC",
+      "field": "Ideology progression",
+      "importance": "P1",
+      "source": "NOT_EXPOSED",
+      "rimapi_endpoint": "(no ideology GET)",
+      "raw_path": "null",
+      "verified_live": "NO",
+      "derived": false,
+      "kb": true,
+      "refresh_cadence": "STARTUP_ONCE",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "NOT_EXPOSED",
+      "notes": "DLC installed (mods/list) but no RIMAPI ideology read route in dump."
+    },
+    {
+      "id": 112,
+      "domain": "DLC",
+      "field": "Ideology roles",
+      "importance": "P1",
+      "source": "NOT_EXPOSED",
+      "rimapi_endpoint": "(no ideology GET)",
+      "raw_path": "null",
+      "verified_live": "NO",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STARTUP_ONCE",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "NOT_EXPOSED",
+      "notes": ""
+    },
+    {
+      "id": 113,
+      "domain": "DLC",
+      "field": "Ritual calendar",
+      "importance": "P1",
+      "source": "NOT_EXPOSED",
+      "rimapi_endpoint": "(no ritual GET)",
+      "raw_path": "null",
+      "verified_live": "NO",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "NOT_EXPOSED",
+      "notes": ""
+    },
+    {
+      "id": 114,
+      "domain": "DLC",
+      "field": "Royalty progression",
+      "importance": "P1",
+      "source": "NOT_EXPOSED",
+      "rimapi_endpoint": "(no royalty GET)",
+      "raw_path": "null",
+      "verified_live": "NO",
+      "derived": false,
+      "kb": true,
+      "refresh_cadence": "STARTUP_ONCE",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "NOT_EXPOSED",
+      "notes": "Honor/titles not in observed pawn payloads."
+    },
+    {
+      "id": 115,
+      "domain": "DLC",
+      "field": "Psycasts",
+      "importance": "P2",
+      "source": "NOT_EXPOSED",
+      "rimapi_endpoint": "(no psycast GET)",
+      "raw_path": "null",
+      "verified_live": "NO",
+      "derived": false,
+      "kb": true,
+      "refresh_cadence": "STARTUP_ONCE",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "NOT_EXPOSED",
+      "notes": ""
+    },
+    {
+      "id": 116,
+      "domain": "DLC",
+      "field": "Biotech progression",
+      "importance": "P1",
+      "source": "NOT_EXPOSED",
+      "rimapi_endpoint": "(no biotech GET)",
+      "raw_path": "null",
+      "verified_live": "NO",
+      "derived": false,
+      "kb": true,
+      "refresh_cadence": "STARTUP_ONCE",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "NOT_EXPOSED",
+      "notes": ""
+    },
+    {
+      "id": 117,
+      "domain": "DLC",
+      "field": "Mechanitor/mechs",
+      "importance": "P2",
+      "source": "NEEDS_LIVE_PROBE",
+      "rimapi_endpoint": "GET /api/v1/map/creatures/summary; GET /api/v1/map/pawns; GET /api/v1/map/buildings",
+      "raw_path": "mechs may appear as creatures/buildings \u2014 unconfirmed",
+      "verified_live": "NO",
+      "derived": true,
+      "kb": true,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "NEEDS_PROBE",
+      "notes": "No mechanitor API. Possible incidental observation only."
+    },
+    {
+      "id": 118,
+      "domain": "DLC",
+      "field": "Gene strategy",
+      "importance": "P2",
+      "source": "NOT_EXPOSED",
+      "rimapi_endpoint": "(no gene GET)",
+      "raw_path": "null",
+      "verified_live": "NO",
+      "derived": false,
+      "kb": true,
+      "refresh_cadence": "STARTUP_ONCE",
+      "consumers": {
+        "Grand": true,
+        "Commander": false,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND"
+      ],
+      "status": "NOT_EXPOSED",
+      "notes": "KB may hold general gene doctrine; no colony gene inventory."
+    },
+    {
+      "id": 119,
+      "domain": "DLC",
+      "field": "Pollution",
+      "importance": "P2",
+      "source": "NOT_EXPOSED",
+      "rimapi_endpoint": "(no pollution GET)",
+      "raw_path": "null",
+      "verified_live": "NO",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "NOT_EXPOSED",
+      "notes": ""
+    },
+    {
+      "id": 120,
+      "domain": "DLC",
+      "field": "Anomaly progression",
+      "importance": "P2",
+      "source": "NOT_EXPOSED",
+      "rimapi_endpoint": "(no anomaly GET)",
+      "raw_path": "null",
+      "verified_live": "NO",
+      "derived": false,
+      "kb": true,
+      "refresh_cadence": "STARTUP_ONCE",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "NOT_EXPOSED",
+      "notes": "insectoid_count is proxy only \u2014 not monolith/study progress."
+    },
+    {
+      "id": 121,
+      "domain": "DLC",
+      "field": "Containment",
+      "importance": "P2",
+      "source": "NOT_EXPOSED",
+      "rimapi_endpoint": "(no containment GET)",
+      "raw_path": "null",
+      "verified_live": "NO",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "NOT_EXPOSED",
+      "notes": ""
+    },
+    {
+      "id": 122,
+      "domain": "ECONOMY",
+      "field": "Colony wealth",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/game/state",
+      "raw_path": "game/state.colony_wealth",
+      "verified_live": "YES",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "AVAILABLE",
+      "notes": "Live capabilities_readonly game_state.colony_wealth. Also metric_extract from resources when present."
+    },
+    {
+      "id": 123,
+      "domain": "ECONOMY",
+      "field": "Wealth growth",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "game/state.colony_wealth history",
+      "raw_path": "delta / wealth_trend",
+      "verified_live": "YES",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "PARTIAL",
+      "notes": "Requires persistence of snapshots (WAVE 2 store). Trend UNKNOWN without history."
+    },
+    {
+      "id": 124,
+      "domain": "ECONOMY",
+      "field": "Wealth allocation",
+      "importance": "P1",
+      "source": "NEEDS_LIVE_PROBE",
+      "rimapi_endpoint": "GET /api/v1/resources/summary; GET /api/v1/game/state",
+      "raw_path": "category breakdown UNKNOWN if not exposed",
+      "verified_live": "NO",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "NEEDS_PROBE",
+      "notes": "G101: category breakdown UNKNOWN if not exposed \u2014 do not invent."
+    },
+    {
+      "id": 125,
+      "domain": "ECONOMY",
+      "field": "Resource reserves",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/resources/summary; GET /api/v1/resources/stored",
+      "raw_path": "resources.*; stored",
+      "verified_live": "YES",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "NEEDLE",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "AVAILABLE",
+      "notes": ""
+    },
+    {
+      "id": 126,
+      "domain": "ECONOMY",
+      "field": "Strategic reserves",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "resources + food_days + medicine",
+      "raw_path": "bands abundant..critical",
+      "verified_live": "YES",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": "Relative bands only; no universal invented thresholds (C113)."
+    },
+    {
+      "id": 127,
+      "domain": "ECONOMY",
+      "field": "Trade economy",
+      "importance": "P1",
+      "source": "NEEDS_LIVE_PROBE",
+      "rimapi_endpoint": "GET /api/v1/traders/defs; world settlements",
+      "raw_path": "UNKNOWN",
+      "verified_live": "NO",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "NEEDS_PROBE",
+      "notes": ""
+    },
+    {
+      "id": 128,
+      "domain": "ECONOMY",
+      "field": "Export candidates",
+      "importance": "P1",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "resources/things + KB value",
+      "raw_path": "derived surplus",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": true,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "DEFERRED",
+      "notes": "Never sell survival reserves for value alone."
+    },
+    {
+      "id": 129,
+      "domain": "ECONOMY",
+      "field": "Import priorities",
+      "importance": "P1",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "gaps from reserves/capability",
+      "raw_path": "derived",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "DEFERRED",
+      "notes": ""
+    },
+    {
+      "id": 130,
+      "domain": "TIME",
+      "field": "Season",
+      "importance": "P0",
+      "source": "OBSERVED_RIMAPI",
+      "rimapi_endpoint": "GET /api/v1/datetime",
+      "raw_path": "datetime season/quadrum fields",
+      "verified_live": "PARTIAL",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "FAST_STATE",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "NEEDLE",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": "datetime polled every fast cycle; exact season key names need confirmation from live sample \u2014 day/tick available via game state."
+    },
+    {
+      "id": 131,
+      "domain": "TIME",
+      "field": "Growing calendar",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "datetime + tile climate + RESEARCH_KB",
+      "raw_path": "derived growing days",
+      "verified_live": "PARTIAL",
+      "derived": true,
+      "kb": true,
+      "refresh_cadence": "STATIC_PER_MAP",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": "Grand EnvironmentDossier.growing_season uses observed climate; full calendar UNKNOWN without KB+season."
+    },
+    {
+      "id": 132,
+      "domain": "TIME",
+      "field": "Winter deadline",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "datetime + climate",
+      "raw_path": "UpcomingDeadline",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": true,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "DEFERRED",
+      "notes": "No storyteller prediction (H301)."
+    },
+    {
+      "id": 133,
+      "domain": "TIME",
+      "field": "Summer/heat deadline",
+      "importance": "P1",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "datetime + climate",
+      "raw_path": "UpcomingDeadline",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": true,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "DEFERRED",
+      "notes": ""
+    },
+    {
+      "id": 134,
+      "domain": "TIME",
+      "field": "Ritual deadlines",
+      "importance": "P1",
+      "source": "NOT_EXPOSED",
+      "rimapi_endpoint": "(no ritual GET)",
+      "raw_path": "null",
+      "verified_live": "NO",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "NOT_EXPOSED",
+      "notes": ""
+    },
+    {
+      "id": 135,
+      "domain": "TIME",
+      "field": "Quest expiries",
+      "importance": "P1",
+      "source": "NEEDS_LIVE_PROBE",
+      "rimapi_endpoint": "GET /api/v1/quests?map_id=",
+      "raw_path": "active_quests[*].expiry UNKNOWN",
+      "verified_live": "PARTIAL",
+      "derived": false,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "NEEDS_PROBE",
+      "notes": "Container keys observed; expiry field not verified."
+    },
+    {
+      "id": 136,
+      "domain": "TIME",
+      "field": "Research horizon",
+      "importance": "P1",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "GET /api/v1/research/tree; /progress",
+      "raw_path": "derived next projects",
+      "verified_live": "YES",
+      "derived": true,
+      "kb": true,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": ""
+    },
+    {
+      "id": 137,
+      "domain": "TIME",
+      "field": "Construction deadlines",
+      "importance": "P1",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "(portfolio + labor/materials)",
+      "raw_path": "derived",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "DEFERRED",
+      "notes": ""
+    },
+    {
+      "id": 138,
+      "domain": "TIME",
+      "field": "Caravan windows",
+      "importance": "P2",
+      "source": "NEEDS_LIVE_PROBE",
+      "rimapi_endpoint": "GET /api/v1/world/caravans; datetime",
+      "raw_path": "UNKNOWN",
+      "verified_live": "NO",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": false,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER"
+      ],
+      "status": "NEEDS_PROBE",
+      "notes": ""
+    },
+    {
+      "id": 139,
+      "domain": "STRATEGIC_SYNTHESIS",
+      "field": "Strengths",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "(intelligence synthesis)",
+      "raw_path": "StrategicSynthesis.Strength",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "GRAND_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "DEFERRED",
+      "notes": "WAVE 3. Evidence-backed only."
+    },
+    {
+      "id": 140,
+      "domain": "STRATEGIC_SYNTHESIS",
+      "field": "Weaknesses",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "(intelligence synthesis)",
+      "raw_path": "StrategicSynthesis.Weakness",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "GRAND_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "DEFERRED",
+      "notes": ""
+    },
+    {
+      "id": 141,
+      "domain": "STRATEGIC_SYNTHESIS",
+      "field": "Opportunities",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "(intelligence synthesis)",
+      "raw_path": "StrategicSynthesis.Opportunity",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "GRAND_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "DEFERRED",
+      "notes": ""
+    },
+    {
+      "id": 142,
+      "domain": "STRATEGIC_SYNTHESIS",
+      "field": "Threats",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "(intelligence synthesis + alerts/creatures)",
+      "raw_path": "StrategicSynthesis.Threat",
+      "verified_live": "PARTIAL",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": true,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "NEEDLE",
+        "REFLEX",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "PARTIAL",
+      "notes": "Acute threats partially available via alerts/hostiles/creatures today; SWOT model deferred."
+    },
+    {
+      "id": 143,
+      "domain": "STRATEGIC_SYNTHESIS",
+      "field": "Hard constraints",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "(intelligence synthesis)",
+      "raw_path": "HardConstraint",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "GRAND_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": true,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "NEEDLE",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "DEFERRED",
+      "notes": ""
+    },
+    {
+      "id": 144,
+      "domain": "STRATEGIC_SYNTHESIS",
+      "field": "Strategic dependencies",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "(intelligence synthesis)",
+      "raw_path": "StrategicDependency",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "GRAND_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "DEFERRED",
+      "notes": ""
+    },
+    {
+      "id": 145,
+      "domain": "STRATEGIC_SYNTHESIS",
+      "field": "Critical bottlenecks",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "(economy/production/capability)",
+      "raw_path": "Bottleneck",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "DEFERRED",
+      "notes": ""
+    },
+    {
+      "id": 146,
+      "domain": "STRATEGIC_SYNTHESIS",
+      "field": "Single-point failures",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "(capability matrix)",
+      "raw_path": "SinglePointFailure",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "DEFERRED",
+      "notes": "Duplicates human-capital SPF once matrix exists."
+    },
+    {
+      "id": 147,
+      "domain": "STRATEGIC_SYNTHESIS",
+      "field": "Recruitment profile",
+      "importance": "P1",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "(RecruitmentNeeds)",
+      "raw_path": "derived profile",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "GRAND_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "DEFERRED",
+      "notes": ""
+    },
+    {
+      "id": 148,
+      "domain": "STRATEGIC_SYNTHESIS",
+      "field": "Research opportunities",
+      "importance": "P1",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "research/tree + gaps + RESEARCH_KB",
+      "raw_path": "derived",
+      "verified_live": "PARTIAL",
+      "derived": true,
+      "kb": true,
+      "refresh_cadence": "STRATEGIC_POLL",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": "Tree observed; opportunity ranking deferred."
+    },
+    {
+      "id": 149,
+      "domain": "STRATEGIC_SYNTHESIS",
+      "field": "Construction priorities",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "(ConstructionPortfolio)",
+      "raw_path": "MUST/NEXT/LATER",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "DEFERRED",
+      "notes": ""
+    },
+    {
+      "id": 150,
+      "domain": "STRATEGIC_SYNTHESIS",
+      "field": "World opportunities",
+      "importance": "P1",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "quests/factions/sites when probed",
+      "raw_path": "derived",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "GRAND_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "DEFERRED",
+      "notes": "Blocked on faction/quest probes."
+    },
+    {
+      "id": 151,
+      "domain": "STRATEGIC_SYNTHESIS",
+      "field": "Strategic questions",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "(evidence gaps)",
+      "raw_path": "StrategicQuestion[]",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "GRAND_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "DEFERRED",
+      "notes": "Evidence-driven only \u2014 no free-form mystery claims."
+    },
+    {
+      "id": 152,
+      "domain": "STRATEGIC_SYNTHESIS",
+      "field": "Relevant KB cards",
+      "importance": "P0",
+      "source": "RESEARCH_KB",
+      "rimapi_endpoint": "lexical RAG SHADOW",
+      "raw_path": "card ids from synthesis queries",
+      "verified_live": "N/A",
+      "derived": false,
+      "kb": true,
+      "refresh_cadence": "GRAND_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "GRAND",
+        "COMMANDER",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": "KB corpus exists; semantic RAG OFF. Needle OFF for KB. Query builder exists in knowledge package."
+    },
+    {
+      "id": 153,
+      "domain": "STRATEGIC_SYNTHESIS",
+      "field": "Grand doctrine",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "(GrandStartupBrief from intel)",
+      "raw_path": "doctrine fields only",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": true,
+      "refresh_cadence": "GRAND_REFRESH",
+      "consumers": {
+        "Grand": true,
+        "Commander": false,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "GRAND",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "DEFERRED",
+      "notes": "Existing grand dossier is pre-intel snapshot. Replace with intelligence-grounded brief in WAVE 3. No ActionIntent."
+    },
+    {
+      "id": 154,
+      "domain": "STRATEGIC_SYNTHESIS",
+      "field": "Commander 48h plan",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "(CommanderBrief)",
+      "raw_path": "objectives ~48h",
+      "verified_live": "N/A",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "COMMANDER_REFRESH",
+      "consumers": {
+        "Grand": false,
+        "Commander": true,
+        "Needle": false,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": true
+      },
+      "consumer_tags": [
+        "COMMANDER",
+        "DASHBOARD",
+        "PERSIST_HISTORY"
+      ],
+      "status": "DEFERRED",
+      "notes": "WAVE 3. Existing commander path remains until grounded."
+    },
+    {
+      "id": 155,
+      "domain": "STRATEGIC_SYNTHESIS",
+      "field": "Needle tactical context",
+      "importance": "P0",
+      "source": "DERIVED_PYTHON",
+      "rimapi_endpoint": "(compact delta context)",
+      "raw_path": "Needle compact \u2014 not full dossiers",
+      "verified_live": "PARTIAL",
+      "derived": true,
+      "kb": false,
+      "refresh_cadence": "FAST_STATE",
+      "consumers": {
+        "Grand": false,
+        "Commander": false,
+        "Needle": true,
+        "Reflex": false,
+        "Dashboard": true,
+        "history": false
+      },
+      "consumer_tags": [
+        "NEEDLE",
+        "DASHBOARD"
+      ],
+      "status": "PARTIAL",
+      "notes": "needle_context exists today from ColonyState; intelligence-compact form deferred. No full dossiers to Needle."
+    }
+  ]
+}

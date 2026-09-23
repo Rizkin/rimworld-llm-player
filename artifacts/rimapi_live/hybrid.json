@@ -1,0 +1,132 @@
+{
+  "suite": "hybrid",
+  "ok": true,
+  "sse_required": false,
+  "sse_connected": false,
+  "ai_mode": "hybrid",
+  "planner_invoked": true,
+  "god_mode": false,
+  "loaded_save": "attached",
+  "routes": {
+    "no_plan": {
+      "ok": true,
+      "planner_route": "none",
+      "need_planning": false,
+      "final_proposals": 0,
+      "deterministic_results": [
+        "SUCCESS",
+        "SUCCESS",
+        "SUCCESS",
+        "ACCEPTED_PENDING",
+        "ACCEPTED_PENDING"
+      ]
+    },
+    "needle": {
+      "ok": true,
+      "planner_route": "needle",
+      "cloud_calls": 0,
+      "proposals": [
+        {
+          "tool": "choose_research_goal",
+          "args": {
+            "project": "RecurveBow"
+          },
+          "rationale": ""
+        }
+      ],
+      "validation_issues": [],
+      "legal_tools": true,
+      "intent_kinds": [
+        "set_research"
+      ],
+      "results": [
+        "SUCCESS"
+      ],
+      "executed": true,
+      "semantic_only": false
+    },
+    "reject": {
+      "ok": true,
+      "planner_route": "cloud",
+      "escalation_reason": "validation_failure",
+      "needle_reason": "needle_unavailable",
+      "final_proposals": 0,
+      "intents": 0,
+      "mutations_delta": 0
+    },
+    "escalate": {
+      "ok": true,
+      "planner_route": "cloud",
+      "needle_reason": "needle_unavailable",
+      "escalation_reason": "needle_unavailable",
+      "proposals": [
+        {
+          "tool": "prioritize_food_infrastructure",
+          "args": {},
+          "rationale": "Food at ~1.1 days is critically low for 3 colonists; farms, kitchens, and storage must be secured immediately to prevent starvation."
+        },
+        {
+          "tool": "set_food_buffer_target",
+          "args": {},
+          "rationale": "Raise the food-days buffer target so production is steered toward a safe reserve rather than living hand-to-mouth."
+        },
+        {
+          "tool": "set_labour_emphasis",
+          "args": {},
+          "rationale": "Shift labour toward growing/cooking to close the food gap before other work competes for time."
+        },
+        {
+          "tool": "set_risk_posture",
+          "args": {},
+          "rationale": "With starvation risk and a major mental break pending, adopt a conservative posture focused on stabilizing basic needs over risky ventures."
+        },
+        {
+          "tool": "delay_expansion",
+          "args": {},
+          "rationale": "No beds or rooms exist and food is nearly exhausted; expanding the base now would spread thin resources further."
+        }
+      ],
+      "validation_issues": [],
+      "legal_tools": true,
+      "intent_kinds": [
+        "set_work_priority",
+        "set_work_priority",
+        "set_work_priority"
+      ],
+      "results": [
+        "DEFERRED",
+        "DEFERRED",
+        "DEFERRED"
+      ],
+      "executed": false,
+      "semantic_only": false,
+      "executor_attempted": true,
+      "cloud_unavailable": false
+    },
+    "fallback": {
+      "ok": true,
+      "planner_route": "cloud",
+      "escalation_reason": "cloud_unavailable",
+      "final_proposals": 0,
+      "deterministic_results": [
+        "ALREADY_SATISFIED",
+        "ALREADY_SATISFIED",
+        "ALREADY_SATISFIED",
+        "ALREADY_SATISFIED",
+        "ALREADY_SATISFIED"
+      ],
+      "ticks_advanced": true,
+      "start_tick": 381401,
+      "end_tick": 381654,
+      "population": 3
+    }
+  },
+  "save_name": "rimplayer_gate7c_hybrid",
+  "population": 3,
+  "food_days": 1.0833333333333333,
+  "start_tick": 380382,
+  "end_tick": 381721,
+  "mutation_attempts": 15,
+  "elapsed_s": 26.994,
+  "run_id": "31fe0081-a805-4d4a-ab67-9d13f82cbecd"
+}

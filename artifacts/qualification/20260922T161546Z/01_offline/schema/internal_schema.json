@@ -1,0 +1,831 @@
+{
+  "$defs": {
+    "BaseLayoutDoctrine": {
+      "additionalProperties": false,
+      "properties": {
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "statement"
+      ],
+      "title": "BaseLayoutDoctrine",
+      "type": "object"
+    },
+    "ColonyStrategicIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        },
+        "stage": {
+          "minLength": 1,
+          "title": "Stage",
+          "type": "string"
+        },
+        "population": {
+          "minimum": 0,
+          "title": "Population",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "summary",
+        "stage",
+        "population"
+      ],
+      "title": "ColonyStrategicIdentity",
+      "type": "object"
+    },
+    "DefenseDoctrine": {
+      "additionalProperties": false,
+      "properties": {
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "statement"
+      ],
+      "title": "DefenseDoctrine",
+      "type": "object"
+    },
+    "DiplomacyDoctrine": {
+      "additionalProperties": false,
+      "properties": {
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "statement"
+      ],
+      "title": "DiplomacyDoctrine",
+      "type": "object"
+    },
+    "Doctrine": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "bullets": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Bullets",
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "bullets"
+      ],
+      "title": "Doctrine",
+      "type": "object"
+    },
+    "EconomyDoctrine": {
+      "additionalProperties": false,
+      "properties": {
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "food_reserve_days": {
+          "maximum": 120,
+          "minimum": 0,
+          "title": "Food Reserve Days",
+          "type": "number"
+        }
+      },
+      "required": [
+        "statement",
+        "food_reserve_days"
+      ],
+      "title": "EconomyDoctrine",
+      "type": "object"
+    },
+    "GrandAnalysisSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "conclusions": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Conclusions",
+          "type": "array"
+        },
+        "tradeoffs": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Tradeoffs",
+          "type": "array"
+        },
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "selected_doctrine": {
+          "minLength": 1,
+          "title": "Selected Doctrine",
+          "type": "string"
+        },
+        "rejected_alternatives": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Rejected Alternatives",
+          "type": "array"
+        },
+        "risks": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Risks",
+          "type": "array"
+        }
+      },
+      "required": [
+        "evidence",
+        "conclusions",
+        "tradeoffs",
+        "assumptions",
+        "selected_doctrine",
+        "rejected_alternatives",
+        "risks"
+      ],
+      "title": "GrandAnalysisSummary",
+      "type": "object"
+    },
+    "GrandConstraint": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/GrandConstraintCode"
+        },
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "statement"
+      ],
+      "title": "GrandConstraint",
+      "type": "object"
+    },
+    "GrandConstraintCode": {
+      "enum": [
+        "MAX_POPULATION_UNTIL_FOOD",
+        "NO_RECRUIT",
+        "NO_RISKY_COMBAT",
+        "NO_WEALTH_SPIKE",
+        "PRESERVE_SPECIALISTS"
+      ],
+      "title": "GrandConstraintCode",
+      "type": "string"
+    },
+    "GrandDoctrineStatus": {
+      "enum": [
+        "ACTIVE",
+        "AT_RISK",
+        "INVALIDATED",
+        "DEGRADED",
+        "SUPERSEDED",
+        "CLOSED"
+      ],
+      "title": "GrandDoctrineStatus",
+      "type": "string"
+    },
+    "GrandDoctrineVector": {
+      "additionalProperties": false,
+      "properties": {
+        "survival": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Survival",
+          "type": "integer"
+        },
+        "growth": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Growth",
+          "type": "integer"
+        },
+        "research": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Research",
+          "type": "integer"
+        },
+        "defense": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Defense",
+          "type": "integer"
+        },
+        "wealth": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Wealth",
+          "type": "integer"
+        },
+        "diplomacy": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Diplomacy",
+          "type": "integer"
+        },
+        "redundancy": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Redundancy",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "survival",
+        "growth",
+        "research",
+        "defense",
+        "wealth",
+        "diplomacy",
+        "redundancy"
+      ],
+      "title": "GrandDoctrineVector",
+      "type": "object"
+    },
+    "GrandInvalidationCondition": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        },
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "statement"
+      ],
+      "title": "GrandInvalidationCondition",
+      "type": "object"
+    },
+    "GrandObjective": {
+      "additionalProperties": false,
+      "properties": {
+        "objective_id": {
+          "title": "Objective Id",
+          "type": "string"
+        },
+        "category": {
+          "$ref": "#/$defs/ObjectiveCategory"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "metric_name": {
+          "minLength": 1,
+          "title": "Metric Name",
+          "type": "string"
+        },
+        "target_value": {
+          "title": "Target Value",
+          "type": "number"
+        },
+        "horizon_day": {
+          "minimum": 0,
+          "title": "Horizon Day",
+          "type": "number"
+        }
+      },
+      "required": [
+        "objective_id",
+        "category",
+        "title",
+        "description",
+        "metric_name",
+        "target_value",
+        "horizon_day"
+      ],
+      "title": "GrandObjective",
+      "type": "object"
+    },
+    "GrandStrategicRisk": {
+      "additionalProperties": false,
+      "properties": {
+        "risk_id": {
+          "title": "Risk Id",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "severity": {
+          "minLength": 1,
+          "title": "Severity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "risk_id",
+        "title",
+        "severity"
+      ],
+      "title": "GrandStrategicRisk",
+      "type": "object"
+    },
+    "InfrastructureDoctrine": {
+      "additionalProperties": false,
+      "properties": {
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "statement"
+      ],
+      "title": "InfrastructureDoctrine",
+      "type": "object"
+    },
+    "ObjectiveCategory": {
+      "enum": [
+        "SURVIVAL",
+        "INFRASTRUCTURE",
+        "ECONOMY",
+        "COMBAT_DEFENSE",
+        "TECHNOLOGY",
+        "SOCIAL_RECRUITMENT",
+        "DLC_SPECIAL"
+      ],
+      "title": "ObjectiveCategory",
+      "type": "string"
+    },
+    "PawnDevelopmentDoctrine": {
+      "additionalProperties": false,
+      "properties": {
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "protect_roles": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Protect Roles",
+          "type": "array"
+        }
+      },
+      "required": [
+        "statement"
+      ],
+      "title": "PawnDevelopmentDoctrine",
+      "type": "object"
+    },
+    "PopulationDoctrine": {
+      "additionalProperties": false,
+      "properties": {
+        "minimum": {
+          "maximum": 40,
+          "minimum": 1,
+          "title": "Minimum",
+          "type": "integer"
+        },
+        "preferred": {
+          "maximum": 40,
+          "minimum": 1,
+          "title": "Preferred",
+          "type": "integer"
+        },
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "minimum",
+        "preferred",
+        "statement"
+      ],
+      "title": "PopulationDoctrine",
+      "type": "object"
+    },
+    "RecruitmentDoctrine": {
+      "additionalProperties": false,
+      "properties": {
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "allowed": {
+          "title": "Allowed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "statement",
+        "allowed"
+      ],
+      "title": "RecruitmentDoctrine",
+      "type": "object"
+    },
+    "ResearchDoctrine": {
+      "additionalProperties": false,
+      "properties": {
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "priorities": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Priorities",
+          "type": "array"
+        }
+      },
+      "required": [
+        "statement"
+      ],
+      "title": "ResearchDoctrine",
+      "type": "object"
+    },
+    "ResourceDoctrine": {
+      "additionalProperties": false,
+      "properties": {
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "watch": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Watch",
+          "type": "array"
+        }
+      },
+      "required": [
+        "statement"
+      ],
+      "title": "ResourceDoctrine",
+      "type": "object"
+    },
+    "StrategicAssumption": {
+      "additionalProperties": false,
+      "properties": {
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "statement"
+      ],
+      "title": "StrategicAssumption",
+      "type": "object"
+    },
+    "TradeDoctrine": {
+      "additionalProperties": false,
+      "properties": {
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "statement"
+      ],
+      "title": "TradeDoctrine",
+      "type": "object"
+    },
+    "TwentyDayPhaseGuidance": {
+      "additionalProperties": false,
+      "properties": {
+        "phase_index": {
+          "maximum": 24,
+          "minimum": 1,
+          "title": "Phase Index",
+          "type": "integer"
+        },
+        "start_day_offset": {
+          "minimum": 0,
+          "title": "Start Day Offset",
+          "type": "integer"
+        },
+        "end_day_offset": {
+          "minimum": 1,
+          "title": "End Day Offset",
+          "type": "integer"
+        },
+        "focus": {
+          "minLength": 1,
+          "title": "Focus",
+          "type": "string"
+        }
+      },
+      "required": [
+        "phase_index",
+        "start_day_offset",
+        "end_day_offset",
+        "focus"
+      ],
+      "title": "TwentyDayPhaseGuidance",
+      "type": "object"
+    },
+    "WealthDoctrine": {
+      "additionalProperties": false,
+      "properties": {
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "tolerance": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Tolerance",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "statement",
+        "tolerance"
+      ],
+      "title": "WealthDoctrine",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "grand_strategy_id": {
+      "title": "Grand Strategy Id",
+      "type": "string"
+    },
+    "start_tick": {
+      "minimum": 0,
+      "title": "Start Tick",
+      "type": "integer"
+    },
+    "target_end_tick": {
+      "minimum": 1,
+      "title": "Target End Tick",
+      "type": "integer"
+    },
+    "personality": {
+      "minLength": 1,
+      "title": "Personality",
+      "type": "string"
+    },
+    "strategic_thesis": {
+      "minLength": 1,
+      "title": "Strategic Thesis",
+      "type": "string"
+    },
+    "colony_identity": {
+      "$ref": "#/$defs/ColonyStrategicIdentity"
+    },
+    "doctrine_vector": {
+      "$ref": "#/$defs/GrandDoctrineVector"
+    },
+    "primary_goals": {
+      "items": {
+        "$ref": "#/$defs/GrandObjective"
+      },
+      "title": "Primary Goals",
+      "type": "array"
+    },
+    "hard_constraints": {
+      "items": {
+        "$ref": "#/$defs/GrandConstraint"
+      },
+      "title": "Hard Constraints",
+      "type": "array"
+    },
+    "strategic_preferences": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Strategic Preferences",
+      "type": "array"
+    },
+    "population_doctrine": {
+      "$ref": "#/$defs/PopulationDoctrine"
+    },
+    "pawn_development_doctrine": {
+      "$ref": "#/$defs/PawnDevelopmentDoctrine"
+    },
+    "economy_doctrine": {
+      "$ref": "#/$defs/EconomyDoctrine"
+    },
+    "resource_doctrine": {
+      "$ref": "#/$defs/ResourceDoctrine"
+    },
+    "infrastructure_doctrine": {
+      "$ref": "#/$defs/InfrastructureDoctrine"
+    },
+    "base_layout_doctrine": {
+      "$ref": "#/$defs/BaseLayoutDoctrine"
+    },
+    "research_doctrine": {
+      "$ref": "#/$defs/ResearchDoctrine"
+    },
+    "defense_doctrine": {
+      "$ref": "#/$defs/DefenseDoctrine"
+    },
+    "recruitment_doctrine": {
+      "$ref": "#/$defs/RecruitmentDoctrine"
+    },
+    "diplomacy_doctrine": {
+      "$ref": "#/$defs/DiplomacyDoctrine"
+    },
+    "trade_doctrine": {
+      "$ref": "#/$defs/TradeDoctrine"
+    },
+    "ideology_doctrine": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Doctrine"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "royalty_doctrine": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Doctrine"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "biotech_doctrine": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Doctrine"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "anomaly_doctrine": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Doctrine"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "wealth_doctrine": {
+      "$ref": "#/$defs/WealthDoctrine"
+    },
+    "strategic_risks": {
+      "items": {
+        "$ref": "#/$defs/GrandStrategicRisk"
+      },
+      "title": "Strategic Risks",
+      "type": "array"
+    },
+    "assumptions": {
+      "items": {
+        "$ref": "#/$defs/StrategicAssumption"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "invalidation_conditions": {
+      "items": {
+        "$ref": "#/$defs/GrandInvalidationCondition"
+      },
+      "title": "Invalidation Conditions",
+      "type": "array"
+    },
+    "phase_guidance": {
+      "items": {
+        "$ref": "#/$defs/TwentyDayPhaseGuidance"
+      },
+      "minItems": 1,
+      "title": "Phase Guidance",
+      "type": "array"
+    },
+    "commander_brief": {
+      "minLength": 1,
+      "title": "Commander Brief",
+      "type": "string"
+    },
+    "analysis_summary": {
+      "$ref": "#/$defs/GrandAnalysisSummary"
+    },
+    "status": {
+      "$ref": "#/$defs/GrandDoctrineStatus",
+      "default": "ACTIVE"
+    },
+    "fallback": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fallback"
+    }
+  },
+  "required": [
+    "grand_strategy_id",
+    "start_tick",
+    "target_end_tick",
+    "personality",
+    "strategic_thesis",
+    "colony_identity",
+    "doctrine_vector",
+    "primary_goals",
+    "hard_constraints",
+    "strategic_preferences",
+    "population_doctrine",
+    "pawn_development_doctrine",
+    "economy_doctrine",
+    "resource_doctrine",
+    "infrastructure_doctrine",
+    "base_layout_doctrine",
+    "research_doctrine",
+    "defense_doctrine",
+    "recruitment_doctrine",
+    "diplomacy_doctrine",
+    "trade_doctrine",
+    "wealth_doctrine",
+    "strategic_risks",
+    "assumptions",
+    "invalidation_conditions",
+    "phase_guidance",
+    "commander_brief",
+    "analysis_summary"
+  ],
+  "title": "GrandStrategyPlan",
+  "type": "object"
+}

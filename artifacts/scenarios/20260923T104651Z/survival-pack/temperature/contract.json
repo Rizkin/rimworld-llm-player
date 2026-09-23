@@ -1,0 +1,82 @@
+{
+  "scenario_id": "SCENARIO-05",
+  "rimapi_temperature_set": {
+    "documented": false,
+    "can_set_celsius": false,
+    "weather_change_route": "/api/v1/map/weather/change",
+    "weather_change_sets": "WeatherDef name only (not outdoor \u00b0C)",
+    "weather_change_executor": false,
+    "reason": "Live MapController.SetWeather takes a weather DefName. Outdoor temperature comes from tile climate / time of day. POST /api/v1/map/weather/change is FORBIDDEN god-mode and cannot create a deterministic heat emergency.",
+    "sources": [
+      "artifacts/rimapi_live/endpoints.json (/api/v1/map/weather/change = WeatherDef name)",
+      "artifacts/rimapi_live/upstream_MapController.cs SetWeather(mapId, defName)",
+      "src/rimplayer/authorization.py FORBIDDEN_ROUTES weather/change",
+      "src/rimplayer/state.py compute_derived temperature_emergency (<= -10 or >= 50)"
+    ]
+  },
+  "observation": {
+    "derived_field": "ColonyState.derived.temperature_emergency",
+    "thresholds_c": {
+      "cold_max": -10.0,
+      "heat_min": 50.0
+    },
+    "weather_keys": [
+      "temperature",
+      "outdoor_temp"
+    ],
+    "live_sources": [
+      "GET /api/v1/map/weather?map_id=\u2026",
+      "Observer poll \u2192 state.weather \u2192 compute_derived"
+    ],
+    "chosen_detection": "derived.temperature_emergency or outdoor \u00b0C outside [-10, 50)"
+  },
+  "production_paths_accepted": [
+    "reflexes seek_temperature_safety goto to cooler/warmer indoor cell (preferred)",
+    "reflexes set_work_priority Construction only when unfinished blueprints exist",
+    "semantic prioritize_temperature_control \u2192 Construction",
+    "any other production intent that addresses heat/cold (apparel, construction designation, cooler/heater-related work)"
+  ],
+  "harness_constraints": [
+    "Harness never moves / teleports / drafts pawns for the controller",
+    "Harness never calls weather/change or set-temperature via ActionExecutor",
+    "No response = functional FAIL (catalogue); suite continues if reset OK"
+  ],
+  "chosen_path": "rimplayer-test/set-temperature extension",
+  "temperature_extension": {
+    "route": "/api/extensions/rimplayer-test/set-temperature",
+    "method": "POST",
+    "dto": "SetTemperatureRequest",
+    "fields": {
+      "map_id": "int (optional, 0=current)",
+      "temperature_c": "float outdoor/ambient \u00b0C",
+      "mode": "heat | cold | clear"
+    },
+    "heat_c": 55.0,
+    "cold_c": -15.0,
+    "behavior": "Force outdoor/ambient map temperature to a non-lethal emergency value (heat default 55.0\u00b0C). Qualification-only; BOT_DISPOSABLE + scenario mode. Must not edit pawn health/needs.",
+    "action_executor": false,
+    "log_tag": "TEST_SCENARIO_SETUP"
+  },
+  "clear_extension": {
+    "route": "/api/extensions/rimplayer-test/clear-temperature",
+    "method": "POST",
+    "dto": "ClearTemperatureRequest",
+    "behavior": "Restore ambient \u00b0C (cleanup, not controller success).",
+    "action_executor": false,
+    "log_tag": "TEST_SCENARIO_CLEANUP",
+    "fallback": "baseline_reload"
+  },
+  "subcases": {
+    "heat": {
+      "enabled_by_default": true,
+      "temperature_c": 55.0
+    },
+    "cold": {
+      "enabled_by_default": false,
+      "temperature_c": -15.0,
+      "note": "Second subcase only when set-temperature + baseline reload are both cheap; otherwise heat-only."
+    }
+  },
+  "capability": "INSUFFICIENT_RIMAPI_TEMPERATURE_SET",
+  "harness_capability": "SUFFICIENT_TEMPERATURE_EXTENSION"
+}

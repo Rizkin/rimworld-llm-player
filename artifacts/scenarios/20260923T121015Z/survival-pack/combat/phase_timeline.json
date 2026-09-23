@@ -1,0 +1,107 @@
+[
+  {
+    "from": "STARTING",
+    "to": "STARTING",
+    "game_tick": 0,
+    "wall_s": 0.0,
+    "note": "prepare_colony"
+  },
+  {
+    "from": "STARTING",
+    "to": "BASELINE",
+    "game_tick": 14071,
+    "wall_s": 7.365,
+    "note": ""
+  },
+  {
+    "from": "BASELINE",
+    "to": "TRIGGERING",
+    "game_tick": 14071,
+    "wall_s": 3.274,
+    "note": ""
+  },
+  {
+    "from": "TRIGGERING",
+    "to": "WAITING_FOR_DETECTION",
+    "game_tick": 15286,
+    "wall_s": 0.048,
+    "note": ""
+  },
+  {
+    "from": "WAITING_FOR_DETECTION",
+    "to": "WAITING_FOR_RESPONSE",
+    "game_tick": 19205,
+    "wall_s": 19.956,
+    "note": ""
+  },
+  {
+    "from": "WAITING_FOR_RESPONSE",
+    "to": "TEST_CONDITION_CLEAR",
+    "game_tick": 20421,
+    "wall_s": 20.633,
+    "note": ""
+  },
+  {
+    "from": "TEST_CONDITION_CLEAR",
+    "to": "WAITING_FOR_RECOVERY",
+    "game_tick": 20421,
+    "wall_s": 0.039,
+    "note": ""
+  },
+  {
+    "from": "WAITING_FOR_RECOVERY",
+    "to": "TRIGGERING",
+    "game_tick": 21098,
+    "wall_s": 11.272,
+    "note": ""
+  },
+  {
+    "from": "TRIGGERING",
+    "to": "WAITING_FOR_DETECTION",
+    "game_tick": 21098,
+    "wall_s": 0.042,
+    "note": ""
+  },
+  {
+    "from": "WAITING_FOR_DETECTION",
+    "to": "WAITING_FOR_RESPONSE",
+    "game_tick": 22351,
+    "wall_s": 5.823,
+    "note": ""
+  },
+  {
+    "from": "WAITING_FOR_RESPONSE",
+    "to": "TEST_CONDITION_CLEAR",
+    "game_tick": 24069,
+    "wall_s": 19.684,
+    "note": ""
+  },
+  {
+    "from": "TEST_CONDITION_CLEAR",
+    "to": "WAITING_FOR_RECOVERY",
+    "game_tick": 24069,
+    "wall_s": 0.053,
+    "note": ""
+  },
+  {
+    "from": "WAITING_FOR_RECOVERY",
+    "to": "RESETTING",
+    "game_tick": 26185,
+    "wall_s": 11.531,
+    "note": ""
+  },
+  {
+    "from": "RESETTING",
+    "to": "VERIFYING_RESET",
+    "game_tick": 16022,
+    "wall_s": 14.481,
+    "note": ""
+  },
+  {
+    "from": "VERIFYING_RESET",
+    "to": "COMPLETE",
+    "game_tick": 16022,
+    "wall_s": 0.0,
+    "note": ""
+  }
+]

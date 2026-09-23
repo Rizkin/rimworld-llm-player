@@ -1,0 +1,53 @@
+{
+  "save_name": "rimplayer_scenario_temperature_baseline",
+  "game_tick": 2886,
+  "colonist_ids": [
+    633,
+    636,
+    639
+  ],
+  "drafted_ids": [],
+  "alerts": [],
+  "population": 3,
+  "map_id": 0,
+  "temperature": {
+    "temperature_c": 15.8285065,
+    "temperature_emergency": false,
+    "mode": null,
+    "temp_alerts": [],
+    "temp_alert": false,
+    "construction_priorities": {
+      "633": null,
+      "636": 3,
+      "639": null
+    },
+    "unfinished_critical_construction": 0,
+    "game_tick": 572,
+    "safe_cell": null,
+    "candidate_count": 0,
+    "unresolvable_indoor_rooms": 0,
+    "temperature_safety_blocked": null
+  },
+  "construction_capable": [
+    {
+      "id": 633,
+      "priority": null,
+      "drafted": false
+    },
+    {
+      "id": 636,
+      "priority": 3,
+      "drafted": false
+    },
+    {
+      "id": 639,
+      "priority": null,
+      "drafted": false
+    }
+  ],
+  "combat_phase": "NO_THREAT",
+  "program_state": "Playing",
+  "heartbeat_healthy": true,
+  "ticks_advancing": true,
+  "baseline_ready_status": "BASELINE_READY"
+}

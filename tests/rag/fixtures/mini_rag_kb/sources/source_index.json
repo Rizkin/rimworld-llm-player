@@ -1,0 +1,62 @@
+{
+  "kb_version": "0.0.1-mini-fixture",
+  "target_rimworld_version": "1.5.4063",
+  "generated_at": "2026-09-23",
+  "source_count": 3,
+  "sources": [
+    {
+      "source_id": "SRC-FIX-0001",
+      "title": "Mini KB Core Reference",
+      "url": "https://example.invalid/rimworld/core",
+      "domain": "example.invalid",
+      "source_type": "wiki",
+      "author": null,
+      "publication_date": null,
+      "last_updated": null,
+      "accessed_at": "2026-09-23",
+      "rimworld_version": "1.5",
+      "dlc_relevance": ["Core"],
+      "topics": ["food"],
+      "quality_score": null,
+      "reliability_class": "A_REFERENCE",
+      "link_status": "ACTIVE",
+      "notes": "fixture"
+    },
+    {
+      "source_id": "SRC-FIX-0002",
+      "title": "Mini KB DLC Reference",
+      "url": "https://example.invalid/rimworld/dlc",
+      "domain": "example.invalid",
+      "source_type": "wiki",
+      "author": null,
+      "publication_date": null,
+      "last_updated": null,
+      "accessed_at": "2026-09-23",
+      "rimworld_version": "1.5",
+      "dlc_relevance": ["Royalty", "Biotech", "Anomaly"],
+      "topics": ["royalty", "biotech", "anomaly"],
+      "quality_score": null,
+      "reliability_class": "A_REFERENCE",
+      "link_status": "ACTIVE",
+      "notes": "fixture"
+    },
+    {
+      "source_id": "SRC-FIX-0003",
+      "title": "Mini KB Security Canary Source",
+      "url": "https://example.invalid/rimworld/security",
+      "domain": "example.invalid",
+      "source_type": "community",
+      "author": null,
+      "publication_date": null,
+      "last_updated": null,
+      "accessed_at": "2026-09-23",
+      "rimworld_version": "1.5",
+      "dlc_relevance": ["Core"],
+      "topics": ["security"],
+      "quality_score": null,
+      "reliability_class": "C_ANECDOTAL",
+      "link_status": "ACTIVE",
+      "notes": "malicious-summary card cites this resolvable source"
+    }
+  ]
+}

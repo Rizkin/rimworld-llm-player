@@ -1,0 +1,26 @@
+{
+  "attempted": true,
+  "created": true,
+  "ok": true,
+  "consumer_powered": true,
+  "source_building_id": 53262,
+  "consumer_building_id": 53263,
+  "http_status": 200,
+  "payload": {
+    "map_id": 0,
+    "source_building_id": 53262,
+    "source_def_name": "VanometricPowerCell",
+    "source_power_on": true,
+    "consumer_building_id": 53263,
+    "consumer_def_name": "StandingLamp",
+    "consumer_powered": true,
+    "consumer_power_on": true,
+    "source_x": 55,
+    "source_z": 80,
+    "consumer_x": 56,
+    "consumer_z": 80,
+    "extension": "rimplayer-test",
+    "capability": "create-power-fixture"
+  },
+  "pre_fixture_save": "rimplayer_survival_pack_baseline"
+}

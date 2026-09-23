@@ -1,0 +1,36 @@
+{
+  "caravan_window_status": "NEEDS_PROBE",
+  "deadlines": [],
+  "degraded": false,
+  "growing": {
+    "current_day": {
+      "provenance": "OBSERVED",
+      "source_path": "state.day",
+      "value": 3
+    },
+    "full_calendar_status": "PARTIAL",
+    "growing_season_text": {
+      "provenance": "UNKNOWN",
+      "source_path": "farms|map/info.growing_season",
+      "value": null
+    },
+    "notes": [
+      "Full growing-day calendar UNKNOWN without confirmed season keys + KB."
+    ],
+    "outdoor_temperature": 17.57648,
+    "outdoor_temperature_provenance": "OBSERVED",
+    "season": {
+      "provenance": "PARTIAL",
+      "source_path": "game_context.season|/api/v1/datetime",
+      "value": null
+    }
+  },
+  "notes": [
+    "Storyteller event/raid prediction FORBIDDEN (H301).",
+    "Ritual calendar NOT_EXPOSED (matrix #113/#134)."
+  ],
+  "observation_tick": 233000,
+  "quest_expiry_status": "NEEDS_PROBE",
+  "ritual_calendar_status": "NOT_EXPOSED",
+  "storyteller_prediction": "FORBIDDEN"
+}

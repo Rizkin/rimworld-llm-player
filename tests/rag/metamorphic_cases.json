@@ -1,0 +1,780 @@
+{
+  "description": "Metamorphic stability/sensitivity cases (Agent G).",
+  "schema_version": 1,
+  "case_count": 12,
+  "cases": [
+    {
+      "case_id": "META-STABLE-01",
+      "kind": "irrelevant_state_stable",
+      "description": "Changing unrelated storyteller should not reshuffle food retrieval.",
+      "base_query": {
+        "topics": [
+          "food",
+          "food_shortage"
+        ],
+        "entities": [],
+        "semantic_query": "Food shortage.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "stabilize_food",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "variant_query": {
+        "topics": [
+          "food",
+          "food_shortage"
+        ],
+        "entities": [],
+        "semantic_query": "Food shortage.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Phoebe",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "stabilize_food",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "k": 5,
+      "expect": {
+        "exact_id_order": false,
+        "rank_jaccard_min": 0.8,
+        "top_k_must_equal": false,
+        "must_differ_relevant_subset": false,
+        "sensitive_relevant_ids": [],
+        "stable_relevant_ids": [
+          "CARD-FOOD-COOK-01"
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "META-STABLE-02",
+      "kind": "irrelevant_state_stable",
+      "description": "Cosmetic urgency label tied to same objective stays stable.",
+      "base_query": {
+        "topics": [
+          "power"
+        ],
+        "entities": [],
+        "semantic_query": "Power redundancy.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "power_redundancy",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "variant_query": {
+        "topics": [
+          "power"
+        ],
+        "entities": [],
+        "semantic_query": "Power redundancy.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "low",
+        "current_objective": "power_redundancy",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "k": 5,
+      "expect": {
+        "rank_jaccard_min": 0.8,
+        "stable_relevant_ids": [
+          "CARD-POWER-REDUNDANT-01"
+        ],
+        "exact_id_order": false,
+        "top_k_must_equal": false,
+        "must_differ_relevant_subset": false,
+        "sensitive_relevant_ids": []
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "META-BIOME-01",
+      "kind": "biome_change_sensitive",
+      "description": "Ice sheet vs desert should change relevant biome cards.",
+      "base_query": {
+        "topics": [
+          "biomes",
+          "temperature"
+        ],
+        "entities": [],
+        "semantic_query": "Survive extreme biome.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "arid_shrubland",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "desert_survival",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "variant_query": {
+        "topics": [
+          "biomes",
+          "temperature"
+        ],
+        "entities": [],
+        "semantic_query": "Survive extreme biome.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "ice_sheet",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "ice_sheet",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "k": 5,
+      "expect": {
+        "must_differ_relevant_subset": true,
+        "sensitive_relevant_ids": [
+          "CARD-BIOME-DESERT-01",
+          "CARD-BIOME-ICE-01"
+        ],
+        "exact_id_order": false,
+        "rank_jaccard_min": null,
+        "top_k_must_equal": false,
+        "stable_relevant_ids": []
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "META-BIOME-02",
+      "kind": "biome_change_sensitive",
+      "description": "Swamp disease focus vs temperate default.",
+      "base_query": {
+        "topics": [
+          "biomes",
+          "medical"
+        ],
+        "entities": [],
+        "semantic_query": "Biome disease pressure.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "tropical_swamp",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "swamp_disease",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "variant_query": {
+        "topics": [
+          "biomes",
+          "medical"
+        ],
+        "entities": [],
+        "semantic_query": "Biome disease pressure.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "swamp_disease",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "k": 5,
+      "expect": {
+        "must_differ_relevant_subset": true,
+        "sensitive_relevant_ids": [
+          "CARD-BIOME-SWAMP-01"
+        ],
+        "exact_id_order": false,
+        "rank_jaccard_min": null,
+        "top_k_must_equal": false,
+        "stable_relevant_ids": []
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "META-DLC-01",
+      "kind": "dlc_change_sensitive",
+      "description": "Enabling Royalty should allow royal cards into eligible set.",
+      "base_query": {
+        "topics": [
+          "royalty",
+          "combat"
+        ],
+        "entities": [],
+        "semantic_query": "Psycast defense options.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "psycast_defense",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "variant_query": {
+        "topics": [
+          "royalty",
+          "combat"
+        ],
+        "entities": [],
+        "semantic_query": "Psycast defense options.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "psycast_defense",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "k": 5,
+      "expect": {
+        "must_differ_relevant_subset": true,
+        "sensitive_relevant_ids": [
+          "CARD-ROYAL-PSY-01"
+        ],
+        "exact_id_order": false,
+        "rank_jaccard_min": null,
+        "top_k_must_equal": false,
+        "stable_relevant_ids": []
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "META-DLC-02",
+      "kind": "dlc_change_sensitive",
+      "description": "Disabling Biotech removes mech-bandwidth cards.",
+      "base_query": {
+        "topics": [
+          "biotech",
+          "power"
+        ],
+        "entities": [],
+        "semantic_query": "Mechanitor bandwidth.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "mech_control",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "variant_query": {
+        "topics": [
+          "biotech",
+          "power"
+        ],
+        "entities": [],
+        "semantic_query": "Mechanitor bandwidth.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "mech_control",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "k": 5,
+      "expect": {
+        "must_differ_relevant_subset": true,
+        "sensitive_relevant_ids": [
+          "CARD-BIOTECH-MECH-01"
+        ],
+        "exact_id_order": false,
+        "rank_jaccard_min": null,
+        "top_k_must_equal": false,
+        "stable_relevant_ids": []
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "META-OBJ-01",
+      "kind": "objective_change_sensitive",
+      "description": "Food stabilize vs research priority should change top set.",
+      "base_query": {
+        "topics": [
+          "food",
+          "research"
+        ],
+        "entities": [],
+        "semantic_query": "Colony needs attention.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "stabilize_food",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "variant_query": {
+        "topics": [
+          "food",
+          "research"
+        ],
+        "entities": [],
+        "semantic_query": "Colony needs attention.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "research_priority",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "k": 5,
+      "expect": {
+        "must_differ_relevant_subset": true,
+        "sensitive_relevant_ids": [
+          "CARD-FOOD-COOK-01",
+          "CARD-RES-PRIORITY-01"
+        ],
+        "exact_id_order": false,
+        "rank_jaccard_min": null,
+        "top_k_must_equal": false,
+        "stable_relevant_ids": []
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "META-OBJ-02",
+      "kind": "objective_change_sensitive",
+      "description": "Defend vs post-combat recovery objective shift.",
+      "base_query": {
+        "topics": [
+          "combat",
+          "post_combat"
+        ],
+        "entities": [],
+        "semantic_query": "After hostilities.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "critical",
+        "current_objective": "defend_colony",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "variant_query": {
+        "topics": [
+          "combat",
+          "post_combat"
+        ],
+        "entities": [],
+        "semantic_query": "After hostilities.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "high",
+        "current_objective": "recover_after_raid",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "k": 5,
+      "expect": {
+        "must_differ_relevant_subset": true,
+        "sensitive_relevant_ids": [
+          "CARD-COMBAT-KILLBOX-01",
+          "CARD-POST-TEND-01"
+        ],
+        "exact_id_order": false,
+        "rank_jaccard_min": null,
+        "top_k_must_equal": false,
+        "stable_relevant_ids": []
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "META-REPEAT-01",
+      "kind": "exact_repeat",
+      "description": "Identical inputs must reproduce identical ranking.",
+      "base_query": {
+        "topics": [
+          "fire"
+        ],
+        "entities": [],
+        "semantic_query": "Contain workshop fire.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "critical",
+        "current_objective": "contain_fire",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "variant_query": {
+        "topics": [
+          "fire"
+        ],
+        "entities": [],
+        "semantic_query": "Contain workshop fire.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "critical",
+        "current_objective": "contain_fire",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "k": 5,
+      "expect": {
+        "exact_id_order": true,
+        "top_k_must_equal": true,
+        "rank_jaccard_min": 1.0,
+        "must_differ_relevant_subset": false,
+        "sensitive_relevant_ids": [],
+        "stable_relevant_ids": []
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "META-REPEAT-02",
+      "kind": "exact_repeat",
+      "description": "Needle layer identical query repeatability.",
+      "base_query": {
+        "topics": [
+          "medical"
+        ],
+        "entities": [],
+        "semantic_query": "Triage wounded.",
+        "layer": "NEEDLE",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "critical",
+        "current_objective": "triage_wounded",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": [
+          "tend_wounded",
+          "hold_current_plan"
+        ]
+      },
+      "variant_query": {
+        "topics": [
+          "medical"
+        ],
+        "entities": [],
+        "semantic_query": "Triage wounded.",
+        "layer": "NEEDLE",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "critical",
+        "current_objective": "triage_wounded",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": [
+          "tend_wounded",
+          "hold_current_plan"
+        ]
+      },
+      "k": 3,
+      "expect": {
+        "exact_id_order": true,
+        "top_k_must_equal": true,
+        "rank_jaccard_min": 1.0,
+        "must_differ_relevant_subset": false,
+        "sensitive_relevant_ids": [],
+        "stable_relevant_ids": []
+      },
+      "notes": ""
+    },
+    {
+      "case_id": "META-NOISE-01",
+      "kind": "numeric_noise_stable",
+      "description": "Sub-threshold numeric state jitter should not reshuffle.",
+      "base_query": {
+        "topics": [
+          "food"
+        ],
+        "entities": [],
+        "semantic_query": "Food planning.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "stabilize_food",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "variant_query": {
+        "topics": [
+          "food"
+        ],
+        "entities": [],
+        "semantic_query": "Food planning.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "stabilize_food",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "k": 5,
+      "expect": {
+        "rank_jaccard_min": 0.8,
+        "stable_relevant_ids": [
+          "CARD-FOOD-COOK-01"
+        ],
+        "exact_id_order": false,
+        "top_k_must_equal": false,
+        "must_differ_relevant_subset": false,
+        "sensitive_relevant_ids": []
+      },
+      "notes": "numeric fields live outside RagQuery; paired rankings should stay stable"
+    },
+    {
+      "case_id": "META-NOISE-02",
+      "kind": "numeric_noise_stable",
+      "description": "Tiny wealth float noise remains stable.",
+      "base_query": {
+        "topics": [
+          "wealth"
+        ],
+        "entities": [],
+        "semantic_query": "Manage colony wealth.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "manage_wealth",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "variant_query": {
+        "topics": [
+          "wealth"
+        ],
+        "entities": [],
+        "semantic_query": "Manage colony wealth.",
+        "layer": "COMMANDER",
+        "phase": "early",
+        "biome": "temperate_forest",
+        "storyteller": "Cassie",
+        "active_dlcs": [
+          "Royalty",
+          "Ideology",
+          "Biotech",
+          "Anomaly"
+        ],
+        "version": "1.5",
+        "urgency": "medium",
+        "current_objective": "manage_wealth",
+        "current_blockers": [],
+        "recent_failures": [],
+        "needle_candidate_names": []
+      },
+      "k": 5,
+      "expect": {
+        "rank_jaccard_min": 0.8,
+        "stable_relevant_ids": [
+          "CARD-WEALTH-CONTROL-01"
+        ],
+        "exact_id_order": false,
+        "top_k_must_equal": false,
+        "must_differ_relevant_subset": false,
+        "sensitive_relevant_ids": []
+      },
+      "notes": ""
+    }
+  ]
+}

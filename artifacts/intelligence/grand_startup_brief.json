@@ -1,0 +1,261 @@
+{
+  "baseline_fallback": false,
+  "char_budget": 12000,
+  "char_used": 3407,
+  "degraded": false,
+  "kb_reference_ids": [],
+  "notes": [
+    "Doctrine input only \u2014 no ActionIntent / cells / work priorities.",
+    "Evidence-backed synthesis only; UNKNOWN/NOT_EXPOSED domains stay degraded.",
+    "No ActionIntent / RIMAPI writes from intelligence."
+  ],
+  "observation_tick": 233000,
+  "provenance": "DERIVED",
+  "sections": [
+    {
+      "lines": [
+        "day=3 season=None",
+        "storyteller=Randy difficulty=None",
+        "rimworld=1.5.4063 tile=100781",
+        "dlc_packages=4 (install ids only)"
+      ],
+      "section_id": "GAME",
+      "title": "GAME"
+    },
+    {
+      "lines": [
+        "factions_status=PARTIAL",
+        "quests_status=PARTIAL",
+        "quest_posture=NO_ACTIVE_QUESTS_OR_UNOBSERVED",
+        "settlements_status=PARTIAL",
+        "data_gaps=3"
+      ],
+      "section_id": "WORLD",
+      "title": "WORLD"
+    },
+    {
+      "lines": [
+        "fingerprint=54b4146b632a648e79aea63d",
+        "candidates=1",
+        "candidate=base_000 reasons=['buildable_cells=62017', 'fertile_fraction=0.84', 'haul_chebyshev_approx=19']"
+      ],
+      "section_id": "MAP",
+      "title": "MAP"
+    },
+    {
+      "lines": [
+        "components=SCARCE",
+        "food=SCARCE",
+        "medicine=SCARCE",
+        "silver=ADEQUATE",
+        "steel=ADEQUATE",
+        "stone=ABUNDANT",
+        "wood=ADEQUATE",
+        "geothermal=NEEDS_PROBE"
+      ],
+      "section_id": "RESOURCES",
+      "title": "RESOURCES"
+    },
+    {
+      "lines": [
+        "pawns=3",
+        "spf=['ranged', 'melee']",
+        "missing=[]",
+        "doctor: ADEQUATE primary=Jarf",
+        "cook: ADEQUATE primary=Van",
+        "builder: ADEQUATE primary=Hiore",
+        "grower: WEAK_BACKUP primary=Hiore",
+        "researcher: ADEQUATE primary=Jarf",
+        "crafter: ADEQUATE primary=Van",
+        "miner: STRONG primary=Hiore",
+        "social_warden: WEAK_BACKUP primary=Van",
+        "animal_handler: ADEQUATE primary=Van",
+        "hunter: ADEQUATE primary=Van",
+        "ranged: SINGLE_POINT_FAILURE primary=Hiore",
+        "melee: SINGLE_POINT_FAILURE primary=Jarf"
+      ],
+      "section_id": "CAPABILITIES",
+      "title": "CAPABILITIES"
+    },
+    {
+      "lines": [
+        "Jarf: primary=doctor secondary=hauler",
+        "Van: primary=cook secondary=firefighter",
+        "Hiore: primary=grower secondary=builder"
+      ],
+      "section_id": "PAWN_DEVELOPMENT",
+      "title": "PAWN DEVELOPMENT"
+    },
+    {
+      "lines": [
+        "food_band=STABLE days=5.999999999999997",
+        "medicine_band=ABUNDANT",
+        "power_margin=0.0",
+        "bottlenecks=1",
+        "wealth=19309.7773 posture=BALANCED"
+      ],
+      "section_id": "ECONOMY",
+      "title": "ECONOMY"
+    },
+    {
+      "lines": [
+        "phase=STABILIZATION",
+        "must=0",
+        "next=0",
+        "later=3",
+        "deferred=6"
+      ],
+      "section_id": "CONSTRUCTION",
+      "title": "CONSTRUCTION"
+    },
+    {
+      "lines": [
+        "progression=BASIC",
+        "combat_capable=3",
+        "hostiles=1",
+        "CombatDirector owns runtime combat (FROZEN controller)."
+      ],
+      "section_id": "DEFENSE",
+      "title": "DEFENSE"
+    },
+    {
+      "lines": [
+        "Wasus: posture=NEUTRAL",
+        "The Breixo Covenant: posture=NEUTRAL",
+        "The Broken Empire: posture=NEUTRAL",
+        "People of Kisthuuman: posture=HOSTILE",
+        "Kuhawytt: posture=HOSTILE",
+        "Vzkachess: posture=HOSTILE",
+        "Poikpoink Pact: posture=HOSTILE",
+        "Garbage Trash: posture=HOSTILE"
+      ],
+      "section_id": "FACTIONS",
+      "title": "FACTIONS"
+    },
+    {
+      "lines": [
+        "posture=NO_ACTIVE_QUESTS_OR_UNOBSERVED"
+      ],
+      "section_id": "QUESTS",
+      "title": "QUESTS"
+    },
+    {
+      "lines": [
+        "ideology=NOT_EXPOSED posture=DEFER",
+        "royalty=NOT_EXPOSED posture=DEFER",
+        "biotech=NOT_EXPOSED posture=DEFER",
+        "anomaly=NOT_EXPOSED posture=DEFER",
+        "Never invent memes/titles/genes/rituals."
+      ],
+      "section_id": "DLC",
+      "title": "DLC"
+    },
+    {
+      "lines": [
+        "season=None",
+        "deadlines=0",
+        "storyteller_prediction=FORBIDDEN"
+      ],
+      "section_id": "CALENDAR",
+      "title": "CALENDAR"
+    },
+    {
+      "lines": [
+        "[HIGH] Hostiles observed on map",
+        "[CRITICAL] Fire emergency observed",
+        "[MEDIUM] Predator risk PRESENT",
+        "[HIGH] Dangerous hunt-class wildlife present",
+        "[HIGH] Hostile faction: People of Kisthuuman",
+        "[HIGH] Hostile faction: Kuhawytt",
+        "[HIGH] Hostile faction: Vzkachess",
+        "[HIGH] Hostile faction: Poikpoink Pact",
+        "[HIGH] Hostile faction: Garbage Trash",
+        "[HIGH] Hostile faction: Ancients"
+      ],
+      "section_id": "RISKS",
+      "title": "RISKS"
+    },
+    {
+      "lines": [
+        "Recruitment need: melee (P1)",
+        "Recruitment need: ranged (P1)",
+        "Recruitment need: grower (P2)",
+        "Recruitment need: social_warden (P2)",
+        "Expand using named base candidates",
+        "Grand quest posture: NO_ACTIVE_QUESTS_OR_UNOBSERVED"
+      ],
+      "section_id": "OPPORTUNITIES",
+      "title": "OPPORTUNITIES"
+    },
+    {
+      "lines": [
+        "ideology detail NOT_EXPOSED \u2014 defer progression",
+        "royalty detail NOT_EXPOSED \u2014 defer progression",
+        "biotech detail NOT_EXPOSED \u2014 defer progression",
+        "anomaly detail NOT_EXPOSED \u2014 defer progression",
+        "Single-point failure: ranged",
+        "Single-point failure: melee",
+        "Q: Is psycaster exposed for this colony?",
+        "Q: Is moral_guide exposed for this colony?",
+        "Q: Is leader exposed for this colony?",
+        "Q: Is ideology_specialist exposed for this colony?",
+        "Q: Is mechanitor exposed for this colony?"
+      ],
+      "section_id": "CONSTRAINTS",
+      "title": "CONSTRAINTS"
+    },
+    {
+      "lines": [
+        "lexical RAG SHADOW \u2014 no card ids injected yet"
+      ],
+      "section_id": "KB_REFERENCES",
+      "title": "KB REFERENCES"
+    }
+  ],
+  "synthesis_item_ids": [
+    "str.food_ok",
+    "str.roles_coverage",
+    "str.map_candidate",
+    "str.res.silver",
+    "str.res.steel",
+    "str.res.stone",
+    "str.res.wood",
+    "weak.spf.ranged",
+    "weak.spf.melee",
+    "weak.res.components",
+    "weak.res.food",
+    "weak.res.medicine",
+    "opp.recruit.melee",
+    "opp.recruit.ranged",
+    "opp.recruit.grower",
+    "opp.recruit.social_warden",
+    "opp.map_expand",
+    "opp.quest_posture",
+    "threat.hostiles_present",
+    "threat.fire",
+    "threat.predators",
+    "threat.dangerous_hunt",
+    "threat.faction.TribeRoughNeanderthal",
+    "threat.faction.PirateYttakin",
+    "threat.faction.TribeSavageImpid",
+    "threat.faction.OutlanderRoughPig",
+    "threat.faction.PirateWaster",
+    "threat.faction.AncientsHostile",
+    "threat.faction.Mechanoid",
+    "threat.faction.Insect",
+    "threat.faction.HoraxCult",
+    "threat.faction.Entities",
+    "hc.dlc.ideology_not_exposed",
+    "hc.dlc.royalty_not_exposed",
+    "hc.dlc.biotech_not_exposed",
+    "hc.dlc.anomaly_not_exposed",
+    "spf.ranged",
+    "spf.melee",
+    "dep.bn.food.buffer",
+    "bn.bn.food.buffer",
+    "bn.impossible.proj.storage.freezer",
+    "bn.impossible.proj.production.fabrication"
+  ],
+  "text": "## GAME\n- day=3 season=None\n- storyteller=Randy difficulty=None\n- rimworld=1.5.4063 tile=100781\n- dlc_packages=4 (install ids only)\n\n## WORLD\n- factions_status=PARTIAL\n- quests_status=PARTIAL\n- quest_posture=NO_ACTIVE_QUESTS_OR_UNOBSERVED\n- settlements_status=PARTIAL\n- data_gaps=3\n\n## MAP\n- fingerprint=54b4146b632a648e79aea63d\n- candidates=1\n- candidate=base_000 reasons=['buildable_cells=62017', 'fertile_fraction=0.84', 'haul_chebyshev_approx=19']\n\n## RESOURCES\n- components=SCARCE\n- food=SCARCE\n- medicine=SCARCE\n- silver=ADEQUATE\n- steel=ADEQUATE\n- stone=ABUNDANT\n- wood=ADEQUATE\n- geothermal=NEEDS_PROBE\n\n## CAPABILITIES\n- pawns=3\n- spf=['ranged', 'melee']\n- missing=[]\n- doctor: ADEQUATE primary=Jarf\n- cook: ADEQUATE primary=Van\n- builder: ADEQUATE primary=Hiore\n- grower: WEAK_BACKUP primary=Hiore\n- researcher: ADEQUATE primary=Jarf\n- crafter: ADEQUATE primary=Van\n- miner: STRONG primary=Hiore\n- social_warden: WEAK_BACKUP primary=Van\n- animal_handler: ADEQUATE primary=Van\n- hunter: ADEQUATE primary=Van\n- ranged: SINGLE_POINT_FAILURE primary=Hiore\n- melee: SINGLE_POINT_FAILURE primary=Jarf\n\n## PAWN DEVELOPMENT\n- Jarf: primary=doctor secondary=hauler\n- Van: primary=cook secondary=firefighter\n- Hiore: primary=grower secondary=builder\n\n## ECONOMY\n- food_band=STABLE days=5.999999999999997\n- medicine_band=ABUNDANT\n- power_margin=0.0\n- bottlenecks=1\n- wealth=19309.7773 posture=BALANCED\n\n## CONSTRUCTION\n- phase=STABILIZATION\n- must=0\n- next=0\n- later=3\n- deferred=6\n\n## DEFENSE\n- progression=BASIC\n- combat_capable=3\n- hostiles=1\n- CombatDirector owns runtime combat (FROZEN controller).\n\n## FACTIONS\n- Wasus: posture=NEUTRAL\n- The Breixo Covenant: posture=NEUTRAL\n- The Broken Empire: posture=NEUTRAL\n- People of Kisthuuman: posture=HOSTILE\n- Kuhawytt: posture=HOSTILE\n- Vzkachess: posture=HOSTILE\n- Poikpoink Pact: posture=HOSTILE\n- Garbage Trash: posture=HOSTILE\n\n## QUESTS\n- posture=NO_ACTIVE_QUESTS_OR_UNOBSERVED\n\n## DLC\n- ideology=NOT_EXPOSED posture=DEFER\n- royalty=NOT_EXPOSED posture=DEFER\n- biotech=NOT_EXPOSED posture=DEFER\n- anomaly=NOT_EXPOSED posture=DEFER\n- Never invent memes/titles/genes/rituals.\n\n## CALENDAR\n- season=None\n- deadlines=0\n- storyteller_prediction=FORBIDDEN\n\n## RISKS\n- [HIGH] Hostiles observed on map\n- [CRITICAL] Fire emergency observed\n- [MEDIUM] Predator risk PRESENT\n- [HIGH] Dangerous hunt-class wildlife present\n- [HIGH] Hostile faction: People of Kisthuuman\n- [HIGH] Hostile faction: Kuhawytt\n- [HIGH] Hostile faction: Vzkachess\n- [HIGH] Hostile faction: Poikpoink Pact\n- [HIGH] Hostile faction: Garbage Trash\n- [HIGH] Hostile faction: Ancients\n\n## OPPORTUNITIES\n- Recruitment need: melee (P1)\n- Recruitment need: ranged (P1)\n- Recruitment need: grower (P2)\n- Recruitment need: social_warden (P2)\n- Expand using named base candidates\n- Grand quest posture: NO_ACTIVE_QUESTS_OR_UNOBSERVED\n\n## CONSTRAINTS\n- ideology detail NOT_EXPOSED \u2014 defer progression\n- royalty detail NOT_EXPOSED \u2014 defer progression\n- biotech detail NOT_EXPOSED \u2014 defer progression\n- anomaly detail NOT_EXPOSED \u2014 defer progression\n- Single-point failure: ranged\n- Single-point failure: melee\n- Q: Is psycaster exposed for this colony?\n- Q: Is moral_guide exposed for this colony?\n- Q: Is leader exposed for this colony?\n- Q: Is ideology_specialist exposed for this colony?\n- Q: Is mechanitor exposed for this colony?\n\n## KB REFERENCES\n- lexical RAG SHADOW \u2014 no card ids injected yet",
+  "truncated_section_ids": []
+}

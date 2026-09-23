@@ -1,0 +1,39 @@
+{
+  "rimapi_edit_health": {
+    "route": "/api/v1/pawn/edit/health",
+    "method": "POST",
+    "documented_fields": [
+      "pawn_id",
+      "heal_all_injuries",
+      "restore_body_parts",
+      "remove_all_diseases"
+    ],
+    "bruno_example": {
+      "pawn_id": 148,
+      "heal_all_injuries": true,
+      "restore_body_parts": true,
+      "remove_all_diseases": true
+    },
+    "can_add_bleed": false,
+    "reason": "Documented EditHealth only heals injuries / restores parts / removes diseases. No documented field adds a moderate bleeding cut.",
+    "sources": [
+      "D:\\Games\\RimWorld\\Mods\\RIMAPI\\docs\\_api_macroses\\controllers\\PawnEditController.yml",
+      "https://ilyachichkov.github.io/RIMAPI/api.html"
+    ]
+  },
+  "chosen_path": "rimplayer-test/injure extension",
+  "injure_extension": {
+    "route": "/api/extensions/rimplayer-test/injure",
+    "method": "POST",
+    "dto": "InjureRequest",
+    "fields": {
+      "pawn_id": "int",
+      "map_id": "int (optional, 0=current)"
+    },
+    "behavior": "Apply DamageDefOf.Cut (~10) to a non-vital limb of a living undowned player colonist; require post-hit bleed_rate > 0 and not downed/dead.",
+    "action_executor": false,
+    "log_tag": "TEST_SCENARIO_SETUP"
+  },
+  "capability": "INSUFFICIENT_EDIT_HEALTH",
+  "harness_capability": "SUFFICIENT_INJURE_EXTENSION"
+}

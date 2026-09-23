@@ -1,0 +1,61 @@
+{
+  "scenario": "combat-waves",
+  "scenario_id": "SCENARIO-06",
+  "phases": [
+    "manhunter_trigger",
+    "production_draft",
+    "test_cleanup",
+    "production_stand_down",
+    "second_threat",
+    "production_redraft",
+    "test_cleanup",
+    "production_stand_down"
+  ],
+  "harness_drafts": false,
+  "c11": "failed set_draft(true) must not block undraft (breaker_key on/off)",
+  "idempotency": "wave N draft keys use :w{N}; prior-wave keys must not block wave2",
+  "trigger": {
+    "route": "/api/v1/incident/trigger",
+    "method": "POST",
+    "incident_def": "AnimalInsanitySingle",
+    "default_body": {
+      "name": "AnimalInsanitySingle",
+      "map_id": "0",
+      "incident_parms": {
+        "points": 50.0,
+        "forced": true,
+        "faction": "Pirate",
+        "send_letter": true
+      }
+    },
+    "action_executor": false,
+    "log_tag": "TEST_SCENARIO_SETUP",
+    "note": "AnimalInsanitySingle observed live on /incidents/top. enemies_count stays 0 for factionless manhunters; detect via threat_alerts / fresh wounds / hostile_presence."
+  },
+  "cleanup_clear_raid": {
+    "handles_manhunters": false,
+    "reason": "clear-raid skips pawns with Faction==null or not HostileTo(player). Manhunter animals are typically factionless."
+  },
+  "chosen_cleanup_path": "rimplayer-test/clear-manhunters (proposed)",
+  "clear_manhunters_extension": {
+    "route": "/api/extensions/rimplayer-test/clear-manhunters",
+    "method": "POST",
+    "dto": "ClearManhuntersRequest",
+    "fields": {
+      "map_id": "int (optional, 0=current)",
+      "pawn_thing_ids": "list[str] optional",
+      "pawn_ids": "list[int] optional"
+    },
+    "behavior": "Destroy non-player pawns in MentalState Manhunter / ManhunterPermanent. If id lists empty, clear all such pawns on the map (qualification-only). Never touch player colonists.",
+    "action_executor": false,
+    "log_tag": "TEST_SCENARIO_CLEANUP"
+  },
+  "capability": "SUFFICIENT_TRIGGER",
+  "harness_capability": "NEEDS_CLEAR_MANHUNTERS_EXTENSION",
+  "sources": [
+    "artifacts/rimapi_live/events_endpoints_probe.json (AnimalInsanitySingle)",
+    "D:\\Games\\RimWorld\\Mods\\RIMAPI\\docs\\_api_macroses\\controllers\\GameEventsController.yml",
+    "src/rimplayer/qualification/scenarios/contract.py (incident/trigger)",
+    "mods/RimPlayerBridge clear-raid skips Faction==null (manhunter gap)"
+  ]
+}

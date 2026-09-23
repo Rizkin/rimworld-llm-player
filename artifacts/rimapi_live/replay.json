@@ -1,0 +1,87 @@
+{
+  "suite": "replay",
+  "ok": true,
+  "sse_required": false,
+  "sse_connected": false,
+  "parser_errors": 0,
+  "unhandled_errors": 0,
+  "stockpile_posts": 0,
+  "named_zone_count": 1,
+  "zone_name": "gate3_replay",
+  "bills": "NOT_RUN",
+  "blueprint": "NOT_RUN",
+  "start_tick": 143675,
+  "start_pid": 23508,
+  "start_map_id": 0,
+  "start_population": 1,
+  "zones_before": [
+    {
+      "id": 0,
+      "cells_count": 9,
+      "label": "gate3_replay",
+      "base_label": "Stockpile zone",
+      "type": "Zone_Stockpile"
+    }
+  ],
+  "create": {
+    "ok": true,
+    "created": false,
+    "result": "ALREADY_SATISFIED",
+    "reason": "preexisting",
+    "body": {
+      "map_id": 0,
+      "point_a": {
+        "x": 110,
+        "y": 0,
+        "z": 145
+      },
+      "point_b": {
+        "x": 112,
+        "y": 0,
+        "z": 147
+      },
+      "name": "gate3_replay"
+    },
+    "zone": {
+      "id": 0,
+      "cells_count": 9,
+      "label": "gate3_replay",
+      "base_label": "Stockpile zone",
+      "type": "Zone_Stockpile"
+    }
+  },
+  "stockpile_posts_after_create": 0,
+  "same_key_result": "ALREADY_SATISFIED",
+  "stockpile_posts_after_same_key": 0,
+  "equivalent_key_result": "ALREADY_SATISFIED",
+  "stockpile_posts_after_equiv": 0,
+  "zones_after": [
+    {
+      "id": 0,
+      "cells_count": 9,
+      "label": "gate3_replay",
+      "base_label": "Stockpile zone",
+      "type": "Zone_Stockpile"
+    }
+  ],
+  "rollback": {
+    "pending_before": 1,
+    "pending_after": 0
+  },
+  "pid_bound": true,
+  "mutation_attempts": 2,
+  "route_counts": {
+    "/api/v1/game/state": 2,
+    "/api/v1/datetime": 2,
+    "/api/v1/colonists/positions": 2,
+    "/api/v1/colonists": 2,
+    "/api/v1/ui/alerts": 2,
+    "/api/v1/ui/windows": 2,
+    "/api/v1/map/weather": 2,
+    "/api/v1/map/creatures/summary": 2,
+    "/api/v1/map/zones": 3,
+    "/api/v1/map/buildings": 3
+  },
+  "run_id": "10f399b3-0d37-464a-a33d-caf4de429d4f",
+  "elapsed_s": 4.225
+}

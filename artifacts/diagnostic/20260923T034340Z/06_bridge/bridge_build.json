@@ -1,0 +1,19 @@
+{
+  "command": [
+    "dotnet",
+    "build",
+    "D:\\Rim_worldplayer\\mods\\RimPlayerBridge\\Source\\RimPlayerBridge.csproj",
+    "-c",
+    "Release"
+  ],
+  "cwd": "D:\\Rim_worldplayer\\mods\\RimPlayerBridge\\Source",
+  "exit_code": 0,
+  "log": "D:/Rim_worldplayer/artifacts/diagnostic/20260923T034340Z/06_bridge/bridge_build.log",
+  "ok": true,
+  "status": "OFFLINE_PASS",
+  "dll_paths": [
+    "D:\\Rim_worldplayer\\mods\\RimPlayerBridge\\Source\\obj\\Release\\RimPlayerBridge.dll",
+    "D:\\Rim_worldplayer\\mods\\RimPlayerBridge\\1.5\\Assemblies\\RimPlayerBridge.dll"
+  ],
+  "dll_present": true
+}

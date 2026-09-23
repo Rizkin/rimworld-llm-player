@@ -1,0 +1,15 @@
+{
+  "gate": "1",
+  "status": "BLOCKED_LIVE_TEMPORARILY",
+  "cycles_attempted": 1,
+  "verified_save": {
+    "name": "rimplayer_A",
+    "path": "D:\\Rim_worldplayer\\runtime\\rimworld_data\\Saves\\rimplayer_A.rws",
+    "api": "ACCEPTED_PENDING",
+    "body": {"file_name": "rimplayer_A"}
+  },
+  "quit_game": "PASS",
+  "restart_launch": "FAIL",
+  "reason": "D:\\Games\\RimWorld\\RimWorldWin64.exe has HKCU AppCompatFlags RUNASADMIN; Popen WinError 740; Start-Process waits on UAC in a NonInteractive shell",
+  "next": "Uncheck Run this program as an administrator on RimWorldWin64.exe, then python -m rimplayer smoke lifecycle --cycles 1"
+}

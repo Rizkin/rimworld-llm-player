@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "before": {
+    "fire_count": 0,
+    "fire_size_sum": 0.0,
+    "fire_cells": [],
+    "fire_alert": false,
+    "fire_alerts": [],
+    "fire_emergency": false,
+    "game_tick": 24177,
+    "job_exposure": "unknown"
+  },
+  "after": {
+    "fire_count": 0,
+    "fire_size_sum": 0.0,
+    "fire_cells": [],
+    "fire_alert": false,
+    "fire_alerts": [],
+    "fire_emergency": false,
+    "game_tick": 24856,
+    "job_exposure": "unknown"
+  },
+  "effect": {
+    "ok": true,
+    "reasons": [
+      "capable_pawn_moved_to_fire"
+    ],
+    "NOT_EXPOSED": [
+      "current_job"
+    ],
+    "job_labels_seen": []
+  },
+  "accepted_priority_alone_not_pass": true
+}
