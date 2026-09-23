@@ -321,6 +321,116 @@ def grand_quest_posture(evaluations: list[QuestEvaluation], *, active_count: int
     return "LOW_PRIORITY_MONITOR"
 
 
+def approximate_world_distance(
+    *,
+    origin_tile_id: str | None,
+    target_tile_id: str | None,
+    origin_coords: tuple[float, float] | None = None,
+    target_coords: tuple[float, float] | None = None,
+) -> dict[str, object]:
+    """APPROXIMATE_WORLD_DISTANCE — never invents path cost (B013).
+
+    When tile axial/cartesian coords are observed, returns chebyshev/manhattan
+    approximations. Without coords, status=NEEDS_PROBE.
+    """
+    if origin_coords is not None and target_coords is not None:
+        dx = abs(origin_coords[0] - target_coords[0])
+        dz = abs(origin_coords[1] - target_coords[1])
+        return {
+            "kind": "APPROXIMATE_WORLD_DISTANCE",
+            "origin_tile_id": origin_tile_id,
+            "target_tile_id": target_tile_id,
+            "manhattan": dx + dz,
+            "chebyshev": max(dx, dz),
+            "euclidean": (dx * dx + dz * dz) ** 0.5,
+            "path_cost_exposed": False,
+            "status": "APPROXIMATE",
+            "notes": ["tile-coordinate approximation only — not caravan path cost"],
+        }
+    return {
+        "kind": "APPROXIMATE_WORLD_DISTANCE",
+        "origin_tile_id": origin_tile_id,
+        "target_tile_id": target_tile_id,
+        "manhattan": None,
+        "chebyshev": None,
+        "euclidean": None,
+        "path_cost_exposed": False,
+        "status": "NEEDS_PROBE",
+        "notes": ["tile coordinates unavailable; /world/caravan/path unsupported"],
+    }
+
+
+def faction_summary_from_goodwill(
+    factions: list[FactionDossier],
+) -> dict[str, object]:
+    """Compact faction summary from /factions goodwill rows — no relations route."""
+    buckets: dict[str, list[str]] = {
+        FactionPosture.ALLIED.value: [],
+        FactionPosture.FRIENDLY.value: [],
+        FactionPosture.NEUTRAL.value: [],
+        FactionPosture.HOSTILE.value: [],
+        FactionPosture.UNKNOWN.value: [],
+        FactionPosture.NEEDS_PROBE.value: [],
+    }
+    goodwill_observed = 0
+    for faction in factions:
+        label = faction.name or faction.faction_id or "unknown"
+        posture = faction.posture
+        if faction.goodwill is not None:
+            goodwill_observed += 1
+            if posture in {FactionPosture.UNKNOWN, FactionPosture.NEEDS_PROBE}:
+                posture = faction_posture_from_observed(
+                    relation=faction.relation,
+                    goodwill=faction.goodwill,
+                )
+        buckets.setdefault(posture.value, []).append(str(label))
+    return {
+        "faction_count": len(factions),
+        "goodwill_observed_count": goodwill_observed,
+        "by_posture": {k: v for k, v in buckets.items() if v},
+        "relations_route": "unsupported",
+        "source": "/factions goodwill rows",
+        "notes": [
+            "No /faction/relations dependency — goodwill on faction rows only",
+        ],
+    }
+
+
+def derive_world_summaries(
+    *,
+    origin_tile_id: str | None,
+    settlements: list[SettlementRef],
+    factions: list[FactionDossier],
+    travel_costs: dict[str, float] | None = None,
+    tile_coords: dict[str, tuple[float, float]] | None = None,
+) -> dict[str, object]:
+    """Bundle nearby settlements + faction summary + approximate distances."""
+    nearby = derive_nearby_settlements(
+        origin_tile_id=origin_tile_id,
+        settlements=settlements,
+        factions=factions,
+        travel_costs=travel_costs,
+    )
+    distances: list[dict[str, object]] = []
+    origin_xy = tile_coords.get(origin_tile_id) if tile_coords and origin_tile_id else None
+    for settlement in nearby.nearby[:12]:
+        tid = settlement.tile_id
+        target_xy = tile_coords.get(tid) if tile_coords and tid else None
+        distances.append(
+            approximate_world_distance(
+                origin_tile_id=origin_tile_id,
+                target_tile_id=tid,
+                origin_coords=origin_xy,
+                target_coords=target_xy,
+            )
+        )
+    return {
+        "nearby": nearby.model_dump(mode="json"),
+        "faction_summary": faction_summary_from_goodwill(factions),
+        "approximate_distances": distances,
+    }
+
+
 def assess_caravan_readiness(
     *,
     caravans_payload: object = None,

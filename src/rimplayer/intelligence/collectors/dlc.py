@@ -1,8 +1,11 @@
-"""DLC surface collector (WAVE 1 / Agent I).
+"""DLC surface collector (WAVE 1 / Agent I — P50-02 quality pass).
 
-Read-only: consumes already-observed mods/list payloads and ColonyState
-derived insectoid_count. Never calls RIMAPI, never imports ActionExecutor,
-never invents ideology/royalty/gene/anomaly progression fields.
+Read-only: consumes already-observed mods/list payloads.
+Never calls RIMAPI, never imports ActionExecutor, never invents
+ideology/royalty/gene/anomaly progression fields.
+
+P50-02: insectoid_count is NOT used as an Anomaly engagement/progression proxy.
+Map insectoids belong to wildlife/combat warning channels.
 """
 
 from __future__ import annotations
@@ -20,7 +23,7 @@ from rimplayer.intelligence.models.dlc import (
     ProgressionPosture,
     RoyaltyDossier,
 )
-from rimplayer.state import ColonyState, insectoids_from_creatures
+from rimplayer.state import ColonyState
 
 # Official Ludeon DLC package IDs observed on live mods/list (artifacts/rimapi_live/mods.json).
 DLC_PACKAGE_IDS: dict[str, DlcId] = {
@@ -34,13 +37,13 @@ _NOT_EXPOSED_NOTE = (
     "RIMAPI has no ideology/royalty/biotech/anomaly GET surface in the verified "
     "endpoint dump; detail fields remain UNKNOWN (matrix NOT_EXPOSED)."
 )
-_INSECTOID_NOTE = (
-    "insectoid_count is a creatures/summary map proxy only — not monolith/study/"
-    "containment progression (matrix #120)."
-)
 _MECHANITOR_NOTE = (
     "Mechanitor/mechs have no dedicated GET; incidental creatures/buildings probe "
     "still required (matrix #117 NEEDS_PROBE)."
+)
+_ANOMALY_NO_PROXY_NOTE = (
+    "P50-02: insectoid_count is not an Anomaly proxy — monolith/containment/"
+    "research stay NOT_EXPOSED until a real Anomaly GET exists."
 )
 
 
@@ -55,7 +58,6 @@ def _as_mod_rows(mods: object | None) -> list[dict[str, Any]] | None:
             nested = mods.get(key)
             if isinstance(nested, list):
                 return [row for row in nested if isinstance(row, dict)]
-        # Single mod object is not a list — treat as unknown list shape.
         return None
     return None
 
@@ -219,10 +221,10 @@ def _biotech_dossier(*, installed: bool | None, tick: int | None) -> BiotechDoss
 def _anomaly_dossier(
     *,
     installed: bool | None,
-    insectoid_count: int | None,
     tick: int | None,
 ) -> AnomalyDossier:
-    notes = [_NOT_EXPOSED_NOTE, _INSECTOID_NOTE]
+    """Anomaly dossier without insectoid proxy (P50-02)."""
+    notes = [_NOT_EXPOSED_NOTE, _ANOMALY_NO_PROXY_NOTE]
     provenance = _detail_provenance(
         "monolith_progression",
         "entities",
@@ -231,14 +233,9 @@ def _anomaly_dossier(
         "rituals",
         "escape_risk",
     )
-    insectoid_availability = AvailabilityStatus.UNKNOWN
-    if insectoid_count is not None:
-        provenance.set("insectoid_count", FieldProvenance.OBSERVED)
-        insectoid_availability = AvailabilityStatus.PARTIAL
-        notes.append(f"Observed insectoid_count={insectoid_count} (proxy only).")
-    else:
-        provenance.set("insectoid_count", FieldProvenance.UNKNOWN)
-
+    # insectoid_count retained on model for backward compat but always null here —
+    # map insectoids are wildlife evidence, not Anomaly progression.
+    provenance.set("insectoid_count", FieldProvenance.NOT_EXPOSED)
     provenance.set("anomaly_hediff_def_names", FieldProvenance.NEEDS_PROBE)
 
     if installed is True:
@@ -254,11 +251,11 @@ def _anomaly_dossier(
         research=None,
         rituals=None,
         escape_risk=None,
-        insectoid_count=insectoid_count,
+        insectoid_count=None,
         anomaly_hediff_def_names=None,
         progression_posture=ProgressionPosture.DEFER,
         availability=AvailabilityStatus.NOT_EXPOSED,
-        insectoid_availability=insectoid_availability,
+        insectoid_availability=AvailabilityStatus.NOT_EXPOSED,
         hediff_probe_availability=AvailabilityStatus.NEEDS_PROBE,
         provenance=provenance,
         notes=notes,
@@ -273,17 +270,14 @@ def collect_dlc_surfaces(
     creatures_summary: object | None = None,
     observation_tick: int | None = None,
 ) -> DlcSurfaces:
-    """Build DLC dossiers from optional mods/list + insectoid evidence.
+    """Build DLC dossiers from optional mods/list.
 
-    Passing ``creatures_summary`` uses ``insectoids_from_creatures`` when
-    ``insectoid_count`` is omitted. Missing mods → install flags UNKNOWN.
+    ``insectoid_count`` / ``creatures_summary`` are accepted for API compatibility
+    but intentionally ignored for Anomaly semantics (P50-02).
     """
+    _ = insectoid_count, creatures_summary  # discarded — not Anomaly proxies
     installs, mods_present = _install_statuses(mods)
     by_dlc = _installed_map(installs)
-
-    count = insectoid_count
-    if count is None and creatures_summary is not None:
-        count = insectoids_from_creatures(creatures_summary)
 
     surfaces = DlcSurfaces(
         installs=installs,
@@ -298,7 +292,6 @@ def collect_dlc_surfaces(
         ),
         anomaly=_anomaly_dossier(
             installed=by_dlc.get(DlcId.ANOMALY),
-            insectoid_count=count,
             tick=observation_tick,
         ),
         auto_progress_disabled=True,
@@ -311,6 +304,7 @@ def collect_dlc_surfaces(
             "(SCR: Observer STARTUP_ONCE poll)."
         )
     surfaces.notes.append("I105: auto DLC progression disabled on intelligence surfaces.")
+    surfaces.notes.append(_ANOMALY_NO_PROXY_NOTE)
     return surfaces
 
 
@@ -319,23 +313,13 @@ def collect_dlc_from_state(
     *,
     mods: object | None = None,
 ) -> DlcSurfaces:
-    """Collect from ColonyState derived metrics + optional external mods payload.
+    """Collect from ColonyState + optional external mods payload.
 
     ColonyState does not currently carry mods/list (SHARED_CHANGE_REQUEST).
+    Insectoid derived metrics are not fed into Anomaly dossiers.
     """
     tick = state.observation.observed_game_tick or state.game_tick or None
-    insectoid: int | None = None
-    # derived.insectoid_count defaults to 0; treat as observed when strategic
-    # creatures poll has run (raw_strategic key present) or count > 0.
-    raw = state.raw_strategic or {}
-    creatures = raw.get("/api/v1/map/creatures/summary")
-    if creatures is not None:
-        insectoid = insectoids_from_creatures(creatures)
-    elif state.derived.insectoid_count > 0:
-        insectoid = int(state.derived.insectoid_count)
-
     return collect_dlc_surfaces(
         mods=mods,
-        insectoid_count=insectoid,
         observation_tick=tick if isinstance(tick, int) else None,
     )

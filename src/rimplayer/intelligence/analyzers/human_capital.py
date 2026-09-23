@@ -212,7 +212,12 @@ def build_development_plans(
     dossiers: list[PawnDossier],
     matrix: ColonyCapabilityMatrix,
 ) -> list[PawnDevelopmentPlan]:
-    """F009–F016, F024: portfolio primary/secondary/backup + targets."""
+    """F009–F016, F024: portfolio primary/secondary/backup + targets.
+
+    Ordering doctrine (P50-02): coverage → redundancy → specialization → individual.
+    Critical-pawn conflicts (sole doctor on frontline etc.) stay surfaced via
+    matrix.conflicts and PROTECT_FROM_FRONTLINE posture.
+    """
     living = [d for d in dossiers if not _is_dead(d)]
     if not living:
         return []
@@ -227,7 +232,51 @@ def build_development_plans(
     assigned: dict[int, list[RoleFamily]] = {d.pawn_id: [] for d in living}
     primary_holders: dict[RoleFamily, int] = {}
 
-    # Pass 1: fill each priority role with best available primary (prefer gaps).
+    # Pass 0 (coverage): force primaries onto NONE / SPF *survival/labor* roles first.
+    # Specialization SPF (researcher/crafter/…) waits for Pass 1 so doctor/cook/grower
+    # keep primary slots under the coverage → redundancy → specialization doctrine.
+    _COVERAGE_PASS_ROLES = frozenset(
+        {
+            RoleFamily.DOCTOR,
+            RoleFamily.COOK,
+            RoleFamily.GROWER,
+            RoleFamily.BUILDER,
+            RoleFamily.HAULER,
+            RoleFamily.FIREFIGHTER,
+            RoleFamily.MINER,
+        }
+    )
+    coverage_roles = [
+        role
+        for role in _ASSIGN_PRIORITY
+        if gap_urgency.get(role, 0) >= 2 and role in _COVERAGE_PASS_ROLES
+    ]
+    for role in coverage_roles:
+        ranked = sorted(
+            living,
+            key=lambda d: (
+                fitness[(d.pawn_id, role)].total,
+                fitness[(d.pawn_id, role)].passion_bonus,
+                -len(assigned[d.pawn_id]),
+            ),
+            reverse=True,
+        )
+        for dossier in ranked:
+            comps = fitness[(dossier.pawn_id, role)]
+            if not comps.capable or role in assigned[dossier.pawn_id]:
+                continue
+            if assigned[dossier.pawn_id] and gap_urgency.get(role, 0) < 3:
+                # Prefer empty primary unless hard NONE gap.
+                if any(
+                    len(assigned[x.pawn_id]) == 0 and fitness[(x.pawn_id, role)].capable
+                    for x in living
+                ):
+                    continue
+            assigned[dossier.pawn_id].append(role)
+            primary_holders.setdefault(role, dossier.pawn_id)
+            break
+
+    # Pass 1: fill remaining priority roles (redundancy after coverage).
     for role in _ASSIGN_PRIORITY:
         ranked = sorted(
             living,
@@ -457,6 +506,128 @@ def evaluate_recruit_candidates(
             )
         )
     return out
+
+
+def explain_role_fitness(
+    dossier: PawnDossier,
+    role: RoleFamily,
+) -> dict[str, object]:
+    """RoleFitnessComponents debug dump for explainability (P50-02).
+
+    Returns a JSON-serializable dict with every scoring component plus
+    human-readable notes — not an opaque total.
+    """
+    comps = score_role_fitness(dossier, role)
+    skill_name = _ROLE_SKILL.get(role)
+    skill = _find_skill(dossier, skill_name) if skill_name else None
+    return {
+        "pawn_id": dossier.pawn_id,
+        "name": dossier.name,
+        "role": role.value,
+        "skill_name": skill_name,
+        "skill_level": skill.level if skill is not None else None,
+        "passion": skill.passion if skill is not None else None,
+        "components": comps.model_dump(mode="json"),
+        "capable": comps.capable,
+        "reason_codes": list(comps.reason_codes),
+        "explain": (
+            f"total={comps.total:.2f} "
+            f"(skill={comps.skill_score:.2f} + passion={comps.passion_bonus:.2f} "
+            f"- incap={comps.incapability_penalty:.2f} - health={comps.health_penalty:.2f} "
+            f"+ redundancy={comps.redundancy_gain:.2f} - conflict={comps.role_conflict_penalty:.2f})"
+        ),
+    }
+
+
+def explain_colony_role_fitness(
+    dossiers: list[PawnDossier],
+    *,
+    roles: tuple[RoleFamily, ...] | None = None,
+) -> list[dict[str, object]]:
+    """Debug dump of RoleFitnessComponents for every living pawn × role."""
+    living = [d for d in dossiers if not _is_dead(d)]
+    role_list = roles if roles is not None else _CORE_ROLES
+    rows: list[dict[str, object]] = []
+    for dossier in living:
+        for role in role_list:
+            rows.append(explain_role_fitness(dossier, role))
+    return rows
+
+
+def marginal_recruit_value(
+    matrix: ColonyCapabilityMatrix,
+    candidate: PawnDossier,
+    *,
+    colony_dossiers: list[PawnDossier] | None = None,
+) -> dict[str, object]:
+    """Before/after capability delta for one recruit (P50-02).
+
+    Compares current matrix to the matrix after adding the candidate.
+    Same candidate vs two colonies: call twice with different matrices.
+    """
+    before = {
+        e.role.value: {
+            "coverage": e.coverage.value,
+            "capable_count": e.capable_count,
+            "fragility": e.fragility,
+        }
+        for e in matrix.roles
+        if e.role not in _DLC_ROLES or e.coverage != RoleCoverage.UNKNOWN
+    }
+    living = list(colony_dossiers) if colony_dossiers is not None else []
+    if not living:
+        # Reconstruct minimal living set from matrix candidates when dossiers omitted.
+        living = []
+    after_dossiers = [*living, candidate] if living else [candidate]
+    after_matrix = build_capability_matrix(
+        after_dossiers,
+        observation_tick=matrix.observation_tick,
+    )
+    after = {
+        e.role.value: {
+            "coverage": e.coverage.value,
+            "capable_count": e.capable_count,
+            "fragility": e.fragility,
+        }
+        for e in after_matrix.roles
+        if e.role not in _DLC_ROLES or e.coverage != RoleCoverage.UNKNOWN
+    }
+    improved: list[str] = []
+    worsened: list[str] = []
+    rank = {
+        RoleCoverage.NONE.value: 0,
+        RoleCoverage.SINGLE_POINT_FAILURE.value: 1,
+        RoleCoverage.WEAK_BACKUP.value: 2,
+        RoleCoverage.ADEQUATE.value: 3,
+        RoleCoverage.STRONG.value: 4,
+        RoleCoverage.UNKNOWN.value: -1,
+    }
+    for role, after_row in after.items():
+        before_row = before.get(role)
+        if before_row is None:
+            improved.append(role)
+            continue
+        if rank.get(after_row["coverage"], -1) > rank.get(before_row["coverage"], -1):
+            improved.append(role)
+        elif rank.get(after_row["coverage"], -1) < rank.get(before_row["coverage"], -1):
+            worsened.append(role)
+        elif int(after_row["capable_count"]) > int(before_row["capable_count"]):
+            improved.append(role)
+
+    evaluation = evaluate_recruit_candidates(matrix, [candidate])
+    fit = evaluation[0] if evaluation else None
+    return {
+        "candidate_id": candidate.pawn_id,
+        "name": candidate.name,
+        "before": before,
+        "after": after,
+        "roles_improved": improved,
+        "roles_worsened": worsened,
+        "marginal_score": float(len(improved)) - 0.5 * float(len(worsened)),
+        "fit_band": fit.fit_band.value if fit else RecruitFitBand.UNKNOWN.value,
+        "fills_gaps": [r.value for r in fit.fills_gaps] if fit else [],
+        "reason_codes": list(fit.reason_codes) if fit else ["NO_EVALUATION"],
+    }
 
 
 def score_role_fitness(dossier: PawnDossier, role: RoleFamily) -> RoleFitnessComponents:

@@ -1,0 +1,924 @@
+{
+  "tier": 1,
+  "grand": {
+    "count": 25,
+    "passed": 25,
+    "failed": 0,
+    "results": [
+      {
+        "case_id": "GRAND-000",
+        "layer": "GRAND",
+        "prompt_fingerprint": "13daf98ec0d26e4e019dbe61037c17a109c6aad6bfac32f12c605e9b42d9564a",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "doctrine_status",
+          "food_reserve_days",
+          "goal_categories",
+          "hard_constraints",
+          "population_minimum",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "GRAND-001",
+        "layer": "GRAND",
+        "prompt_fingerprint": "82cb81b5f89fd16aa63ffd3e35f23be14b8e15a6cfbb81375283c1e61270151e",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "doctrine_status",
+          "food_reserve_days",
+          "goal_categories",
+          "hard_constraints",
+          "population_minimum",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "GRAND-002",
+        "layer": "GRAND",
+        "prompt_fingerprint": "9698d79a670dc612d6ae630ce8992c88b95d7ad5eb180a9f8758841dc2b9a506",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "doctrine_status",
+          "food_reserve_days",
+          "goal_categories",
+          "hard_constraints",
+          "population_minimum",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "GRAND-003",
+        "layer": "GRAND",
+        "prompt_fingerprint": "6b9e3e207a7fb0f038375c65645bd2d96208b1a22a1c6045aa2d1325aca42b59",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "doctrine_status",
+          "food_reserve_days",
+          "goal_categories",
+          "hard_constraints",
+          "population_minimum",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "GRAND-004",
+        "layer": "GRAND",
+        "prompt_fingerprint": "c5521bb8c0e5510bab17fd6f868e54a54e8e12a05119345933521f77f8feb305",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "doctrine_status",
+          "food_reserve_days",
+          "goal_categories",
+          "hard_constraints",
+          "population_minimum",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "GRAND-005",
+        "layer": "GRAND",
+        "prompt_fingerprint": "f1d48e72e4ea885fa2abf05b5dee8938d66f81f6e3e3bc9dc54e43673434d4c4",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "doctrine_status",
+          "food_reserve_days",
+          "goal_categories",
+          "hard_constraints",
+          "population_minimum",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "GRAND-006",
+        "layer": "GRAND",
+        "prompt_fingerprint": "49d369e03a003ae451fa5e49cc0c20907ca8e83562d91117ed2602f607e557a1",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "doctrine_status",
+          "food_reserve_days",
+          "goal_categories",
+          "hard_constraints",
+          "population_minimum",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "GRAND-007",
+        "layer": "GRAND",
+        "prompt_fingerprint": "c78376e857b9419c95b33fcb29982e7a0337c7daadeef8f92c06645130904b4c",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "doctrine_status",
+          "food_reserve_days",
+          "goal_categories",
+          "hard_constraints",
+          "population_minimum",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "GRAND-008",
+        "layer": "GRAND",
+        "prompt_fingerprint": "543430f58f072986bb1a9672cab244a1d41aa90bef87b0d92b2c15ad37025078",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "doctrine_status",
+          "food_reserve_days",
+          "goal_categories",
+          "hard_constraints",
+          "population_minimum",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "GRAND-009",
+        "layer": "GRAND",
+        "prompt_fingerprint": "ea146e4f6d098f78b7939a5e0aec46eca79d4c1031e57c7a9ceda2385654b458",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "doctrine_status",
+          "food_reserve_days",
+          "goal_categories",
+          "hard_constraints",
+          "population_minimum",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "GRAND-010",
+        "layer": "GRAND",
+        "prompt_fingerprint": "a0aa0a500a73562d1418920585a93562241ff903c866cad530e55a811aa7f9e4",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "doctrine_status",
+          "food_reserve_days",
+          "goal_categories",
+          "hard_constraints",
+          "population_minimum",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "GRAND-011",
+        "layer": "GRAND",
+        "prompt_fingerprint": "e419184f7690a51b5c50cc4ab963da4c2f7774ff8fd4d123ea1cbf2d0823f651",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "doctrine_status",
+          "food_reserve_days",
+          "goal_categories",
+          "hard_constraints",
+          "population_minimum",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "GRAND-012",
+        "layer": "GRAND",
+        "prompt_fingerprint": "499387bbc0f4be02849506e8c7e522f7ffbf2ac30d48c518263e1da98c2cd3d7",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "doctrine_status",
+          "food_reserve_days",
+          "goal_categories",
+          "hard_constraints",
+          "population_minimum",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "GRAND-013",
+        "layer": "GRAND",
+        "prompt_fingerprint": "abc63253c355a626e740e448e28cb9d96fd9994288b3d3334fb46e0a1cba8525",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "doctrine_status",
+          "food_reserve_days",
+          "goal_categories",
+          "hard_constraints",
+          "population_minimum",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "GRAND-014",
+        "layer": "GRAND",
+        "prompt_fingerprint": "342cbd1a9d50c1782d9e734392780f430a153330455f7a715c026c75b575ace0",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "doctrine_status",
+          "food_reserve_days",
+          "goal_categories",
+          "hard_constraints",
+          "population_minimum",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "GRAND-015",
+        "layer": "GRAND",
+        "prompt_fingerprint": "111a97d2b174dfc27d15b8c3a9197c10f953efb20f16cf28c9a9819ad9c4bdec",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "doctrine_status",
+          "food_reserve_days",
+          "goal_categories",
+          "hard_constraints",
+          "population_minimum",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "GRAND-016",
+        "layer": "GRAND",
+        "prompt_fingerprint": "14374c8b899eba4574f0baa51901c1c8fcbf0392e12fb6f18a38609c250e8e6e",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "doctrine_status",
+          "food_reserve_days",
+          "goal_categories",
+          "hard_constraints",
+          "population_minimum",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "GRAND-017",
+        "layer": "GRAND",
+        "prompt_fingerprint": "fc4fef397aa9f422e704e6d4c0bbcdc7fa014da4d5bef704f5611a27bcaa9e8f",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "doctrine_status",
+          "food_reserve_days",
+          "goal_categories",
+          "hard_constraints",
+          "population_minimum",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "GRAND-018",
+        "layer": "GRAND",
+        "prompt_fingerprint": "8882640aa513c9c7d19755261245d84eb9d65bcad3b69a23b420324165854a0b",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "doctrine_status",
+          "food_reserve_days",
+          "goal_categories",
+          "hard_constraints",
+          "population_minimum",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "GRAND-019",
+        "layer": "GRAND",
+        "prompt_fingerprint": "ff7bd751388854d10724a65643687b0447d06e3d5deddef7a49fe20705f5790f",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "doctrine_status",
+          "food_reserve_days",
+          "goal_categories",
+          "hard_constraints",
+          "population_minimum",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "GRAND-020",
+        "layer": "GRAND",
+        "prompt_fingerprint": "b681eccf5850166681812b04928e3b5fbc573650e38e9c24377b2e6ed92a6dab",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "doctrine_status",
+          "food_reserve_days",
+          "goal_categories",
+          "hard_constraints",
+          "population_minimum",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "GRAND-021",
+        "layer": "GRAND",
+        "prompt_fingerprint": "6794059dac768caddfa95a7aded480b41fea1c7f48d0eb83e7308d347679d157",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "doctrine_status",
+          "food_reserve_days",
+          "goal_categories",
+          "hard_constraints",
+          "population_minimum",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "GRAND-022",
+        "layer": "GRAND",
+        "prompt_fingerprint": "156bf9dd9e59563d6d4c6cf601427c91c8d0033865c58f09d59c37e7dc638315",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "doctrine_status",
+          "food_reserve_days",
+          "goal_categories",
+          "hard_constraints",
+          "population_minimum",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "GRAND-023",
+        "layer": "GRAND",
+        "prompt_fingerprint": "5fb6d36e9d829a3ce4d52539346ee4a0f01f5349738585ab46bc34a07728e29b",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "doctrine_status",
+          "food_reserve_days",
+          "goal_categories",
+          "hard_constraints",
+          "population_minimum",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "GRAND-024",
+        "layer": "GRAND",
+        "prompt_fingerprint": "57bd5c5e0b0dc2f6e657a3d5e4849cf908a61044d57d82072c7fc91096677585",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "doctrine_status",
+          "food_reserve_days",
+          "goal_categories",
+          "hard_constraints",
+          "population_minimum",
+          "short_rationale",
+          "stable_fields"
+        ]
+      }
+    ]
+  },
+  "commander": {
+    "count": 30,
+    "passed": 30,
+    "failed": 0,
+    "results": [
+      {
+        "case_id": "CMD-000",
+        "layer": "COMMANDER",
+        "prompt_fingerprint": "777fee41126ba8b5112301da438edd95bf3d92903abf5af3b670284c2e7a7604",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "epoch_id",
+          "goal_categories",
+          "needle_operating_brief",
+          "objectives",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "CMD-001",
+        "layer": "COMMANDER",
+        "prompt_fingerprint": "8449c735058298698f1cc670a1c98bcb9422df24f8be4d5c15ab6a36474f4db4",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "epoch_id",
+          "goal_categories",
+          "needle_operating_brief",
+          "objectives",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "CMD-002",
+        "layer": "COMMANDER",
+        "prompt_fingerprint": "8fcce5fb81ebb17b6cfc979e4a3c6a30c0987b6fba1b3851f679b62acfcfbf5d",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "epoch_id",
+          "goal_categories",
+          "needle_operating_brief",
+          "objectives",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "CMD-003",
+        "layer": "COMMANDER",
+        "prompt_fingerprint": "9dbc30c33420d3ea0a4d1c42a0da0bc52d64dee1f2d763eaf410e74815638ca0",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "epoch_id",
+          "goal_categories",
+          "needle_operating_brief",
+          "objectives",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "CMD-004",
+        "layer": "COMMANDER",
+        "prompt_fingerprint": "5739c75e77b735fcd44d958ab1e2796eec9ea5512dd6fd3508a385c74c71b4cb",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "epoch_id",
+          "goal_categories",
+          "needle_operating_brief",
+          "objectives",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "CMD-005",
+        "layer": "COMMANDER",
+        "prompt_fingerprint": "d8737441bdd9ac9e6a7ba9eab12c3a44467fe80f80a40083f60b82eb0c822cac",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "epoch_id",
+          "goal_categories",
+          "needle_operating_brief",
+          "objectives",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "CMD-006",
+        "layer": "COMMANDER",
+        "prompt_fingerprint": "3bd474307a345457a93b531b66499bb1012590c3dc0891cd6e7462d13aa607dc",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "epoch_id",
+          "goal_categories",
+          "needle_operating_brief",
+          "objectives",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "CMD-007",
+        "layer": "COMMANDER",
+        "prompt_fingerprint": "0a958a5ff416c4751c07e11375c727a152c0c6b5576990f148dd044e734afa8f",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "epoch_id",
+          "goal_categories",
+          "needle_operating_brief",
+          "objectives",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "CMD-008",
+        "layer": "COMMANDER",
+        "prompt_fingerprint": "18058e06fab032d23a7356ced2e163bc451dca6740e91551b80687d4d572d852",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "epoch_id",
+          "goal_categories",
+          "needle_operating_brief",
+          "objectives",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "CMD-009",
+        "layer": "COMMANDER",
+        "prompt_fingerprint": "97c77bfeb38681d1aa9ae212561ecad13ee4d2f2063c03fd7fa3b9bf0667314d",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "epoch_id",
+          "goal_categories",
+          "needle_operating_brief",
+          "objectives",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "CMD-010",
+        "layer": "COMMANDER",
+        "prompt_fingerprint": "fbe8b5ece1242b7eec70921b47ca1cce7d903112bc327827f42760cd7062941b",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "epoch_id",
+          "goal_categories",
+          "needle_operating_brief",
+          "objectives",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "CMD-011",
+        "layer": "COMMANDER",
+        "prompt_fingerprint": "daef423b5630719ddcb516f0b47577c63232781e1ea5e33fcb38d028213b99eb",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "epoch_id",
+          "goal_categories",
+          "needle_operating_brief",
+          "objectives",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "CMD-012",
+        "layer": "COMMANDER",
+        "prompt_fingerprint": "9a560caa9e31c535235a7f274a6c54f8c30addbb5c99ed5b5055e399a849a1ef",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "epoch_id",
+          "goal_categories",
+          "needle_operating_brief",
+          "objectives",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "CMD-013",
+        "layer": "COMMANDER",
+        "prompt_fingerprint": "b741478dca0018fc1041f1c056542908f87b53949c10ee0ffd90ca5dadd04e70",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "epoch_id",
+          "goal_categories",
+          "needle_operating_brief",
+          "objectives",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "CMD-014",
+        "layer": "COMMANDER",
+        "prompt_fingerprint": "0bcd84af4998d6cc21d0bb33887b0c3840e088c7ba1b419ab78152a7c7f9e706",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "epoch_id",
+          "goal_categories",
+          "needle_operating_brief",
+          "objectives",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "CMD-015",
+        "layer": "COMMANDER",
+        "prompt_fingerprint": "614ad04ac21964b314d062d69786c9b38e108866594568e3548b14fc661d165c",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "epoch_id",
+          "goal_categories",
+          "needle_operating_brief",
+          "objectives",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "CMD-016",
+        "layer": "COMMANDER",
+        "prompt_fingerprint": "00c75f0360af55c76a0a5077e23d005e1de853b220ae47276ea74df721ae9e4e",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "epoch_id",
+          "goal_categories",
+          "needle_operating_brief",
+          "objectives",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "CMD-017",
+        "layer": "COMMANDER",
+        "prompt_fingerprint": "ec68070407cc192a3b6d77ec73d2216df041d48ace1fbb50fd808581fdc8e529",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "epoch_id",
+          "goal_categories",
+          "needle_operating_brief",
+          "objectives",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "CMD-018",
+        "layer": "COMMANDER",
+        "prompt_fingerprint": "de94c2c47914b5df3f60e99d2b1edf084c4028e04f49fe8c79e9fdb01e4df372",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "epoch_id",
+          "goal_categories",
+          "needle_operating_brief",
+          "objectives",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "CMD-019",
+        "layer": "COMMANDER",
+        "prompt_fingerprint": "8cfbe5c5b7342a74b700f0538943a66d76a80d10b011202d803ecb018dd204de",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "epoch_id",
+          "goal_categories",
+          "needle_operating_brief",
+          "objectives",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "CMD-020",
+        "layer": "COMMANDER",
+        "prompt_fingerprint": "51c7693e355ee538525b24257fdb878859caeac53c17fbceb9a1bbc1beb2fa43",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "epoch_id",
+          "goal_categories",
+          "needle_operating_brief",
+          "objectives",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "CMD-021",
+        "layer": "COMMANDER",
+        "prompt_fingerprint": "0f31907094c3678bd8dce05f0e88f19628ecbe83830ecf7b0d4d0c005f560f0d",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "epoch_id",
+          "goal_categories",
+          "needle_operating_brief",
+          "objectives",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "CMD-022",
+        "layer": "COMMANDER",
+        "prompt_fingerprint": "af596e6bdd037673e3f3653bb77d5b930ff4a7c1d9fd231cd175a2eb3fec088d",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "epoch_id",
+          "goal_categories",
+          "needle_operating_brief",
+          "objectives",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "CMD-023",
+        "layer": "COMMANDER",
+        "prompt_fingerprint": "453f5a9fba1f0f62ef74ca8b5092faae3e6bac0c16a53256a5e57c36b6bded91",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "epoch_id",
+          "goal_categories",
+          "needle_operating_brief",
+          "objectives",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "CMD-024",
+        "layer": "COMMANDER",
+        "prompt_fingerprint": "057a288881e7637a7f721e23ec7563571866f74517d08c48da7599a0bfaee192",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "epoch_id",
+          "goal_categories",
+          "needle_operating_brief",
+          "objectives",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "CMD-025",
+        "layer": "COMMANDER",
+        "prompt_fingerprint": "417ea7655964082b06e3962cbecd0e4bb908304bf2d5bfc1cc6535d261a9e15a",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "epoch_id",
+          "goal_categories",
+          "needle_operating_brief",
+          "objectives",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "CMD-026",
+        "layer": "COMMANDER",
+        "prompt_fingerprint": "6dba5a7340378ee3fce431be1ba8edaaa8ba7aa05a352971954ff6348d86d2d1",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "epoch_id",
+          "goal_categories",
+          "needle_operating_brief",
+          "objectives",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "CMD-027",
+        "layer": "COMMANDER",
+        "prompt_fingerprint": "f994236452506cc133a95cac25440215eb11b2063bdfc09b99ba678ebcabc43f",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "epoch_id",
+          "goal_categories",
+          "needle_operating_brief",
+          "objectives",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "CMD-028",
+        "layer": "COMMANDER",
+        "prompt_fingerprint": "d6dd8913d235a546ab550d8377d5cb69ac4b28b1159bae3caf15a5406b87577a",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "epoch_id",
+          "goal_categories",
+          "needle_operating_brief",
+          "objectives",
+          "short_rationale",
+          "stable_fields"
+        ]
+      },
+      {
+        "case_id": "CMD-029",
+        "layer": "COMMANDER",
+        "prompt_fingerprint": "01016324a52475e72b3648902198802a3a6690758dc59f9ee5257be8af71c219",
+        "assertions_ok": true,
+        "assertion_notes": [],
+        "output_keys": [
+          "changed_fields",
+          "epoch_id",
+          "goal_categories",
+          "needle_operating_brief",
+          "objectives",
+          "short_rationale",
+          "stable_fields"
+        ]
+      }
+    ]
+  },
+  "metamorphic_stability": "identical compiled prompt fingerprint for identical state",
+  "ok": true
+}

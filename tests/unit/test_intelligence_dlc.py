@@ -1,8 +1,8 @@
-"""Focused tests for WAVE 1 Agent I DLC surfaces.
+"""Focused tests for WAVE 1 Agent I DLC surfaces (P50-02 updated).
 
 Assert NOT_EXPOSED fields stay null, installs observe mods/list only,
-insectoid_count is proxy-only, progression posture defaults to DEFER,
-and auto_progress stays disabled (I105).
+insectoid_count is NOT an Anomaly engagement proxy, progression posture
+defaults to DEFER, and auto_progress stays disabled (I105).
 """
 
 from __future__ import annotations
@@ -10,6 +10,7 @@ from __future__ import annotations
 import ast
 from pathlib import Path
 
+from rimplayer.intelligence.analyzers.dlc import analyze_dlc_semantics
 from rimplayer.intelligence.collectors.dlc import (
     collect_dlc_from_state,
     collect_dlc_surfaces,
@@ -85,38 +86,42 @@ def test_partial_mods_list_absent_dlc_false() -> None:
     assert surfaces.ideology.dlc_installed is False
 
 
-def test_insectoid_count_is_proxy_not_monolith_progress() -> None:
+def test_insectoid_count_not_anomaly_proxy() -> None:
+    """P50-02: insectoids are ignored for Anomaly engagement/progression."""
     surfaces = collect_dlc_surfaces(
         mods=LIVE_MODS_FIXTURE,
         insectoid_count=3,
     )
-    assert surfaces.anomaly.insectoid_count == 3
-    assert surfaces.anomaly.provenance.get("insectoid_count") is FieldProvenance.OBSERVED
-    assert surfaces.anomaly.insectoid_availability is AvailabilityStatus.PARTIAL
+    assert surfaces.anomaly.insectoid_count is None
+    assert surfaces.anomaly.provenance.get("insectoid_count") is FieldProvenance.NOT_EXPOSED
+    assert surfaces.anomaly.insectoid_availability is AvailabilityStatus.NOT_EXPOSED
     assert surfaces.anomaly.monolith_progression is None
     assert surfaces.anomaly.containment is None
     assert surfaces.anomaly.availability is AvailabilityStatus.NOT_EXPOSED
-    assert any("proxy" in note.lower() for note in surfaces.anomaly.notes)
+    assert any("not an Anomaly proxy" in note for note in surfaces.anomaly.notes)
+    sem = analyze_dlc_semantics(surfaces)
+    assert sem["by_dlc"]["Anomaly"]["insectoid_count_ignored_for_anomaly"] is True
+    assert sem["by_dlc"]["Anomaly"]["bands"]["observed_engagement"] == "UNKNOWN"
 
 
-def test_creatures_summary_feeds_insectoid_proxy() -> None:
+def test_creatures_summary_does_not_feed_anomaly() -> None:
     surfaces = collect_dlc_surfaces(
         creatures_summary={"insectoids_count": 2, "enemies_count": 0}
     )
-    assert surfaces.anomaly.insectoid_count == 2
+    assert surfaces.anomaly.insectoid_count is None
 
 
-def test_collect_from_state_uses_raw_strategic_creatures() -> None:
+def test_collect_from_state_ignores_insectoid_derived() -> None:
     state = ColonyState(
         game_tick=50,
-        derived=DerivedMetrics(insectoid_count=0),
+        derived=DerivedMetrics(insectoid_count=9),
         observation=ObservationProvenance(observed_game_tick=50, fresh=True),
         raw_strategic={
             "/api/v1/map/creatures/summary": {"insectoids_count": 4},
         },
     )
     surfaces = collect_dlc_from_state(state, mods=LIVE_MODS_FIXTURE)
-    assert surfaces.anomaly.insectoid_count == 4
+    assert surfaces.anomaly.insectoid_count is None
     assert surfaces.observation_tick == 50
     assert surfaces.auto_progress_disabled is True
 

@@ -1,0 +1,590 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "case_id": "PAWN-001-sole_doctor_spf",
+      "skills": {
+        "Medicine": [
+          8,
+          2
+        ]
+      },
+      "focus_role": "doctor",
+      "expect_coverage_contains": "SINGLE_POINT_FAILURE",
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "sole_doctor_spf"
+    },
+    {
+      "case_id": "PAWN-002-passionate_cook",
+      "skills": {
+        "Cooking": [
+          6,
+          2
+        ]
+      },
+      "focus_role": "cook",
+      "expect_coverage_contains": null,
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "passionate_cook"
+    },
+    {
+      "case_id": "PAWN-003-incapable_builder",
+      "skills": {
+        "Construction": [
+          0,
+          0
+        ]
+      },
+      "focus_role": "builder",
+      "expect_coverage_contains": "NONE",
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "incapable_builder"
+    },
+    {
+      "case_id": "PAWN-004-backup_grower",
+      "skills": {
+        "Plants": [
+          4,
+          0
+        ]
+      },
+      "focus_role": "grower",
+      "expect_coverage_contains": null,
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "backup_grower"
+    },
+    {
+      "case_id": "PAWN-005-researcher_passion",
+      "skills": {
+        "Intellectual": [
+          7,
+          2
+        ]
+      },
+      "focus_role": "researcher",
+      "expect_coverage_contains": null,
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "researcher_passion"
+    },
+    {
+      "case_id": "PAWN-006-crafter_mid",
+      "skills": {
+        "Crafting": [
+          5,
+          1
+        ]
+      },
+      "focus_role": "crafter",
+      "expect_coverage_contains": null,
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "crafter_mid"
+    },
+    {
+      "case_id": "PAWN-007-miner_ok",
+      "skills": {
+        "Mining": [
+          6,
+          0
+        ]
+      },
+      "focus_role": "miner",
+      "expect_coverage_contains": null,
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "miner_ok"
+    },
+    {
+      "case_id": "PAWN-008-warden_social",
+      "skills": {
+        "Social": [
+          5,
+          1
+        ]
+      },
+      "focus_role": "social_warden",
+      "expect_coverage_contains": null,
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "warden_social"
+    },
+    {
+      "case_id": "PAWN-009-animal_handler",
+      "skills": {
+        "Animals": [
+          6,
+          1
+        ]
+      },
+      "focus_role": "animal_handler",
+      "expect_coverage_contains": null,
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "animal_handler"
+    },
+    {
+      "case_id": "PAWN-010-hunter_shoot",
+      "skills": {
+        "Animals": [
+          4,
+          0
+        ],
+        "Shooting": [
+          7,
+          1
+        ]
+      },
+      "focus_role": "hunter",
+      "expect_coverage_contains": null,
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "hunter_shoot"
+    },
+    {
+      "case_id": "PAWN-011-ranged_frontline",
+      "skills": {
+        "Shooting": [
+          8,
+          2
+        ]
+      },
+      "focus_role": "ranged",
+      "expect_coverage_contains": null,
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "ranged_frontline"
+    },
+    {
+      "case_id": "PAWN-012-melee_tank",
+      "skills": {
+        "Melee": [
+          7,
+          1
+        ]
+      },
+      "focus_role": "melee",
+      "expect_coverage_contains": null,
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "melee_tank"
+    },
+    {
+      "case_id": "PAWN-013-hauler_labor",
+      "skills": {},
+      "focus_role": "hauler",
+      "expect_coverage_contains": null,
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "hauler_labor"
+    },
+    {
+      "case_id": "PAWN-014-firefighter_ok",
+      "skills": {},
+      "focus_role": "firefighter",
+      "expect_coverage_contains": null,
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "firefighter_ok"
+    },
+    {
+      "case_id": "PAWN-015-downed_doctor",
+      "skills": {
+        "Medicine": [
+          9,
+          2
+        ]
+      },
+      "focus_role": "doctor",
+      "expect_coverage_contains": null,
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "downed_doctor"
+    },
+    {
+      "case_id": "PAWN-016-dead_ignored",
+      "skills": {
+        "Medicine": [
+          10,
+          2
+        ]
+      },
+      "focus_role": "doctor",
+      "expect_coverage_contains": null,
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "dead_ignored"
+    },
+    {
+      "case_id": "PAWN-017-child_low_skill",
+      "skills": {
+        "Plants": [
+          1,
+          0
+        ]
+      },
+      "focus_role": "grower",
+      "expect_coverage_contains": null,
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "child_low_skill"
+    },
+    {
+      "case_id": "PAWN-018-mechanitor_flag",
+      "skills": {
+        "Construction": [
+          4,
+          0
+        ]
+      },
+      "focus_role": "mechanitor",
+      "expect_coverage_contains": null,
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "mechanitor_flag"
+    },
+    {
+      "case_id": "PAWN-019-psylink_caster",
+      "skills": {
+        "Intellectual": [
+          5,
+          0
+        ]
+      },
+      "focus_role": "psycaster",
+      "expect_coverage_contains": null,
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "psylink_caster"
+    },
+    {
+      "case_id": "PAWN-020-no_medicine_gap",
+      "skills": {
+        "Cooking": [
+          8,
+          2
+        ],
+        "Plants": [
+          7,
+          1
+        ]
+      },
+      "focus_role": "doctor",
+      "expect_coverage_contains": "NONE",
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "no_medicine_gap"
+    },
+    {
+      "case_id": "PAWN-021-dual_capable_cook_grow",
+      "skills": {
+        "Cooking": [
+          6,
+          1
+        ],
+        "Plants": [
+          6,
+          1
+        ]
+      },
+      "focus_role": "cook",
+      "expect_coverage_contains": null,
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "dual_capable_cook_grow"
+    },
+    {
+      "case_id": "PAWN-022-weak_backup_med",
+      "skills": {
+        "Medicine": [
+          2,
+          0
+        ]
+      },
+      "focus_role": "doctor",
+      "expect_coverage_contains": "WEAK_BACKUP",
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "weak_backup_med"
+    },
+    {
+      "case_id": "PAWN-023-strong_builder",
+      "skills": {
+        "Construction": [
+          10,
+          2
+        ]
+      },
+      "focus_role": "builder",
+      "expect_coverage_contains": "STRONG",
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "strong_builder"
+    },
+    {
+      "case_id": "PAWN-024-recruit_fills_doctor",
+      "skills": {
+        "Medicine": [
+          8,
+          2
+        ]
+      },
+      "focus_role": "doctor",
+      "expect_coverage_contains": null,
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "recruit_fills_doctor"
+    },
+    {
+      "case_id": "PAWN-025-recruit_fourth_grower",
+      "skills": {
+        "Plants": [
+          9,
+          2
+        ]
+      },
+      "focus_role": "grower",
+      "expect_coverage_contains": null,
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "recruit_fourth_grower"
+    },
+    {
+      "case_id": "PAWN-026-conflict_doctor_ranged",
+      "skills": {
+        "Medicine": [
+          8,
+          2
+        ],
+        "Shooting": [
+          8,
+          2
+        ]
+      },
+      "focus_role": "doctor",
+      "expect_coverage_contains": null,
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "conflict_doctor_ranged"
+    },
+    {
+      "case_id": "PAWN-027-ideology_leader",
+      "skills": {
+        "Social": [
+          5,
+          0
+        ]
+      },
+      "focus_role": "leader",
+      "expect_coverage_contains": null,
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "ideology_leader"
+    },
+    {
+      "case_id": "PAWN-028-moral_guide",
+      "skills": {
+        "Social": [
+          4,
+          0
+        ]
+      },
+      "focus_role": "moral_guide",
+      "expect_coverage_contains": null,
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "moral_guide"
+    },
+    {
+      "case_id": "PAWN-029-specialist_role",
+      "skills": {
+        "Crafting": [
+          5,
+          0
+        ]
+      },
+      "focus_role": "ideology_specialist",
+      "expect_coverage_contains": null,
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "specialist_role"
+    },
+    {
+      "case_id": "PAWN-030-multi_skill_poly",
+      "skills": {
+        "Medicine": [
+          5,
+          1
+        ],
+        "Cooking": [
+          5,
+          1
+        ],
+        "Construction": [
+          5,
+          1
+        ]
+      },
+      "focus_role": "doctor",
+      "expect_coverage_contains": null,
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "multi_skill_poly"
+    },
+    {
+      "case_id": "PAWN-031-zero_skills",
+      "skills": {},
+      "focus_role": "cook",
+      "expect_coverage_contains": "NONE",
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "zero_skills"
+    },
+    {
+      "case_id": "PAWN-032-passion_no_gap",
+      "skills": {
+        "Crafting": [
+          9,
+          2
+        ]
+      },
+      "focus_role": "crafter",
+      "expect_coverage_contains": null,
+      "expect_explain_keys": [
+        "components",
+        "capable",
+        "reason_codes",
+        "explain"
+      ],
+      "notes": "passion_no_gap"
+    }
+  ]
+}

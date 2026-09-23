@@ -3,8 +3,8 @@
 Matrix rows 64–69, 111–121, 134: Ideology / Royalty / Biotech / Anomaly detail
 fields are NOT_EXPOSED (or NEEDS_PROBE for incidental mechanitor/anomaly hediffs).
 DLC *install* presence may be OBSERVED from GET /api/v1/mods/list.
-insectoid_count may be OBSERVED as an Anomaly *proxy* only — never as monolith
-progression. Unknown stays null; never invent memes, titles, genes, or rituals.
+P50-02: insectoid_count is NOT an Anomaly engagement proxy — wildlife owns map
+insectoids. Unknown stays null; never invent memes, titles, genes, or rituals.
 No auto DLC progression (I105).
 """
 
@@ -139,7 +139,11 @@ class BiotechDossier(IntelligenceModel):
 
 
 class AnomalyDossier(IntelligenceModel):
-    """AnomalyDossier (I103). Monolith/containment NOT_EXPOSED; insectoids are proxy only."""
+    """AnomalyDossier (I103). Monolith/containment NOT_EXPOSED.
+
+    P50-02: insectoid_count is retained for schema compatibility but must not be
+    treated as Anomaly engagement or progression (wildlife/map channel only).
+    """
 
     dlc_installed: bool | None = None
     monolith_progression: str | None = None
@@ -148,12 +152,12 @@ class AnomalyDossier(IntelligenceModel):
     research: list[str] | None = None
     rituals: list[str] | None = None
     escape_risk: str | None = None
-    # Observed proxy from creatures/summary — NOT monolith progress (matrix #120).
+    # Deprecated Anomaly proxy — collectors leave null; wildlife owns insectoids.
     insectoid_count: int | None = None
     anomaly_hediff_def_names: list[str] | None = None
     progression_posture: ProgressionPosture = ProgressionPosture.DEFER
     availability: AvailabilityStatus = AvailabilityStatus.NOT_EXPOSED
-    insectoid_availability: AvailabilityStatus = AvailabilityStatus.PARTIAL
+    insectoid_availability: AvailabilityStatus = AvailabilityStatus.NOT_EXPOSED
     hediff_probe_availability: AvailabilityStatus = AvailabilityStatus.NEEDS_PROBE
     provenance: ProvenanceMap = Field(default_factory=ProvenanceMap)
     notes: list[str] = Field(default_factory=list)

@@ -670,9 +670,121 @@ def _base_site_candidates(
         scored.append((composite, cand))
 
     scored.sort(key=lambda item: item[0], reverse=True)
+    # Diversity pass (P50-02): keep top fertility / defense / power specialists
+    # even when composite rank is lower, then dedupe overlapping centroids.
+    diversified = _diversify_candidates([c for _k, c in scored], width=width, height=height)
     out: list[BaseSiteCandidate] = []
-    for idx, (_key, cand) in enumerate(scored[:_MAX_BASE_CANDIDATES]):
+    for idx, cand in enumerate(diversified[:_MAX_BASE_CANDIDATES]):
+        out.append(cand.model_copy(update={"candidate_id": f"base_{idx:03d}"}))
+    return out
+
+
+def _overlap_ratio(a: RegionBounds, b: RegionBounds) -> float:
+    ix0 = max(a.min_x, b.min_x)
+    iz0 = max(a.min_z, b.min_z)
+    ix1 = min(a.max_x, b.max_x)
+    iz1 = min(a.max_z, b.max_z)
+    if ix1 < ix0 or iz1 < iz0:
+        return 0.0
+    inter = (ix1 - ix0 + 1) * (iz1 - iz0 + 1)
+    union = a.cell_count + b.cell_count - inter
+    if union <= 0:
+        return 0.0
+    return inter / float(union)
+
+
+def _diversify_candidates(
+    ranked: list[BaseSiteCandidate],
+    *,
+    width: int,
+    height: int,
+    max_overlap: float = 0.55,
+) -> list[BaseSiteCandidate]:
+    """Ensure fertility/defense/power specialists survive among top candidates."""
+    if not ranked:
+        return []
+    specialists: list[BaseSiteCandidate] = []
+    by_fert = max(ranked, key=lambda c: c.fertility_score or -1.0)
+    by_def = max(ranked, key=lambda c: c.defense_score or -1.0)
+    by_power = max(
+        ranked,
+        key=lambda c: (c.power_score if c.power_score is not None else -1.0),
+    )
+    for cand, tag in (
+        (by_fert, "DIVERSITY_FERTILITY"),
+        (by_def, "DIVERSITY_DEFENSE"),
+        (by_power, "DIVERSITY_POWER"),
+    ):
+        if cand is by_power and cand.power_score is None:
+            continue
+        reasons = list(cand.reasons)
+        if tag not in reasons:
+            reasons.append(tag)
+        specialists.append(cand.model_copy(update={"reasons": reasons}))
+
+    # Prefer composite order, inject specialists, then dedupe by overlap/centroid.
+    ordered: list[BaseSiteCandidate] = [*ranked]
+    for specialist in specialists:
+        if specialist not in ordered:
+            ordered.append(specialist)
+
+    deduped: list[BaseSiteCandidate] = []
+    for cand in ordered:
+        too_close = False
+        for kept in deduped:
+            if _overlap_ratio(cand.bounds, kept.bounds) >= max_overlap:
+                too_close = True
+                break
+            if (
+                cand.centroid_x is not None
+                and kept.centroid_x is not None
+                and cand.centroid_z is not None
+                and kept.centroid_z is not None
+            ):
+                dist = abs(cand.centroid_x - kept.centroid_x) + abs(cand.centroid_z - kept.centroid_z)
+                if dist <= max(2, min(width, height) // 10):
+                    # Keep the higher fertility or defense specialist when nearly identical.
+                    if (cand.fertility_score or 0) <= (kept.fertility_score or 0) and (
+                        cand.defense_score or 0
+                    ) <= (kept.defense_score or 0):
+                        too_close = True
+                        break
+        if not too_close:
+            deduped.append(cand)
+        if len(deduped) >= _MAX_BASE_CANDIDATES:
+            break
+    return deduped
+
+
+def apply_geothermal_power_scores(
+    candidates: list[BaseSiteCandidate],
+    *,
+    geothermal_centroids: list[tuple[int, int]],
+    max_distance: int = 20,
+) -> list[BaseSiteCandidate]:
+    """Overlay observed geothermal vents onto candidates (synthetic diversity input)."""
+    if not geothermal_centroids:
+        return candidates
+    out: list[BaseSiteCandidate] = []
+    for cand in candidates:
+        if cand.centroid_x is None or cand.centroid_z is None:
+            out.append(cand)
+            continue
+        best = None
+        for gx, gz in geothermal_centroids:
+            dist = abs(cand.centroid_x - gx) + abs(cand.centroid_z - gz)
+            score = max(0.0, 1.0 - dist / float(max(max_distance, 1)))
+            if best is None or score > best:
+                best = score
+        reasons = list(cand.reasons)
+        if best is not None and best > 0:
+            reasons.append(f"geothermal_proximity={best:.2f}")
         out.append(
-            cand.model_copy(update={"candidate_id": f"base_{idx:03d}"})
+            cand.model_copy(
+                update={
+                    "power_score": round(best, 4) if best is not None else None,
+                    "reasons": reasons,
+                }
+            )
         )
     return out
