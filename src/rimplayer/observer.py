@@ -740,6 +740,24 @@ class Observer:
         self.state.raw_strategic = raw
         if not self.transport.lifecycle_exclusive:
             await self.world_cache.ensure(self.state.map_id, self.state.starting_tile)
+        # SCR-P50-01: attach WorldObservation bag from already-fetched payloads only.
+        try:
+            from rimplayer.intelligence.collectors.world import WorldRawInputs
+            from rimplayer.intelligence.collectors.world_observation import WorldCollector
+
+            collector = WorldCollector()
+            raw_inputs = WorldRawInputs.from_colony_state(self.state, self.world_cache)
+            self.state.world = collector.collect(
+                self.state,
+                cache=self.world_cache,
+                raw=raw_inputs,
+                refresh_static=True,
+                refresh_slow=True,
+                refresh_event=True,
+                prior=getattr(self.state, "world", None),
+            )
+        except Exception:
+            log.debug("world observation bag failed", exc_info=True)
         self.state.derived = compute_derived(self.state)
         self._last_strategic_wall = now_wall
         self._last_strategic_tick = self.state.game_tick

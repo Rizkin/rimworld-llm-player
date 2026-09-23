@@ -59,6 +59,7 @@ async def request_commander_plan(
     timeline_id: str | None = None,
     knowledge_reference: str | None = None,
     rag_reference: str | None = None,
+    intelligence_brief: dict[str, Any] | None = None,
 ) -> tuple[StrategicEpochPlan, bool]:
     """Return (plan, degraded). Degraded plans are conservative continuity."""
     fallback = conservative_continuity(
@@ -102,6 +103,7 @@ async def request_commander_plan(
             epoch_days=epoch_days,
             knowledge_reference=knowledge_reference,
             rag_reference=rag_reference,
+            intelligence_brief=intelligence_brief,
         )
         _merge_meta(record)
         try:
@@ -117,6 +119,7 @@ async def request_commander_plan(
                 epoch_days=epoch_days,
                 knowledge_reference=knowledge_reference,
                 rag_reference=rag_reference,
+                intelligence_brief=intelligence_brief,
                 repair={
                     "original_returned_json": text,
                     "validation_errors": errors,
@@ -263,6 +266,7 @@ def _commander_user_payload(
     epoch_days: float,
     knowledge_reference: str | None = None,
     rag_reference: str | None = None,
+    intelligence_brief: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Commander user message. Grand doctrine is included only when a cycle is active."""
     payload: dict[str, Any] = {
@@ -276,6 +280,8 @@ def _commander_user_payload(
         payload["knowledge_reference"] = knowledge_reference
     if rag_reference is not None:
         payload["rag_reference"] = rag_reference
+    if intelligence_brief is not None:
+        payload["intelligence_brief"] = intelligence_brief
     return payload
 
 
@@ -285,6 +291,7 @@ def commander_messages(
     epoch_days: float,
     knowledge_reference: str | None = None,
     rag_reference: str | None = None,
+    intelligence_brief: dict[str, Any] | None = None,
 ) -> list[dict[str, str]]:
     """The production Commander chat messages. The latency benchmark uses this same text."""
     return [
@@ -297,6 +304,7 @@ def commander_messages(
                     epoch_days=epoch_days,
                     knowledge_reference=knowledge_reference,
                     rag_reference=rag_reference,
+                    intelligence_brief=intelligence_brief,
                 ),
             ),
         },
@@ -310,6 +318,7 @@ def commander_request(
     epoch_days: float,
     knowledge_reference: str | None = None,
     rag_reference: str | None = None,
+    intelligence_brief: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Non-streaming production chat body. Streaming adds stream=True at the call site."""
     return {
@@ -319,6 +328,7 @@ def commander_request(
             epoch_days=epoch_days,
             knowledge_reference=knowledge_reference,
             rag_reference=rag_reference,
+            intelligence_brief=intelligence_brief,
         ),
         "extra_body": {
             "reasoning": {"effort": _reasoning_effort(settings)},
@@ -361,6 +371,7 @@ async def _complete(
     repair: dict[str, Any] | None = None,
     knowledge_reference: str | None = None,
     rag_reference: str | None = None,
+    intelligence_brief: dict[str, Any] | None = None,
 ) -> str:
     client, timeout = persistent_openrouter_client(
         settings,
@@ -373,6 +384,7 @@ async def _complete(
         epoch_days=epoch_days,
         knowledge_reference=knowledge_reference,
         rag_reference=rag_reference,
+        intelligence_brief=intelligence_brief,
     )
     if repair is not None:
         request["messages"] = [

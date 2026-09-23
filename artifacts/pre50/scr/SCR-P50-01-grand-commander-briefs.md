@@ -2,7 +2,7 @@
 
 - **Author lane:** P50-01
 - **Date:** 2026-09-23
-- **Status:** PROPOSED
+- **Status:** APPLIED (p50/integration)
 
 ## Contract impact
 - [x] Briefs carry `intelligence_snapshot_id` + `strategic_synthesis_id` (adapters already produce these)

@@ -107,6 +107,8 @@ class Settings(BaseSettings):
 
     artifacts_dir: Path = Path("artifacts")
     runtime_dir: Path = Path("runtime")
+    # Sibling of ledger DB by default; override via env / Settings (SCR-P50-01).
+    intelligence_db_path: Path | None = None
 
     kb_mode: KbMode = KbMode.SHADOW
     kb_grand_enabled: bool = True
@@ -215,6 +217,15 @@ class Settings(BaseSettings):
 
     def db_path(self) -> Path:
         path = self.rimplayer_db
+        if not path.is_absolute():
+            path = Path.cwd() / path
+        return path.resolve()
+
+    def intelligence_db(self) -> Path:
+        """Resolved intelligence SQLite path (never touches Ludeon profile)."""
+        path = self.intelligence_db_path
+        if path is None:
+            return self.db_path().parent / "intelligence.db"
         if not path.is_absolute():
             path = Path.cwd() / path
         return path.resolve()

@@ -181,6 +181,7 @@ def build_parser() -> argparse.ArgumentParser:
             "scenario",
             "soak",
             "intelligence",
+            "intelligence-runtime",
         ],
     )
     qualify.add_argument(

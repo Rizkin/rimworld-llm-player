@@ -186,6 +186,59 @@ class GameLoop:
         self._grand_kb = GrandKnowledgeAdapter()
         self._commander_kb = CommanderKnowledgeAdapter()
         self._needle_kb = NeedleKnowledgeAdapter()
+        self._intel: Any | None = None
+        self._intel_startup_done = False
+
+    def _map_fingerprint(self, state: ColonyState) -> str | None:
+        world = getattr(state, "world", None)
+        topo = getattr(world, "topology_fingerprint", None) if world is not None else None
+        if isinstance(topo, str) and topo.strip():
+            return topo.strip()
+        if state.map_id is None and not state.starting_tile:
+            return None
+        return f"{state.map_id}:{state.starting_tile or ''}"
+
+    def _intel_hook_kwargs(self, state: ColonyState) -> dict[str, Any]:
+        from rimplayer.intelligence.collectors.world import WorldRawInputs
+
+        return {
+            "cache": self.observer.world_cache,
+            "raw": WorldRawInputs.from_colony_state(state, self.observer.world_cache),
+            "map_fingerprint": self._map_fingerprint(state),
+        }
+
+    def _apply_intel_result(self, state: ColonyState, result: Any) -> None:
+        world = getattr(result, "world", None)
+        if world is not None:
+            state.world = world
+            self.observer.state.world = world
+
+    def _intelligence_brief_payload(self, *, layer: str, planner_tick: int) -> dict[str, Any] | None:
+        if self._intel is None:
+            return None
+        try:
+            from rimplayer.intelligence.adapters import brief_identity_dict
+
+            brief = (
+                self._intel.grand_brief(planner_tick=planner_tick)
+                if layer == "grand"
+                else self._intel.commander_brief(planner_tick=planner_tick)
+            )
+            payload = brief_identity_dict(brief)
+            payload["layer"] = layer
+            # Stale briefs stay labeled — planners must not invent from them.
+            if not brief.freshness_ok:
+                payload["text"] = ""
+                payload["stale_code"] = brief.freshness_code or "INTEL_STALE_FOR_PLANNER"
+                payload["notes"] = list(brief.notes) + ["INTEL_STALE_FOR_PLANNER"]
+            else:
+                payload["text"] = getattr(brief, "text", "") or ""
+                payload["notes"] = list(getattr(brief, "notes", []) or [])
+            payload["degraded_domains"] = list(brief.degraded_domains)
+            return payload
+        except Exception:
+            log.debug("intelligence brief payload failed", exc_info=True)
+            return None
 
     def _kb_failure(
         self,
@@ -654,6 +707,29 @@ class GameLoop:
         self.saves.timeline_id = timeline
         self.executor.context.run_id = self.run_id
         self.executor.context.timeline_id = timeline
+        # SCR-P50-01: IntelligenceRuntime (read-only collectors; no RIMAPI mutations).
+        try:
+            from rimplayer.intelligence.runtime import IntelligenceRuntime
+            from rimplayer.intelligence.store import IntelligenceStore
+
+            intel_store = IntelligenceStore(settings.intelligence_db())
+            self._intel = IntelligenceRuntime(
+                intel_store,
+                run_id=self.run_id,
+                timeline_id=timeline,
+            )
+            self._intel_startup_done = False
+
+            def _intel_on_load() -> None:
+                if self._intel is None:
+                    return
+                tick = int(getattr(self.observer.state, "game_tick", 0) or 0)
+                self._intel.invalidate_rollback(after_tick=tick)
+
+            self.saves.on_load_success = _intel_on_load
+        except Exception:
+            log.warning("IntelligenceRuntime init failed; continuing without intel hooks", exc_info=True)
+            self._intel = None
         alerts = AlertTracker(self.ledger, run_id=self.run_id, timeline_id=timeline)
         await self.observer.start_sse()
         needle_runtime = load_needle_runtime(settings, ledger=self.ledger, run_id=self.run_id)
@@ -709,6 +785,21 @@ class GameLoop:
                 if not needle_armed:
                     self._needle_scheduler.arm(state.game_tick)
                     needle_armed = True
+                # SCR-P50-01: first stable Playing polls → FULL_STARTUP refresh.
+                if self._intel is not None and not self._intel_startup_done and state.game_tick > 0:
+                    try:
+                        result = self._intel.on_startup_playing(state, **self._intel_hook_kwargs(state))
+                        self._apply_intel_result(state, result)
+                        self._intel_startup_done = True
+                        log.info(
+                            "intelligence startup refresh snapshot=%s rows=%s ms=%.1f",
+                            result.intelligence_snapshot_id,
+                            result.rows_written,
+                            result.elapsed_ms,
+                        )
+                    except Exception:
+                        log.warning("intelligence on_startup_playing failed", exc_info=True)
+                        self._intel_startup_done = True
                 await self._apply_controller_config_requests(state, epochs, grand, timeline)
                 await self._execute_immediate(state)
                 dialog_cycle = await dialogs.handle(
@@ -758,8 +849,25 @@ class GameLoop:
                     if grand is not None:
                         review_due = grand.needs_grand(state.game_tick) or review_due
                     if grand is not None and review_due:
+                        if self._intel is not None:
+                            try:
+                                result = self._intel.before_grand(
+                                    state, **self._intel_hook_kwargs(state)
+                                )
+                                self._apply_intel_result(state, result)
+                            except Exception:
+                                log.warning("intelligence before_grand failed", exc_info=True)
                         await self._grand_boundary(grand, epochs, state, timeline)
                     elif epochs.needs_review(state.game_tick):
+                        if self._intel is not None:
+                            try:
+                                result = self._intel.before_commander(
+                                    state, **self._intel_hook_kwargs(state)
+                                )
+                                self._apply_intel_result(state, result)
+                                self._intel.mark_epoch(state.game_tick)
+                            except Exception:
+                                log.warning("intelligence before_commander failed", exc_info=True)
                         await self._epoch_review(epochs, state, timeline)
                     if review_due:
                         self.last_plan_tick = -10**9
@@ -775,6 +883,15 @@ class GameLoop:
                         )
                         state = await self.observer.poll_fast()
                 await self.observer.poll_strategic()
+                state = self.observer.state
+                if self._intel is not None:
+                    try:
+                        result = self._intel.on_strategic_poll(
+                            state, **self._intel_hook_kwargs(state)
+                        )
+                        self._apply_intel_result(state, result)
+                    except Exception:
+                        log.debug("intelligence on_strategic_poll failed", exc_info=True)
                 alerts.observe(state)
                 self.analyst.analyze(state, self.observer.world_cache)
                 wd = self.watchdog.inspect(state, self.lifecycle.session)
@@ -1212,6 +1329,9 @@ class GameLoop:
                 timeline_id=timeline,
                 knowledge_reference=kb_ref,
                 rag_reference=rag_ref,
+                intelligence_brief=self._intelligence_brief_payload(
+                    layer="commander", planner_tick=state.game_tick
+                ),
             )
             epochs.note_commander_record(last_commander_call_record())
             return result
@@ -1486,6 +1606,9 @@ class GameLoop:
                 validation_error=validation_error,
                 knowledge_context=kb_ctx,
                 rag_context=rag_ctx,
+                intelligence_brief=self._intelligence_brief_payload(
+                    layer="grand", planner_tick=state.game_tick
+                ),
             )
             grand.records.append(record)
             if plan is None:
@@ -1546,6 +1669,9 @@ class GameLoop:
                 timeline_id=timeline,
                 knowledge_reference=kb_ref,
                 rag_reference=rag_ref,
+                intelligence_brief=self._intelligence_brief_payload(
+                    layer="commander", planner_tick=state.game_tick
+                ),
             )
             epochs.note_commander_record(last_commander_call_record())
             return result

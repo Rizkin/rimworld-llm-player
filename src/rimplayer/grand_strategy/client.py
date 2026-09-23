@@ -81,6 +81,7 @@ def grand_request_body(
     cards: list[dict[str, str]] | None = None,
     knowledge_context: str | None = None,
     rag_context: str | None = None,
+    intelligence_brief: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Stable system prefix, schema output, and no gameplay tools."""
     user: dict[str, Any] = {
@@ -95,6 +96,8 @@ def grand_request_body(
         user["knowledge_reference"] = knowledge_context
     if rag_context is not None:
         user["rag_reference"] = rag_context
+    if intelligence_brief is not None:
+        user["intelligence_brief"] = intelligence_brief
     return {
         "model": model,
         "messages": [
@@ -137,6 +140,7 @@ async def request_grand_plan(
     completer: GrandCompleter | None = None,
     knowledge_context: str | None = None,
     rag_context: str | None = None,
+    intelligence_brief: dict[str, Any] | None = None,
 ) -> tuple[GrandStrategyPlan | None, GrandCallRecord]:
     """One schema call. The manager owns the single validation retry."""
     model = (settings.grand_strategy_model or GRAND_STRATEGY_MODEL).strip() or GRAND_STRATEGY_MODEL
@@ -150,6 +154,7 @@ async def request_grand_plan(
             validation_error=validation_error,
             knowledge_context=knowledge_context,
             rag_context=rag_context,
+            intelligence_brief=intelligence_brief,
         )
     except ProviderSchemaError as exc:
         return None, GrandCallRecord(

@@ -1222,6 +1222,10 @@ def cmd_qualify(
         from rimplayer.qualification.intelligence import cmd_qualify_intelligence
 
         return cmd_qualify_intelligence(settings)
+    if phase == "intelligence-runtime":
+        from rimplayer.intelligence.qualify_runtime import cmd_qualify_intelligence_runtime
+
+        return cmd_qualify_intelligence_runtime()
 
     if phase in LIVE_PHASES:
         run = latest_incomplete_run(settings.artifacts_dir)

@@ -5,7 +5,7 @@ import hashlib
 import re
 import time
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from rimplayer.config import Settings, get_settings
 from rimplayer.executor import ActionExecutor
@@ -100,6 +100,8 @@ class SaveManager:
         self._load_seq = 0
         self.run_id: str | None = None
         self.timeline_id: str | None = None
+        # Optional SCR-P50-01 hook: GameLoop sets this to invalidate intelligence on load.
+        self.on_load_success: Callable[[], None] | None = None
 
     def slot_name(self, slot: str) -> str:
         return f"{self.settings.rimplayer_save_prefix}{slot}"
@@ -241,6 +243,11 @@ class SaveManager:
             if last in {ActionResult.SUCCESS, ActionResult.ACCEPTED_PENDING}:
                 if self.timeline_id:
                     self.ledger.invalidate_future_state(self.timeline_id)
+                if self.on_load_success is not None:
+                    try:
+                        self.on_load_success()
+                    except Exception:
+                        log.debug("on_load_success hook failed", exc_info=True)
                 return last
         self.ledger.record_failure(
             run_id=self.run_id,

@@ -95,6 +95,10 @@ class ColonyState(BaseModel):
     research: dict[str, Any] = Field(default_factory=dict)
     weather: dict[str, Any] = Field(default_factory=dict)
     power: dict[str, Any] = Field(default_factory=dict)
+    # P50 reserved bags (SCR). world holds WorldObservation when Observer/runtime attach it.
+    world: Any | None = None
+    food: dict[str, Any] = Field(default_factory=dict)
+    temperature: dict[str, Any] = Field(default_factory=dict)
     rooms: list[dict[str, Any]] = Field(default_factory=list)
     farms: dict[str, Any] = Field(default_factory=dict)
     derived: DerivedMetrics = Field(default_factory=DerivedMetrics)
