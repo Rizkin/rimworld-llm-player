@@ -1,0 +1,25 @@
+{
+  "purpose": "SCR fixture for observer/state critical_unpowered_count wiring",
+  "power": {
+    "current_power": 0.0,
+    "total_consumption": 30.0,
+    "produce_power_buildings": [],
+    "consume_power_buildings": [37846]
+  },
+  "buildings": [
+    {
+      "id": 37845,
+      "def_name": "WoodFiredGenerator",
+      "power_on": false
+    },
+    {
+      "id": 37846,
+      "def_name": "StandingLamp",
+      "power_on": true
+    }
+  ],
+  "expected": {
+    "power_margin": -30.0,
+    "critical_unpowered_count_note": "integrator defines counting rule; missing power bag => UNKNOWN/None"
+  }
+}

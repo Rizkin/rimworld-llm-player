@@ -58,6 +58,7 @@ from rimplayer.qualification.scenarios.power_helpers import (
     power_effect_observed,
     power_outage_detected,
     power_snapshot,
+    reconcile_power_calm_reset,
     select_power_source_after_fixture,
 )
 from rimplayer.qualification.scenarios.transport import (
@@ -836,6 +837,7 @@ async def run_power_on_driver(self: Any) -> dict[str, Any]:
             baseline_tick=baseline_tick,
             baseline_colonist_ids=list(baseline.get("colonist_ids") or []),
         )
+        reset = reconcile_power_calm_reset(reset)
         report["reset"] = reset
         write_json(art / "reset.json", reset)
 

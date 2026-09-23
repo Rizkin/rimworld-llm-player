@@ -373,6 +373,7 @@ def _expand_crop_intent(state: ColonyState, tick: int) -> ActionIntent | None:
             created_game_tick=tick,
             action_class=ActionClass.DESIGNATION,
             idempotency_key=f"food-expand-crops:{name}",
+            claim_ownership=False,
         )
     return None
 
@@ -515,6 +516,7 @@ def _hunting_equip_intents(state: ColonyState, tick: int) -> list[ActionIntent]:
                 created_game_tick=tick,
                 action_class=ActionClass.IMMEDIATE,
                 idempotency_key=f"food-weapon-unforbid:{','.join(str(i) for i in weapon_ids)}",
+                claim_ownership=False,
             )
         )
 
@@ -551,6 +553,7 @@ def _hunting_equip_intents(state: ColonyState, tick: int) -> list[ActionIntent]:
                 target_pawn_ids=[pid],
                 action_class=ActionClass.JOB,
                 idempotency_key=f"food-hunt-equip:{pid}:{weapon_id}",
+                claim_ownership=False,
             )
         )
     return intents
@@ -563,73 +566,85 @@ def production_intents(state: ColonyState) -> list[ActionIntent]:
     if not food_pressure_active(state):
         return intents
 
+    # Feasibility pre-check: do not emit harvest/hunt/expand when no candidate path
+    # is feasible (avoids FOOD_ADMIN_RESPONSE_ONLY spam loops).
+    feas = food_candidate_feasibility(state)
+    if feas.get("blocker") == FOOD_BLOCKED_NO_FEASIBLE_SOURCE:
+        return intents
+
+    ordered = set(feas.get("ordered") or [])
     # bill_add query allowlist accepts building_id (BillAddQuery). Prefer harvest/hunt
     # for food EFFECT; cook bills remain playbook/P005 until live EFFECT_VERIFIED.
     # Order: harvest → equip hunters → hunt → expand crops.
-    plants = _observed_plants(state)
-    harvested = 0
-    for plant in plants:
-        if harvested >= 8:
-            break
-        if not _harvestable_wild(plant):
-            continue
-        pos = plant.get("position") or {}
-        if not isinstance(pos, dict):
-            continue
-        x = int(pos.get("x") or 0)
-        z = int(pos.get("z") or 0)
-        intents.append(
-            intent(
-                source="production",
-                priority=Priority.P5_CRITICAL_INFRA,
-                kind="tree_harvest",
-                semantic="tree_harvest",
-                args={
-                    "body": {
-                        "map_id": state.map_id or 0,
-                        "type": "harvest",
-                        "point_a": {"x": x, "y": 0, "z": z},
-                        "point_b": {"x": x, "y": 0, "z": z},
-                    }
-                },
-                created_game_tick=tick,
-                action_class=ActionClass.DESIGNATION,
-                idempotency_key=f"harvest-cell:{x}:{z}",
-            )
-        )
-        harvested += 1
-
-    intents.extend(_hunting_equip_intents(state, tick))
-
-    if hunting_labour_available(state):
-        animals = _observed_animals(state)
-        home = _colonist_centroid(state)
-        hunted = 0
-        for animal, (x, z) in _huntable_animals(animals, home):
-            if hunted >= 2:
+    # claim_ownership=False: designations must not steal pawns from medical / third worker.
+    if "harvest_edible_plant" in ordered:
+        plants = _observed_plants(state)
+        harvested = 0
+        for plant in plants:
+            if harvested >= 8:
                 break
+            if not _harvestable_wild(plant):
+                continue
+            pos = plant.get("position") or {}
+            if not isinstance(pos, dict):
+                continue
+            x = int(pos.get("x") or 0)
+            z = int(pos.get("z") or 0)
             intents.append(
                 intent(
                     source="production",
                     priority=Priority.P5_CRITICAL_INFRA,
-                    kind="safe_hunt",
-                    semantic="safe_hunt",
+                    kind="tree_harvest",
+                    semantic="tree_harvest",
                     args={
                         "body": {
                             "map_id": state.map_id or 0,
-                            "type": "hunt",
+                            "type": "harvest",
                             "point_a": {"x": x, "y": 0, "z": z},
                             "point_b": {"x": x, "y": 0, "z": z},
                         }
                     },
                     created_game_tick=tick,
                     action_class=ActionClass.DESIGNATION,
-                    idempotency_key=f"hunt:{animal.get('id')}",
+                    idempotency_key=f"harvest-cell:{x}:{z}",
+                    claim_ownership=False,
                 )
             )
-            hunted += 1
+            harvested += 1
 
-    expand = _expand_crop_intent(state, tick)
-    if expand is not None:
-        intents.append(expand)
+    if "hunt_safe_animal" in ordered:
+        intents.extend(_hunting_equip_intents(state, tick))
+        if hunting_labour_available(state):
+            animals = _observed_animals(state)
+            home = _colonist_centroid(state)
+            hunted = 0
+            for animal, (x, z) in _huntable_animals(animals, home):
+                if hunted >= 2:
+                    break
+                intents.append(
+                    intent(
+                        source="production",
+                        priority=Priority.P5_CRITICAL_INFRA,
+                        kind="safe_hunt",
+                        semantic="safe_hunt",
+                        args={
+                            "body": {
+                                "map_id": state.map_id or 0,
+                                "type": "hunt",
+                                "point_a": {"x": x, "y": 0, "z": z},
+                                "point_b": {"x": x, "y": 0, "z": z},
+                            }
+                        },
+                        created_game_tick=tick,
+                        action_class=ActionClass.DESIGNATION,
+                        idempotency_key=f"hunt:{animal.get('id')}",
+                        claim_ownership=False,
+                    )
+                )
+                hunted += 1
+
+    if "expand_crops" in ordered:
+        expand = _expand_crop_intent(state, tick)
+        if expand is not None:
+            intents.append(expand)
     return intents

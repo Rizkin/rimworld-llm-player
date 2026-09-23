@@ -33,17 +33,17 @@
     "bills": "N/A — production food path does not emit bill_add"
   },
   "p50": {
-    "phase": "P50-CONTRACT-00",
-    "status": "CONTRACTS_READY",
+    "phase": "P50-03-OFFLINE",
+    "status": "PARALLEL_OFFLINE",
     "P50_01": "NOT_STARTED",
     "P50_02": "NOT_STARTED",
-    "P50_03": "NOT_STARTED",
+    "P50_03": "OFFLINE_COMPLETE",
     "P50_04": "NOT_STARTED",
     "P50_05": "PENDING",
     "combat": "FROZEN_PASS",
     "semantic_rag": "FROZEN_OFF",
     "gate_9b": "UNTOUCHED",
     "soak": "NOT_STARTED",
-    "note": "Parallel offline worktrees only after CONTRACT-00; no live RIMAPI from worktree envs."
+    "note": "P50-03 offline survival closure done; live microchecks Phase 3 only."
   }
 }

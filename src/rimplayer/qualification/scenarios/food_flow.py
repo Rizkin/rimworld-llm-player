@@ -18,6 +18,7 @@ from rimplayer.launcher import USER_LUDEON_CONFIG, is_bot_disposable_session
 from rimplayer.map_analyst import MapAnalyst
 from rimplayer.models import ActionClass, Priority
 from rimplayer.playbooks.crashlanded import CrashlandedDay0
+from rimplayer.production import food_candidate_feasibility
 from rimplayer.qualification.lifecycle import _build_runtime
 from rimplayer.qualification.scenarios.artifacts import new_scenario_dir, write_json
 from rimplayer.qualification.scenarios.food_contract import (
@@ -608,6 +609,7 @@ async def run_food_on_driver(self: Any) -> dict[str, Any]:
                         executor_results=list(controller.get("executor_results") or []),
                         action_intents=list(controller.get("action_intents") or []),
                         food_action_count=int(controller.get("food_action_count") or 0),
+                        feasibility=food_candidate_feasibility(state),
                     )
                     report["verdict"] = driver_mod.ScenarioVerdict.FAIL.value
                     report["reason"] = "FOOD_NO_EFFECT"
@@ -634,6 +636,7 @@ async def run_food_on_driver(self: Any) -> dict[str, Any]:
                         executor_results=list(controller.get("executor_results") or []),
                         action_intents=list(controller.get("action_intents") or []),
                         food_action_count=int(controller.get("food_action_count") or 0),
+                        feasibility=food_candidate_feasibility(state),
                     )
                     report["verdict"] = driver_mod.ScenarioVerdict.FAIL.value
                     report["reason"] = "FOOD_NO_EFFECT"

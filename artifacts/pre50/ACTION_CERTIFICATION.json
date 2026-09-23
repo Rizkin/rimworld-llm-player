@@ -1,334 +1,106 @@
 {
-  "track": "G",
-  "plan": "pre50_readiness_campaign_c70597b7",
-  "generated_at": "2026-09-23T20:34:00+05:30",
-  "mode": "offline_analysis_partial",
+  "track": "P50-03",
+  "plan": "p50_closure_program_85d80550",
+  "generated_at": "2026-09-23T18:15:00Z",
+  "mode": "offline_reuse_live_evidence",
   "combat_frozen": true,
   "gate_9b_touched": false,
   "normal_profile_touched": false,
   "status_legend": {
-    "EFFECT_VERIFIED": "Live ActionExecutor path with observed world-state effect",
-    "LIVE": "Live ActionExecutor accept + readback/verify; not necessarily survival EFFECT",
-    "OFFLINE": "Code/unit/authorization proven only; no current live effect pack",
-    "NOT_USED": "Allowlisted but production path does not emit (or intentionally skipped)",
-    "DEAD_PATH": "Emitter exists but authorize rejects (e.g. missing query model)",
-    "LIVE_PENDING": "Deferred to coordinator microcheck (P005/P006 or Track B/C/A)"
-  },
-  "g_checklist": {
-    "G001": "PASS — inventory of production-emitted semantics",
-    "G002": "PASS — status marks applied below",
-    "G003": "PASS — minimum set covered",
-    "G004": "PASS — reuse proven capabilities; combat/medical unchanged this track",
-    "G005": "PASS — reuse medical 20260923T064242Z",
-    "G006": "PASS — reuse frozen combat draft/undraft 20260923T121015Z",
-    "G007": "DEFERRED — temperature Goto is Track C (currently TEMP_SAFETY_BLOCKED_NO_SAFE_LOCATION)",
-    "G008": "DEFERRED — food harvest/hunt is Track B (currently FOOD_NO_EFFECT / zero designations)",
-    "G009": "N/A_FOR_PRODUCTION_FOOD — production food path deliberately omits bills; cook labour-only until allowlist fixed; optional P005 still useful after shared bill fix",
-    "G010": "DEFERRED — qualification stove fixture for P005",
-    "G011": "BLOCKED — bill_add authorize lacks building_id query model",
-    "G012": "DEFERRED — bill readback live",
-    "G013": "NOTED — harness must not cook output (microcheck rule)",
-    "G014": "LIVE_PENDING — equip used by combat; diagnostic was NOT_TESTABLE; P006",
-    "G015": "DEFERRED — qualification weapon placement for P006",
-    "G016": "OFFLINE — equip_generic_job via ActionExecutor (combat.equip_intents)",
-    "G017": "LIVE_PENDING — equipment readback",
-    "G018": "PASS — model tools / FORBIDDEN routes keep rimplayer-test off planners; ActionExecutor deny-by-default",
-    "G019": "PASS — this file",
-    "G020": "PARTIAL — essential set mostly LIVE/EFFECT_VERIFIED; bills dead-path; equip + harvest/hunt/temp Goto/power toggle live effects pending peers"
+    "LIVE_EFFECT_VERIFIED": "Live ActionExecutor path with observed world-state effect",
+    "LIVE_ACCEPTED": "Live ActionExecutor accept + pending/success; effect not separately verified",
+    "OFFLINE_VERIFIED": "Code/unit/authorization proven offline; no new live pack this phase",
+    "NOT_USED": "Allowlisted but production path does not emit (or intentionally skipped)"
   },
   "evidence_roots": {
-    "actions_live": "artifacts/diagnostic/20260923T033727Z/10_actions/",
-    "actions_live_alt": "artifacts/qualification/20260923T034809Z/05_actions/",
-    "medical_effect": "artifacts/scenarios/20260923T064242Z/medical/",
+    "food_effect": "artifacts/scenarios/20260923T161821Z/food",
+    "temperature_safe": "artifacts/scenarios/20260923T160908Z/temperature",
+    "temperature_blocked": "artifacts/scenarios/20260923T152802Z/survival-open/temperature",
+    "power_functional": "artifacts/scenarios/20260923T155211Z/power",
     "combat_frozen": "artifacts/scenarios/20260923T121015Z/survival-pack/combat/",
-    "food_open": "artifacts/scenarios/20260923T121015Z/survival-pack/food/",
-    "temperature_open": "artifacts/scenarios/20260923T121015Z/survival-pack/temperature/",
-    "power_open": "artifacts/scenarios/20260923T121015Z/survival-pack/power/",
-    "capability_matrix": "CAPABILITY_MATRIX.md"
-  },
-  "production_emitters": {
-    "combat.py": ["set_draft", "goto", "equip_generic_job"],
-    "medical.py": ["set_work_priority", "medical_tend", "bed_rest", "set_draft"],
-    "reflexes.py": ["set_draft", "set_work_priority"],
-    "production.py": ["toggle_building_power", "tree_harvest", "safe_hunt", "growing_zone_create"],
-    "temperature_safety.py": ["seek_temperature_safety", "set_work_priority"],
-    "playbooks/crashlanded.py": ["stockpile_create", "growing_zone_create", "blueprint_place", "equip_generic_job", "bill_add", "set_research", "set_forbidden"],
-    "planner/capability_router.py": ["set_research", "growing_zone_create", "bill_add", "safe_hunt", "set_work_priority"],
-    "loop.py": ["pause", "set_speed"],
-    "saves.py": ["save_game"],
-    "lifecycle.py": ["set_speed"]
+    "medical_effect": "artifacts/scenarios/20260923T064242Z/medical/",
+    "reconciliation": "artifacts/pre50/survival/EVIDENCE_RECONCILIATION.md"
   },
   "actions": [
     {
       "semantic": "set_draft",
-      "min_set": ["draft_on", "draft_off"],
-      "status": "EFFECT_VERIFIED",
+      "status": "LIVE_EFFECT_VERIFIED",
       "emitters": ["combat", "medical", "reflexes"],
-      "evidence": [
-        "survival-pack combat FROZEN PASS: wave1+wave2 draft and stand-down",
-        "diagnostic 10_actions: draft/undraft PASS verified via ActionExecutor"
-      ],
-      "notes": "G006 reuse; combat.py frozen — do not retest for PRE50 unless regression"
-    },
-    {
-      "semantic": "goto",
-      "min_set": ["Goto"],
-      "status": "LIVE",
-      "emitters": ["combat"],
-      "evidence": [
-        "diagnostic 10_actions movement: ACCEPTED_PENDING verified (PawnJobRequest Goto)",
-        "combat rally Goto emitted in frozen combat response"
-      ],
-      "notes": "Combat rally movement effect not separately scored; temperature safety uses seek_temperature_safety not plain goto"
+      "evidence": ["survival-pack combat FROZEN PASS wave1+wave2 draft/stand-down"]
     },
     {
       "semantic": "seek_temperature_safety",
-      "min_set": ["Goto"],
-      "status": "LIVE_PENDING",
+      "status": "LIVE_EFFECT_VERIFIED",
       "emitters": ["temperature_safety"],
       "evidence": [
-        "code emits PawnJobRequest job_def=Goto semantic=seek_temperature_safety",
-        "survival-pack temperature: TEMP_SAFETY_BLOCKED_NO_SAFE_LOCATION — no Goto accepted"
-      ],
-      "notes": "G007 Track C owns proof (P003 blocked + P004 safe fixture)"
-    },
-    {
-      "semantic": "set_work_priority",
-      "min_set": ["work_priority", "growing_labour"],
-      "status": "LIVE",
-      "emitters": ["reflexes", "medical", "temperature_safety", "capability_router"],
-      "evidence": [
-        "diagnostic 10_actions work_priority PASS",
-        "survival-pack food: many set_work_priority SUCCESS (Cooking/Growing/Hunting) — RESPONSE only, not food EFFECT"
-      ],
-      "notes": "Priority SUCCESS must not be counted as food EFFECT (Track B)"
-    },
-    {
-      "semantic": "set_research",
-      "min_set": ["research_selection"],
-      "status": "LIVE",
-      "emitters": ["crashlanded", "capability_router"],
-      "evidence": ["diagnostic 10_actions research PASS SUCCESS"]
-    },
-    {
-      "semantic": "growing_zone_create",
-      "min_set": ["growing"],
-      "status": "LIVE",
-      "emitters": ["production", "crashlanded", "capability_router"],
-      "evidence": [
-        "diagnostic 10_actions growing_zone PASS ACCEPTED_PENDING found=true",
-        "production emits under food pressure when validated farm SpatialCandidate exists"
+        "20260923T160908Z moved_toward_safe_cell",
+        "offline TEMP_GOTO_ACCEPTED_NO_MOVEMENT + TEMP_SAFETY_BLOCKED_NO_SAFE_LOCATION"
       ]
     },
     {
+      "semantic": "set_work_priority",
+      "status": "LIVE_ACCEPTED",
+      "emitters": ["reflexes", "medical", "temperature_safety"],
+      "evidence": ["food/temp priority SUCCESS is FOOD_ADMIN_RESPONSE_ONLY / not effect alone"]
+    },
+    {
       "semantic": "tree_harvest",
-      "min_set": ["harvest"],
-      "status": "OFFLINE",
+      "status": "OFFLINE_VERIFIED",
       "emitters": ["production"],
-      "evidence": [
-        "production.production_intents emits designate harvest when observed plants mature",
-        "survival-pack food: zero tree_harvest (FOOD_NO_EFFECT / FOOD_ACTION_SPAM_NO_JOB)"
-      ],
-      "notes": "G008 Track B; blocked by missing scoped plant observation (see SHARED_CHANGE_REQUESTS food)"
+      "evidence": ["feasibility-gated production_intents; live food EFFECT used hunt path"]
     },
     {
       "semantic": "safe_hunt",
-      "min_set": ["hunt"],
-      "status": "OFFLINE",
-      "emitters": ["production", "capability_router"],
-      "evidence": [
-        "production emits designate hunt for safe nearby animals",
-        "survival-pack food: zero safe_hunt"
-      ],
-      "notes": "G008 Track B"
+      "status": "LIVE_EFFECT_VERIFIED",
+      "emitters": ["production"],
+      "evidence": ["20260923T161821Z food_days_up + raw_food_appeared after hunt"]
     },
     {
-      "semantic": "bill_add",
-      "min_set": ["bill_create"],
-      "status": "DEAD_PATH",
-      "emitters": ["crashlanded", "capability_router"],
-      "not_used_by": ["production food path"],
-      "evidence": [
-        "AllowedMutation bill_add has query_model=None; BillAddRequest body has no building id",
-        "crashlanded/qualify_actions pass query.building_id → authorize reject",
-        "production.py explicitly skips bills until allowlist fixed",
-        "diagnostic bills NOT_TESTABLE (no_stove); CAPABILITY_MATRIX limitation matches"
-      ],
-      "notes": "G009 N/A for current production food; P005 still needed after shared allowlist fix before cook path can be production-used. G011 blocked."
-    },
-    {
-      "semantic": "bill_update",
-      "min_set": ["bill_edit"],
-      "status": "NOT_USED",
-      "emitters": [],
-      "evidence": ["allowlisted; no production emitter found"]
-    },
-    {
-      "semantic": "bill_suspend",
-      "min_set": [],
-      "status": "NOT_USED",
-      "emitters": [],
-      "evidence": ["allowlisted; no production emitter"]
-    },
-    {
-      "semantic": "bill_delete",
-      "min_set": [],
-      "status": "NOT_USED",
-      "emitters": [],
-      "evidence": ["allowlisted; no production emitter"]
-    },
-    {
-      "semantic": "medical_tend",
-      "min_set": ["medical_tend"],
-      "status": "EFFECT_VERIFIED",
-      "emitters": ["medical"],
-      "evidence": [
-        "scenarios/20260923T064242Z/medical: medical_detected_response_treatment_verified",
-        "treatment_verification: bleed_rate_reduced + hediff_tended; harness_treated=false",
-        "controller_response: medical_tend_accepted=true"
-      ],
-      "notes": "G005 reuse; medical module unchanged this track"
-    },
-    {
-      "semantic": "bed_rest",
-      "min_set": [],
-      "status": "OFFLINE",
-      "emitters": ["medical"],
-      "evidence": ["medical emits for downed/needs_bed_rest; not required in G003 minimum; not in latest medical effect pack as primary verification"]
-    },
-    {
-      "semantic": "equip_generic_job",
-      "min_set": ["equip"],
-      "status": "LIVE_PENDING",
-      "emitters": ["combat", "crashlanded"],
-      "evidence": [
-        "combat.equip_intents: PawnJobRequest job_def=Equip via ActionExecutor",
-        "diagnostic equipment NOT_TESTABLE (no_unequipped_pawn_with_weapon)",
-        "frozen combat pack has no equip rows"
-      ],
-      "notes": "G014–G017 → coordinator P006; combat frozen so no combat.py edits"
-    },
-    {
-      "semantic": "equip_specialized",
-      "min_set": [],
-      "status": "NOT_USED",
-      "emitters": [],
-      "evidence": ["allowlisted POST /jobs/make/equip; production uses equip_generic_job only"]
-    },
-    {
-      "semantic": "blueprint_place",
-      "min_set": ["blueprint"],
-      "status": "LIVE",
-      "emitters": ["crashlanded"],
-      "evidence": ["diagnostic 10_actions blueprint PASS ACCEPTED_PENDING"]
-    },
-    {
-      "semantic": "stockpile_create",
-      "min_set": ["stockpile"],
-      "status": "LIVE",
-      "emitters": ["crashlanded"],
-      "evidence": ["diagnostic 10_actions stockpile PASS; zone_count verified; offline idempotency ALREADY_SATISFIED"]
-    },
-    {
-      "semantic": "stockpile_update",
-      "min_set": [],
-      "status": "NOT_USED",
-      "emitters": [],
-      "evidence": ["allowlisted; no production emitter"]
-    },
-    {
-      "semantic": "stockpile_delete",
-      "min_set": [],
-      "status": "NOT_USED",
-      "emitters": [],
-      "evidence": ["allowlisted; no production emitter"]
-    },
-    {
-      "semantic": "set_forbidden",
-      "min_set": ["forbidden_toggle"],
-      "status": "LIVE",
-      "emitters": ["crashlanded"],
-      "evidence": ["diagnostic 10_actions set_forbidden PASS SUCCESS"]
-    },
-    {
-      "semantic": "save_game",
-      "min_set": ["save"],
-      "status": "LIVE",
-      "emitters": ["saves"],
-      "evidence": ["diagnostic 10_actions save PASS ACCEPTED_PENDING save_exists=true"]
-    },
-    {
-      "semantic": "pause",
-      "min_set": ["speed_pause"],
-      "status": "LIVE",
-      "emitters": ["loop"],
-      "evidence": ["diagnostic 10_actions pause_resume PASS"]
-    },
-    {
-      "semantic": "set_speed",
-      "min_set": ["speed_pause"],
-      "status": "LIVE",
-      "emitters": ["loop", "lifecycle"],
-      "evidence": ["diagnostic 10_actions speed PASS; pause resume uses set_speed"]
+      "semantic": "growing_zone_create",
+      "status": "LIVE_ACCEPTED",
+      "emitters": ["production"],
+      "evidence": ["emitted under food pressure with validated farm candidate"]
     },
     {
       "semantic": "toggle_building_power",
-      "min_set": [],
-      "status": "OFFLINE",
+      "status": "LIVE_EFFECT_VERIFIED",
       "emitters": ["production"],
       "evidence": [
-        "production._power_recovery_intents emits powerOn=true for flicked-off fuel generators",
-        "survival-pack power: POWER_DETECTION_TIMEOUT — recovery effect not live-verified yet"
-      ],
-      "notes": "Track A / P001 owns live recovery EFFECT"
+        "20260923T155211Z power_outage_detected_recovered",
+        "offline RESET_FAIL calm-restore reconcile"
+      ]
+    },
+    {
+      "semantic": "equip_generic_job",
+      "status": "LIVE_ACCEPTED",
+      "emitters": ["production", "combat"],
+      "evidence": [
+        "food path ACCEPTED_PENDING during 161821Z",
+        "worn-equipment readback deferred Phase 3 P006"
+      ]
+    },
+    {
+      "semantic": "medical_tend",
+      "status": "LIVE_EFFECT_VERIFIED",
+      "emitters": ["medical"],
+      "evidence": ["20260923T064242Z medical effect pack reused"]
+    },
+    {
+      "semantic": "bill_add",
+      "status": "NOT_USED",
+      "emitters": [],
+      "evidence": ["production food path deliberately omits bill_add"]
     }
   ],
-  "minimum_set_summary": {
-    "draft_on_off": "EFFECT_VERIFIED",
-    "Goto": "LIVE (plain); seek_temperature_safety LIVE_PENDING Track C",
-    "work_priority": "LIVE",
-    "research_selection": "LIVE",
-    "growing": "LIVE",
-    "harvest": "OFFLINE (Track B)",
-    "hunt": "OFFLINE (Track B)",
-    "bill_create_edit": "DEAD_PATH / NOT_USED by production food; P005 after shared fix",
-    "medical_tend": "EFFECT_VERIFIED",
-    "equip": "LIVE_PENDING P006",
-    "blueprint": "LIVE",
-    "stockpile": "LIVE",
-    "forbidden_toggle": "LIVE",
-    "save": "LIVE",
-    "speed_pause": "LIVE"
-  },
-  "counts": {
-    "EFFECT_VERIFIED": 2,
-    "LIVE": 9,
-    "OFFLINE": 4,
-    "LIVE_PENDING": 2,
-    "DEAD_PATH": 1,
-    "NOT_USED": 6
-  },
-  "live_microchecks_deferred": {
-    "P005_bill": {
-      "needed_if": "bill_add allowlist gains building_id query and production/playbook uses bills",
-      "current": "deferred_to_coordinator; production food omits bills today",
-      "rules": ["G010 qual stove OK", "G011 ActionExecutor bill_add/update", "G012 read API confirms", "G013 harness must not cook"]
-    },
-    "P006_equip": {
-      "needed": true,
-      "reason": "combat emits equip_generic_job; no EFFECT_VERIFIED readback yet",
-      "rules": ["G015 qual weapon OK", "G016 ActionExecutor only", "G017 equipment readback changes"]
-    }
-  },
-  "g018_model_isolation": {
-    "pass": true,
-    "notes": "Planners/Needle forbidden from raw RIMAPI and draft/goto/equip/tend mutations; qualification rimplayer-test routes not on ActionExecutor allowlist; diagnostic cache_* are diagnostic_only"
-  },
-  "g020_verdict": "PARTIAL",
-  "g020_reason": "Core admin/day0 actions LIVE; medical tend + combat draft EFFECT_VERIFIED; bills DEAD_PATH; equip/harvest/hunt/temp-Goto/power-recovery live effects owned by peer tracks or P005/P006",
-  "ready_to_freeze": false,
-  "files_changed_this_track": [
-    "artifacts/pre50/ACTION_CERTIFICATION.json",
-    "artifacts/scenarios/_wip/SHARED_CHANGE_REQUESTS_actions_pre50.md"
-  ]
+  "p50_03_offline": {
+    "food_effect_states": [
+      "FOOD_ADMIN_RESPONSE_ONLY",
+      "FOOD_PRODUCTIVE_ACTION",
+      "FOOD_EFFECT_VERIFIED",
+      "FOOD_BLOCKED_NO_FEASIBLE_SOURCE"
+    ],
+    "temperature": ["TEMP_GOTO_ACCEPTED_NO_MOVEMENT", "TEMP_SAFETY_BLOCKED_NO_SAFE_LOCATION"],
+    "power": ["UNKNOWN_NE_HEALTHY", "RESET_FAIL_RECONCILE", "DETECTION_FIXTURE"],
+    "watchdogs_promoted": ["ACTION_NO_EFFECT_LOOP", "PENDING_ACTIONS_PAST_HORIZON"]
+  }
 }

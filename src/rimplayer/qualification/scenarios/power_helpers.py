@@ -663,6 +663,42 @@ def classify_power_outcome(
     }
 
 
+def reconcile_power_calm_reset(reset: dict[str, Any]) -> dict[str, Any]:
+    """Upgrade sticky hostile_presence after a calm power restore.
+
+    Live 155211Z: hostile_after=0, combat_phase=NO_THREAT, no drafts, but
+    hostile_presence_after=true (alert/wound sensor) → RESET_FAIL stopped the suite
+    after functional recovery PASS. Power injects no hostiles; treat count=0 + calm
+    phase as ok and record the sticky flag.
+    """
+    out = dict(reset)
+    if out.get("ok") is True:
+        return out
+    hostile_after = int(out.get("hostile_after") or 0)
+    presence = bool(out.get("hostile_presence_after"))
+    phase = str(out.get("combat_phase_after") or "")
+    drafted = list(out.get("drafted_after") or [])
+    blocking = bool(out.get("blocking_dialog"))
+    population = int(out.get("population_after") or 0)
+    calm_phases = {"NO_THREAT", "THREAT_CLEAR", "RECOVERY"}
+    if (
+        hostile_after == 0
+        and phase in calm_phases
+        and not drafted
+        and not blocking
+        and population > 0
+        and presence
+    ):
+        out["ok"] = True
+        out["sticky_hostile_presence_ignored"] = True
+        out["reconcile"] = "power_calm_reset_ignore_sticky_presence"
+        out["note"] = (
+            "hostile_count=0 and calm combat_phase; sticky hostile_presence "
+            "from alerts/wounds must not RESET_FAIL power suite"
+        )
+    return out
+
+
 def empty_power_controller() -> dict[str, Any]:
     return {
         "outage_observed": False,

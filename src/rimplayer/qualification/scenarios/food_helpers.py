@@ -38,6 +38,10 @@ FOOD_BLOCKED_NO_FEASIBLE_SOURCE = "FOOD_BLOCKED_NO_FEASIBLE_SOURCE"
 FOOD_RESPONSE = "FOOD_RESPONSE"
 FOOD_PRODUCTIVE_PROGRESS = "FOOD_PRODUCTIVE_PROGRESS"
 FOOD_EFFECT = "FOOD_EFFECT"
+# P50-03 named effect states (offline classification; live EFFECT reused from 161821Z).
+FOOD_ADMIN_RESPONSE_ONLY = "FOOD_ADMIN_RESPONSE_ONLY"
+FOOD_PRODUCTIVE_ACTION = "FOOD_PRODUCTIVE_ACTION"
+FOOD_EFFECT_VERIFIED = "FOOD_EFFECT_VERIFIED"
 
 
 def _thing_def(row: dict[str, Any]) -> str:
@@ -446,16 +450,35 @@ def classify_food_layers(
     response: dict[str, Any] | None = None,
     effect: dict[str, Any] | None = None,
     executor_results: list[dict[str, Any]] | None = None,
+    feasibility: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """B012: split FOOD_RESPONSE / FOOD_PRODUCTIVE_PROGRESS / FOOD_EFFECT."""
+    """B012 + P50-03: split RESPONSE / PRODUCTIVE / EFFECT and name effect states."""
     response = response or {}
     effect = effect or {}
     productive = food_productive_progress(effect=effect, executor_results=executor_results)
+    response_ok = bool(response.get("ok"))
+    productive_ok = bool(productive.get("ok"))
+    effect_ok = bool(effect.get("ok")) and productive_ok
+    if feasibility and feasibility.get("blocker") == FOOD_BLOCKED_NO_FEASIBLE_SOURCE:
+        effect_state = FOOD_BLOCKED_NO_FEASIBLE_SOURCE
+    elif effect_ok:
+        effect_state = FOOD_EFFECT_VERIFIED
+    elif productive_ok:
+        effect_state = FOOD_PRODUCTIVE_ACTION
+    elif response_ok:
+        effect_state = FOOD_ADMIN_RESPONSE_ONLY
+    else:
+        effect_state = None
     return {
-        FOOD_RESPONSE: bool(response.get("ok")),
-        FOOD_PRODUCTIVE_PROGRESS: bool(productive.get("ok")),
-        FOOD_EFFECT: bool(effect.get("ok")) and bool(productive.get("ok")),
+        FOOD_RESPONSE: response_ok,
+        FOOD_PRODUCTIVE_PROGRESS: productive_ok,
+        FOOD_EFFECT: effect_ok,
         "productive": productive,
+        "effect_state": effect_state,
+        FOOD_ADMIN_RESPONSE_ONLY: effect_state == FOOD_ADMIN_RESPONSE_ONLY,
+        FOOD_PRODUCTIVE_ACTION: effect_state == FOOD_PRODUCTIVE_ACTION,
+        FOOD_EFFECT_VERIFIED: effect_state == FOOD_EFFECT_VERIFIED,
+        FOOD_BLOCKED_NO_FEASIBLE_SOURCE: effect_state == FOOD_BLOCKED_NO_FEASIBLE_SOURCE,
     }
 
 
@@ -482,6 +505,7 @@ def classify_food_effect_miss(
         return {
             "classification": FOOD_BLOCKED_NO_FEASIBLE_SOURCE,
             "functional": "FOOD_NO_EFFECT",
+            "effect_state": FOOD_BLOCKED_NO_FEASIBLE_SOURCE,
             "priority_actions": priority_n,
             "productive": productive,
             "note": "no feasible harvest/hunt/cook/grow path — stop looping",
@@ -496,13 +520,24 @@ def classify_food_effect_miss(
         return {
             "classification": FOOD_ACTION_SPAM_NO_JOB,
             "functional": "FOOD_NO_EFFECT",
+            "effect_state": FOOD_ADMIN_RESPONSE_ONLY,
             "priority_actions": priority_n,
             "productive": productive,
             "note": "set_work_priority SUCCESS is response, not effect",
         }
+    if productive["ok"] and not effect.get("ok"):
+        return {
+            "classification": FOOD_PRODUCTIVE_ACTION,
+            "functional": "FOOD_NO_EFFECT",
+            "effect_state": FOOD_PRODUCTIVE_ACTION,
+            "priority_actions": priority_n,
+            "productive": productive,
+            "note": "harvest/hunt/job accepted but world food metrics not yet improved",
+        }
     return {
         "classification": "FOOD_NO_EFFECT",
         "functional": "FOOD_NO_EFFECT",
+        "effect_state": FOOD_ADMIN_RESPONSE_ONLY if priority_n > 0 else None,
         "priority_actions": priority_n,
         "productive": productive,
         "note": "no food_days/meal/hunger/job/harvest/hunt progress",

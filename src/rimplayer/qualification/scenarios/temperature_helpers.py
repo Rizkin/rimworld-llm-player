@@ -17,6 +17,9 @@ from rimplayer.work_policy import pawn_work_rows
 HEAT_EMERGENCY_MIN_C = 50.0
 COLD_EMERGENCY_MAX_C = -10.0
 
+# P50-03: Goto ACCEPTED but pawn never moved toward the safe cell.
+TEMP_GOTO_ACCEPTED_NO_MOVEMENT = "TEMP_GOTO_ACCEPTED_NO_MOVEMENT"
+
 PASS_RESULTS = frozenset(
     {
         ActionResult.SUCCESS,
@@ -645,6 +648,40 @@ def temperature_effect_observed(
         "pawns_before_count": len(pawns_before),
         "pawns_after_count": len(pawns_after),
         "still_unsafe": still_unsafe,
+    }
+
+
+def classify_temperature_effect_miss(
+    *,
+    effect: dict[str, Any] | None,
+    controller: dict[str, Any] | None = None,
+    blocked: str | None = None,
+) -> dict[str, Any]:
+    """Name temperature effect misses (blocked vs stationary Goto vs generic)."""
+    effect = effect or {}
+    controller = controller or {}
+    if blocked == TEMP_SAFETY_BLOCKED_NO_SAFE_LOCATION or controller.get(
+        "temperature_safety_blocked"
+    ) == TEMP_SAFETY_BLOCKED_NO_SAFE_LOCATION:
+        return {
+            "classification": TEMP_SAFETY_BLOCKED_NO_SAFE_LOCATION,
+            "functional": "TEMP_NO_EFFECT",
+            "note": "no resolvable safer cell — do not invent Goto",
+        }
+    goto_accepted = bool(controller.get("temperature_safety_goto_accepted"))
+    stationary = bool(effect.get("stationary_goto_not_pass"))
+    if goto_accepted and (stationary or (not effect.get("ok") and effect.get("still_unsafe"))):
+        moved = "moved_toward_safe_cell" in (effect.get("reasons") or [])
+        if not moved:
+            return {
+                "classification": TEMP_GOTO_ACCEPTED_NO_MOVEMENT,
+                "functional": "TEMP_NO_EFFECT",
+                "note": "seek_temperature_safety Goto accepted but pawn did not move",
+            }
+    return {
+        "classification": "TEMP_NO_EFFECT",
+        "functional": "TEMP_NO_EFFECT",
+        "note": "temperature response without observed colony effect",
     }
 
 

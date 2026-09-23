@@ -1,0 +1,33 @@
+{
+  "generated_at": "2026-09-23T18:15:00Z",
+  "phase": "P50-03-OFFLINE",
+  "live_microchecks": "DEFERRED_PHASE_3",
+  "action_effect_watchdog": {
+    "module": "rimplayer.watchdogs.action_effect",
+    "code": "ACTION_NO_EFFECT_LOOP",
+    "repeat_limit": 5,
+    "loop_wiring": "SCR-P50-03-watchdogs-and-survival-state"
+  },
+  "pending_horizon_watchdog": {
+    "module": "rimplayer.watchdogs.pending_horizon",
+    "code": "PENDING_ACTIONS_PAST_HORIZON",
+    "horizon_ticks": 15000,
+    "reconcile": "Ledger.complete_pending via SCR"
+  },
+  "reused_live_effects": {
+    "food": {
+      "artifact": "artifacts/scenarios/20260923T161821Z/food",
+      "effect_state": "FOOD_EFFECT_VERIFIED",
+      "reasons": ["food_days_up", "raw_food_appeared"]
+    },
+    "temperature": {
+      "artifact": "artifacts/scenarios/20260923T160908Z/temperature",
+      "reasons": ["moved_toward_safe_cell"]
+    },
+    "power": {
+      "artifact": "artifacts/scenarios/20260923T155211Z/power",
+      "reasons": ["margin_improved", "generation_restored"],
+      "harness_fix": "reconcile_power_calm_reset"
+    }
+  }
+}

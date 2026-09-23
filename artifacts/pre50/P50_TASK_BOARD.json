@@ -1,13 +1,13 @@
 ﻿{
     "soak_50d":  "NOT_STARTED",
-    "updated_at":  "2026-09-23T18:06:00Z",
+    "updated_at":  "2026-09-23T18:20:00Z",
     "PRE50_READY":  false,
     "worktrees":  {
                       "P50-03":  {
                                      "branch":  "p50/03-survival-closure",
                                      "path":  "D:\\Rim_worldplayer-p50-03",
                                      "runtime":  "runtime/p50_03",
-                                     "status":  "NOT_STARTED"
+                                     "status":  "OFFLINE_COMPLETE"
                                  },
                       "P50-01":  {
                                      "branch":  "p50/01-intelligence-runtime",
@@ -77,8 +77,13 @@
                                   "owns":  "pre-soak qualification"
                               },
                    "P50-03":  {
-                                  "state":  "NOT_STARTED",
-                                  "owns":  "survival closure"
+                                  "state":  "OFFLINE_COMPLETE",
+                                  "owns":  "survival closure",
+                                  "artifacts":  "artifacts/pre50/survival/",
+                                  "scrs":  [
+                                               "SCR-P50-03-watchdogs-and-survival-state",
+                                               "SCR-P50-03-reflexes-food-claim-ownership"
+                                           ]
                               }
                },
     "awaiting_operator_go":  false

@@ -1,4 +1,9 @@
-"""Soak watchdogs (plan §§29–37). Pure evaluators; harness decides fail-fast vs degrade."""
+"""Soak watchdogs (plan §§29–37). Pure evaluators; harness decides fail-fast vs degrade.
+
+Action-effect and pending-horizon evaluators live in ``rimplayer.watchdogs``
+(production library). Soak keeps soak-only evaluators here and re-exports the
+promoted APIs for existing imports.
+"""
 
 from __future__ import annotations
 
@@ -8,37 +13,41 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from rimplayer.qualification.soak.constants import (
-    ACTION_SPAM_REPEAT_LIMIT,
-    PENDING_VERIFICATION_HORIZON_TICKS,
     PLANNER_SPAM_REPEAT_LIMIT,
     STALL_EXEMPT_PAUSE_OWNERS,
     TICK_STALL_WALL_SECONDS,
-    WD_ACTION_NO_EFFECT_LOOP,
     WD_CLOUD_TIMEOUT,
     WD_DASHBOARD_UNHEALTHY,
     WD_DB_UNHEALTHY,
     WD_NEEDLE_TIMEOUT,
-    WD_PENDING_HORIZON,
     WD_PLANNER_SPAM,
     WD_RAG_DEGRADED,
     WD_TICK_STALL,
 )
+from rimplayer.watchdogs.action_effect import (
+    ActionSpamTracker,
+    action_effect_fingerprint,
+    evaluate_action_spam,
+)
+from rimplayer.watchdogs.pending_horizon import evaluate_pending_horizon
+from rimplayer.watchdogs.types import WatchdogFinding
 
-
-@dataclass(frozen=True)
-class WatchdogFinding:
-    code: str
-    severity: str  # fail_fast | escalate | degrade | info
-    message: str
-    details: dict[str, Any] = field(default_factory=dict)
-
-    def as_dict(self) -> dict[str, Any]:
-        return {
-            "code": self.code,
-            "severity": self.severity,
-            "message": self.message,
-            "details": dict(self.details),
-        }
+__all__ = [
+    "ActionSpamTracker",
+    "PlannerSpamTracker",
+    "WatchdogFinding",
+    "action_effect_fingerprint",
+    "evaluate_action_spam",
+    "evaluate_cloud_timeout",
+    "evaluate_dashboard_health",
+    "evaluate_db_health",
+    "evaluate_needle_timeout",
+    "evaluate_pending_horizon",
+    "evaluate_planner_spam",
+    "evaluate_rag_failure",
+    "evaluate_tick_stall",
+    "planner_proposal_fingerprint",
+]
 
 
 def evaluate_tick_stall(
@@ -99,52 +108,6 @@ def evaluate_tick_stall(
     )
 
 
-def action_effect_fingerprint(
-    *,
-    semantic: str,
-    target: Any,
-    desired_state: Any,
-) -> str:
-    blob = json.dumps(
-        {"semantic": semantic, "target": target, "desired_state": desired_state},
-        sort_keys=True,
-        default=str,
-    )
-    return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:24]
-
-
-def evaluate_action_spam(
-    *,
-    semantic: str,
-    target: Any,
-    desired_state: Any,
-    had_effect: bool,
-    recent_same_count: int,
-    limit: int = ACTION_SPAM_REPEAT_LIMIT,
-) -> WatchdogFinding | None:
-    """Same semantic/target/desired with no effect → ACTION_NO_EFFECT_LOOP."""
-    if had_effect:
-        return None
-    if recent_same_count < limit:
-        return None
-    fp = action_effect_fingerprint(
-        semantic=semantic, target=target, desired_state=desired_state
-    )
-    return WatchdogFinding(
-        code=WD_ACTION_NO_EFFECT_LOOP,
-        severity="escalate",
-        message="repeated action with no verified effect",
-        details={
-            "fingerprint": fp,
-            "semantic": semantic,
-            "target": target,
-            "desired_state": desired_state,
-            "recent_same_count": recent_same_count,
-            "limit": limit,
-        },
-    )
-
-
 def planner_proposal_fingerprint(*, layer: str, proposal: Any, reason: str | None = None) -> str:
     blob = json.dumps(
         {"layer": layer, "proposal": proposal, "reason": reason},
@@ -181,35 +144,6 @@ def evaluate_planner_spam(
             "recent_equivalent_count": recent_equivalent_count,
             "limit": limit,
         },
-    )
-
-
-def evaluate_pending_horizon(
-    *,
-    pending_actions: list[dict[str, Any]],
-    current_tick: int,
-    horizon_ticks: int = PENDING_VERIFICATION_HORIZON_TICKS,
-) -> WatchdogFinding | None:
-    """Pending past verification horizon must be reconciled (no endless pending)."""
-    overdue: list[dict[str, Any]] = []
-    for item in pending_actions:
-        created = int(item.get("created_game_tick") or item.get("tick") or 0)
-        age = int(current_tick) - created
-        if age > horizon_ticks:
-            overdue.append(
-                {
-                    "id": item.get("id") or item.get("action_id"),
-                    "semantic": item.get("semantic") or item.get("kind"),
-                    "age_ticks": age,
-                }
-            )
-    if not overdue:
-        return None
-    return WatchdogFinding(
-        code=WD_PENDING_HORIZON,
-        severity="escalate",
-        message=f"{len(overdue)} pending action(s) past verification horizon",
-        details={"overdue": overdue[:20], "horizon_ticks": horizon_ticks},
     )
 
 
@@ -321,36 +255,6 @@ def evaluate_rag_failure(*, failed: bool, mode: str | None = None) -> WatchdogFi
         message="RAG failure; continue without RAG",
         details={"mode": mode, "continue_planner": True, "block_game": False},
     )
-
-
-@dataclass
-class ActionSpamTracker:
-    """In-memory counter for identical no-effect actions."""
-
-    counts: dict[str, int] = field(default_factory=dict)
-
-    def note(
-        self,
-        *,
-        semantic: str,
-        target: Any,
-        desired_state: Any,
-        had_effect: bool,
-    ) -> WatchdogFinding | None:
-        fp = action_effect_fingerprint(
-            semantic=semantic, target=target, desired_state=desired_state
-        )
-        if had_effect:
-            self.counts.pop(fp, None)
-            return None
-        self.counts[fp] = self.counts.get(fp, 0) + 1
-        return evaluate_action_spam(
-            semantic=semantic,
-            target=target,
-            desired_state=desired_state,
-            had_effect=False,
-            recent_same_count=self.counts[fp],
-        )
 
 
 @dataclass
