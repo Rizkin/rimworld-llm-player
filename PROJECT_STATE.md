@@ -1,7 +1,7 @@
 # RIMPLAYER PROJECT STATE
 
 Last updated: 2026-09-24
-Repository commit: see git tip on refactor/active-core-01 (Phase 3 one-tracker)
+Repository commit: e5362b7 (+ Phase 5 report artifacts on tip after commit)
 State schema version: 1.0
 
 ## Development Branch History
@@ -23,15 +23,15 @@ RimPlayer is a Windows Python controller that plays live RimWorld 1.5.4063 throu
 
 **Currently active:** GameLoop + observer + SQLite ledger + ActionExecutor; food/temp/power/equip survival; combat director (frozen); Grand/Commander/Needle production path; intelligence runtime; lexical KB + RAG SHADOW; dashboard command center; qualify intelligence / intelligence-runtime / pre50.
 
-**Works:** Gates 0A–9A live PASS (historical). P50-01 LIVE_PASS (0 intel mutations). P50-02 Tier-1 offline PASS. P50-03 food/temp/power selective LIVE_PASS. P50-04 dashboard LIVE_PASS. `PRE50_READY=true`. Offline gate on integration tip: ruff/mypy/pytest **1141**/1 skipped, Vitest 22, npm build PASS.
+**Works:** Gates 0A–9A live PASS (historical). P50-01 LIVE_PASS (0 intel mutations). P50-02 Tier-1 offline PASS. P50-03 food/temp/power selective LIVE_PASS. P50-04 dashboard LIVE_PASS. `PRE50_READY=true`. ACTIVE-CORE-01 Phase 5 offline gate PASS: ruff/mypy/pytest **1129**/2 skipped, Vitest 22, npm build, validate_kb, check_project_state.
 
 **Broken / historical FAIL (not current next step):** compressed all-layer smoke `cab98cb4` (Grand boundary miss, APIConnectionError, Commander schema) — see SQLite/ledger + `runtime/logs/rimplayer.log`; archived tracker §22.
 
-**Degraded / accepted gaps:** P50-02 Tier-2 OpenRouter NOT_RUN (no API key). P50-04 no IDE browser MCP (HTTP/WS accepted). Semantic/vector RAG OFF. Needle RAG OFF. Blocking Dialog Manager offline-only (no fresh live PASS). Optional `/alerts` page not built.
+**Degraded / accepted gaps:** P50-02 Tier-2 OpenRouter NOT_RUN (no API key). P50-04 no IDE browser MCP (HTTP/WS accepted). Semantic/vector RAG OFF. Needle RAG OFF. Blocking Dialog Manager offline-only (no fresh live PASS). Optional `/alerts` page not built. Phase 5 live short check BLOCKED (RIMAPI unreachable at verify time).
 
 **Frozen:** combat; food; temperature; power; actions_equip; dialogs; hierarchy (see §13). Semantic RAG FROZEN_OFF.
 
-**Exact next step:** STOP — await explicit operator **GO** for soak50 fingerprint revalidate → immutable lock → dashboard → ONE 50-day colony. Do **not** write `soak50_lock`, start soak, or touch Gate 9B without GO. ACTIVE-CORE-01 Phase 5 verify remains after Phase 4 debug bundle.
+**Exact next step:** ACTIVE-CORE-01 **PASS** — STOP for operator review. Await explicit soak **GO** (fingerprint revalidate → immutable lock → dashboard → ONE 50-day). Do **not** write `soak50_lock`, start soak, resume P50-01..05, or touch Gate 9B without GO.
 
 ## 2. ENVIRONMENT
 
@@ -145,26 +145,28 @@ Fingerprint/category summary belongs in diagnostic artifacts; PROJECT_STATE only
 
 ## 9. ACTIVE TEST / QUALIFICATION STATUS
 
-| Check | Last recorded (P50 integration tip) |
+| Check | Last recorded (ACTIVE-CORE-01 Phase 5 @ e5362b7) |
 | --- | --- |
 | ruff | PASS |
-| mypy `src/rimplayer` | PASS (~320 files at tip) |
-| pytest | **1141 passed**, 1 skipped (do not treat older counts as current) |
+| mypy `src/rimplayer` | PASS (312 files) |
+| pytest | **1129 passed**, 2 skipped |
 | dashboard Vitest | 22 passed |
 | dashboard `npm run build` | PASS |
-| `validate_kb` | PASS |
+| `validate_kb` | PASS (190 sources, 958 records) |
+| `scripts/check_project_state.py` | PASS |
 
 Short live qualifications (BOT_DISPOSABLE_TEST only):
 
 | Qual | Result |
 | --- | --- |
-| `qualify intelligence-runtime` | LIVE_PASS |
+| `qualify intelligence-runtime` | LIVE_PASS (historical P50-01); Phase 5 re-run **BLOCKED** (RIMAPI down) |
+| `diagnose bundle` (Phase 5) | Diagnostic stage PASS; `rimapi=unreachable` evidence in `artifacts/diagnostic/20260924T055715Z/` |
 | `qualify pre50` | PRE50_READY=true |
 | survival-open selective food/temp/power | LIVE_PASS 3/3 |
 | dashboard-check / P50-04 | LIVE_PASS |
 | Combat waves | SKIPPED_FROZEN |
 
-ACTIVE-CORE-01 Phase 5 full offline re-gate is still pending (after Phase 4).
+ACTIVE-CORE-01 Phase 5 offline gate **PASS**. Live short **BLOCKED** (not LIVE_PASS). Report: `artifacts/refactor/ACTIVE_CORE_01_REPORT.md`.
 
 ## 10. ACTIVE CLI
 
@@ -275,11 +277,11 @@ Starting Gate 9B requires a **separate** explicit operator decision (not soak GO
 
 ## 18. EXACT NEXT STEPS
 
-1. Finish ACTIVE-CORE-01 Phase 4 (bounded `diagnose`/`doctor` debug bundle) if not done.
-2. Phase 5 offline gate: `ruff` + `mypy` + `pytest -q` + `validate_kb` + dashboard test/build; write SIZE/MODULE/REPORT artifacts.
-3. Operator reviews `PROJECT_STATE.md` (this file) and ACTIVE-CORE report; **STOP** feature work until review.
+1. **DONE:** ACTIVE-CORE-01 Phases 0–5 (inventory, HIGH archive, PROJECT_STATE, diagnose bundle, offline gate + report). Verdict **PASS**; live short BLOCKED (RIMAPI down at verify).
+2. **STOP** — operator reviews `PROJECT_STATE.md` + `artifacts/refactor/ACTIVE_CORE_01_REPORT.md`. Do **not** resume P50-01..05 implementation.
+3. Optional when RIMAPI up: short `diagnose bundle` and/or `qualify intelligence-runtime` (0 intel mutations) on BOT_DISPOSABLE_TEST to clear Phase 5 live BLOCKED.
 4. On explicit soak **GO** only: revalidate fingerprints + ModsConfig + versions → refuse on drift → write immutable `soak50_lock` → start dashboard → ONE 50-day colony.
-5. Do **not** start Gate 9B from soak GO; require a separate decision.
+5. Do **not** start Gate 9B from soak GO; require a separate decision. Combat remains FROZEN.
 
 ## 19. PROTECTED INVARIANTS
 
@@ -298,21 +300,24 @@ Starting Gate 9B requires a **separate** explicit operator decision (not soak GO
 
 ```text
 CURRENT STATUS:
-  Branch refactor/active-core-01 (from p50/integration @ 0416c15).
+  Branch refactor/active-core-01 (from p50/integration @ 0416c15); tip e5362b7.
   PRE50_READY=true; AWAITING_OPERATOR_GO=true; soak50_lock=false; Gate9B=UNTOUCHED.
   Combat FROZEN. Food/temp/power FROZEN_PASS. P50-01..04 frozen as historical refs.
-  ACTIVE-CORE-01: Phase 3 one-tracker consolidation; archive HIGH slices done.
+  ACTIVE-CORE-01 PASS (Phase 5 offline). Live short BLOCKED (RIMAPI unreachable).
+  Report: artifacts/refactor/ACTIVE_CORE_01_REPORT.md
 
 ACTIVE BLOCKERS:
   None technical for PRE50 — waiting on operator GO for soak.
+  Phase 5 live re-verify blocked until RIMAPI is up (optional).
   Do not treat historical cab98cb4 smoke FAIL as the campaign tip.
 
 NEXT COMMAND/TASK:
-  Complete ACTIVE-CORE Phase 4–5 verify OR await operator soak GO.
+  STOP for operator review. Await soak GO (or optional live diagnose/qualify when RIMAPI up).
   Read PROJECT_STATE.md; failures → SQLite failures + artifacts/diagnostic + runtime/logs.
 
 DO NOT:
   Write soak50_lock / start 50-day run / start Gate 9B without explicit GO.
+  Resume P50-01..05 implementation from this consolidation pass.
   Edit combat while FROZEN.
   Merge wholesale from p50/01..04 worktrees.
   Create new root STATUS/CHECKLIST/ERROR_LOG/IMPLEMENTATION_STATUS trackers.

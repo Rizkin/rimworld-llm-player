@@ -1,0 +1,797 @@
+{
+  "schema_version": 1,
+  "phase": "ACTIVE-CORE-01 Phase 5",
+  "timestamp_utc": "2026-09-24T05:57:14Z",
+  "commit": "e5362b7",
+  "top_level_modules": [
+    {
+      "name": "alert_kinds",
+      "kind": "module",
+      "path": "src\\rimplayer\\alert_kinds.py",
+      "why_exists": "Alert taxonomy / kind definitions for dashboard and loop alerts"
+    },
+    {
+      "name": "alerts",
+      "kind": "package",
+      "path": "src\\rimplayer\\alerts",
+      "why_exists": "Alert emission and projection used by GameLoop and dashboard"
+    },
+    {
+      "name": "arbiter",
+      "kind": "module",
+      "path": "src\\rimplayer\\arbiter.py",
+      "why_exists": "Intent arbitration before ActionExecutor"
+    },
+    {
+      "name": "authorization",
+      "kind": "module",
+      "path": "src\\rimplayer\\authorization.py",
+      "why_exists": "Mutation allowlist / AllowedMutation gate"
+    },
+    {
+      "name": "benchmark",
+      "kind": "module",
+      "path": "src\\rimplayer\\benchmark.py",
+      "why_exists": "ACTIVE_COMPAT / MEDIUM \u2014 Gate/benchmark harness kept; not soak"
+    },
+    {
+      "name": "benchmark_runner",
+      "kind": "module",
+      "path": "src\\rimplayer\\benchmark_runner.py",
+      "why_exists": "ACTIVE_COMPAT \u2014 historical benchmark runner wiring"
+    },
+    {
+      "name": "bind_facts",
+      "kind": "module",
+      "path": "src\\rimplayer\\bind_facts.py",
+      "why_exists": "Bind/capability fact helpers for doctor and qualify"
+    },
+    {
+      "name": "blocking_dialog",
+      "kind": "package",
+      "path": "src\\rimplayer\\blocking_dialog",
+      "why_exists": "Blocking dialog manager (FROZEN_PASS offline)"
+    },
+    {
+      "name": "capabilities",
+      "kind": "module",
+      "path": "src\\rimplayer\\capabilities.py",
+      "why_exists": "Capability discovery CLI surface"
+    },
+    {
+      "name": "capability_catalog",
+      "kind": "module",
+      "path": "src\\rimplayer\\capability_catalog.py",
+      "why_exists": "Catalog of known capabilities for discovery"
+    },
+    {
+      "name": "classify",
+      "kind": "module",
+      "path": "src\\rimplayer\\classify.py",
+      "why_exists": "Classification helpers for failures/alerts"
+    },
+    {
+      "name": "cli",
+      "kind": "module",
+      "path": "src\\rimplayer\\cli.py",
+      "why_exists": "Top-level argparse entry (python -m rimplayer)"
+    },
+    {
+      "name": "cloud",
+      "kind": "package",
+      "path": "src\\rimplayer\\cloud",
+      "why_exists": "OpenRouter / cloud Commander client"
+    },
+    {
+      "name": "cloud_smoke",
+      "kind": "module",
+      "path": "src\\rimplayer\\cloud_smoke.py",
+      "why_exists": "ACTIVE_VALIDATION smoke for cloud path"
+    },
+    {
+      "name": "combat",
+      "kind": "module",
+      "path": "src\\rimplayer\\combat.py",
+      "why_exists": "Combat director \u2014 FROZEN; do not edit without thaw"
+    },
+    {
+      "name": "combat_smoke",
+      "kind": "module",
+      "path": "src\\rimplayer\\combat_smoke.py",
+      "why_exists": "ACTIVE_VALIDATION combat smoke (waves SKIPPED_FROZEN)"
+    },
+    {
+      "name": "config",
+      "kind": "module",
+      "path": "src\\rimplayer\\config.py",
+      "why_exists": "Settings / env loading"
+    },
+    {
+      "name": "dashboard",
+      "kind": "package",
+      "path": "src\\rimplayer\\dashboard",
+      "why_exists": "Command-center FastAPI + SQLite projections"
+    },
+    {
+      "name": "day0_start",
+      "kind": "module",
+      "path": "src\\rimplayer\\day0_start.py",
+      "why_exists": "Day-0 colony start helpers for qualify/lifecycle"
+    },
+    {
+      "name": "demo_start",
+      "kind": "module",
+      "path": "src\\rimplayer\\demo_start.py",
+      "why_exists": "Demo start helpers for short demos"
+    },
+    {
+      "name": "diagnostic",
+      "kind": "package",
+      "path": "src\\rimplayer\\diagnostic",
+      "why_exists": "Doctor/diagnose harness + ACTIVE_DIAGNOSTIC debug bundle"
+    },
+    {
+      "name": "dialogs",
+      "kind": "module",
+      "path": "src\\rimplayer\\dialogs.py",
+      "why_exists": "Dialog helpers for blocking/UI qualify"
+    },
+    {
+      "name": "executor",
+      "kind": "module",
+      "path": "src\\rimplayer\\executor.py",
+      "why_exists": "ActionExecutor \u2014 sole RIMAPI mutator"
+    },
+    {
+      "name": "failures",
+      "kind": "module",
+      "path": "src\\rimplayer\\failures.py",
+      "why_exists": "Structured failure recording for ledger/dashboard"
+    },
+    {
+      "name": "farm",
+      "kind": "module",
+      "path": "src\\rimplayer\\farm.py",
+      "why_exists": "Farming/production support helpers"
+    },
+    {
+      "name": "grand_strategy",
+      "kind": "package",
+      "path": "src\\rimplayer\\grand_strategy",
+      "why_exists": "Grand Strategist doctrine-only path"
+    },
+    {
+      "name": "hybrid_smoke",
+      "kind": "module",
+      "path": "src\\rimplayer\\hybrid_smoke.py",
+      "why_exists": "ACTIVE_VALIDATION hybrid AI smoke"
+    },
+    {
+      "name": "intelligence",
+      "kind": "package",
+      "path": "src\\rimplayer\\intelligence",
+      "why_exists": "Intelligence runtime/store/refresh (P50-01)"
+    },
+    {
+      "name": "intents",
+      "kind": "module",
+      "path": "src\\rimplayer\\intents.py",
+      "why_exists": "ActionIntent types shared across planners"
+    },
+    {
+      "name": "knowledge",
+      "kind": "package",
+      "path": "src\\rimplayer\\knowledge",
+      "why_exists": "Lexical KB + RAG SHADOW (vector OFF)"
+    },
+    {
+      "name": "latency",
+      "kind": "package",
+      "path": "src\\rimplayer\\latency",
+      "why_exists": "Latency benches; depth harness archived; depth_models kept"
+    },
+    {
+      "name": "launcher",
+      "kind": "module",
+      "path": "src\\rimplayer\\launcher.py",
+      "why_exists": "Isolated RimWorld launch / ModsConfig isolation"
+    },
+    {
+      "name": "ledger",
+      "kind": "module",
+      "path": "src\\rimplayer\\ledger.py",
+      "why_exists": "SQLite controller ledger (source of truth for history)"
+    },
+    {
+      "name": "lifecycle",
+      "kind": "module",
+      "path": "src\\rimplayer\\lifecycle.py",
+      "why_exists": "Save/load/lifecycle qualification helpers"
+    },
+    {
+      "name": "logging",
+      "kind": "module",
+      "path": "src\\rimplayer\\logging.py",
+      "why_exists": "Controller logging setup"
+    },
+    {
+      "name": "loop",
+      "kind": "module",
+      "path": "src\\rimplayer\\loop.py",
+      "why_exists": "GameLoop production tick"
+    },
+    {
+      "name": "map_analyst",
+      "kind": "module",
+      "path": "src\\rimplayer\\map_analyst.py",
+      "why_exists": "Map analysis for planning/survival"
+    },
+    {
+      "name": "medical",
+      "kind": "module",
+      "path": "src\\rimplayer\\medical.py",
+      "why_exists": "Medical reflexes / triage intents"
+    },
+    {
+      "name": "models",
+      "kind": "module",
+      "path": "src\\rimplayer\\models.py",
+      "why_exists": "Shared Pydantic / DTO models"
+    },
+    {
+      "name": "observer",
+      "kind": "module",
+      "path": "src\\rimplayer\\observer.py",
+      "why_exists": "Colony state polling (+ optional SSE)"
+    },
+    {
+      "name": "observer_day",
+      "kind": "module",
+      "path": "src\\rimplayer\\observer_day.py",
+      "why_exists": "Day-boundary observer helpers"
+    },
+    {
+      "name": "planner",
+      "kind": "package",
+      "path": "src\\rimplayer\\planner",
+      "why_exists": "Commander/Needle/graph planners (intents only)"
+    },
+    {
+      "name": "planner_smoke",
+      "kind": "module",
+      "path": "src\\rimplayer\\planner_smoke.py",
+      "why_exists": "ACTIVE_VALIDATION planner smoke"
+    },
+    {
+      "name": "playbooks",
+      "kind": "package",
+      "path": "src\\rimplayer\\playbooks",
+      "why_exists": "Playbook helpers for scenario/qualify"
+    },
+    {
+      "name": "power",
+      "kind": "module",
+      "path": "src\\rimplayer\\power.py",
+      "why_exists": "Power recovery survival (FROZEN_PASS)"
+    },
+    {
+      "name": "production",
+      "kind": "module",
+      "path": "src\\rimplayer\\production.py",
+      "why_exists": "Production/food/equip intents"
+    },
+    {
+      "name": "qualification",
+      "kind": "package",
+      "path": "src\\rimplayer\\qualification",
+      "why_exists": "qualify CLI scenarios (intelligence/pre50/etc.)"
+    },
+    {
+      "name": "queue_health",
+      "kind": "module",
+      "path": "src\\rimplayer\\queue_health.py",
+      "why_exists": "Action queue health checks"
+    },
+    {
+      "name": "random_smoke",
+      "kind": "module",
+      "path": "src\\rimplayer\\random_smoke.py",
+      "why_exists": "ACTIVE_VALIDATION random smoke"
+    },
+    {
+      "name": "reflexes",
+      "kind": "module",
+      "path": "src\\rimplayer\\reflexes.py",
+      "why_exists": "Deterministic survival reflexes"
+    },
+    {
+      "name": "regression_smoke",
+      "kind": "module",
+      "path": "src\\rimplayer\\regression_smoke.py",
+      "why_exists": "ACTIVE_VALIDATION regression smoke"
+    },
+    {
+      "name": "regressions",
+      "kind": "module",
+      "path": "src\\rimplayer\\regressions.py",
+      "why_exists": "Regression helpers"
+    },
+    {
+      "name": "replay",
+      "kind": "module",
+      "path": "src\\rimplayer\\replay.py",
+      "why_exists": "Replay helpers for diagnostics"
+    },
+    {
+      "name": "reporting",
+      "kind": "module",
+      "path": "src\\rimplayer\\reporting.py",
+      "why_exists": "Report CLI / artifact writers"
+    },
+    {
+      "name": "saves",
+      "kind": "module",
+      "path": "src\\rimplayer\\saves.py",
+      "why_exists": "Save status helpers"
+    },
+    {
+      "name": "state",
+      "kind": "module",
+      "path": "src\\rimplayer\\state.py",
+      "why_exists": "ColonyState models"
+    },
+    {
+      "name": "strategy",
+      "kind": "package",
+      "path": "src\\rimplayer\\strategy",
+      "why_exists": "Strategy profile / personality config surface"
+    },
+    {
+      "name": "temperature_safety",
+      "kind": "module",
+      "path": "src\\rimplayer\\temperature_safety.py",
+      "why_exists": "Temperature safety (FROZEN_PASS)"
+    },
+    {
+      "name": "tile_select",
+      "kind": "module",
+      "path": "src\\rimplayer\\tile_select.py",
+      "why_exists": "Tile selection helpers for start"
+    },
+    {
+      "name": "transport",
+      "kind": "module",
+      "path": "src\\rimplayer\\transport.py",
+      "why_exists": "RIMAPI HTTP transport client"
+    },
+    {
+      "name": "verification",
+      "kind": "module",
+      "path": "src\\rimplayer\\verification.py",
+      "why_exists": "Verification helpers for qualify"
+    },
+    {
+      "name": "watchdog",
+      "kind": "module",
+      "path": "src\\rimplayer\\watchdog.py",
+      "why_exists": "Watchdog recovery intents"
+    },
+    {
+      "name": "watchdogs",
+      "kind": "package",
+      "path": "src\\rimplayer\\watchdogs",
+      "why_exists": "Watchdog package variants"
+    },
+    {
+      "name": "work_policy",
+      "kind": "module",
+      "path": "src\\rimplayer\\work_policy.py",
+      "why_exists": "Work priority policy helpers"
+    },
+    {
+      "name": "world_cache",
+      "kind": "module",
+      "path": "src\\rimplayer\\world_cache.py",
+      "why_exists": "World/cache inputs for intelligence"
+    },
+    {
+      "name": "write_probe",
+      "kind": "module",
+      "path": "src\\rimplayer\\write_probe.py",
+      "why_exists": "Write-probe diagnostics (non-product)"
+    }
+  ],
+  "counts_by_classification": {
+    "CORE_PRODUCTION": 32,
+    "ACTIVE_VALIDATION": 11,
+    "UNKNOWN_KEEP": 1,
+    "ARCHIVE_CANDIDATE": 11,
+    "ACTIVE_SUPPORT": 4
+  },
+  "features_by_classification": {
+    "CORE_PRODUCTION": [
+      {
+        "id": "game_loop",
+        "path": "src/rimplayer/loop.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "observer_poll",
+        "path": "src/rimplayer/observer.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "state_models",
+        "path": "src/rimplayer/state.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "ledger_sqlite",
+        "path": "src/rimplayer/ledger.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "action_executor",
+        "path": "src/rimplayer/executor.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "authorization_arbiter",
+        "path": "src/rimplayer/authorization.py + arbiter.py + intents.py + verification.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "transport_queue",
+        "path": "src/rimplayer/transport.py + queue_health.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "lifecycle_saves_launcher",
+        "path": "src/rimplayer/lifecycle.py + saves.py + launcher.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "watchdog",
+        "path": "src/rimplayer/watchdog.py + watchdogs/",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "reflexes_survival",
+        "path": "src/rimplayer/reflexes.py + production.py + power.py + temperature_safety.py + medical.py + farm.py + work_policy.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "combat_director",
+        "path": "src/rimplayer/combat.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "map_analyst",
+        "path": "src/rimplayer/map_analyst.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "world_cache",
+        "path": "src/rimplayer/world_cache.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "config_settings",
+        "path": "src/rimplayer/config.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "cli_entry",
+        "path": "src/rimplayer/cli.py + __main__.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "models_dto",
+        "path": "src/rimplayer/models.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "failures_logging",
+        "path": "src/rimplayer/failures.py + logging.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "alerts_package",
+        "path": "src/rimplayer/alerts/",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "blocking_dialog",
+        "path": "src/rimplayer/blocking_dialog/",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "playbooks_crashlanded",
+        "path": "src/rimplayer/playbooks/crashlanded.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "grand_strategy",
+        "path": "src/rimplayer/grand_strategy/",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "strategy_needle_schedule",
+        "path": "src/rimplayer/strategy/",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "planner_needle_cloud",
+        "path": "src/rimplayer/planner/needle.py + cloud.py + router.py + commander_client.py + openrouter_client.py + validators.py + prompts.py + state.py + capability_router.py + cloud_preflight.py + providers.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "planner_graph_plan",
+        "path": "src/rimplayer/planner/graph.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "planner_semantic_tools",
+        "path": "src/rimplayer/planner/tools.py + semantic_registry.py + tool_retrieval.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "cloud_helpers",
+        "path": "src/rimplayer/cloud/",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "intelligence_runtime",
+        "path": "src/rimplayer/intelligence/runtime.py + refresh.py + deltas.py + store.py + adapters.py + context.py + perf.py + collectors/ + models/ + analyzers/ (core)",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "knowledge_lexical_kb",
+        "path": "src/rimplayer/knowledge/ (service, loader, index, compiler, retriever, adapters, cli)",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "rag_lexical_shadow",
+        "path": "src/rimplayer/knowledge/rag/lexical.py + bm25.py + service.py + hybrid.py + query_builder.py + context.py + compiler.py + documents.py + eligibility.py + modes.py + models.py + fallback.py + protocols.py + cli.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "dashboard_stack",
+        "path": "src/rimplayer/dashboard/app.py + routes.py + repository.py + projection.py + models.py + sampler.py + broadcaster.py + truth.py + intelligence_panel.py + strategy_config.py + config_schema.py + check.py + metric_extract.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "tile_select_dialogs",
+        "path": "src/rimplayer/tile_select.py + dialogs.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "sse_observer",
+        "path": "src/rimplayer/observer.py SSE + dashboard/broadcaster.py WS",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      }
+    ],
+    "ACTIVE_VALIDATION": [
+      {
+        "id": "intelligence_qualify",
+        "path": "src/rimplayer/intelligence/qualify_runtime.py + fixtures_runtime.py + diagnostics.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "intelligence_analyzers_dlc_wildlife",
+        "path": "src/rimplayer/intelligence/analyzers/dlc.py + wildlife.py",
+        "archive_recommendation": "KEEP_FOR_NOW",
+        "confidence": "MEDIUM"
+      },
+      {
+        "id": "rag_eval_scorer",
+        "path": "src/rimplayer/knowledge/rag/eval.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "dashboard_perf_fixture",
+        "path": "src/rimplayer/dashboard/perf_fixture.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "qualify_core_phases",
+        "path": "src/rimplayer/qualification/commands.py + offline/environment/cloud/lifecycle/dialogs/actions/combat/hierarchy/dashboard/faults/dlc/report/gates/run/levels.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "qualify_intelligence_pre50",
+        "path": "src/rimplayer/qualification/intelligence.py + pre50.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "qualify_scenarios_survival",
+        "path": "src/rimplayer/qualification/scenarios/",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "smoke_suites",
+        "path": "src/rimplayer/*_smoke.py + day0_start.py + demo_start.py + observer_day.py + write_probe.py + replay.py + regressions.py",
+        "archive_recommendation": "KEEP_MOST_ARCHIVE_OBSOLETE_VARIANTS_LATER",
+        "confidence": "MEDIUM"
+      },
+      {
+        "id": "planner_eval_cli",
+        "path": "src/rimplayer/planner/eval.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "tests_strategy_eval_p50_02",
+        "path": "tests/strategy_eval/ (not src)",
+        "archive_recommendation": "KEEP_COMPACT_ARCHIVE_LARGE_IF_ANY",
+        "confidence": "MEDIUM"
+      },
+      {
+        "id": "tests_rag_vector_suite",
+        "path": "tests/rag/test_vector.py + test_embeddings.py + test_hybrid.py",
+        "archive_recommendation": "KEEP_UNTIL_VECTOR_ARCHIVED",
+        "confidence": "HIGH"
+      }
+    ],
+    "UNKNOWN_KEEP": [
+      {
+        "id": "intelligence_collectors_social",
+        "path": "src/rimplayer/intelligence/collectors/social.py + models/social.py",
+        "archive_recommendation": "UNKNOWN_KEEP",
+        "confidence": "LOW"
+      }
+    ],
+    "ARCHIVE_CANDIDATE": [
+      {
+        "id": "intelligence_rag_queries_dup",
+        "path": "src/rimplayer/intelligence/rag_queries.py",
+        "archive_recommendation": "ARCHIVE",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "rag_vector_semantic",
+        "path": "src/rimplayer/knowledge/rag/vector.py + embeddings.py",
+        "archive_recommendation": "ARCHIVE_AFTER_STRIP_OPTIONAL_IMPORTS",
+        "confidence": "MEDIUM"
+      },
+      {
+        "id": "rag_phase4_eval_runner",
+        "path": "src/rimplayer/knowledge/rag/phase4_runner.py",
+        "archive_recommendation": "ARCHIVE",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "qualify_five_day",
+        "path": "src/rimplayer/qualification/five_day.py",
+        "archive_recommendation": "ARCHIVE_CANDIDATE",
+        "confidence": "MEDIUM"
+      },
+      {
+        "id": "qualify_soak_gate9b",
+        "path": "src/rimplayer/qualification/soak/",
+        "archive_recommendation": "ARCHIVE_CANDIDATE_KEEP_LOCK_HELPERS",
+        "confidence": "MEDIUM"
+      },
+      {
+        "id": "latency_needle_20v16",
+        "path": "src/rimplayer/latency/depth.py + depth_worker.py + depth_cases.py + depth_compare.py + depth_models.py + depth_report.py",
+        "archive_recommendation": "ARCHIVE",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "latency_needle_opt",
+        "path": "src/rimplayer/latency/optimization.py",
+        "archive_recommendation": "ARCHIVE",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "latency_distribution_benches",
+        "path": "src/rimplayer/latency/runner.py + report.py + scenarios.py + stats.py + openrouter_*.py + commander_cases.py",
+        "archive_recommendation": "ARCHIVE_CANDIDATE",
+        "confidence": "MEDIUM"
+      },
+      {
+        "id": "benchmark_gate9",
+        "path": "src/rimplayer/benchmark.py + benchmark_runner.py",
+        "archive_recommendation": "ARCHIVE_CANDIDATE",
+        "confidence": "MEDIUM"
+      },
+      {
+        "id": "planner_memory_unused",
+        "path": "src/rimplayer/planner/memory.py",
+        "archive_recommendation": "ARCHIVE",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "langgraph_compile_stub",
+        "path": "src/rimplayer/planner/graph.py::compile_graph",
+        "archive_recommendation": "DELETE_STUB_KEEP_plan()",
+        "confidence": "HIGH"
+      }
+    ],
+    "ACTIVE_SUPPORT": [
+      {
+        "id": "intelligence_kb_animals",
+        "path": "src/rimplayer/intelligence/kb/",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "diagnostic_campaign",
+        "path": "src/rimplayer/diagnostic/",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "capabilities_catalog",
+        "path": "src/rimplayer/capabilities.py + capability_catalog.py + classify.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      },
+      {
+        "id": "reporting_bind_facts",
+        "path": "src/rimplayer/reporting.py + bind_facts.py",
+        "archive_recommendation": "KEEP",
+        "confidence": "HIGH"
+      }
+    ]
+  },
+  "cli_top_level": [
+    "doctor",
+    "probe",
+    "observe",
+    "smoke",
+    "planner-eval",
+    "run",
+    "benchmark",
+    "report",
+    "dashboard",
+    "dashboard-check",
+    "qualify",
+    "diagnose",
+    "latency",
+    "capabilities",
+    "kb",
+    "rag"
+  ],
+  "archived_root": "archive/pre_pod/2026-09-24/",
+  "inventory_ref": "artifacts/refactor/ACTIVE_FEATURE_INVENTORY.json"
+}

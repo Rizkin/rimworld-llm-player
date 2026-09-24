@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "stage": "bundle",
+  "schema": "ACTIVE_DIAGNOSTIC_DEBUG_BUNDLE_V1",
+  "path": "D:\\Rim_worldplayer\\artifacts\\diagnostic\\20260924T055715Z\\DEBUG_BUNDLE.json",
+  "run_id": null,
+  "timeline_id": null,
+  "rimapi_status": "unreachable",
+  "dashboard_health": "NO_DATA"
+}

@@ -1,0 +1,103 @@
+{
+  "schema": "ACTIVE_DIAGNOSTIC_DEBUG_BUNDLE_V1",
+  "captured_at": "2026-09-24T05:57:23.001830+00:00",
+  "diagnostic_run_id": "20260924T055715Z",
+  "run_id": null,
+  "timeline_id": null,
+  "game_tick": null,
+  "controller_heartbeat": {
+    "run_id": null,
+    "state_hint": null,
+    "updated_at": null,
+    "status": "NO_DATA"
+  },
+  "rimapi": {
+    "configured_url": "http://127.0.0.1:8765",
+    "status": "unreachable",
+    "first_reachable_url": null,
+    "probes": [
+      {
+        "url": "http://127.0.0.1:8765",
+        "ok": false,
+        "http_status": null,
+        "category": "NETWORK_FAILURE",
+        "error": "All connection attempts failed"
+      },
+      {
+        "url": "http://[::1]:8765",
+        "ok": false,
+        "http_status": null,
+        "category": "NETWORK_FAILURE",
+        "error": "All connection attempts failed"
+      },
+      {
+        "url": "http://localhost:8765",
+        "ok": false,
+        "http_status": null,
+        "category": "NETWORK_FAILURE",
+        "error": "All connection attempts failed"
+      }
+    ]
+  },
+  "failures": {
+    "status": "NO_DATA",
+    "count": 0,
+    "latest": []
+  },
+  "recent_actions": {
+    "status": "NO_DATA",
+    "count": 0,
+    "items": []
+  },
+  "pending_actions": {
+    "status": "NO_DATA",
+    "count": 0,
+    "items": []
+  },
+  "hierarchy": {
+    "grand": {
+      "status": "NO_DATA",
+      "latest_cycle": null,
+      "metric_status": null
+    },
+    "commander": {
+      "status": "NO_DATA",
+      "latest_epoch": null,
+      "metric_status": null
+    },
+    "needle": {
+      "runtime": null,
+      "latency_ms": null,
+      "metric_sample_status": "NO_DATA"
+    }
+  },
+  "intelligence": {
+    "db_path": "D:\\Rim_worldplayer\\dashboard\\runtime\\data\\intelligence.db",
+    "exists": false,
+    "status": "DB_MISSING",
+    "freshness_label": "NO_DATA",
+    "observation_tick": null,
+    "max_snapshot_tick": null,
+    "domain_count": 0,
+    "domains": {}
+  },
+  "dashboard": {
+    "db_path": "D:\\Rim_worldplayer\\dashboard\\runtime\\data\\rimplayer.sqlite3",
+    "exists": false,
+    "reachable": false,
+    "health": "NO_DATA",
+    "projection_errors": [
+      {
+        "section": "latest_run_id",
+        "status": "DB_MISSING",
+        "message": "database file missing: D:\\Rim_worldplayer\\dashboard\\runtime\\data\\rimplayer.sqlite3"
+      }
+    ]
+  },
+  "saves": {
+    "status": "NO_DATA",
+    "count": 0,
+    "latest": []
+  },
+  "timeline": null
+}

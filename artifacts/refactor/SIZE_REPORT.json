@@ -1,0 +1,42 @@
+{
+  "timestamp_utc": "2026-09-24T05:56:34Z",
+  "phase": "ACTIVE-CORE-01 Phase 5",
+  "branch": "refactor/active-core-01",
+  "commit": "e5362b7",
+  "baseline_commit": "0416c15ca2e7d737a9a3c155b8f35876db8b0cd7",
+  "before": {
+    "python_source_files_src_rimplayer": 321,
+    "approx_loc_src_rimplayer": 95971,
+    "test_files": 131,
+    "pytest_collect_only": {
+      "status": "ok",
+      "collected": 1145,
+      "elapsed_seconds": 2.08,
+      "command": "python -m pytest --collect-only -q"
+    },
+    "cli_top_level_subcommand_count": 16
+  },
+  "after": {
+    "python_source_files_src_rimplayer": 312,
+    "approx_loc_src_rimplayer": 102301,
+    "test_files": 132,
+    "pytest_phase5": {
+      "passed": 1129,
+      "skipped": 2,
+      "command": "python -m pytest -q"
+    },
+    "mypy_files": 312,
+    "cli_top_level_subcommand_count": 16
+  },
+  "archived": {
+    "python_source_files": 9,
+    "approx_loc": 3415,
+    "test_files": 1,
+    "note": "HIGH-confidence git mv only; compile_graph stub deleted not moved"
+  },
+  "delta": {
+    "source_files": -9,
+    "loc": 6330,
+    "test_files": 1
+  }
+}
