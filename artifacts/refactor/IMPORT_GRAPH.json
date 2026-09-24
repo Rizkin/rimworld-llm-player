@@ -1,0 +1,5027 @@
+{
+  "modules": [
+    "rimplayer",
+    "rimplayer.__main__",
+    "rimplayer.alert_kinds",
+    "rimplayer.alerts",
+    "rimplayer.alerts.models",
+    "rimplayer.alerts.normalizer",
+    "rimplayer.alerts.routing",
+    "rimplayer.alerts.severity",
+    "rimplayer.alerts.summaries",
+    "rimplayer.alerts.tracker",
+    "rimplayer.arbiter",
+    "rimplayer.authorization",
+    "rimplayer.benchmark",
+    "rimplayer.benchmark_runner",
+    "rimplayer.bind_facts",
+    "rimplayer.blocking_dialog",
+    "rimplayer.blocking_dialog.classify",
+    "rimplayer.blocking_dialog.manager",
+    "rimplayer.blocking_dialog.models",
+    "rimplayer.blocking_dialog.naming",
+    "rimplayer.capabilities",
+    "rimplayer.capability_catalog",
+    "rimplayer.classify",
+    "rimplayer.cli",
+    "rimplayer.cloud",
+    "rimplayer.cloud.failures",
+    "rimplayer.cloud.strict_schema",
+    "rimplayer.cloud_smoke",
+    "rimplayer.combat",
+    "rimplayer.combat_smoke",
+    "rimplayer.config",
+    "rimplayer.dashboard",
+    "rimplayer.dashboard.app",
+    "rimplayer.dashboard.broadcaster",
+    "rimplayer.dashboard.check",
+    "rimplayer.dashboard.config_schema",
+    "rimplayer.dashboard.intelligence_panel",
+    "rimplayer.dashboard.metric_extract",
+    "rimplayer.dashboard.models",
+    "rimplayer.dashboard.perf_fixture",
+    "rimplayer.dashboard.projection",
+    "rimplayer.dashboard.repository",
+    "rimplayer.dashboard.routes",
+    "rimplayer.dashboard.sampler",
+    "rimplayer.dashboard.strategy_config",
+    "rimplayer.dashboard.truth",
+    "rimplayer.day0_start",
+    "rimplayer.demo_start",
+    "rimplayer.diagnostic",
+    "rimplayer.diagnostic.commands",
+    "rimplayer.diagnostic.offline",
+    "rimplayer.diagnostic.preflight",
+    "rimplayer.diagnostic.reconcile",
+    "rimplayer.diagnostic.run",
+    "rimplayer.diagnostic.stages",
+    "rimplayer.dialogs",
+    "rimplayer.executor",
+    "rimplayer.failures",
+    "rimplayer.farm",
+    "rimplayer.grand_strategy",
+    "rimplayer.grand_strategy.baseline",
+    "rimplayer.grand_strategy.cadence",
+    "rimplayer.grand_strategy.cards",
+    "rimplayer.grand_strategy.client",
+    "rimplayer.grand_strategy.compact",
+    "rimplayer.grand_strategy.doctrine_view",
+    "rimplayer.grand_strategy.dossier",
+    "rimplayer.grand_strategy.invalidation",
+    "rimplayer.grand_strategy.manager",
+    "rimplayer.grand_strategy.map_analysis",
+    "rimplayer.grand_strategy.models",
+    "rimplayer.grand_strategy.pause",
+    "rimplayer.grand_strategy.review",
+    "rimplayer.grand_strategy.scorecard",
+    "rimplayer.grand_strategy.store",
+    "rimplayer.grand_strategy.transaction",
+    "rimplayer.grand_strategy.wire",
+    "rimplayer.hybrid_smoke",
+    "rimplayer.intelligence",
+    "rimplayer.intelligence.adapters",
+    "rimplayer.intelligence.analyzers",
+    "rimplayer.intelligence.analyzers.calendar",
+    "rimplayer.intelligence.analyzers.construction",
+    "rimplayer.intelligence.analyzers.defense",
+    "rimplayer.intelligence.analyzers.dlc",
+    "rimplayer.intelligence.analyzers.human_capital",
+    "rimplayer.intelligence.analyzers.resources",
+    "rimplayer.intelligence.analyzers.synthesis",
+    "rimplayer.intelligence.analyzers.topology",
+    "rimplayer.intelligence.analyzers.wildlife",
+    "rimplayer.intelligence.analyzers.world",
+    "rimplayer.intelligence.collectors",
+    "rimplayer.intelligence.collectors.colony_systems",
+    "rimplayer.intelligence.collectors.dlc",
+    "rimplayer.intelligence.collectors.economy",
+    "rimplayer.intelligence.collectors.local_map",
+    "rimplayer.intelligence.collectors.pawns",
+    "rimplayer.intelligence.collectors.resources",
+    "rimplayer.intelligence.collectors.social",
+    "rimplayer.intelligence.collectors.wildlife",
+    "rimplayer.intelligence.collectors.world",
+    "rimplayer.intelligence.collectors.world_observation",
+    "rimplayer.intelligence.context",
+    "rimplayer.intelligence.deltas",
+    "rimplayer.intelligence.diagnostics",
+    "rimplayer.intelligence.fixtures_runtime",
+    "rimplayer.intelligence.kb",
+    "rimplayer.intelligence.kb.animal_entities",
+    "rimplayer.intelligence.models",
+    "rimplayer.intelligence.models.briefs",
+    "rimplayer.intelligence.models.bundle",
+    "rimplayer.intelligence.models.calendar",
+    "rimplayer.intelligence.models.colony_systems",
+    "rimplayer.intelligence.models.common",
+    "rimplayer.intelligence.models.construction",
+    "rimplayer.intelligence.models.defense",
+    "rimplayer.intelligence.models.dlc",
+    "rimplayer.intelligence.models.economy",
+    "rimplayer.intelligence.models.human_capital",
+    "rimplayer.intelligence.models.local_map",
+    "rimplayer.intelligence.models.pawns",
+    "rimplayer.intelligence.models.persistence",
+    "rimplayer.intelligence.models.provenance",
+    "rimplayer.intelligence.models.resources",
+    "rimplayer.intelligence.models.social",
+    "rimplayer.intelligence.models.synthesis",
+    "rimplayer.intelligence.models.wildlife",
+    "rimplayer.intelligence.models.world",
+    "rimplayer.intelligence.models.world_observation",
+    "rimplayer.intelligence.perf",
+    "rimplayer.intelligence.qualify_runtime",
+    "rimplayer.intelligence.rag_queries",
+    "rimplayer.intelligence.refresh",
+    "rimplayer.intelligence.runtime",
+    "rimplayer.intelligence.store",
+    "rimplayer.intents",
+    "rimplayer.knowledge",
+    "rimplayer.knowledge.adapters",
+    "rimplayer.knowledge.adapters._mapping",
+    "rimplayer.knowledge.adapters.commander",
+    "rimplayer.knowledge.adapters.grand",
+    "rimplayer.knowledge.adapters.needle",
+    "rimplayer.knowledge.cli",
+    "rimplayer.knowledge.compiler",
+    "rimplayer.knowledge.context",
+    "rimplayer.knowledge.diagnostics",
+    "rimplayer.knowledge.index",
+    "rimplayer.knowledge.library",
+    "rimplayer.knowledge.loader",
+    "rimplayer.knowledge.models",
+    "rimplayer.knowledge.query",
+    "rimplayer.knowledge.rag",
+    "rimplayer.knowledge.rag.bm25",
+    "rimplayer.knowledge.rag.cli",
+    "rimplayer.knowledge.rag.compiler",
+    "rimplayer.knowledge.rag.context",
+    "rimplayer.knowledge.rag.documents",
+    "rimplayer.knowledge.rag.eligibility",
+    "rimplayer.knowledge.rag.embeddings",
+    "rimplayer.knowledge.rag.eval",
+    "rimplayer.knowledge.rag.fallback",
+    "rimplayer.knowledge.rag.hybrid",
+    "rimplayer.knowledge.rag.lexical",
+    "rimplayer.knowledge.rag.models",
+    "rimplayer.knowledge.rag.modes",
+    "rimplayer.knowledge.rag.phase4_runner",
+    "rimplayer.knowledge.rag.protocols",
+    "rimplayer.knowledge.rag.query_builder",
+    "rimplayer.knowledge.rag.service",
+    "rimplayer.knowledge.rag.vector",
+    "rimplayer.knowledge.retriever",
+    "rimplayer.knowledge.security",
+    "rimplayer.knowledge.service",
+    "rimplayer.latency",
+    "rimplayer.latency.commander_cases",
+    "rimplayer.latency.depth",
+    "rimplayer.latency.depth_cases",
+    "rimplayer.latency.depth_compare",
+    "rimplayer.latency.depth_models",
+    "rimplayer.latency.depth_report",
+    "rimplayer.latency.depth_worker",
+    "rimplayer.latency.openrouter_report",
+    "rimplayer.latency.openrouter_runner",
+    "rimplayer.latency.openrouter_stats",
+    "rimplayer.latency.optimization",
+    "rimplayer.latency.report",
+    "rimplayer.latency.runner",
+    "rimplayer.latency.scenarios",
+    "rimplayer.latency.stats",
+    "rimplayer.launcher",
+    "rimplayer.ledger",
+    "rimplayer.lifecycle",
+    "rimplayer.logging",
+    "rimplayer.loop",
+    "rimplayer.map_analyst",
+    "rimplayer.medical",
+    "rimplayer.models",
+    "rimplayer.observer",
+    "rimplayer.observer_day",
+    "rimplayer.planner",
+    "rimplayer.planner.capability_router",
+    "rimplayer.planner.cloud",
+    "rimplayer.planner.cloud_preflight",
+    "rimplayer.planner.commander_client",
+    "rimplayer.planner.eval",
+    "rimplayer.planner.graph",
+    "rimplayer.planner.memory",
+    "rimplayer.planner.needle",
+    "rimplayer.planner.openrouter_client",
+    "rimplayer.planner.prompts",
+    "rimplayer.planner.providers",
+    "rimplayer.planner.router",
+    "rimplayer.planner.semantic_registry",
+    "rimplayer.planner.state",
+    "rimplayer.planner.tool_retrieval",
+    "rimplayer.planner.tools",
+    "rimplayer.planner.validators",
+    "rimplayer.planner_smoke",
+    "rimplayer.playbooks",
+    "rimplayer.playbooks.crashlanded",
+    "rimplayer.power",
+    "rimplayer.production",
+    "rimplayer.qualification",
+    "rimplayer.qualification.actions",
+    "rimplayer.qualification.cloud",
+    "rimplayer.qualification.combat",
+    "rimplayer.qualification.commands",
+    "rimplayer.qualification.dashboard",
+    "rimplayer.qualification.dialogs",
+    "rimplayer.qualification.dlc",
+    "rimplayer.qualification.environment",
+    "rimplayer.qualification.faults",
+    "rimplayer.qualification.five_day",
+    "rimplayer.qualification.gates",
+    "rimplayer.qualification.hierarchy",
+    "rimplayer.qualification.intelligence",
+    "rimplayer.qualification.levels",
+    "rimplayer.qualification.lifecycle",
+    "rimplayer.qualification.offline",
+    "rimplayer.qualification.pre50",
+    "rimplayer.qualification.report",
+    "rimplayer.qualification.run",
+    "rimplayer.qualification.scenarios",
+    "rimplayer.qualification.scenarios.artifacts",
+    "rimplayer.qualification.scenarios.combat_waves",
+    "rimplayer.qualification.scenarios.combat_waves_contract",
+    "rimplayer.qualification.scenarios.combat_waves_dto",
+    "rimplayer.qualification.scenarios.combat_waves_flow",
+    "rimplayer.qualification.scenarios.combat_waves_helpers",
+    "rimplayer.qualification.scenarios.contract",
+    "rimplayer.qualification.scenarios.driver",
+    "rimplayer.qualification.scenarios.dto",
+    "rimplayer.qualification.scenarios.fire",
+    "rimplayer.qualification.scenarios.fire_contract",
+    "rimplayer.qualification.scenarios.fire_flow",
+    "rimplayer.qualification.scenarios.fire_helpers",
+    "rimplayer.qualification.scenarios.food",
+    "rimplayer.qualification.scenarios.food_contract",
+    "rimplayer.qualification.scenarios.food_flow",
+    "rimplayer.qualification.scenarios.food_helpers",
+    "rimplayer.qualification.scenarios.guards",
+    "rimplayer.qualification.scenarios.injury_contract",
+    "rimplayer.qualification.scenarios.medical",
+    "rimplayer.qualification.scenarios.medical_flow",
+    "rimplayer.qualification.scenarios.medical_helpers",
+    "rimplayer.qualification.scenarios.phases",
+    "rimplayer.qualification.scenarios.power",
+    "rimplayer.qualification.scenarios.power_contract",
+    "rimplayer.qualification.scenarios.power_dto",
+    "rimplayer.qualification.scenarios.power_flow",
+    "rimplayer.qualification.scenarios.power_helpers",
+    "rimplayer.qualification.scenarios.raid",
+    "rimplayer.qualification.scenarios.survival_pack",
+    "rimplayer.qualification.scenarios.temperature",
+    "rimplayer.qualification.scenarios.temperature_contract",
+    "rimplayer.qualification.scenarios.temperature_dto",
+    "rimplayer.qualification.scenarios.temperature_flow",
+    "rimplayer.qualification.scenarios.temperature_helpers",
+    "rimplayer.qualification.scenarios.transport",
+    "rimplayer.qualification.soak",
+    "rimplayer.qualification.soak.artifacts",
+    "rimplayer.qualification.soak.classify",
+    "rimplayer.qualification.soak.constants",
+    "rimplayer.qualification.soak.dashboard_proc",
+    "rimplayer.qualification.soak.elapsed",
+    "rimplayer.qualification.soak.lock",
+    "rimplayer.qualification.soak.metrics",
+    "rimplayer.qualification.soak.runner",
+    "rimplayer.qualification.soak.watchdogs",
+    "rimplayer.queue_health",
+    "rimplayer.random_smoke",
+    "rimplayer.reflexes",
+    "rimplayer.regression_smoke",
+    "rimplayer.regressions",
+    "rimplayer.replay",
+    "rimplayer.reporting",
+    "rimplayer.saves",
+    "rimplayer.state",
+    "rimplayer.strategy",
+    "rimplayer.strategy.commander",
+    "rimplayer.strategy.epoch_manager",
+    "rimplayer.strategy.models",
+    "rimplayer.strategy.needle_context",
+    "rimplayer.strategy.needle_policy",
+    "rimplayer.strategy.needle_runtime",
+    "rimplayer.strategy.needle_schedule",
+    "rimplayer.strategy.profiles",
+    "rimplayer.strategy.regime_change",
+    "rimplayer.strategy.tool_index",
+    "rimplayer.temperature_safety",
+    "rimplayer.tile_select",
+    "rimplayer.transport",
+    "rimplayer.verification",
+    "rimplayer.watchdog",
+    "rimplayer.watchdogs",
+    "rimplayer.watchdogs.action_effect",
+    "rimplayer.watchdogs.pending_horizon",
+    "rimplayer.watchdogs.types",
+    "rimplayer.work_policy",
+    "rimplayer.world_cache",
+    "rimplayer.write_probe"
+  ],
+  "module_count": 321,
+  "imports": {
+    "rimplayer": [],
+    "rimplayer.__main__": [
+      "rimplayer.cli"
+    ],
+    "rimplayer.alert_kinds": [
+      "rimplayer.alerts.models",
+      "rimplayer.alerts.normalizer"
+    ],
+    "rimplayer.alerts": [
+      "rimplayer.alerts.models",
+      "rimplayer.alerts.normalizer",
+      "rimplayer.alerts.routing",
+      "rimplayer.alerts.severity",
+      "rimplayer.alerts.summaries",
+      "rimplayer.alerts.tracker"
+    ],
+    "rimplayer.alerts.models": [],
+    "rimplayer.alerts.normalizer": [
+      "rimplayer.alerts.models",
+      "rimplayer.alerts.severity"
+    ],
+    "rimplayer.alerts.routing": [
+      "rimplayer.alerts.models"
+    ],
+    "rimplayer.alerts.severity": [
+      "rimplayer.alerts.models"
+    ],
+    "rimplayer.alerts.summaries": [
+      "rimplayer.alerts.models",
+      "rimplayer.alerts.routing",
+      "rimplayer.alerts.severity"
+    ],
+    "rimplayer.alerts.tracker": [
+      "rimplayer.alerts.models",
+      "rimplayer.alerts.normalizer",
+      "rimplayer.alerts.routing",
+      "rimplayer.alerts.severity",
+      "rimplayer.ledger",
+      "rimplayer.state"
+    ],
+    "rimplayer.arbiter": [
+      "rimplayer.intents",
+      "rimplayer.models"
+    ],
+    "rimplayer.authorization": [
+      "rimplayer.models"
+    ],
+    "rimplayer.benchmark": [
+      "rimplayer.config",
+      "rimplayer.models"
+    ],
+    "rimplayer.benchmark_runner": [
+      "rimplayer.benchmark",
+      "rimplayer.classify",
+      "rimplayer.combat",
+      "rimplayer.config",
+      "rimplayer.day0_start",
+      "rimplayer.executor",
+      "rimplayer.launcher",
+      "rimplayer.ledger",
+      "rimplayer.lifecycle",
+      "rimplayer.logging",
+      "rimplayer.map_analyst",
+      "rimplayer.models",
+      "rimplayer.observer",
+      "rimplayer.saves",
+      "rimplayer.tile_select"
+    ],
+    "rimplayer.bind_facts": [
+      "rimplayer.config"
+    ],
+    "rimplayer.blocking_dialog": [
+      "rimplayer.blocking_dialog.classify",
+      "rimplayer.blocking_dialog.manager",
+      "rimplayer.blocking_dialog.models"
+    ],
+    "rimplayer.blocking_dialog.classify": [
+      "rimplayer.blocking_dialog.models",
+      "rimplayer.blocking_dialog.naming"
+    ],
+    "rimplayer.blocking_dialog.manager": [
+      "rimplayer.authorization",
+      "rimplayer.blocking_dialog.classify",
+      "rimplayer.blocking_dialog.models",
+      "rimplayer.blocking_dialog.naming",
+      "rimplayer.grand_strategy.pause",
+      "rimplayer.intents",
+      "rimplayer.ledger",
+      "rimplayer.logging",
+      "rimplayer.models",
+      "rimplayer.state"
+    ],
+    "rimplayer.blocking_dialog.models": [],
+    "rimplayer.blocking_dialog.naming": [
+      "rimplayer.ledger"
+    ],
+    "rimplayer.capabilities": [
+      "rimplayer.config",
+      "rimplayer.logging",
+      "rimplayer.models",
+      "rimplayer.transport"
+    ],
+    "rimplayer.capability_catalog": [
+      "rimplayer.alert_kinds",
+      "rimplayer.authorization",
+      "rimplayer.state"
+    ],
+    "rimplayer.classify": [
+      "rimplayer.models",
+      "rimplayer.state"
+    ],
+    "rimplayer.cli": [
+      "rimplayer.alerts.summaries",
+      "rimplayer.arbiter",
+      "rimplayer.benchmark_runner",
+      "rimplayer.bind_facts",
+      "rimplayer.capabilities",
+      "rimplayer.capability_catalog",
+      "rimplayer.cloud_smoke",
+      "rimplayer.combat_smoke",
+      "rimplayer.config",
+      "rimplayer.dashboard.app",
+      "rimplayer.dashboard.check",
+      "rimplayer.dashboard.intelligence_panel",
+      "rimplayer.dashboard.projection",
+      "rimplayer.dashboard.repository",
+      "rimplayer.day0_start",
+      "rimplayer.demo_start",
+      "rimplayer.diagnostic.commands",
+      "rimplayer.diagnostic.stages",
+      "rimplayer.executor",
+      "rimplayer.grand_strategy.cadence",
+      "rimplayer.hybrid_smoke",
+      "rimplayer.intents",
+      "rimplayer.knowledge.cli",
+      "rimplayer.knowledge.rag.cli",
+      "rimplayer.latency.depth",
+      "rimplayer.latency.openrouter_runner",
+      "rimplayer.latency.optimization",
+      "rimplayer.latency.runner",
+      "rimplayer.launcher",
+      "rimplayer.ledger",
+      "rimplayer.lifecycle",
+      "rimplayer.logging",
+      "rimplayer.loop",
+      "rimplayer.map_analyst",
+      "rimplayer.models",
+      "rimplayer.observer",
+      "rimplayer.observer_day",
+      "rimplayer.planner.cloud_preflight",
+      "rimplayer.planner.eval",
+      "rimplayer.planner_smoke",
+      "rimplayer.playbooks.crashlanded",
+      "rimplayer.qualification.commands",
+      "rimplayer.qualification.hierarchy",
+      "rimplayer.random_smoke",
+      "rimplayer.regression_smoke",
+      "rimplayer.replay",
+      "rimplayer.reporting",
+      "rimplayer.saves",
+      "rimplayer.state",
+      "rimplayer.transport",
+      "rimplayer.verification",
+      "rimplayer.watchdog",
+      "rimplayer.world_cache",
+      "rimplayer.write_probe"
+    ],
+    "rimplayer.cloud": [
+      "rimplayer.cloud.failures",
+      "rimplayer.cloud.strict_schema"
+    ],
+    "rimplayer.cloud.failures": [],
+    "rimplayer.cloud.strict_schema": [],
+    "rimplayer.cloud_smoke": [
+      "rimplayer.arbiter",
+      "rimplayer.combat",
+      "rimplayer.config",
+      "rimplayer.dialogs",
+      "rimplayer.executor",
+      "rimplayer.launcher",
+      "rimplayer.ledger",
+      "rimplayer.lifecycle",
+      "rimplayer.logging",
+      "rimplayer.loop",
+      "rimplayer.map_analyst",
+      "rimplayer.models",
+      "rimplayer.observer",
+      "rimplayer.planner.cloud",
+      "rimplayer.planner.graph",
+      "rimplayer.planner.needle",
+      "rimplayer.planner.router",
+      "rimplayer.planner.tools",
+      "rimplayer.planner.validators",
+      "rimplayer.saves"
+    ],
+    "rimplayer.combat": [
+      "rimplayer.intents",
+      "rimplayer.map_analyst",
+      "rimplayer.models",
+      "rimplayer.playbooks.crashlanded",
+      "rimplayer.state"
+    ],
+    "rimplayer.combat_smoke": [
+      "rimplayer.arbiter",
+      "rimplayer.combat",
+      "rimplayer.config",
+      "rimplayer.dialogs",
+      "rimplayer.executor",
+      "rimplayer.intents",
+      "rimplayer.launcher",
+      "rimplayer.ledger",
+      "rimplayer.lifecycle",
+      "rimplayer.logging",
+      "rimplayer.loop",
+      "rimplayer.map_analyst",
+      "rimplayer.medical",
+      "rimplayer.models",
+      "rimplayer.observer",
+      "rimplayer.playbooks.crashlanded",
+      "rimplayer.saves",
+      "rimplayer.state"
+    ],
+    "rimplayer.config": [],
+    "rimplayer.dashboard": [
+      "rimplayer.dashboard.projection"
+    ],
+    "rimplayer.dashboard.app": [
+      "rimplayer.dashboard",
+      "rimplayer.dashboard.routes",
+      "rimplayer.ledger"
+    ],
+    "rimplayer.dashboard.broadcaster": [
+      "rimplayer.failures",
+      "rimplayer.logging"
+    ],
+    "rimplayer.dashboard.check": [
+      "rimplayer.config",
+      "rimplayer.dashboard.app",
+      "rimplayer.dashboard.projection",
+      "rimplayer.dashboard.repository",
+      "rimplayer.dashboard.truth"
+    ],
+    "rimplayer.dashboard.config_schema": [
+      "rimplayer.grand_strategy.cadence",
+      "rimplayer.strategy.models"
+    ],
+    "rimplayer.dashboard.intelligence_panel": [
+      "rimplayer.dashboard.models",
+      "rimplayer.intelligence.store"
+    ],
+    "rimplayer.dashboard.metric_extract": [
+      "rimplayer.state"
+    ],
+    "rimplayer.dashboard.models": [],
+    "rimplayer.dashboard.perf_fixture": [
+      "rimplayer.dashboard.metric_extract",
+      "rimplayer.dashboard.sampler",
+      "rimplayer.ledger",
+      "rimplayer.state"
+    ],
+    "rimplayer.dashboard.projection": [
+      "rimplayer.alerts.severity",
+      "rimplayer.dashboard.intelligence_panel",
+      "rimplayer.dashboard.models",
+      "rimplayer.dashboard.repository",
+      "rimplayer.dashboard.truth"
+    ],
+    "rimplayer.dashboard.repository": [],
+    "rimplayer.dashboard.routes": [
+      "rimplayer.dashboard.check",
+      "rimplayer.dashboard.config_schema",
+      "rimplayer.dashboard.intelligence_panel",
+      "rimplayer.dashboard.projection",
+      "rimplayer.dashboard.repository",
+      "rimplayer.dashboard.strategy_config",
+      "rimplayer.ledger",
+      "rimplayer.strategy.profiles"
+    ],
+    "rimplayer.dashboard.sampler": [
+      "rimplayer.dashboard.metric_extract",
+      "rimplayer.failures",
+      "rimplayer.ledger",
+      "rimplayer.state"
+    ],
+    "rimplayer.dashboard.strategy_config": [
+      "rimplayer.dashboard.config_schema",
+      "rimplayer.ledger",
+      "rimplayer.strategy.models",
+      "rimplayer.strategy.profiles"
+    ],
+    "rimplayer.dashboard.truth": [
+      "rimplayer.dashboard.models",
+      "rimplayer.dashboard.repository"
+    ],
+    "rimplayer.day0_start": [
+      "rimplayer.alerts",
+      "rimplayer.arbiter",
+      "rimplayer.combat",
+      "rimplayer.config",
+      "rimplayer.dialogs",
+      "rimplayer.executor",
+      "rimplayer.farm",
+      "rimplayer.intents",
+      "rimplayer.launcher",
+      "rimplayer.ledger",
+      "rimplayer.lifecycle",
+      "rimplayer.logging",
+      "rimplayer.loop",
+      "rimplayer.map_analyst",
+      "rimplayer.models",
+      "rimplayer.observer",
+      "rimplayer.playbooks.crashlanded",
+      "rimplayer.saves",
+      "rimplayer.state",
+      "rimplayer.tile_select"
+    ],
+    "rimplayer.demo_start": [
+      "rimplayer.executor",
+      "rimplayer.intents",
+      "rimplayer.lifecycle",
+      "rimplayer.models",
+      "rimplayer.observer",
+      "rimplayer.saves",
+      "rimplayer.tile_select"
+    ],
+    "rimplayer.diagnostic": [
+      "rimplayer.diagnostic.stages"
+    ],
+    "rimplayer.diagnostic.commands": [
+      "rimplayer.config",
+      "rimplayer.diagnostic.offline",
+      "rimplayer.diagnostic.preflight",
+      "rimplayer.diagnostic.reconcile",
+      "rimplayer.diagnostic.run",
+      "rimplayer.diagnostic.stages",
+      "rimplayer.logging"
+    ],
+    "rimplayer.diagnostic.offline": [
+      "rimplayer.diagnostic.run"
+    ],
+    "rimplayer.diagnostic.preflight": [
+      "rimplayer.config",
+      "rimplayer.diagnostic.run"
+    ],
+    "rimplayer.diagnostic.reconcile": [
+      "rimplayer.diagnostic.run"
+    ],
+    "rimplayer.diagnostic.run": [
+      "rimplayer.diagnostic.stages"
+    ],
+    "rimplayer.diagnostic.stages": [],
+    "rimplayer.dialogs": [
+      "rimplayer.blocking_dialog.manager",
+      "rimplayer.executor",
+      "rimplayer.intents",
+      "rimplayer.models",
+      "rimplayer.state"
+    ],
+    "rimplayer.executor": [
+      "rimplayer.arbiter",
+      "rimplayer.authorization",
+      "rimplayer.failures",
+      "rimplayer.intents",
+      "rimplayer.ledger",
+      "rimplayer.logging",
+      "rimplayer.models",
+      "rimplayer.state",
+      "rimplayer.transport",
+      "rimplayer.verification"
+    ],
+    "rimplayer.failures": [
+      "rimplayer.logging"
+    ],
+    "rimplayer.farm": [
+      "rimplayer.executor",
+      "rimplayer.intents",
+      "rimplayer.models",
+      "rimplayer.state",
+      "rimplayer.world_cache"
+    ],
+    "rimplayer.grand_strategy": [
+      "rimplayer.grand_strategy.cadence",
+      "rimplayer.grand_strategy.pause"
+    ],
+    "rimplayer.grand_strategy.baseline": [
+      "rimplayer.grand_strategy.cadence",
+      "rimplayer.grand_strategy.models",
+      "rimplayer.strategy.models"
+    ],
+    "rimplayer.grand_strategy.cadence": [],
+    "rimplayer.grand_strategy.cards": [
+      "rimplayer.knowledge"
+    ],
+    "rimplayer.grand_strategy.client": [
+      "rimplayer.cloud.failures",
+      "rimplayer.cloud.strict_schema",
+      "rimplayer.config",
+      "rimplayer.grand_strategy.cadence",
+      "rimplayer.grand_strategy.cards",
+      "rimplayer.grand_strategy.compact",
+      "rimplayer.grand_strategy.dossier",
+      "rimplayer.grand_strategy.models",
+      "rimplayer.grand_strategy.wire",
+      "rimplayer.logging",
+      "rimplayer.planner.cloud",
+      "rimplayer.planner.openrouter_client"
+    ],
+    "rimplayer.grand_strategy.compact": [
+      "rimplayer.grand_strategy.cadence",
+      "rimplayer.grand_strategy.dossier",
+      "rimplayer.grand_strategy.map_analysis"
+    ],
+    "rimplayer.grand_strategy.doctrine_view": [
+      "rimplayer.grand_strategy.cadence",
+      "rimplayer.grand_strategy.models",
+      "rimplayer.strategy.models"
+    ],
+    "rimplayer.grand_strategy.dossier": [
+      "rimplayer.alerts.summaries",
+      "rimplayer.grand_strategy.map_analysis",
+      "rimplayer.grand_strategy.models",
+      "rimplayer.state",
+      "rimplayer.strategy.models"
+    ],
+    "rimplayer.grand_strategy.invalidation": [],
+    "rimplayer.grand_strategy.manager": [
+      "rimplayer.failures",
+      "rimplayer.grand_strategy.baseline",
+      "rimplayer.grand_strategy.cadence",
+      "rimplayer.grand_strategy.compact",
+      "rimplayer.grand_strategy.doctrine_view",
+      "rimplayer.grand_strategy.dossier",
+      "rimplayer.grand_strategy.invalidation",
+      "rimplayer.grand_strategy.models",
+      "rimplayer.grand_strategy.pause",
+      "rimplayer.grand_strategy.scorecard",
+      "rimplayer.grand_strategy.store",
+      "rimplayer.grand_strategy.transaction",
+      "rimplayer.strategy.models"
+    ],
+    "rimplayer.grand_strategy.map_analysis": [
+      "rimplayer.grand_strategy.models",
+      "rimplayer.state"
+    ],
+    "rimplayer.grand_strategy.models": [
+      "rimplayer.grand_strategy.cadence",
+      "rimplayer.strategy.models"
+    ],
+    "rimplayer.grand_strategy.pause": [],
+    "rimplayer.grand_strategy.review": [
+      "rimplayer.grand_strategy.doctrine_view",
+      "rimplayer.grand_strategy.dossier",
+      "rimplayer.grand_strategy.manager",
+      "rimplayer.grand_strategy.models",
+      "rimplayer.strategy.epoch_manager",
+      "rimplayer.strategy.models"
+    ],
+    "rimplayer.grand_strategy.scorecard": [
+      "rimplayer.grand_strategy.dossier",
+      "rimplayer.grand_strategy.models"
+    ],
+    "rimplayer.grand_strategy.store": [
+      "rimplayer.grand_strategy.models"
+    ],
+    "rimplayer.grand_strategy.transaction": [],
+    "rimplayer.grand_strategy.wire": [
+      "rimplayer.cloud.strict_schema",
+      "rimplayer.grand_strategy.cadence",
+      "rimplayer.grand_strategy.models",
+      "rimplayer.strategy.models"
+    ],
+    "rimplayer.hybrid_smoke": [
+      "rimplayer.arbiter",
+      "rimplayer.combat",
+      "rimplayer.config",
+      "rimplayer.dialogs",
+      "rimplayer.executor",
+      "rimplayer.launcher",
+      "rimplayer.ledger",
+      "rimplayer.lifecycle",
+      "rimplayer.logging",
+      "rimplayer.loop",
+      "rimplayer.map_analyst",
+      "rimplayer.models",
+      "rimplayer.observer",
+      "rimplayer.planner.cloud",
+      "rimplayer.planner.graph",
+      "rimplayer.planner.needle",
+      "rimplayer.planner.router",
+      "rimplayer.planner.state",
+      "rimplayer.planner.tools",
+      "rimplayer.planner.validators",
+      "rimplayer.saves"
+    ],
+    "rimplayer.intelligence": [
+      "rimplayer.intelligence.adapters",
+      "rimplayer.intelligence.collectors.world",
+      "rimplayer.intelligence.collectors.world_observation",
+      "rimplayer.intelligence.models.common",
+      "rimplayer.intelligence.models.world",
+      "rimplayer.intelligence.models.world_observation",
+      "rimplayer.intelligence.runtime"
+    ],
+    "rimplayer.intelligence.adapters": [
+      "rimplayer.intelligence.context",
+      "rimplayer.intelligence.diagnostics",
+      "rimplayer.intelligence.models.briefs",
+      "rimplayer.intelligence.models.bundle",
+      "rimplayer.intelligence.models.synthesis"
+    ],
+    "rimplayer.intelligence.analyzers": [
+      "rimplayer.intelligence.analyzers.calendar",
+      "rimplayer.intelligence.analyzers.construction",
+      "rimplayer.intelligence.analyzers.defense",
+      "rimplayer.intelligence.analyzers.dlc",
+      "rimplayer.intelligence.analyzers.human_capital",
+      "rimplayer.intelligence.analyzers.resources",
+      "rimplayer.intelligence.analyzers.synthesis",
+      "rimplayer.intelligence.analyzers.topology",
+      "rimplayer.intelligence.analyzers.wildlife",
+      "rimplayer.intelligence.analyzers.world"
+    ],
+    "rimplayer.intelligence.analyzers.calendar": [
+      "rimplayer.intelligence.models.calendar",
+      "rimplayer.intelligence.models.common",
+      "rimplayer.intelligence.models.construction",
+      "rimplayer.intelligence.models.world",
+      "rimplayer.state"
+    ],
+    "rimplayer.intelligence.analyzers.construction": [
+      "rimplayer.intelligence.models.common",
+      "rimplayer.intelligence.models.construction",
+      "rimplayer.intelligence.models.economy",
+      "rimplayer.intelligence.models.local_map",
+      "rimplayer.intelligence.models.resources",
+      "rimplayer.state"
+    ],
+    "rimplayer.intelligence.analyzers.defense": [
+      "rimplayer.intelligence.models.common",
+      "rimplayer.intelligence.models.defense",
+      "rimplayer.intelligence.models.local_map",
+      "rimplayer.state"
+    ],
+    "rimplayer.intelligence.analyzers.dlc": [
+      "rimplayer.intelligence.models.dlc"
+    ],
+    "rimplayer.intelligence.analyzers.human_capital": [
+      "rimplayer.intelligence.models.common",
+      "rimplayer.intelligence.models.human_capital",
+      "rimplayer.intelligence.models.pawns"
+    ],
+    "rimplayer.intelligence.analyzers.resources": [
+      "rimplayer.intelligence.models.common",
+      "rimplayer.intelligence.models.resources",
+      "rimplayer.state"
+    ],
+    "rimplayer.intelligence.analyzers.synthesis": [
+      "rimplayer.intelligence.models.bundle",
+      "rimplayer.intelligence.models.common",
+      "rimplayer.intelligence.models.defense",
+      "rimplayer.intelligence.models.dlc",
+      "rimplayer.intelligence.models.human_capital",
+      "rimplayer.intelligence.models.synthesis",
+      "rimplayer.intelligence.models.wildlife",
+      "rimplayer.intelligence.models.world",
+      "rimplayer.models"
+    ],
+    "rimplayer.intelligence.analyzers.topology": [
+      "rimplayer.farm",
+      "rimplayer.intelligence.models.common",
+      "rimplayer.intelligence.models.local_map"
+    ],
+    "rimplayer.intelligence.analyzers.wildlife": [
+      "rimplayer.intelligence.models.wildlife"
+    ],
+    "rimplayer.intelligence.analyzers.world": [
+      "rimplayer.intelligence.models.common",
+      "rimplayer.intelligence.models.world"
+    ],
+    "rimplayer.intelligence.collectors": [
+      "rimplayer.intelligence.collectors.colony_systems",
+      "rimplayer.intelligence.collectors.dlc",
+      "rimplayer.intelligence.collectors.economy",
+      "rimplayer.intelligence.collectors.local_map",
+      "rimplayer.intelligence.collectors.pawns",
+      "rimplayer.intelligence.collectors.resources",
+      "rimplayer.intelligence.collectors.social",
+      "rimplayer.intelligence.collectors.wildlife",
+      "rimplayer.intelligence.collectors.world",
+      "rimplayer.intelligence.models.colony_systems",
+      "rimplayer.intelligence.models.economy",
+      "rimplayer.state"
+    ],
+    "rimplayer.intelligence.collectors.colony_systems": [
+      "rimplayer.intelligence.models.colony_systems",
+      "rimplayer.intelligence.models.common",
+      "rimplayer.state"
+    ],
+    "rimplayer.intelligence.collectors.dlc": [
+      "rimplayer.intelligence.models.common",
+      "rimplayer.intelligence.models.dlc",
+      "rimplayer.state"
+    ],
+    "rimplayer.intelligence.collectors.economy": [
+      "rimplayer.intelligence.collectors.colony_systems",
+      "rimplayer.intelligence.models.common",
+      "rimplayer.intelligence.models.economy",
+      "rimplayer.models",
+      "rimplayer.power",
+      "rimplayer.state"
+    ],
+    "rimplayer.intelligence.collectors.local_map": [
+      "rimplayer.intelligence.analyzers.topology",
+      "rimplayer.intelligence.models.common",
+      "rimplayer.intelligence.models.local_map",
+      "rimplayer.state",
+      "rimplayer.world_cache"
+    ],
+    "rimplayer.intelligence.collectors.pawns": [
+      "rimplayer.intelligence.models.common",
+      "rimplayer.intelligence.models.pawns",
+      "rimplayer.observer"
+    ],
+    "rimplayer.intelligence.collectors.resources": [
+      "rimplayer.farm",
+      "rimplayer.intelligence.analyzers.resources",
+      "rimplayer.intelligence.analyzers.topology",
+      "rimplayer.intelligence.models.common",
+      "rimplayer.intelligence.models.local_map",
+      "rimplayer.intelligence.models.resources",
+      "rimplayer.state",
+      "rimplayer.world_cache"
+    ],
+    "rimplayer.intelligence.collectors.social": [
+      "rimplayer.intelligence.models.common",
+      "rimplayer.intelligence.models.pawns",
+      "rimplayer.intelligence.models.social"
+    ],
+    "rimplayer.intelligence.collectors.wildlife": [
+      "rimplayer.intelligence.kb.animal_entities",
+      "rimplayer.intelligence.models.common",
+      "rimplayer.intelligence.models.wildlife",
+      "rimplayer.models",
+      "rimplayer.state"
+    ],
+    "rimplayer.intelligence.collectors.world": [
+      "rimplayer.capabilities",
+      "rimplayer.intelligence.analyzers.world",
+      "rimplayer.intelligence.models.common",
+      "rimplayer.intelligence.models.world",
+      "rimplayer.state",
+      "rimplayer.tile_select",
+      "rimplayer.world_cache"
+    ],
+    "rimplayer.intelligence.collectors.world_observation": [
+      "rimplayer.intelligence.collectors.world",
+      "rimplayer.intelligence.diagnostics",
+      "rimplayer.intelligence.models.common",
+      "rimplayer.intelligence.models.world_observation",
+      "rimplayer.state",
+      "rimplayer.world_cache"
+    ],
+    "rimplayer.intelligence.context": [
+      "rimplayer.intelligence.analyzers.calendar",
+      "rimplayer.intelligence.analyzers.construction",
+      "rimplayer.intelligence.analyzers.defense",
+      "rimplayer.intelligence.analyzers.synthesis",
+      "rimplayer.intelligence.analyzers.topology",
+      "rimplayer.intelligence.models.briefs",
+      "rimplayer.intelligence.models.bundle",
+      "rimplayer.intelligence.models.common",
+      "rimplayer.intelligence.models.human_capital",
+      "rimplayer.intelligence.models.synthesis"
+    ],
+    "rimplayer.intelligence.deltas": [
+      "rimplayer.intelligence.models.persistence",
+      "rimplayer.state"
+    ],
+    "rimplayer.intelligence.diagnostics": [],
+    "rimplayer.intelligence.fixtures_runtime": [
+      "rimplayer.intelligence.collectors.world",
+      "rimplayer.intelligence.models.bundle",
+      "rimplayer.intelligence.models.common",
+      "rimplayer.intelligence.models.persistence",
+      "rimplayer.intelligence.models.world",
+      "rimplayer.models",
+      "rimplayer.state"
+    ],
+    "rimplayer.intelligence.kb": [
+      "rimplayer.intelligence.kb.animal_entities"
+    ],
+    "rimplayer.intelligence.kb.animal_entities": [],
+    "rimplayer.intelligence.models": [
+      "rimplayer.intelligence.models.briefs",
+      "rimplayer.intelligence.models.bundle",
+      "rimplayer.intelligence.models.calendar",
+      "rimplayer.intelligence.models.colony_systems",
+      "rimplayer.intelligence.models.common",
+      "rimplayer.intelligence.models.construction",
+      "rimplayer.intelligence.models.defense",
+      "rimplayer.intelligence.models.dlc",
+      "rimplayer.intelligence.models.economy",
+      "rimplayer.intelligence.models.human_capital",
+      "rimplayer.intelligence.models.local_map",
+      "rimplayer.intelligence.models.pawns",
+      "rimplayer.intelligence.models.persistence",
+      "rimplayer.intelligence.models.resources",
+      "rimplayer.intelligence.models.social",
+      "rimplayer.intelligence.models.synthesis",
+      "rimplayer.intelligence.models.wildlife",
+      "rimplayer.intelligence.models.world"
+    ],
+    "rimplayer.intelligence.models.briefs": [
+      "rimplayer.intelligence.models.common"
+    ],
+    "rimplayer.intelligence.models.bundle": [
+      "rimplayer.intelligence.models.calendar",
+      "rimplayer.intelligence.models.common",
+      "rimplayer.intelligence.models.construction",
+      "rimplayer.intelligence.models.defense",
+      "rimplayer.intelligence.models.dlc",
+      "rimplayer.intelligence.models.economy",
+      "rimplayer.intelligence.models.human_capital",
+      "rimplayer.intelligence.models.local_map",
+      "rimplayer.intelligence.models.resources",
+      "rimplayer.intelligence.models.wildlife",
+      "rimplayer.intelligence.models.world"
+    ],
+    "rimplayer.intelligence.models.calendar": [
+      "rimplayer.intelligence.models.common"
+    ],
+    "rimplayer.intelligence.models.colony_systems": [
+      "rimplayer.intelligence.models.common"
+    ],
+    "rimplayer.intelligence.models.common": [],
+    "rimplayer.intelligence.models.construction": [
+      "rimplayer.intelligence.models.common"
+    ],
+    "rimplayer.intelligence.models.defense": [
+      "rimplayer.intelligence.models.common"
+    ],
+    "rimplayer.intelligence.models.dlc": [
+      "rimplayer.intelligence.models.common"
+    ],
+    "rimplayer.intelligence.models.economy": [
+      "rimplayer.intelligence.models.common",
+      "rimplayer.models"
+    ],
+    "rimplayer.intelligence.models.human_capital": [
+      "rimplayer.intelligence.models.common"
+    ],
+    "rimplayer.intelligence.models.local_map": [
+      "rimplayer.intelligence.models.common"
+    ],
+    "rimplayer.intelligence.models.pawns": [
+      "rimplayer.intelligence.models.common"
+    ],
+    "rimplayer.intelligence.models.persistence": [
+      "rimplayer.intelligence.models.common"
+    ],
+    "rimplayer.intelligence.models.provenance": [
+      "rimplayer.intelligence.models.common"
+    ],
+    "rimplayer.intelligence.models.resources": [
+      "rimplayer.intelligence.models.common"
+    ],
+    "rimplayer.intelligence.models.social": [
+      "rimplayer.intelligence.models.common"
+    ],
+    "rimplayer.intelligence.models.synthesis": [
+      "rimplayer.intelligence.models.common"
+    ],
+    "rimplayer.intelligence.models.wildlife": [
+      "rimplayer.intelligence.models.common"
+    ],
+    "rimplayer.intelligence.models.world": [
+      "rimplayer.intelligence.models.common"
+    ],
+    "rimplayer.intelligence.models.world_observation": [
+      "rimplayer.intelligence.models.common",
+      "rimplayer.intelligence.models.world"
+    ],
+    "rimplayer.intelligence.perf": [],
+    "rimplayer.intelligence.qualify_runtime": [
+      "rimplayer.config",
+      "rimplayer.dashboard.intelligence_panel",
+      "rimplayer.intelligence.adapters",
+      "rimplayer.intelligence.collectors.world",
+      "rimplayer.intelligence.fixtures_runtime",
+      "rimplayer.intelligence.models.persistence",
+      "rimplayer.intelligence.runtime",
+      "rimplayer.intelligence.store",
+      "rimplayer.launcher",
+      "rimplayer.observer",
+      "rimplayer.qualification.intelligence",
+      "rimplayer.transport",
+      "rimplayer.world_cache"
+    ],
+    "rimplayer.intelligence.rag_queries": [
+      "rimplayer.intelligence.models.briefs",
+      "rimplayer.intelligence.models.bundle",
+      "rimplayer.intelligence.models.synthesis",
+      "rimplayer.intelligence.models.world",
+      "rimplayer.knowledge.models",
+      "rimplayer.knowledge.rag.models",
+      "rimplayer.knowledge.rag.query_builder"
+    ],
+    "rimplayer.intelligence.refresh": [
+      "rimplayer.intelligence.deltas",
+      "rimplayer.intelligence.models.persistence",
+      "rimplayer.state"
+    ],
+    "rimplayer.intelligence.runtime": [
+      "rimplayer.intelligence.adapters",
+      "rimplayer.intelligence.analyzers.synthesis",
+      "rimplayer.intelligence.collectors.world",
+      "rimplayer.intelligence.collectors.world_observation",
+      "rimplayer.intelligence.models.bundle",
+      "rimplayer.intelligence.models.common",
+      "rimplayer.intelligence.models.persistence",
+      "rimplayer.intelligence.models.synthesis",
+      "rimplayer.intelligence.models.world_observation",
+      "rimplayer.intelligence.perf",
+      "rimplayer.intelligence.refresh",
+      "rimplayer.intelligence.store",
+      "rimplayer.state",
+      "rimplayer.world_cache"
+    ],
+    "rimplayer.intelligence.store": [
+      "rimplayer.intelligence.diagnostics",
+      "rimplayer.intelligence.models.persistence"
+    ],
+    "rimplayer.intents": [
+      "rimplayer.models"
+    ],
+    "rimplayer.knowledge": [
+      "rimplayer.knowledge.library"
+    ],
+    "rimplayer.knowledge.adapters": [
+      "rimplayer.knowledge.adapters.commander",
+      "rimplayer.knowledge.adapters.grand",
+      "rimplayer.knowledge.adapters.needle"
+    ],
+    "rimplayer.knowledge.adapters._mapping": [],
+    "rimplayer.knowledge.adapters.commander": [
+      "rimplayer.knowledge.adapters._mapping",
+      "rimplayer.knowledge.models",
+      "rimplayer.strategy.epoch_manager",
+      "rimplayer.strategy.models"
+    ],
+    "rimplayer.knowledge.adapters.grand": [
+      "rimplayer.grand_strategy.dossier",
+      "rimplayer.knowledge.adapters._mapping",
+      "rimplayer.knowledge.models",
+      "rimplayer.strategy.models"
+    ],
+    "rimplayer.knowledge.adapters.needle": [
+      "rimplayer.knowledge.adapters._mapping",
+      "rimplayer.knowledge.models",
+      "rimplayer.planner.state"
+    ],
+    "rimplayer.knowledge.cli": [
+      "rimplayer.failures",
+      "rimplayer.knowledge.compiler",
+      "rimplayer.knowledge.diagnostics",
+      "rimplayer.knowledge.models",
+      "rimplayer.knowledge.service"
+    ],
+    "rimplayer.knowledge.compiler": [
+      "rimplayer.knowledge.index",
+      "rimplayer.knowledge.loader",
+      "rimplayer.knowledge.models"
+    ],
+    "rimplayer.knowledge.context": [
+      "rimplayer.knowledge.models",
+      "rimplayer.knowledge.security"
+    ],
+    "rimplayer.knowledge.diagnostics": [
+      "rimplayer.knowledge.models"
+    ],
+    "rimplayer.knowledge.index": [
+      "rimplayer.knowledge.models"
+    ],
+    "rimplayer.knowledge.library": [
+      "rimplayer.state"
+    ],
+    "rimplayer.knowledge.loader": [
+      "rimplayer.knowledge.index",
+      "rimplayer.knowledge.models"
+    ],
+    "rimplayer.knowledge.models": [],
+    "rimplayer.knowledge.query": [
+      "rimplayer.knowledge.models"
+    ],
+    "rimplayer.knowledge.rag": [
+      "rimplayer.knowledge.rag.context",
+      "rimplayer.knowledge.rag.embeddings",
+      "rimplayer.knowledge.rag.fallback",
+      "rimplayer.knowledge.rag.hybrid",
+      "rimplayer.knowledge.rag.models",
+      "rimplayer.knowledge.rag.modes",
+      "rimplayer.knowledge.rag.protocols",
+      "rimplayer.knowledge.rag.query_builder",
+      "rimplayer.knowledge.rag.service",
+      "rimplayer.knowledge.rag.vector"
+    ],
+    "rimplayer.knowledge.rag.bm25": [],
+    "rimplayer.knowledge.rag.cli": [
+      "rimplayer.knowledge.diagnostics",
+      "rimplayer.knowledge.models",
+      "rimplayer.knowledge.rag.compiler",
+      "rimplayer.knowledge.rag.eval",
+      "rimplayer.knowledge.rag.models",
+      "rimplayer.knowledge.rag.phase4_runner",
+      "rimplayer.knowledge.rag.service"
+    ],
+    "rimplayer.knowledge.rag.compiler": [
+      "rimplayer.knowledge.index",
+      "rimplayer.knowledge.loader",
+      "rimplayer.knowledge.models",
+      "rimplayer.knowledge.rag.documents",
+      "rimplayer.knowledge.rag.models"
+    ],
+    "rimplayer.knowledge.rag.context": [
+      "rimplayer.knowledge.models",
+      "rimplayer.knowledge.rag.models",
+      "rimplayer.knowledge.security"
+    ],
+    "rimplayer.knowledge.rag.documents": [
+      "rimplayer.knowledge.loader",
+      "rimplayer.knowledge.models",
+      "rimplayer.knowledge.rag.models",
+      "rimplayer.knowledge.security"
+    ],
+    "rimplayer.knowledge.rag.eligibility": [
+      "rimplayer.knowledge.loader",
+      "rimplayer.knowledge.models",
+      "rimplayer.knowledge.rag.models"
+    ],
+    "rimplayer.knowledge.rag.embeddings": [],
+    "rimplayer.knowledge.rag.eval": [
+      "rimplayer.knowledge.models",
+      "rimplayer.knowledge.rag.models"
+    ],
+    "rimplayer.knowledge.rag.fallback": [
+      "rimplayer.knowledge.rag.models",
+      "rimplayer.knowledge.rag.protocols",
+      "rimplayer.knowledge.rag.vector"
+    ],
+    "rimplayer.knowledge.rag.hybrid": [
+      "rimplayer.knowledge.models",
+      "rimplayer.knowledge.rag.fallback",
+      "rimplayer.knowledge.rag.models",
+      "rimplayer.knowledge.rag.protocols",
+      "rimplayer.knowledge.rag.vector"
+    ],
+    "rimplayer.knowledge.rag.lexical": [
+      "rimplayer.knowledge.index",
+      "rimplayer.knowledge.models",
+      "rimplayer.knowledge.rag.bm25",
+      "rimplayer.knowledge.rag.eligibility",
+      "rimplayer.knowledge.rag.models"
+    ],
+    "rimplayer.knowledge.rag.models": [
+      "rimplayer.knowledge.models"
+    ],
+    "rimplayer.knowledge.rag.modes": [
+      "rimplayer.config",
+      "rimplayer.knowledge.models"
+    ],
+    "rimplayer.knowledge.rag.phase4_runner": [
+      "rimplayer.config",
+      "rimplayer.knowledge.diagnostics",
+      "rimplayer.knowledge.models",
+      "rimplayer.knowledge.rag.compiler",
+      "rimplayer.knowledge.rag.context",
+      "rimplayer.knowledge.rag.embeddings",
+      "rimplayer.knowledge.rag.eval",
+      "rimplayer.knowledge.rag.hybrid",
+      "rimplayer.knowledge.rag.lexical",
+      "rimplayer.knowledge.rag.models",
+      "rimplayer.knowledge.rag.service",
+      "rimplayer.knowledge.rag.vector",
+      "rimplayer.planner.commander_client",
+      "rimplayer.strategy.models"
+    ],
+    "rimplayer.knowledge.rag.protocols": [
+      "rimplayer.knowledge.rag.models"
+    ],
+    "rimplayer.knowledge.rag.query_builder": [
+      "rimplayer.knowledge.adapters._mapping",
+      "rimplayer.knowledge.adapters.commander",
+      "rimplayer.knowledge.adapters.grand",
+      "rimplayer.knowledge.adapters.needle",
+      "rimplayer.knowledge.models",
+      "rimplayer.knowledge.query",
+      "rimplayer.knowledge.rag.models"
+    ],
+    "rimplayer.knowledge.rag.service": [
+      "rimplayer.knowledge.models",
+      "rimplayer.knowledge.rag.context",
+      "rimplayer.knowledge.rag.hybrid",
+      "rimplayer.knowledge.rag.lexical",
+      "rimplayer.knowledge.rag.models",
+      "rimplayer.knowledge.rag.protocols",
+      "rimplayer.knowledge.rag.vector"
+    ],
+    "rimplayer.knowledge.rag.vector": [
+      "rimplayer.knowledge.rag.embeddings",
+      "rimplayer.knowledge.rag.models",
+      "rimplayer.knowledge.rag.protocols"
+    ],
+    "rimplayer.knowledge.retriever": [
+      "rimplayer.knowledge.index",
+      "rimplayer.knowledge.models",
+      "rimplayer.knowledge.query"
+    ],
+    "rimplayer.knowledge.security": [],
+    "rimplayer.knowledge.service": [
+      "rimplayer.knowledge.context",
+      "rimplayer.knowledge.diagnostics",
+      "rimplayer.knowledge.loader",
+      "rimplayer.knowledge.models",
+      "rimplayer.knowledge.retriever"
+    ],
+    "rimplayer.latency": [],
+    "rimplayer.latency.commander_cases": [
+      "rimplayer.strategy.models",
+      "rimplayer.strategy.profiles"
+    ],
+    "rimplayer.latency.depth": [
+      "rimplayer.config",
+      "rimplayer.latency.depth_cases",
+      "rimplayer.latency.depth_compare",
+      "rimplayer.latency.depth_models",
+      "rimplayer.latency.depth_report",
+      "rimplayer.latency.runner",
+      "rimplayer.planner.needle"
+    ],
+    "rimplayer.latency.depth_cases": [
+      "rimplayer.latency.scenarios",
+      "rimplayer.planner.eval",
+      "rimplayer.planner.needle",
+      "rimplayer.planner.router",
+      "rimplayer.planner.state",
+      "rimplayer.planner.tools",
+      "rimplayer.state"
+    ],
+    "rimplayer.latency.depth_compare": [
+      "rimplayer.latency.stats"
+    ],
+    "rimplayer.latency.depth_models": [],
+    "rimplayer.latency.depth_report": [
+      "rimplayer.latency.depth_compare"
+    ],
+    "rimplayer.latency.depth_worker": [
+      "rimplayer.latency.depth_cases",
+      "rimplayer.latency.depth_models",
+      "rimplayer.planner.needle",
+      "rimplayer.planner.state",
+      "rimplayer.planner.tools",
+      "rimplayer.planner.validators",
+      "rimplayer.strategy.models",
+      "rimplayer.strategy.needle_policy"
+    ],
+    "rimplayer.latency.openrouter_report": [],
+    "rimplayer.latency.openrouter_runner": [
+      "rimplayer.config",
+      "rimplayer.latency.commander_cases",
+      "rimplayer.latency.openrouter_report",
+      "rimplayer.latency.openrouter_stats",
+      "rimplayer.planner.cloud",
+      "rimplayer.planner.commander_client",
+      "rimplayer.strategy.commander"
+    ],
+    "rimplayer.latency.openrouter_stats": [
+      "rimplayer.latency.stats"
+    ],
+    "rimplayer.latency.optimization": [
+      "rimplayer.config",
+      "rimplayer.latency.scenarios",
+      "rimplayer.latency.stats",
+      "rimplayer.planner.needle",
+      "rimplayer.planner.state",
+      "rimplayer.planner.tools",
+      "rimplayer.planner.validators",
+      "rimplayer.strategy.models",
+      "rimplayer.strategy.needle_context",
+      "rimplayer.strategy.needle_policy",
+      "rimplayer.strategy.needle_runtime",
+      "rimplayer.strategy.tool_index"
+    ],
+    "rimplayer.latency.report": [],
+    "rimplayer.latency.runner": [
+      "rimplayer.config",
+      "rimplayer.latency.report",
+      "rimplayer.latency.scenarios",
+      "rimplayer.latency.stats",
+      "rimplayer.planner.needle",
+      "rimplayer.planner.state",
+      "rimplayer.planner.tools",
+      "rimplayer.planner.validators",
+      "rimplayer.strategy.models",
+      "rimplayer.strategy.needle_policy"
+    ],
+    "rimplayer.latency.scenarios": [
+      "rimplayer.planner.eval",
+      "rimplayer.planner.needle",
+      "rimplayer.planner.router",
+      "rimplayer.planner.state",
+      "rimplayer.planner.tools",
+      "rimplayer.state",
+      "rimplayer.strategy.models"
+    ],
+    "rimplayer.latency.stats": [],
+    "rimplayer.launcher": [
+      "rimplayer.config",
+      "rimplayer.logging",
+      "rimplayer.models"
+    ],
+    "rimplayer.ledger": [
+      "rimplayer.config",
+      "rimplayer.failures",
+      "rimplayer.logging"
+    ],
+    "rimplayer.lifecycle": [
+      "rimplayer.config",
+      "rimplayer.dialogs",
+      "rimplayer.executor",
+      "rimplayer.failures",
+      "rimplayer.intents",
+      "rimplayer.launcher",
+      "rimplayer.logging",
+      "rimplayer.models",
+      "rimplayer.observer",
+      "rimplayer.queue_health",
+      "rimplayer.saves",
+      "rimplayer.transport"
+    ],
+    "rimplayer.logging": [
+      "rimplayer.config"
+    ],
+    "rimplayer.loop": [
+      "rimplayer.alerts",
+      "rimplayer.arbiter",
+      "rimplayer.blocking_dialog",
+      "rimplayer.blocking_dialog.classify",
+      "rimplayer.blocking_dialog.manager",
+      "rimplayer.combat",
+      "rimplayer.config",
+      "rimplayer.dashboard.broadcaster",
+      "rimplayer.dashboard.config_schema",
+      "rimplayer.dashboard.sampler",
+      "rimplayer.dashboard.strategy_config",
+      "rimplayer.demo_start",
+      "rimplayer.executor",
+      "rimplayer.failures",
+      "rimplayer.grand_strategy.cadence",
+      "rimplayer.grand_strategy.client",
+      "rimplayer.grand_strategy.doctrine_view",
+      "rimplayer.grand_strategy.dossier",
+      "rimplayer.grand_strategy.manager",
+      "rimplayer.grand_strategy.pause",
+      "rimplayer.grand_strategy.review",
+      "rimplayer.grand_strategy.store",
+      "rimplayer.intelligence.adapters",
+      "rimplayer.intelligence.collectors.world",
+      "rimplayer.intelligence.runtime",
+      "rimplayer.intelligence.store",
+      "rimplayer.intents",
+      "rimplayer.knowledge",
+      "rimplayer.knowledge.adapters",
+      "rimplayer.knowledge.models",
+      "rimplayer.knowledge.rag.modes",
+      "rimplayer.knowledge.rag.query_builder",
+      "rimplayer.knowledge.rag.service",
+      "rimplayer.knowledge.service",
+      "rimplayer.ledger",
+      "rimplayer.lifecycle",
+      "rimplayer.logging",
+      "rimplayer.map_analyst",
+      "rimplayer.medical",
+      "rimplayer.models",
+      "rimplayer.observer",
+      "rimplayer.planner.cloud",
+      "rimplayer.planner.commander_client",
+      "rimplayer.planner.graph",
+      "rimplayer.planner.needle",
+      "rimplayer.planner.router",
+      "rimplayer.playbooks.crashlanded",
+      "rimplayer.production",
+      "rimplayer.reflexes",
+      "rimplayer.reporting",
+      "rimplayer.saves",
+      "rimplayer.state",
+      "rimplayer.strategy.epoch_manager",
+      "rimplayer.strategy.models",
+      "rimplayer.strategy.needle_context",
+      "rimplayer.strategy.needle_policy",
+      "rimplayer.strategy.needle_runtime",
+      "rimplayer.strategy.needle_schedule",
+      "rimplayer.strategy.profiles",
+      "rimplayer.strategy.regime_change",
+      "rimplayer.watchdog",
+      "rimplayer.watchdogs"
+    ],
+    "rimplayer.map_analyst": [
+      "rimplayer.farm",
+      "rimplayer.models",
+      "rimplayer.state",
+      "rimplayer.world_cache"
+    ],
+    "rimplayer.medical": [
+      "rimplayer.alert_kinds",
+      "rimplayer.alerts",
+      "rimplayer.intents",
+      "rimplayer.models",
+      "rimplayer.state"
+    ],
+    "rimplayer.models": [],
+    "rimplayer.observer": [
+      "rimplayer.config",
+      "rimplayer.failures",
+      "rimplayer.intelligence.collectors.world",
+      "rimplayer.intelligence.collectors.world_observation",
+      "rimplayer.launcher",
+      "rimplayer.logging",
+      "rimplayer.models",
+      "rimplayer.saves",
+      "rimplayer.state",
+      "rimplayer.transport",
+      "rimplayer.world_cache"
+    ],
+    "rimplayer.observer_day": [
+      "rimplayer.config",
+      "rimplayer.executor",
+      "rimplayer.launcher",
+      "rimplayer.lifecycle",
+      "rimplayer.logging",
+      "rimplayer.observer",
+      "rimplayer.saves"
+    ],
+    "rimplayer.planner": [],
+    "rimplayer.planner.capability_router": [
+      "rimplayer.intents",
+      "rimplayer.models",
+      "rimplayer.planner.semantic_registry",
+      "rimplayer.planner.state",
+      "rimplayer.state"
+    ],
+    "rimplayer.planner.cloud": [
+      "rimplayer.config",
+      "rimplayer.logging",
+      "rimplayer.planner.prompts",
+      "rimplayer.planner.providers",
+      "rimplayer.planner.state"
+    ],
+    "rimplayer.planner.cloud_preflight": [
+      "rimplayer.config",
+      "rimplayer.planner.cloud",
+      "rimplayer.planner.openrouter_client"
+    ],
+    "rimplayer.planner.commander_client": [
+      "rimplayer.cloud.failures",
+      "rimplayer.config",
+      "rimplayer.failures",
+      "rimplayer.logging",
+      "rimplayer.planner.cloud",
+      "rimplayer.planner.openrouter_client",
+      "rimplayer.strategy.commander",
+      "rimplayer.strategy.models"
+    ],
+    "rimplayer.planner.eval": [
+      "rimplayer.config",
+      "rimplayer.planner.cloud",
+      "rimplayer.planner.needle",
+      "rimplayer.planner.router",
+      "rimplayer.planner.tools",
+      "rimplayer.planner.validators",
+      "rimplayer.state"
+    ],
+    "rimplayer.planner.graph": [
+      "rimplayer.config",
+      "rimplayer.planner.cloud",
+      "rimplayer.planner.needle",
+      "rimplayer.planner.router",
+      "rimplayer.planner.state",
+      "rimplayer.state"
+    ],
+    "rimplayer.planner.memory": [
+      "rimplayer.ledger",
+      "rimplayer.planner.state"
+    ],
+    "rimplayer.planner.needle": [
+      "rimplayer.failures",
+      "rimplayer.latency.depth_models",
+      "rimplayer.logging",
+      "rimplayer.planner.prompts",
+      "rimplayer.planner.state",
+      "rimplayer.planner.tools",
+      "rimplayer.strategy.models",
+      "rimplayer.strategy.needle_context",
+      "rimplayer.strategy.needle_runtime",
+      "rimplayer.strategy.tool_index"
+    ],
+    "rimplayer.planner.openrouter_client": [
+      "rimplayer.config"
+    ],
+    "rimplayer.planner.prompts": [],
+    "rimplayer.planner.providers": [
+      "rimplayer.planner.state"
+    ],
+    "rimplayer.planner.router": [
+      "rimplayer.alerts",
+      "rimplayer.config",
+      "rimplayer.intents",
+      "rimplayer.planner.capability_router",
+      "rimplayer.planner.cloud",
+      "rimplayer.planner.needle",
+      "rimplayer.planner.state",
+      "rimplayer.planner.tool_retrieval",
+      "rimplayer.planner.tools",
+      "rimplayer.planner.validators",
+      "rimplayer.state"
+    ],
+    "rimplayer.planner.semantic_registry": [
+      "rimplayer.planner.state"
+    ],
+    "rimplayer.planner.state": [],
+    "rimplayer.planner.tool_retrieval": [
+      "rimplayer.planner.semantic_registry",
+      "rimplayer.planner.state",
+      "rimplayer.state",
+      "rimplayer.strategy.needle_context"
+    ],
+    "rimplayer.planner.tools": [
+      "rimplayer.planner.semantic_registry",
+      "rimplayer.planner.state"
+    ],
+    "rimplayer.planner.validators": [
+      "rimplayer.planner.semantic_registry",
+      "rimplayer.planner.state",
+      "rimplayer.state"
+    ],
+    "rimplayer.planner_smoke": [
+      "rimplayer.config",
+      "rimplayer.executor",
+      "rimplayer.launcher",
+      "rimplayer.ledger",
+      "rimplayer.lifecycle",
+      "rimplayer.logging",
+      "rimplayer.map_analyst",
+      "rimplayer.models",
+      "rimplayer.observer",
+      "rimplayer.planner.cloud",
+      "rimplayer.planner.graph",
+      "rimplayer.planner.needle",
+      "rimplayer.planner.router",
+      "rimplayer.planner.tools",
+      "rimplayer.planner.validators",
+      "rimplayer.saves"
+    ],
+    "rimplayer.playbooks": [
+      "rimplayer.playbooks.crashlanded"
+    ],
+    "rimplayer.playbooks.crashlanded": [
+      "rimplayer.intents",
+      "rimplayer.map_analyst",
+      "rimplayer.models",
+      "rimplayer.state",
+      "rimplayer.work_policy"
+    ],
+    "rimplayer.power": [],
+    "rimplayer.production": [
+      "rimplayer.intents",
+      "rimplayer.models",
+      "rimplayer.playbooks.crashlanded",
+      "rimplayer.power",
+      "rimplayer.state",
+      "rimplayer.work_policy"
+    ],
+    "rimplayer.qualification": [
+      "rimplayer.qualification.levels",
+      "rimplayer.qualification.run"
+    ],
+    "rimplayer.qualification.actions": [
+      "rimplayer.arbiter",
+      "rimplayer.authorization",
+      "rimplayer.config",
+      "rimplayer.demo_start",
+      "rimplayer.executor",
+      "rimplayer.intents",
+      "rimplayer.launcher",
+      "rimplayer.ledger",
+      "rimplayer.models",
+      "rimplayer.observer",
+      "rimplayer.playbooks.crashlanded",
+      "rimplayer.qualification.levels",
+      "rimplayer.qualification.lifecycle",
+      "rimplayer.qualification.run",
+      "rimplayer.state",
+      "rimplayer.transport",
+      "rimplayer.verification",
+      "rimplayer.write_probe"
+    ],
+    "rimplayer.qualification.cloud": [
+      "rimplayer.config",
+      "rimplayer.grand_strategy.client",
+      "rimplayer.grand_strategy.dossier",
+      "rimplayer.planner.cloud",
+      "rimplayer.planner.commander_client",
+      "rimplayer.qualification.levels",
+      "rimplayer.qualification.run",
+      "rimplayer.state",
+      "rimplayer.strategy.commander",
+      "rimplayer.strategy.epoch_manager",
+      "rimplayer.strategy.models",
+      "rimplayer.strategy.profiles"
+    ],
+    "rimplayer.qualification.combat": [
+      "rimplayer.arbiter",
+      "rimplayer.combat",
+      "rimplayer.config",
+      "rimplayer.demo_start",
+      "rimplayer.dialogs",
+      "rimplayer.executor",
+      "rimplayer.intents",
+      "rimplayer.launcher",
+      "rimplayer.loop",
+      "rimplayer.map_analyst",
+      "rimplayer.models",
+      "rimplayer.observer",
+      "rimplayer.playbooks.crashlanded",
+      "rimplayer.qualification.levels",
+      "rimplayer.qualification.lifecycle",
+      "rimplayer.qualification.run",
+      "rimplayer.reflexes",
+      "rimplayer.state"
+    ],
+    "rimplayer.qualification.commands": [
+      "rimplayer.config",
+      "rimplayer.intelligence.qualify_runtime",
+      "rimplayer.qualification.actions",
+      "rimplayer.qualification.cloud",
+      "rimplayer.qualification.combat",
+      "rimplayer.qualification.dashboard",
+      "rimplayer.qualification.dialogs",
+      "rimplayer.qualification.dlc",
+      "rimplayer.qualification.environment",
+      "rimplayer.qualification.faults",
+      "rimplayer.qualification.five_day",
+      "rimplayer.qualification.gates",
+      "rimplayer.qualification.hierarchy",
+      "rimplayer.qualification.intelligence",
+      "rimplayer.qualification.levels",
+      "rimplayer.qualification.lifecycle",
+      "rimplayer.qualification.offline",
+      "rimplayer.qualification.pre50",
+      "rimplayer.qualification.report",
+      "rimplayer.qualification.run",
+      "rimplayer.qualification.scenarios.combat_waves",
+      "rimplayer.qualification.scenarios.fire",
+      "rimplayer.qualification.scenarios.food",
+      "rimplayer.qualification.scenarios.medical",
+      "rimplayer.qualification.scenarios.power",
+      "rimplayer.qualification.scenarios.raid",
+      "rimplayer.qualification.scenarios.survival_pack",
+      "rimplayer.qualification.scenarios.temperature",
+      "rimplayer.qualification.soak.runner"
+    ],
+    "rimplayer.qualification.dashboard": [
+      "rimplayer.config",
+      "rimplayer.dashboard.app",
+      "rimplayer.dashboard.routes",
+      "rimplayer.dashboard.strategy_config",
+      "rimplayer.demo_start",
+      "rimplayer.launcher",
+      "rimplayer.ledger",
+      "rimplayer.loop",
+      "rimplayer.map_analyst",
+      "rimplayer.qualification.levels",
+      "rimplayer.qualification.lifecycle",
+      "rimplayer.qualification.run",
+      "rimplayer.strategy.models",
+      "rimplayer.strategy.profiles"
+    ],
+    "rimplayer.qualification.dialogs": [
+      "rimplayer.blocking_dialog.manager",
+      "rimplayer.blocking_dialog.models",
+      "rimplayer.config",
+      "rimplayer.dialogs",
+      "rimplayer.executor",
+      "rimplayer.grand_strategy.pause",
+      "rimplayer.intents",
+      "rimplayer.launcher",
+      "rimplayer.lifecycle",
+      "rimplayer.models",
+      "rimplayer.qualification.levels",
+      "rimplayer.qualification.lifecycle",
+      "rimplayer.qualification.run",
+      "rimplayer.saves",
+      "rimplayer.state",
+      "rimplayer.tile_select",
+      "rimplayer.transport"
+    ],
+    "rimplayer.qualification.dlc": [
+      "rimplayer.alerts.models",
+      "rimplayer.alerts.normalizer",
+      "rimplayer.alerts.tracker",
+      "rimplayer.config",
+      "rimplayer.dashboard.app",
+      "rimplayer.grand_strategy.baseline",
+      "rimplayer.grand_strategy.dossier",
+      "rimplayer.grand_strategy.wire",
+      "rimplayer.launcher",
+      "rimplayer.planner.capability_router",
+      "rimplayer.planner.semantic_registry",
+      "rimplayer.planner.state",
+      "rimplayer.planner.tool_retrieval",
+      "rimplayer.planner.validators",
+      "rimplayer.qualification.levels",
+      "rimplayer.qualification.run",
+      "rimplayer.state",
+      "rimplayer.strategy.commander",
+      "rimplayer.strategy.models",
+      "rimplayer.strategy.needle_context",
+      "rimplayer.strategy.profiles"
+    ],
+    "rimplayer.qualification.environment": [
+      "rimplayer.config",
+      "rimplayer.launcher",
+      "rimplayer.qualification.levels",
+      "rimplayer.qualification.run"
+    ],
+    "rimplayer.qualification.faults": [
+      "rimplayer.alerts.tracker",
+      "rimplayer.cloud.failures",
+      "rimplayer.config",
+      "rimplayer.dashboard.app",
+      "rimplayer.grand_strategy.baseline",
+      "rimplayer.grand_strategy.cadence",
+      "rimplayer.grand_strategy.dossier",
+      "rimplayer.grand_strategy.manager",
+      "rimplayer.grand_strategy.models",
+      "rimplayer.grand_strategy.store",
+      "rimplayer.launcher",
+      "rimplayer.ledger",
+      "rimplayer.models",
+      "rimplayer.planner",
+      "rimplayer.planner.commander_client",
+      "rimplayer.planner.needle",
+      "rimplayer.qualification.levels",
+      "rimplayer.qualification.run",
+      "rimplayer.queue_health",
+      "rimplayer.reflexes",
+      "rimplayer.state",
+      "rimplayer.strategy.commander",
+      "rimplayer.strategy.epoch_manager",
+      "rimplayer.strategy.models",
+      "rimplayer.strategy.needle_context",
+      "rimplayer.strategy.needle_runtime",
+      "rimplayer.strategy.needle_schedule",
+      "rimplayer.strategy.profiles",
+      "rimplayer.transport"
+    ],
+    "rimplayer.qualification.five_day": [
+      "rimplayer.config",
+      "rimplayer.demo_start",
+      "rimplayer.intents",
+      "rimplayer.launcher",
+      "rimplayer.loop",
+      "rimplayer.map_analyst",
+      "rimplayer.models",
+      "rimplayer.planner.cloud_preflight",
+      "rimplayer.qualification.levels",
+      "rimplayer.qualification.lifecycle",
+      "rimplayer.qualification.run",
+      "rimplayer.state",
+      "rimplayer.tile_select"
+    ],
+    "rimplayer.qualification.gates": [
+      "rimplayer.qualification.levels",
+      "rimplayer.qualification.run"
+    ],
+    "rimplayer.qualification.hierarchy": [
+      "rimplayer.config",
+      "rimplayer.demo_start",
+      "rimplayer.launcher",
+      "rimplayer.loop",
+      "rimplayer.map_analyst",
+      "rimplayer.planner.cloud_preflight",
+      "rimplayer.qualification.levels",
+      "rimplayer.qualification.lifecycle",
+      "rimplayer.qualification.run",
+      "rimplayer.strategy.needle_runtime"
+    ],
+    "rimplayer.qualification.intelligence": [
+      "rimplayer.config",
+      "rimplayer.dashboard.intelligence_panel",
+      "rimplayer.intelligence.analyzers.calendar",
+      "rimplayer.intelligence.analyzers.construction",
+      "rimplayer.intelligence.analyzers.defense",
+      "rimplayer.intelligence.analyzers.human_capital",
+      "rimplayer.intelligence.analyzers.topology",
+      "rimplayer.intelligence.collectors.colony_systems",
+      "rimplayer.intelligence.collectors.dlc",
+      "rimplayer.intelligence.collectors.economy",
+      "rimplayer.intelligence.collectors.local_map",
+      "rimplayer.intelligence.collectors.pawns",
+      "rimplayer.intelligence.collectors.resources",
+      "rimplayer.intelligence.collectors.wildlife",
+      "rimplayer.intelligence.collectors.world",
+      "rimplayer.intelligence.context",
+      "rimplayer.intelligence.models.bundle",
+      "rimplayer.intelligence.models.local_map",
+      "rimplayer.intelligence.models.persistence",
+      "rimplayer.intelligence.store",
+      "rimplayer.launcher",
+      "rimplayer.observer",
+      "rimplayer.transport",
+      "rimplayer.world_cache"
+    ],
+    "rimplayer.qualification.levels": [],
+    "rimplayer.qualification.lifecycle": [
+      "rimplayer.arbiter",
+      "rimplayer.config",
+      "rimplayer.executor",
+      "rimplayer.launcher",
+      "rimplayer.ledger",
+      "rimplayer.lifecycle",
+      "rimplayer.observer",
+      "rimplayer.qualification.levels",
+      "rimplayer.qualification.run",
+      "rimplayer.saves",
+      "rimplayer.state",
+      "rimplayer.transport",
+      "rimplayer.verification",
+      "rimplayer.watchdog",
+      "rimplayer.world_cache"
+    ],
+    "rimplayer.qualification.offline": [
+      "rimplayer.cloud.failures",
+      "rimplayer.cloud.strict_schema",
+      "rimplayer.grand_strategy.wire",
+      "rimplayer.planner.semantic_registry",
+      "rimplayer.qualification.levels",
+      "rimplayer.qualification.run",
+      "rimplayer.strategy.models"
+    ],
+    "rimplayer.qualification.pre50": [
+      "rimplayer.config",
+      "rimplayer.dashboard.routes",
+      "rimplayer.qualification.hierarchy",
+      "rimplayer.qualification.soak.watchdogs",
+      "rimplayer.watchdogs"
+    ],
+    "rimplayer.qualification.report": [
+      "rimplayer.config",
+      "rimplayer.planner.semantic_registry",
+      "rimplayer.planner.state",
+      "rimplayer.planner.tool_retrieval",
+      "rimplayer.planner.tools",
+      "rimplayer.qualification.levels",
+      "rimplayer.qualification.run",
+      "rimplayer.strategy.needle_context"
+    ],
+    "rimplayer.qualification.run": [
+      "rimplayer.qualification.levels"
+    ],
+    "rimplayer.qualification.scenarios": [
+      "rimplayer.qualification.scenarios.combat_waves",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.qualification.scenarios.fire",
+      "rimplayer.qualification.scenarios.food",
+      "rimplayer.qualification.scenarios.medical",
+      "rimplayer.qualification.scenarios.power",
+      "rimplayer.qualification.scenarios.raid",
+      "rimplayer.qualification.scenarios.survival_pack",
+      "rimplayer.qualification.scenarios.temperature"
+    ],
+    "rimplayer.qualification.scenarios.artifacts": [],
+    "rimplayer.qualification.scenarios.combat_waves": [
+      "rimplayer.config",
+      "rimplayer.qualification.scenarios.driver"
+    ],
+    "rimplayer.qualification.scenarios.combat_waves_contract": [
+      "rimplayer.qualification.scenarios.contract"
+    ],
+    "rimplayer.qualification.scenarios.combat_waves_dto": [
+      "rimplayer.models"
+    ],
+    "rimplayer.qualification.scenarios.combat_waves_flow": [
+      "rimplayer.authorization",
+      "rimplayer.combat",
+      "rimplayer.demo_start",
+      "rimplayer.intents",
+      "rimplayer.launcher",
+      "rimplayer.map_analyst",
+      "rimplayer.models",
+      "rimplayer.playbooks.crashlanded",
+      "rimplayer.qualification.lifecycle",
+      "rimplayer.qualification.scenarios",
+      "rimplayer.qualification.scenarios.artifacts",
+      "rimplayer.qualification.scenarios.combat_waves_contract",
+      "rimplayer.qualification.scenarios.combat_waves_dto",
+      "rimplayer.qualification.scenarios.combat_waves_helpers",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.qualification.scenarios.dto",
+      "rimplayer.qualification.scenarios.guards",
+      "rimplayer.qualification.scenarios.phases",
+      "rimplayer.qualification.scenarios.transport"
+    ],
+    "rimplayer.qualification.scenarios.combat_waves_helpers": [
+      "rimplayer.combat",
+      "rimplayer.models",
+      "rimplayer.state"
+    ],
+    "rimplayer.qualification.scenarios.contract": [],
+    "rimplayer.qualification.scenarios.driver": [
+      "rimplayer.arbiter",
+      "rimplayer.authorization",
+      "rimplayer.blocking_dialog.classify",
+      "rimplayer.blocking_dialog.manager",
+      "rimplayer.combat",
+      "rimplayer.config",
+      "rimplayer.demo_start",
+      "rimplayer.dialogs",
+      "rimplayer.executor",
+      "rimplayer.failures",
+      "rimplayer.intents",
+      "rimplayer.launcher",
+      "rimplayer.ledger",
+      "rimplayer.lifecycle",
+      "rimplayer.logging",
+      "rimplayer.loop",
+      "rimplayer.map_analyst",
+      "rimplayer.models",
+      "rimplayer.observer",
+      "rimplayer.playbooks.crashlanded",
+      "rimplayer.qualification.lifecycle",
+      "rimplayer.qualification.scenarios.artifacts",
+      "rimplayer.qualification.scenarios.combat_waves_flow",
+      "rimplayer.qualification.scenarios.contract",
+      "rimplayer.qualification.scenarios.dto",
+      "rimplayer.qualification.scenarios.fire_flow",
+      "rimplayer.qualification.scenarios.food_flow",
+      "rimplayer.qualification.scenarios.guards",
+      "rimplayer.qualification.scenarios.medical_flow",
+      "rimplayer.qualification.scenarios.phases",
+      "rimplayer.qualification.scenarios.power_flow",
+      "rimplayer.qualification.scenarios.temperature_flow",
+      "rimplayer.qualification.scenarios.transport",
+      "rimplayer.saves",
+      "rimplayer.state"
+    ],
+    "rimplayer.qualification.scenarios.dto": [
+      "rimplayer.models",
+      "rimplayer.qualification.scenarios.combat_waves_dto",
+      "rimplayer.qualification.scenarios.contract",
+      "rimplayer.qualification.scenarios.food_contract",
+      "rimplayer.qualification.scenarios.power_dto",
+      "rimplayer.qualification.scenarios.temperature_dto"
+    ],
+    "rimplayer.qualification.scenarios.fire": [
+      "rimplayer.config",
+      "rimplayer.qualification.scenarios.driver"
+    ],
+    "rimplayer.qualification.scenarios.fire_contract": [],
+    "rimplayer.qualification.scenarios.fire_flow": [
+      "rimplayer.authorization",
+      "rimplayer.combat",
+      "rimplayer.demo_start",
+      "rimplayer.intents",
+      "rimplayer.launcher",
+      "rimplayer.map_analyst",
+      "rimplayer.models",
+      "rimplayer.playbooks.crashlanded",
+      "rimplayer.qualification.lifecycle",
+      "rimplayer.qualification.scenarios",
+      "rimplayer.qualification.scenarios.artifacts",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.qualification.scenarios.dto",
+      "rimplayer.qualification.scenarios.fire_contract",
+      "rimplayer.qualification.scenarios.fire_helpers",
+      "rimplayer.qualification.scenarios.guards",
+      "rimplayer.qualification.scenarios.phases",
+      "rimplayer.qualification.scenarios.transport",
+      "rimplayer.state"
+    ],
+    "rimplayer.qualification.scenarios.fire_helpers": [
+      "rimplayer.farm",
+      "rimplayer.reflexes",
+      "rimplayer.work_policy"
+    ],
+    "rimplayer.qualification.scenarios.food": [
+      "rimplayer.config",
+      "rimplayer.qualification.scenarios.driver"
+    ],
+    "rimplayer.qualification.scenarios.food_contract": [
+      "rimplayer.models"
+    ],
+    "rimplayer.qualification.scenarios.food_flow": [
+      "rimplayer.authorization",
+      "rimplayer.combat",
+      "rimplayer.demo_start",
+      "rimplayer.intents",
+      "rimplayer.launcher",
+      "rimplayer.map_analyst",
+      "rimplayer.models",
+      "rimplayer.playbooks.crashlanded",
+      "rimplayer.production",
+      "rimplayer.qualification.lifecycle",
+      "rimplayer.qualification.scenarios",
+      "rimplayer.qualification.scenarios.artifacts",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.qualification.scenarios.food_contract",
+      "rimplayer.qualification.scenarios.food_helpers",
+      "rimplayer.qualification.scenarios.guards",
+      "rimplayer.qualification.scenarios.phases",
+      "rimplayer.qualification.scenarios.transport",
+      "rimplayer.state"
+    ],
+    "rimplayer.qualification.scenarios.food_helpers": [
+      "rimplayer.qualification.scenarios.food_contract",
+      "rimplayer.reflexes",
+      "rimplayer.state",
+      "rimplayer.work_policy"
+    ],
+    "rimplayer.qualification.scenarios.guards": [
+      "rimplayer.benchmark",
+      "rimplayer.config",
+      "rimplayer.launcher"
+    ],
+    "rimplayer.qualification.scenarios.injury_contract": [],
+    "rimplayer.qualification.scenarios.medical": [
+      "rimplayer.config",
+      "rimplayer.qualification.scenarios.driver"
+    ],
+    "rimplayer.qualification.scenarios.medical_flow": [
+      "rimplayer.authorization",
+      "rimplayer.combat",
+      "rimplayer.demo_start",
+      "rimplayer.intents",
+      "rimplayer.launcher",
+      "rimplayer.map_analyst",
+      "rimplayer.models",
+      "rimplayer.playbooks.crashlanded",
+      "rimplayer.qualification.lifecycle",
+      "rimplayer.qualification.scenarios",
+      "rimplayer.qualification.scenarios.artifacts",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.qualification.scenarios.dto",
+      "rimplayer.qualification.scenarios.guards",
+      "rimplayer.qualification.scenarios.injury_contract",
+      "rimplayer.qualification.scenarios.medical_helpers",
+      "rimplayer.qualification.scenarios.phases",
+      "rimplayer.qualification.scenarios.transport",
+      "rimplayer.state"
+    ],
+    "rimplayer.qualification.scenarios.medical_helpers": [
+      "rimplayer.alert_kinds",
+      "rimplayer.state"
+    ],
+    "rimplayer.qualification.scenarios.phases": [],
+    "rimplayer.qualification.scenarios.power": [
+      "rimplayer.config",
+      "rimplayer.qualification.scenarios.driver"
+    ],
+    "rimplayer.qualification.scenarios.power_contract": [
+      "rimplayer.qualification.scenarios.power_dto"
+    ],
+    "rimplayer.qualification.scenarios.power_dto": [
+      "rimplayer.models"
+    ],
+    "rimplayer.qualification.scenarios.power_flow": [
+      "rimplayer.combat",
+      "rimplayer.demo_start",
+      "rimplayer.intents",
+      "rimplayer.launcher",
+      "rimplayer.map_analyst",
+      "rimplayer.models",
+      "rimplayer.playbooks.crashlanded",
+      "rimplayer.qualification.lifecycle",
+      "rimplayer.qualification.scenarios",
+      "rimplayer.qualification.scenarios.artifacts",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.qualification.scenarios.guards",
+      "rimplayer.qualification.scenarios.phases",
+      "rimplayer.qualification.scenarios.power_contract",
+      "rimplayer.qualification.scenarios.power_dto",
+      "rimplayer.qualification.scenarios.power_helpers",
+      "rimplayer.qualification.scenarios.transport",
+      "rimplayer.state"
+    ],
+    "rimplayer.qualification.scenarios.power_helpers": [
+      "rimplayer.models",
+      "rimplayer.power",
+      "rimplayer.qualification.scenarios.power_contract"
+    ],
+    "rimplayer.qualification.scenarios.raid": [
+      "rimplayer.config",
+      "rimplayer.qualification.scenarios.driver"
+    ],
+    "rimplayer.qualification.scenarios.survival_pack": [
+      "rimplayer.config",
+      "rimplayer.qualification.scenarios.artifacts",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.qualification.scenarios.phases"
+    ],
+    "rimplayer.qualification.scenarios.temperature": [
+      "rimplayer.config",
+      "rimplayer.qualification.scenarios.driver"
+    ],
+    "rimplayer.qualification.scenarios.temperature_contract": [
+      "rimplayer.qualification.scenarios.temperature_dto"
+    ],
+    "rimplayer.qualification.scenarios.temperature_dto": [
+      "rimplayer.models"
+    ],
+    "rimplayer.qualification.scenarios.temperature_flow": [
+      "rimplayer.authorization",
+      "rimplayer.combat",
+      "rimplayer.demo_start",
+      "rimplayer.intents",
+      "rimplayer.launcher",
+      "rimplayer.map_analyst",
+      "rimplayer.models",
+      "rimplayer.playbooks.crashlanded",
+      "rimplayer.qualification.lifecycle",
+      "rimplayer.qualification.scenarios",
+      "rimplayer.qualification.scenarios.artifacts",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.qualification.scenarios.guards",
+      "rimplayer.qualification.scenarios.phases",
+      "rimplayer.qualification.scenarios.temperature_contract",
+      "rimplayer.qualification.scenarios.temperature_dto",
+      "rimplayer.qualification.scenarios.temperature_helpers",
+      "rimplayer.qualification.scenarios.transport",
+      "rimplayer.state",
+      "rimplayer.temperature_safety"
+    ],
+    "rimplayer.qualification.scenarios.temperature_helpers": [
+      "rimplayer.models",
+      "rimplayer.reflexes",
+      "rimplayer.temperature_safety",
+      "rimplayer.work_policy"
+    ],
+    "rimplayer.qualification.scenarios.transport": [
+      "rimplayer.logging",
+      "rimplayer.models",
+      "rimplayer.qualification.scenarios.combat_waves_contract",
+      "rimplayer.qualification.scenarios.contract",
+      "rimplayer.qualification.scenarios.dto",
+      "rimplayer.qualification.scenarios.fire_contract",
+      "rimplayer.qualification.scenarios.food_contract",
+      "rimplayer.qualification.scenarios.guards",
+      "rimplayer.qualification.scenarios.injury_contract",
+      "rimplayer.qualification.scenarios.power_contract",
+      "rimplayer.qualification.scenarios.power_dto",
+      "rimplayer.qualification.scenarios.temperature_contract",
+      "rimplayer.qualification.scenarios.temperature_dto",
+      "rimplayer.transport"
+    ],
+    "rimplayer.qualification.soak": [
+      "rimplayer.qualification.soak.classify",
+      "rimplayer.qualification.soak.constants",
+      "rimplayer.qualification.soak.elapsed",
+      "rimplayer.qualification.soak.lock",
+      "rimplayer.qualification.soak.runner"
+    ],
+    "rimplayer.qualification.soak.artifacts": [
+      "rimplayer.qualification.soak.constants",
+      "rimplayer.qualification.soak.elapsed"
+    ],
+    "rimplayer.qualification.soak.classify": [
+      "rimplayer.qualification.soak.constants",
+      "rimplayer.qualification.soak.elapsed"
+    ],
+    "rimplayer.qualification.soak.constants": [
+      "rimplayer.grand_strategy.cadence"
+    ],
+    "rimplayer.qualification.soak.dashboard_proc": [
+      "rimplayer.qualification.soak.constants"
+    ],
+    "rimplayer.qualification.soak.elapsed": [
+      "rimplayer.grand_strategy.cadence",
+      "rimplayer.qualification.soak.constants"
+    ],
+    "rimplayer.qualification.soak.lock": [
+      "rimplayer.qualification.soak.constants",
+      "rimplayer.tile_select"
+    ],
+    "rimplayer.qualification.soak.metrics": [],
+    "rimplayer.qualification.soak.runner": [
+      "rimplayer.config",
+      "rimplayer.qualification.soak",
+      "rimplayer.qualification.soak.artifacts",
+      "rimplayer.qualification.soak.classify",
+      "rimplayer.qualification.soak.constants",
+      "rimplayer.qualification.soak.dashboard_proc",
+      "rimplayer.qualification.soak.elapsed",
+      "rimplayer.qualification.soak.lock",
+      "rimplayer.qualification.soak.metrics",
+      "rimplayer.qualification.soak.watchdogs"
+    ],
+    "rimplayer.qualification.soak.watchdogs": [
+      "rimplayer.qualification.soak.constants",
+      "rimplayer.watchdogs.action_effect",
+      "rimplayer.watchdogs.pending_horizon",
+      "rimplayer.watchdogs.types"
+    ],
+    "rimplayer.queue_health": [
+      "rimplayer.models"
+    ],
+    "rimplayer.random_smoke": [
+      "rimplayer.config",
+      "rimplayer.executor",
+      "rimplayer.launcher",
+      "rimplayer.ledger",
+      "rimplayer.lifecycle",
+      "rimplayer.logging",
+      "rimplayer.map_analyst",
+      "rimplayer.models",
+      "rimplayer.observer",
+      "rimplayer.saves",
+      "rimplayer.tile_select"
+    ],
+    "rimplayer.reflexes": [
+      "rimplayer.alert_kinds",
+      "rimplayer.alerts",
+      "rimplayer.intents",
+      "rimplayer.models",
+      "rimplayer.production",
+      "rimplayer.state",
+      "rimplayer.temperature_safety",
+      "rimplayer.work_policy"
+    ],
+    "rimplayer.regression_smoke": [
+      "rimplayer.arbiter",
+      "rimplayer.classify",
+      "rimplayer.combat",
+      "rimplayer.config",
+      "rimplayer.dialogs",
+      "rimplayer.executor",
+      "rimplayer.launcher",
+      "rimplayer.ledger",
+      "rimplayer.lifecycle",
+      "rimplayer.logging",
+      "rimplayer.loop",
+      "rimplayer.map_analyst",
+      "rimplayer.models",
+      "rimplayer.observer",
+      "rimplayer.regressions",
+      "rimplayer.saves"
+    ],
+    "rimplayer.regressions": [
+      "rimplayer.classify",
+      "rimplayer.combat",
+      "rimplayer.loop",
+      "rimplayer.map_analyst",
+      "rimplayer.models",
+      "rimplayer.state",
+      "rimplayer.transport",
+      "rimplayer.world_cache"
+    ],
+    "rimplayer.replay": [
+      "rimplayer.config",
+      "rimplayer.executor",
+      "rimplayer.intents",
+      "rimplayer.launcher",
+      "rimplayer.ledger",
+      "rimplayer.lifecycle",
+      "rimplayer.logging",
+      "rimplayer.models",
+      "rimplayer.observer",
+      "rimplayer.saves",
+      "rimplayer.state",
+      "rimplayer.verification"
+    ],
+    "rimplayer.reporting": [
+      "rimplayer.alerts.summaries",
+      "rimplayer.classify",
+      "rimplayer.config",
+      "rimplayer.ledger",
+      "rimplayer.models",
+      "rimplayer.state"
+    ],
+    "rimplayer.saves": [
+      "rimplayer.config",
+      "rimplayer.executor",
+      "rimplayer.intents",
+      "rimplayer.ledger",
+      "rimplayer.logging",
+      "rimplayer.models"
+    ],
+    "rimplayer.state": [
+      "rimplayer.alerts.models",
+      "rimplayer.alerts.normalizer",
+      "rimplayer.models",
+      "rimplayer.power"
+    ],
+    "rimplayer.strategy": [],
+    "rimplayer.strategy.commander": [
+      "rimplayer.strategy.models",
+      "rimplayer.strategy.profiles"
+    ],
+    "rimplayer.strategy.epoch_manager": [
+      "rimplayer.alerts.summaries",
+      "rimplayer.grand_strategy.cadence",
+      "rimplayer.strategy.commander",
+      "rimplayer.strategy.models",
+      "rimplayer.strategy.needle_runtime"
+    ],
+    "rimplayer.strategy.models": [],
+    "rimplayer.strategy.needle_context": [
+      "rimplayer.alerts.models",
+      "rimplayer.alerts.summaries",
+      "rimplayer.planner.state",
+      "rimplayer.state"
+    ],
+    "rimplayer.strategy.needle_policy": [
+      "rimplayer.strategy.models"
+    ],
+    "rimplayer.strategy.needle_runtime": [
+      "rimplayer.strategy.models"
+    ],
+    "rimplayer.strategy.needle_schedule": [
+      "rimplayer.grand_strategy.cadence"
+    ],
+    "rimplayer.strategy.profiles": [
+      "rimplayer.strategy.models"
+    ],
+    "rimplayer.strategy.regime_change": [
+      "rimplayer.alerts.models",
+      "rimplayer.strategy.models"
+    ],
+    "rimplayer.strategy.tool_index": [],
+    "rimplayer.temperature_safety": [
+      "rimplayer.intents",
+      "rimplayer.models",
+      "rimplayer.state",
+      "rimplayer.work_policy"
+    ],
+    "rimplayer.tile_select": [
+      "rimplayer.models"
+    ],
+    "rimplayer.transport": [
+      "rimplayer.logging",
+      "rimplayer.models",
+      "rimplayer.queue_health"
+    ],
+    "rimplayer.verification": [
+      "rimplayer.intents",
+      "rimplayer.models",
+      "rimplayer.state"
+    ],
+    "rimplayer.watchdog": [
+      "rimplayer.launcher",
+      "rimplayer.logging",
+      "rimplayer.models",
+      "rimplayer.observer",
+      "rimplayer.queue_health",
+      "rimplayer.state",
+      "rimplayer.transport"
+    ],
+    "rimplayer.watchdogs": [
+      "rimplayer.watchdogs.action_effect",
+      "rimplayer.watchdogs.pending_horizon",
+      "rimplayer.watchdogs.types"
+    ],
+    "rimplayer.watchdogs.action_effect": [
+      "rimplayer.watchdogs.types"
+    ],
+    "rimplayer.watchdogs.pending_horizon": [
+      "rimplayer.watchdogs.types"
+    ],
+    "rimplayer.watchdogs.types": [],
+    "rimplayer.work_policy": [],
+    "rimplayer.world_cache": [
+      "rimplayer.logging",
+      "rimplayer.transport"
+    ],
+    "rimplayer.write_probe": [
+      "rimplayer.models"
+    ]
+  },
+  "imported_by": {
+    "rimplayer.alert_kinds": [
+      "rimplayer.capability_catalog",
+      "rimplayer.medical",
+      "rimplayer.qualification.scenarios.medical_helpers",
+      "rimplayer.reflexes"
+    ],
+    "rimplayer.alerts": [
+      "rimplayer.day0_start",
+      "rimplayer.loop",
+      "rimplayer.medical",
+      "rimplayer.planner.router",
+      "rimplayer.reflexes"
+    ],
+    "rimplayer.alerts.models": [
+      "rimplayer.alert_kinds",
+      "rimplayer.alerts",
+      "rimplayer.alerts.normalizer",
+      "rimplayer.alerts.routing",
+      "rimplayer.alerts.severity",
+      "rimplayer.alerts.summaries",
+      "rimplayer.alerts.tracker",
+      "rimplayer.qualification.dlc",
+      "rimplayer.state",
+      "rimplayer.strategy.needle_context",
+      "rimplayer.strategy.regime_change"
+    ],
+    "rimplayer.alerts.normalizer": [
+      "rimplayer.alert_kinds",
+      "rimplayer.alerts",
+      "rimplayer.alerts.tracker",
+      "rimplayer.qualification.dlc",
+      "rimplayer.state"
+    ],
+    "rimplayer.alerts.routing": [
+      "rimplayer.alerts",
+      "rimplayer.alerts.summaries",
+      "rimplayer.alerts.tracker"
+    ],
+    "rimplayer.alerts.severity": [
+      "rimplayer.alerts",
+      "rimplayer.alerts.normalizer",
+      "rimplayer.alerts.summaries",
+      "rimplayer.alerts.tracker",
+      "rimplayer.dashboard.projection"
+    ],
+    "rimplayer.alerts.summaries": [
+      "rimplayer.alerts",
+      "rimplayer.cli",
+      "rimplayer.grand_strategy.dossier",
+      "rimplayer.reporting",
+      "rimplayer.strategy.epoch_manager",
+      "rimplayer.strategy.needle_context"
+    ],
+    "rimplayer.alerts.tracker": [
+      "rimplayer.alerts",
+      "rimplayer.qualification.dlc",
+      "rimplayer.qualification.faults"
+    ],
+    "rimplayer.arbiter": [
+      "rimplayer.cli",
+      "rimplayer.cloud_smoke",
+      "rimplayer.combat_smoke",
+      "rimplayer.day0_start",
+      "rimplayer.executor",
+      "rimplayer.hybrid_smoke",
+      "rimplayer.loop",
+      "rimplayer.qualification.actions",
+      "rimplayer.qualification.combat",
+      "rimplayer.qualification.lifecycle",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.regression_smoke"
+    ],
+    "rimplayer.authorization": [
+      "rimplayer.blocking_dialog.manager",
+      "rimplayer.capability_catalog",
+      "rimplayer.executor",
+      "rimplayer.qualification.actions",
+      "rimplayer.qualification.scenarios.combat_waves_flow",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.qualification.scenarios.fire_flow",
+      "rimplayer.qualification.scenarios.food_flow",
+      "rimplayer.qualification.scenarios.medical_flow",
+      "rimplayer.qualification.scenarios.temperature_flow"
+    ],
+    "rimplayer.benchmark": [
+      "rimplayer.benchmark_runner",
+      "rimplayer.qualification.scenarios.guards"
+    ],
+    "rimplayer.benchmark_runner": [
+      "rimplayer.cli"
+    ],
+    "rimplayer.bind_facts": [
+      "rimplayer.cli"
+    ],
+    "rimplayer.blocking_dialog": [
+      "rimplayer.loop"
+    ],
+    "rimplayer.blocking_dialog.classify": [
+      "rimplayer.blocking_dialog",
+      "rimplayer.blocking_dialog.manager",
+      "rimplayer.loop",
+      "rimplayer.qualification.scenarios.driver"
+    ],
+    "rimplayer.blocking_dialog.manager": [
+      "rimplayer.blocking_dialog",
+      "rimplayer.dialogs",
+      "rimplayer.loop",
+      "rimplayer.qualification.dialogs",
+      "rimplayer.qualification.scenarios.driver"
+    ],
+    "rimplayer.blocking_dialog.models": [
+      "rimplayer.blocking_dialog",
+      "rimplayer.blocking_dialog.classify",
+      "rimplayer.blocking_dialog.manager",
+      "rimplayer.qualification.dialogs"
+    ],
+    "rimplayer.blocking_dialog.naming": [
+      "rimplayer.blocking_dialog.classify",
+      "rimplayer.blocking_dialog.manager"
+    ],
+    "rimplayer.capabilities": [
+      "rimplayer.cli",
+      "rimplayer.intelligence.collectors.world"
+    ],
+    "rimplayer.capability_catalog": [
+      "rimplayer.cli"
+    ],
+    "rimplayer.classify": [
+      "rimplayer.benchmark_runner",
+      "rimplayer.regression_smoke",
+      "rimplayer.regressions",
+      "rimplayer.reporting"
+    ],
+    "rimplayer.cli": [
+      "rimplayer.__main__"
+    ],
+    "rimplayer.cloud.failures": [
+      "rimplayer.cloud",
+      "rimplayer.grand_strategy.client",
+      "rimplayer.planner.commander_client",
+      "rimplayer.qualification.faults",
+      "rimplayer.qualification.offline"
+    ],
+    "rimplayer.cloud.strict_schema": [
+      "rimplayer.cloud",
+      "rimplayer.grand_strategy.client",
+      "rimplayer.grand_strategy.wire",
+      "rimplayer.qualification.offline"
+    ],
+    "rimplayer.cloud_smoke": [
+      "rimplayer.cli"
+    ],
+    "rimplayer.combat": [
+      "rimplayer.benchmark_runner",
+      "rimplayer.cloud_smoke",
+      "rimplayer.combat_smoke",
+      "rimplayer.day0_start",
+      "rimplayer.hybrid_smoke",
+      "rimplayer.loop",
+      "rimplayer.qualification.combat",
+      "rimplayer.qualification.scenarios.combat_waves_flow",
+      "rimplayer.qualification.scenarios.combat_waves_helpers",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.qualification.scenarios.fire_flow",
+      "rimplayer.qualification.scenarios.food_flow",
+      "rimplayer.qualification.scenarios.medical_flow",
+      "rimplayer.qualification.scenarios.power_flow",
+      "rimplayer.qualification.scenarios.temperature_flow",
+      "rimplayer.regression_smoke",
+      "rimplayer.regressions"
+    ],
+    "rimplayer.combat_smoke": [
+      "rimplayer.cli"
+    ],
+    "rimplayer.config": [
+      "rimplayer.benchmark",
+      "rimplayer.benchmark_runner",
+      "rimplayer.bind_facts",
+      "rimplayer.capabilities",
+      "rimplayer.cli",
+      "rimplayer.cloud_smoke",
+      "rimplayer.combat_smoke",
+      "rimplayer.dashboard.check",
+      "rimplayer.day0_start",
+      "rimplayer.diagnostic.commands",
+      "rimplayer.diagnostic.preflight",
+      "rimplayer.grand_strategy.client",
+      "rimplayer.hybrid_smoke",
+      "rimplayer.intelligence.qualify_runtime",
+      "rimplayer.knowledge.rag.modes",
+      "rimplayer.knowledge.rag.phase4_runner",
+      "rimplayer.latency.depth",
+      "rimplayer.latency.openrouter_runner",
+      "rimplayer.latency.optimization",
+      "rimplayer.latency.runner",
+      "rimplayer.launcher",
+      "rimplayer.ledger",
+      "rimplayer.lifecycle",
+      "rimplayer.logging",
+      "rimplayer.loop",
+      "rimplayer.observer",
+      "rimplayer.observer_day",
+      "rimplayer.planner.cloud",
+      "rimplayer.planner.cloud_preflight",
+      "rimplayer.planner.commander_client",
+      "rimplayer.planner.eval",
+      "rimplayer.planner.graph",
+      "rimplayer.planner.openrouter_client",
+      "rimplayer.planner.router",
+      "rimplayer.planner_smoke",
+      "rimplayer.qualification.actions",
+      "rimplayer.qualification.cloud",
+      "rimplayer.qualification.combat",
+      "rimplayer.qualification.commands",
+      "rimplayer.qualification.dashboard",
+      "rimplayer.qualification.dialogs",
+      "rimplayer.qualification.dlc",
+      "rimplayer.qualification.environment",
+      "rimplayer.qualification.faults",
+      "rimplayer.qualification.five_day",
+      "rimplayer.qualification.hierarchy",
+      "rimplayer.qualification.intelligence",
+      "rimplayer.qualification.lifecycle",
+      "rimplayer.qualification.pre50",
+      "rimplayer.qualification.report",
+      "rimplayer.qualification.scenarios.combat_waves",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.qualification.scenarios.fire",
+      "rimplayer.qualification.scenarios.food",
+      "rimplayer.qualification.scenarios.guards",
+      "rimplayer.qualification.scenarios.medical",
+      "rimplayer.qualification.scenarios.power",
+      "rimplayer.qualification.scenarios.raid",
+      "rimplayer.qualification.scenarios.survival_pack",
+      "rimplayer.qualification.scenarios.temperature",
+      "rimplayer.qualification.soak.runner",
+      "rimplayer.random_smoke",
+      "rimplayer.regression_smoke",
+      "rimplayer.replay",
+      "rimplayer.reporting",
+      "rimplayer.saves"
+    ],
+    "rimplayer.dashboard": [
+      "rimplayer.dashboard.app"
+    ],
+    "rimplayer.dashboard.app": [
+      "rimplayer.cli",
+      "rimplayer.dashboard.check",
+      "rimplayer.qualification.dashboard",
+      "rimplayer.qualification.dlc",
+      "rimplayer.qualification.faults"
+    ],
+    "rimplayer.dashboard.broadcaster": [
+      "rimplayer.loop"
+    ],
+    "rimplayer.dashboard.check": [
+      "rimplayer.cli",
+      "rimplayer.dashboard.routes"
+    ],
+    "rimplayer.dashboard.config_schema": [
+      "rimplayer.dashboard.routes",
+      "rimplayer.dashboard.strategy_config",
+      "rimplayer.loop"
+    ],
+    "rimplayer.dashboard.intelligence_panel": [
+      "rimplayer.cli",
+      "rimplayer.dashboard.projection",
+      "rimplayer.dashboard.routes",
+      "rimplayer.intelligence.qualify_runtime",
+      "rimplayer.qualification.intelligence"
+    ],
+    "rimplayer.dashboard.metric_extract": [
+      "rimplayer.dashboard.perf_fixture",
+      "rimplayer.dashboard.sampler"
+    ],
+    "rimplayer.dashboard.models": [
+      "rimplayer.dashboard.intelligence_panel",
+      "rimplayer.dashboard.projection",
+      "rimplayer.dashboard.truth"
+    ],
+    "rimplayer.dashboard.projection": [
+      "rimplayer.cli",
+      "rimplayer.dashboard",
+      "rimplayer.dashboard.check",
+      "rimplayer.dashboard.routes"
+    ],
+    "rimplayer.dashboard.repository": [
+      "rimplayer.cli",
+      "rimplayer.dashboard.check",
+      "rimplayer.dashboard.projection",
+      "rimplayer.dashboard.routes",
+      "rimplayer.dashboard.truth"
+    ],
+    "rimplayer.dashboard.routes": [
+      "rimplayer.dashboard.app",
+      "rimplayer.qualification.dashboard",
+      "rimplayer.qualification.pre50"
+    ],
+    "rimplayer.dashboard.sampler": [
+      "rimplayer.dashboard.perf_fixture",
+      "rimplayer.loop"
+    ],
+    "rimplayer.dashboard.strategy_config": [
+      "rimplayer.dashboard.routes",
+      "rimplayer.loop",
+      "rimplayer.qualification.dashboard"
+    ],
+    "rimplayer.dashboard.truth": [
+      "rimplayer.dashboard.check",
+      "rimplayer.dashboard.projection"
+    ],
+    "rimplayer.day0_start": [
+      "rimplayer.benchmark_runner",
+      "rimplayer.cli"
+    ],
+    "rimplayer.demo_start": [
+      "rimplayer.cli",
+      "rimplayer.loop",
+      "rimplayer.qualification.actions",
+      "rimplayer.qualification.combat",
+      "rimplayer.qualification.dashboard",
+      "rimplayer.qualification.five_day",
+      "rimplayer.qualification.hierarchy",
+      "rimplayer.qualification.scenarios.combat_waves_flow",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.qualification.scenarios.fire_flow",
+      "rimplayer.qualification.scenarios.food_flow",
+      "rimplayer.qualification.scenarios.medical_flow",
+      "rimplayer.qualification.scenarios.power_flow",
+      "rimplayer.qualification.scenarios.temperature_flow"
+    ],
+    "rimplayer.diagnostic.commands": [
+      "rimplayer.cli"
+    ],
+    "rimplayer.diagnostic.offline": [
+      "rimplayer.diagnostic.commands"
+    ],
+    "rimplayer.diagnostic.preflight": [
+      "rimplayer.diagnostic.commands"
+    ],
+    "rimplayer.diagnostic.reconcile": [
+      "rimplayer.diagnostic.commands"
+    ],
+    "rimplayer.diagnostic.run": [
+      "rimplayer.diagnostic.commands",
+      "rimplayer.diagnostic.offline",
+      "rimplayer.diagnostic.preflight",
+      "rimplayer.diagnostic.reconcile"
+    ],
+    "rimplayer.diagnostic.stages": [
+      "rimplayer.cli",
+      "rimplayer.diagnostic",
+      "rimplayer.diagnostic.commands",
+      "rimplayer.diagnostic.run"
+    ],
+    "rimplayer.dialogs": [
+      "rimplayer.cloud_smoke",
+      "rimplayer.combat_smoke",
+      "rimplayer.day0_start",
+      "rimplayer.hybrid_smoke",
+      "rimplayer.lifecycle",
+      "rimplayer.qualification.combat",
+      "rimplayer.qualification.dialogs",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.regression_smoke"
+    ],
+    "rimplayer.executor": [
+      "rimplayer.benchmark_runner",
+      "rimplayer.cli",
+      "rimplayer.cloud_smoke",
+      "rimplayer.combat_smoke",
+      "rimplayer.day0_start",
+      "rimplayer.demo_start",
+      "rimplayer.dialogs",
+      "rimplayer.farm",
+      "rimplayer.hybrid_smoke",
+      "rimplayer.lifecycle",
+      "rimplayer.loop",
+      "rimplayer.observer_day",
+      "rimplayer.planner_smoke",
+      "rimplayer.qualification.actions",
+      "rimplayer.qualification.combat",
+      "rimplayer.qualification.dialogs",
+      "rimplayer.qualification.lifecycle",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.random_smoke",
+      "rimplayer.regression_smoke",
+      "rimplayer.replay",
+      "rimplayer.saves"
+    ],
+    "rimplayer.failures": [
+      "rimplayer.dashboard.broadcaster",
+      "rimplayer.dashboard.sampler",
+      "rimplayer.executor",
+      "rimplayer.grand_strategy.manager",
+      "rimplayer.knowledge.cli",
+      "rimplayer.ledger",
+      "rimplayer.lifecycle",
+      "rimplayer.loop",
+      "rimplayer.observer",
+      "rimplayer.planner.commander_client",
+      "rimplayer.planner.needle",
+      "rimplayer.qualification.scenarios.driver"
+    ],
+    "rimplayer.farm": [
+      "rimplayer.day0_start",
+      "rimplayer.intelligence.analyzers.topology",
+      "rimplayer.intelligence.collectors.resources",
+      "rimplayer.map_analyst",
+      "rimplayer.qualification.scenarios.fire_helpers"
+    ],
+    "rimplayer.grand_strategy.baseline": [
+      "rimplayer.grand_strategy.manager",
+      "rimplayer.qualification.dlc",
+      "rimplayer.qualification.faults"
+    ],
+    "rimplayer.grand_strategy.cadence": [
+      "rimplayer.cli",
+      "rimplayer.dashboard.config_schema",
+      "rimplayer.grand_strategy",
+      "rimplayer.grand_strategy.baseline",
+      "rimplayer.grand_strategy.client",
+      "rimplayer.grand_strategy.compact",
+      "rimplayer.grand_strategy.doctrine_view",
+      "rimplayer.grand_strategy.manager",
+      "rimplayer.grand_strategy.models",
+      "rimplayer.grand_strategy.wire",
+      "rimplayer.loop",
+      "rimplayer.qualification.faults",
+      "rimplayer.qualification.soak.constants",
+      "rimplayer.qualification.soak.elapsed",
+      "rimplayer.strategy.epoch_manager",
+      "rimplayer.strategy.needle_schedule"
+    ],
+    "rimplayer.grand_strategy.cards": [
+      "rimplayer.grand_strategy.client"
+    ],
+    "rimplayer.grand_strategy.client": [
+      "rimplayer.loop",
+      "rimplayer.qualification.cloud"
+    ],
+    "rimplayer.grand_strategy.compact": [
+      "rimplayer.grand_strategy.client",
+      "rimplayer.grand_strategy.manager"
+    ],
+    "rimplayer.grand_strategy.doctrine_view": [
+      "rimplayer.grand_strategy.manager",
+      "rimplayer.grand_strategy.review",
+      "rimplayer.loop"
+    ],
+    "rimplayer.grand_strategy.dossier": [
+      "rimplayer.grand_strategy.client",
+      "rimplayer.grand_strategy.compact",
+      "rimplayer.grand_strategy.manager",
+      "rimplayer.grand_strategy.review",
+      "rimplayer.grand_strategy.scorecard",
+      "rimplayer.knowledge.adapters.grand",
+      "rimplayer.loop",
+      "rimplayer.qualification.cloud",
+      "rimplayer.qualification.dlc",
+      "rimplayer.qualification.faults"
+    ],
+    "rimplayer.grand_strategy.invalidation": [
+      "rimplayer.grand_strategy.manager"
+    ],
+    "rimplayer.grand_strategy.manager": [
+      "rimplayer.grand_strategy.review",
+      "rimplayer.loop",
+      "rimplayer.qualification.faults"
+    ],
+    "rimplayer.grand_strategy.map_analysis": [
+      "rimplayer.grand_strategy.compact",
+      "rimplayer.grand_strategy.dossier"
+    ],
+    "rimplayer.grand_strategy.models": [
+      "rimplayer.grand_strategy.baseline",
+      "rimplayer.grand_strategy.client",
+      "rimplayer.grand_strategy.doctrine_view",
+      "rimplayer.grand_strategy.dossier",
+      "rimplayer.grand_strategy.manager",
+      "rimplayer.grand_strategy.map_analysis",
+      "rimplayer.grand_strategy.review",
+      "rimplayer.grand_strategy.scorecard",
+      "rimplayer.grand_strategy.store",
+      "rimplayer.grand_strategy.wire",
+      "rimplayer.qualification.faults"
+    ],
+    "rimplayer.grand_strategy.pause": [
+      "rimplayer.blocking_dialog.manager",
+      "rimplayer.grand_strategy",
+      "rimplayer.grand_strategy.manager",
+      "rimplayer.loop",
+      "rimplayer.qualification.dialogs"
+    ],
+    "rimplayer.grand_strategy.review": [
+      "rimplayer.loop"
+    ],
+    "rimplayer.grand_strategy.scorecard": [
+      "rimplayer.grand_strategy.manager"
+    ],
+    "rimplayer.grand_strategy.store": [
+      "rimplayer.grand_strategy.manager",
+      "rimplayer.loop",
+      "rimplayer.qualification.faults"
+    ],
+    "rimplayer.grand_strategy.transaction": [
+      "rimplayer.grand_strategy.manager"
+    ],
+    "rimplayer.grand_strategy.wire": [
+      "rimplayer.grand_strategy.client",
+      "rimplayer.qualification.dlc",
+      "rimplayer.qualification.offline"
+    ],
+    "rimplayer.hybrid_smoke": [
+      "rimplayer.cli"
+    ],
+    "rimplayer.intelligence.adapters": [
+      "rimplayer.intelligence",
+      "rimplayer.intelligence.qualify_runtime",
+      "rimplayer.intelligence.runtime",
+      "rimplayer.loop"
+    ],
+    "rimplayer.intelligence.analyzers.calendar": [
+      "rimplayer.intelligence.analyzers",
+      "rimplayer.intelligence.context",
+      "rimplayer.qualification.intelligence"
+    ],
+    "rimplayer.intelligence.analyzers.construction": [
+      "rimplayer.intelligence.analyzers",
+      "rimplayer.intelligence.context",
+      "rimplayer.qualification.intelligence"
+    ],
+    "rimplayer.intelligence.analyzers.defense": [
+      "rimplayer.intelligence.analyzers",
+      "rimplayer.intelligence.context",
+      "rimplayer.qualification.intelligence"
+    ],
+    "rimplayer.intelligence.analyzers.dlc": [
+      "rimplayer.intelligence.analyzers"
+    ],
+    "rimplayer.intelligence.analyzers.human_capital": [
+      "rimplayer.intelligence.analyzers",
+      "rimplayer.qualification.intelligence"
+    ],
+    "rimplayer.intelligence.analyzers.resources": [
+      "rimplayer.intelligence.analyzers",
+      "rimplayer.intelligence.collectors.resources"
+    ],
+    "rimplayer.intelligence.analyzers.synthesis": [
+      "rimplayer.intelligence.analyzers",
+      "rimplayer.intelligence.context",
+      "rimplayer.intelligence.runtime"
+    ],
+    "rimplayer.intelligence.analyzers.topology": [
+      "rimplayer.intelligence.analyzers",
+      "rimplayer.intelligence.collectors.local_map",
+      "rimplayer.intelligence.collectors.resources",
+      "rimplayer.intelligence.context",
+      "rimplayer.qualification.intelligence"
+    ],
+    "rimplayer.intelligence.analyzers.wildlife": [
+      "rimplayer.intelligence.analyzers"
+    ],
+    "rimplayer.intelligence.analyzers.world": [
+      "rimplayer.intelligence.analyzers",
+      "rimplayer.intelligence.collectors.world"
+    ],
+    "rimplayer.intelligence.collectors.colony_systems": [
+      "rimplayer.intelligence.collectors",
+      "rimplayer.intelligence.collectors.economy",
+      "rimplayer.qualification.intelligence"
+    ],
+    "rimplayer.intelligence.collectors.dlc": [
+      "rimplayer.intelligence.collectors",
+      "rimplayer.qualification.intelligence"
+    ],
+    "rimplayer.intelligence.collectors.economy": [
+      "rimplayer.intelligence.collectors",
+      "rimplayer.qualification.intelligence"
+    ],
+    "rimplayer.intelligence.collectors.local_map": [
+      "rimplayer.intelligence.collectors",
+      "rimplayer.qualification.intelligence"
+    ],
+    "rimplayer.intelligence.collectors.pawns": [
+      "rimplayer.intelligence.collectors",
+      "rimplayer.qualification.intelligence"
+    ],
+    "rimplayer.intelligence.collectors.resources": [
+      "rimplayer.intelligence.collectors",
+      "rimplayer.qualification.intelligence"
+    ],
+    "rimplayer.intelligence.collectors.social": [
+      "rimplayer.intelligence.collectors"
+    ],
+    "rimplayer.intelligence.collectors.wildlife": [
+      "rimplayer.intelligence.collectors",
+      "rimplayer.qualification.intelligence"
+    ],
+    "rimplayer.intelligence.collectors.world": [
+      "rimplayer.intelligence",
+      "rimplayer.intelligence.collectors",
+      "rimplayer.intelligence.collectors.world_observation",
+      "rimplayer.intelligence.fixtures_runtime",
+      "rimplayer.intelligence.qualify_runtime",
+      "rimplayer.intelligence.runtime",
+      "rimplayer.loop",
+      "rimplayer.observer",
+      "rimplayer.qualification.intelligence"
+    ],
+    "rimplayer.intelligence.collectors.world_observation": [
+      "rimplayer.intelligence",
+      "rimplayer.intelligence.runtime",
+      "rimplayer.observer"
+    ],
+    "rimplayer.intelligence.context": [
+      "rimplayer.intelligence.adapters",
+      "rimplayer.qualification.intelligence"
+    ],
+    "rimplayer.intelligence.deltas": [
+      "rimplayer.intelligence.refresh"
+    ],
+    "rimplayer.intelligence.diagnostics": [
+      "rimplayer.intelligence.adapters",
+      "rimplayer.intelligence.collectors.world_observation",
+      "rimplayer.intelligence.store"
+    ],
+    "rimplayer.intelligence.fixtures_runtime": [
+      "rimplayer.intelligence.qualify_runtime"
+    ],
+    "rimplayer.intelligence.kb.animal_entities": [
+      "rimplayer.intelligence.collectors.wildlife",
+      "rimplayer.intelligence.kb"
+    ],
+    "rimplayer.intelligence.models.briefs": [
+      "rimplayer.intelligence.adapters",
+      "rimplayer.intelligence.context",
+      "rimplayer.intelligence.models",
+      "rimplayer.intelligence.rag_queries"
+    ],
+    "rimplayer.intelligence.models.bundle": [
+      "rimplayer.intelligence.adapters",
+      "rimplayer.intelligence.analyzers.synthesis",
+      "rimplayer.intelligence.context",
+      "rimplayer.intelligence.fixtures_runtime",
+      "rimplayer.intelligence.models",
+      "rimplayer.intelligence.rag_queries",
+      "rimplayer.intelligence.runtime",
+      "rimplayer.qualification.intelligence"
+    ],
+    "rimplayer.intelligence.models.calendar": [
+      "rimplayer.intelligence.analyzers.calendar",
+      "rimplayer.intelligence.models",
+      "rimplayer.intelligence.models.bundle"
+    ],
+    "rimplayer.intelligence.models.colony_systems": [
+      "rimplayer.intelligence.collectors",
+      "rimplayer.intelligence.collectors.colony_systems",
+      "rimplayer.intelligence.models"
+    ],
+    "rimplayer.intelligence.models.common": [
+      "rimplayer.intelligence",
+      "rimplayer.intelligence.analyzers.calendar",
+      "rimplayer.intelligence.analyzers.construction",
+      "rimplayer.intelligence.analyzers.defense",
+      "rimplayer.intelligence.analyzers.human_capital",
+      "rimplayer.intelligence.analyzers.resources",
+      "rimplayer.intelligence.analyzers.synthesis",
+      "rimplayer.intelligence.analyzers.topology",
+      "rimplayer.intelligence.analyzers.world",
+      "rimplayer.intelligence.collectors.colony_systems",
+      "rimplayer.intelligence.collectors.dlc",
+      "rimplayer.intelligence.collectors.economy",
+      "rimplayer.intelligence.collectors.local_map",
+      "rimplayer.intelligence.collectors.pawns",
+      "rimplayer.intelligence.collectors.resources",
+      "rimplayer.intelligence.collectors.social",
+      "rimplayer.intelligence.collectors.wildlife",
+      "rimplayer.intelligence.collectors.world",
+      "rimplayer.intelligence.collectors.world_observation",
+      "rimplayer.intelligence.context",
+      "rimplayer.intelligence.fixtures_runtime",
+      "rimplayer.intelligence.models",
+      "rimplayer.intelligence.models.briefs",
+      "rimplayer.intelligence.models.bundle",
+      "rimplayer.intelligence.models.calendar",
+      "rimplayer.intelligence.models.colony_systems",
+      "rimplayer.intelligence.models.construction",
+      "rimplayer.intelligence.models.defense",
+      "rimplayer.intelligence.models.dlc",
+      "rimplayer.intelligence.models.economy",
+      "rimplayer.intelligence.models.human_capital",
+      "rimplayer.intelligence.models.local_map",
+      "rimplayer.intelligence.models.pawns",
+      "rimplayer.intelligence.models.persistence",
+      "rimplayer.intelligence.models.provenance",
+      "rimplayer.intelligence.models.resources",
+      "rimplayer.intelligence.models.social",
+      "rimplayer.intelligence.models.synthesis",
+      "rimplayer.intelligence.models.wildlife",
+      "rimplayer.intelligence.models.world",
+      "rimplayer.intelligence.models.world_observation",
+      "rimplayer.intelligence.runtime"
+    ],
+    "rimplayer.intelligence.models.construction": [
+      "rimplayer.intelligence.analyzers.calendar",
+      "rimplayer.intelligence.analyzers.construction",
+      "rimplayer.intelligence.models",
+      "rimplayer.intelligence.models.bundle"
+    ],
+    "rimplayer.intelligence.models.defense": [
+      "rimplayer.intelligence.analyzers.defense",
+      "rimplayer.intelligence.analyzers.synthesis",
+      "rimplayer.intelligence.models",
+      "rimplayer.intelligence.models.bundle"
+    ],
+    "rimplayer.intelligence.models.dlc": [
+      "rimplayer.intelligence.analyzers.dlc",
+      "rimplayer.intelligence.analyzers.synthesis",
+      "rimplayer.intelligence.collectors.dlc",
+      "rimplayer.intelligence.models",
+      "rimplayer.intelligence.models.bundle"
+    ],
+    "rimplayer.intelligence.models.economy": [
+      "rimplayer.intelligence.analyzers.construction",
+      "rimplayer.intelligence.collectors",
+      "rimplayer.intelligence.collectors.economy",
+      "rimplayer.intelligence.models",
+      "rimplayer.intelligence.models.bundle"
+    ],
+    "rimplayer.intelligence.models.human_capital": [
+      "rimplayer.intelligence.analyzers.human_capital",
+      "rimplayer.intelligence.analyzers.synthesis",
+      "rimplayer.intelligence.context",
+      "rimplayer.intelligence.models",
+      "rimplayer.intelligence.models.bundle"
+    ],
+    "rimplayer.intelligence.models.local_map": [
+      "rimplayer.intelligence.analyzers.construction",
+      "rimplayer.intelligence.analyzers.defense",
+      "rimplayer.intelligence.analyzers.topology",
+      "rimplayer.intelligence.collectors.local_map",
+      "rimplayer.intelligence.collectors.resources",
+      "rimplayer.intelligence.models",
+      "rimplayer.intelligence.models.bundle",
+      "rimplayer.qualification.intelligence"
+    ],
+    "rimplayer.intelligence.models.pawns": [
+      "rimplayer.intelligence.analyzers.human_capital",
+      "rimplayer.intelligence.collectors.pawns",
+      "rimplayer.intelligence.collectors.social",
+      "rimplayer.intelligence.models"
+    ],
+    "rimplayer.intelligence.models.persistence": [
+      "rimplayer.intelligence.deltas",
+      "rimplayer.intelligence.fixtures_runtime",
+      "rimplayer.intelligence.models",
+      "rimplayer.intelligence.qualify_runtime",
+      "rimplayer.intelligence.refresh",
+      "rimplayer.intelligence.runtime",
+      "rimplayer.intelligence.store",
+      "rimplayer.qualification.intelligence"
+    ],
+    "rimplayer.intelligence.models.resources": [
+      "rimplayer.intelligence.analyzers.construction",
+      "rimplayer.intelligence.analyzers.resources",
+      "rimplayer.intelligence.collectors.resources",
+      "rimplayer.intelligence.models",
+      "rimplayer.intelligence.models.bundle"
+    ],
+    "rimplayer.intelligence.models.social": [
+      "rimplayer.intelligence.collectors.social",
+      "rimplayer.intelligence.models"
+    ],
+    "rimplayer.intelligence.models.synthesis": [
+      "rimplayer.intelligence.adapters",
+      "rimplayer.intelligence.analyzers.synthesis",
+      "rimplayer.intelligence.context",
+      "rimplayer.intelligence.models",
+      "rimplayer.intelligence.rag_queries",
+      "rimplayer.intelligence.runtime"
+    ],
+    "rimplayer.intelligence.models.wildlife": [
+      "rimplayer.intelligence.analyzers.synthesis",
+      "rimplayer.intelligence.analyzers.wildlife",
+      "rimplayer.intelligence.collectors.wildlife",
+      "rimplayer.intelligence.models",
+      "rimplayer.intelligence.models.bundle"
+    ],
+    "rimplayer.intelligence.models.world": [
+      "rimplayer.intelligence",
+      "rimplayer.intelligence.analyzers.calendar",
+      "rimplayer.intelligence.analyzers.synthesis",
+      "rimplayer.intelligence.analyzers.world",
+      "rimplayer.intelligence.collectors.world",
+      "rimplayer.intelligence.fixtures_runtime",
+      "rimplayer.intelligence.models",
+      "rimplayer.intelligence.models.bundle",
+      "rimplayer.intelligence.models.world_observation",
+      "rimplayer.intelligence.rag_queries"
+    ],
+    "rimplayer.intelligence.models.world_observation": [
+      "rimplayer.intelligence",
+      "rimplayer.intelligence.collectors.world_observation",
+      "rimplayer.intelligence.runtime"
+    ],
+    "rimplayer.intelligence.perf": [
+      "rimplayer.intelligence.runtime"
+    ],
+    "rimplayer.intelligence.qualify_runtime": [
+      "rimplayer.qualification.commands"
+    ],
+    "rimplayer.intelligence.refresh": [
+      "rimplayer.intelligence.runtime"
+    ],
+    "rimplayer.intelligence.runtime": [
+      "rimplayer.intelligence",
+      "rimplayer.intelligence.qualify_runtime",
+      "rimplayer.loop"
+    ],
+    "rimplayer.intelligence.store": [
+      "rimplayer.dashboard.intelligence_panel",
+      "rimplayer.intelligence.qualify_runtime",
+      "rimplayer.intelligence.runtime",
+      "rimplayer.loop",
+      "rimplayer.qualification.intelligence"
+    ],
+    "rimplayer.intents": [
+      "rimplayer.arbiter",
+      "rimplayer.blocking_dialog.manager",
+      "rimplayer.cli",
+      "rimplayer.combat",
+      "rimplayer.combat_smoke",
+      "rimplayer.day0_start",
+      "rimplayer.demo_start",
+      "rimplayer.dialogs",
+      "rimplayer.executor",
+      "rimplayer.farm",
+      "rimplayer.lifecycle",
+      "rimplayer.loop",
+      "rimplayer.medical",
+      "rimplayer.planner.capability_router",
+      "rimplayer.planner.router",
+      "rimplayer.playbooks.crashlanded",
+      "rimplayer.production",
+      "rimplayer.qualification.actions",
+      "rimplayer.qualification.combat",
+      "rimplayer.qualification.dialogs",
+      "rimplayer.qualification.five_day",
+      "rimplayer.qualification.scenarios.combat_waves_flow",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.qualification.scenarios.fire_flow",
+      "rimplayer.qualification.scenarios.food_flow",
+      "rimplayer.qualification.scenarios.medical_flow",
+      "rimplayer.qualification.scenarios.power_flow",
+      "rimplayer.qualification.scenarios.temperature_flow",
+      "rimplayer.reflexes",
+      "rimplayer.replay",
+      "rimplayer.saves",
+      "rimplayer.temperature_safety",
+      "rimplayer.verification"
+    ],
+    "rimplayer.knowledge": [
+      "rimplayer.grand_strategy.cards",
+      "rimplayer.loop"
+    ],
+    "rimplayer.knowledge.adapters": [
+      "rimplayer.loop"
+    ],
+    "rimplayer.knowledge.adapters._mapping": [
+      "rimplayer.knowledge.adapters.commander",
+      "rimplayer.knowledge.adapters.grand",
+      "rimplayer.knowledge.adapters.needle",
+      "rimplayer.knowledge.rag.query_builder"
+    ],
+    "rimplayer.knowledge.adapters.commander": [
+      "rimplayer.knowledge.adapters",
+      "rimplayer.knowledge.rag.query_builder"
+    ],
+    "rimplayer.knowledge.adapters.grand": [
+      "rimplayer.knowledge.adapters",
+      "rimplayer.knowledge.rag.query_builder"
+    ],
+    "rimplayer.knowledge.adapters.needle": [
+      "rimplayer.knowledge.adapters",
+      "rimplayer.knowledge.rag.query_builder"
+    ],
+    "rimplayer.knowledge.cli": [
+      "rimplayer.cli"
+    ],
+    "rimplayer.knowledge.compiler": [
+      "rimplayer.knowledge.cli"
+    ],
+    "rimplayer.knowledge.context": [
+      "rimplayer.knowledge.service"
+    ],
+    "rimplayer.knowledge.diagnostics": [
+      "rimplayer.knowledge.cli",
+      "rimplayer.knowledge.rag.cli",
+      "rimplayer.knowledge.rag.phase4_runner",
+      "rimplayer.knowledge.service"
+    ],
+    "rimplayer.knowledge.index": [
+      "rimplayer.knowledge.compiler",
+      "rimplayer.knowledge.loader",
+      "rimplayer.knowledge.rag.compiler",
+      "rimplayer.knowledge.rag.lexical",
+      "rimplayer.knowledge.retriever"
+    ],
+    "rimplayer.knowledge.library": [
+      "rimplayer.knowledge"
+    ],
+    "rimplayer.knowledge.loader": [
+      "rimplayer.knowledge.compiler",
+      "rimplayer.knowledge.rag.compiler",
+      "rimplayer.knowledge.rag.documents",
+      "rimplayer.knowledge.rag.eligibility",
+      "rimplayer.knowledge.service"
+    ],
+    "rimplayer.knowledge.models": [
+      "rimplayer.intelligence.rag_queries",
+      "rimplayer.knowledge.adapters.commander",
+      "rimplayer.knowledge.adapters.grand",
+      "rimplayer.knowledge.adapters.needle",
+      "rimplayer.knowledge.cli",
+      "rimplayer.knowledge.compiler",
+      "rimplayer.knowledge.context",
+      "rimplayer.knowledge.diagnostics",
+      "rimplayer.knowledge.index",
+      "rimplayer.knowledge.loader",
+      "rimplayer.knowledge.query",
+      "rimplayer.knowledge.rag.cli",
+      "rimplayer.knowledge.rag.compiler",
+      "rimplayer.knowledge.rag.context",
+      "rimplayer.knowledge.rag.documents",
+      "rimplayer.knowledge.rag.eligibility",
+      "rimplayer.knowledge.rag.eval",
+      "rimplayer.knowledge.rag.hybrid",
+      "rimplayer.knowledge.rag.lexical",
+      "rimplayer.knowledge.rag.models",
+      "rimplayer.knowledge.rag.modes",
+      "rimplayer.knowledge.rag.phase4_runner",
+      "rimplayer.knowledge.rag.query_builder",
+      "rimplayer.knowledge.rag.service",
+      "rimplayer.knowledge.retriever",
+      "rimplayer.knowledge.service",
+      "rimplayer.loop"
+    ],
+    "rimplayer.knowledge.query": [
+      "rimplayer.knowledge.rag.query_builder",
+      "rimplayer.knowledge.retriever"
+    ],
+    "rimplayer.knowledge.rag.bm25": [
+      "rimplayer.knowledge.rag.lexical"
+    ],
+    "rimplayer.knowledge.rag.cli": [
+      "rimplayer.cli"
+    ],
+    "rimplayer.knowledge.rag.compiler": [
+      "rimplayer.knowledge.rag.cli",
+      "rimplayer.knowledge.rag.phase4_runner"
+    ],
+    "rimplayer.knowledge.rag.context": [
+      "rimplayer.knowledge.rag",
+      "rimplayer.knowledge.rag.phase4_runner",
+      "rimplayer.knowledge.rag.service"
+    ],
+    "rimplayer.knowledge.rag.documents": [
+      "rimplayer.knowledge.rag.compiler"
+    ],
+    "rimplayer.knowledge.rag.eligibility": [
+      "rimplayer.knowledge.rag.lexical"
+    ],
+    "rimplayer.knowledge.rag.embeddings": [
+      "rimplayer.knowledge.rag",
+      "rimplayer.knowledge.rag.phase4_runner",
+      "rimplayer.knowledge.rag.vector"
+    ],
+    "rimplayer.knowledge.rag.eval": [
+      "rimplayer.knowledge.rag.cli",
+      "rimplayer.knowledge.rag.phase4_runner"
+    ],
+    "rimplayer.knowledge.rag.fallback": [
+      "rimplayer.knowledge.rag",
+      "rimplayer.knowledge.rag.hybrid"
+    ],
+    "rimplayer.knowledge.rag.hybrid": [
+      "rimplayer.knowledge.rag",
+      "rimplayer.knowledge.rag.phase4_runner",
+      "rimplayer.knowledge.rag.service"
+    ],
+    "rimplayer.knowledge.rag.lexical": [
+      "rimplayer.knowledge.rag.phase4_runner",
+      "rimplayer.knowledge.rag.service"
+    ],
+    "rimplayer.knowledge.rag.models": [
+      "rimplayer.intelligence.rag_queries",
+      "rimplayer.knowledge.rag",
+      "rimplayer.knowledge.rag.cli",
+      "rimplayer.knowledge.rag.compiler",
+      "rimplayer.knowledge.rag.context",
+      "rimplayer.knowledge.rag.documents",
+      "rimplayer.knowledge.rag.eligibility",
+      "rimplayer.knowledge.rag.eval",
+      "rimplayer.knowledge.rag.fallback",
+      "rimplayer.knowledge.rag.hybrid",
+      "rimplayer.knowledge.rag.lexical",
+      "rimplayer.knowledge.rag.phase4_runner",
+      "rimplayer.knowledge.rag.protocols",
+      "rimplayer.knowledge.rag.query_builder",
+      "rimplayer.knowledge.rag.service",
+      "rimplayer.knowledge.rag.vector"
+    ],
+    "rimplayer.knowledge.rag.modes": [
+      "rimplayer.knowledge.rag",
+      "rimplayer.loop"
+    ],
+    "rimplayer.knowledge.rag.phase4_runner": [
+      "rimplayer.knowledge.rag.cli"
+    ],
+    "rimplayer.knowledge.rag.protocols": [
+      "rimplayer.knowledge.rag",
+      "rimplayer.knowledge.rag.fallback",
+      "rimplayer.knowledge.rag.hybrid",
+      "rimplayer.knowledge.rag.service",
+      "rimplayer.knowledge.rag.vector"
+    ],
+    "rimplayer.knowledge.rag.query_builder": [
+      "rimplayer.intelligence.rag_queries",
+      "rimplayer.knowledge.rag",
+      "rimplayer.loop"
+    ],
+    "rimplayer.knowledge.rag.service": [
+      "rimplayer.knowledge.rag",
+      "rimplayer.knowledge.rag.cli",
+      "rimplayer.knowledge.rag.phase4_runner",
+      "rimplayer.loop"
+    ],
+    "rimplayer.knowledge.rag.vector": [
+      "rimplayer.knowledge.rag",
+      "rimplayer.knowledge.rag.fallback",
+      "rimplayer.knowledge.rag.hybrid",
+      "rimplayer.knowledge.rag.phase4_runner",
+      "rimplayer.knowledge.rag.service"
+    ],
+    "rimplayer.knowledge.retriever": [
+      "rimplayer.knowledge.service"
+    ],
+    "rimplayer.knowledge.security": [
+      "rimplayer.knowledge.context",
+      "rimplayer.knowledge.rag.context",
+      "rimplayer.knowledge.rag.documents"
+    ],
+    "rimplayer.knowledge.service": [
+      "rimplayer.knowledge.cli",
+      "rimplayer.loop"
+    ],
+    "rimplayer.latency.commander_cases": [
+      "rimplayer.latency.openrouter_runner"
+    ],
+    "rimplayer.latency.depth": [
+      "rimplayer.cli"
+    ],
+    "rimplayer.latency.depth_cases": [
+      "rimplayer.latency.depth",
+      "rimplayer.latency.depth_worker"
+    ],
+    "rimplayer.latency.depth_compare": [
+      "rimplayer.latency.depth",
+      "rimplayer.latency.depth_report"
+    ],
+    "rimplayer.latency.depth_models": [
+      "rimplayer.latency.depth",
+      "rimplayer.latency.depth_worker",
+      "rimplayer.planner.needle"
+    ],
+    "rimplayer.latency.depth_report": [
+      "rimplayer.latency.depth"
+    ],
+    "rimplayer.latency.openrouter_report": [
+      "rimplayer.latency.openrouter_runner"
+    ],
+    "rimplayer.latency.openrouter_runner": [
+      "rimplayer.cli"
+    ],
+    "rimplayer.latency.openrouter_stats": [
+      "rimplayer.latency.openrouter_runner"
+    ],
+    "rimplayer.latency.optimization": [
+      "rimplayer.cli"
+    ],
+    "rimplayer.latency.report": [
+      "rimplayer.latency.runner"
+    ],
+    "rimplayer.latency.runner": [
+      "rimplayer.cli",
+      "rimplayer.latency.depth"
+    ],
+    "rimplayer.latency.scenarios": [
+      "rimplayer.latency.depth_cases",
+      "rimplayer.latency.optimization",
+      "rimplayer.latency.runner"
+    ],
+    "rimplayer.latency.stats": [
+      "rimplayer.latency.depth_compare",
+      "rimplayer.latency.openrouter_stats",
+      "rimplayer.latency.optimization",
+      "rimplayer.latency.runner"
+    ],
+    "rimplayer.launcher": [
+      "rimplayer.benchmark_runner",
+      "rimplayer.cli",
+      "rimplayer.cloud_smoke",
+      "rimplayer.combat_smoke",
+      "rimplayer.day0_start",
+      "rimplayer.hybrid_smoke",
+      "rimplayer.intelligence.qualify_runtime",
+      "rimplayer.lifecycle",
+      "rimplayer.observer",
+      "rimplayer.observer_day",
+      "rimplayer.planner_smoke",
+      "rimplayer.qualification.actions",
+      "rimplayer.qualification.combat",
+      "rimplayer.qualification.dashboard",
+      "rimplayer.qualification.dialogs",
+      "rimplayer.qualification.dlc",
+      "rimplayer.qualification.environment",
+      "rimplayer.qualification.faults",
+      "rimplayer.qualification.five_day",
+      "rimplayer.qualification.hierarchy",
+      "rimplayer.qualification.intelligence",
+      "rimplayer.qualification.lifecycle",
+      "rimplayer.qualification.scenarios.combat_waves_flow",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.qualification.scenarios.fire_flow",
+      "rimplayer.qualification.scenarios.food_flow",
+      "rimplayer.qualification.scenarios.guards",
+      "rimplayer.qualification.scenarios.medical_flow",
+      "rimplayer.qualification.scenarios.power_flow",
+      "rimplayer.qualification.scenarios.temperature_flow",
+      "rimplayer.random_smoke",
+      "rimplayer.regression_smoke",
+      "rimplayer.replay",
+      "rimplayer.watchdog"
+    ],
+    "rimplayer.ledger": [
+      "rimplayer.alerts.tracker",
+      "rimplayer.benchmark_runner",
+      "rimplayer.blocking_dialog.manager",
+      "rimplayer.blocking_dialog.naming",
+      "rimplayer.cli",
+      "rimplayer.cloud_smoke",
+      "rimplayer.combat_smoke",
+      "rimplayer.dashboard.app",
+      "rimplayer.dashboard.perf_fixture",
+      "rimplayer.dashboard.routes",
+      "rimplayer.dashboard.sampler",
+      "rimplayer.dashboard.strategy_config",
+      "rimplayer.day0_start",
+      "rimplayer.executor",
+      "rimplayer.hybrid_smoke",
+      "rimplayer.loop",
+      "rimplayer.planner.memory",
+      "rimplayer.planner_smoke",
+      "rimplayer.qualification.actions",
+      "rimplayer.qualification.dashboard",
+      "rimplayer.qualification.faults",
+      "rimplayer.qualification.lifecycle",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.random_smoke",
+      "rimplayer.regression_smoke",
+      "rimplayer.replay",
+      "rimplayer.reporting",
+      "rimplayer.saves"
+    ],
+    "rimplayer.lifecycle": [
+      "rimplayer.benchmark_runner",
+      "rimplayer.cli",
+      "rimplayer.cloud_smoke",
+      "rimplayer.combat_smoke",
+      "rimplayer.day0_start",
+      "rimplayer.demo_start",
+      "rimplayer.hybrid_smoke",
+      "rimplayer.loop",
+      "rimplayer.observer_day",
+      "rimplayer.planner_smoke",
+      "rimplayer.qualification.dialogs",
+      "rimplayer.qualification.lifecycle",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.random_smoke",
+      "rimplayer.regression_smoke",
+      "rimplayer.replay"
+    ],
+    "rimplayer.logging": [
+      "rimplayer.benchmark_runner",
+      "rimplayer.blocking_dialog.manager",
+      "rimplayer.capabilities",
+      "rimplayer.cli",
+      "rimplayer.cloud_smoke",
+      "rimplayer.combat_smoke",
+      "rimplayer.dashboard.broadcaster",
+      "rimplayer.day0_start",
+      "rimplayer.diagnostic.commands",
+      "rimplayer.executor",
+      "rimplayer.failures",
+      "rimplayer.grand_strategy.client",
+      "rimplayer.hybrid_smoke",
+      "rimplayer.launcher",
+      "rimplayer.ledger",
+      "rimplayer.lifecycle",
+      "rimplayer.loop",
+      "rimplayer.observer",
+      "rimplayer.observer_day",
+      "rimplayer.planner.cloud",
+      "rimplayer.planner.commander_client",
+      "rimplayer.planner.needle",
+      "rimplayer.planner_smoke",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.qualification.scenarios.transport",
+      "rimplayer.random_smoke",
+      "rimplayer.regression_smoke",
+      "rimplayer.replay",
+      "rimplayer.saves",
+      "rimplayer.transport",
+      "rimplayer.watchdog",
+      "rimplayer.world_cache"
+    ],
+    "rimplayer.loop": [
+      "rimplayer.cli",
+      "rimplayer.cloud_smoke",
+      "rimplayer.combat_smoke",
+      "rimplayer.day0_start",
+      "rimplayer.hybrid_smoke",
+      "rimplayer.qualification.combat",
+      "rimplayer.qualification.dashboard",
+      "rimplayer.qualification.five_day",
+      "rimplayer.qualification.hierarchy",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.regression_smoke",
+      "rimplayer.regressions"
+    ],
+    "rimplayer.map_analyst": [
+      "rimplayer.benchmark_runner",
+      "rimplayer.cli",
+      "rimplayer.cloud_smoke",
+      "rimplayer.combat",
+      "rimplayer.combat_smoke",
+      "rimplayer.day0_start",
+      "rimplayer.hybrid_smoke",
+      "rimplayer.loop",
+      "rimplayer.planner_smoke",
+      "rimplayer.playbooks.crashlanded",
+      "rimplayer.qualification.combat",
+      "rimplayer.qualification.dashboard",
+      "rimplayer.qualification.five_day",
+      "rimplayer.qualification.hierarchy",
+      "rimplayer.qualification.scenarios.combat_waves_flow",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.qualification.scenarios.fire_flow",
+      "rimplayer.qualification.scenarios.food_flow",
+      "rimplayer.qualification.scenarios.medical_flow",
+      "rimplayer.qualification.scenarios.power_flow",
+      "rimplayer.qualification.scenarios.temperature_flow",
+      "rimplayer.random_smoke",
+      "rimplayer.regression_smoke",
+      "rimplayer.regressions"
+    ],
+    "rimplayer.medical": [
+      "rimplayer.combat_smoke",
+      "rimplayer.loop"
+    ],
+    "rimplayer.models": [
+      "rimplayer.arbiter",
+      "rimplayer.authorization",
+      "rimplayer.benchmark",
+      "rimplayer.benchmark_runner",
+      "rimplayer.blocking_dialog.manager",
+      "rimplayer.capabilities",
+      "rimplayer.classify",
+      "rimplayer.cli",
+      "rimplayer.cloud_smoke",
+      "rimplayer.combat",
+      "rimplayer.combat_smoke",
+      "rimplayer.day0_start",
+      "rimplayer.demo_start",
+      "rimplayer.dialogs",
+      "rimplayer.executor",
+      "rimplayer.farm",
+      "rimplayer.hybrid_smoke",
+      "rimplayer.intelligence.analyzers.synthesis",
+      "rimplayer.intelligence.collectors.economy",
+      "rimplayer.intelligence.collectors.wildlife",
+      "rimplayer.intelligence.fixtures_runtime",
+      "rimplayer.intelligence.models.economy",
+      "rimplayer.intents",
+      "rimplayer.launcher",
+      "rimplayer.lifecycle",
+      "rimplayer.loop",
+      "rimplayer.map_analyst",
+      "rimplayer.medical",
+      "rimplayer.observer",
+      "rimplayer.planner.capability_router",
+      "rimplayer.planner_smoke",
+      "rimplayer.playbooks.crashlanded",
+      "rimplayer.production",
+      "rimplayer.qualification.actions",
+      "rimplayer.qualification.combat",
+      "rimplayer.qualification.dialogs",
+      "rimplayer.qualification.faults",
+      "rimplayer.qualification.five_day",
+      "rimplayer.qualification.scenarios.combat_waves_dto",
+      "rimplayer.qualification.scenarios.combat_waves_flow",
+      "rimplayer.qualification.scenarios.combat_waves_helpers",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.qualification.scenarios.dto",
+      "rimplayer.qualification.scenarios.fire_flow",
+      "rimplayer.qualification.scenarios.food_contract",
+      "rimplayer.qualification.scenarios.food_flow",
+      "rimplayer.qualification.scenarios.medical_flow",
+      "rimplayer.qualification.scenarios.power_dto",
+      "rimplayer.qualification.scenarios.power_flow",
+      "rimplayer.qualification.scenarios.power_helpers",
+      "rimplayer.qualification.scenarios.temperature_dto",
+      "rimplayer.qualification.scenarios.temperature_flow",
+      "rimplayer.qualification.scenarios.temperature_helpers",
+      "rimplayer.qualification.scenarios.transport",
+      "rimplayer.queue_health",
+      "rimplayer.random_smoke",
+      "rimplayer.reflexes",
+      "rimplayer.regression_smoke",
+      "rimplayer.regressions",
+      "rimplayer.replay",
+      "rimplayer.reporting",
+      "rimplayer.saves",
+      "rimplayer.state",
+      "rimplayer.temperature_safety",
+      "rimplayer.tile_select",
+      "rimplayer.transport",
+      "rimplayer.verification",
+      "rimplayer.watchdog",
+      "rimplayer.write_probe"
+    ],
+    "rimplayer.observer": [
+      "rimplayer.benchmark_runner",
+      "rimplayer.cli",
+      "rimplayer.cloud_smoke",
+      "rimplayer.combat_smoke",
+      "rimplayer.day0_start",
+      "rimplayer.demo_start",
+      "rimplayer.hybrid_smoke",
+      "rimplayer.intelligence.collectors.pawns",
+      "rimplayer.intelligence.qualify_runtime",
+      "rimplayer.lifecycle",
+      "rimplayer.loop",
+      "rimplayer.observer_day",
+      "rimplayer.planner_smoke",
+      "rimplayer.qualification.actions",
+      "rimplayer.qualification.combat",
+      "rimplayer.qualification.intelligence",
+      "rimplayer.qualification.lifecycle",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.random_smoke",
+      "rimplayer.regression_smoke",
+      "rimplayer.replay",
+      "rimplayer.watchdog"
+    ],
+    "rimplayer.observer_day": [
+      "rimplayer.cli"
+    ],
+    "rimplayer.planner": [
+      "rimplayer.qualification.faults"
+    ],
+    "rimplayer.planner.capability_router": [
+      "rimplayer.planner.router",
+      "rimplayer.qualification.dlc"
+    ],
+    "rimplayer.planner.cloud": [
+      "rimplayer.cloud_smoke",
+      "rimplayer.grand_strategy.client",
+      "rimplayer.hybrid_smoke",
+      "rimplayer.latency.openrouter_runner",
+      "rimplayer.loop",
+      "rimplayer.planner.cloud_preflight",
+      "rimplayer.planner.commander_client",
+      "rimplayer.planner.eval",
+      "rimplayer.planner.graph",
+      "rimplayer.planner.router",
+      "rimplayer.planner_smoke",
+      "rimplayer.qualification.cloud"
+    ],
+    "rimplayer.planner.cloud_preflight": [
+      "rimplayer.cli",
+      "rimplayer.qualification.five_day",
+      "rimplayer.qualification.hierarchy"
+    ],
+    "rimplayer.planner.commander_client": [
+      "rimplayer.knowledge.rag.phase4_runner",
+      "rimplayer.latency.openrouter_runner",
+      "rimplayer.loop",
+      "rimplayer.qualification.cloud",
+      "rimplayer.qualification.faults"
+    ],
+    "rimplayer.planner.eval": [
+      "rimplayer.cli",
+      "rimplayer.latency.depth_cases",
+      "rimplayer.latency.scenarios"
+    ],
+    "rimplayer.planner.graph": [
+      "rimplayer.cloud_smoke",
+      "rimplayer.hybrid_smoke",
+      "rimplayer.loop",
+      "rimplayer.planner_smoke"
+    ],
+    "rimplayer.planner.needle": [
+      "rimplayer.cloud_smoke",
+      "rimplayer.hybrid_smoke",
+      "rimplayer.latency.depth",
+      "rimplayer.latency.depth_cases",
+      "rimplayer.latency.depth_worker",
+      "rimplayer.latency.optimization",
+      "rimplayer.latency.runner",
+      "rimplayer.latency.scenarios",
+      "rimplayer.loop",
+      "rimplayer.planner.eval",
+      "rimplayer.planner.graph",
+      "rimplayer.planner.router",
+      "rimplayer.planner_smoke",
+      "rimplayer.qualification.faults"
+    ],
+    "rimplayer.planner.openrouter_client": [
+      "rimplayer.grand_strategy.client",
+      "rimplayer.planner.cloud_preflight",
+      "rimplayer.planner.commander_client"
+    ],
+    "rimplayer.planner.prompts": [
+      "rimplayer.planner.cloud",
+      "rimplayer.planner.needle"
+    ],
+    "rimplayer.planner.providers": [
+      "rimplayer.planner.cloud"
+    ],
+    "rimplayer.planner.router": [
+      "rimplayer.cloud_smoke",
+      "rimplayer.hybrid_smoke",
+      "rimplayer.latency.depth_cases",
+      "rimplayer.latency.scenarios",
+      "rimplayer.loop",
+      "rimplayer.planner.eval",
+      "rimplayer.planner.graph",
+      "rimplayer.planner_smoke"
+    ],
+    "rimplayer.planner.semantic_registry": [
+      "rimplayer.planner.capability_router",
+      "rimplayer.planner.tool_retrieval",
+      "rimplayer.planner.tools",
+      "rimplayer.planner.validators",
+      "rimplayer.qualification.dlc",
+      "rimplayer.qualification.offline",
+      "rimplayer.qualification.report"
+    ],
+    "rimplayer.planner.state": [
+      "rimplayer.hybrid_smoke",
+      "rimplayer.knowledge.adapters.needle",
+      "rimplayer.latency.depth_cases",
+      "rimplayer.latency.depth_worker",
+      "rimplayer.latency.optimization",
+      "rimplayer.latency.runner",
+      "rimplayer.latency.scenarios",
+      "rimplayer.planner.capability_router",
+      "rimplayer.planner.cloud",
+      "rimplayer.planner.graph",
+      "rimplayer.planner.memory",
+      "rimplayer.planner.needle",
+      "rimplayer.planner.providers",
+      "rimplayer.planner.router",
+      "rimplayer.planner.semantic_registry",
+      "rimplayer.planner.tool_retrieval",
+      "rimplayer.planner.tools",
+      "rimplayer.planner.validators",
+      "rimplayer.qualification.dlc",
+      "rimplayer.qualification.report",
+      "rimplayer.strategy.needle_context"
+    ],
+    "rimplayer.planner.tool_retrieval": [
+      "rimplayer.planner.router",
+      "rimplayer.qualification.dlc",
+      "rimplayer.qualification.report"
+    ],
+    "rimplayer.planner.tools": [
+      "rimplayer.cloud_smoke",
+      "rimplayer.hybrid_smoke",
+      "rimplayer.latency.depth_cases",
+      "rimplayer.latency.depth_worker",
+      "rimplayer.latency.optimization",
+      "rimplayer.latency.runner",
+      "rimplayer.latency.scenarios",
+      "rimplayer.planner.eval",
+      "rimplayer.planner.needle",
+      "rimplayer.planner.router",
+      "rimplayer.planner_smoke",
+      "rimplayer.qualification.report"
+    ],
+    "rimplayer.planner.validators": [
+      "rimplayer.cloud_smoke",
+      "rimplayer.hybrid_smoke",
+      "rimplayer.latency.depth_worker",
+      "rimplayer.latency.optimization",
+      "rimplayer.latency.runner",
+      "rimplayer.planner.eval",
+      "rimplayer.planner.router",
+      "rimplayer.planner_smoke",
+      "rimplayer.qualification.dlc"
+    ],
+    "rimplayer.planner_smoke": [
+      "rimplayer.cli"
+    ],
+    "rimplayer.playbooks.crashlanded": [
+      "rimplayer.cli",
+      "rimplayer.combat",
+      "rimplayer.combat_smoke",
+      "rimplayer.day0_start",
+      "rimplayer.loop",
+      "rimplayer.playbooks",
+      "rimplayer.production",
+      "rimplayer.qualification.actions",
+      "rimplayer.qualification.combat",
+      "rimplayer.qualification.scenarios.combat_waves_flow",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.qualification.scenarios.fire_flow",
+      "rimplayer.qualification.scenarios.food_flow",
+      "rimplayer.qualification.scenarios.medical_flow",
+      "rimplayer.qualification.scenarios.power_flow",
+      "rimplayer.qualification.scenarios.temperature_flow"
+    ],
+    "rimplayer.power": [
+      "rimplayer.intelligence.collectors.economy",
+      "rimplayer.production",
+      "rimplayer.qualification.scenarios.power_helpers",
+      "rimplayer.state"
+    ],
+    "rimplayer.production": [
+      "rimplayer.loop",
+      "rimplayer.qualification.scenarios.food_flow",
+      "rimplayer.reflexes"
+    ],
+    "rimplayer.qualification.actions": [
+      "rimplayer.qualification.commands"
+    ],
+    "rimplayer.qualification.cloud": [
+      "rimplayer.qualification.commands"
+    ],
+    "rimplayer.qualification.combat": [
+      "rimplayer.qualification.commands"
+    ],
+    "rimplayer.qualification.commands": [
+      "rimplayer.cli"
+    ],
+    "rimplayer.qualification.dashboard": [
+      "rimplayer.qualification.commands"
+    ],
+    "rimplayer.qualification.dialogs": [
+      "rimplayer.qualification.commands"
+    ],
+    "rimplayer.qualification.dlc": [
+      "rimplayer.qualification.commands"
+    ],
+    "rimplayer.qualification.environment": [
+      "rimplayer.qualification.commands"
+    ],
+    "rimplayer.qualification.faults": [
+      "rimplayer.qualification.commands"
+    ],
+    "rimplayer.qualification.five_day": [
+      "rimplayer.qualification.commands"
+    ],
+    "rimplayer.qualification.gates": [
+      "rimplayer.qualification.commands"
+    ],
+    "rimplayer.qualification.hierarchy": [
+      "rimplayer.cli",
+      "rimplayer.qualification.commands",
+      "rimplayer.qualification.pre50"
+    ],
+    "rimplayer.qualification.intelligence": [
+      "rimplayer.intelligence.qualify_runtime",
+      "rimplayer.qualification.commands"
+    ],
+    "rimplayer.qualification.levels": [
+      "rimplayer.qualification",
+      "rimplayer.qualification.actions",
+      "rimplayer.qualification.cloud",
+      "rimplayer.qualification.combat",
+      "rimplayer.qualification.commands",
+      "rimplayer.qualification.dashboard",
+      "rimplayer.qualification.dialogs",
+      "rimplayer.qualification.dlc",
+      "rimplayer.qualification.environment",
+      "rimplayer.qualification.faults",
+      "rimplayer.qualification.five_day",
+      "rimplayer.qualification.gates",
+      "rimplayer.qualification.hierarchy",
+      "rimplayer.qualification.lifecycle",
+      "rimplayer.qualification.offline",
+      "rimplayer.qualification.report",
+      "rimplayer.qualification.run"
+    ],
+    "rimplayer.qualification.lifecycle": [
+      "rimplayer.qualification.actions",
+      "rimplayer.qualification.combat",
+      "rimplayer.qualification.commands",
+      "rimplayer.qualification.dashboard",
+      "rimplayer.qualification.dialogs",
+      "rimplayer.qualification.five_day",
+      "rimplayer.qualification.hierarchy",
+      "rimplayer.qualification.scenarios.combat_waves_flow",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.qualification.scenarios.fire_flow",
+      "rimplayer.qualification.scenarios.food_flow",
+      "rimplayer.qualification.scenarios.medical_flow",
+      "rimplayer.qualification.scenarios.power_flow",
+      "rimplayer.qualification.scenarios.temperature_flow"
+    ],
+    "rimplayer.qualification.offline": [
+      "rimplayer.qualification.commands"
+    ],
+    "rimplayer.qualification.pre50": [
+      "rimplayer.qualification.commands"
+    ],
+    "rimplayer.qualification.report": [
+      "rimplayer.qualification.commands"
+    ],
+    "rimplayer.qualification.run": [
+      "rimplayer.qualification",
+      "rimplayer.qualification.actions",
+      "rimplayer.qualification.cloud",
+      "rimplayer.qualification.combat",
+      "rimplayer.qualification.commands",
+      "rimplayer.qualification.dashboard",
+      "rimplayer.qualification.dialogs",
+      "rimplayer.qualification.dlc",
+      "rimplayer.qualification.environment",
+      "rimplayer.qualification.faults",
+      "rimplayer.qualification.five_day",
+      "rimplayer.qualification.gates",
+      "rimplayer.qualification.hierarchy",
+      "rimplayer.qualification.lifecycle",
+      "rimplayer.qualification.offline",
+      "rimplayer.qualification.report"
+    ],
+    "rimplayer.qualification.scenarios": [
+      "rimplayer.qualification.scenarios.combat_waves_flow",
+      "rimplayer.qualification.scenarios.fire_flow",
+      "rimplayer.qualification.scenarios.food_flow",
+      "rimplayer.qualification.scenarios.medical_flow",
+      "rimplayer.qualification.scenarios.power_flow",
+      "rimplayer.qualification.scenarios.temperature_flow"
+    ],
+    "rimplayer.qualification.scenarios.artifacts": [
+      "rimplayer.qualification.scenarios.combat_waves_flow",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.qualification.scenarios.fire_flow",
+      "rimplayer.qualification.scenarios.food_flow",
+      "rimplayer.qualification.scenarios.medical_flow",
+      "rimplayer.qualification.scenarios.power_flow",
+      "rimplayer.qualification.scenarios.survival_pack",
+      "rimplayer.qualification.scenarios.temperature_flow"
+    ],
+    "rimplayer.qualification.scenarios.combat_waves": [
+      "rimplayer.qualification.commands",
+      "rimplayer.qualification.scenarios"
+    ],
+    "rimplayer.qualification.scenarios.combat_waves_contract": [
+      "rimplayer.qualification.scenarios.combat_waves_flow",
+      "rimplayer.qualification.scenarios.transport"
+    ],
+    "rimplayer.qualification.scenarios.combat_waves_dto": [
+      "rimplayer.qualification.scenarios.combat_waves_flow",
+      "rimplayer.qualification.scenarios.dto"
+    ],
+    "rimplayer.qualification.scenarios.combat_waves_flow": [
+      "rimplayer.qualification.scenarios.driver"
+    ],
+    "rimplayer.qualification.scenarios.combat_waves_helpers": [
+      "rimplayer.qualification.scenarios.combat_waves_flow"
+    ],
+    "rimplayer.qualification.scenarios.contract": [
+      "rimplayer.qualification.scenarios.combat_waves_contract",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.qualification.scenarios.dto",
+      "rimplayer.qualification.scenarios.transport"
+    ],
+    "rimplayer.qualification.scenarios.driver": [
+      "rimplayer.qualification.scenarios",
+      "rimplayer.qualification.scenarios.combat_waves",
+      "rimplayer.qualification.scenarios.combat_waves_flow",
+      "rimplayer.qualification.scenarios.fire",
+      "rimplayer.qualification.scenarios.fire_flow",
+      "rimplayer.qualification.scenarios.food",
+      "rimplayer.qualification.scenarios.food_flow",
+      "rimplayer.qualification.scenarios.medical",
+      "rimplayer.qualification.scenarios.medical_flow",
+      "rimplayer.qualification.scenarios.power",
+      "rimplayer.qualification.scenarios.power_flow",
+      "rimplayer.qualification.scenarios.raid",
+      "rimplayer.qualification.scenarios.survival_pack",
+      "rimplayer.qualification.scenarios.temperature",
+      "rimplayer.qualification.scenarios.temperature_flow"
+    ],
+    "rimplayer.qualification.scenarios.dto": [
+      "rimplayer.qualification.scenarios.combat_waves_flow",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.qualification.scenarios.fire_flow",
+      "rimplayer.qualification.scenarios.medical_flow",
+      "rimplayer.qualification.scenarios.transport"
+    ],
+    "rimplayer.qualification.scenarios.fire": [
+      "rimplayer.qualification.commands",
+      "rimplayer.qualification.scenarios"
+    ],
+    "rimplayer.qualification.scenarios.fire_contract": [
+      "rimplayer.qualification.scenarios.fire_flow",
+      "rimplayer.qualification.scenarios.transport"
+    ],
+    "rimplayer.qualification.scenarios.fire_flow": [
+      "rimplayer.qualification.scenarios.driver"
+    ],
+    "rimplayer.qualification.scenarios.fire_helpers": [
+      "rimplayer.qualification.scenarios.fire_flow"
+    ],
+    "rimplayer.qualification.scenarios.food": [
+      "rimplayer.qualification.commands",
+      "rimplayer.qualification.scenarios"
+    ],
+    "rimplayer.qualification.scenarios.food_contract": [
+      "rimplayer.qualification.scenarios.dto",
+      "rimplayer.qualification.scenarios.food_flow",
+      "rimplayer.qualification.scenarios.food_helpers",
+      "rimplayer.qualification.scenarios.transport"
+    ],
+    "rimplayer.qualification.scenarios.food_flow": [
+      "rimplayer.qualification.scenarios.driver"
+    ],
+    "rimplayer.qualification.scenarios.food_helpers": [
+      "rimplayer.qualification.scenarios.food_flow"
+    ],
+    "rimplayer.qualification.scenarios.guards": [
+      "rimplayer.qualification.scenarios.combat_waves_flow",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.qualification.scenarios.fire_flow",
+      "rimplayer.qualification.scenarios.food_flow",
+      "rimplayer.qualification.scenarios.medical_flow",
+      "rimplayer.qualification.scenarios.power_flow",
+      "rimplayer.qualification.scenarios.temperature_flow",
+      "rimplayer.qualification.scenarios.transport"
+    ],
+    "rimplayer.qualification.scenarios.injury_contract": [
+      "rimplayer.qualification.scenarios.medical_flow",
+      "rimplayer.qualification.scenarios.transport"
+    ],
+    "rimplayer.qualification.scenarios.medical": [
+      "rimplayer.qualification.commands",
+      "rimplayer.qualification.scenarios"
+    ],
+    "rimplayer.qualification.scenarios.medical_flow": [
+      "rimplayer.qualification.scenarios.driver"
+    ],
+    "rimplayer.qualification.scenarios.medical_helpers": [
+      "rimplayer.qualification.scenarios.medical_flow"
+    ],
+    "rimplayer.qualification.scenarios.phases": [
+      "rimplayer.qualification.scenarios.combat_waves_flow",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.qualification.scenarios.fire_flow",
+      "rimplayer.qualification.scenarios.food_flow",
+      "rimplayer.qualification.scenarios.medical_flow",
+      "rimplayer.qualification.scenarios.power_flow",
+      "rimplayer.qualification.scenarios.survival_pack",
+      "rimplayer.qualification.scenarios.temperature_flow"
+    ],
+    "rimplayer.qualification.scenarios.power": [
+      "rimplayer.qualification.commands",
+      "rimplayer.qualification.scenarios"
+    ],
+    "rimplayer.qualification.scenarios.power_contract": [
+      "rimplayer.qualification.scenarios.power_flow",
+      "rimplayer.qualification.scenarios.power_helpers",
+      "rimplayer.qualification.scenarios.transport"
+    ],
+    "rimplayer.qualification.scenarios.power_dto": [
+      "rimplayer.qualification.scenarios.dto",
+      "rimplayer.qualification.scenarios.power_contract",
+      "rimplayer.qualification.scenarios.power_flow",
+      "rimplayer.qualification.scenarios.transport"
+    ],
+    "rimplayer.qualification.scenarios.power_flow": [
+      "rimplayer.qualification.scenarios.driver"
+    ],
+    "rimplayer.qualification.scenarios.power_helpers": [
+      "rimplayer.qualification.scenarios.power_flow"
+    ],
+    "rimplayer.qualification.scenarios.raid": [
+      "rimplayer.qualification.commands",
+      "rimplayer.qualification.scenarios"
+    ],
+    "rimplayer.qualification.scenarios.survival_pack": [
+      "rimplayer.qualification.commands",
+      "rimplayer.qualification.scenarios"
+    ],
+    "rimplayer.qualification.scenarios.temperature": [
+      "rimplayer.qualification.commands",
+      "rimplayer.qualification.scenarios"
+    ],
+    "rimplayer.qualification.scenarios.temperature_contract": [
+      "rimplayer.qualification.scenarios.temperature_flow",
+      "rimplayer.qualification.scenarios.transport"
+    ],
+    "rimplayer.qualification.scenarios.temperature_dto": [
+      "rimplayer.qualification.scenarios.dto",
+      "rimplayer.qualification.scenarios.temperature_contract",
+      "rimplayer.qualification.scenarios.temperature_flow",
+      "rimplayer.qualification.scenarios.transport"
+    ],
+    "rimplayer.qualification.scenarios.temperature_flow": [
+      "rimplayer.qualification.scenarios.driver"
+    ],
+    "rimplayer.qualification.scenarios.temperature_helpers": [
+      "rimplayer.qualification.scenarios.temperature_flow"
+    ],
+    "rimplayer.qualification.scenarios.transport": [
+      "rimplayer.qualification.scenarios.combat_waves_flow",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.qualification.scenarios.fire_flow",
+      "rimplayer.qualification.scenarios.food_flow",
+      "rimplayer.qualification.scenarios.medical_flow",
+      "rimplayer.qualification.scenarios.power_flow",
+      "rimplayer.qualification.scenarios.temperature_flow"
+    ],
+    "rimplayer.qualification.soak": [
+      "rimplayer.qualification.soak.runner"
+    ],
+    "rimplayer.qualification.soak.artifacts": [
+      "rimplayer.qualification.soak.runner"
+    ],
+    "rimplayer.qualification.soak.classify": [
+      "rimplayer.qualification.soak",
+      "rimplayer.qualification.soak.runner"
+    ],
+    "rimplayer.qualification.soak.constants": [
+      "rimplayer.qualification.soak",
+      "rimplayer.qualification.soak.artifacts",
+      "rimplayer.qualification.soak.classify",
+      "rimplayer.qualification.soak.dashboard_proc",
+      "rimplayer.qualification.soak.elapsed",
+      "rimplayer.qualification.soak.lock",
+      "rimplayer.qualification.soak.runner",
+      "rimplayer.qualification.soak.watchdogs"
+    ],
+    "rimplayer.qualification.soak.dashboard_proc": [
+      "rimplayer.qualification.soak.runner"
+    ],
+    "rimplayer.qualification.soak.elapsed": [
+      "rimplayer.qualification.soak",
+      "rimplayer.qualification.soak.artifacts",
+      "rimplayer.qualification.soak.classify",
+      "rimplayer.qualification.soak.runner"
+    ],
+    "rimplayer.qualification.soak.lock": [
+      "rimplayer.qualification.soak",
+      "rimplayer.qualification.soak.runner"
+    ],
+    "rimplayer.qualification.soak.metrics": [
+      "rimplayer.qualification.soak.runner"
+    ],
+    "rimplayer.qualification.soak.runner": [
+      "rimplayer.qualification.commands",
+      "rimplayer.qualification.soak"
+    ],
+    "rimplayer.qualification.soak.watchdogs": [
+      "rimplayer.qualification.pre50",
+      "rimplayer.qualification.soak.runner"
+    ],
+    "rimplayer.queue_health": [
+      "rimplayer.lifecycle",
+      "rimplayer.qualification.faults",
+      "rimplayer.transport",
+      "rimplayer.watchdog"
+    ],
+    "rimplayer.random_smoke": [
+      "rimplayer.cli"
+    ],
+    "rimplayer.reflexes": [
+      "rimplayer.loop",
+      "rimplayer.qualification.combat",
+      "rimplayer.qualification.faults",
+      "rimplayer.qualification.scenarios.fire_helpers",
+      "rimplayer.qualification.scenarios.food_helpers",
+      "rimplayer.qualification.scenarios.temperature_helpers"
+    ],
+    "rimplayer.regression_smoke": [
+      "rimplayer.cli"
+    ],
+    "rimplayer.regressions": [
+      "rimplayer.regression_smoke"
+    ],
+    "rimplayer.replay": [
+      "rimplayer.cli"
+    ],
+    "rimplayer.reporting": [
+      "rimplayer.cli",
+      "rimplayer.loop"
+    ],
+    "rimplayer.saves": [
+      "rimplayer.benchmark_runner",
+      "rimplayer.cli",
+      "rimplayer.cloud_smoke",
+      "rimplayer.combat_smoke",
+      "rimplayer.day0_start",
+      "rimplayer.demo_start",
+      "rimplayer.hybrid_smoke",
+      "rimplayer.lifecycle",
+      "rimplayer.loop",
+      "rimplayer.observer",
+      "rimplayer.observer_day",
+      "rimplayer.planner_smoke",
+      "rimplayer.qualification.dialogs",
+      "rimplayer.qualification.lifecycle",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.random_smoke",
+      "rimplayer.regression_smoke",
+      "rimplayer.replay"
+    ],
+    "rimplayer.state": [
+      "rimplayer.alerts.tracker",
+      "rimplayer.blocking_dialog.manager",
+      "rimplayer.capability_catalog",
+      "rimplayer.classify",
+      "rimplayer.cli",
+      "rimplayer.combat",
+      "rimplayer.combat_smoke",
+      "rimplayer.dashboard.metric_extract",
+      "rimplayer.dashboard.perf_fixture",
+      "rimplayer.dashboard.sampler",
+      "rimplayer.day0_start",
+      "rimplayer.dialogs",
+      "rimplayer.executor",
+      "rimplayer.farm",
+      "rimplayer.grand_strategy.dossier",
+      "rimplayer.grand_strategy.map_analysis",
+      "rimplayer.intelligence.analyzers.calendar",
+      "rimplayer.intelligence.analyzers.construction",
+      "rimplayer.intelligence.analyzers.defense",
+      "rimplayer.intelligence.analyzers.resources",
+      "rimplayer.intelligence.collectors",
+      "rimplayer.intelligence.collectors.colony_systems",
+      "rimplayer.intelligence.collectors.dlc",
+      "rimplayer.intelligence.collectors.economy",
+      "rimplayer.intelligence.collectors.local_map",
+      "rimplayer.intelligence.collectors.resources",
+      "rimplayer.intelligence.collectors.wildlife",
+      "rimplayer.intelligence.collectors.world",
+      "rimplayer.intelligence.collectors.world_observation",
+      "rimplayer.intelligence.deltas",
+      "rimplayer.intelligence.fixtures_runtime",
+      "rimplayer.intelligence.refresh",
+      "rimplayer.intelligence.runtime",
+      "rimplayer.knowledge.library",
+      "rimplayer.latency.depth_cases",
+      "rimplayer.latency.scenarios",
+      "rimplayer.loop",
+      "rimplayer.map_analyst",
+      "rimplayer.medical",
+      "rimplayer.observer",
+      "rimplayer.planner.capability_router",
+      "rimplayer.planner.eval",
+      "rimplayer.planner.graph",
+      "rimplayer.planner.router",
+      "rimplayer.planner.tool_retrieval",
+      "rimplayer.planner.validators",
+      "rimplayer.playbooks.crashlanded",
+      "rimplayer.production",
+      "rimplayer.qualification.actions",
+      "rimplayer.qualification.cloud",
+      "rimplayer.qualification.combat",
+      "rimplayer.qualification.dialogs",
+      "rimplayer.qualification.dlc",
+      "rimplayer.qualification.faults",
+      "rimplayer.qualification.five_day",
+      "rimplayer.qualification.lifecycle",
+      "rimplayer.qualification.scenarios.combat_waves_helpers",
+      "rimplayer.qualification.scenarios.driver",
+      "rimplayer.qualification.scenarios.fire_flow",
+      "rimplayer.qualification.scenarios.food_flow",
+      "rimplayer.qualification.scenarios.food_helpers",
+      "rimplayer.qualification.scenarios.medical_flow",
+      "rimplayer.qualification.scenarios.medical_helpers",
+      "rimplayer.qualification.scenarios.power_flow",
+      "rimplayer.qualification.scenarios.temperature_flow",
+      "rimplayer.reflexes",
+      "rimplayer.regressions",
+      "rimplayer.replay",
+      "rimplayer.reporting",
+      "rimplayer.strategy.needle_context",
+      "rimplayer.temperature_safety",
+      "rimplayer.verification",
+      "rimplayer.watchdog"
+    ],
+    "rimplayer.strategy.commander": [
+      "rimplayer.latency.openrouter_runner",
+      "rimplayer.planner.commander_client",
+      "rimplayer.qualification.cloud",
+      "rimplayer.qualification.dlc",
+      "rimplayer.qualification.faults",
+      "rimplayer.strategy.epoch_manager"
+    ],
+    "rimplayer.strategy.epoch_manager": [
+      "rimplayer.grand_strategy.review",
+      "rimplayer.knowledge.adapters.commander",
+      "rimplayer.loop",
+      "rimplayer.qualification.cloud",
+      "rimplayer.qualification.faults"
+    ],
+    "rimplayer.strategy.models": [
+      "rimplayer.dashboard.config_schema",
+      "rimplayer.dashboard.strategy_config",
+      "rimplayer.grand_strategy.baseline",
+      "rimplayer.grand_strategy.doctrine_view",
+      "rimplayer.grand_strategy.dossier",
+      "rimplayer.grand_strategy.manager",
+      "rimplayer.grand_strategy.models",
+      "rimplayer.grand_strategy.review",
+      "rimplayer.grand_strategy.wire",
+      "rimplayer.knowledge.adapters.commander",
+      "rimplayer.knowledge.adapters.grand",
+      "rimplayer.knowledge.rag.phase4_runner",
+      "rimplayer.latency.commander_cases",
+      "rimplayer.latency.depth_worker",
+      "rimplayer.latency.optimization",
+      "rimplayer.latency.runner",
+      "rimplayer.latency.scenarios",
+      "rimplayer.loop",
+      "rimplayer.planner.commander_client",
+      "rimplayer.planner.needle",
+      "rimplayer.qualification.cloud",
+      "rimplayer.qualification.dashboard",
+      "rimplayer.qualification.dlc",
+      "rimplayer.qualification.faults",
+      "rimplayer.qualification.offline",
+      "rimplayer.strategy.commander",
+      "rimplayer.strategy.epoch_manager",
+      "rimplayer.strategy.needle_policy",
+      "rimplayer.strategy.needle_runtime",
+      "rimplayer.strategy.profiles",
+      "rimplayer.strategy.regime_change"
+    ],
+    "rimplayer.strategy.needle_context": [
+      "rimplayer.latency.optimization",
+      "rimplayer.loop",
+      "rimplayer.planner.needle",
+      "rimplayer.planner.tool_retrieval",
+      "rimplayer.qualification.dlc",
+      "rimplayer.qualification.faults",
+      "rimplayer.qualification.report"
+    ],
+    "rimplayer.strategy.needle_policy": [
+      "rimplayer.latency.depth_worker",
+      "rimplayer.latency.optimization",
+      "rimplayer.latency.runner",
+      "rimplayer.loop"
+    ],
+    "rimplayer.strategy.needle_runtime": [
+      "rimplayer.latency.optimization",
+      "rimplayer.loop",
+      "rimplayer.planner.needle",
+      "rimplayer.qualification.faults",
+      "rimplayer.qualification.hierarchy",
+      "rimplayer.strategy.epoch_manager"
+    ],
+    "rimplayer.strategy.needle_schedule": [
+      "rimplayer.loop",
+      "rimplayer.qualification.faults"
+    ],
+    "rimplayer.strategy.profiles": [
+      "rimplayer.dashboard.routes",
+      "rimplayer.dashboard.strategy_config",
+      "rimplayer.latency.commander_cases",
+      "rimplayer.loop",
+      "rimplayer.qualification.cloud",
+      "rimplayer.qualification.dashboard",
+      "rimplayer.qualification.dlc",
+      "rimplayer.qualification.faults",
+      "rimplayer.strategy.commander"
+    ],
+    "rimplayer.strategy.regime_change": [
+      "rimplayer.loop"
+    ],
+    "rimplayer.strategy.tool_index": [
+      "rimplayer.latency.optimization",
+      "rimplayer.planner.needle"
+    ],
+    "rimplayer.temperature_safety": [
+      "rimplayer.qualification.scenarios.temperature_flow",
+      "rimplayer.qualification.scenarios.temperature_helpers",
+      "rimplayer.reflexes"
+    ],
+    "rimplayer.tile_select": [
+      "rimplayer.benchmark_runner",
+      "rimplayer.day0_start",
+      "rimplayer.demo_start",
+      "rimplayer.intelligence.collectors.world",
+      "rimplayer.qualification.dialogs",
+      "rimplayer.qualification.five_day",
+      "rimplayer.qualification.soak.lock",
+      "rimplayer.random_smoke"
+    ],
+    "rimplayer.transport": [
+      "rimplayer.capabilities",
+      "rimplayer.cli",
+      "rimplayer.executor",
+      "rimplayer.intelligence.qualify_runtime",
+      "rimplayer.lifecycle",
+      "rimplayer.observer",
+      "rimplayer.qualification.actions",
+      "rimplayer.qualification.dialogs",
+      "rimplayer.qualification.faults",
+      "rimplayer.qualification.intelligence",
+      "rimplayer.qualification.lifecycle",
+      "rimplayer.qualification.scenarios.transport",
+      "rimplayer.regressions",
+      "rimplayer.watchdog",
+      "rimplayer.world_cache"
+    ],
+    "rimplayer.verification": [
+      "rimplayer.cli",
+      "rimplayer.executor",
+      "rimplayer.qualification.actions",
+      "rimplayer.qualification.lifecycle",
+      "rimplayer.replay"
+    ],
+    "rimplayer.watchdog": [
+      "rimplayer.cli",
+      "rimplayer.loop",
+      "rimplayer.qualification.lifecycle"
+    ],
+    "rimplayer.watchdogs": [
+      "rimplayer.loop",
+      "rimplayer.qualification.pre50"
+    ],
+    "rimplayer.watchdogs.action_effect": [
+      "rimplayer.qualification.soak.watchdogs",
+      "rimplayer.watchdogs"
+    ],
+    "rimplayer.watchdogs.pending_horizon": [
+      "rimplayer.qualification.soak.watchdogs",
+      "rimplayer.watchdogs"
+    ],
+    "rimplayer.watchdogs.types": [
+      "rimplayer.qualification.soak.watchdogs",
+      "rimplayer.watchdogs",
+      "rimplayer.watchdogs.action_effect",
+      "rimplayer.watchdogs.pending_horizon"
+    ],
+    "rimplayer.work_policy": [
+      "rimplayer.playbooks.crashlanded",
+      "rimplayer.production",
+      "rimplayer.qualification.scenarios.fire_helpers",
+      "rimplayer.qualification.scenarios.food_helpers",
+      "rimplayer.qualification.scenarios.temperature_helpers",
+      "rimplayer.reflexes",
+      "rimplayer.temperature_safety"
+    ],
+    "rimplayer.world_cache": [
+      "rimplayer.cli",
+      "rimplayer.farm",
+      "rimplayer.intelligence.collectors.local_map",
+      "rimplayer.intelligence.collectors.resources",
+      "rimplayer.intelligence.collectors.world",
+      "rimplayer.intelligence.collectors.world_observation",
+      "rimplayer.intelligence.qualify_runtime",
+      "rimplayer.intelligence.runtime",
+      "rimplayer.map_analyst",
+      "rimplayer.observer",
+      "rimplayer.qualification.intelligence",
+      "rimplayer.qualification.lifecycle",
+      "rimplayer.regressions"
+    ],
+    "rimplayer.write_probe": [
+      "rimplayer.cli",
+      "rimplayer.qualification.actions"
+    ]
+  },
+  "import_counts": {
+    "rimplayer": 0,
+    "rimplayer.__main__": 0,
+    "rimplayer.alert_kinds": 4,
+    "rimplayer.alerts": 5,
+    "rimplayer.alerts.models": 11,
+    "rimplayer.alerts.normalizer": 5,
+    "rimplayer.alerts.routing": 3,
+    "rimplayer.alerts.severity": 5,
+    "rimplayer.alerts.summaries": 6,
+    "rimplayer.alerts.tracker": 3,
+    "rimplayer.arbiter": 12,
+    "rimplayer.authorization": 10,
+    "rimplayer.benchmark": 2,
+    "rimplayer.benchmark_runner": 1,
+    "rimplayer.bind_facts": 1,
+    "rimplayer.blocking_dialog": 1,
+    "rimplayer.blocking_dialog.classify": 4,
+    "rimplayer.blocking_dialog.manager": 5,
+    "rimplayer.blocking_dialog.models": 4,
+    "rimplayer.blocking_dialog.naming": 2,
+    "rimplayer.capabilities": 2,
+    "rimplayer.capability_catalog": 1,
+    "rimplayer.classify": 4,
+    "rimplayer.cli": 1,
+    "rimplayer.cloud": 0,
+    "rimplayer.cloud.failures": 5,
+    "rimplayer.cloud.strict_schema": 4,
+    "rimplayer.cloud_smoke": 1,
+    "rimplayer.combat": 17,
+    "rimplayer.combat_smoke": 1,
+    "rimplayer.config": 66,
+    "rimplayer.dashboard": 1,
+    "rimplayer.dashboard.app": 5,
+    "rimplayer.dashboard.broadcaster": 1,
+    "rimplayer.dashboard.check": 2,
+    "rimplayer.dashboard.config_schema": 3,
+    "rimplayer.dashboard.intelligence_panel": 5,
+    "rimplayer.dashboard.metric_extract": 2,
+    "rimplayer.dashboard.models": 3,
+    "rimplayer.dashboard.perf_fixture": 0,
+    "rimplayer.dashboard.projection": 4,
+    "rimplayer.dashboard.repository": 5,
+    "rimplayer.dashboard.routes": 3,
+    "rimplayer.dashboard.sampler": 2,
+    "rimplayer.dashboard.strategy_config": 3,
+    "rimplayer.dashboard.truth": 2,
+    "rimplayer.day0_start": 2,
+    "rimplayer.demo_start": 14,
+    "rimplayer.diagnostic": 0,
+    "rimplayer.diagnostic.commands": 1,
+    "rimplayer.diagnostic.offline": 1,
+    "rimplayer.diagnostic.preflight": 1,
+    "rimplayer.diagnostic.reconcile": 1,
+    "rimplayer.diagnostic.run": 4,
+    "rimplayer.diagnostic.stages": 4,
+    "rimplayer.dialogs": 9,
+    "rimplayer.executor": 22,
+    "rimplayer.failures": 12,
+    "rimplayer.farm": 5,
+    "rimplayer.grand_strategy": 0,
+    "rimplayer.grand_strategy.baseline": 3,
+    "rimplayer.grand_strategy.cadence": 16,
+    "rimplayer.grand_strategy.cards": 1,
+    "rimplayer.grand_strategy.client": 2,
+    "rimplayer.grand_strategy.compact": 2,
+    "rimplayer.grand_strategy.doctrine_view": 3,
+    "rimplayer.grand_strategy.dossier": 10,
+    "rimplayer.grand_strategy.invalidation": 1,
+    "rimplayer.grand_strategy.manager": 3,
+    "rimplayer.grand_strategy.map_analysis": 2,
+    "rimplayer.grand_strategy.models": 11,
+    "rimplayer.grand_strategy.pause": 5,
+    "rimplayer.grand_strategy.review": 1,
+    "rimplayer.grand_strategy.scorecard": 1,
+    "rimplayer.grand_strategy.store": 3,
+    "rimplayer.grand_strategy.transaction": 1,
+    "rimplayer.grand_strategy.wire": 3,
+    "rimplayer.hybrid_smoke": 1,
+    "rimplayer.intelligence": 0,
+    "rimplayer.intelligence.adapters": 4,
+    "rimplayer.intelligence.analyzers": 0,
+    "rimplayer.intelligence.analyzers.calendar": 3,
+    "rimplayer.intelligence.analyzers.construction": 3,
+    "rimplayer.intelligence.analyzers.defense": 3,
+    "rimplayer.intelligence.analyzers.dlc": 1,
+    "rimplayer.intelligence.analyzers.human_capital": 2,
+    "rimplayer.intelligence.analyzers.resources": 2,
+    "rimplayer.intelligence.analyzers.synthesis": 3,
+    "rimplayer.intelligence.analyzers.topology": 5,
+    "rimplayer.intelligence.analyzers.wildlife": 1,
+    "rimplayer.intelligence.analyzers.world": 2,
+    "rimplayer.intelligence.collectors": 0,
+    "rimplayer.intelligence.collectors.colony_systems": 3,
+    "rimplayer.intelligence.collectors.dlc": 2,
+    "rimplayer.intelligence.collectors.economy": 2,
+    "rimplayer.intelligence.collectors.local_map": 2,
+    "rimplayer.intelligence.collectors.pawns": 2,
+    "rimplayer.intelligence.collectors.resources": 2,
+    "rimplayer.intelligence.collectors.social": 1,
+    "rimplayer.intelligence.collectors.wildlife": 2,
+    "rimplayer.intelligence.collectors.world": 9,
+    "rimplayer.intelligence.collectors.world_observation": 3,
+    "rimplayer.intelligence.context": 2,
+    "rimplayer.intelligence.deltas": 1,
+    "rimplayer.intelligence.diagnostics": 3,
+    "rimplayer.intelligence.fixtures_runtime": 1,
+    "rimplayer.intelligence.kb": 0,
+    "rimplayer.intelligence.kb.animal_entities": 2,
+    "rimplayer.intelligence.models": 0,
+    "rimplayer.intelligence.models.briefs": 4,
+    "rimplayer.intelligence.models.bundle": 8,
+    "rimplayer.intelligence.models.calendar": 3,
+    "rimplayer.intelligence.models.colony_systems": 3,
+    "rimplayer.intelligence.models.common": 42,
+    "rimplayer.intelligence.models.construction": 4,
+    "rimplayer.intelligence.models.defense": 4,
+    "rimplayer.intelligence.models.dlc": 5,
+    "rimplayer.intelligence.models.economy": 5,
+    "rimplayer.intelligence.models.human_capital": 5,
+    "rimplayer.intelligence.models.local_map": 8,
+    "rimplayer.intelligence.models.pawns": 4,
+    "rimplayer.intelligence.models.persistence": 8,
+    "rimplayer.intelligence.models.provenance": 0,
+    "rimplayer.intelligence.models.resources": 5,
+    "rimplayer.intelligence.models.social": 2,
+    "rimplayer.intelligence.models.synthesis": 6,
+    "rimplayer.intelligence.models.wildlife": 5,
+    "rimplayer.intelligence.models.world": 10,
+    "rimplayer.intelligence.models.world_observation": 3,
+    "rimplayer.intelligence.perf": 1,
+    "rimplayer.intelligence.qualify_runtime": 1,
+    "rimplayer.intelligence.rag_queries": 0,
+    "rimplayer.intelligence.refresh": 1,
+    "rimplayer.intelligence.runtime": 3,
+    "rimplayer.intelligence.store": 5,
+    "rimplayer.intents": 33,
+    "rimplayer.knowledge": 2,
+    "rimplayer.knowledge.adapters": 1,
+    "rimplayer.knowledge.adapters._mapping": 4,
+    "rimplayer.knowledge.adapters.commander": 2,
+    "rimplayer.knowledge.adapters.grand": 2,
+    "rimplayer.knowledge.adapters.needle": 2,
+    "rimplayer.knowledge.cli": 1,
+    "rimplayer.knowledge.compiler": 1,
+    "rimplayer.knowledge.context": 1,
+    "rimplayer.knowledge.diagnostics": 4,
+    "rimplayer.knowledge.index": 5,
+    "rimplayer.knowledge.library": 1,
+    "rimplayer.knowledge.loader": 5,
+    "rimplayer.knowledge.models": 27,
+    "rimplayer.knowledge.query": 2,
+    "rimplayer.knowledge.rag": 0,
+    "rimplayer.knowledge.rag.bm25": 1,
+    "rimplayer.knowledge.rag.cli": 1,
+    "rimplayer.knowledge.rag.compiler": 2,
+    "rimplayer.knowledge.rag.context": 3,
+    "rimplayer.knowledge.rag.documents": 1,
+    "rimplayer.knowledge.rag.eligibility": 1,
+    "rimplayer.knowledge.rag.embeddings": 3,
+    "rimplayer.knowledge.rag.eval": 2,
+    "rimplayer.knowledge.rag.fallback": 2,
+    "rimplayer.knowledge.rag.hybrid": 3,
+    "rimplayer.knowledge.rag.lexical": 2,
+    "rimplayer.knowledge.rag.models": 16,
+    "rimplayer.knowledge.rag.modes": 2,
+    "rimplayer.knowledge.rag.phase4_runner": 1,
+    "rimplayer.knowledge.rag.protocols": 5,
+    "rimplayer.knowledge.rag.query_builder": 3,
+    "rimplayer.knowledge.rag.service": 4,
+    "rimplayer.knowledge.rag.vector": 5,
+    "rimplayer.knowledge.retriever": 1,
+    "rimplayer.knowledge.security": 3,
+    "rimplayer.knowledge.service": 2,
+    "rimplayer.latency": 0,
+    "rimplayer.latency.commander_cases": 1,
+    "rimplayer.latency.depth": 1,
+    "rimplayer.latency.depth_cases": 2,
+    "rimplayer.latency.depth_compare": 2,
+    "rimplayer.latency.depth_models": 3,
+    "rimplayer.latency.depth_report": 1,
+    "rimplayer.latency.depth_worker": 0,
+    "rimplayer.latency.openrouter_report": 1,
+    "rimplayer.latency.openrouter_runner": 1,
+    "rimplayer.latency.openrouter_stats": 1,
+    "rimplayer.latency.optimization": 1,
+    "rimplayer.latency.report": 1,
+    "rimplayer.latency.runner": 2,
+    "rimplayer.latency.scenarios": 3,
+    "rimplayer.latency.stats": 4,
+    "rimplayer.launcher": 34,
+    "rimplayer.ledger": 28,
+    "rimplayer.lifecycle": 16,
+    "rimplayer.logging": 32,
+    "rimplayer.loop": 12,
+    "rimplayer.map_analyst": 24,
+    "rimplayer.medical": 2,
+    "rimplayer.models": 69,
+    "rimplayer.observer": 22,
+    "rimplayer.observer_day": 1,
+    "rimplayer.planner": 1,
+    "rimplayer.planner.capability_router": 2,
+    "rimplayer.planner.cloud": 12,
+    "rimplayer.planner.cloud_preflight": 3,
+    "rimplayer.planner.commander_client": 5,
+    "rimplayer.planner.eval": 3,
+    "rimplayer.planner.graph": 4,
+    "rimplayer.planner.memory": 0,
+    "rimplayer.planner.needle": 14,
+    "rimplayer.planner.openrouter_client": 3,
+    "rimplayer.planner.prompts": 2,
+    "rimplayer.planner.providers": 1,
+    "rimplayer.planner.router": 8,
+    "rimplayer.planner.semantic_registry": 7,
+    "rimplayer.planner.state": 21,
+    "rimplayer.planner.tool_retrieval": 3,
+    "rimplayer.planner.tools": 12,
+    "rimplayer.planner.validators": 9,
+    "rimplayer.planner_smoke": 1,
+    "rimplayer.playbooks": 0,
+    "rimplayer.playbooks.crashlanded": 16,
+    "rimplayer.power": 4,
+    "rimplayer.production": 3,
+    "rimplayer.qualification": 0,
+    "rimplayer.qualification.actions": 1,
+    "rimplayer.qualification.cloud": 1,
+    "rimplayer.qualification.combat": 1,
+    "rimplayer.qualification.commands": 1,
+    "rimplayer.qualification.dashboard": 1,
+    "rimplayer.qualification.dialogs": 1,
+    "rimplayer.qualification.dlc": 1,
+    "rimplayer.qualification.environment": 1,
+    "rimplayer.qualification.faults": 1,
+    "rimplayer.qualification.five_day": 1,
+    "rimplayer.qualification.gates": 1,
+    "rimplayer.qualification.hierarchy": 3,
+    "rimplayer.qualification.intelligence": 2,
+    "rimplayer.qualification.levels": 17,
+    "rimplayer.qualification.lifecycle": 14,
+    "rimplayer.qualification.offline": 1,
+    "rimplayer.qualification.pre50": 1,
+    "rimplayer.qualification.report": 1,
+    "rimplayer.qualification.run": 16,
+    "rimplayer.qualification.scenarios": 6,
+    "rimplayer.qualification.scenarios.artifacts": 8,
+    "rimplayer.qualification.scenarios.combat_waves": 2,
+    "rimplayer.qualification.scenarios.combat_waves_contract": 2,
+    "rimplayer.qualification.scenarios.combat_waves_dto": 2,
+    "rimplayer.qualification.scenarios.combat_waves_flow": 1,
+    "rimplayer.qualification.scenarios.combat_waves_helpers": 1,
+    "rimplayer.qualification.scenarios.contract": 4,
+    "rimplayer.qualification.scenarios.driver": 15,
+    "rimplayer.qualification.scenarios.dto": 5,
+    "rimplayer.qualification.scenarios.fire": 2,
+    "rimplayer.qualification.scenarios.fire_contract": 2,
+    "rimplayer.qualification.scenarios.fire_flow": 1,
+    "rimplayer.qualification.scenarios.fire_helpers": 1,
+    "rimplayer.qualification.scenarios.food": 2,
+    "rimplayer.qualification.scenarios.food_contract": 4,
+    "rimplayer.qualification.scenarios.food_flow": 1,
+    "rimplayer.qualification.scenarios.food_helpers": 1,
+    "rimplayer.qualification.scenarios.guards": 8,
+    "rimplayer.qualification.scenarios.injury_contract": 2,
+    "rimplayer.qualification.scenarios.medical": 2,
+    "rimplayer.qualification.scenarios.medical_flow": 1,
+    "rimplayer.qualification.scenarios.medical_helpers": 1,
+    "rimplayer.qualification.scenarios.phases": 8,
+    "rimplayer.qualification.scenarios.power": 2,
+    "rimplayer.qualification.scenarios.power_contract": 3,
+    "rimplayer.qualification.scenarios.power_dto": 4,
+    "rimplayer.qualification.scenarios.power_flow": 1,
+    "rimplayer.qualification.scenarios.power_helpers": 1,
+    "rimplayer.qualification.scenarios.raid": 2,
+    "rimplayer.qualification.scenarios.survival_pack": 2,
+    "rimplayer.qualification.scenarios.temperature": 2,
+    "rimplayer.qualification.scenarios.temperature_contract": 2,
+    "rimplayer.qualification.scenarios.temperature_dto": 4,
+    "rimplayer.qualification.scenarios.temperature_flow": 1,
+    "rimplayer.qualification.scenarios.temperature_helpers": 1,
+    "rimplayer.qualification.scenarios.transport": 7,
+    "rimplayer.qualification.soak": 1,
+    "rimplayer.qualification.soak.artifacts": 1,
+    "rimplayer.qualification.soak.classify": 2,
+    "rimplayer.qualification.soak.constants": 8,
+    "rimplayer.qualification.soak.dashboard_proc": 1,
+    "rimplayer.qualification.soak.elapsed": 4,
+    "rimplayer.qualification.soak.lock": 2,
+    "rimplayer.qualification.soak.metrics": 1,
+    "rimplayer.qualification.soak.runner": 2,
+    "rimplayer.qualification.soak.watchdogs": 2,
+    "rimplayer.queue_health": 4,
+    "rimplayer.random_smoke": 1,
+    "rimplayer.reflexes": 6,
+    "rimplayer.regression_smoke": 1,
+    "rimplayer.regressions": 1,
+    "rimplayer.replay": 1,
+    "rimplayer.reporting": 2,
+    "rimplayer.saves": 18,
+    "rimplayer.state": 73,
+    "rimplayer.strategy": 0,
+    "rimplayer.strategy.commander": 6,
+    "rimplayer.strategy.epoch_manager": 5,
+    "rimplayer.strategy.models": 31,
+    "rimplayer.strategy.needle_context": 7,
+    "rimplayer.strategy.needle_policy": 4,
+    "rimplayer.strategy.needle_runtime": 6,
+    "rimplayer.strategy.needle_schedule": 2,
+    "rimplayer.strategy.profiles": 9,
+    "rimplayer.strategy.regime_change": 1,
+    "rimplayer.strategy.tool_index": 2,
+    "rimplayer.temperature_safety": 3,
+    "rimplayer.tile_select": 8,
+    "rimplayer.transport": 15,
+    "rimplayer.verification": 5,
+    "rimplayer.watchdog": 3,
+    "rimplayer.watchdogs": 2,
+    "rimplayer.watchdogs.action_effect": 2,
+    "rimplayer.watchdogs.pending_horizon": 2,
+    "rimplayer.watchdogs.types": 4,
+    "rimplayer.work_policy": 7,
+    "rimplayer.world_cache": 13,
+    "rimplayer.write_probe": 2
+  }
+}

@@ -1,0 +1,1483 @@
+{
+  "schema_version": 1,
+  "phase": "ACTIVE-CORE-01 Phase 1 \u2014 ACTIVE FEATURE INVENTORY",
+  "timestamp_utc": "2026-09-24T05:36:00Z",
+  "branch": "refactor/active-core-01",
+  "commit": "49e008a",
+  "integration_base_commit": "0416c15ca2e7d737a9a3c155b8f35876db8b0cd7",
+  "constraints": {
+    "no_git_mv": true,
+    "no_archive_moves": true,
+    "no_PROJECT_STATE": true,
+    "no_live_rimworld": true,
+    "combat_frozen": true,
+    "no_soak_gate9b": true
+  },
+  "method": [
+    "cli.py argparse subcommands + qualify/latency/kb/rag nested",
+    "AST import graph src/rimplayer (IMPORT_GRAPH.json)",
+    "importlib/__import__/string module search",
+    "config Settings fields",
+    "dashboard routes from BASELINE.json",
+    "pytest import surface (tests/**)",
+    "BFS reachability from cli/loop/dashboard.app/qualification.commands"
+  ],
+  "counts_by_classification": {
+    "CORE_PRODUCTION": 32,
+    "ACTIVE_VALIDATION": 11,
+    "UNKNOWN_KEEP": 1,
+    "ARCHIVE_CANDIDATE": 11,
+    "ACTIVE_SUPPORT": 4
+  },
+  "feature_count": 59,
+  "features": [
+    {
+      "id": "game_loop",
+      "path": "src/rimplayer/loop.py",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "mixed+p50/01 hooks",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "cli run \u2192 GameLoop",
+        "imports observer/executor/planner.graph/grand/needle/rag/intelligence",
+        "start_sse + broadcaster.bind"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "Single production tick loop; LangGraph compile_graph unused but plan() is live.",
+      "cli_class": null
+    },
+    {
+      "id": "observer_poll",
+      "path": "src/rimplayer/observer.py",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "_runtime() constructs Observer",
+        "poll_fast/poll_construction",
+        "SSE via httpx_sse aconnect_sse started from loop"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "SSE wakeup is production-wired (not SSE-only unused). KEEP.",
+      "cli_class": null
+    },
+    {
+      "id": "state_models",
+      "path": "src/rimplayer/state.py",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "ColonyState used across loop/observer/planner"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": null
+    },
+    {
+      "id": "ledger_sqlite",
+      "path": "src/rimplayer/ledger.py",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "_runtime Ledger(db_path)",
+        "dashboard repository reads same SQLite",
+        "StrategicMemory unused but ledger.store_memory exists"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": null
+    },
+    {
+      "id": "action_executor",
+      "path": "src/rimplayer/executor.py",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "only mutation writer per architecture rules",
+        "ActionExecutor in _runtime"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": null
+    },
+    {
+      "id": "authorization_arbiter",
+      "path": "src/rimplayer/authorization.py + arbiter.py + intents.py + verification.py",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "IntentArbiter+Verifier in _runtime",
+        "seek_temperature_safety authorized"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": null
+    },
+    {
+      "id": "transport_queue",
+      "path": "src/rimplayer/transport.py + queue_health.py",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "Transport wraps RimApiQueueHealth",
+        "doctor/lifecycle wedge detection"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": null
+    },
+    {
+      "id": "lifecycle_saves_launcher",
+      "path": "src/rimplayer/lifecycle.py + saves.py + launcher.py",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "_runtime Lifecycle/SaveManager/Launcher",
+        "qualify lifecycle phase"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": null
+    },
+    {
+      "id": "watchdog",
+      "path": "src/rimplayer/watchdog.py + watchdogs/",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "mixed+p50/03 pending_horizon",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "_runtime Watchdog",
+        "watchdogs/action_effect+pending_horizon used by soak/scenarios/tests"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": null
+    },
+    {
+      "id": "reflexes_survival",
+      "path": "src/rimplayer/reflexes.py + production.py + power.py + temperature_safety.py + medical.py + farm.py + work_policy.py",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "p50/03+pre",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "loop imports medical/production/reflexes",
+        "temperature_safety_intents from reflexes",
+        "P50-03 survival closure tests"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": null
+    },
+    {
+      "id": "combat_director",
+      "path": "src/rimplayer/combat.py",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "loop CombatDirector",
+        "qualify combat FROZEN per plan \u2014 code stays, do not archive"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "Combat FROZEN for live qualify; module still CORE for run path.",
+      "cli_class": null
+    },
+    {
+      "id": "map_analyst",
+      "path": "src/rimplayer/map_analyst.py",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "_runtime MapAnalyst",
+        "farm helpers"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": null
+    },
+    {
+      "id": "world_cache",
+      "path": "src/rimplayer/world_cache.py",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "Observer(WorldCache)"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": null
+    },
+    {
+      "id": "config_settings",
+      "path": "src/rimplayer/config.py",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "89 Settings fields (BASELINE)",
+        "needle_layers=16 default",
+        "rag_vector_enabled=False",
+        "rag_*=SHADOW/OFF"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": null
+    },
+    {
+      "id": "cli_entry",
+      "path": "src/rimplayer/cli.py + __main__.py",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "16 top-level subcommands",
+        "python -m rimplayer"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": "ACTIVE_PRODUCT"
+    },
+    {
+      "id": "models_dto",
+      "path": "src/rimplayer/models.py",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "shared DTOs / AllowedMutation surface"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": null
+    },
+    {
+      "id": "failures_logging",
+      "path": "src/rimplayer/failures.py + logging.py",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "structured failures for ledger/dashboard"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": null
+    },
+    {
+      "id": "alerts_package",
+      "path": "src/rimplayer/alerts/",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "loop AlertTracker",
+        "dashboard alerts routes"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": null
+    },
+    {
+      "id": "blocking_dialog",
+      "path": "src/rimplayer/blocking_dialog/",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "loop BlockingDialogManager",
+        "qualify dialogs"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": null
+    },
+    {
+      "id": "playbooks_crashlanded",
+      "path": "src/rimplayer/playbooks/crashlanded.py",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "cli imports playbooks.crashlanded for colony start"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": null
+    },
+    {
+      "id": "grand_strategy",
+      "path": "src/rimplayer/grand_strategy/",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "loop grand review path",
+        "grand_strategy.client + cadence + manager",
+        "doctrine-only writes"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "Package __init__ orphan in AST is false-negative; leaf modules imported.",
+      "cli_class": null
+    },
+    {
+      "id": "strategy_needle_schedule",
+      "path": "src/rimplayer/strategy/",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "needle_runtime/policy/context/schedule/epoch/profiles/regime_change used by loop+planner.needle",
+        "tool_index catalogue hash"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": null
+    },
+    {
+      "id": "planner_needle_cloud",
+      "path": "src/rimplayer/planner/needle.py + cloud.py + router.py + commander_client.py + openrouter_client.py + validators.py + prompts.py + state.py + capability_router.py + cloud_preflight.py + providers.py",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "loop graph_plan \u2192 run_route \u2192 Needle/Cloud",
+        "importlib.import_module('needle') dynamic",
+        "heuristic fallback in router"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": null
+    },
+    {
+      "id": "planner_graph_plan",
+      "path": "src/rimplayer/planner/graph.py",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "loop imports plan as graph_plan",
+        "compile_graph() LangGraph stub unused by production path"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "KEEP file; archive only compile_graph/langgraph optional dep later \u2014 see langgraph_compile_stub.",
+      "cli_class": null
+    },
+    {
+      "id": "planner_semantic_tools",
+      "path": "src/rimplayer/planner/tools.py + semantic_registry.py + tool_retrieval.py",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "NEEDLE_CATALOGUE_TOOLS live",
+        "tests/unit/test_semantic_tools.py",
+        "FORBIDDEN_MODEL_TOOLS denies god-mode"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "Registry includes unrouted stubs in SEMANTIC_TOOLS full vocab \u2014 stubs UNKNOWN_KEEP/compat.",
+      "cli_class": null
+    },
+    {
+      "id": "cloud_helpers",
+      "path": "src/rimplayer/cloud/",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "grand_strategy.client + commander_client import failures/strict_schema",
+        "qualify offline/faults"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": null
+    },
+    {
+      "id": "intelligence_runtime",
+      "path": "src/rimplayer/intelligence/runtime.py + refresh.py + deltas.py + store.py + adapters.py + context.py + perf.py + collectors/ + models/ + analyzers/ (core)",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "p50/01",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "loop IntelligenceRuntime hooks",
+        "qualify intelligence-runtime",
+        "dashboard intelligence panel"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": null
+    },
+    {
+      "id": "intelligence_qualify",
+      "path": "src/rimplayer/intelligence/qualify_runtime.py + fixtures_runtime.py + diagnostics.py",
+      "classification": "ACTIVE_VALIDATION",
+      "P50_SOURCE": "p50/01",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "qualify intelligence-runtime \u2192 qualification.commands",
+        "mutation_requests==0 asserted"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": null
+    },
+    {
+      "id": "intelligence_analyzers_dlc_wildlife",
+      "path": "src/rimplayer/intelligence/analyzers/dlc.py + wildlife.py",
+      "classification": "ACTIVE_VALIDATION",
+      "P50_SOURCE": "p50/02",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": false,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "exported from analyzers/__init__",
+        "called only from tests (test_strategic_quality, test_intelligence_dlc)",
+        "not invoked by IntelligenceRuntime"
+      ],
+      "confidence": "MEDIUM",
+      "archive_recommendation": "KEEP_FOR_NOW",
+      "archive_confidence": null,
+      "notes": "Test/quality-only analyzers; synthesis uses wildlife models directly.",
+      "cli_class": null
+    },
+    {
+      "id": "intelligence_collectors_social",
+      "path": "src/rimplayer/intelligence/collectors/social.py + models/social.py",
+      "classification": "UNKNOWN_KEEP",
+      "P50_SOURCE": "p50/01-ish",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": false,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "exported from collectors/models __init__",
+        "no production caller found outside package surface"
+      ],
+      "confidence": "LOW",
+      "archive_recommendation": "UNKNOWN_KEEP",
+      "archive_confidence": "UNKNOWN",
+      "notes": "",
+      "cli_class": null
+    },
+    {
+      "id": "intelligence_rag_queries_dup",
+      "path": "src/rimplayer/intelligence/rag_queries.py",
+      "classification": "ARCHIVE_CANDIDATE",
+      "P50_SOURCE": "pre-p50/intel wave",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": false,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "loop uses knowledge.rag.query_builder.RagQueryBuilder directly",
+        "intelligence.rag_queries only imported by unit tests",
+        "AST imported_by=[]"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "ARCHIVE",
+      "archive_confidence": "HIGH",
+      "notes": "Duplicate wrapper over RagQueryBuilder.",
+      "cli_class": null
+    },
+    {
+      "id": "intelligence_kb_animals",
+      "path": "src/rimplayer/intelligence/kb/",
+      "classification": "ACTIVE_SUPPORT",
+      "P50_SOURCE": "p50/01",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "wildlife collector animal_entities enrichment"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": null
+    },
+    {
+      "id": "knowledge_lexical_kb",
+      "path": "src/rimplayer/knowledge/ (service, loader, index, compiler, retriever, adapters, cli)",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "loop knowledge adapters grand/commander/needle",
+        "cli kb *",
+        "kb_mode=SHADOW"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": "ACTIVE_PRODUCT"
+    },
+    {
+      "id": "rag_lexical_shadow",
+      "path": "src/rimplayer/knowledge/rag/lexical.py + bm25.py + service.py + hybrid.py + query_builder.py + context.py + compiler.py + documents.py + eligibility.py + modes.py + models.py + fallback.py + protocols.py + cli.py",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "loop RagQueryBuilder + RagService SHADOW",
+        "config rag_grand/commander=SHADOW rag_needle=OFF rag_vector_enabled=False",
+        "cli rag status/compile/query/smoke"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "Lexical SHADOW is production-wired; vector lane disabled by default.",
+      "cli_class": "ACTIVE_PRODUCT"
+    },
+    {
+      "id": "rag_vector_semantic",
+      "path": "src/rimplayer/knowledge/rag/vector.py + embeddings.py",
+      "classification": "ARCHIVE_CANDIDATE",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "rag_vector_enabled default False",
+        "imported by RagService/hybrid for optional path",
+        "tests/rag/test_vector.py + test_embeddings.py",
+        "phase4_runner can enable"
+      ],
+      "confidence": "MEDIUM",
+      "archive_recommendation": "ARCHIVE_AFTER_STRIP_OPTIONAL_IMPORTS",
+      "archive_confidence": "MEDIUM",
+      "notes": "Code reachable but feature OFF. MEDIUM until service stops importing.",
+      "cli_class": null
+    },
+    {
+      "id": "rag_phase4_eval_runner",
+      "path": "src/rimplayer/knowledge/rag/phase4_runner.py",
+      "classification": "ARCHIVE_CANDIDATE",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": false,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "cli rag eval \u2192 phase4_runner only",
+        "historical SHADOW gate; not on run path"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "ARCHIVE",
+      "archive_confidence": "HIGH",
+      "notes": "eval.py scoring kept separately as ACTIVE_VALIDATION.",
+      "cli_class": null
+    },
+    {
+      "id": "rag_eval_scorer",
+      "path": "src/rimplayer/knowledge/rag/eval.py",
+      "classification": "ACTIVE_VALIDATION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": false,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "tests/rag/test_eval_harness.py",
+        "tests/strategy_eval uses wrong_layer_leakage"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": null
+    },
+    {
+      "id": "dashboard_stack",
+      "path": "src/rimplayer/dashboard/app.py + routes.py + repository.py + projection.py + models.py + sampler.py + broadcaster.py + truth.py + intelligence_panel.py + strategy_config.py + config_schema.py + check.py + metric_extract.py",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "p50/04+pre",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "cli dashboard + dashboard-check",
+        "32 routes incl WS /ws/live",
+        "loop binds broadcaster",
+        "PUT config routes"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": "ACTIVE_PRODUCT"
+    },
+    {
+      "id": "dashboard_perf_fixture",
+      "path": "src/rimplayer/dashboard/perf_fixture.py",
+      "classification": "ACTIVE_VALIDATION",
+      "P50_SOURCE": "p50/04",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": false,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "tests only (test_dashboard_perf_50d, test_p50_04_command_center_truth)",
+        "AST imported_by=[] from production"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": null
+    },
+    {
+      "id": "diagnostic_campaign",
+      "path": "src/rimplayer/diagnostic/",
+      "classification": "ACTIVE_SUPPORT",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "cli diagnose \u2192 diagnostic.commands",
+        "writes artifacts/diagnostic/",
+        "preflight/reconcile/offline stages"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": "ACTIVE_DIAGNOSTIC"
+    },
+    {
+      "id": "qualify_core_phases",
+      "path": "src/rimplayer/qualification/commands.py + offline/environment/cloud/lifecycle/dialogs/actions/combat/hierarchy/dashboard/faults/dlc/report/gates/run/levels.py",
+      "classification": "ACTIVE_VALIDATION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "cli qualify <phase>",
+        "gated campaign"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": "ACTIVE_VALIDATION"
+    },
+    {
+      "id": "qualify_intelligence_pre50",
+      "path": "src/rimplayer/qualification/intelligence.py + pre50.py",
+      "classification": "ACTIVE_VALIDATION",
+      "P50_SOURCE": "p50/01+pre50",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "cli qualify intelligence | intelligence-runtime | pre50",
+        "pre50.py currently dirty/untracked on branch \u2014 still ACTIVE"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": "ACTIVE_VALIDATION"
+    },
+    {
+      "id": "qualify_scenarios_survival",
+      "path": "src/rimplayer/qualification/scenarios/",
+      "classification": "ACTIVE_VALIDATION",
+      "P50_SOURCE": "p50/03+pre",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "cli qualify scenario food|temperature|power|survival-pack|survival-open|temperature-safe|\u2026",
+        "combat-waves FROZEN in survival-open"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "survival-pack vs survival-open are both live CLI; not duplicates to archive yet.",
+      "cli_class": null
+    },
+    {
+      "id": "qualify_five_day",
+      "path": "src/rimplayer/qualification/five_day.py",
+      "classification": "ARCHIVE_CANDIDATE",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "cli qualify five-day still registered",
+        "tests/unit/test_qualification_harness.py gates it",
+        "plan: no soak/Gate9B; five-day is historical long campaign"
+      ],
+      "confidence": "MEDIUM",
+      "archive_recommendation": "ARCHIVE_CANDIDATE",
+      "archive_confidence": "MEDIUM",
+      "notes": "Leave ARCHIVE_CANDIDATE for coordinator; still CLI-wired.",
+      "cli_class": "HISTORICAL"
+    },
+    {
+      "id": "qualify_soak_gate9b",
+      "path": "src/rimplayer/qualification/soak/",
+      "classification": "ARCHIVE_CANDIDATE",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "cli qualify soak --live gated on PRE50_READY",
+        "plan forbids soak/Gate9B this refactor",
+        "tests/unit/test_soak_harness.py",
+        "offline self-check still used by pre50 lock helpers"
+      ],
+      "confidence": "MEDIUM",
+      "archive_recommendation": "ARCHIVE_CANDIDATE_KEEP_LOCK_HELPERS",
+      "archive_confidence": "MEDIUM",
+      "notes": "HIGH only for live soak runner bulk after lock helpers extracted; MEDIUM overall.",
+      "cli_class": "POSTPONED"
+    },
+    {
+      "id": "latency_needle_20v16",
+      "path": "src/rimplayer/latency/depth.py + depth_worker.py + depth_cases.py + depth_compare.py + depth_models.py + depth_report.py",
+      "classification": "ARCHIVE_CANDIDATE",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": false,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "cli latency needle-depth",
+        "production needle_layers=16",
+        "20L only fallback label in strategy.needle_runtime",
+        "depth_worker invoked as python -m string (dynamic)",
+        "tests/unit/test_needle_depth.py"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "ARCHIVE",
+      "archive_confidence": "HIGH",
+      "notes": "Experiment complete; 16L is production. Keep needle_runtime 20L fallback label in strategy/.",
+      "cli_class": "HISTORICAL"
+    },
+    {
+      "id": "latency_needle_opt",
+      "path": "src/rimplayer/latency/optimization.py",
+      "classification": "ARCHIVE_CANDIDATE",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": false,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "cli latency needle-opt",
+        "only imported by cli",
+        "16L+compact context bench"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "ARCHIVE",
+      "archive_confidence": "HIGH",
+      "notes": "",
+      "cli_class": "HISTORICAL"
+    },
+    {
+      "id": "latency_distribution_benches",
+      "path": "src/rimplayer/latency/runner.py + report.py + scenarios.py + stats.py + openrouter_*.py + commander_cases.py",
+      "classification": "ARCHIVE_CANDIDATE",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": false,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "cli latency needle|openrouter",
+        "offline model benches; not on run path",
+        "unit tests for stats/cases"
+      ],
+      "confidence": "MEDIUM",
+      "archive_recommendation": "ARCHIVE_CANDIDATE",
+      "archive_confidence": "MEDIUM",
+      "notes": "Useful diagnostics for model tuning; MEDIUM \u2014 may keep as ACTIVE_DIAGNOSTIC.",
+      "cli_class": "HISTORICAL"
+    },
+    {
+      "id": "benchmark_gate9",
+      "path": "src/rimplayer/benchmark.py + benchmark_runner.py",
+      "classification": "ARCHIVE_CANDIDATE",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "cli benchmark",
+        "tests/unit/test_benchmark_runner.py",
+        "Gate 9 historical series; locks live in artifacts/"
+      ],
+      "confidence": "MEDIUM",
+      "archive_recommendation": "ARCHIVE_CANDIDATE",
+      "archive_confidence": "MEDIUM",
+      "notes": "",
+      "cli_class": "HISTORICAL"
+    },
+    {
+      "id": "smoke_suites",
+      "path": "src/rimplayer/*_smoke.py + day0_start.py + demo_start.py + observer_day.py + write_probe.py + replay.py + regressions.py",
+      "classification": "ACTIVE_VALIDATION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "cli smoke lifecycle|observer|replay|day0|combat|planner|cloud|hybrid|regression|random|hierarchy",
+        "extensive unit tests",
+        "architecture_guards list several"
+      ],
+      "confidence": "MEDIUM",
+      "archive_recommendation": "KEEP_MOST_ARCHIVE_OBSOLETE_VARIANTS_LATER",
+      "archive_confidence": "MEDIUM",
+      "notes": "Not HIGH archive: still CLI+test wired.",
+      "cli_class": "ACTIVE_VALIDATION"
+    },
+    {
+      "id": "planner_eval_cli",
+      "path": "src/rimplayer/planner/eval.py",
+      "classification": "ACTIVE_VALIDATION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "cli planner-eval",
+        "tests/planner/test_eval.py"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": "ACTIVE_VALIDATION"
+    },
+    {
+      "id": "planner_memory_unused",
+      "path": "src/rimplayer/planner/memory.py",
+      "classification": "ARCHIVE_CANDIDATE",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": false,
+      "CURRENT_TEST_RELEVANT": false,
+      "evidence": [
+        "StrategicMemory class never imported outside its file",
+        "AST imported_by=[]"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "ARCHIVE",
+      "archive_confidence": "HIGH",
+      "notes": "",
+      "cli_class": null
+    },
+    {
+      "id": "langgraph_compile_stub",
+      "path": "src/rimplayer/planner/graph.py::compile_graph",
+      "classification": "ARCHIVE_CANDIDATE",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": false,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "compile_graph builds unused 2-node StateGraph",
+        "plan() bypasses it",
+        "tests/planner/test_graph_routing.py calls compile_graph()",
+        "langgraph optional import"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "DELETE_STUB_KEEP_plan()",
+      "archive_confidence": "HIGH",
+      "notes": "Do not archive whole graph.py.",
+      "cli_class": null
+    },
+    {
+      "id": "capabilities_catalog",
+      "path": "src/rimplayer/capabilities.py + capability_catalog.py + classify.py",
+      "classification": "ACTIVE_SUPPORT",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "cli capabilities discover|certify",
+        "classify_run used by reporting/benchmark/regression"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": "ACTIVE_DIAGNOSTIC"
+    },
+    {
+      "id": "reporting_bind_facts",
+      "path": "src/rimplayer/reporting.py + bind_facts.py",
+      "classification": "ACTIVE_SUPPORT",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "cli report",
+        "doctor bind_facts"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": "ACTIVE_DIAGNOSTIC"
+    },
+    {
+      "id": "tile_select_dialogs",
+      "path": "src/rimplayer/tile_select.py + dialogs.py",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "lifecycle/world start tile selection",
+        "dialog helpers"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": null
+    },
+    {
+      "id": "sse_observer",
+      "path": "src/rimplayer/observer.py SSE + dashboard/broadcaster.py WS",
+      "classification": "CORE_PRODUCTION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": true,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "loop.start_sse / stop_sse",
+        "WS /ws/live in dashboard",
+        "NOT unused SSE-only"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP",
+      "archive_confidence": null,
+      "notes": "Plan hypothesized SSE unused if polling-only \u2014 evidence contradicts: SSE started in GameLoop.",
+      "cli_class": null
+    },
+    {
+      "id": "tests_strategy_eval_p50_02",
+      "path": "tests/strategy_eval/ (not src)",
+      "classification": "ACTIVE_VALIDATION",
+      "P50_SOURCE": "p50/02",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": false,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "tier1 fake 25+30 pairs; tier2 credential-gated",
+        "compact regression vs large exploratory"
+      ],
+      "confidence": "MEDIUM",
+      "archive_recommendation": "KEEP_COMPACT_ARCHIVE_LARGE_IF_ANY",
+      "archive_confidence": "MEDIUM",
+      "notes": "Harness is tests/ not src/. Large P50-02 exploratory outside this path \u2192 archive scripts later.",
+      "cli_class": null
+    },
+    {
+      "id": "tests_rag_vector_suite",
+      "path": "tests/rag/test_vector.py + test_embeddings.py + test_hybrid.py",
+      "classification": "ACTIVE_VALIDATION",
+      "P50_SOURCE": "pre-p50/mixed",
+      "MERGED_IN_INTEGRATION": true,
+      "CURRENT_RUNTIME_REACHABLE": false,
+      "CURRENT_TEST_RELEVANT": true,
+      "evidence": [
+        "covers optional vector path even when disabled"
+      ],
+      "confidence": "HIGH",
+      "archive_recommendation": "KEEP_UNTIL_VECTOR_ARCHIVED",
+      "archive_confidence": null,
+      "notes": "",
+      "cli_class": null
+    }
+  ],
+  "cli_commands": [
+    {
+      "command": "doctor",
+      "cli_class": "ACTIVE_DIAGNOSTIC",
+      "modules": [
+        "cli.doctor*",
+        "bind_facts",
+        "transport"
+      ],
+      "archive": "KEEP"
+    },
+    {
+      "command": "probe",
+      "cli_class": "ACTIVE_DIAGNOSTIC",
+      "modules": [
+        "cli.probe*",
+        "transport"
+      ],
+      "archive": "KEEP"
+    },
+    {
+      "command": "observe",
+      "cli_class": "ACTIVE_DIAGNOSTIC",
+      "modules": [
+        "observer"
+      ],
+      "archive": "KEEP"
+    },
+    {
+      "command": "smoke",
+      "cli_class": "ACTIVE_VALIDATION",
+      "modules": [
+        "*_smoke",
+        "day0_start",
+        "demo_start",
+        "observer_day",
+        "write_probe",
+        "replay"
+      ],
+      "archive": "KEEP (MEDIUM later)"
+    },
+    {
+      "command": "planner-eval",
+      "cli_class": "ACTIVE_VALIDATION",
+      "modules": [
+        "planner.eval"
+      ],
+      "archive": "KEEP"
+    },
+    {
+      "command": "run",
+      "cli_class": "ACTIVE_PRODUCT",
+      "modules": [
+        "loop",
+        "full runtime"
+      ],
+      "archive": "KEEP"
+    },
+    {
+      "command": "benchmark",
+      "cli_class": "HISTORICAL",
+      "modules": [
+        "benchmark_runner"
+      ],
+      "archive": "ARCHIVE_CANDIDATE MEDIUM"
+    },
+    {
+      "command": "report",
+      "cli_class": "ACTIVE_DIAGNOSTIC",
+      "modules": [
+        "reporting",
+        "classify"
+      ],
+      "archive": "KEEP"
+    },
+    {
+      "command": "dashboard",
+      "cli_class": "ACTIVE_PRODUCT",
+      "modules": [
+        "dashboard.app"
+      ],
+      "archive": "KEEP"
+    },
+    {
+      "command": "dashboard-check",
+      "cli_class": "ACTIVE_DIAGNOSTIC",
+      "modules": [
+        "dashboard.check"
+      ],
+      "archive": "KEEP"
+    },
+    {
+      "command": "qualify",
+      "cli_class": "ACTIVE_VALIDATION",
+      "modules": [
+        "qualification.*"
+      ],
+      "archive": "KEEP; sub: five-day/soak HISTORICAL/POSTPONED"
+    },
+    {
+      "command": "qualify intelligence|intelligence-runtime|pre50",
+      "cli_class": "ACTIVE_VALIDATION",
+      "modules": [
+        "qualification.intelligence",
+        "intelligence.qualify_runtime",
+        "qualification.pre50"
+      ],
+      "archive": "KEEP"
+    },
+    {
+      "command": "diagnose",
+      "cli_class": "ACTIVE_DIAGNOSTIC",
+      "modules": [
+        "diagnostic.*"
+      ],
+      "archive": "KEEP"
+    },
+    {
+      "command": "latency needle|openrouter",
+      "cli_class": "HISTORICAL",
+      "modules": [
+        "latency.runner",
+        "latency.openrouter_runner"
+      ],
+      "archive": "ARCHIVE_CANDIDATE MEDIUM"
+    },
+    {
+      "command": "latency needle-depth",
+      "cli_class": "HISTORICAL",
+      "modules": [
+        "latency.depth*"
+      ],
+      "archive": "ARCHIVE HIGH"
+    },
+    {
+      "command": "latency needle-opt",
+      "cli_class": "HISTORICAL",
+      "modules": [
+        "latency.optimization"
+      ],
+      "archive": "ARCHIVE HIGH"
+    },
+    {
+      "command": "capabilities",
+      "cli_class": "ACTIVE_DIAGNOSTIC",
+      "modules": [
+        "capabilities",
+        "capability_catalog"
+      ],
+      "archive": "KEEP"
+    },
+    {
+      "command": "kb",
+      "cli_class": "ACTIVE_PRODUCT",
+      "modules": [
+        "knowledge.cli"
+      ],
+      "archive": "KEEP"
+    },
+    {
+      "command": "rag",
+      "cli_class": "ACTIVE_PRODUCT",
+      "modules": [
+        "knowledge.rag.cli"
+      ],
+      "archive": "KEEP; phase4 eval HISTORICAL"
+    }
+  ],
+  "settings_archive_notes": {
+    "needle_layers": "16 production; 20L experiment archived separately",
+    "rag_vector_enabled": "False \u2014 vector ARCHIVE_CANDIDATE MEDIUM",
+    "rag_mode/rag_grand/rag_commander": "SHADOW \u2014 KEEP lexical",
+    "rag_needle": "OFF \u2014 KEEP",
+    "kb_mode": "SHADOW \u2014 KEEP"
+  },
+  "dynamic_imports": [
+    {
+      "location": "planner/needle.py",
+      "pattern": "importlib.import_module('needle')",
+      "purpose": "cactus-needle runtime"
+    },
+    {
+      "location": "latency/runner.py + optimization.py",
+      "pattern": "importlib.import_module('needle')",
+      "purpose": "latency benches"
+    },
+    {
+      "location": "latency/depth.py",
+      "pattern": "subprocess python -m rimplayer.latency.depth_worker",
+      "purpose": "20v16 worker"
+    },
+    {
+      "location": "knowledge/rag/embeddings.py",
+      "pattern": "importlib onnxruntime/tokenizers/numpy",
+      "purpose": "optional vector"
+    },
+    {
+      "location": "qualification/offline.py",
+      "pattern": "__import__(internal schema)",
+      "purpose": "offline qualify"
+    }
+  ],
+  "archive_review": {
+    "HIGH": [
+      {
+        "id": "intelligence_rag_queries_dup",
+        "path": "src/rimplayer/intelligence/rag_queries.py",
+        "recommendation": "ARCHIVE",
+        "evidence": [
+          "loop uses knowledge.rag.query_builder.RagQueryBuilder directly",
+          "intelligence.rag_queries only imported by unit tests",
+          "AST imported_by=[]"
+        ]
+      },
+      {
+        "id": "rag_phase4_eval_runner",
+        "path": "src/rimplayer/knowledge/rag/phase4_runner.py",
+        "recommendation": "ARCHIVE",
+        "evidence": [
+          "cli rag eval \u2192 phase4_runner only",
+          "historical SHADOW gate; not on run path"
+        ]
+      },
+      {
+        "id": "latency_needle_20v16",
+        "path": "src/rimplayer/latency/depth.py + depth_worker.py + depth_cases.py + depth_compare.py + depth_models.py + depth_report.py",
+        "recommendation": "ARCHIVE",
+        "evidence": [
+          "cli latency needle-depth",
+          "production needle_layers=16",
+          "20L only fallback label in strategy.needle_runtime"
+        ]
+      },
+      {
+        "id": "latency_needle_opt",
+        "path": "src/rimplayer/latency/optimization.py",
+        "recommendation": "ARCHIVE",
+        "evidence": [
+          "cli latency needle-opt",
+          "only imported by cli",
+          "16L+compact context bench"
+        ]
+      },
+      {
+        "id": "planner_memory_unused",
+        "path": "src/rimplayer/planner/memory.py",
+        "recommendation": "ARCHIVE",
+        "evidence": [
+          "StrategicMemory class never imported outside its file",
+          "AST imported_by=[]"
+        ]
+      },
+      {
+        "id": "langgraph_compile_stub",
+        "path": "src/rimplayer/planner/graph.py::compile_graph",
+        "recommendation": "DELETE_STUB_KEEP_plan()",
+        "evidence": [
+          "compile_graph builds unused 2-node StateGraph",
+          "plan() bypasses it",
+          "tests/planner/test_graph_routing.py calls compile_graph()"
+        ]
+      }
+    ],
+    "MEDIUM": [
+      {
+        "id": "rag_vector_semantic",
+        "path": "src/rimplayer/knowledge/rag/vector.py + embeddings.py",
+        "recommendation": "ARCHIVE_AFTER_STRIP_OPTIONAL_IMPORTS",
+        "evidence": [
+          "rag_vector_enabled default False",
+          "imported by RagService/hybrid for optional path",
+          "tests/rag/test_vector.py + test_embeddings.py"
+        ]
+      },
+      {
+        "id": "qualify_five_day",
+        "path": "src/rimplayer/qualification/five_day.py",
+        "recommendation": "ARCHIVE_CANDIDATE",
+        "evidence": [
+          "cli qualify five-day still registered",
+          "tests/unit/test_qualification_harness.py gates it",
+          "plan: no soak/Gate9B; five-day is historical long campaign"
+        ]
+      },
+      {
+        "id": "qualify_soak_gate9b",
+        "path": "src/rimplayer/qualification/soak/",
+        "recommendation": "ARCHIVE_CANDIDATE_KEEP_LOCK_HELPERS",
+        "evidence": [
+          "cli qualify soak --live gated on PRE50_READY",
+          "plan forbids soak/Gate9B this refactor",
+          "tests/unit/test_soak_harness.py"
+        ]
+      },
+      {
+        "id": "latency_distribution_benches",
+        "path": "src/rimplayer/latency/runner.py + report.py + scenarios.py + stats.py + openrouter_*.py + commander_cases.py",
+        "recommendation": "ARCHIVE_CANDIDATE",
+        "evidence": [
+          "cli latency needle|openrouter",
+          "offline model benches; not on run path",
+          "unit tests for stats/cases"
+        ]
+      },
+      {
+        "id": "benchmark_gate9",
+        "path": "src/rimplayer/benchmark.py + benchmark_runner.py",
+        "recommendation": "ARCHIVE_CANDIDATE",
+        "evidence": [
+          "cli benchmark",
+          "tests/unit/test_benchmark_runner.py",
+          "Gate 9 historical series; locks live in artifacts/"
+        ]
+      },
+      {
+        "id": "smoke_suites",
+        "path": "src/rimplayer/*_smoke.py + day0_start.py + demo_start.py + observer_day.py + write_probe.py + replay.py + regressions.py",
+        "recommendation": "KEEP_MOST_ARCHIVE_OBSOLETE_VARIANTS_LATER",
+        "evidence": [
+          "cli smoke lifecycle|observer|replay|day0|combat|planner|cloud|hybrid|regression|random|hierarchy",
+          "extensive unit tests",
+          "architecture_guards list several"
+        ]
+      },
+      {
+        "id": "tests_strategy_eval_p50_02",
+        "path": "tests/strategy_eval/ (not src)",
+        "recommendation": "KEEP_COMPACT_ARCHIVE_LARGE_IF_ANY",
+        "evidence": [
+          "tier1 fake 25+30 pairs; tier2 credential-gated",
+          "compact regression vs large exploratory"
+        ]
+      }
+    ],
+    "UNKNOWN_KEEP": [
+      {
+        "id": "intelligence_collectors_social",
+        "path": "src/rimplayer/intelligence/collectors/social.py + models/social.py",
+        "notes": ""
+      }
+    ]
+  },
+  "contradicted_hypotheses": [
+    {
+      "hypothesis": "SSE-only observer unused if polling-only",
+      "verdict": "FALSE \u2014 GameLoop.start_sse() + httpx_sse; KEEP observer SSE"
+    },
+    {
+      "hypothesis": "LangGraph leftovers unused",
+      "verdict": "PARTIAL \u2014 compile_graph unused HIGH archive; plan() + GraphState CORE"
+    },
+    {
+      "hypothesis": "survival-pack superseded by survival-open",
+      "verdict": "FALSE for now \u2014 both CLI-wired; open is combat-frozen subset"
+    }
+  ],
+  "import_graph": {
+    "path": "artifacts/refactor/IMPORT_GRAPH.json",
+    "module_count": 321,
+    "note": "Package __init__ zeros are often false orphans; prefer leaf imported_by."
+  }
+}
