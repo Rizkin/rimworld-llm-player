@@ -30,10 +30,29 @@ Restore: `git mv` path back under `src/` / `tests/` and rewire CLI/imports from 
 
 - `src/rimplayer/latency/depth_models.py` — production Needle archive inspect/hash
 - MEDIUM inventory rows — vector RAG, five_day, soak, latency distribution benches, benchmark, smokes, strategy_eval
-- Trackers/docs — Phase 3
-- `artifacts/`, `research/rimworld_kb/`
+- `artifacts/` trees other than moved audit note, `research/rimworld_kb/`
+- Static refs left at root: `DASHBOARD_SPEC.md`, `UI_REDESIGN_NOTES.md`
+
+## Phase 3 — tracker consolidation
+
+Living status trackers `git mv`'d to `archive/pre_pod/2026-09-24/docs/tracking/` with banner `ARCHIVED TRACKER — current state is PROJECT_STATE.md`. Canonical status: root `PROJECT_STATE.md`.
+
+| original_path | archived_path | reason |
+|---|---|---|
+| `PLAN.md` | `…/docs/tracking/PLAN.md` | living tracker → PROJECT_STATE |
+| `CHECKLIST.md` | `…/docs/tracking/CHECKLIST.md` | living tracker → PROJECT_STATE |
+| `IMPLEMENTATION_STATUS.md` | `…/docs/tracking/IMPLEMENTATION_STATUS.md` | living tracker → PROJECT_STATE |
+| `ERROR_LOG.md` | `…/docs/tracking/ERROR_LOG.md` | living tracker → PROJECT_STATE |
+| `QUALIFICATION_MATRIX.md` | `…/docs/tracking/QUALIFICATION_MATRIX.md` | living tracker → PROJECT_STATE |
+| `CAPABILITY_MATRIX.md` | `…/docs/tracking/CAPABILITY_MATRIX.md` | status matrix; discover writes `artifacts/capabilities/` |
+| `NEEDLE_TOOL_MATRIX.md` | `…/docs/tracking/NEEDLE_TOOL_MATRIX.md` | status matrix |
+| `RimWorld_AFk_LLM_Player_PLAN.md` | `…/docs/tracking/RimWorld_AFk_LLM_Player_PLAN.md` | superseded plan copy |
+| `artifacts/audit/LAY_OF_THE_LAND.md` | `…/docs/tracking/LAY_OF_THE_LAND.md` | evolving audit status note |
+
+Guard: `scripts/check_project_state.py`, `tests/architecture/test_one_tracker_rule.py`.
 
 ## Tooling exclusions
 
 - `pyproject.toml`: ruff `extend-exclude = archive`; pytest `norecursedirs` includes `archive`; mypy `exclude` archive; setuptools find stays `where=["src"]`
-- Architecture: `tests/architecture/test_no_pre_pod_imports.py`
+- Architecture: `tests/architecture/test_no_pre_pod_imports.py`, `tests/architecture/test_one_tracker_rule.py`
+- Drift check: `scripts/check_project_state.py`

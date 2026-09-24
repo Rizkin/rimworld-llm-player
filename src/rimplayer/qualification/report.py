@@ -230,7 +230,15 @@ def _needle_catalogue_closed(repo_root: Path) -> EvidencePointer:
                 advertised_unrouted.append(name)
     catalogue_names = {tool.name for tool in NEEDLE_CATALOGUE_TOOLS}
     advertised_unrouted.extend(sorted(unrouted & catalogue_names))
-    matrix = repo_root / "NEEDLE_TOOL_MATRIX.md"
+    matrix = (
+        repo_root
+        / "archive"
+        / "pre_pod"
+        / "2026-09-24"
+        / "docs"
+        / "tracking"
+        / "NEEDLE_TOOL_MATRIX.md"
+    )
     ok = not advertised_unrouted and presented_eligible_count() > 0 and bool(unrouted)
     return EvidencePointer(
         ok=ok,

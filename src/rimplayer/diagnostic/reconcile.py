@@ -159,7 +159,7 @@ def write_status_reconciliation(run: DiagnosticRun, *, repo_root: Path) -> Path:
         },
         {
             "subsystem": "needle_tools",
-            "latest_artifact": "NEEDLE_TOOL_MATRIX.md / semantic registry",
+            "latest_artifact": "archived NEEDLE_TOOL_MATRIX + semantic registry",
             "latest_pass": "inventory_only",
             "latest_fail": "C-10 meal bills path unverified",
             "pass_superseded_fail": "no",
