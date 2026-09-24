@@ -1,7 +1,7 @@
 # RIMPLAYER PROJECT STATE
 
 Last updated: 2026-09-24
-Repository commit: e48c5b3 (Phase 3 tip before this commit; refresh after merge)
+Repository commit: see git tip on refactor/active-core-01 (Phase 3 one-tracker)
 State schema version: 1.0
 
 ## Development Branch History
