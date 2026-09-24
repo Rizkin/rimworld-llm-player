@@ -65,7 +65,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="rimplayer")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    sub.add_parser("doctor", help="read-only connectivity and environment check")
+    doctor = sub.add_parser("doctor", help="read-only connectivity and environment check")
+    doctor.add_argument(
+        "--bundle",
+        action="store_true",
+        help="also write ACTIVE_DIAGNOSTIC DEBUG_BUNDLE.json under artifacts/diagnostic/<timestamp>/",
+    )
 
     probe = sub.add_parser("probe", help="RIMAPI discovery")
     probe.add_argument("--live-write", action="store_true")
@@ -253,7 +258,10 @@ def build_parser() -> argparse.ArgumentParser:
     diagnose.add_argument(
         "stage",
         choices=["full", *DIAGNOSE_STAGES],
-        help="full = preflight + reconcile + offline repo, then NOT_RUN stubs; or a single stage",
+        help=(
+            "full = preflight + reconcile + offline repo, then NOT_RUN stubs; "
+            "bundle = ACTIVE_DIAGNOSTIC bounded DEBUG_BUNDLE.json; or a single stage"
+        ),
     )
     diagnose.add_argument(
         "--resume",
@@ -462,7 +470,7 @@ async def probe_doctor_rimapi_urls(
     }
 
 
-async def cmd_doctor(settings: Settings) -> int:
+async def cmd_doctor(settings: Settings, *, write_bundle: bool = False) -> int:
     configured_url = settings.rimapi_url.rstrip("/")
     payload: dict[str, Any] = {
         "rimworld_status": "not running",
@@ -486,6 +494,8 @@ async def cmd_doctor(settings: Settings) -> int:
         payload["error"] = str(exc)
         print(format_doctor_report(payload))
         print(json.dumps(payload, indent=2, default=str))
+        if write_bundle:
+            _doctor_write_bundle(settings)
         return 2
     if rimworld_process_running():
         payload["rimworld_status"] = "running"
@@ -539,11 +549,40 @@ async def cmd_doctor(settings: Settings) -> int:
         payload["mods_raw"] = mods_data
     print(format_doctor_report(payload))
     print(json.dumps({k: v for k, v in payload.items() if k != "mods_raw"}, indent=2, default=str))
+    if write_bundle:
+        _doctor_write_bundle(settings)
     if payload["rimapi_status"] != "reachable":
         return 2
     if payload["harmony"] != "active" or payload["rimapi_mod"] != "active":
         return 2
     return 0
+
+
+def _doctor_write_bundle(settings: Settings) -> None:
+    """Write bounded DEBUG_BUNDLE via the shared diagnose harness (ACTIVE_DIAGNOSTIC)."""
+    from rimplayer.diagnostic.bundle import format_bundle_summary, write_debug_bundle
+    from rimplayer.diagnostic.run import create_run, diagnostic_root, write_latest_pointer
+
+    artifacts_dir = settings.artifacts_dir
+    if not artifacts_dir.is_absolute():
+        artifacts_dir = (Path.cwd() / artifacts_dir).resolve()
+    else:
+        artifacts_dir = artifacts_dir.resolve()
+    run = create_run(artifacts_dir)
+    payload = write_debug_bundle(run, settings, probe_rimapi=True)
+    write_latest_pointer(artifacts_dir, run)
+    print(format_bundle_summary(payload))
+    print(
+        json.dumps(
+            {
+                "stage": "bundle",
+                "status": "PASS",
+                "path": str((run.root / "DEBUG_BUNDLE.json").resolve()),
+                "diagnostic_root": str(diagnostic_root(artifacts_dir)),
+            },
+            indent=2,
+        )
+    )
 
 
 async def cmd_probe(settings: Settings, live_write: bool, resume: bool = False) -> int:
@@ -1959,11 +1998,8 @@ def cmd_capabilities(settings: Settings, capabilities_command: str, ns: argparse
     if not dump.is_file():
         log.error("endpoint dump missing: %s", dump)
         return 2
-    catalogue = write_catalogue(
-        settings.artifacts_dir,
-        dump,
-        matrix_path=Path("CAPABILITY_MATRIX.md"),
-    )
+    # Matrix lands under artifacts/capabilities/ (not a root living tracker).
+    catalogue = write_catalogue(settings.artifacts_dir, dump)
     counts = catalogue["class_counts"]
     log.info(
         "capabilities %s dump_rows=%s classes=%s player_actions=%s",
@@ -1995,7 +2031,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     configured_ai_mode = settings.ai_mode
     settings = _apply_run_flags(ns, settings)
     if ns.command == "doctor":
-        return asyncio.run(cmd_doctor(settings))
+        return asyncio.run(cmd_doctor(settings, write_bundle=bool(getattr(ns, "bundle", False))))
     if ns.command == "probe":
         return asyncio.run(cmd_probe(settings, ns.live_write, ns.resume))
     if ns.command == "observe":

@@ -34,6 +34,7 @@ STAGE_SPECS: tuple[tuple[str, str | None], ...] = (
     ("integrated", "22_integrated"),
     ("benchmark-audit", "23_benchmark"),
     ("docs", "24_docs"),
+    ("bundle", "25_bundle"),
     ("readiness", None),
 )
 
@@ -66,10 +67,12 @@ PHASE_DIRS: tuple[str, ...] = (
     "22_integrated",
     "23_benchmark",
     "24_docs",
+    "25_bundle",
 )
 
 # Stages this package implements today. Others remain NOT_RUN stubs for sibling agents.
-IMPLEMENTED_STAGES: frozenset[str] = frozenset({"repo"})
+# `bundle` is ACTIVE_DIAGNOSTIC: offline-safe SQLite + connectivity snapshot.
+IMPLEMENTED_STAGES: frozenset[str] = frozenset({"repo", "bundle"})
 
 # Live stages blocked when offline/repo fails.
 LIVE_STAGES: frozenset[str] = frozenset(

@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from rimplayer.config import Settings
+from rimplayer.diagnostic.bundle import format_bundle_summary, write_debug_bundle
 from rimplayer.diagnostic.offline import run_repo_offline
 from rimplayer.diagnostic.preflight import run_preflight
 from rimplayer.diagnostic.reconcile import write_status_reconciliation
@@ -122,6 +123,30 @@ def _run_full(run: DiagnosticRun, settings: Settings) -> int:
     return 0
 
 
+def _run_bundle(run: DiagnosticRun, settings: Settings, *, probe_rimapi: bool = True) -> int:
+    """ACTIVE_DIAGNOSTIC bounded debug bundle — offline-safe, never mutates RIMAPI."""
+    payload = write_debug_bundle(run, settings, probe_rimapi=probe_rimapi)
+    write_latest_pointer(_artifacts_dir(settings), run)
+    print(format_bundle_summary(payload))
+    print(
+        json.dumps(
+            {
+                "stage": "bundle",
+                "status": "PASS",
+                "schema": payload.get("schema"),
+                "path": str((run.root / "DEBUG_BUNDLE.json").resolve()),
+                "run_id": payload.get("run_id"),
+                "timeline_id": payload.get("timeline_id"),
+                "game_tick": payload.get("game_tick"),
+                "rimapi_status": (payload.get("rimapi") or {}).get("status"),
+                "dashboard_health": (payload.get("dashboard") or {}).get("health"),
+            },
+            indent=2,
+        )
+    )
+    return 0
+
+
 def cmd_diagnose(
     settings: Settings,
     stage: str,
@@ -133,6 +158,12 @@ def cmd_diagnose(
 
     if stage == "full":
         run = resolve_run(artifacts_dir, resume=resume)
+    elif stage == "bundle":
+        # Fresh snapshot by default; --resume attaches to LATEST incomplete run.
+        run = resolve_run(artifacts_dir, resume=resume)
+        write_latest_pointer(artifacts_dir, run)
+        print(json.dumps({"diagnostic_run": run.run_id, "path": str(run.root.resolve())}, indent=2))
+        return _run_bundle(run, settings)
     else:
         # Stage subcommands attach to LATEST / incomplete run (create if none).
         run = resolve_run(artifacts_dir, resume=True)
