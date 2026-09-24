@@ -1,10 +1,10 @@
 {
   "sample_rows": 6000,
   "projected_50d_rows": 6000,
-  "seed_wall_ms": 123.43,
-  "http_live_p95_ms": 74.17,
-  "http_metrics_p95_ms": 63.76,
-  "ws_first_message_p95_ms": 69.65,
-  "reader_during_writer_ms": 1.37,
+  "seed_wall_ms": 168.9,
+  "http_live_p95_ms": 115.71,
+  "http_metrics_p95_ms": 128.31,
+  "ws_first_message_p95_ms": 111.43,
+  "reader_during_writer_ms": 1.59,
   "estimate_metric_table_mb": 1.602
 }

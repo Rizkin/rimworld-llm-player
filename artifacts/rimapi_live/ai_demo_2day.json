@@ -1,51 +1,62 @@
 {
-  "run_id": "116eb9b7-42de-4bf7-89db-b5365625f9d1",
-  "elapsed_s": 1092.9487662315369,
-  "start_day": 1,
-  "max_days": 3,
-  "day": 4,
-  "population": 3,
-  "food_days": 1.0833333333333333,
+  "run_id": "e4ec9b42-fe9b-4f27-9211-3176e921a3f8",
+  "timeline_id": "bc973aae-993a-40a1-8267-6357866db33b",
+  "elapsed_s": 68.2116539478302,
+  "start_day": 5,
+  "max_days": 1,
+  "day": 6,
+  "population": 2,
+  "food_days": 5.906249999999999,
   "alerts": {
     "1 colonists idle": {
       "kind": "IDLE",
-      "opened": 5,
-      "active_ticks": 15763
+      "opened": 1,
+      "active_ticks": 0
     },
     "2 colonists idle": {
       "kind": "IDLE",
-      "opened": 7,
-      "active_ticks": 18041
+      "opened": 1,
+      "active_ticks": 21951
     },
-    "3 colonists idle": {
-      "kind": "IDLE",
-      "opened": 7,
-      "active_ticks": 84999
+    "Brawler has ranged weapon": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 2,
+      "active_ticks": 21951
     },
     "Hunter lacks suitable weapon": {
       "kind": "UNKNOWN_RIMWORLD_ALERT",
-      "opened": 2,
-      "active_ticks": 177842
+      "opened": 1,
+      "active_ticks": 6301
     },
     "Low food": {
       "kind": "FOOD_LOW",
-      "opened": 2,
-      "active_ticks": 99067
+      "opened": 1,
+      "active_ticks": 28252
     },
     "Low medicine": {
       "kind": "UNKNOWN_RIMWORLD_ALERT",
-      "opened": 2,
-      "active_ticks": 99067
+      "opened": 1,
+      "active_ticks": 28252
+    },
+    "Minor break risk x2": {
+      "kind": "MENTAL_BREAK_RISK",
+      "opened": 1,
+      "active_ticks": 6301
     },
     "Need defenses": {
       "kind": "UNKNOWN_RIMWORLD_ALERT",
-      "opened": 2,
-      "active_ticks": 127685
+      "opened": 1,
+      "active_ticks": 28252
     },
     "Need meal source": {
       "kind": "NO_FOOD_SOURCE",
-      "opened": 2,
-      "active_ticks": 127685
+      "opened": 1,
+      "active_ticks": 28252
+    },
+    "Need recreation variety": {
+      "kind": "UNKNOWN_RIMWORLD_ALERT",
+      "opened": 1,
+      "active_ticks": 28252
     }
   },
   "blocking_dialogs": {
@@ -56,37 +67,28 @@
     "resolutions": [],
     "names": []
   },
-  "strategic_epochs": {
-    "epochs_started": 3,
-    "epochs_completed": 2,
-    "commander_calls": 3,
-    "commander_failures": 3,
-    "pause_failures": 0,
-    "resume_failures": 0,
-    "duplicate_reviews": 0,
-    "real_needle_calls": 6,
-    "heuristic_fallback_calls": 0,
-    "needle_empty_calls": 0,
-    "needle_escalations": 0,
-    "policy_rejections": 0,
-    "reflex_overrides": 0,
-    "needle_runtime": "REAL_LOCAL_AI_16L",
-    "commander_status": "DEGRADED"
+  "strategic_epochs": null,
+  "grand_strategy": null,
+  "needle_schedule": {
+    "scheduled_calls": 2,
+    "event_calls": 0,
+    "coalesced_events": 0,
+    "skipped_duplicates": 0,
+    "skipped_cooldown": 0,
+    "missed_boundary_count": 2
   },
-  "start_tick": 70510,
-  "end_tick": 240260,
-  "epoch_length_days": 1,
-  "population_start": 3,
-  "food_start": 0.0,
-  "population_end": 3,
-  "food_end": 1.0833333333333333,
-  "final_status": "RECORDED",
+  "pause_resume": {
+    "grand_pause": 0,
+    "grand_resume": 0,
+    "strategist_pause_failures": 0,
+    "strategist_resume_failures": 0
+  },
   "prepared": {
     "ok": true,
     "suite": "run_prepare",
     "mode": "attached",
     "tile_id": null,
-    "population": 3,
-    "game_tick": 63619
+    "population": 2,
+    "game_tick": 329509
   }
 }

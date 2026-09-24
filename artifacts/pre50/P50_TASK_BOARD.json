@@ -1,10 +1,16 @@
 {
   "campaign": "P50-CLOSURE",
-  "updated_at": "2026-09-23T18:45:00Z",
-  "phase": "P50-INTEGRATION-OFFLINE-PASS",
-  "PRE50_READY": false,
+  "updated_at": "2026-09-23T20:00:00Z",
+  "phase": "P50-05-AWAITING_OPERATOR_GO",
+  "tip": "STOP — awaiting explicit operator GO before soak50_lock + launch. PRE50_READY=true; SOAK50_PROPOSAL issued; no lock; no 50-day run; Gate 9B untouched.",
+  "PRE50_READY": true,
+  "AWAITING_OPERATOR_GO": true,
   "soak_50d": "NOT_STARTED",
-  "awaiting_operator_go": false,
+  "soak50_lock": false,
+  "runs_started": false,
+  "awaiting_operator_go": true,
+  "proposal": "artifacts/soak50/SOAK50_PROPOSAL.json",
+  "readiness_summary": "artifacts/soak50/READY_FOR_SOAK50.md",
   "baseline_commit": "c32b925c83b682332cf8cbcabbd5be76f0e0aad1",
   "isolation_policy": {
     "live_rimapi": "FORBIDDEN_IN_WORKTREES",
@@ -19,47 +25,83 @@
       "path": "D:\\Rim_worldplayer",
       "runtime": "runtime/p50_00",
       "env_offline": ".env.p50",
-      "status": "OFFLINE_PASS"
+      "status": "P50_05_AWAITING_OPERATOR_GO"
     },
     "P50-01": {
       "branch": "p50/01-intelligence-runtime",
       "path": "D:\\Rim_worldplayer-p50-01",
       "runtime": "runtime/p50_01",
       "dashboard_port": 8781,
-      "status": "MERGED_OFFLINE_PASS"
+      "status": "LIVE_PASS"
     },
     "P50-02": {
       "branch": "p50/02-strategic-quality",
       "path": "D:\\Rim_worldplayer-p50-02",
       "runtime": "runtime/p50_02",
-      "status": "MERGED_OFFLINE_PASS"
+      "status": "OFFLINE_PASS_TIER2_NOT_RUN"
     },
     "P50-03": {
       "branch": "p50/03-survival-closure",
       "path": "D:\\Rim_worldplayer-p50-03",
       "runtime": "runtime/p50_03",
-      "status": "MERGED_OFFLINE_PASS"
+      "status": "LIVE_PASS"
     },
     "P50-04": {
       "branch": "p50/04-command-center-truth",
       "path": "D:\\Rim_worldplayer-p50-04",
       "runtime": "runtime/p50_04",
       "dashboard_port": 8784,
-      "status": "MERGED_OFFLINE_PASS"
+      "status": "LIVE_PASS"
     }
   },
   "tracks": {
-    "P50-CONTRACT-00": {"state": "DONE", "deliverable": "contracts + worktrees + baseline commit"},
-    "P50-01": {"state": "OFFLINE_PASS", "owns": "intelligence runtime", "live": "PENDING"},
-    "P50-02": {"state": "OFFLINE_PASS", "owns": "strategic quality", "live": "N/A_TIER2_RECORDED"},
-    "P50-03": {"state": "OFFLINE_PASS", "owns": "survival closure", "live": "PENDING"},
-    "P50-04": {"state": "OFFLINE_PASS", "owns": "command center truth", "live": "PENDING"},
-    "integration": {
-      "state": "OFFLINE_PASS",
-      "owns": "serial merge + SCR apply",
-      "next": "Phase 3 serial live"
+    "P50-CONTRACT-00": {
+      "state": "DONE",
+      "deliverable": "contracts + worktrees + baseline commit"
     },
-    "P50-05": {"state": "PENDING", "owns": "pre-soak qualification"}
+    "P50-01": {
+      "state": "LIVE_PASS",
+      "owns": "intelligence runtime",
+      "live": "LIVE_PASS",
+      "mutations": 0,
+      "artifact": "artifacts/pre50/intelligence_runtime/P50_01_REPORT.md"
+    },
+    "P50-02": {
+      "state": "OFFLINE_PASS_TIER2_NOT_RUN",
+      "owns": "strategic quality",
+      "tier1": "PASS",
+      "tier2": "NOT_RUN",
+      "artifact": "artifacts/pre50/strategic_quality/P50_02_REPORT.md"
+    },
+    "P50-03": {
+      "state": "LIVE_PASS",
+      "owns": "survival closure",
+      "live": "LIVE_PASS",
+      "artifact": "artifacts/pre50/survival/P50_03_REPORT.md",
+      "selective_3_of_3": "artifacts/scenarios/20260923T191138Z/survival-open"
+    },
+    "P50-04": {
+      "state": "LIVE_PASS",
+      "owns": "command center truth",
+      "live": "LIVE_PASS",
+      "artifact": "artifacts/pre50/dashboard/LIVE_BROWSER_REPORT.md",
+      "report": "artifacts/pre50/dashboard/P50_04_REPORT.md"
+    },
+    "integration": {
+      "state": "P50_05_AWAITING_OPERATOR_GO",
+      "owns": "serial merge + SCR apply + serial live + pre50 + proposal",
+      "next": "STOP — awaiting explicit operator GO before soak50_lock + launch"
+    },
+    "P50-05": {
+      "state": "AWAITING_OPERATOR_GO",
+      "owns": "pre-soak qualification + SOAK50 proposal",
+      "PRE50_READY": true,
+      "AWAITING_OPERATOR_GO": true,
+      "report": "artifacts/pre50/PRE50_READINESS_REPORT.md",
+      "proposal": "artifacts/soak50/SOAK50_PROPOSAL.json",
+      "readiness_summary": "artifacts/soak50/READY_FOR_SOAK50.md",
+      "command": "python -m rimplayer qualify pre50"
+    }
   },
   "docs": [
     "docs/P50_SHARED_CONTRACTS.md",

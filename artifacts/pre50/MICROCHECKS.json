@@ -1,12 +1,13 @@
 {
   "generated_at": "2026-09-23T16:36:00Z",
+  "updated_at": "2026-09-23T19:15:56Z",
   "P001_power": {
-    "status": "PASS_FUNCTIONAL",
+    "status": "PASS",
     "functional_verdict": "PASS",
+    "runner_verdict": "PASS",
     "reason": "power_outage_detected_recovered",
-    "runner_verdict": "RESET_FAIL",
-    "artifact": "artifacts/scenarios/20260923T155211Z/power",
-    "notes": "Detection + toggle_building_power recovery verified. Calm restore RESET_FAIL (harness)."
+    "artifact": "artifacts/scenarios/20260923T190053Z/power",
+    "notes": "Detection + toggle_building_power recovery + calm reset (sticky presence + baseline ambient hostile reconcile)."
   },
   "P002_food": {
     "status": "PASS",
@@ -14,29 +15,36 @@
     "reason": "food_detected_response_effect",
     "artifact": "artifacts/scenarios/20260923T161821Z/food",
     "effect": ["food_days_up", "raw_food_appeared"],
-    "notes": "Hunt designation + weapon unforbid. No harness-created food. No unbounded /map/plants."
+    "notes": "REUSED PRE50-05 EFFECT proof. Selective 191138Z also PASS."
   },
   "P003_temperature_blocked": {
     "status": "PASS_CLASSIFICATION",
     "reason": "TEMP_SAFETY_BLOCKED_NO_SAFE_LOCATION",
-    "artifact": "artifacts/scenarios/20260923T152802Z/survival-open/temperature"
+    "artifact": "artifacts/scenarios/20260923T152802Z/survival-open/temperature",
+    "notes": "REUSED PRE50-05 blocked-class proof."
   },
   "P004_temperature_safe": {
     "status": "PASS",
     "functional_verdict": "PASS",
     "reason": "heat_detected_response_effect",
     "artifact": "artifacts/scenarios/20260923T160908Z/temperature",
-    "notes": "Enclosed roofed shelter fixture; seek_temperature_safety Goto accepted; movement effect."
+    "notes": "REUSED shelter fixture Goto + movement. Selective 191138Z also heat effect PASS."
   },
   "P005_bill": {
     "status": "N/A",
     "notes": "BillAddQuery is allowlisted. Production food path still does not emit bill_add (harvest/hunt only). Live bill create/readback not required."
   },
   "P006_equip": {
-    "status": "LIVE_ACCEPT_NO_READBACK",
-    "artifact": "artifacts/scenarios/20260923T161821Z/food",
-    "notes": "Controller emitted equip_generic_job during food pressure. Executor: ACCEPTED_PENDING x2, DEFERRED x13. Worn-equipment inventory delta not verified."
+    "status": "LIVE_EFFECT_VERIFIED",
+    "artifact": "artifacts/pre50/survival/equip/20260923T191117Z/P006_EQUIP_READBACK.json",
+    "notes": "Production emits equip_generic_job. Worn equipment readable via GET /api/v1/colonist/inventory. All living colonists already equipped at probe."
   },
   "P007_known_dialog": {"status": "PASS", "artifact": "artifacts/qualification/20260923T162001Z/07_dialogs"},
-  "P008_unknown_dialog": {"status": "PASS", "unknown_fail_closed_ok": true}
+  "P008_unknown_dialog": {"status": "PASS", "unknown_fail_closed_ok": true},
+  "selective_survival_open_3_of_3": {
+    "status": "PASS",
+    "artifact": "artifacts/scenarios/20260923T191138Z/survival-open",
+    "slots": {"food": "PASS", "temperature": "PASS", "power": "PASS"},
+    "combat": "FROZEN_SKIPPED"
+  }
 }

@@ -1,0 +1,18 @@
+{
+  "pre_run_id": "970d5d15-c5d6-4253-8dd9-db08a137f853",
+  "pre_tick": 385959,
+  "tick2": 385959,
+  "tick_advanced": false,
+  "post_badge": "CONTROLLER_ALIVE_STATE_STALE",
+  "post_run_id": "970d5d15-c5d6-4253-8dd9-db08a137f853",
+  "post_tick": 385959,
+  "post_population": 2,
+  "post_food": 5.062500000000001,
+  "controller_pid": 42444,
+  "controller_unaffected": true,
+  "db_paths_match": true,
+  "same_run_repopulated": true,
+  "post_live_recovery": true,
+  "ws_recovered": true,
+  "result": "PASS"
+}

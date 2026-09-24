@@ -1,0 +1,86 @@
+{
+  "ok": true,
+  "before": {
+    "food_days": 1.625,
+    "food_band": "BUILD_BUFFER",
+    "starving_colonists": 0,
+    "meal_stacks": 0,
+    "raw_food_stacks": 0,
+    "accessible_food_stacks": 0,
+    "food_alert": true,
+    "food_alerts": [
+      {
+        "label": "Low food",
+        "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 2\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Need meal source",
+        "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+        "priority": "Medium",
+        "targets": [],
+        "cells": []
+      }
+    ],
+    "hunger_levels": [
+      0.313999921,
+      0.313999921
+    ],
+    "hunger_min": 0.313999921,
+    "hunger_exposed": true,
+    "game_tick": 269964
+  },
+  "after": {
+    "food_days": 1.625,
+    "food_band": "BUILD_BUFFER",
+    "starving_colonists": 0,
+    "meal_stacks": 0,
+    "raw_food_stacks": 0,
+    "accessible_food_stacks": 0,
+    "food_alert": true,
+    "food_alerts": [
+      {
+        "label": "Low food",
+        "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 2\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Need meal source",
+        "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+        "priority": "Medium",
+        "targets": [],
+        "cells": []
+      }
+    ],
+    "hunger_levels": [
+      0.2979999,
+      0.3019999
+    ],
+    "hunger_min": 0.2979999,
+    "hunger_exposed": true,
+    "game_tick": 270433
+  },
+  "effect": {
+    "ok": true,
+    "reasons": [
+      "production_safe_hunt_progress",
+      "production_safe_hunt_progress",
+      "production_safe_hunt_progress"
+    ],
+    "NOT_EXPOSED": [
+      "current_job"
+    ],
+    "job_labels_seen": [],
+    "productive": {
+      "ok": true,
+      "reasons": [
+        "production_safe_hunt_progress"
+      ]
+    }
+  },
+  "accepted_action_result_alone_not_pass": true
+}

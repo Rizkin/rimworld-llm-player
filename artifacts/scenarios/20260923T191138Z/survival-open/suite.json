@@ -1,0 +1,62 @@
+{
+  "pack": "survival-open",
+  "stamp": "20260923T191138Z",
+  "baseline_save": "rimplayer_survival_pack_baseline",
+  "scenarios": [
+    {
+      "index": 1,
+      "scenario": "food",
+      "subdir": "food",
+      "runner_verdict": "PASS",
+      "functional_verdict": "PASS",
+      "reason": "food_detected_response_effect",
+      "suite_continue": true,
+      "reset_ok": true,
+      "artifact_dir": "artifacts\\scenarios\\20260923T191138Z\\survival-open\\food",
+      "gate_9b_touched": false,
+      "normal_profile_touched": false
+    },
+    {
+      "index": 2,
+      "scenario": "temperature",
+      "subdir": "temperature",
+      "runner_verdict": "PASS",
+      "functional_verdict": "PASS",
+      "reason": "heat_detected_response_effect",
+      "suite_continue": true,
+      "reset_ok": true,
+      "artifact_dir": "artifacts\\scenarios\\20260923T191138Z\\survival-open\\temperature",
+      "gate_9b_touched": false,
+      "normal_profile_touched": false
+    },
+    {
+      "index": 3,
+      "scenario": "power",
+      "subdir": "power",
+      "runner_verdict": "PASS",
+      "functional_verdict": "PASS",
+      "reason": "power_outage_detected_recovered",
+      "suite_continue": true,
+      "reset_ok": true,
+      "artifact_dir": "artifacts\\scenarios\\20260923T191138Z\\survival-open\\power",
+      "gate_9b_touched": false,
+      "normal_profile_touched": false
+    }
+  ],
+  "stopped_early": false,
+  "stop_reason": null,
+  "gate_9b_touched": false,
+  "normal_profile_touched": false,
+  "artifact_dir": "artifacts\\scenarios\\20260923T191138Z\\survival-open",
+  "slots": [
+    "food",
+    "temperature",
+    "power"
+  ],
+  "runner_verdict": "PASS",
+  "functional_results": {
+    "food": "PASS",
+    "temperature": "PASS",
+    "power": "PASS"
+  }
+}

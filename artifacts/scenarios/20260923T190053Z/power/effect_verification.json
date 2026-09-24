@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "reasons": [
+    "margin_improved",
+    "margin_non_negative",
+    "generation_restored",
+    "generation_positive"
+  ],
+  "accepted_action_result_alone_not_pass": true
+}

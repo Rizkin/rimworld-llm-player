@@ -1,0 +1,250 @@
+{
+  "base": "http://127.0.0.1:8787",
+  "browser_mcp": false,
+  "method": "HTTP_WS_dashboard_check",
+  "checks": {
+    "live_http": {
+      "status": 200,
+      "run_id": "e4ec9b42-fe9b-4f27-9211-3176e921a3f8",
+      "timeline_id": "bc973aae-993a-40a1-8267-6357866db33b",
+      "badge": "CONTROLLER_DISCONNECTED",
+      "game_tick": 360972,
+      "population": 2,
+      "food_days": 5.906249999999999,
+      "connectivity": "CONTROLLER_DISCONNECTED",
+      "needle_runtime": null,
+      "commander_status": null,
+      "grand_strategy_phase": null,
+      "actions": 36,
+      "alerts": 11,
+      "last_verified_save": "rimplayer_A",
+      "failures": 1
+    },
+    "tick_updates": {
+      "tick1": 360972,
+      "tick2": 360972,
+      "advanced": false
+    },
+    "diagnostics": {
+      "status": 200,
+      "ok": true,
+      "db_paths_match": true,
+      "db_path": "D:\\Rim_worldplayer\\runtime\\data\\rimplayer.sqlite3",
+      "controller_db_path": "D:\\Rim_worldplayer\\runtime\\data\\rimplayer.sqlite3",
+      "mismatches": [],
+      "DASHBOARD_DB_MISMATCH": false,
+      "data_health": "OK",
+      "heartbeat_age_seconds": 33.599527,
+      "snapshot_age_seconds": 35.546633
+    },
+    "intelligence": {
+      "status": 200,
+      "keys": [
+        "present",
+        "status",
+        "store_path",
+        "store_reachable",
+        "observation_tick",
+        "freshness_label",
+        "overview",
+        "swot",
+        "capability_roles",
+        "recruitment_needs",
+        "colonist_cards",
+        "map_candidates",
+        "factions",
+        "quests",
+        "construction",
+        "calendar_deadlines",
+        "evidence_gaps",
+        "metrics",
+        "truth_note",
+        "combat_frozen_note"
+      ],
+      "ok": true
+    },
+    "strategy": {
+      "status": 200,
+      "keys": [
+        "profile",
+        "active",
+        "desired",
+        "policy_change_pending",
+        "cadence",
+        "cadence_ticks",
+        "pending_personality_request_id",
+        "pending_cadence_request_id",
+        "review_required"
+      ]
+    },
+    "planner": {
+      "status": 200,
+      "keys": [
+        "decision_id",
+        "observation_tick",
+        "trigger",
+        "planner_route",
+        "confidence",
+        "result",
+        "short_rationale",
+        "escalation_reason",
+        "accepted_summary",
+        "rejected_summary"
+      ]
+    },
+    "failures": {
+      "status": 200,
+      "keys": [
+        "reason",
+        "failure_count",
+        "live_status",
+        "recent_failures",
+        "data_health"
+      ]
+    },
+    "saves": {
+      "status": 200,
+      "keys": [
+        "last_verified_save",
+        "last_save_tick",
+        "timeline_id"
+      ]
+    },
+    "actions": {
+      "status": 200,
+      "count": 36
+    },
+    "alerts": {
+      "status": 200,
+      "count": 11
+    },
+    "colonists": {
+      "status": 200,
+      "count": 2
+    },
+    "dialogs": {
+      "status": 200,
+      "keys": [
+        "instrumented",
+        "status",
+        "dialog_type",
+        "title",
+        "dialog_class",
+        "first_seen_tick",
+        "retries",
+        "last_action",
+        "note"
+      ]
+    },
+    "grand": {
+      "doctrine_present": false,
+      "grand_strategy_phase": null,
+      "title": "No doctrine recorded"
+    },
+    "commander": {
+      "epoch_present": false,
+      "commander_status": null,
+      "epoch_phase": null
+    },
+    "needle": {
+      "needle_runtime": null,
+      "planner_route": "needle",
+      "needle_layers": 16
+    },
+    "runs_list": {
+      "status": 200,
+      "count": 50,
+      "ids": [
+        "e4ec9b42-fe9b-4f27-9211-3176e921a3f8",
+        "e1033cbb-e42b-4c20-9dfa-46fb07f8939c",
+        "b5ac150c-9be3-4f0c-b5de-080e4e537c80",
+        "4f98cef0-975e-4332-bc29-3937ea7c64cc",
+        "a51eb3ac-30c1-4f09-a749-a2f0bb388e57"
+      ],
+      "badges": [
+        "CONTROLLER_DISCONNECTED",
+        "FINISHED",
+        "FINISHED",
+        "FINISHED",
+        "FINISHED"
+      ]
+    },
+    "runs_navigation": {
+      "historical_fetch_ok": true,
+      "historical_run_id": "e1033cbb-e42b-4c20-9dfa-46fb07f8939c",
+      "live_unchanged": true,
+      "no_cross_contamination": true,
+      "historical_returned_run_id": "e1033cbb-e42b-4c20-9dfa-46fb07f8939c",
+      "live_after_run_id": "e4ec9b42-fe9b-4f27-9211-3176e921a3f8"
+    },
+    "ui_routes": {
+      "/": {
+        "status": 200,
+        "html_snippet_ok": true
+      },
+      "/runs": {
+        "status": 200,
+        "html_snippet_ok": true
+      },
+      "/strategy": {
+        "status": 200,
+        "html_snippet_ok": true
+      },
+      "/colonists": {
+        "status": 200,
+        "html_snippet_ok": true
+      },
+      "/run/e4ec9b42-fe9b-4f27-9211-3176e921a3f8": {
+        "status": 200,
+        "html_snippet_ok": true
+      }
+    },
+    "websocket": {
+      "ok": true,
+      "type": "snapshot",
+      "run_id": "e4ec9b42-fe9b-4f27-9211-3176e921a3f8",
+      "game_tick": 360972,
+      "population": 2,
+      "food_days": 5.906249999999999,
+      "matches_live_run": true,
+      "via": "websockets"
+    }
+  },
+  "manual_ui_checklist": [
+    "Open http://127.0.0.1:8787 \u2014 confirm LIVE badge, run id, tick, population, food",
+    "Confirm Actions / Alerts panels populate",
+    "Confirm Grand / Commander / Needle status cards",
+    "Confirm Intelligence panel",
+    "Confirm Failures + Saves sections",
+    "Navigate /runs \u2192 open historical run \u2192 return to live (no cross-contamination)"
+  ],
+  "result": "LIVE_PASS",
+  "tick_updates_from_controller_log": {
+    "run": "e4ec9b42-fe9b-4f27-9211-3176e921a3f8",
+    "ticks": [
+      332720,
+      354671,
+      360972
+    ],
+    "advanced": true,
+    "note": "Second-run ticks flat because RimWorld paused (spd=0)"
+  },
+  "dashboard_restart": {
+    "pre_run_id": "970d5d15-c5d6-4253-8dd9-db08a137f853",
+    "pre_tick": 385959,
+    "tick2": 385959,
+    "tick_advanced": false,
+    "post_badge": "CONTROLLER_ALIVE_STATE_STALE",
+    "post_run_id": "970d5d15-c5d6-4253-8dd9-db08a137f853",
+    "post_tick": 385959,
+    "post_population": 2,
+    "post_food": 5.062500000000001,
+    "controller_pid": 42444,
+    "controller_unaffected": true,
+    "db_paths_match": true,
+    "same_run_repopulated": true,
+    "post_live_recovery": true,
+    "ws_recovered": true,
+    "result": "PASS"
+  }
+}

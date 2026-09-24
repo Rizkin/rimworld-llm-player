@@ -2,7 +2,7 @@
 
 Read-only spectator for a RimWorld AFK run. It does not call RIMAPI and it does not mutate the colony.
 
-Status (2026-09-23): UI redesign offline PASS; COLONY-INTELLIGENCE-01 WAVE 4 Strategy intelligence panels + `/api/dashboard/intelligence` (honest UNKNOWN/NO_DATA). Ops deck at `http://127.0.0.1:8787`. Vitest **20** (`src/deck.test.tsx`); dashboard intelligence pytest under `tests/unit/test_dashboard_intelligence.py`. Live browser LIV010 not exercised (WAVE 6 projection PARTIAL). Optional dedicated `/alerts` page is not built — home AlertStack + SeverityRail cover severity.
+Status (2026-09-24): P50-04 **LIVE_PASS** — truth diagnostics, DB-path match, HTTP/WS/`dashboard-check`, dashboard-only restart; Strategy intelligence panels. Ops deck at `http://127.0.0.1:8787` (DB `runtime/data/rimplayer.sqlite3`). Vitest **22**. Report: `artifacts/pre50/dashboard/LIVE_BROWSER_REPORT.md`. Optional `/alerts` page not built — home AlertStack + SeverityRail cover severity. Campaign tip: STOP awaiting operator GO (`artifacts/soak50/READY_FOR_SOAK50.md`).
 
 ## Open it
 

@@ -1,9 +1,9 @@
-# P50-04 COMMAND-CENTER-TRUTH — Offline Report
+# P50-04 COMMAND-CENTER-TRUTH — Report
 
-**Lane:** P50-04 (`p50/04-command-center-truth` @ `D:\Rim_worldplayer-p50-04`)  
-**Mode:** OFFLINE ONLY — RIMAPI sentinel `http://127.0.0.1:18765`, DB `runtime/p50_04/`, dashboard port **8784**  
+**Lane:** integrated on `p50/integration` @ `D:\Rim_worldplayer` (offline work originated on P50-04 worktree)  
+**Mode:** OFFLINE_PASS + **LIVE_PASS** (Phase 3 browser truth)  
 **Date:** 2026-09-23  
-**Status:** OFFLINE_PASS (Phase 3 live browser deferred)
+**Status:** **LIVE_PASS** — see live section below + `LIVE_BROWSER_REPORT.md`
 
 ## Delivered
 
@@ -42,8 +42,26 @@ cd dashboard && npm test -- --run
 - `artifacts/pre50/dashboard/P50_04_REPORT.md` (this file)
 - SCRs under `artifacts/pre50/scr/`
 
-## Explicitly not done (by plan)
+## Live section (Phase 3 step 3) — LIVE_PASS
 
-- Live RimWorld / browser truth (Phase 3)
-- Gate 9B / soak
+| Item | Result |
+|------|--------|
+| Dashboard port | **8787** (production default) |
+| DB match | `runtime/data/rimplayer.sqlite3` — **no `DASHBOARD_DB_MISMATCH`** |
+| Short hybrid runs | `e4ec9b42-…` (tick advance 332720→360972) + `970d5d15-…` (restart carrier) |
+| HTTP/WS truth | run id, tick, pop, food, actions, alerts, intel, failures, save |
+| Grand/Commander/Needle | panels present; Needle layers=16 + route=needle on run1; doctrine/epoch empty without Grand cadence |
+| `/runs` navigation | historical fetch without live cross-contamination |
+| Dashboard-only restart | controller unaffected; WS recovers; UI/API repopulates |
+| Browser MCP | absent — documented manual checklist + probe JSON |
+
+Primary artifacts:
+- `artifacts/pre50/dashboard/LIVE_BROWSER_REPORT.md`
+- `artifacts/pre50/dashboard/LIVE_BROWSER_PROBE.json`
+- `artifacts/pre50/dashboard/DASHBOARD_RESTART_EVIDENCE.json`
+- `artifacts/pre50/dashboard/dashboard_check_p50_04.json`
+
+## Still out of scope
+
+- Gate 9B / soak / P50-05
 - Controller loop writes for new metric columns (SCR only)

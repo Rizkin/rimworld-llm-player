@@ -427,6 +427,8 @@ async def run_power_on_driver(self: Any) -> dict[str, Any]:
             "colonist_ids": snap["colonist_ids"],
             "drafted_ids": drafted,
             "population": snap["population"],
+            "hostile_count": int(snap.get("hostile_count") or 0),
+            "hostile_presence": bool(snap.get("hostile_presence")),
             "map_id": snap.get("map_id") or state0.map_id or 0,
             "power": pre_power,
             "picked_source": {
@@ -837,6 +839,8 @@ async def run_power_on_driver(self: Any) -> dict[str, Any]:
             baseline_tick=baseline_tick,
             baseline_colonist_ids=list(baseline.get("colonist_ids") or []),
         )
+        reset["baseline_hostile_count"] = int(baseline.get("hostile_count") or 0)
+        reset["baseline_hostile_presence"] = bool(baseline.get("hostile_presence"))
         reset = reconcile_power_calm_reset(reset)
         report["reset"] = reset
         write_json(art / "reset.json", reset)

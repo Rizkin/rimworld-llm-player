@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "proposal_id": "SOAK50_PROPOSAL_P50_05",
+  "generated_at": "2026-09-23T20:00:00Z",
+  "campaign": "P50-CLOSURE",
+  "branch": "p50/integration",
+  "git_head": "0416c15ca2e7d737a9a3c155b8f35876db8b0cd7",
+  "PRE50_READY": true,
+  "AWAITING_OPERATOR_GO": true,
+  "soak50_lock": false,
+  "runs_started": false,
+  "reroll_after_start": false,
+  "gate_9b": "UNTOUCHED",
+  "combat": "FROZEN_PASS",
+  "status": "STOP_AWAITING_OPERATOR_GO",
+  "proposed": {
+    "world_seed": "backgammon",
+    "tile": "101923",
+    "tile_id": "101923",
+    "tile_selection_policy": "temperate_representative_from_live_grid_at_GO; proposed candidate is series-3 temperate absolute match on seed backgammon",
+    "biome": "TemperateForest",
+    "climate": "temperate",
+    "storyteller": "Randy",
+    "difficulty": "Medium",
+    "difficulty_display_name": "Adventure Story",
+    "dlcs": [
+      "Royalty",
+      "Ideology",
+      "Biotech",
+      "Anomaly"
+    ],
+    "dlc_package_ids": [
+      "ludeon.rimworld.royalty",
+      "ludeon.rimworld.ideology",
+      "ludeon.rimworld.biotech",
+      "ludeon.rimworld.anomaly"
+    ],
+    "isolated_mods_order": [
+      "brrainz.harmony",
+      "ludeon.rimworld",
+      "ludeon.rimworld.royalty",
+      "ludeon.rimworld.ideology",
+      "ludeon.rimworld.biotech",
+      "ludeon.rimworld.anomaly",
+      "redeyedev.rimapi",
+      "rimplayer.bridge"
+    ],
+    "AI_MODE": "hybrid",
+    "cadence": {
+      "grand_days": 10,
+      "commander_days": 2.0,
+      "needle_hours": 6.0
+    },
+    "rag": {
+      "Grand": "SHADOW",
+      "Commander": "SHADOW",
+      "Needle": "OFF",
+      "vector": "OFF"
+    },
+    "kb_mode": "shadow",
+    "target_days": 50,
+    "target_ticks": 3000000,
+    "rimworld_version": "1.5.4063",
+    "rimapi_version": "1.10.0",
+    "isolation": "BOT_DISPOSABLE_TEST",
+    "rimapi_url": "http://localhost:8765"
+  },
+  "fingerprints": {
+    "controller_code_fingerprint": "cff2ff7fa8496050a4ab89889793b7d7e6219838abccae6599fb996824e34df5",
+    "controller_fingerprint_method": "sha256 of git ls-files src/rimplayer paths+bytes (sorted)",
+    "controller_file_count": 320,
+    "kb_fingerprint": "2e8e762e8d39c43275c86384f86f36a1b37516ed179eaf8ee0d77845244bebbf",
+    "kb_fingerprint_method": "rimplayer.knowledge.loader.compute_source_fingerprint(research/rimworld_kb)",
+    "kb_version": "1.0.1-extract-integration",
+    "intelligence_fingerprint": "4e17dd769b5cdf70acf6221df511a7b001249d173041eb85912bafea3492f3fb",
+    "intelligence_fingerprint_method": "sha256 of git ls-files src/rimplayer/intelligence/ paths+bytes (sorted)",
+    "intelligence_file_count": 57,
+    "repo_fingerprint": "0416c15ca2e7d737a9a3c155b8f35876db8b0cd7"
+  },
+  "expected_dashboard": {
+    "url": "http://127.0.0.1:8787",
+    "db": "runtime/data/rimplayer.sqlite3",
+    "db_absolute": "D:\\Rim_worldplayer\\runtime\\data\\rimplayer.sqlite3",
+    "intelligence_db": "runtime/data/intelligence.db"
+  },
+  "frozen_subsystem_artifact_ids": {
+    "combat": {
+      "state": "FROZEN",
+      "note": "untouched"
+    },
+    "temperature": {
+      "state": "FROZEN",
+      "artifact_blocked": "artifacts/scenarios/20260923T152802Z/survival-open/temperature",
+      "artifact_safe": "artifacts/scenarios/20260923T160908Z/temperature",
+      "artifact_selective": "artifacts/scenarios/20260923T191138Z/survival-open/temperature"
+    },
+    "food": {
+      "state": "FROZEN",
+      "artifact": "artifacts/scenarios/20260923T161821Z/food",
+      "artifact_selective": "artifacts/scenarios/20260923T191138Z/survival-open/food"
+    },
+    "power": {
+      "state": "FROZEN",
+      "artifact": "artifacts/scenarios/20260923T190053Z/power",
+      "artifact_selective": "artifacts/scenarios/20260923T191138Z/survival-open/power"
+    },
+    "actions_equip": {
+      "state": "FROZEN",
+      "artifact": "artifacts/pre50/survival/equip/20260923T191117Z/P006_EQUIP_READBACK.json"
+    },
+    "dialogs": {
+      "state": "FROZEN",
+      "artifact": "artifacts/qualification/20260923T162001Z/07_dialogs"
+    },
+    "hierarchy": {
+      "state": "FROZEN",
+      "artifact": "artifacts/rimapi_live/hierarchy_smoke_32dd8b34-d11c-416e-83f5-5b342c9f35e9.json"
+    },
+    "p50_reports": {
+      "P50_01": "artifacts/pre50/intelligence_runtime/P50_01_REPORT.md",
+      "P50_01_live": "artifacts/pre50/intelligence_runtime/LIVE_RUNTIME_QUALIFY.json",
+      "P50_02": "artifacts/pre50/strategic_quality/P50_02_REPORT.md",
+      "P50_03": "artifacts/pre50/survival/P50_03_REPORT.md",
+      "P50_04": "artifacts/pre50/dashboard/P50_04_REPORT.md",
+      "P50_04_browser": "artifacts/pre50/dashboard/LIVE_BROWSER_REPORT.md",
+      "P50_05": "artifacts/pre50/PRE50_READINESS_REPORT.md",
+      "FROZEN": "artifacts/pre50/FROZEN.json"
+    }
+  },
+  "expected_wall_time_estimate": {
+    "pure_sim_hours_at_speed_3": 4.6,
+    "pure_sim_basis": "3_000_000 ticks / ~180 ticks/s at speed 3",
+    "expected_wall_hours_range": [8, 24],
+    "expected_wall_hours_nominal": 14,
+    "notes": "Grand 10d + Commander 2d shared pauses and OpenRouter latency dominate beyond pure sim; Needle 6h is async/no pause"
+  },
+  "go_policy": {
+    "summary": "On explicit operator GO only: revalidate fingerprints + ModsConfig + RimWorld/RIMAPI versions → refuse on any drift → write immutable soak50_lock.json + in-flight marker → start dashboard and verify → start ONE 50-day colony run. No soak50_lock, no runs_started, no Gate 9B until GO.",
+    "steps_on_go": [
+      "Recompute controller_code_fingerprint, kb_fingerprint, intelligence_fingerprint; compare to this proposal",
+      "Revalidate isolated ModsConfig order and RimWorld 1.5.4063 / RIMAPI 1.10.0",
+      "Revalidate temperate tile still present on world_seed=backgammon live grid (refuse if missing or biome/climate drift)",
+      "Refuse launch on any fingerprint or config drift (do not rewrite proposal as lock)",
+      "If clean: write immutable artifacts/soak50/soak50_lock.json (reroll_allowed=false) + IN_FLIGHT marker",
+      "Bring dashboard up on http://127.0.0.1:8787 against runtime/data/rimplayer.sqlite3 and verify health",
+      "Start ONE 50-day hybrid run; checkpoints Day 0/2/5/10/20/30/40/50; classify CLEAN_50D_PASS / COLONY_WIPE / ENGINEERING_FAIL / COMPLETED_WITH_RECOVERY"
+    ],
+    "refusal_triggers": [
+      "controller_code_fingerprint mismatch",
+      "kb_fingerprint mismatch",
+      "intelligence_fingerprint mismatch",
+      "ModsConfig order drift from ISOLATED_ACTIVE_MODS",
+      "rimworld_version or rimapi_version mismatch",
+      "PRE50_READY no longer true",
+      "soak50_lock.json already exists",
+      "tile unavailable or climate/biome drift vs proposal",
+      "normal Ludeon profile would be touched",
+      "Gate 9B / series lock activation requested as part of soak"
+    ],
+    "reroll_after_start": false,
+    "attempts": 1
+  },
+  "explicitly_not_done": [
+    "soak50_lock.json not written",
+    "50-day run not started",
+    "runs_started remains false",
+    "Gate 9B untouched"
+  ]
+}

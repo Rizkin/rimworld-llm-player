@@ -74,4 +74,4 @@ python -m rimplayer rag smoke
 
 1. Install optional `[rag]` extra + cache `Xenova/all-MiniLM-L6-v2` quantized ONNX; re-run `rag eval`.
 2. Needle planner AB if reconsidering `rag_needle=shadow`.
-3. Campaign next step: survival-pack food/temp/power after COLONY-INTELLIGENCE-01 COMPLETE (see `IMPLEMENTATION_STATUS.md` `next_exact_step`).
+3. Campaign next step: STOP — awaiting explicit operator GO for SOAK50 (see `IMPLEMENTATION_STATUS.md` `next_exact_step` / ERROR_LOG §26). RAG modes for soak remain Grand+Commander SHADOW, Needle OFF, vector OFF.

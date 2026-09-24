@@ -1,0 +1,132 @@
+{
+  "save_name": "rimplayer_survival_pack_baseline",
+  "game_tick": 266253,
+  "colonist_ids": [
+    817,
+    823
+  ],
+  "drafted_ids": [],
+  "alerts": [
+    {
+      "label": "Low food",
+      "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 2\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+      "priority": "High",
+      "targets": [],
+      "cells": []
+    },
+    {
+      "label": "Low medicine",
+      "explanation": "You have no medicine left in storage.\n\nBuy more medicine from traders.",
+      "priority": "High",
+      "targets": [],
+      "cells": []
+    },
+    {
+      "label": "Need meal source",
+      "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+      "priority": "Medium",
+      "targets": [],
+      "cells": []
+    },
+    {
+      "label": "Need recreation variety",
+      "explanation": "There are only 2 different recreation types available in Pandale, but at the current expectations level (very low), colonists need 3 different kinds of recreation to remain satisfied. Provide recreation variety supplying a new, different kind of recreation.\n\nAvailable recreation types:\n  - Solitary relaxation\r\n  - Social interaction\n\nMissing recreation types:\n  - Dexterity play\n  - Cerebral play\n  - Television watching\n  - Telescope study\n  - Music\n  - Chemical consumption\n  - Food consumption\n  - Reading\n\nNote: You can check the recreation type of any item in its stats page, accessible with the 'i' button.",
+      "priority": "Medium",
+      "targets": [],
+      "cells": []
+    },
+    {
+      "label": "Brawler has ranged weapon",
+      "explanation": "One of your colonists has the Brawler personality trait, but is carrying a ranged weapon. This will make them very unhappy.",
+      "priority": "Medium",
+      "targets": [
+        817
+      ],
+      "cells": []
+    },
+    {
+      "label": "Need defenses",
+      "explanation": "You've been here some time and have probably been seen. Pirate raids will start soon.\n\nYou should prepare defenses, like sandbags or traps.",
+      "priority": "High",
+      "targets": [],
+      "cells": []
+    },
+    {
+      "label": "Minor break risk",
+      "explanation": "These colonists are in a poor mood and may have a minor mental break at any time:\n  - Jarf\r\n\r\nCheck these colonists' Needs tab to see what's bothering them.\n\nTo make colonists feel better, you can do things like make them fancy meals, give them more recreation hours per day and nicer recreation objects, place them in beautiful environments, have them drink and smoke, and much more.",
+      "priority": "High",
+      "targets": [
+        817
+      ],
+      "cells": []
+    }
+  ],
+  "population": 2,
+  "map_id": 0,
+  "food": {
+    "food_days": 7.312499999999997,
+    "food_band": "STABLE",
+    "starving_colonists": 0,
+    "meal_stacks": 26,
+    "raw_food_stacks": 0,
+    "accessible_food_stacks": 10,
+    "food_alert": true,
+    "food_alerts": [
+      {
+        "label": "Low food",
+        "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 2\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Need meal source",
+        "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+        "priority": "Medium",
+        "targets": [],
+        "cells": []
+      }
+    ],
+    "hunger_levels": [
+      0.283998549,
+      0.275998533
+    ],
+    "hunger_min": 0.275998533,
+    "hunger_exposed": true,
+    "game_tick": 266253
+  },
+  "food_capable": [
+    {
+      "id": 817,
+      "works": [
+        "Cooking",
+        "Growing",
+        "Hunting"
+      ],
+      "priorities": {
+        "Cooking": null,
+        "Growing": 3,
+        "Hunting": 3
+      },
+      "hunger": 0.283998549,
+      "job": null
+    },
+    {
+      "id": 823,
+      "works": [
+        "Cooking",
+        "Growing",
+        "Hunting"
+      ],
+      "priorities": {
+        "Cooking": 3,
+        "Growing": 3,
+        "Hunting": 3
+      },
+      "hunger": 0.275998533,
+      "job": null
+    }
+  ],
+  "program_state": "Playing",
+  "heartbeat_healthy": true
+}

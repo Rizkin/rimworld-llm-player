@@ -1,0 +1,62 @@
+{
+  "PRE50_READY": true,
+  "blockers": [],
+  "checks": [
+    {
+      "artifact": "artifacts\\pre50\\FROZEN.json",
+      "detail": "P50_01=LIVE_PASS P50_02=OFFLINE_PASS_TIER2_NOT_RUN P50_03=LIVE_PASS P50_04=LIVE_PASS",
+      "id": "HARD_GATE",
+      "status": "PASS"
+    },
+    {
+      "artifact": "artifacts\\rimapi_live\\hierarchy_smoke_32dd8b34-d11c-416e-83f5-5b342c9f35e9.json",
+      "detail": "REUSED_FROZEN; tip-supplemented by P50_01 LIVE Grand/Commander refresh (SCR-P50-01 intel hooks on loop); day0_calls=yes shared_pause=single rag_shadow=G+C needle_retrieval=0 reasons=[]",
+      "id": "HIERARCHY",
+      "status": "PASS"
+    },
+    {
+      "artifact": "artifacts\\qualification\\20260923T162001Z\\07_dialogs\\summary.json",
+      "detail": "REUSED_FROZEN known-safe resolve + unknown fail-closed + competing pause ownership",
+      "id": "DIALOGS",
+      "status": "PASS"
+    },
+    {
+      "artifact": "tests/unit/test_soak_harness.py + loop.py",
+      "detail": "offline: tick/action_spam/planner_spam/pending/API(db)/cloud/Needle/RAG/dashboard-health-no-mutation; loop pending+action spam wired; live supplement: P50-04 pending-horizon + dashboard restart",
+      "id": "WATCHDOGS",
+      "status": "PASS"
+    },
+    {
+      "artifact": "",
+      "detail": "focused watchdog tests green; ....                                                                     [100%] 4 passed in 1.38s",
+      "id": "WATCHDOGS_PYTEST",
+      "status": "PASS"
+    },
+    {
+      "artifact": "artifacts\\qualification\\20260923T034809Z\\03_lifecycle\\summary.json",
+      "detail": "REUSED_LIFECYCLE save/verify/continue x3; lifecycle ok=True cycles=3/3 verified=3 continued=3 tip_saves=['rimplayer_A.rws', 'rimplayer_B.rws', 'rimplayer_C.rws', 'rimplayer_D.rws']",
+      "id": "SAVE_ENDURANCE",
+      "status": "PASS"
+    },
+    {
+      "artifact": "",
+      "detail": "soak NOT_STARTED; no soak50_lock written",
+      "id": "SOAK_GUARD",
+      "status": "PASS"
+    },
+    {
+      "artifact": "artifacts\\pre50\\FROZEN.json",
+      "detail": "combat=FROZEN gate_9b=UNTOUCHED",
+      "id": "COMBAT_GATE9B",
+      "status": "PASS"
+    },
+    {
+      "artifact": "artifacts\\soak50\\soak50_lock.json",
+      "detail": "soak50_lock.json absent",
+      "id": "NO_SOAK_LOCK",
+      "status": "PASS"
+    }
+  ],
+  "generated_at": "2026-09-23T19:50:21Z",
+  "policy": "checks only; never starts 50-day soak; never writes soak50_lock; never emits AWAITING_OPERATOR_GO (next todo)"
+}

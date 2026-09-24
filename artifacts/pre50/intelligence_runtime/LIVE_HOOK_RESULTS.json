@@ -1,0 +1,75 @@
+{
+  "briefs": {
+    "commander": {
+      "degraded": true,
+      "degraded_domains": [
+        "DEFENSE",
+        "DLC",
+        "ECONOMY",
+        "LOCAL_MAP",
+        "RESOURCES",
+        "WORLD_FACTION_DATA=UNKNOWN",
+        "WORLD_QUESTS=UNOBSERVED"
+      ],
+      "freshness_code": null,
+      "freshness_ok": true,
+      "intelligence_snapshot_id": "11e28ff9-9f4f-4774-b91b-7a9c12bba412",
+      "observation_tick": 233000,
+      "strategic_synthesis_id": "dde78d51-37ae-4325-b2b4-50b38c04423c"
+    },
+    "grand": {
+      "degraded": true,
+      "degraded_domains": [
+        "DEFENSE",
+        "DLC",
+        "ECONOMY",
+        "LOCAL_MAP",
+        "RESOURCES",
+        "WORLD_FACTION_DATA=UNKNOWN",
+        "WORLD_QUESTS=UNOBSERVED"
+      ],
+      "freshness_code": null,
+      "freshness_ok": true,
+      "intelligence_snapshot_id": "11e28ff9-9f4f-4774-b91b-7a9c12bba412",
+      "observation_tick": 233000,
+      "strategic_synthesis_id": "dde78d51-37ae-4325-b2b4-50b38c04423c"
+    }
+  },
+  "hooks": {
+    "commander": {
+      "elapsed_ms": 26.088899932801723,
+      "refresh_class": "COMMANDER_REFRESH",
+      "rows_written": 12,
+      "snapshot_id": "2dfc6cd0-32fa-4a26-9d60-2084c2396d17"
+    },
+    "grand": {
+      "elapsed_ms": 24.8581999912858,
+      "refresh_class": "GRAND_REFRESH",
+      "rows_written": 12,
+      "snapshot_id": "11e28ff9-9f4f-4774-b91b-7a9c12bba412"
+    },
+    "startup": {
+      "elapsed_ms": 133.81129992194474,
+      "notes": [
+        "world_cache hits=0 misses=1"
+      ],
+      "refresh_class": "FULL_STARTUP",
+      "rows_written": 16,
+      "snapshot_id": "a83d52da-59a0-417f-be59-c3326dc9ab00"
+    },
+    "strategic_poll": {
+      "elapsed_ms": 31.60099999513477,
+      "refresh_class": "FAST_DEPENDENCY",
+      "rows_written": 10,
+      "snapshot_id": "69d79f1d-f35d-4e3d-8fe2-fd6957ec6db1"
+    }
+  },
+  "row_counts": {
+    "intelligence_snapshots": 44,
+    "strategic_deltas": 0,
+    "strategic_synthesis": 4,
+    "world_dossiers": 2
+  },
+  "run_id": "p50-01-live-20260923T184704Z",
+  "timeline_id": "p50-01-tl-20260923T184704Z"
+}

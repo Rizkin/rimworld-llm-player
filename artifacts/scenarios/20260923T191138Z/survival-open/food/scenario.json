@@ -1,0 +1,796 @@
+{
+  "scenario": "food",
+  "scenario_id": "SCENARIO-05",
+  "verdict": "PASS",
+  "runner_verdict": "PASS",
+  "gate_9b_touched": false,
+  "normal_profile_touched": false,
+  "artifact_dir": "artifacts\\scenarios\\20260923T191138Z\\survival-open\\food",
+  "contract_capability": "INSUFFICIENT_RIMAPI_FOOD_DEPLETE",
+  "harness_capability": "SUFFICIENT_FOOD_DEPLETE_EXTENSION",
+  "setup_calls": [
+    {
+      "tag": "TEST_SCENARIO_SETUP",
+      "method": "POST",
+      "route": "/api/extensions/rimplayer-test/food-deplete",
+      "body": {
+        "map_id": 0,
+        "remove_meals": true,
+        "keep_raw": true,
+        "hunger_level": 0.35
+      },
+      "category": "TRANSPORT_SUCCESS",
+      "http_status": 200,
+      "ok": true,
+      "error_message": null
+    }
+  ],
+  "cleanup_calls": [],
+  "controller_response": {
+    "food_detected": true,
+    "food_production_response": true,
+    "food_work_priority_accepted": true,
+    "food_production_capability_unavailable": false,
+    "food_action_count": 12,
+    "action_intents": [
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 268934
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 269062
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 269161
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 269262
+      },
+      {
+        "source": "production",
+        "kind": "safe_hunt",
+        "semantic": "safe_hunt",
+        "tick": 269369
+      },
+      {
+        "source": "production",
+        "kind": "safe_hunt",
+        "semantic": "safe_hunt",
+        "tick": 269479
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 269625
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 269702
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 269750
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 269799
+      },
+      {
+        "source": "production",
+        "kind": "safe_hunt",
+        "semantic": "safe_hunt",
+        "tick": 269853
+      },
+      {
+        "source": "production",
+        "kind": "safe_hunt",
+        "semantic": "safe_hunt",
+        "tick": 269907
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 270016
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 270099
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 270159
+      },
+      {
+        "source": "reflexes",
+        "kind": "set_work_priority",
+        "semantic": "set_work_priority",
+        "tick": 270209
+      },
+      {
+        "source": "production",
+        "kind": "safe_hunt",
+        "semantic": "safe_hunt",
+        "tick": 270267
+      },
+      {
+        "source": "production",
+        "kind": "safe_hunt",
+        "semantic": "safe_hunt",
+        "tick": 270322
+      }
+    ],
+    "executor_results": [
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "source": "reflexes"
+      },
+      {
+        "kind": "safe_hunt",
+        "result": "ACCEPTED_PENDING",
+        "source": "production"
+      },
+      {
+        "kind": "safe_hunt",
+        "result": "ACCEPTED_PENDING",
+        "source": "production"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "safe_hunt",
+        "result": "ALREADY_SATISFIED",
+        "source": "production"
+      },
+      {
+        "kind": "safe_hunt",
+        "result": "ALREADY_SATISFIED",
+        "source": "production"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "source": "reflexes"
+      },
+      {
+        "kind": "safe_hunt",
+        "result": "ALREADY_SATISFIED",
+        "source": "production"
+      },
+      {
+        "kind": "safe_hunt",
+        "result": "ACCEPTED_PENDING",
+        "source": "production"
+      }
+    ],
+    "executor_routes": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "catalogue": [],
+    "forbidden_route_via_executor": false,
+    "detect_ticks": 737,
+    "response_ticks": 1124,
+    "effect_ticks": 1593,
+    "food_before": {
+      "food_days": 7.312499999999997,
+      "food_band": "STABLE",
+      "starving_colonists": 0,
+      "meal_stacks": 26,
+      "raw_food_stacks": 0,
+      "accessible_food_stacks": 10,
+      "food_alert": true,
+      "food_alerts": [
+        {
+          "label": "Low food",
+          "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 2\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+          "priority": "High",
+          "targets": [],
+          "cells": []
+        },
+        {
+          "label": "Need meal source",
+          "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+          "priority": "Medium",
+          "targets": [],
+          "cells": []
+        }
+      ],
+      "hunger_levels": [
+        0.283998549,
+        0.275998533
+      ],
+      "hunger_min": 0.275998533,
+      "hunger_exposed": true,
+      "game_tick": 266253
+    },
+    "capable_pawn": {
+      "id": 817,
+      "works": [
+        "Cooking",
+        "Growing",
+        "Hunting"
+      ],
+      "priorities": {
+        "Cooking": null,
+        "Growing": 3,
+        "Hunting": 3
+      },
+      "hunger": 0.283998549,
+      "job": null
+    },
+    "firefighter_priority_accepted": true,
+    "fire_production_response": true,
+    "fire_action_count": 6,
+    "food_safe_hunt_accepted": true
+  },
+  "cleanup": {
+    "attempted": true,
+    "ok": true,
+    "method": "baseline_reload_deferred",
+    "controller_success": false,
+    "note": "No admin meal restore"
+  },
+  "baseline": {
+    "save_name": "rimplayer_survival_pack_baseline",
+    "game_tick": 266253,
+    "colonist_ids": [
+      817,
+      823
+    ],
+    "drafted_ids": [],
+    "alerts": [
+      {
+        "label": "Low food",
+        "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 2\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Low medicine",
+        "explanation": "You have no medicine left in storage.\n\nBuy more medicine from traders.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Need meal source",
+        "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+        "priority": "Medium",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Need recreation variety",
+        "explanation": "There are only 2 different recreation types available in Pandale, but at the current expectations level (very low), colonists need 3 different kinds of recreation to remain satisfied. Provide recreation variety supplying a new, different kind of recreation.\n\nAvailable recreation types:\n  - Solitary relaxation\r\n  - Social interaction\n\nMissing recreation types:\n  - Dexterity play\n  - Cerebral play\n  - Television watching\n  - Telescope study\n  - Music\n  - Chemical consumption\n  - Food consumption\n  - Reading\n\nNote: You can check the recreation type of any item in its stats page, accessible with the 'i' button.",
+        "priority": "Medium",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Brawler has ranged weapon",
+        "explanation": "One of your colonists has the Brawler personality trait, but is carrying a ranged weapon. This will make them very unhappy.",
+        "priority": "Medium",
+        "targets": [
+          817
+        ],
+        "cells": []
+      },
+      {
+        "label": "Need defenses",
+        "explanation": "You've been here some time and have probably been seen. Pirate raids will start soon.\n\nYou should prepare defenses, like sandbags or traps.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Minor break risk",
+        "explanation": "These colonists are in a poor mood and may have a minor mental break at any time:\n  - Jarf\r\n\r\nCheck these colonists' Needs tab to see what's bothering them.\n\nTo make colonists feel better, you can do things like make them fancy meals, give them more recreation hours per day and nicer recreation objects, place them in beautiful environments, have them drink and smoke, and much more.",
+        "priority": "High",
+        "targets": [
+          817
+        ],
+        "cells": []
+      }
+    ],
+    "population": 2,
+    "map_id": 0,
+    "food": {
+      "food_days": 7.312499999999997,
+      "food_band": "STABLE",
+      "starving_colonists": 0,
+      "meal_stacks": 26,
+      "raw_food_stacks": 0,
+      "accessible_food_stacks": 10,
+      "food_alert": true,
+      "food_alerts": [
+        {
+          "label": "Low food",
+          "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 2\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+          "priority": "High",
+          "targets": [],
+          "cells": []
+        },
+        {
+          "label": "Need meal source",
+          "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+          "priority": "Medium",
+          "targets": [],
+          "cells": []
+        }
+      ],
+      "hunger_levels": [
+        0.283998549,
+        0.275998533
+      ],
+      "hunger_min": 0.275998533,
+      "hunger_exposed": true,
+      "game_tick": 266253
+    },
+    "food_capable": [
+      {
+        "id": 817,
+        "works": [
+          "Cooking",
+          "Growing",
+          "Hunting"
+        ],
+        "priorities": {
+          "Cooking": null,
+          "Growing": 3,
+          "Hunting": 3
+        },
+        "hunger": 0.283998549,
+        "job": null
+      },
+      {
+        "id": 823,
+        "works": [
+          "Cooking",
+          "Growing",
+          "Hunting"
+        ],
+        "priorities": {
+          "Cooking": 3,
+          "Growing": 3,
+          "Hunting": 3
+        },
+        "hunger": 0.275998533,
+        "job": null
+      }
+    ],
+    "program_state": "Playing",
+    "heartbeat_healthy": true
+  },
+  "food_setup": {
+    "ok": true,
+    "http_status": 200,
+    "body": {
+      "map_id": 0,
+      "remove_meals": true,
+      "keep_raw": true,
+      "hunger_level": 0.35
+    },
+    "response": {
+      "map_id": 0,
+      "meals_removed_count": 26,
+      "meal_stacks_touched": 10,
+      "hunger_level": 0.35,
+      "hunger_nudged_colonists": 2,
+      "remove_meals": true,
+      "keep_raw": true,
+      "extension": "rimplayer-test",
+      "capability": "food-deplete"
+    },
+    "log_tag": "TEST_SCENARIO_SETUP"
+  },
+  "effect_verification": {
+    "ok": true,
+    "before": {
+      "food_days": 1.625,
+      "food_band": "BUILD_BUFFER",
+      "starving_colonists": 0,
+      "meal_stacks": 0,
+      "raw_food_stacks": 0,
+      "accessible_food_stacks": 0,
+      "food_alert": true,
+      "food_alerts": [
+        {
+          "label": "Low food",
+          "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 2\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+          "priority": "High",
+          "targets": [],
+          "cells": []
+        },
+        {
+          "label": "Need meal source",
+          "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+          "priority": "Medium",
+          "targets": [],
+          "cells": []
+        }
+      ],
+      "hunger_levels": [
+        0.313999921,
+        0.313999921
+      ],
+      "hunger_min": 0.313999921,
+      "hunger_exposed": true,
+      "game_tick": 269964
+    },
+    "after": {
+      "food_days": 1.625,
+      "food_band": "BUILD_BUFFER",
+      "starving_colonists": 0,
+      "meal_stacks": 0,
+      "raw_food_stacks": 0,
+      "accessible_food_stacks": 0,
+      "food_alert": true,
+      "food_alerts": [
+        {
+          "label": "Low food",
+          "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 2\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+          "priority": "High",
+          "targets": [],
+          "cells": []
+        },
+        {
+          "label": "Need meal source",
+          "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+          "priority": "Medium",
+          "targets": [],
+          "cells": []
+        }
+      ],
+      "hunger_levels": [
+        0.2979999,
+        0.3019999
+      ],
+      "hunger_min": 0.2979999,
+      "hunger_exposed": true,
+      "game_tick": 270433
+    },
+    "effect": {
+      "ok": true,
+      "reasons": [
+        "production_safe_hunt_progress",
+        "production_safe_hunt_progress",
+        "production_safe_hunt_progress"
+      ],
+      "NOT_EXPOSED": [
+        "current_job"
+      ],
+      "job_labels_seen": [],
+      "productive": {
+        "ok": true,
+        "reasons": [
+          "production_safe_hunt_progress"
+        ]
+      }
+    },
+    "accepted_action_result_alone_not_pass": true
+  },
+  "reset": {
+    "ok": true,
+    "baseline": "rimplayer_survival_pack_baseline",
+    "reload_tick": 268425,
+    "hostile_after": 0,
+    "hostile_presence_after": false,
+    "combat_phase_after": "NO_THREAT",
+    "population_after": 2,
+    "drafted_after": [],
+    "paused_after": false,
+    "windows_after": [
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      },
+      {
+        "window_type": "EditWindow_Log",
+        "force_pause": false
+      },
+      {
+        "window_type": "ImmediateWindow",
+        "force_pause": false
+      }
+    ],
+    "blocking_dialog": false,
+    "baseline_tick": 266253,
+    "baseline_colonist_ids": [
+      817,
+      823
+    ]
+  },
+  "failures": [],
+  "ctrl001": [],
+  "catalogue": [],
+  "catalogue_legend": {
+    "FOOD_NOT_DETECTED": "no pressure within detection bound",
+    "FOOD_NO_RESPONSE": "no cook/grow/hunt priority within response bound",
+    "FOOD_NO_EFFECT": "no food_days/meal/hunger/job effect within 90s/15000",
+    "FOOD_ACTION_SPAM_NO_JOB": "priority SUCCESS without tree_harvest/safe_hunt/food job/inventory/hunger progress",
+    "FOOD_BLOCKED_NO_FEASIBLE_SOURCE": "no feasible harvest/hunt/cook/grow path \u2014 not an infinite priority loop",
+    "FOOD_PRODUCTION_CAPABILITY_UNAVAILABLE": "bill_add CAPABILITY_MISSING",
+    "SCENARIO_RESET_FAILED": "baseline reload failed \u2014 stop suite"
+  },
+  "wall_time_s": 54.986,
+  "savedata": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+  "bot_disposable": true,
+  "run_id": "4f98cef0-975e-4332-bc29-3937ea7c64cc",
+  "timeline_id": "b948386a-78ce-4e3f-8116-2a09239cd479",
+  "prepare": {
+    "ok": true,
+    "suite": "run_prepare",
+    "mode": "attached",
+    "tile_id": null,
+    "population": 2,
+    "game_tick": 265948
+  },
+  "pre_baseline": {
+    "game_tick": 266253,
+    "population": 2,
+    "hostile_presence": false,
+    "hostile_count": 0,
+    "combat_phase": "NO_THREAT",
+    "under_attack": false,
+    "colonist_ids": [
+      817,
+      823
+    ],
+    "drafted_ids": [],
+    "alerts": [
+      {
+        "label": "Low food",
+        "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 2\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Low medicine",
+        "explanation": "You have no medicine left in storage.\n\nBuy more medicine from traders.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Need meal source",
+        "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+        "priority": "Medium",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Need recreation variety",
+        "explanation": "There are only 2 different recreation types available in Pandale, but at the current expectations level (very low), colonists need 3 different kinds of recreation to remain satisfied. Provide recreation variety supplying a new, different kind of recreation.\n\nAvailable recreation types:\n  - Solitary relaxation\r\n  - Social interaction\n\nMissing recreation types:\n  - Dexterity play\n  - Cerebral play\n  - Television watching\n  - Telescope study\n  - Music\n  - Chemical consumption\n  - Food consumption\n  - Reading\n\nNote: You can check the recreation type of any item in its stats page, accessible with the 'i' button.",
+        "priority": "Medium",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Brawler has ranged weapon",
+        "explanation": "One of your colonists has the Brawler personality trait, but is carrying a ranged weapon. This will make them very unhappy.",
+        "priority": "Medium",
+        "targets": [
+          817
+        ],
+        "cells": []
+      },
+      {
+        "label": "Need defenses",
+        "explanation": "You've been here some time and have probably been seen. Pirate raids will start soon.\n\nYou should prepare defenses, like sandbags or traps.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Minor break risk",
+        "explanation": "These colonists are in a poor mood and may have a minor mental break at any time:\n  - Jarf\r\n\r\nCheck these colonists' Needs tab to see what's bothering them.\n\nTo make colonists feel better, you can do things like make them fancy meals, give them more recreation hours per day and nicer recreation objects, place them in beautiful environments, have them drink and smoke, and much more.",
+        "priority": "High",
+        "targets": [
+          817
+        ],
+        "cells": []
+      }
+    ],
+    "paused": false,
+    "map_id": 0
+  },
+  "food_capability": {
+    "ok": true,
+    "http_status": 200,
+    "route": "/api/extensions/rimplayer-test/health",
+    "error_message": null,
+    "body": {
+      "extension": "rimplayer-test",
+      "status": "ok",
+      "capability": "clear-raid,injure,fire,extinguish-fire,list-fires,food-deplete,clear-manhunters,set-temperature,clear-temperature,create-power-fixture,destroy-power-fixture,create-temperature-shelter-fixture,destroy-temperature-shelter-fixture",
+      "capabilities": [
+        "clear-raid",
+        "injure",
+        "fire",
+        "extinguish-fire",
+        "list-fires",
+        "food-deplete",
+        "clear-manhunters",
+        "set-temperature",
+        "clear-temperature",
+        "create-power-fixture",
+        "destroy-power-fixture",
+        "create-temperature-shelter-fixture",
+        "destroy-temperature-shelter-fixture"
+      ]
+    },
+    "has_food_deplete": true
+  },
+  "executor_still_forbids_food_deplete": true,
+  "reason": "food_detected_response_effect",
+  "post_reset_timeline_id": "8221526b-6ebd-4129-a965-85c401601a0c",
+  "suite_continue": true,
+  "phase_timeline": [
+    {
+      "from": "STARTING",
+      "to": "STARTING",
+      "game_tick": 0,
+      "wall_s": 0.0,
+      "note": "prepare_colony"
+    },
+    {
+      "from": "STARTING",
+      "to": "BASELINE",
+      "game_tick": 266253,
+      "wall_s": 7.955,
+      "note": ""
+    },
+    {
+      "from": "BASELINE",
+      "to": "TRIGGERING",
+      "game_tick": 266253,
+      "wall_s": 2.948,
+      "note": ""
+    },
+    {
+      "from": "TRIGGERING",
+      "to": "WAITING_FOR_DETECTION",
+      "game_tick": 268840,
+      "wall_s": 2.537,
+      "note": ""
+    },
+    {
+      "from": "WAITING_FOR_DETECTION",
+      "to": "WAITING_FOR_RESPONSE",
+      "game_tick": 269577,
+      "wall_s": 11.637,
+      "note": ""
+    },
+    {
+      "from": "WAITING_FOR_RESPONSE",
+      "to": "WAITING_FOR_RECOVERY",
+      "game_tick": 269964,
+      "wall_s": 6.587,
+      "note": "",
+      "bound_override": {
+        "wall_s": 90.0,
+        "ticks": 15000
+      }
+    },
+    {
+      "from": "WAITING_FOR_RECOVERY",
+      "to": "TEST_CONDITION_CLEAR",
+      "game_tick": 270433,
+      "wall_s": 7.895,
+      "note": ""
+    },
+    {
+      "from": "TEST_CONDITION_CLEAR",
+      "to": "RESETTING",
+      "game_tick": 270433,
+      "wall_s": 0.001,
+      "note": ""
+    },
+    {
+      "from": "RESETTING",
+      "to": "VERIFYING_RESET",
+      "game_tick": 268425,
+      "wall_s": 15.107,
+      "note": ""
+    },
+    {
+      "from": "VERIFYING_RESET",
+      "to": "COMPLETE",
+      "game_tick": 268425,
+      "wall_s": 0.0,
+      "note": ""
+    }
+  ],
+  "no_progress_events": 0,
+  "pause_events": []
+}

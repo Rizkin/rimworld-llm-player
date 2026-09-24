@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "baseline": "rimplayer_scenario_power_baseline",
+  "reload_tick": 237245,
+  "hostile_after": 1,
+  "hostile_presence_after": true,
+  "combat_phase_after": "NO_THREAT",
+  "population_after": 3,
+  "drafted_after": [],
+  "paused_after": false,
+  "windows_after": [
+    {
+      "window_type": "ImmediateWindow",
+      "force_pause": false
+    },
+    {
+      "window_type": "EditWindow_Log",
+      "force_pause": false
+    },
+    {
+      "window_type": "ImmediateWindow",
+      "force_pause": false
+    }
+  ],
+  "blocking_dialog": false,
+  "baseline_tick": 235557,
+  "baseline_colonist_ids": [
+    817,
+    820,
+    823
+  ],
+  "baseline_hostile_count": 1,
+  "baseline_hostile_presence": true,
+  "ambient_baseline_hostile_accepted": true,
+  "reconcile": "power_calm_reset_accept_baseline_ambient_hostile",
+  "note": "hostile_after=1 matches baseline_hostile_count; power injects no hostiles \u2014 ambient map enemy restored by reload must not RESET_FAIL after functional recovery PASS"
+}

@@ -1,0 +1,110 @@
+{
+  "save_name": "rimplayer_survival_pack_baseline",
+  "game_tick": 271621,
+  "colonist_ids": [
+    817,
+    823
+  ],
+  "drafted_ids": [],
+  "alerts": [
+    {
+      "label": "Low food",
+      "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 2\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+      "priority": "High",
+      "targets": [],
+      "cells": []
+    },
+    {
+      "label": "2 colonists idle",
+      "explanation": "These colonists are wandering idly:\n  - Jarf\r\n  - Hiore\n\nYou should probably find them something productive to do.",
+      "priority": "Medium",
+      "targets": [
+        817,
+        823
+      ],
+      "cells": []
+    },
+    {
+      "label": "Low medicine",
+      "explanation": "You have no medicine left in storage.\n\nBuy more medicine from traders.",
+      "priority": "High",
+      "targets": [],
+      "cells": []
+    },
+    {
+      "label": "Need meal source",
+      "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+      "priority": "Medium",
+      "targets": [],
+      "cells": []
+    },
+    {
+      "label": "Need recreation variety",
+      "explanation": "There are only 2 different recreation types available in Pandale, but at the current expectations level (very low), colonists need 3 different kinds of recreation to remain satisfied. Provide recreation variety supplying a new, different kind of recreation.\n\nAvailable recreation types:\n  - Solitary relaxation\r\n  - Social interaction\n\nMissing recreation types:\n  - Dexterity play\n  - Cerebral play\n  - Television watching\n  - Telescope study\n  - Music\n  - Chemical consumption\n  - Food consumption\n  - Reading\n\nNote: You can check the recreation type of any item in its stats page, accessible with the 'i' button.",
+      "priority": "Medium",
+      "targets": [],
+      "cells": []
+    },
+    {
+      "label": "Minor break risk",
+      "explanation": "These colonists are in a poor mood and may have a minor mental break at any time:\n  - Jarf\r\n\r\nCheck these colonists' Needs tab to see what's bothering them.\n\nTo make colonists feel better, you can do things like make them fancy meals, give them more recreation hours per day and nicer recreation objects, place them in beautiful environments, have them drink and smoke, and much more.",
+      "priority": "High",
+      "targets": [
+        817
+      ],
+      "cells": []
+    },
+    {
+      "label": "Brawler has ranged weapon",
+      "explanation": "One of your colonists has the Brawler personality trait, but is carrying a ranged weapon. This will make them very unhappy.",
+      "priority": "Medium",
+      "targets": [
+        817
+      ],
+      "cells": []
+    },
+    {
+      "label": "Need defenses",
+      "explanation": "You've been here some time and have probably been seen. Pirate raids will start soon.\n\nYou should prepare defenses, like sandbags or traps.",
+      "priority": "High",
+      "targets": [],
+      "cells": []
+    }
+  ],
+  "population": 2,
+  "map_id": 0,
+  "temperature": {
+    "temperature_c": 27.6485882,
+    "temperature_emergency": false,
+    "mode": null,
+    "temp_alerts": [],
+    "temp_alert": false,
+    "construction_priorities": {
+      "817": null,
+      "823": 3
+    },
+    "unfinished_critical_construction": 0,
+    "game_tick": 269106,
+    "safe_cell": null,
+    "candidate_count": 0,
+    "unresolvable_indoor_rooms": 0,
+    "temperature_safety_blocked": null
+  },
+  "construction_capable": [
+    {
+      "id": 817,
+      "priority": null,
+      "drafted": false
+    },
+    {
+      "id": 823,
+      "priority": 3,
+      "drafted": false
+    }
+  ],
+  "combat_phase": "NO_THREAT",
+  "program_state": "Playing",
+  "heartbeat_healthy": true,
+  "ticks_advancing": true,
+  "baseline_ready_status": "BASELINE_READY"
+}

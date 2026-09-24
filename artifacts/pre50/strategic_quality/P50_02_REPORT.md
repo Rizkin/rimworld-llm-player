@@ -1,9 +1,10 @@
-# P50-02 Strategic Quality — Offline Report
+# P50-02 Strategic Quality — Report
 
-**Branch:** `p50/02-strategic-quality`  
-**Worktree:** `D:\Rim_worldplayer-p50-02`  
-**Mode:** OFFLINE ONLY (sentinel RIMAPI; no live RimWorld)  
-**Status:** Tier-1 **PASS**; Tier-2 **NOT_RUN** (credentials absent)
+**Branch:** merged into `p50/integration`  
+**Worktree (origin):** `D:\Rim_worldplayer-p50-02`  
+**Mode:** OFFLINE (no live multiday required by plan)  
+**Freeze status:** **OFFLINE_PASS + TIER2_NOT_RUN** (`FROZEN.json` → `p50.P50_02`)  
+**Status:** Tier-1 **PASS**; Tier-2 **NOT_RUN** (`OPENAI_API_KEY` present in `.env` but **empty**; `has_cloud_credentials=false`; budget guard unused)
 
 ## Deliverables
 
@@ -43,9 +44,13 @@ Focused quality suite alone: **18 passed** (`tests/intelligence/quality` + `test
 - `tests/intelligence/quality/pawn_strategy_cases.json` (32)
 - `tests/intelligence/quality/quest_strategy_cases.json` (21)
 
-## Tier-2 note
+## Tier-2 note / freeze (Phase 3 step 3)
 
-`OPENAI_API_KEY` / `OPENROUTER_API_KEY` not present in worktree environment. Harness implements spend ledger, OpenRouter `/models` pricing estimate, and abort at $4.50 cumulative. Re-run with credentials to populate `live_model_eval/`.
+Re-checked on integration lane 2026-09-23:
+- `.env` has `OPENAI_API_KEY=` with **zero-length value** → Settings `openai_key_set=False`, `has_cloud_credentials=False`.
+- Per plan: do **not** burn budget; freeze as **OFFLINE_PASS + TIER2_NOT_RUN**.
+- `artifacts/pre50/strategic_quality/live_model_eval/TIER2_REPORT.json` remains `status=NOT_RUN`, `reason=credentials_missing`.
+- Harness still ready (≤$5 / abort $4.50) if a non-empty key is supplied later — not required for this freeze.
 
 ## Live portfolio explanation (0/0/3/6)
 

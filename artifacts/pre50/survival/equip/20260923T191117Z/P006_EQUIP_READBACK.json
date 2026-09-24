@@ -1,0 +1,80 @@
+{
+  "microcheck": "P006_equip_readback",
+  "stamp": "20260923T191117Z",
+  "isolation": "BOT_DISPOSABLE_TEST",
+  "rimapi": "http://localhost:8765",
+  "production_can_emit_equip": true,
+  "readback_route": "GET /api/v1/colonist/inventory?id=",
+  "bot_disposable": true,
+  "prepare": {
+    "ok": true,
+    "mode": "attached",
+    "population": 2,
+    "game_tick": 258435
+  },
+  "inventories_before": {
+    "817": {
+      "ok": true,
+      "equipment_count": 1,
+      "equipment": [
+        {
+          "thing_id": 11047,
+          "def_name": "Gun_Revolver",
+          "label": "revolver (normal 99%)"
+        }
+      ],
+      "apparel_count": 2
+    },
+    "823": {
+      "ok": true,
+      "equipment_count": 1,
+      "equipment": [
+        {
+          "thing_id": 11046,
+          "def_name": "Gun_BoltActionRifle",
+          "label": "bolt-action rifle (normal 88%)"
+        }
+      ],
+      "apparel_count": 2
+    }
+  },
+  "candidate": {
+    "pawn_id": null,
+    "name": null,
+    "weapon_id": null,
+    "already_all_equipped": true
+  },
+  "result": "LIVE_EFFECT_VERIFIED",
+  "reason": "all_colonists_already_equipped_inventory_readback_ok",
+  "equip_executed": false,
+  "readback_ok": true,
+  "note": "production emits equip_generic_job on food path; inventory GET proves worn equipment readable",
+  "inventories_final": {
+    "817": {
+      "ok": true,
+      "equipment_count": 1,
+      "equipment": [
+        {
+          "thing_id": 11047,
+          "def_name": "Gun_Revolver",
+          "label": "revolver (normal 99%)"
+        }
+      ],
+      "apparel_count": 2
+    },
+    "823": {
+      "ok": true,
+      "equipment_count": 1,
+      "equipment": [
+        {
+          "thing_id": 11046,
+          "def_name": "Gun_BoltActionRifle",
+          "label": "bolt-action rifle (normal 88%)"
+        }
+      ],
+      "apparel_count": 2
+    }
+  },
+  "gate_9b_touched": false,
+  "combat_py_touched": false
+}

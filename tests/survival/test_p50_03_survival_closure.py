@@ -255,9 +255,29 @@ def test_power_calm_reset_reconcile_sticky_presence() -> None:
     fixed = reconcile_power_calm_reset(raw)
     assert fixed["ok"] is True
     assert fixed["sticky_hostile_presence_ignored"] is True
-    # Real hostiles still fail.
-    bad = reconcile_power_calm_reset({**raw, "hostile_after": 2})
+    # Real hostiles still fail when count exceeds baseline ambient.
+    bad = reconcile_power_calm_reset({**raw, "hostile_after": 2, "baseline_hostile_count": 0})
     assert bad["ok"] is False
+
+
+def test_power_calm_reset_reconcile_baseline_ambient_hostile() -> None:
+    """185018Z: ambient enemy already in baseline; reload restores same count."""
+    raw = {
+        "ok": False,
+        "hostile_after": 1,
+        "hostile_presence_after": True,
+        "combat_phase_after": "NO_THREAT",
+        "population_after": 3,
+        "drafted_after": [],
+        "blocking_dialog": False,
+        "baseline_hostile_count": 1,
+    }
+    fixed = reconcile_power_calm_reset(raw)
+    assert fixed["ok"] is True
+    assert fixed["ambient_baseline_hostile_accepted"] is True
+    # Escalation beyond baseline ambient must still fail.
+    escalated = reconcile_power_calm_reset({**raw, "hostile_after": 2})
+    assert escalated["ok"] is False
 
 
 def test_watchdog_libs_action_effect_and_pending() -> None:

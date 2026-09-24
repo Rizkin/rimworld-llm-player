@@ -1,0 +1,111 @@
+﻿{
+  "ok": true,
+  "truth": {
+    "db_path": "D:\\Rim_worldplayer\\runtime\\data\\rimplayer.sqlite3",
+    "controller_db_path": "D:\\Rim_worldplayer\\runtime\\data\\rimplayer.sqlite3",
+    "db_paths_match": true,
+    "db_reachable": true,
+    "run_id": "970d5d15-c5d6-4253-8dd9-db08a137f853",
+    "timeline_id": "705cdcbb-f273-40f3-a257-1e7153d814be",
+    "latest_snapshot_at": "2026-09-23T19:35:47.502702+00:00",
+    "controller_heartbeat_at": "2026-09-23T19:35:48.006489+00:00",
+    "snapshot_age_seconds": 9.152507,
+    "heartbeat_age_seconds": 8.64872,
+    "counts": {
+      "runs": 1,
+      "timelines": 1,
+      "actions": 124,
+      "alerts": 6,
+      "alert_events": 12,
+      "failures": 0,
+      "planner_decisions": 0,
+      "saves": 1,
+      "grand_strategy_cycles": 0,
+      "strategic_epochs": 0,
+      "blocking_dialog_events": 0,
+      "rag_retrievals": 0
+    },
+    "row_counts": {
+      "runs": 1,
+      "timelines": 1,
+      "actions": 124,
+      "alerts": 6,
+      "alert_events": 12,
+      "failures": 0,
+      "planner_decisions": 0,
+      "saves": 1,
+      "grand_strategy_cycles": 0,
+      "strategic_epochs": 0,
+      "blocking_dialog_events": 0,
+      "rag_retrievals": 0
+    },
+    "projection_row_counts": {
+      "actions": 40,
+      "alerts": 6,
+      "failures": 0,
+      "planner_decisions": 0,
+      "saves": 1
+    },
+    "mismatches": [],
+    "projection_errors": [],
+    "data_health": {
+      "status": "OK",
+      "section_status": {
+        "run": "OK",
+        "timeline": "OK",
+        "snapshot": "OK",
+        "controller_heartbeat": "OK",
+        "actions": "OK",
+        "pending": "OK",
+        "alerts": "OK",
+        "planner_decisions": "NO_DATA",
+        "failures": "NO_DATA",
+        "saves": "OK",
+        "grand_strategy_cycles": "NO_DATA",
+        "strategic_epochs": "NO_DATA",
+        "rag_retrievals": "NO_DATA",
+        "blocking_dialog_events": "NO_DATA",
+        "blocking_dialog_attempts": "NO_DATA",
+        "blocking_dialog_resolutions": "NO_DATA",
+        "blocking_dialog_names": "NO_DATA"
+      },
+      "projection_errors": [],
+      "note": null
+    },
+    "websocket_status": "N/A"
+  },
+  "projection": {
+    "run_id": "970d5d15-c5d6-4253-8dd9-db08a137f853",
+    "timeline_id": "705cdcbb-f273-40f3-a257-1e7153d814be",
+    "badge": "LIVE",
+    "action_count": 40,
+    "alert_count": 6,
+    "failure_count": 0,
+    "data_health": {
+      "status": "OK",
+      "section_status": {
+        "run": "OK",
+        "timeline": "OK",
+        "snapshot": "OK",
+        "controller_heartbeat": "OK",
+        "actions": "OK",
+        "pending": "OK",
+        "alerts": "OK",
+        "planner_decisions": "NO_DATA",
+        "failures": "NO_DATA",
+        "saves": "OK",
+        "grand_strategy_cycles": "NO_DATA",
+        "strategic_epochs": "NO_DATA",
+        "rag_retrievals": "NO_DATA",
+        "blocking_dialog_events": "NO_DATA",
+        "blocking_dialog_attempts": "NO_DATA",
+        "blocking_dialog_resolutions": "NO_DATA",
+        "blocking_dialog_names": "NO_DATA"
+      },
+      "projection_errors": [],
+      "note": null
+    },
+    "controller_loop_ms_latest": 8573.829599888995,
+    "intelligence_refresh_ms_latest": 30.023599974811077
+  }
+}

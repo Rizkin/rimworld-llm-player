@@ -1,0 +1,285 @@
+{
+  "food_detected": true,
+  "food_production_response": true,
+  "food_work_priority_accepted": true,
+  "food_production_capability_unavailable": false,
+  "food_action_count": 12,
+  "action_intents": [
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 268934
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 269062
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 269161
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 269262
+    },
+    {
+      "source": "production",
+      "kind": "safe_hunt",
+      "semantic": "safe_hunt",
+      "tick": 269369
+    },
+    {
+      "source": "production",
+      "kind": "safe_hunt",
+      "semantic": "safe_hunt",
+      "tick": 269479
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 269625
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 269702
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 269750
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 269799
+    },
+    {
+      "source": "production",
+      "kind": "safe_hunt",
+      "semantic": "safe_hunt",
+      "tick": 269853
+    },
+    {
+      "source": "production",
+      "kind": "safe_hunt",
+      "semantic": "safe_hunt",
+      "tick": 269907
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 270016
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 270099
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 270159
+    },
+    {
+      "source": "reflexes",
+      "kind": "set_work_priority",
+      "semantic": "set_work_priority",
+      "tick": 270209
+    },
+    {
+      "source": "production",
+      "kind": "safe_hunt",
+      "semantic": "safe_hunt",
+      "tick": 270267
+    },
+    {
+      "source": "production",
+      "kind": "safe_hunt",
+      "semantic": "safe_hunt",
+      "tick": 270322
+    }
+  ],
+  "executor_results": [
+    {
+      "kind": "set_work_priority",
+      "result": "SUCCESS",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "SUCCESS",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "SUCCESS",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "SUCCESS",
+      "source": "reflexes"
+    },
+    {
+      "kind": "safe_hunt",
+      "result": "ACCEPTED_PENDING",
+      "source": "production"
+    },
+    {
+      "kind": "safe_hunt",
+      "result": "ACCEPTED_PENDING",
+      "source": "production"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "safe_hunt",
+      "result": "ALREADY_SATISFIED",
+      "source": "production"
+    },
+    {
+      "kind": "safe_hunt",
+      "result": "ALREADY_SATISFIED",
+      "source": "production"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "set_work_priority",
+      "result": "ALREADY_SATISFIED",
+      "source": "reflexes"
+    },
+    {
+      "kind": "safe_hunt",
+      "result": "ALREADY_SATISFIED",
+      "source": "production"
+    },
+    {
+      "kind": "safe_hunt",
+      "result": "ACCEPTED_PENDING",
+      "source": "production"
+    }
+  ],
+  "executor_routes": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "catalogue": [],
+  "forbidden_route_via_executor": false,
+  "detect_ticks": 737,
+  "response_ticks": 1124,
+  "effect_ticks": 1593,
+  "food_before": {
+    "food_days": 7.312499999999997,
+    "food_band": "STABLE",
+    "starving_colonists": 0,
+    "meal_stacks": 26,
+    "raw_food_stacks": 0,
+    "accessible_food_stacks": 10,
+    "food_alert": true,
+    "food_alerts": [
+      {
+        "label": "Low food",
+        "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 2\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+        "priority": "High",
+        "targets": [],
+        "cells": []
+      },
+      {
+        "label": "Need meal source",
+        "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+        "priority": "Medium",
+        "targets": [],
+        "cells": []
+      }
+    ],
+    "hunger_levels": [
+      0.283998549,
+      0.275998533
+    ],
+    "hunger_min": 0.275998533,
+    "hunger_exposed": true,
+    "game_tick": 266253
+  },
+  "capable_pawn": {
+    "id": 817,
+    "works": [
+      "Cooking",
+      "Growing",
+      "Hunting"
+    ],
+    "priorities": {
+      "Cooking": null,
+      "Growing": 3,
+      "Hunting": 3
+    },
+    "hunger": 0.283998549,
+    "job": null
+  },
+  "firefighter_priority_accepted": true,
+  "fire_production_response": true,
+  "fire_action_count": 6,
+  "food_safe_hunt_accepted": true
+}

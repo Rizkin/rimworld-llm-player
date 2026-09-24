@@ -1,0 +1,28 @@
+{
+  "ok": false,
+  "baseline": "rimplayer_scenario_power_baseline",
+  "reload_tick": 233369,
+  "hostile_after": 1,
+  "hostile_presence_after": true,
+  "combat_phase_after": "NO_THREAT",
+  "population_after": 3,
+  "drafted_after": [],
+  "paused_after": false,
+  "windows_after": [
+    {
+      "window_type": "ImmediateWindow",
+      "force_pause": false
+    },
+    {
+      "window_type": "ImmediateWindow",
+      "force_pause": false
+    }
+  ],
+  "blocking_dialog": false,
+  "baseline_tick": 233043,
+  "baseline_colonist_ids": [
+    817,
+    820,
+    823
+  ]
+}

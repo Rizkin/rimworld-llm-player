@@ -1,0 +1,349 @@
+{
+  "base_url": "http://localhost:8765",
+  "block_reason": null,
+  "bot_disposable": true,
+  "briefs": {
+    "commander": {
+      "degraded": true,
+      "degraded_domains": [
+        "DEFENSE",
+        "DLC",
+        "ECONOMY",
+        "LOCAL_MAP",
+        "RESOURCES",
+        "WORLD_FACTION_DATA=UNKNOWN",
+        "WORLD_QUESTS=UNOBSERVED"
+      ],
+      "freshness_code": null,
+      "freshness_ok": true,
+      "intelligence_snapshot_id": "11e28ff9-9f4f-4774-b91b-7a9c12bba412",
+      "observation_tick": 233000,
+      "strategic_synthesis_id": "dde78d51-37ae-4325-b2b4-50b38c04423c"
+    },
+    "grand": {
+      "degraded": true,
+      "degraded_domains": [
+        "DEFENSE",
+        "DLC",
+        "ECONOMY",
+        "LOCAL_MAP",
+        "RESOURCES",
+        "WORLD_FACTION_DATA=UNKNOWN",
+        "WORLD_QUESTS=UNOBSERVED"
+      ],
+      "freshness_code": null,
+      "freshness_ok": true,
+      "intelligence_snapshot_id": "11e28ff9-9f4f-4774-b91b-7a9c12bba412",
+      "observation_tick": 233000,
+      "strategic_synthesis_id": "dde78d51-37ae-4325-b2b4-50b38c04423c"
+    }
+  },
+  "combat_touched": false,
+  "connectivity": {
+    "candidates": [
+      "http://localhost:8765",
+      "http://127.0.0.1:8765",
+      "http://[::1]:8765"
+    ],
+    "configured_url": "http://localhost:8765",
+    "probes": [
+      {
+        "category": "TRANSPORT_SUCCESS",
+        "error_message": null,
+        "http_status": 200,
+        "ok": true,
+        "url": "http://localhost:8765"
+      },
+      {
+        "category": "NETWORK_FAILURE",
+        "error_message": "All connection attempts failed",
+        "http_status": null,
+        "ok": false,
+        "url": "http://127.0.0.1:8765"
+      },
+      {
+        "category": "UNPARSEABLE_RESPONSE",
+        "error_message": "response was not JSON",
+        "http_status": 400,
+        "ok": false,
+        "url": "http://[::1]:8765"
+      }
+    ],
+    "reachable": true,
+    "working_base_url": "http://localhost:8765"
+  },
+  "day": 3,
+  "game_tick": 233000,
+  "gameloop_path": "IntelligenceRuntime hooks identical to loop.py SCR-P50-01",
+  "gate9b_touched": false,
+  "hook_results": {
+    "commander": {
+      "elapsed_ms": 26.088899932801723,
+      "refresh_class": "COMMANDER_REFRESH",
+      "rows_written": 12,
+      "snapshot_id": "2dfc6cd0-32fa-4a26-9d60-2084c2396d17"
+    },
+    "grand": {
+      "elapsed_ms": 24.8581999912858,
+      "refresh_class": "GRAND_REFRESH",
+      "rows_written": 12,
+      "snapshot_id": "11e28ff9-9f4f-4774-b91b-7a9c12bba412"
+    },
+    "startup": {
+      "elapsed_ms": 133.81129992194474,
+      "notes": [
+        "world_cache hits=0 misses=1"
+      ],
+      "refresh_class": "FULL_STARTUP",
+      "rows_written": 16,
+      "snapshot_id": "a83d52da-59a0-417f-be59-c3326dc9ab00"
+    },
+    "strategic_poll": {
+      "elapsed_ms": 31.60099999513477,
+      "refresh_class": "FAST_DEPENDENCY",
+      "rows_written": 10,
+      "snapshot_id": "69d79f1d-f35d-4e3d-8fe2-fd6957ec6db1"
+    }
+  },
+  "host": "localhost",
+  "intelligence_mutations": 0,
+  "liv": [
+    {
+      "detail": "Playing map_id=0 tick=233000 pop=3 world_loaded=True",
+      "id": "RT001",
+      "status": "PASS"
+    },
+    {
+      "detail": "startup snapshot=a83d52da-59a0-417f-be59-c3326dc9ab00 rows_written=16 snapshots_table=44",
+      "id": "RT002",
+      "status": "PASS"
+    },
+    {
+      "detail": "forced COMMANDER_REFRESH snapshot=2dfc6cd0-32fa-4a26-9d60-2084c2396d17 rows=12",
+      "id": "RT003",
+      "status": "PASS"
+    },
+    {
+      "detail": "forced GRAND_REFRESH snapshot=11e28ff9-9f4f-4774-b91b-7a9c12bba412 rows=12",
+      "id": "RT004",
+      "status": "PASS"
+    },
+    {
+      "detail": "panel.present=True status=PARTIAL snapshots=44 world=2 synth=4 deltas=0",
+      "id": "RT005",
+      "status": "PASS"
+    },
+    {
+      "detail": "mutation_requests=0 block_mutations=True intelligence_mutations=0",
+      "id": "RT006",
+      "status": "PASS"
+    }
+  ],
+  "map_id": 0,
+  "mode": "LIVE",
+  "mutations": 0,
+  "normal_profile_touched": false,
+  "ok": true,
+  "panel": {
+    "present": true,
+    "status": "PARTIAL",
+    "store_reachable": true
+  },
+  "perf": {
+    "cache_hits": 0,
+    "cache_misses": 4,
+    "domains": {
+      "CAPABILITY": {
+        "avg_ms": 5.406,
+        "count": 4,
+        "total_ms": 21.623
+      },
+      "COLONY_SYSTEMS": {
+        "avg_ms": 2.962,
+        "count": 3,
+        "total_ms": 8.885
+      },
+      "CONSTRUCTION": {
+        "avg_ms": 2.309,
+        "count": 4,
+        "total_ms": 9.234
+      },
+      "DEFENSE": {
+        "avg_ms": 2.29,
+        "count": 3,
+        "total_ms": 6.87
+      },
+      "DLC": {
+        "avg_ms": 2.78,
+        "count": 2,
+        "total_ms": 5.561
+      },
+      "ECONOMY": {
+        "avg_ms": 2.427,
+        "count": 4,
+        "total_ms": 9.707
+      },
+      "HUMAN_CAPITAL": {
+        "avg_ms": 2.351,
+        "count": 4,
+        "total_ms": 9.403
+      },
+      "LOCAL_MAP": {
+        "avg_ms": 3.015,
+        "count": 1,
+        "total_ms": 3.015
+      },
+      "MAP_RESOURCES": {
+        "avg_ms": 2.242,
+        "count": 4,
+        "total_ms": 8.968
+      },
+      "PAWNS": {
+        "avg_ms": 2.553,
+        "count": 3,
+        "total_ms": 7.659
+      },
+      "QUESTS": {
+        "avg_ms": 2.67,
+        "count": 3,
+        "total_ms": 8.011
+      },
+      "SYNTHESIS": {
+        "avg_ms": 2.17,
+        "count": 8,
+        "total_ms": 17.361
+      },
+      "WILDLIFE": {
+        "avg_ms": 2.183,
+        "count": 3,
+        "total_ms": 6.55
+      },
+      "WORLD": {
+        "avg_ms": 15.39,
+        "count": 6,
+        "total_ms": 92.341
+      }
+    },
+    "last_refresh_ms": 24.8581999912858,
+    "refresh_cycles": 4,
+    "rows_written": 50
+  },
+  "population": 3,
+  "result": "LIVE_PASS",
+  "route_counts": {
+    "/api/v1/colonists": 1,
+    "/api/v1/colonists/detailed": 2,
+    "/api/v1/colonists/positions": 1,
+    "/api/v1/datetime": 2,
+    "/api/v1/def/all": 1,
+    "/api/v1/factions": 1,
+    "/api/v1/game/state": 2,
+    "/api/v1/map/animals": 2,
+    "/api/v1/map/buildings": 2,
+    "/api/v1/map/creatures/summary": 1,
+    "/api/v1/map/farm/summary": 2,
+    "/api/v1/map/ore": 1,
+    "/api/v1/map/power/info": 2,
+    "/api/v1/map/rooms": 2,
+    "/api/v1/map/terrain": 1,
+    "/api/v1/map/things": 2,
+    "/api/v1/map/weather": 1,
+    "/api/v1/map/work-tables": 2,
+    "/api/v1/map/zones": 2,
+    "/api/v1/maps": 3,
+    "/api/v1/mods/list": 1,
+    "/api/v1/quests": 1,
+    "/api/v1/research/progress": 2,
+    "/api/v1/research/summary": 2,
+    "/api/v1/research/tree": 2,
+    "/api/v1/resources/stored": 2,
+    "/api/v1/resources/summary": 2,
+    "/api/v1/traders/defs": 1,
+    "/api/v1/ui/alerts": 1,
+    "/api/v1/ui/windows": 1,
+    "/api/v1/version": 1,
+    "/api/v1/world/caravans": 1,
+    "/api/v1/world/grid": 1,
+    "/api/v1/world/player/settlements": 2,
+    "/api/v1/world/settlements": 1,
+    "/api/v1/world/sites": 1,
+    "/api/v1/world/tile": 1,
+    "/api/v2/colonists/detailed": 2
+  },
+  "row_counts": {
+    "intelligence_snapshots": 44,
+    "strategic_deltas": 0,
+    "strategic_synthesis": 4,
+    "world_dossiers": 2
+  },
+  "run_id": "p50-01-live-20260923T184704Z",
+  "savedata": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+  "soak_started": false,
+  "started_at": "2026-09-23T18:47:04.385933+00:00",
+  "store_path": "artifacts\\pre50\\intelligence_runtime\\intelligence_runtime_live_20260923T184704Z.db",
+  "suite": "qualify_intelligence_runtime",
+  "survival_pack_touched": false,
+  "timeline_id": "p50-01-tl-20260923T184704Z",
+  "wall_seconds": 35.268,
+  "world_probe": {
+    "base_url": "http://localhost:8765",
+    "captured_at": "2026-09-23T18:47:24.867212+00:00",
+    "map_id": 0,
+    "routes": {
+      "/api/v1/datetime": {
+        "category": "TRANSPORT_SUCCESS",
+        "http_status": 200,
+        "ok": true
+      },
+      "/api/v1/factions": {
+        "category": "TRANSPORT_SUCCESS",
+        "http_status": 200,
+        "ok": true
+      },
+      "/api/v1/mods/list": {
+        "category": "TRANSPORT_SUCCESS",
+        "http_status": 200,
+        "ok": true
+      },
+      "/api/v1/quests": {
+        "http_status": 200,
+        "ok": true
+      },
+      "/api/v1/traders/defs": {
+        "category": "TRANSPORT_SUCCESS",
+        "http_status": 200,
+        "ok": true
+      },
+      "/api/v1/version": {
+        "category": "TRANSPORT_SUCCESS",
+        "http_status": 200,
+        "ok": true
+      },
+      "/api/v1/world/caravans": {
+        "category": "TRANSPORT_SUCCESS",
+        "http_status": 200,
+        "ok": true
+      },
+      "/api/v1/world/grid": {
+        "category": "TRANSPORT_SUCCESS",
+        "http_status": 200,
+        "ok": true
+      },
+      "/api/v1/world/player/settlements": {
+        "category": "TRANSPORT_SUCCESS",
+        "http_status": 200,
+        "ok": true
+      },
+      "/api/v1/world/settlements": {
+        "category": "TRANSPORT_SUCCESS",
+        "http_status": 200,
+        "ok": true
+      },
+      "/api/v1/world/sites": {
+        "category": "TRANSPORT_SUCCESS",
+        "http_status": 200,
+        "ok": true
+      }
+    }
+  }
+}

@@ -664,12 +664,17 @@ def classify_power_outcome(
 
 
 def reconcile_power_calm_reset(reset: dict[str, Any]) -> dict[str, Any]:
-    """Upgrade sticky hostile_presence after a calm power restore.
+    """Upgrade sticky / ambient-hostile false RESET after a calm power restore.
 
     Live 155211Z: hostile_after=0, combat_phase=NO_THREAT, no drafts, but
     hostile_presence_after=true (alert/wound sensor) → RESET_FAIL stopped the suite
     after functional recovery PASS. Power injects no hostiles; treat count=0 + calm
     phase as ok and record the sticky flag.
+
+    Live 185018Z: pre_baseline already had hostile_count=1 (ambient map enemy,
+    combat_phase=NO_THREAT). Reload correctly restored that same count → RESET_FAIL
+    despite detection+recovery PASS. Accept when hostile_after matches the
+    baseline-recorded ambient count and the colony is otherwise calm.
     """
     out = dict(reset)
     if out.get("ok") is True:
@@ -680,21 +685,40 @@ def reconcile_power_calm_reset(reset: dict[str, Any]) -> dict[str, Any]:
     drafted = list(out.get("drafted_after") or [])
     blocking = bool(out.get("blocking_dialog"))
     population = int(out.get("population_after") or 0)
+    baseline_hostile = out.get("baseline_hostile_count")
+    try:
+        baseline_hostile_n = int(baseline_hostile) if baseline_hostile is not None else None
+    except (TypeError, ValueError):
+        baseline_hostile_n = None
     calm_phases = {"NO_THREAT", "THREAT_CLEAR", "RECOVERY"}
-    if (
-        hostile_after == 0
-        and phase in calm_phases
+    calm_colony = (
+        phase in calm_phases
         and not drafted
         and not blocking
         and population > 0
-        and presence
-    ):
+    )
+    if calm_colony and hostile_after == 0 and presence:
         out["ok"] = True
         out["sticky_hostile_presence_ignored"] = True
         out["reconcile"] = "power_calm_reset_ignore_sticky_presence"
         out["note"] = (
             "hostile_count=0 and calm combat_phase; sticky hostile_presence "
             "from alerts/wounds must not RESET_FAIL power suite"
+        )
+        return out
+    if (
+        calm_colony
+        and baseline_hostile_n is not None
+        and hostile_after == baseline_hostile_n
+        and hostile_after > 0
+    ):
+        out["ok"] = True
+        out["ambient_baseline_hostile_accepted"] = True
+        out["reconcile"] = "power_calm_reset_accept_baseline_ambient_hostile"
+        out["note"] = (
+            f"hostile_after={hostile_after} matches baseline_hostile_count; "
+            "power injects no hostiles — ambient map enemy restored by reload "
+            "must not RESET_FAIL after functional recovery PASS"
         )
     return out
 

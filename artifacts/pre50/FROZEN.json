@@ -1,20 +1,40 @@
 {
   "generated_at": "2026-09-23T16:36:00Z",
-  "updated_at": "2026-09-23T18:45:00Z",
+  "updated_at": "2026-09-23T20:00:00Z",
   "policy": "Freeze only after offline PASS plus the required live microcheck.",
   "frozen": {
-    "combat": {"state": "FROZEN", "since": "pre-campaign", "note": "untouched"},
+    "combat": {
+      "state": "FROZEN",
+      "since": "pre-campaign",
+      "note": "untouched"
+    },
     "temperature": {
       "state": "FROZEN",
       "offline": "PASS",
-      "live": "P003 classification PASS + P004 Goto effect PASS",
-      "artifact": "artifacts/scenarios/20260923T160908Z/temperature"
+      "live": "P003 classification PASS + P004 Goto effect PASS (REUSED) + selective 191138Z heat effect PASS",
+      "artifact_blocked": "artifacts/scenarios/20260923T152802Z/survival-open/temperature",
+      "artifact_safe": "artifacts/scenarios/20260923T160908Z/temperature",
+      "artifact_selective": "artifacts/scenarios/20260923T191138Z/survival-open/temperature"
     },
     "food": {
       "state": "FROZEN",
       "offline": "focused tests PASS",
-      "live": "FOOD EFFECT PASS food_days_up + raw_food_appeared",
-      "artifact": "artifacts/scenarios/20260923T161821Z/food"
+      "live": "FOOD EFFECT PASS food_days_up + raw_food_appeared (REUSED) + selective 191138Z PASS",
+      "artifact": "artifacts/scenarios/20260923T161821Z/food",
+      "artifact_selective": "artifacts/scenarios/20260923T191138Z/survival-open/food"
+    },
+    "power": {
+      "state": "FROZEN",
+      "offline": "PASS",
+      "live": "detection + toggle_building_power recovery + calm reset PASS",
+      "artifact": "artifacts/scenarios/20260923T190053Z/power",
+      "artifact_selective": "artifacts/scenarios/20260923T191138Z/survival-open/power",
+      "reset_reconcile": "sticky_presence + baseline_ambient_hostile"
+    },
+    "actions_equip": {
+      "state": "FROZEN",
+      "live": "production emits equip_generic_job; worn equipment via GET /api/v1/colonist/inventory",
+      "artifact": "artifacts/pre50/survival/equip/20260923T191117Z/P006_EQUIP_READBACK.json"
     },
     "dialogs": {
       "state": "FROZEN",
@@ -28,23 +48,21 @@
     }
   },
   "not_frozen": {
-    "power": "functional recovery PASS but harness RESET_FAIL on calm restore",
-    "actions_equip": "equip job ACCEPTED_PENDING; worn-equipment readback not verified",
-    "bills": "N/A — production food path does not emit bill_add"
+    "bills": "N/A \u2014 production food path does not emit bill_add"
   },
   "p50": {
-    "phase": "P50-INTEGRATION-OFFLINE",
-    "status": "OFFLINE_PASS",
-    "P50_01": "OFFLINE_PASS",
-    "P50_02": "OFFLINE_PASS",
-    "P50_03": "OFFLINE_PASS",
-    "P50_04": "OFFLINE_PASS",
-    "P50_05": "PENDING",
+    "phase": "P50-05",
+    "status": "AWAITING_OPERATOR_GO",
+    "P50_01": "LIVE_PASS",
+    "P50_02": "OFFLINE_PASS_TIER2_NOT_RUN",
+    "P50_03": "LIVE_PASS",
+    "P50_04": "LIVE_PASS",
+    "P50_05": "AWAITING_OPERATOR_GO",
     "combat": "FROZEN_PASS",
     "semantic_rag": "FROZEN_OFF",
     "gate_9b": "UNTOUCHED",
     "soak": "NOT_STARTED",
-    "live": "PENDING",
+    "live": "P50_05_SOAK50_PROPOSAL_ISSUED",
     "offline_gate": {
       "validate_kb": "PASS",
       "ruff": "PASS",
@@ -53,6 +71,86 @@
       "dashboard_npm_test": "22 passed",
       "dashboard_npm_build": "PASS"
     },
-    "note": "Serial integration 01→04 + SCRs complete. Live Phase 3 still pending (no RimWorld qualify / Gate 9B / soak)."
+    "P50_01_live": {
+      "result": "LIVE_PASS",
+      "mutations": 0,
+      "intelligence_mutations": 0,
+      "rimapi": "http://localhost:8765",
+      "isolation": "BOT_DISPOSABLE_TEST",
+      "tick": 233000,
+      "population": 3,
+      "wall_seconds": 35.268,
+      "artifact": "artifacts/pre50/intelligence_runtime/LIVE_RUNTIME_QUALIFY.json",
+      "report": "artifacts/pre50/intelligence_runtime/P50_01_REPORT.md",
+      "checks": "RT001-RT006 PASS"
+    },
+    "P50_03_live": {
+      "result": "LIVE_PASS",
+      "rimapi": "http://localhost:8765",
+      "isolation": "BOT_DISPOSABLE_TEST",
+      "report": "artifacts/pre50/survival/P50_03_REPORT.md",
+      "power": "PASS artifacts/scenarios/20260923T190053Z/power",
+      "food": "REUSED_PASS artifacts/scenarios/20260923T161821Z/food",
+      "temperature_unsafe": "REUSED_PASS artifacts/scenarios/20260923T152802Z/survival-open/temperature",
+      "temperature_safe": "REUSED_PASS artifacts/scenarios/20260923T160908Z/temperature",
+      "equip": "PASS artifacts/pre50/survival/equip/20260923T191117Z/P006_EQUIP_READBACK.json",
+      "selective_3_of_3": "PASS artifacts/scenarios/20260923T191138Z/survival-open",
+      "combat_waves": "SKIPPED_FROZEN",
+      "gate_9b_touched": false
+    },
+    "note": "P50-05 SOAK50_PROPOSAL issued (AWAITING_OPERATOR_GO=true, PRE50_READY=true). No soak50_lock. No runs_started. No Gate 9B / soak start until explicit operator GO.",
+    "P50_04_live": {
+      "result": "LIVE_PASS",
+      "rimapi": "http://localhost:8765",
+      "isolation": "BOT_DISPOSABLE_TEST",
+      "dashboard": "http://127.0.0.1:8787",
+      "db": "runtime/data/rimplayer.sqlite3",
+      "DASHBOARD_DB_MISMATCH": false,
+      "runs": [
+        "e4ec9b42-fe9b-4f27-9211-3176e921a3f8",
+        "970d5d15-c5d6-4253-8dd9-db08a137f853"
+      ],
+      "tick_advance_run1": "332720->360972",
+      "dashboard_only_restart": "PASS",
+      "browser_mcp": false,
+      "method": "HTTP_WS_dashboard_check",
+      "report": "artifacts/pre50/dashboard/LIVE_BROWSER_REPORT.md",
+      "p50_04_report": "artifacts/pre50/dashboard/P50_04_REPORT.md",
+      "gate_9b_touched": false
+    },
+    "P50_02_freeze": {
+      "result": "OFFLINE_PASS_TIER2_NOT_RUN",
+      "tier1": "PASS",
+      "tier2": "NOT_RUN",
+      "reason": "OPENAI_API_KEY_empty",
+      "report": "artifacts/pre50/strategic_quality/P50_02_REPORT.md",
+      "tier2_artifact": "artifacts/pre50/strategic_quality/live_model_eval/TIER2_REPORT.json"
+    },
+    "P50_05_pre50": {
+      "result": "PRE50_READY",
+      "PRE50_READY": true,
+      "command": "python -m rimplayer qualify pre50",
+      "report": "artifacts/pre50/PRE50_READINESS_REPORT.md",
+      "summary": "artifacts/pre50/PRE50_CHECK_SUMMARY.json",
+      "hierarchy": "REUSED_FROZEN artifacts/rimapi_live/hierarchy_smoke_32dd8b34-d11c-416e-83f5-5b342c9f35e9.json",
+      "dialogs": "REUSED_FROZEN artifacts/qualification/20260923T162001Z/07_dialogs",
+      "watchdogs": "offline PASS + P50-04 live supplement",
+      "save_endurance": "REUSED_LIFECYCLE 20260923T034809Z 3/3",
+      "soak50_lock": false,
+      "awaiting_operator_go": true,
+      "gate_9b_touched": false
+    },
+    "P50_05_proposal": {
+      "result": "AWAITING_OPERATOR_GO",
+      "PRE50_READY": true,
+      "AWAITING_OPERATOR_GO": true,
+      "proposal": "artifacts/soak50/SOAK50_PROPOSAL.json",
+      "readiness_summary": "artifacts/soak50/READY_FOR_SOAK50.md",
+      "soak50_lock": false,
+      "runs_started": false,
+      "reroll_after_start": false,
+      "gate_9b_touched": false,
+      "note": "Proposal issued. STOP until explicit operator GO; on GO revalidate fingerprints and refuse on drift before immutable lock + launch."
+    }
   }
 }

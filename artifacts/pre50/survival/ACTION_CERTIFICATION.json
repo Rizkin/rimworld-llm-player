@@ -2,7 +2,8 @@
   "track": "P50-03",
   "plan": "p50_closure_program_85d80550",
   "generated_at": "2026-09-23T18:15:00Z",
-  "mode": "offline_reuse_live_evidence",
+  "updated_at": "2026-09-23T19:15:56Z",
+  "mode": "p50_03_live_pass",
   "combat_frozen": true,
   "gate_9b_touched": false,
   "normal_profile_touched": false,
@@ -66,17 +67,18 @@
       "status": "LIVE_EFFECT_VERIFIED",
       "emitters": ["production"],
       "evidence": [
-        "20260923T155211Z power_outage_detected_recovered",
-        "offline RESET_FAIL calm-restore reconcile"
+        "20260923T190053Z power_outage_detected_recovered runner+functional PASS",
+        "20260923T191138Z survival-open power PASS",
+        "calm reset: sticky_presence + baseline_ambient_hostile reconcile"
       ]
     },
     {
       "semantic": "equip_generic_job",
-      "status": "LIVE_ACCEPTED",
+      "status": "LIVE_EFFECT_VERIFIED",
       "emitters": ["production", "combat"],
       "evidence": [
         "food path ACCEPTED_PENDING during 161821Z",
-        "worn-equipment readback deferred Phase 3 P006"
+        "P006 20260923T191117Z worn equipment via GET /api/v1/colonist/inventory"
       ]
     },
     {
@@ -102,5 +104,10 @@
     "temperature": ["TEMP_GOTO_ACCEPTED_NO_MOVEMENT", "TEMP_SAFETY_BLOCKED_NO_SAFE_LOCATION"],
     "power": ["UNKNOWN_NE_HEALTHY", "RESET_FAIL_RECONCILE", "DETECTION_FIXTURE"],
     "watchdogs_promoted": ["ACTION_NO_EFFECT_LOOP", "PENDING_ACTIONS_PAST_HORIZON"]
+  },
+  "p50_03_live": {
+    "result": "LIVE_PASS",
+    "report": "artifacts/pre50/survival/P50_03_REPORT.md",
+    "selective_3_of_3": "artifacts/scenarios/20260923T191138Z/survival-open"
   }
 }

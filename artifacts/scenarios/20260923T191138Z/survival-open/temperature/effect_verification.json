@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "before": {
+    "temperature_c": 55.0,
+    "temperature_emergency": true,
+    "mode": "heat",
+    "temp_alerts": [],
+    "temp_alert": false,
+    "construction_priorities": {
+      "817": null,
+      "823": 3
+    },
+    "unfinished_critical_construction": 0,
+    "game_tick": 274630,
+    "safe_cell": {
+      "x": 127,
+      "z": 142,
+      "score": 26.171566,
+      "distance": 2,
+      "source": "bed",
+      "mode": "heat"
+    },
+    "candidate_count": 4,
+    "unresolvable_indoor_rooms": 7,
+    "temperature_safety_blocked": null
+  },
+  "after": {
+    "temperature_c": 55.0,
+    "temperature_emergency": true,
+    "mode": "heat",
+    "temp_alerts": [],
+    "temp_alert": false,
+    "construction_priorities": {
+      "817": null,
+      "823": 3
+    },
+    "unfinished_critical_construction": 0,
+    "game_tick": 275304,
+    "safe_cell": {
+      "x": 127,
+      "z": 142,
+      "score": 21.083496099999998,
+      "distance": 0,
+      "source": "bed",
+      "mode": "heat"
+    },
+    "candidate_count": 4,
+    "unresolvable_indoor_rooms": 7,
+    "temperature_safety_blocked": null
+  },
+  "effect": {
+    "ok": true,
+    "reasons": [
+      "moved_toward_safe_cell"
+    ],
+    "job_labels_seen": [],
+    "accepted_action_result_alone_not_pass": true,
+    "admin_priority_alone_not_pass": false,
+    "stationary_goto_not_pass": false,
+    "pawns_before_count": 2,
+    "pawns_after_count": 2,
+    "still_unsafe": true
+  },
+  "accepted_action_result_alone_not_pass": true
+}
