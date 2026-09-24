@@ -188,6 +188,7 @@ def build_parser() -> argparse.ArgumentParser:
             "soak",
             "intelligence",
             "intelligence-runtime",
+            "pre50",
         ],
     )
     qualify.add_argument(
@@ -272,25 +273,6 @@ def build_parser() -> argparse.ArgumentParser:
     latency_openrouter.add_argument("--warmup", type=int, default=20)
     latency_openrouter.add_argument("--seed", type=int, default=42)
     latency_openrouter.add_argument("--max-cost-usd", type=float, default=5.0)
-
-    latency_depth = latency_sub.add_parser(
-        "needle-depth",
-        help="paired Needle 3 20-layer vs 16-layer benchmark; does not call RIMAPI",
-    )
-    latency_depth.add_argument("--layers", type=int, nargs="+", default=[20, 16])
-    latency_depth.add_argument("--cases", type=int, default=100)
-    latency_depth.add_argument("--warmup", type=int, default=20)
-    latency_depth.add_argument("--seed", type=int, default=42)
-    latency_depth.add_argument("--dump-quality", action=argparse.BooleanOptionalAction, default=True)
-    latency_depth.add_argument("--realistic-repeats", type=int, default=1)
-
-    latency_opt = latency_sub.add_parser(
-        "needle-opt",
-        help="Needle 16L + compact context optimization bench; does not call RIMAPI",
-    )
-    latency_opt.add_argument("--cases", type=int, default=100)
-    latency_opt.add_argument("--warmup", type=int, default=20)
-    latency_opt.add_argument("--seed", type=int, default=42)
 
     caps = sub.add_parser("capabilities", help="classify the live endpoint dump; does not call RIMAPI")
     caps_sub = caps.add_subparsers(dest="capabilities_command", required=True)
@@ -1963,36 +1945,6 @@ def cmd_latency(settings: Settings, ns: argparse.Namespace) -> int:
                 seed=ns.seed,
                 max_cost_usd=ns.max_cost_usd,
             )
-        )
-    if ns.latency_command == "needle-depth":
-        if ns.cases <= 0:
-            print("cases must be positive", flush=True)
-            return 2
-        if ns.realistic_repeats <= 0:
-            print("realistic-repeats must be positive", flush=True)
-            return 2
-        from rimplayer.latency.depth import run_needle_depth_benchmark
-
-        return run_needle_depth_benchmark(
-            settings,
-            layers=[int(item) for item in ns.layers],
-            cases=ns.cases,
-            warmup=ns.warmup,
-            seed=ns.seed,
-            dump_quality=bool(ns.dump_quality),
-            realistic_repeats=ns.realistic_repeats,
-        )
-    if ns.latency_command == "needle-opt":
-        if ns.cases <= 0:
-            print("cases must be positive", flush=True)
-            return 2
-        from rimplayer.latency.optimization import run_needle_optimization_benchmark
-
-        return run_needle_optimization_benchmark(
-            settings,
-            cases=ns.cases,
-            warmup=ns.warmup,
-            seed=ns.seed,
         )
     print("unknown latency command", flush=True)
     return 2

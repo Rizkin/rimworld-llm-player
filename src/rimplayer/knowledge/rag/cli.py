@@ -184,6 +184,8 @@ def _cmd_query(ns: Any, settings: Any, out: TextIO) -> int:
 
 
 def _cmd_eval(ns: Any, settings: Any, out: TextIO) -> int:
+    """Validate eval corpus only (phase-4 runner removed from active package)."""
+    _ = settings
     cases_path = getattr(ns, "cases", None)
     if cases_path is None:
         cases_path = Path("tests/rag/eval_cases.json")
@@ -197,18 +199,7 @@ def _cmd_eval(ns: Any, settings: Any, out: TextIO) -> int:
         out.write(f"ERROR: eval corpus invalid: {type(exc).__name__}: {exc}\n")
         return 2
     out.write(f"eval_cases: {len(cases)}\n")
-    try:
-        from rimplayer.knowledge.rag.phase4_runner import run_phase4
-
-        summary = run_phase4(settings=settings)
-    except Exception as exc:  # noqa: BLE001
-        out.write(f"ERROR: phase4 eval failed: {type(exc).__name__}: {exc}\n")
-        return 2
-    out.write(f"semantic_decision: {summary.get('semantic_decision')}\n")
-    out.write(f"needle_verdict: {summary.get('needle_verdict')}\n")
-    out.write(f"hard_recall_gain_pp: {summary.get('hard_recall_gain_pp')}\n")
-    out.write(f"hybrid_p95_ms: {summary.get('hybrid_p95_ms')}\n")
-    out.write(f"artifacts: {summary.get('artifacts_dir')}\n")
+    out.write("phase4_runner: archived (corpus validation only)\n")
     return 0
 
 

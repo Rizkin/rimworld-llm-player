@@ -49,12 +49,13 @@ rimplayer = "rimplayer.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+exclude = ["archive*"]
 
 [tool.ruff]
 line-length = 120
 target-version = "py311"
 src = ["src", "tests"]
-extend-exclude = ["research"]
+extend-exclude = ["research", "archive"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
@@ -66,16 +67,19 @@ select = ["E", "F", "I", "UP", "B"]
 python_version = "3.11"
 strict = true
 packages = ["rimplayer"]
+mypy_path = "src"
 warn_unused_ignores = true
 warn_redundant_casts = true
 disallow_untyped_defs = true
 no_implicit_optional = true
+exclude = "(^|/)archive/"
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
 pythonpath = ["src"]
+norecursedirs = ["archive", ".*", "build", "dist", "node_modules", "research", "artifacts", "runtime"]
 markers = [
   "live: tests that require a running RimWorld + RIMAPI instance",
   "live_write: mutation probes that require a disposable bot-owned colony",

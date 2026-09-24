@@ -4,7 +4,7 @@ import pytest
 
 from rimplayer.config import AiMode, Settings
 from rimplayer.planner.cloud import CloudPlanner
-from rimplayer.planner.graph import compile_graph, plan
+from rimplayer.planner.graph import plan
 from rimplayer.planner.needle import NeedlePlanner
 from rimplayer.planner.router import build_observation
 from rimplayer.state import ColonyState
@@ -12,7 +12,6 @@ from rimplayer.state import ColonyState
 
 @pytest.mark.asyncio
 async def test_langgraph_optional_and_no_plan() -> None:
-    compile_graph()
     settings = Settings(ai_mode=AiMode.NONE)
     colony = ColonyState()
     obs = build_observation(colony, [], [])

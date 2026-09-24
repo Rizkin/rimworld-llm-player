@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from collections.abc import Callable
 from typing import Any
 
 from rimplayer.config import Settings
@@ -9,15 +8,6 @@ from rimplayer.planner.needle import NeedlePlanner
 from rimplayer.planner.router import run_route
 from rimplayer.planner.state import GraphState, PlannerObservation
 from rimplayer.state import ColonyState
-
-
-def _langgraph_available() -> bool:
-    try:
-        import langgraph  # type: ignore[import-not-found]  # noqa: F401
-
-        return True
-    except ImportError:
-        return False
 
 
 async def plan(
@@ -58,25 +48,3 @@ async def plan(
     graph_state.final_proposals = list(decision.proposals)
     graph_state.validation_results = [str(item) for item in (decision.raw.get("validation") or [])]
     return graph_state
-
-
-def compile_graph() -> Callable[..., Any] | None:
-    if not _langgraph_available():
-        return None
-    from langgraph.graph import END, START, StateGraph  # type: ignore[import-not-found]
-
-    builder = StateGraph(dict)
-
-    async def snapshot(state: dict[str, Any]) -> dict[str, Any]:
-        return state
-
-    async def need_planning(state: dict[str, Any]) -> dict[str, Any]:
-        return state
-
-    builder.add_node("snapshot", snapshot)
-    builder.add_node("need_planning", need_planning)
-    builder.add_edge(START, "snapshot")
-    builder.add_edge("snapshot", "need_planning")
-    builder.add_edge("need_planning", END)
-    compiled = builder.compile()
-    return compiled  # type: ignore[no-any-return]

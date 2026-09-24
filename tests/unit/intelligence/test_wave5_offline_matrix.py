@@ -53,11 +53,6 @@ from rimplayer.intelligence.models.world import (
     QuestDossier,
     QuestOpportunityBand,
 )
-from rimplayer.intelligence.rag_queries import (
-    grand_rag_query,
-    needle_rag_enabled,
-    topics_from_synthesis,
-)
 from rimplayer.intelligence.refresh import IntelligenceRefreshManager
 from rimplayer.models import FoodBand
 from rimplayer.state import ColonyState
@@ -145,17 +140,6 @@ def test_m004_recruitment_backup_doctor_social() -> None:
     roles = {n.role for n in hc.recruitment_needs.needs}
     assert RoleFamily.DOCTOR in roles or RoleFamily.SOCIAL_WARDEN in roles
     assert any(n.priority in {"P0", "P1"} for n in hc.recruitment_needs.needs)
-
-
-def test_m005_grand_retrieval_topics() -> None:
-    bundle, _, _, _ = build_temperate_bundle()
-    synth = synthesize(bundle)
-    topics = topics_from_synthesis(synth)
-    joined = " ".join(topics)
-    assert any(t in joined for t in ("defense", "winter", "geothermal", "power", "capability", "human_capital"))
-    query = grand_rag_query(synth, bundle=bundle)
-    assert query is not None
-    assert needle_rag_enabled() is False
 
 
 # ---------------------------------------------------------------------------

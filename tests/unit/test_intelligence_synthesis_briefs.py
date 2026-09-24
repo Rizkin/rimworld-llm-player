@@ -58,21 +58,12 @@ from rimplayer.intelligence.models.world import (
     QuestOpportunityBand,
     WorldDossier,
 )
-from rimplayer.intelligence.rag_queries import (
-    commander_rag_query,
-    grand_rag_query,
-    needle_rag_enabled,
-    needle_rag_query,
-    topics_from_synthesis,
-)
-from rimplayer.knowledge.models import KnowledgeLayer
 from rimplayer.models import FoodBand
 
 ROOT = Path(__file__).resolve().parents[2] / "src" / "rimplayer" / "intelligence"
 K_MODULES = (
     ROOT / "analyzers" / "synthesis.py",
     ROOT / "context.py",
-    ROOT / "rag_queries.py",
     ROOT / "models" / "synthesis.py",
     ROOT / "models" / "briefs.py",
     ROOT / "models" / "bundle.py",
@@ -307,22 +298,6 @@ def test_needle_compact_no_full_dossier() -> None:
     assert "PawnDossier" not in needle.text
     assert "hediff" not in needle.text.casefold()
     assert commander.objectives
-
-
-def test_rag_grand_commander_needle_off() -> None:
-    bundle = _bundle_critical_food_spf()
-    synth = synthesize(bundle)
-    topics = topics_from_synthesis(synth)
-    assert topics
-    grand_q = grand_rag_query(synth, bundle=bundle)
-    assert grand_q is not None
-    assert grand_q.layer == KnowledgeLayer.GRAND
-    assert grand_q.topics
-    cmd_q = commander_rag_query(synth, bundle=bundle)
-    assert cmd_q is not None
-    assert cmd_q.layer == KnowledgeLayer.COMMANDER
-    assert needle_rag_enabled() is False
-    assert needle_rag_query(synth, bundle=bundle) is None
 
 
 def test_models_package_exports_wave3() -> None:
