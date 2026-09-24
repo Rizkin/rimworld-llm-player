@@ -1,0 +1,48 @@
+{
+  "timestamp_utc": "2026-09-24T05:28:46Z",
+  "note": "ACTIVE-CORE-01 Phase 0 freeze; lightweight tags (no git user.email for annotated)",
+  "branches": [
+    {
+      "name": "p50/01-intelligence-runtime",
+      "commit": "a1c089f6012534dc955efd2f2280f347da734d12",
+      "worktree": "D:\\Rim_worldplayer-p50-01",
+      "tag": "snapshot/p50-01-before-active-core"
+    },
+    {
+      "name": "p50/02-strategic-quality",
+      "commit": "b4b3f82fc100b5971da33072bae483bad2eb2571",
+      "worktree": "D:\\Rim_worldplayer-p50-02",
+      "tag": "snapshot/p50-02-before-active-core"
+    },
+    {
+      "name": "p50/03-survival-closure",
+      "commit": "6fd51ebaab7b98089ddce1bf8b511b62014015be",
+      "worktree": "D:\\Rim_worldplayer-p50-03",
+      "tag": "snapshot/p50-03-before-active-core"
+    },
+    {
+      "name": "p50/04-command-center-truth",
+      "commit": "9c34cc766451c2626b0a63c7538d4a602b451d8e",
+      "worktree": "D:\\Rim_worldplayer-p50-04",
+      "tag": "snapshot/p50-04-before-active-core"
+    },
+    {
+      "name": "p50/integration",
+      "commit": "0416c15ca2e7d737a9a3c155b8f35876db8b0cd7",
+      "worktree": "D:\\Rim_worldplayer",
+      "tag": "snapshot/p50-integration-before-active-core",
+      "additional_tags": ["pre-active-core-20260924"]
+    }
+  ],
+  "tags": [
+    "snapshot/p50-01-before-active-core",
+    "snapshot/p50-02-before-active-core",
+    "snapshot/p50-03-before-active-core",
+    "snapshot/p50-04-before-active-core",
+    "snapshot/p50-integration-before-active-core",
+    "pre-active-core-20260924"
+  ],
+  "active_core_branch": "refactor/active-core-01",
+  "active_core_base": "p50/integration",
+  "active_core_base_commit": "0416c15ca2e7d737a9a3c155b8f35876db8b0cd7"
+}
