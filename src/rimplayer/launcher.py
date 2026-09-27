@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import hashlib
 import os
+import re
 import subprocess
 import time
 import xml.etree.ElementTree as ET
@@ -210,38 +212,115 @@ def isolated_prefs_path(savedata: Path) -> Path:
     return savedata / "Config" / "Prefs.xml"
 
 
-def ensure_run_in_background_prelaunch(savedata: Path) -> dict[str, Any]:
-    """Set isolated Prefs.xml runInBackground=True. Never touches the user profile."""
-    if savedata.resolve() == USER_LUDEON_CONFIG.resolve():
+# ADR-V2.1-002 isolated bot-profile pause policy. Values are the serialized
+# Verse enum / bool names verified live in Phase 1A (v2_pause_prefs_qual/20260927_210137):
+# AutomaticPauseMode {Never=0, MajorThreat=1, AnyThreat=2, AnyLetter=3}.
+ISOLATED_PREFS_POLICY: tuple[tuple[str, str], ...] = (
+    ("automaticPauseMode", "Never"),
+    ("pauseOnLoad", "False"),
+    ("runInBackground", "True"),
+)
+_PREFS_ALLOWED_VALUES: dict[str, frozenset[str]] = {
+    "automaticPauseMode": frozenset({"Never", "MajorThreat", "AnyThreat", "AnyLetter"}),
+    "pauseOnLoad": frozenset({"True", "False"}),
+    "runInBackground": frozenset({"True", "False"}),
+}
+
+
+class PrefsPolicyError(LaunchError):
+    pass
+
+
+def _refuse_normal_profile(path: Path) -> None:
+    target = path.resolve()
+    user = USER_LUDEON_CONFIG.resolve()
+    if target == user or target.is_relative_to(user):
         raise RuntimeError("refusing to use the user's normal RimWorld profile")
-    if not is_bot_disposable_session(savedata):
-        raise RuntimeError("Prefs.xml fallback requires BOT_DISPOSABLE_TEST")
-    path = isolated_prefs_path(savedata)
-    path.parent.mkdir(parents=True, exist_ok=True)
+
+
+def read_prefs_values(path: Path, keys: tuple[str, ...]) -> dict[str, str | None]:
     if not path.exists():
-        root = ET.Element("PrefsData")
-        child = ET.SubElement(root, "runInBackground")
-        child.text = "True"
-        ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
-        log.info("created isolated Prefs.xml with runInBackground=True")
-        return {"path": str(path), "changed": True, "created": True, "value": True}
-    tree = ET.parse(path)
-    root = tree.getroot()
-    elem = root.find("runInBackground")
-    if elem is None:
-        elem = ET.SubElement(root, "runInBackground")
-    previous = (elem.text or "").strip()
-    changed = previous != "True"
-    elem.text = "True"
-    if changed:
-        tree.write(path, encoding="utf-8", xml_declaration=True)
-        log.info("patched isolated Prefs.xml runInBackground %s -> True", previous)
+        return dict.fromkeys(keys)
+    try:
+        root = ET.parse(path).getroot()
+    except ET.ParseError:
+        return dict.fromkeys(keys)
+    values: dict[str, str | None] = {}
+    for key in keys:
+        elem = root.find(key)
+        values[key] = None if elem is None else (elem.text or "").strip()
+    return values
+
+
+def _set_prefs_element(text: str, key: str, value: str) -> str:
+    """Replace one top-level ``<key>..</key>`` element in place; append if missing."""
+    pattern = re.compile(rf"<{key}\s*(?:/>|>[^<]*</{key}>)")
+    replacement = f"<{key}>{value}</{key}>"
+    if pattern.search(text):
+        return pattern.sub(replacement, text, count=1)
+    close = text.rfind("</PrefsData>")
+    if close < 0:
+        raise PrefsPolicyError("isolated Prefs.xml has no PrefsData root")
+    return f"{text[:close]}  {replacement}\n{text[close:]}"
+
+
+def ensure_isolated_prefs_policy(
+    savedata: Path,
+    policy: tuple[tuple[str, str], ...] = ISOLATED_PREFS_POLICY,
+) -> dict[str, Any]:
+    """Pin isolated Prefs.xml to ``policy`` and re-verify. Never touches the user profile."""
+    _refuse_normal_profile(savedata)
+    if not is_bot_disposable_session(savedata):
+        raise RuntimeError("isolated Prefs.xml policy requires BOT_DISPOSABLE_TEST")
+    for key, value in policy:
+        allowed = _PREFS_ALLOWED_VALUES.get(key)
+        if allowed is None or value not in allowed:
+            raise PrefsPolicyError(f"unverified Prefs policy value {key}={value}")
+    path = isolated_prefs_path(savedata)
+    _refuse_normal_profile(path)
+    keys = tuple(key for key, _ in policy)
+    before = read_prefs_values(path, keys)
+    created = not path.exists()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = (
+        '<?xml version="1.0" encoding="utf-8"?>\n<PrefsData>\n</PrefsData>\n'
+        if created
+        else path.read_text(encoding="utf-8")
+    )
+    changed_keys = [key for key, value in policy if before.get(key) != value]
+    if created or changed_keys:
+        for key, value in policy:
+            text = _set_prefs_element(text, key, value)
+        path.write_text(text, encoding="utf-8")
+        log.info(
+            "pinned isolated Prefs.xml policy %s (was %s)",
+            ",".join(f"{k}={v}" for k, v in policy),
+            ",".join(f"{k}={before.get(k)}" for k in keys),
+        )
+    after = read_prefs_values(path, keys)
+    mismatched = {key: after.get(key) for key, value in policy if after.get(key) != value}
+    if mismatched:
+        raise PrefsPolicyError(f"isolated Prefs.xml policy not applied: {mismatched}")
     return {
         "path": str(path),
-        "changed": changed,
-        "created": False,
+        "created": created,
+        "changed": bool(created or changed_keys),
+        "changed_keys": changed_keys,
+        "before": before,
+        "after": after,
+        "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+    }
+
+
+def ensure_run_in_background_prelaunch(savedata: Path) -> dict[str, Any]:
+    """Set isolated Prefs.xml runInBackground=True. Never touches the user profile."""
+    report = ensure_isolated_prefs_policy(savedata, (("runInBackground", "True"),))
+    return {
+        "path": report["path"],
+        "changed": report["changed"],
+        "created": report["created"],
         "value": True,
-        "previous": previous,
+        "previous": report["before"].get("runInBackground") or "",
     }
 
 
@@ -249,6 +328,7 @@ class Launcher:
     def __init__(self, settings: Settings | None = None) -> None:
         self.settings = settings or get_settings()
         self.session: IsolatedSession | None = None
+        self.last_prefs_policy: dict[str, Any] | None = None
 
     def savedata_dir(self) -> Path:
         return self.settings.isolated_savedata_dir()
@@ -270,7 +350,7 @@ class Launcher:
     def launch(self, session: IsolatedSession, extra_args: list[str] | None = None) -> subprocess.Popen[bytes] | None:
         self.assert_not_user_profile(session.savedata)
         if session.is_disposable:
-            ensure_run_in_background_prelaunch(session.savedata)
+            self.last_prefs_policy = ensure_isolated_prefs_policy(session.savedata)
         cmd = resolve_launch_command(self.settings, session.savedata)
         if extra_args:
             cmd = [*cmd, *extra_args]

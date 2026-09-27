@@ -8,6 +8,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, TypeVar, cast
 
+from rimplayer.blocking_dialog.classify import blocking_dialogs
 from rimplayer.config import Settings, difficulty_def_name_for_start, get_settings
 from rimplayer.dialogs import (
     blocking_startup_windows,
@@ -86,6 +87,11 @@ QUEUE_BACKOFF = "QUEUE_BACKOFF"
 QUEUE_VERSION_PROBE = "QUEUE_VERSION_PROBE"
 MAP_RELOAD = "MAP_RELOAD"
 TRANSITION_WAIT = "TRANSITION_WAIT"
+BLOCKING_DIALOG_WAIT = "BLOCKING_DIALOG_WAIT"
+
+# Incident classes distinct from a simulation stall; restart does not clear them.
+INCIDENT_BLOCKING_DIALOG = "BLOCKING_DIALOG"
+INCIDENT_OPERATOR_PAUSE = "OPERATOR_PAUSE"
 
 _T = TypeVar("_T")
 
@@ -103,10 +109,12 @@ class SimulationStalledError(LifecycleError):
         *,
         subreason: str | None = None,
         deadline_stage: str | None = None,
+        incident_class: str | None = None,
     ) -> None:
         super().__init__(message)
         self.subreason = subreason
         self.deadline_stage = deadline_stage
+        self.incident_class = incident_class
 
 
 def _is_randy(storyteller: object) -> bool:
@@ -185,6 +193,7 @@ class Lifecycle:
         self._post_terminal_mutations: int = 0
         self._deadline_mutation_outcome: str | None = None
         self._stages_started_after_terminal: int = 0
+        self._incident_class: str | None = None
         self.last_recovery_telemetry: dict[str, object] = {}
         self.run_id: str | None = None
         self.stall_recorder: StallIncidentRecorder | None = StallIncidentRecorder(
@@ -214,6 +223,24 @@ class Lifecycle:
         self._post_terminal_mutations = 0
         self._deadline_mutation_outcome = None
         self._stages_started_after_terminal = 0
+        self._incident_class = None
+
+    @property
+    def incident_class(self) -> str | None:
+        return self._incident_class
+
+    def _default_deadline_stage(self) -> str:
+        if self._incident_class == INCIDENT_BLOCKING_DIALOG:
+            return BLOCKING_DIALOG_WAIT
+        return VERIFY_TICK
+
+    def note_external_progress(self, tick: int) -> None:
+        """Tick advanced outside recover(): close the open stall episode so a later
+        episode binds a fresh T0 instead of inheriting this one's deadline."""
+        if self._terminalized or not self.stall_active:
+            return
+        self._finish_stall_blackbox(tick_after=tick, recovered=True)
+        self._reset_stall_tracking()
 
     def bind_progress_deadline(
         self,
@@ -259,6 +286,7 @@ class Lifecycle:
                 ENGINEERING_SIMULATION_STALLED,
                 subreason=GLOBAL_RECOVERY_DEADLINE_EXCEEDED,
                 deadline_stage=self._deadline_stage or stage,
+                incident_class=self._incident_class,
             )
 
     def _append_stage_timeline(
@@ -328,10 +356,12 @@ class Lifecycle:
             global_deadline_ms=180_000.0,
             DEADLINE_MUTATION_OUTCOME=self._deadline_mutation_outcome,
             recovery_stage_timeline=list(self._recovery_stage_timeline),
+            incident_class=self._incident_class,
         )
         recorder = self.stall_recorder
         if recorder is not None and recorder.active is not None:
             for key in (
+                "incident_class",
                 "subreason",
                 "deadline_stage",
                 "deadline_slip_ms",
@@ -361,6 +391,7 @@ class Lifecycle:
             ENGINEERING_SIMULATION_STALLED,
             subreason=GLOBAL_RECOVERY_DEADLINE_EXCEEDED,
             deadline_stage=stage,
+            incident_class=self._incident_class,
         )
 
     async def _await_deadline_stage(
@@ -693,6 +724,7 @@ class Lifecycle:
             self._soft_no_progress > 0
             or self._strong_attempts > 0
             or self._stall_since is not None
+            or self._progress_origin_monotonic is not None
         )
 
     @property
@@ -1403,7 +1435,7 @@ class Lifecycle:
             )
         now = self._now()
         if self._frozen_ceiling_exceeded(now=now):
-            stage = self._deadline_stage or VERIFY_TICK
+            stage = self._deadline_stage or self._default_deadline_stage()
             if self._deadline_active():
                 self._raise_deadline(stage)
             self._finish_stall_blackbox(
@@ -1411,7 +1443,7 @@ class Lifecycle:
                 recovered=False,
                 reason=ENGINEERING_SIMULATION_STALLED,
             )
-            raise SimulationStalledError()
+            raise SimulationStalledError(incident_class=self._incident_class)
         health = self.transport.queue_health
         if not health.recovery_attempted:
             try:
@@ -1427,7 +1459,7 @@ class Lifecycle:
                 raise
             if outcome in {"healthy", "recovered", "reloaded"}:
                 return
-            if outcome == "paused_unknown":
+            if outcome in {"paused_unknown", "blocking_dialog", "operator_pause"}:
                 return
             if outcome == "transition_wait":
                 return
@@ -1488,21 +1520,22 @@ class Lifecycle:
         await self.restart_and_load(verified)
 
     def _controller_pause_owned(self, ctx: dict[str, object]) -> bool:
+        """Controller-held pause lifecycle may release. A native force-pause window is
+        not controller-owned, and an OPERATOR lease is never auto-resumed."""
         if ctx.get("lifecycle_exclusive"):
             return True
+        owner = str(ctx.get("pause_owner") or "").strip().upper()
+        if owner == "OPERATOR":
+            return False
         if ctx.get("pause_lease"):
             return True
-        owner = str(ctx.get("pause_owner") or "").strip().upper()
-        if owner in {
+        return owner in {
             "COMMANDER_REVIEW",
             "GRAND_STRATEGY_REVIEW",
             "BLOCKING_DIALOG",
             "LIFECYCLE",
-        }:
-            return True
-        if ctx.get("force_pause_dialog"):
-            return True
-        return False
+            "QUALIFICATION",
+        }
 
     def _transition_in_progress(self, ctx: dict[str, object]) -> bool:
         if ctx.get("save_load_restart"):
@@ -1538,6 +1571,9 @@ class Lifecycle:
             if isinstance(item, dict)
             and str(item.get("type") or item.get("window_type") or "")
         ]
+        blocking_types = [
+            item.window_type or "unknown" for item in blocking_dialogs(list(windows))
+        ]
         return {
             "paused": bool(state.paused) if state is not None else None,
             "speed": int(state.speed) if state is not None else None,
@@ -1546,6 +1582,7 @@ class Lifecycle:
             "pause_owner": str(pause_owner) if pause_owner is not None else None,
             "pause_lease": pause_lease,
             "force_pause_dialog": force_pause,
+            "blocking_dialog_types": blocking_types,
             "lifecycle_exclusive": self._lifecycle_poll(),
             "save_load_restart": bool(self._lifecycle_poll() and self.relaunch_attempts > 0),
             "controller_phase": (
@@ -1666,14 +1703,15 @@ class Lifecycle:
                 verified_progress=False,
                 reason=ENGINEERING_SIMULATION_STALLED,
                 frozen_s=round(now - (self._stall_since or now), 1),
+                incident_class=self._incident_class,
                 **{k: ctx[k] for k in ("paused", "speed", "pause_owner", "program_state")},
             )
             if self._deadline_active():
-                self._raise_deadline(VERIFY_TICK, tick_after=tick)
+                self._raise_deadline(self._default_deadline_stage(), tick_after=tick)
             self._finish_stall_blackbox(
                 tick_after=tick, recovered=False, reason=ENGINEERING_SIMULATION_STALLED
             )
-            raise SimulationStalledError()
+            raise SimulationStalledError(incident_class=self._incident_class)
 
         if self._transition_in_progress(ctx):
             wait_s = TRANSITION_WAIT_SECONDS
@@ -1713,6 +1751,11 @@ class Lifecycle:
         speed_raw = ctx.get("speed")
         speed_val = int(speed_raw) if isinstance(speed_raw, int) else 0
         paused = bool(ctx.get("paused")) or speed_val == 0
+        blocking_types = ctx.get("blocking_dialog_types")
+        if paused and isinstance(blocking_types, list) and blocking_types:
+            return self._hold_incident(INCIDENT_BLOCKING_DIALOG, ctx, tick)
+        if paused and str(ctx.get("pause_owner") or "").upper() == "OPERATOR":
+            return self._hold_incident(INCIDENT_OPERATOR_PAUSE, ctx, tick)
         if paused and self._controller_pause_owned(ctx):
             await self._release_controller_pause(tick)
             advanced, after = await self._verify_tick_progress(
@@ -1789,6 +1832,29 @@ class Lifecycle:
         if self._soft_no_progress >= SOFT_NO_PROGRESS_MAX:
             return await self._escalate_strong_or_engineering(tick)
         return "simulation_still_stalled"
+
+    def _hold_incident(self, incident_class: str, ctx: dict[str, object], tick: int) -> str:
+        """Pause is not a simulation stall: no mutation, no soft counter, no restart.
+        The T0 deadline still bounds the episode (terminal carries incident_class)."""
+        self._incident_class = incident_class
+        self._emit_recovery_telemetry(
+            recovery_level=incident_class.lower(),
+            incident_class=incident_class,
+            restart_attempted=False,
+            save_loaded=False,
+            tick_before=tick,
+            tick_after=tick,
+            verified_progress=False,
+            paused=True,
+            speed=ctx.get("speed"),
+            pause_owner=ctx.get("pause_owner"),
+            blocking_dialog_types=ctx.get("blocking_dialog_types"),
+        )
+        recorder = self.stall_recorder
+        if recorder is not None and recorder.active is not None:
+            recorder.active.incident["incident_class"] = incident_class
+            recorder.active.incident["blocking_dialog_types"] = ctx.get("blocking_dialog_types")
+        return incident_class.lower()
 
     async def _escalate_strong_or_engineering(self, tick: int) -> str:
         if self._strong_attempts >= STRONG_RECOVERY_MAX:

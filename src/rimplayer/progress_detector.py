@@ -19,6 +19,7 @@ TOTAL_UNRESOLVED_NO_PROGRESS_BOUND_SECONDS = 180.0
 # Finite grace for known temporary conditions. Does not reset T0.
 EXCLUSION_GRACE_SECONDS: dict[str, float] = {
     "CONTROLLER_OWNED_PAUSE": 30.0,
+    "BLOCKING_DIALOG": 30.0,
     "LIFECYCLE_EXCLUSIVE": 45.0,
     "MAP_TRANSITION": 45.0,
 }
@@ -26,6 +27,8 @@ EXCLUSION_GRACE_SECONDS: dict[str, float] = {
 
 class ExclusionType(StrEnum):
     CONTROLLER_OWNED_PAUSE = "CONTROLLER_OWNED_PAUSE"
+    # Native force-pause window: not a controller pause, never owned by a lease.
+    BLOCKING_DIALOG = "BLOCKING_DIALOG"
     LIFECYCLE_EXCLUSIVE = "LIFECYCLE_EXCLUSIVE"
     MAP_TRANSITION = "MAP_TRANSITION"
     NONE = "NONE"
@@ -135,15 +138,17 @@ class ProgressDetector:
         program = (obs.program_state or "").strip().lower()
         if program and program not in {"playing", ""}:
             return ExclusionType.MAP_TRANSITION
+        if obs.force_pause_dialog:
+            return ExclusionType.BLOCKING_DIALOG
         owner = str(obs.pause_owner or "").strip().upper()
         if obs.pause_lease or owner in {
             "COMMANDER_REVIEW",
             "GRAND_STRATEGY_REVIEW",
             "BLOCKING_DIALOG",
             "LIFECYCLE",
+            "QUALIFICATION",
+            "OPERATOR",
         }:
-            return ExclusionType.CONTROLLER_OWNED_PAUSE
-        if obs.force_pause_dialog:
             return ExclusionType.CONTROLLER_OWNED_PAUSE
         return None
 

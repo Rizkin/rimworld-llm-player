@@ -3,7 +3,6 @@ from __future__ import annotations
 import asyncio
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
 
 from rimplayer.arbiter import IntentArbiter
 from rimplayer.authorization import AuthorizationError, authorize, mutation_for_semantic
@@ -11,6 +10,7 @@ from rimplayer.intents import ActionIntent
 from rimplayer.ledger import Ledger
 from rimplayer.logging import get_logger
 from rimplayer.models import ActionClass, ActionResult, TransportCategory
+from rimplayer.pause_coordinator import PauseCoordinator, PauseLease
 from rimplayer.state import ColonyState
 from rimplayer.transport import Transport
 from rimplayer.verification import Verifier
@@ -34,15 +34,6 @@ def _benign_api_refusal(message: str) -> bool:
 
 
 @dataclass
-class PauseLease:
-    owner: str
-    acquired_at: datetime
-    max_wall_seconds: float
-    previous_speed: int
-    active: bool = True
-
-
-@dataclass
 class ExecutorContext:
     run_id: str | None = None
     timeline_id: str | None = None
@@ -50,10 +41,18 @@ class ExecutorContext:
     world_seed: str | None = None
     starting_tile: str | None = None
     pause_allowed: bool = False
-    pause_lease: PauseLease | None = None
+    pause_coordinator: PauseCoordinator = field(default_factory=PauseCoordinator)
     missing_capabilities: set[str] = field(default_factory=set)
     selected_fallbacks: dict[str, str] = field(default_factory=dict)
     diagnostic_probe: bool = False
+
+    @property
+    def pause_lease(self) -> PauseLease | None:
+        return self.pause_coordinator.active
+
+    @property
+    def pause_owner(self) -> str | None:
+        return self.pause_coordinator.owner
 
 
 class ActionExecutor:
@@ -266,21 +265,3 @@ class ActionExecutor:
             args=intent.args,
             result=result.value,
         )
-
-    async def acquire_pause_lease(
-        self, owner: str, previous_speed: int, max_wall_seconds: float = 8.0
-    ) -> PauseLease | None:
-        if not self.context.pause_allowed:
-            return None
-        lease = PauseLease(
-            owner=owner,
-            acquired_at=datetime.now(UTC),
-            max_wall_seconds=max_wall_seconds,
-            previous_speed=previous_speed,
-        )
-        self.context.pause_lease = lease
-        return lease
-
-    def pause_expired(self, lease: PauseLease) -> bool:
-        elapsed = (datetime.now(UTC) - lease.acquired_at).total_seconds()
-        return elapsed >= lease.max_wall_seconds

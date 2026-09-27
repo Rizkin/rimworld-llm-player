@@ -37,6 +37,7 @@ from rimplayer.models import (
     RunStatus,
 )
 from rimplayer.observer import Observer
+from rimplayer.pause_coordinator import PauseCoordinator
 from rimplayer.saves import SaveManager
 from rimplayer.tile_select import RANDOM_CLIMATES, pick_benchmark_assignments
 from rimplayer.watchdog import Watchdog
@@ -553,8 +554,8 @@ class BenchmarkRunner:
         if context is not None:
             context.run_id = None
             context.timeline_id = None
-            if hasattr(context, "pause_owner"):
-                context.pause_owner = None
+            if hasattr(context, "pause_coordinator"):
+                context.pause_coordinator = PauseCoordinator()
         self.observer.run_id = None
         self.observer.timeline_id = None
         self.saves.run_id = None

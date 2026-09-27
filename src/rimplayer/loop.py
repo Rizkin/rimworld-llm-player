@@ -49,6 +49,12 @@ from rimplayer.map_analyst import MapAnalyst
 from rimplayer.medical import medical_intents
 from rimplayer.models import PRIORITY_RANK, ActionClass, ActionResult, CombatPhase, Priority
 from rimplayer.observer import Observer
+from rimplayer.pause_coordinator import (
+    PauseCoordinator,
+    PauseLease,
+    owner_for_pause_label,
+    owner_for_resume_label,
+)
 from rimplayer.planner.cloud import cloud_planner_for
 from rimplayer.planner.commander_client import last_commander_call_record, request_commander_plan
 from rimplayer.planner.graph import plan as graph_plan
@@ -1283,6 +1289,7 @@ class GameLoop:
                     if saved:
                         self.last_save_tick = state.game_tick
                 # Pure zero-progress: wall-clock from last tick advance (not watchdog alone).
+                self._check_pause_lease_expiry(int(state.game_tick))
                 pause_owner = None
                 pause_lease = False
                 ctx = getattr(self.executor, "context", None)
@@ -1313,6 +1320,8 @@ class GameLoop:
                         force_pause_dialog=force_pause,
                     )
                 )
+                if diagnosis.reason == "tick_advanced":
+                    self.lifecycle.note_external_progress(int(state.game_tick))
                 need_recover = diagnosis.should_diagnose
                 if wd.should_queue_recover or wd.should_relaunch:
                     verified = self.saves.latest_verified()
@@ -1371,6 +1380,9 @@ class GameLoop:
                         # Verified progress elsewhere resets via next observe().
                         if int(self.observer.state.game_tick) > int(state.game_tick):
                             self._progress_detector.note_progress(
+                                int(self.observer.state.game_tick)
+                            )
+                            self.lifecycle.note_external_progress(
                                 int(self.observer.state.game_tick)
                             )
                 if state.derived.living_colonists == 0:
@@ -2057,7 +2069,71 @@ class GameLoop:
                 status=score.assessment.value,
             )
 
+    def _pause_coordinator(self) -> PauseCoordinator | None:
+        coordinator = getattr(getattr(self.executor, "context", None), "pause_coordinator", None)
+        return coordinator if isinstance(coordinator, PauseCoordinator) else None
+
+    def _check_pause_lease_expiry(self, tick: int) -> None:
+        coordinator = self._pause_coordinator()
+        if coordinator is None:
+            return
+        incident = coordinator.check_expiry()
+        if incident is None:
+            return
+        from rimplayer.failures import record_exception
+
+        record_exception(
+            self.ledger,
+            component="pause_coordinator",
+            category="PAUSE_LEASE_EXPIRED",
+            message=f"pause lease {incident['lease_id']} owner={incident['owner']} expired",
+            severity="medium",
+            run_id=self.run_id,
+            game_tick=tick,
+            operation="pause_lease",
+            diagnostic=incident,
+        )
+
     async def _game_speed(self, speed: int, tick: int, label: str) -> bool:
+        """Only controller pause/resume path; every speed-0 POST holds one lease owner."""
+        coordinator = self._pause_coordinator()
+        lease: PauseLease | None = None
+        if speed == 0 and coordinator is not None:
+            owner = owner_for_pause_label(label)
+            if owner is None:
+                log.warning("controller pause label %s has no lease owner; not pausing", label)
+                return False
+            lease = coordinator.acquire(owner, label, tick=tick)
+            if lease is None:
+                log.warning(
+                    "pause lease for %s rejected: held by %s", owner.value, coordinator.owner
+                )
+                return False
+        elif speed != 0 and coordinator is not None:
+            resume_owner = owner_for_resume_label(label)
+            active = coordinator.active
+            if resume_owner is None and active is not None:
+                log.info("speed restore %s skipped: pause lease held by %s", label, active.owner)
+                return False
+            if resume_owner is not None and active is not None and active.owner != resume_owner:
+                log.warning(
+                    "resume %s by %s refused: lease held by %s",
+                    label,
+                    resume_owner.value,
+                    active.owner.value,
+                )
+                return False
+        ok = await self._post_game_speed(speed, tick, label)
+        if coordinator is not None:
+            if speed == 0 and not ok and lease is not None:
+                coordinator.release(lease.lease_id, lease.owner)
+            elif speed != 0 and ok:
+                resume_owner = owner_for_resume_label(label)
+                if resume_owner is not None:
+                    coordinator.release_owner(resume_owner)
+        return ok
+
+    async def _post_game_speed(self, speed: int, tick: int, label: str) -> bool:
         kind = "pause" if speed == 0 else "set_speed"
         result = await self.executor.execute(
             intent(

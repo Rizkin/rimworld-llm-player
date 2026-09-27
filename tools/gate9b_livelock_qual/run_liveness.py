@@ -26,6 +26,7 @@ from rimplayer.lifecycle import (
 )
 from rimplayer.models import SessionProvenance
 from rimplayer.observer import Observer
+from rimplayer.pause_coordinator import LeaseOwner, PauseCoordinator
 from rimplayer.saves import SaveManager
 from rimplayer.state import ColonyState
 from rimplayer.transport import Transport
@@ -125,7 +126,7 @@ async def case_frozen_never_recovered(life: Lifecycle) -> dict[str, Any]:
             return frozen
 
     life.observer = FrozenObs()  # type: ignore[assignment]
-    life.executor.context.pause_owner = None
+    life.executor.context.pause_coordinator = PauseCoordinator()
     life._reset_stall_tracking()
     # Strong restart is real RimWorld work; stub so qual stays recovery-seam + time-bounded.
     life.restart_and_load = AsyncMock()  # type: ignore[method-assign]
@@ -195,7 +196,9 @@ async def case_advancing_recovered(life: Lifecycle) -> dict[str, Any]:
 
     state = await life.observer.poll_fast(lifecycle=True)
     if state.paused or state.speed == 0:
-        life.executor.context.pause_owner = "LIFECYCLE"
+        life.executor.context.pause_coordinator.acquire(
+            LeaseOwner.QUALIFICATION, "liveness-unpause", tick=state.game_tick
+        )
         await life.executor.execute(
             intent(
                 source="lifecycle",
