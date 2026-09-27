@@ -46,6 +46,8 @@ class ActionResult(StrEnum):
     CAPABILITY_MISSING = "CAPABILITY_MISSING"
     CIRCUIT_OPEN = "CIRCUIT_OPEN"
     INVALIDATED_BY_ROLLBACK = "INVALIDATED_BY_ROLLBACK"
+    # Precondition: game paused with no known owner; map-progression action not posted.
+    DEFERRED_PAUSED_UNKNOWN = "DEFERRED_PAUSED_UNKNOWN"
 
 
 class Priority(StrEnum):

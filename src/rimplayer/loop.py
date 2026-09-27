@@ -1246,6 +1246,8 @@ class GameLoop:
                 for item in sort_intents(intents):
                     result = await self.executor.execute(item)
                     self.last_action = f"{item.kind}:{result.value}"
+                    if result == ActionResult.DEFERRED_PAUSED_UNKNOWN:
+                        continue
                     self.day0.note_result(item, result, self.executor.last_api_error)
                     self.combat.note_draft_result(item, result)
                     # SCR-P50-03: action-effect spam / no-effect loop watchdog.

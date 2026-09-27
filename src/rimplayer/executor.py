@@ -33,6 +33,25 @@ def _benign_api_refusal(message: str) -> bool:
     return "not found" in text and "thing" in text
 
 
+MAP_PROGRESSION_CLASSES = frozenset(
+    {ActionClass.DESIGNATION, ActionClass.JOB, ActionClass.LONG_RUNNING}
+)
+_TIME_CONTROL_SEMANTICS = frozenset({"pause", "set_speed"})
+
+
+def _paused_unknown_blocks(
+    intent: ActionIntent, state: ColonyState, pause_owner: str | None
+) -> bool:
+    """Map-progression actions need game time; never post them into an unowned pause."""
+    if intent.action_class not in MAP_PROGRESSION_CLASSES:
+        return False
+    if intent.semantic in _TIME_CONTROL_SEMANTICS:
+        return False
+    if not (state.paused or state.speed == 0):
+        return False
+    return pause_owner is None
+
+
 @dataclass
 class ExecutorContext:
     run_id: str | None = None
@@ -124,6 +143,10 @@ class ActionExecutor:
         now_tick = before.game_tick
         if intent.semantic in self.context.missing_capabilities:
             result = ActionResult.CAPABILITY_MISSING
+            self._persist(intent, result, now_tick)
+            return result
+        if _paused_unknown_blocks(intent, before, getattr(self.context, "pause_owner", None)):
+            result = ActionResult.DEFERRED_PAUSED_UNKNOWN
             self._persist(intent, result, now_tick)
             return result
         deferred = self.arbiter.decide(intent, now_tick)
