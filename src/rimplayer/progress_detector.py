@@ -8,13 +8,15 @@ from __future__ import annotations
 
 import time
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from enum import StrEnum
 from typing import Any
 
 NO_PROGRESS_DETECTION_BOUND_SECONDS = 60.0
 TOTAL_UNRESOLVED_NO_PROGRESS_BOUND_SECONDS = 180.0
+# Frozen qualification threshold: candidate at most 3s after it is due (60s -> 63s).
+CANDIDATE_SCHEDULING_TOLERANCE_SECONDS = 3.0
 
 # Finite grace for known temporary conditions. Does not reset T0.
 EXCLUSION_GRACE_SECONDS: dict[str, float] = {
@@ -81,9 +83,13 @@ class ProgressDetector:
     first_same_tick_monotonic: float | None = None
     stall_candidate_created_utc: str | None = None
     stall_candidate_monotonic: float | None = None
+    candidate_tolerance_s: float = CANDIDATE_SCHEDULING_TOLERANCE_SECONDS
     _exclusion_type: str | None = None
     _exclusion_started_mono: float | None = None
     _exclusion_started_utc: str | None = None
+    _last_obs: ProgressObservation | None = None
+    # A listener-seen advance the GameLoop has not yet reported as tick_advanced.
+    _advance_unreported: bool = False
     monotonic_clock: Callable[[], float] = field(default=time.monotonic)
 
     def _mono(self, now: float | None = None) -> float:
@@ -97,6 +103,8 @@ class ProgressDetector:
         self.first_same_tick_monotonic = None
         self.stall_candidate_created_utc = None
         self.stall_candidate_monotonic = None
+        self._last_obs = None
+        self._advance_unreported = False
         self._clear_exclusion()
 
     def _clear_exclusion(self) -> None:
@@ -120,10 +128,40 @@ class ProgressDetector:
         self.stall_candidate_monotonic = None
         self._clear_exclusion()
 
+    def note_tick(self, tick: int, *, now: float | None = None) -> bool:
+        """Verified advance seen by any existing observer read. Never starts or delays a stall."""
+        if self.last_tick is None or tick <= self.last_tick:
+            return False
+        self.note_progress(tick, now=now)
+        self._advance_unreported = True
+        return True
+
     def global_deadline_monotonic(self) -> float | None:
         if self.last_progress_monotonic is None:
             return None
         return self.last_progress_monotonic + self.total_bound_s
+
+    def candidate_due_monotonic(self) -> float | None:
+        """Earliest moment the contract requires a candidate: T0+60, or grace end, never past T0+180."""
+        if self.last_progress_monotonic is None:
+            return None
+        due = self.last_progress_monotonic + self.detection_bound_s
+        if self._exclusion_type is not None and self._exclusion_started_mono is not None:
+            grace = EXCLUSION_GRACE_SECONDS.get(self._exclusion_type, 30.0)
+            due = max(due, self._exclusion_started_mono + grace)
+        return min(due, self.last_progress_monotonic + self.total_bound_s)
+
+    def check_timer(self, *, now: float | None = None, utc: str | None = None) -> StallDiagnosis | None:
+        """Evaluate the last observation at ``now`` without I/O, so candidate creation does not
+        wait for the next GameLoop pass. Returns None before the first observation."""
+        last = self._last_obs
+        if last is None or self.last_tick is None or self.last_progress_monotonic is None:
+            return None
+        mono = self._mono(now)
+        return self._no_progress(
+            replace(last, game_tick=self.last_tick, monotonic=mono, utc=utc or self._now_utc()),
+            from_timer=True,
+        )
 
     def remaining_budget_s(self, *, now: float | None = None) -> float | None:
         deadline = self.global_deadline_monotonic()
@@ -165,6 +203,7 @@ class ProgressDetector:
     def observe(self, obs: ProgressObservation) -> StallDiagnosis:
         now = obs.monotonic
         utc = obs.utc
+        self._last_obs = obs
 
         if self.last_tick is None or self.last_progress_monotonic is None:
             self.note_progress(obs.game_tick, now=now, utc=utc)
@@ -184,8 +223,11 @@ class ProgressDetector:
                 reason="initialized",
             )
 
-        if obs.game_tick > self.last_tick:
-            self.note_progress(obs.game_tick, now=now, utc=utc)
+        advanced = obs.game_tick > self.last_tick
+        if advanced or (self._advance_unreported and obs.game_tick == self.last_tick):
+            if advanced:
+                self.note_progress(obs.game_tick, now=now, utc=utc)
+            self._advance_unreported = False
             return StallDiagnosis(
                 should_diagnose=False,
                 last_progress_monotonic=self.last_progress_monotonic,
@@ -201,14 +243,19 @@ class ProgressDetector:
                 exclusion_expired=False,
                 reason="tick_advanced",
             )
+        return self._no_progress(obs, from_timer=False)
 
-        # Same or regressing tick: no verified progress.
-        if self.first_same_tick_observed_utc is None:
+    def _no_progress(self, obs: ProgressObservation, *, from_timer: bool) -> StallDiagnosis:
+        """Same or regressing tick. Timer evaluations never create observation evidence."""
+        now = obs.monotonic
+        utc = obs.utc
+        assert self.last_progress_monotonic is not None
+        if self.first_same_tick_observed_utc is None and not from_timer:
             self.first_same_tick_observed_utc = utc
             self.first_same_tick_monotonic = now
 
         excl = self._classify_exclusion(obs)
-        if excl is not None:
+        if excl is not None and not from_timer:
             # Start grace once; re-entry must not reset the clock or T0.
             if self._exclusion_type is None:
                 self._exclusion_type = excl.value
@@ -315,6 +362,10 @@ class ProgressDetector:
         grace_ms = None
         if self._exclusion_type is not None:
             grace_ms = EXCLUSION_GRACE_SECONDS.get(self._exclusion_type, 30.0) * 1000.0
+        due = self.candidate_due_monotonic()
+        over_due_ms = None
+        if due is not None and self.stall_candidate_monotonic is not None:
+            over_due_ms = (self.stall_candidate_monotonic - due) * 1000.0
         return {
             "last_tick_advance_utc": self.last_progress_utc,
             "last_tick_advance_monotonic": self.last_progress_monotonic,
@@ -324,6 +375,13 @@ class ProgressDetector:
             "last_progress_to_first_repeat_ms": first_repeat_ms,
             "last_progress_to_candidate_ms": to_candidate_ms,
             "DETECTOR_BOUND_VIOLATED": violation,
+            "TOTAL_DEADLINE_BOUND_VIOLATED": violation,
+            "candidate_due_monotonic": due,
+            "candidate_over_due_ms": over_due_ms,
+            "candidate_tolerance_ms": self.candidate_tolerance_s * 1000.0,
+            "CANDIDATE_BOUND_VIOLATED": (
+                over_due_ms is not None and over_due_ms > self.candidate_tolerance_s * 1000.0
+            ),
             "exclusion_type": self._exclusion_type,
             "exclusion_started": self._exclusion_started_utc,
             "exclusion_grace_ms": grace_ms,

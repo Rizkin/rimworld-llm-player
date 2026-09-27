@@ -230,10 +230,16 @@ class Observer:
         self._sse_connected = False
         self.state = ColonyState()
         self.wakeup_callback: Callable[[str], None] | None = None
+        # Receives every game tick this observer reads; must not perform I/O.
+        self.tick_callback: Callable[[int], object] | None = None
         self.paused = False
         self._config_save_path: Path | None = None
         self._fast_pawns: list[dict[str, Any]] = []
         self._detailed_pawns: list[dict[str, Any]] = []
+
+    def _notify_tick(self, tick: int) -> None:
+        if self.tick_callback is not None and tick > 0:
+            self.tick_callback(tick)
 
     def bind_run(
         self,
@@ -411,6 +417,7 @@ class Observer:
         day = ticks // 60000 if ticks else int((datetime_data or {}).get("day") or 0)
         hostiles = hostiles_from_creatures(creatures)
         self.state.game_tick = ticks
+        self._notify_tick(ticks)
         self.state.day = day
         self.state.paused = bool(game.get("is_paused") or game.get("paused"))
         self.state.speed = int(game.get("speed") or (0 if self.state.paused else 1))
@@ -487,6 +494,7 @@ class Observer:
                 if isinstance(game, dict):
                     ticks = int(game.get("game_tick") or game.get("ticks") or 0)
                     self.state.game_tick = ticks
+                    self._notify_tick(ticks)
                     self.state.paused = bool(game.get("is_paused") or game.get("paused"))
                     self.state.storyteller = game.get("storyteller")
                 self.state.lifecycle_phase = LifecyclePhase.MAP_LOADED

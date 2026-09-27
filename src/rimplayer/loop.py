@@ -85,6 +85,9 @@ from rimplayer.watchdog import Watchdog
 
 log = get_logger(__name__)
 
+# Well inside CANDIDATE_SCHEDULING_TOLERANCE_SECONDS (3s).
+DETECTOR_TIMER_PERIOD_SECONDS = 1.0
+
 
 def collect_deterministic_intents(
     state: ColonyState,
@@ -793,6 +796,8 @@ class GameLoop:
         dialogs = BlockingDialogManager(self.ledger, run_id=self.run_id, timeline_id=timeline)
         heartbeat = asyncio.create_task(self._heartbeat_loop(dialogs, epochs, grand, council))
         heartbeat.add_done_callback(self._on_heartbeat_done)
+        self.observer.tick_callback = self._progress_detector.note_tick
+        detector_timer = asyncio.create_task(self._detector_timer_loop())
         self.observer.bind_run(ledger=self.ledger, run_id=self.run_id, timeline_id=timeline)
         from rimplayer.dashboard.broadcaster import broadcaster
 
@@ -1401,8 +1406,12 @@ class GameLoop:
                 await asyncio.sleep(settings.fast_poll_seconds)
         finally:
             heartbeat.cancel()
+            detector_timer.cancel()
+            self.observer.tick_callback = None
             with contextlib.suppress(asyncio.CancelledError):
                 await heartbeat
+            with contextlib.suppress(asyncio.CancelledError):
+                await detector_timer
             alerts.close(self.observer.state.game_tick)
             await self.observer.stop_sse()
         payload = {
@@ -1477,6 +1486,12 @@ class GameLoop:
             operation="heartbeat_loop",
             recoverable=False,
         )
+
+    async def _detector_timer_loop(self) -> None:
+        """Create the stall candidate when due even while the GameLoop is busy. Memory only, no RIMAPI."""
+        while self.run_id is not None:
+            self._progress_detector.check_timer()
+            await asyncio.sleep(DETECTOR_TIMER_PERIOD_SECONDS)
 
     async def _heartbeat_loop(
         self,
