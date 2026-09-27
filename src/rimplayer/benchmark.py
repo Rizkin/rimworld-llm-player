@@ -108,14 +108,47 @@ def _median(values: list[Any]) -> float:
     return float(ordered[mid - 1] + ordered[mid]) / 2.0
 
 
-def lock_path(settings: Settings | None = None) -> Path:
+def lock_path(settings: Settings | None = None, *, series: int | None = None) -> Path:
     cfg = settings or get_settings()
-    return cfg.artifacts_dir / "runs" / "benchmark_lock.json"
+    if series is None:
+        return cfg.artifacts_dir / "runs" / "benchmark_lock.json"
+    return series_dir(series, cfg) / "benchmark_lock.json"
 
 
-def progress_path(settings: Settings | None = None) -> Path:
+def progress_path(settings: Settings | None = None, *, series: int | None = None) -> Path:
     cfg = settings or get_settings()
-    return cfg.artifacts_dir / "runs" / "benchmark_progress.json"
+    if series is None:
+        return cfg.artifacts_dir / "runs" / "benchmark_progress.json"
+    return series_dir(series, cfg) / "benchmark_progress.json"
+
+
+def assignment_identity_hash(
+    assignment: dict[str, Any],
+    *,
+    world_seed: str | None,
+    storyteller: str | None,
+    difficulty: str | None,
+    rng_seed: object,
+) -> str:
+    """Frozen setup identity for Series-3/4 equivalence (excludes series/runtime fields)."""
+    import hashlib
+
+    payload = {
+        "index": assignment.get("index"),
+        "climate": assignment.get("climate"),
+        "tile_id": str(assignment.get("tile_id")),
+        "biome": assignment.get("biome"),
+        "temperature": assignment.get("temperature"),
+        "rainfall": assignment.get("rainfall"),
+        "hilliness": assignment.get("hilliness"),
+        "match": assignment.get("match"),
+        "world_seed": world_seed,
+        "storyteller": storyteller,
+        "difficulty": difficulty,
+        "rng_seed": rng_seed,
+    }
+    blob = json.dumps(payload, sort_keys=True, separators=(",", ":"), default=str)
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
 
 
 def series_dir(series: int, settings: Settings | None = None) -> Path:
@@ -161,8 +194,13 @@ def current_code_commit() -> str:
     return f"{sha}-dirty" if dirty else sha
 
 
-def write_lock(lock: BenchmarkLock, settings: Settings | None = None) -> Path:
-    path = lock_path(settings)
+def write_lock(
+    lock: BenchmarkLock,
+    settings: Settings | None = None,
+    *,
+    series: int | None = None,
+) -> Path:
+    path = lock_path(settings, series=series)
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "locked_at": datetime.now(UTC).isoformat(),
@@ -172,8 +210,10 @@ def write_lock(lock: BenchmarkLock, settings: Settings | None = None) -> Path:
     return path
 
 
-def load_lock(settings: Settings | None = None) -> dict[str, Any] | None:
-    path = lock_path(settings)
+def load_lock(
+    settings: Settings | None = None, *, series: int | None = None
+) -> dict[str, Any] | None:
+    path = lock_path(settings, series=series)
     if not path.is_file():
         return None
     try:
@@ -183,15 +223,22 @@ def load_lock(settings: Settings | None = None) -> dict[str, Any] | None:
     return payload if isinstance(payload, dict) else None
 
 
-def write_progress(payload: dict[str, Any], settings: Settings | None = None) -> Path:
-    path = progress_path(settings)
+def write_progress(
+    payload: dict[str, Any],
+    settings: Settings | None = None,
+    *,
+    series: int | None = None,
+) -> Path:
+    path = progress_path(settings, series=series)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
     return path
 
 
-def load_progress(settings: Settings | None = None) -> dict[str, Any] | None:
-    path = progress_path(settings)
+def load_progress(
+    settings: Settings | None = None, *, series: int | None = None
+) -> dict[str, Any] | None:
+    path = progress_path(settings, series=series)
     if not path.is_file():
         return None
     try:

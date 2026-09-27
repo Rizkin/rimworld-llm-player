@@ -1,7 +1,8 @@
 from __future__ import annotations
 
-from rimplayer.latency.commander_cases import build_commander_cases, paired_calls
-from rimplayer.latency.openrouter_stats import over_budget, project_cost, summarize_openrouter
+from tools.latency.commander_cases import build_commander_cases, paired_calls
+from tools.latency.openrouter_stats import over_budget, project_cost, summarize_openrouter
+
 from rimplayer.planner.commander_client import commander_messages
 
 

@@ -9,8 +9,9 @@ from typing import Any
 from unittest.mock import MagicMock
 
 import pytest
+from research.kb_cli.rag_cli import build_standalone_parser, cmd_rag
 
-from rimplayer.cli import build_parser, main
+from rimplayer.cli import build_parser
 from rimplayer.config import RagMode, Settings
 from rimplayer.failures import record_exception
 from rimplayer.grand_strategy.cadence import TICKS_PER_DAY
@@ -156,7 +157,7 @@ async def test_r1203_active_grand_injects_rag_reference() -> None:
         captured["user"] = json.loads(request["messages"][1]["content"])
         return _Done()
 
-    settings = Settings(cloud_enabled=False, openai_api_key="")
+    settings = Settings(cloud_enabled=False, openrouter_api_key="")
     await request_grand_plan(
         settings,
         dossier,
@@ -192,7 +193,7 @@ def test_r1205_active_commander_injects_rag_reference() -> None:
 @pytest.mark.asyncio
 async def test_r1205b_commander_cloud_disabled_with_rag_continues() -> None:
     dossier = _epoch_dossier()
-    settings = Settings(cloud_enabled=False, openai_api_key="")
+    settings = Settings(cloud_enabled=False, openrouter_api_key="")
     plan, degraded = await request_commander_plan(
         settings,
         dossier,
@@ -349,22 +350,30 @@ def test_r1307_rag_failures_recorded_planners_continue(tmp_path: Path) -> None:
     ledger.close()
 
 
-def test_r1308_cli_rag_subparser_registered() -> None:
-    parser = build_parser()
-    ns = parser.parse_args(["rag", "status"])
-    assert ns.command == "rag"
+def test_r1308_cli_rag_not_on_product_surface() -> None:
+    """MINIMAL-CORE-02: rag tooling lives under research/, not product CLI."""
+    product = build_parser()
+    assert "rag" not in product._subparsers._group_actions[0].choices
+    parser = build_standalone_parser()
+    ns = parser.parse_args(["status"])
     assert ns.rag_command == "status"
     for action in ("compile", "query", "eval", "smoke"):
         if action == "query":
-            parsed = parser.parse_args(["rag", "query", "--layer", "commander", "--topic", "food"])
+            parsed = parser.parse_args(["query", "--layer", "commander", "--topic", "food"])
         else:
-            parsed = parser.parse_args(["rag", action])
+            parsed = parser.parse_args([action])
         assert parsed.rag_command == action
 
 
 def test_r1308b_cli_rag_status_dispatch(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from types import SimpleNamespace
+
+    from rimplayer.config import get_settings, reset_settings
+
     monkeypatch.setenv("RIMPLAYER_DB_PATH", str(tmp_path / "cli.sqlite3"))
-    code = main(["rag", "status"])
+    reset_settings()
+    settings = get_settings()
+    code = cmd_rag(SimpleNamespace(rag_command="status"), settings)
     assert code == 0
 
 

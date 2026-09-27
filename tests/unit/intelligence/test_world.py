@@ -211,8 +211,12 @@ def test_collectors_do_not_import_transport() -> None:
     from pathlib import Path
 
     root = Path(__file__).resolve().parents[3] / "src" / "rimplayer" / "intelligence"
+    # Validation/qualify helpers may open read-only Transport; collectors/analyzers must not.
+    skip_names = {"qualify_runtime.py", "fixtures_runtime.py", "diagnostics.py"}
     offenders: list[str] = []
     for path in root.rglob("*.py"):
+        if path.name in skip_names:
+            continue
         tree = ast.parse(path.read_text(encoding="utf-8"))
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):

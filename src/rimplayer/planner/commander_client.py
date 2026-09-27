@@ -190,7 +190,7 @@ async def request_commander_plan(
 
 def _model_name(settings: Settings) -> str:
     configured = (settings.commander_model or "").strip()
-    live = (settings.openai_model or "").strip()
+    live = (settings.openrouter_model or "").strip()
     if configured in {"", COMMANDER_MODEL} and "deepseek" in live.lower():
         return live
     return configured or COMMANDER_MODEL

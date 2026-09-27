@@ -55,7 +55,7 @@ exclude = ["archive*"]
 line-length = 120
 target-version = "py311"
 src = ["src", "tests"]
-extend-exclude = ["research", "archive"]
+extend-exclude = ["research", "archive", "tools"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
@@ -78,8 +78,8 @@ exclude = "(^|/)archive/"
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
-pythonpath = ["src"]
-norecursedirs = ["archive", ".*", "build", "dist", "node_modules", "research", "artifacts", "runtime"]
+pythonpath = ["src", "."]
+norecursedirs = ["archive", ".*", "build", "dist", "node_modules", "research", "artifacts", "runtime", "tools"]
 markers = [
   "live: tests that require a running RimWorld + RIMAPI instance",
   "live_write: mutation probes that require a disposable bot-owned colony",

@@ -3,6 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+from tools.validation.regression_smoke import RegressionSmokeRunner
 
 from rimplayer.arbiter import IntentArbiter
 from rimplayer.config import Settings
@@ -10,7 +11,6 @@ from rimplayer.intents import ActionIntent
 from rimplayer.ledger import Ledger
 from rimplayer.map_analyst import MapAnalyst
 from rimplayer.models import ActionResult, LifecyclePhase
-from rimplayer.regression_smoke import RegressionSmokeRunner
 from rimplayer.state import ColonyState, ObservationProvenance, compute_derived
 
 
@@ -115,7 +115,7 @@ async def test_regression_smoke_catalog_and_ai_outage(
         async def load(self, name: str, executor: object) -> ActionResult:
             return ActionResult.ACCEPTED_PENDING
 
-    monkeypatch.setattr("rimplayer.regression_smoke.rimworld_pid", lambda: 11)
+    monkeypatch.setattr("tools.validation.regression_smoke.rimworld_pid", lambda: 11)
     ledger = Ledger(tmp_path / "regression.sqlite3")
     runner = RegressionSmokeRunner(
         FakeObserver(),  # type: ignore[arg-type]

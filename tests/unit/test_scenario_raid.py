@@ -292,12 +292,12 @@ def test_11_bounded_timeout_constants() -> None:
 def test_12_no_secret_leakage_in_redact() -> None:
     payload = {
         "authorization": "Bearer SECRET",
-        "nested": {"openai_api_key": "sk-abc", "ok": True},
+        "nested": {"openrouter_api_key": "sk-abc", "ok": True},
         "message": "token=abcd",
     }
     redacted = redact_secrets(payload)
     assert redacted["authorization"] == "[redacted]"
-    assert redacted["nested"]["openai_api_key"] == "[redacted]"
+    assert redacted["nested"]["openrouter_api_key"] == "[redacted]"
     assert redacted["nested"]["ok"] is True
     text = json.dumps(redacted)
     assert "Bearer SECRET" not in text

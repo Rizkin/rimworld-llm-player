@@ -1,0 +1,1 @@
+"""OPENROUTER-TRANSCRIPT-LIVE-CLOSE-01 stamp harness."""

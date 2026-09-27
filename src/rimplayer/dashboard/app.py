@@ -62,6 +62,9 @@ def create_app(
                 raise HTTPException(status_code=404, detail="unknown run")
             return _ui()
 
+        @app.get("/overview")
+        @app.get("/colony")
+        @app.get("/feed")
         @app.get("/strategy")
         @app.get("/colonists")
         @app.get("/timeline")

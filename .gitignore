@@ -57,3 +57,24 @@ runtime/p50_*/**
 
 artifacts/runs/**
 !artifacts/runs/.gitkeep
+
+# Saves and SQLite side files (Player*.log is covered by *.log)
+*.rws
+*.sqlite
+*.sqlite3-shm
+*.sqlite3-wal
+
+# Generated campaign evidence (screenshots, SQLite harvests, controller logs,
+# OpenRouter payloads). Already-tracked artifact files are unaffected; curated
+# provenance is re-included explicitly below.
+artifacts/**
+!artifacts/**/
+!artifacts/runs/.gitkeep
+!artifacts/overnight_50d_debug_campaign_01/20260927_155205/CAMPAIGN_CLOSEOUT.json
+!artifacts/overnight_50d_debug_campaign_01/20260927_155205/MORNING_REPORT.md
+!artifacts/overnight_50d_debug_campaign_01/20260927_155205/ANALYSIS/PROPOSED_FIX_*.json
+!artifacts/overnight_50d_debug_campaign_01/20260927_155205/ANALYSIS/STALL_SCORES.json
+tools/artifacts/
+dashboard/_harvest_tmp/
+dashboard/_visual_qa_*.mjs
+dashboard/Rim_worldplayer*/

@@ -20,6 +20,7 @@ from rimplayer.dashboard.models import (
     ColonyMetrics,
     ConcernView,
     ControllerSummary,
+    CouncilPanel,
     DashboardState,
     DataHealthView,
     DialogPanel,
@@ -32,6 +33,7 @@ from rimplayer.dashboard.models import (
     LifecycleView,
     MetricPoint,
     ObjectiveView,
+    OpenRouterCallView,
     OwnershipView,
     PawnRoleView,
     PendingActionView,
@@ -42,6 +44,7 @@ from rimplayer.dashboard.models import (
     RunBadge,
     RunListItem,
     RunSummary,
+    SanitizedPayloadView,
     Severity,
     StrategyCardRef,
     StrategySummary,
@@ -62,6 +65,8 @@ _SKILL_ROLE = {
     "melee": "melee",
 }
 _FRESH_SECONDS = 20.0
+# OpenRouter req/resp display cap (~128 KiB each side).
+_OPENROUTER_PAYLOAD_CAP = 128 * 1024
 
 
 def _loads(value: object, *, corrupt: list[str] | None = None, section: str = "json") -> Any:
@@ -700,6 +705,22 @@ class DashboardProjection:
         saves = self.repository.saves(run_id, limit=5)
         doctrine = _doctrine(self.repository.latest_grand_cycle(run_id))
         epoch = _epoch(self.repository.latest_epoch(run_id))
+        council = _council_panel(payload.get("council_status"))
+        council = _enrich_council_openrouter(council, run_id=run_id, db_path=self.repository.path)
+        if council.present:
+            # Active Council: Grand/Commander panels are historical only.
+            doctrine = doctrine.model_copy(
+                update={
+                    "summary": f"{council.legacy_label}: Grand Strategist is not the active strategy system.",
+                    "status": council.grand_state,
+                }
+            )
+            epoch = epoch.model_copy(
+                update={
+                    "summary": f"{council.legacy_label}: Commander is not the active strategy system.",
+                    "status": council.commander_state,
+                }
+            )
         # Optional RAG rows: failure must not crash the page.
         rag_rows = self.repository.rag_retrievals(run_id, limit=20)
         colonists = _colonists(payload, stale=stale)
@@ -854,6 +875,7 @@ class DashboardProjection:
             timeline=_timeline(alerts, actions, decisions, failures, saves, dialog_events, dialog_resolutions),
             doctrine=doctrine,
             epoch=epoch,
+            council=council,
             dialogs=dialog_panel,
             data_health=data_health,
             truth=truth,
@@ -994,6 +1016,328 @@ def _empty(
         watchdog=WatchdogView(data_health=data_health),
         intelligence=intelligence,
     )
+
+
+def _council_panel(raw: object) -> CouncilPanel:
+    from rimplayer.council.dashboard_view import enrich_council_dashboard_block
+
+    if not isinstance(raw, dict) or not raw:
+        return CouncilPanel()
+    block = enrich_council_dashboard_block(raw)
+    truth = block.get("install_source_truth") if isinstance(block.get("install_source_truth"), dict) else {}
+    needle = block.get("needle") if isinstance(block.get("needle"), dict) else {}
+    guardians = block.get("guardians") if isinstance(block.get("guardians"), list) else []
+    present = bool(
+        block.get("directive_id")
+        or block.get("enabled_setting")
+        or block.get("strategy_system") == "GUARDIAN_COUNCIL"
+    )
+    # Full story (why / order / policy versions) stays on raw for GET /api/dashboard/council
+    # and frontend Why-block; CouncilPanel keeps the compact live summary fields.
+    return CouncilPanel(
+        present=present,
+        strategy_system=str(block.get("strategy_system") or "INACTIVE"),
+        model=_text(block.get("model")),
+        status_label=_text(block.get("status_label")),
+        run_id=_text(block.get("run_id")),
+        cycle_id=_text(block.get("cycle_id")),
+        snapshot_id=_text(block.get("snapshot_id")),
+        directive_id=_text(block.get("directive_id")),
+        install_source=_text(block.get("install_source")),
+        install_label=_text(truth.get("label")),
+        is_qwen_success=bool(truth.get("is_qwen_success")),
+        strategic_intent=_text(block.get("strategic_intent")),
+        valid_until_tick=_optional_int(block.get("valid_until_tick")),
+        guardians=[item for item in guardians if isinstance(item, dict)],
+        guardian_count=int(block.get("guardian_count") or len(guardians)),
+        arbiter_conflicts=[
+            item
+            for item in (block.get("arbiter_conflicts") or [])
+            if isinstance(item, dict)
+        ],
+        needle_source=_text(needle.get("strategy_source")),
+        needle_source_id=_text(needle.get("strategy_source_id")),
+        model_order_status=_text(block.get("model_order_status")),
+        failure_class=_text(block.get("failure_class")),
+        grand_state=str(block.get("grand_state") or "DISABLED"),
+        commander_state=str(block.get("commander_state") or "DISABLED"),
+        legacy_label=str(block.get("legacy_label") or "LEGACY / HISTORICAL"),
+        cost=block.get("cost") if isinstance(block.get("cost"), dict) else {},
+        openrouter=_openrouter_call_view(block),
+        raw={k: v for k, v in block.items() if k != "raw"},
+    )
+
+
+def _sanitize_payload(raw: object) -> SanitizedPayloadView:
+    """Redact secrets, cap ~128 KiB, record size/sha256/truncated."""
+    import hashlib
+
+    from rimplayer.failures import redact_secrets
+
+    if raw is None:
+        return SanitizedPayloadView()
+    if isinstance(raw, (dict, list)):
+        cleaned = redact_secrets(raw)
+        try:
+            text = json.dumps(cleaned, ensure_ascii=False, separators=(",", ":"), default=str)
+        except (TypeError, ValueError):
+            text = str(cleaned)
+    else:
+        text = str(redact_secrets(str(raw)))
+    encoded = text.encode("utf-8")
+    size = len(encoded)
+    digest = hashlib.sha256(encoded).hexdigest()
+    truncated = size > _OPENROUTER_PAYLOAD_CAP
+    if truncated:
+        text = encoded[:_OPENROUTER_PAYLOAD_CAP].decode("utf-8", errors="replace")
+    return SanitizedPayloadView(text=text, size=size, sha256=digest, truncated=truncated)
+
+
+def _payload_from_stored(raw: object) -> SanitizedPayloadView | None:
+    """Accept prior sanitized blob from call_record / provider_metadata when present."""
+    if isinstance(raw, dict) and ("text" in raw or "sha256" in raw or "size" in raw):
+        text = raw.get("text")
+        size_raw = raw.get("size")
+        size = int(size_raw) if isinstance(size_raw, int | float) else (len(str(text or "").encode("utf-8")))
+        return SanitizedPayloadView(
+            text=str(text) if text is not None else None,
+            size=size,
+            sha256=_text(raw.get("sha256")),
+            truncated=bool(raw.get("truncated")),
+        )
+    if isinstance(raw, str) and raw.strip():
+        return _sanitize_payload(raw)
+    return None
+
+
+def _openrouter_call_view(block: dict[str, Any], *, raw_response: str | None = None) -> OpenRouterCallView:
+    """Project OpenRouter detail from council cycle / status fields into Feed rows."""
+    provider_raw = block.get("provider_metadata")
+    call_raw = block.get("call_record")
+    cost_raw = block.get("cost")
+    provider: dict[str, Any] = provider_raw if isinstance(provider_raw, dict) else {}
+    call: dict[str, Any] = call_raw if isinstance(call_raw, dict) else {}
+    cost: dict[str, Any] = cost_raw if isinstance(cost_raw, dict) else {}
+
+    model = _text(call.get("model") or provider.get("model") or block.get("model"))
+    logical = _text(
+        call.get("logical_call_id") or provider.get("logical_call_id") or block.get("logical_call_id")
+    )
+    provider_call_id = _text(
+        call.get("provider_call_id") or provider.get("provider_call_id") or block.get("provider_call_id")
+    )
+    failure = _text(call.get("failure_class") or provider.get("failure_class") or block.get("failure_class"))
+    outcome = _text(call.get("outcome") or provider.get("outcome"))
+    observability = _text(
+        call.get("observability_status")
+        or provider.get("observability_status")
+        or call.get("request_storage")
+        or provider.get("request_storage")
+    )
+    tokens_in = call.get("input_tokens")
+    if tokens_in is None:
+        tokens_in = provider.get("input_tokens", cost.get("input_tokens"))
+    tokens_out = call.get("output_tokens")
+    if tokens_out is None:
+        tokens_out = provider.get("output_tokens", cost.get("output_tokens"))
+    tokens_total = call.get("total_tokens")
+    if tokens_total is None:
+        tokens_total = provider.get("total_tokens", cost.get("total_tokens"))
+    cost_usd = call.get("reported_cost_usd")
+    if cost_usd is None:
+        cost_usd = provider.get("reported_cost_usd", cost.get("reported_cost_usd"))
+    latency = call.get("latency_ms")
+    if latency is None:
+        latency = provider.get("latency_ms", cost.get("latency_ms"))
+
+    # Prefer already-persisted sanitized request; else derive only when source exists.
+    request_view = _payload_from_stored(
+        call.get("sanitized_request") or provider.get("sanitized_request") or block.get("sanitized_request")
+    )
+    request_persisted = request_view is not None
+    if request_view is None:
+        request_src = (
+            call.get("request")
+            or provider.get("request")
+            or block.get("request_body")
+            or block.get("request")
+        )
+        if request_src is not None:
+            request_view = _sanitize_payload(request_src)
+        else:
+            request_view = SanitizedPayloadView()
+
+    response_view = _payload_from_stored(
+        call.get("sanitized_response") or provider.get("sanitized_response") or block.get("sanitized_response")
+    )
+    if response_view is None:
+        resp_src = raw_response or call.get("raw_response") or block.get("raw_response") or provider.get("raw_response")
+        if resp_src is not None:
+            response_view = _sanitize_payload(resp_src)
+        else:
+            response_view = SanitizedPayloadView()
+
+    parsed_bits = [
+        f"schema_valid={call.get('schema_valid')}" if "schema_valid" in call else None,
+        f"semantic_valid={call.get('semantic_valid')}" if "semantic_valid" in call else None,
+        f"order={block.get('model_order_status')}" if block.get("model_order_status") else None,
+        outcome,
+        failure,
+    ]
+    if isinstance(call.get("parsed_result"), dict):
+        parsed_bits.insert(0, json.dumps(call["parsed_result"], sort_keys=True)[:240])
+    elif isinstance(provider.get("parsed_result"), dict):
+        parsed_bits.insert(0, json.dumps(provider["parsed_result"], sort_keys=True)[:240])
+    parsed_summary = " · ".join(str(b) for b in parsed_bits if b) or None
+
+    product_bits = [
+        f"install {block.get('install_source')}" if block.get("install_source") else None,
+        f"directive {block.get('directive_id')}" if block.get("directive_id") else None,
+        _text(block.get("strategic_intent")),
+    ]
+    if isinstance(call.get("product_result"), dict):
+        product_bits.insert(0, json.dumps(call["product_result"], sort_keys=True)[:240])
+    elif isinstance(provider.get("product_result"), dict):
+        product_bits.insert(0, json.dumps(provider["product_result"], sort_keys=True)[:240])
+    product_summary = " · ".join(str(b) for b in product_bits if b) or None
+
+    present = bool(
+        model
+        or logical
+        or provider_call_id
+        or failure
+        or tokens_in is not None
+        or tokens_out is not None
+        or response_view.size
+        or request_view.size
+        or block.get("reported_cost_usd") is not None
+        or cost.get("reported_cost_usd") is not None
+        or provider
+        or call
+    )
+    if not present:
+        return OpenRouterCallView()
+
+    return OpenRouterCallView(
+        present=True,
+        model=model,
+        requested_model=_text(call.get("requested_model") or provider.get("requested_model")),
+        response_model=_text(call.get("response_model") or provider.get("response_model")),
+        logical_call_id=logical,
+        provider_call_id=provider_call_id,
+        run_id=_text(block.get("run_id")),
+        cycle_id=_text(block.get("cycle_id")),
+        provider=str(call.get("provider") or provider.get("provider") or "openrouter"),
+        provider_success=(
+            bool(call["provider_success"])
+            if isinstance(call.get("provider_success"), bool)
+            else (
+                bool(provider["provider_success"])
+                if isinstance(provider.get("provider_success"), bool)
+                else None
+            )
+        ),
+        failure_class=failure,
+        outcome=outcome,
+        input_tokens=int(tokens_in) if isinstance(tokens_in, int | float) else None,
+        output_tokens=int(tokens_out) if isinstance(tokens_out, int | float) else None,
+        total_tokens=int(tokens_total) if isinstance(tokens_total, int | float) else None,
+        reported_cost_usd=float(cost_usd) if isinstance(cost_usd, int | float) else None,
+        latency_ms=float(latency) if isinstance(latency, int | float) else None,
+        request=request_view,
+        response=response_view,
+        parsed_summary=parsed_summary,
+        product_summary=product_summary,
+        request_persisted=request_persisted,
+        observability_status=observability,
+    )
+
+
+def _enrich_council_openrouter(
+    panel: CouncilPanel,
+    *,
+    run_id: str,
+    db_path: Path,
+) -> CouncilPanel:
+    """Read-only: fill OpenRouter detail from durable council_cycles when snapshot lacks it."""
+    if panel.openrouter.present and panel.openrouter.response.size:
+        # Already have response body; still fill cycle_id if missing.
+        if panel.cycle_id:
+            return panel
+    try:
+        from rimplayer.council.dashboard_view import council_block_from_cycle
+        from rimplayer.council.store import LedgerCouncilStore
+        from rimplayer.ledger import Ledger
+    except ImportError:
+        return panel
+
+    try:
+        ledger = Ledger(db_path)
+    except Exception:
+        return panel
+    try:
+        store = LedgerCouncilStore(ledger)
+        cycle = store.latest_cycle(run_id)
+        if cycle is None:
+            return panel
+        block = council_block_from_cycle(
+            run_id=run_id,
+            cycle=cycle,
+            enabled_setting=panel.present or bool(panel.directive_id),
+            status_label=panel.status_label or "STORED",
+            view_label="HISTORICAL",
+        )
+        call_json = getattr(cycle, "call_record_json", None)
+        if isinstance(call_json, str) and call_json.strip():
+            parsed = _loads(call_json)
+            if isinstance(parsed, dict):
+                block["call_record"] = parsed
+        raw_response = getattr(cycle, "raw_response", None)
+        openrouter = _openrouter_call_view(
+            block,
+            raw_response=raw_response if isinstance(raw_response, str) else None,
+        )
+        updates: dict[str, Any] = {}
+        if openrouter.present:
+            updates["openrouter"] = openrouter
+        cycle_id = _text(getattr(cycle, "cycle_id", None))
+        if cycle_id and not panel.cycle_id:
+            updates["cycle_id"] = cycle_id
+        failure = _text(block.get("failure_class"))
+        if failure and not panel.failure_class:
+            updates["failure_class"] = failure
+        order = _text(block.get("model_order_status"))
+        if order and not panel.model_order_status:
+            updates["model_order_status"] = order
+        if not panel.present and (
+            block.get("directive_id") or openrouter.present or getattr(cycle, "cycle_id", None)
+        ):
+            # Surface cycle-backed OpenRouter even when snapshot council_status is thin.
+            updates["present"] = True
+            if not panel.directive_id:
+                updates["directive_id"] = _text(block.get("directive_id"))
+            if not panel.install_source:
+                updates["install_source"] = _text(block.get("install_source"))
+            if not panel.strategic_intent:
+                updates["strategic_intent"] = _text(block.get("strategic_intent"))
+            if not panel.model:
+                updates["model"] = _text(block.get("model"))
+            if not panel.run_id:
+                updates["run_id"] = run_id
+            if not panel.needle_source:
+                needle = block.get("needle") if isinstance(block.get("needle"), dict) else {}
+                updates["needle_source"] = _text(needle.get("strategy_source"))
+                updates["needle_source_id"] = _text(needle.get("strategy_source_id"))
+        if not updates:
+            return panel
+        return panel.model_copy(update=updates)
+    except Exception:
+        return panel
+    finally:
+        try:
+            ledger.close()
+        except Exception:
+            pass
 
 
 def _text(value: object) -> str | None:

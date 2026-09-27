@@ -9,8 +9,9 @@ from typing import Any
 from unittest.mock import MagicMock
 
 import pytest
+from research.kb_cli.knowledge_cli import build_standalone_parser, cmd_kb
 
-from rimplayer.cli import build_parser, main
+from rimplayer.cli import build_parser
 from rimplayer.config import KbMode, Settings
 from rimplayer.failures import record_exception
 from rimplayer.grand_strategy.cadence import TICKS_PER_DAY
@@ -143,7 +144,7 @@ async def test_k1203_active_grand_injects_via_completer() -> None:
         captured["user"] = json.loads(request["messages"][1]["content"])
         return _Done()
 
-    settings = Settings(cloud_enabled=False, openai_api_key="")
+    settings = Settings(cloud_enabled=False, openrouter_api_key="")
     await request_grand_plan(
         settings,
         dossier,
@@ -184,7 +185,7 @@ def test_k1205_active_commander_injects_knowledge_reference() -> None:
 async def test_k1205b_commander_cloud_disabled_fallback_continues() -> None:
     """Commander cloud_enabled=False still returns degraded plan (no network)."""
     dossier = _epoch_dossier()
-    settings = Settings(cloud_enabled=False, openai_api_key="")
+    settings = Settings(cloud_enabled=False, openrouter_api_key="")
     plan, degraded = await request_commander_plan(
         settings,
         dossier,
@@ -396,25 +397,32 @@ def test_k1307_knowledge_failures_recorded_planners_continue(tmp_path: Path) -> 
     ledger.close()
 
 
-def test_k1308_cli_kb_subparser_registered() -> None:
-    """K1308: main CLI registers kb status|validate|compile|query|smoke."""
-    parser = build_parser()
-    ns = parser.parse_args(["kb", "status"])
-    assert ns.command == "kb"
+def test_k1308_cli_kb_not_on_product_surface() -> None:
+    """MINIMAL-CORE-02: kb tooling lives under research/, not product CLI."""
+    product = build_parser()
+    assert "kb" not in product._subparsers._group_actions[0].choices
+    parser = build_standalone_parser()
+    ns = parser.parse_args(["status"])
     assert ns.kb_command == "status"
     for action in ("validate", "compile", "query", "smoke"):
         if action == "query":
-            parsed = parser.parse_args(["kb", "query", "--layer", "commander"])
+            parsed = parser.parse_args(["query", "--layer", "commander"])
         else:
-            parsed = parser.parse_args(["kb", action])
+            parsed = parser.parse_args([action])
         assert parsed.kb_command == action
 
 
 def test_k1308b_cli_kb_status_dispatch(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """cmd_kb is reachable from main without network."""
+    """cmd_kb is reachable from research standalone CLI without network."""
+    from types import SimpleNamespace
+
+    from rimplayer.config import get_settings, reset_settings
+
     monkeypatch.setenv("RIMPLAYER_DB_PATH", str(tmp_path / "cli.sqlite3"))
+    reset_settings()
+    settings = get_settings()
     # status may fail to load real corpus; exit code still 0 by design
-    code = main(["kb", "status"])
+    code = cmd_kb(SimpleNamespace(kb_command="status"), settings)
     assert code == 0
 
 

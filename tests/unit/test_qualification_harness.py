@@ -381,7 +381,7 @@ def test_cloud_qualify_gated_offline_no_network(
     settings = Settings(
         artifacts_dir=tmp_path,
         cloud_enabled=True,
-        openai_api_key="test-key-not-used",
+        openrouter_api_key="test-key-not-used",
     )
     assert cmd_qualify(settings, "cloud") == 2
 
@@ -414,7 +414,7 @@ def test_cloud_qualify_gated_offline_no_network(
 def test_cloud_qualify_fail_sets_failure_class(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    settings = Settings(artifacts_dir=tmp_path, openai_api_key="x", cloud_enabled=True)
+    settings = Settings(artifacts_dir=tmp_path, openrouter_api_key="x", cloud_enabled=True)
     prior = create_run(settings.artifacts_dir)
     prior.set_gate("offline", EvidenceLevel.OFFLINE_PASS.value)
     seen: list[str] = []
@@ -464,15 +464,11 @@ def test_full_does_not_invoke_hierarchy_smoke(tmp_path: Path, monkeypatch: pytes
         called.append("offline")
         return {"ok": True}
 
-    def boom(*_args, **_kwargs):
-        raise AssertionError("hierarchy smoke must not run")
-
     monkeypatch.setattr("rimplayer.qualification.commands.run_offline_suite", fake_offline)
     monkeypatch.setattr(
         "rimplayer.qualification.commands.certify_environment",
         lambda *a, **k: {"result": "OFFLINE_PASS"},
     )
-    monkeypatch.setattr("rimplayer.cli.cmd_smoke_hierarchy", boom)
     code = cmd_qualify(settings, "full")
     assert code == 0
     assert called == ["offline"]

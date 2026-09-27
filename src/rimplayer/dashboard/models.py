@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -709,6 +709,85 @@ class IntelligencePanel(BaseModel):
     combat_frozen_note: str = "Combat remains FROZEN — defense panel is analysis only."
 
 
+class SanitizedPayloadView(BaseModel):
+    """Redacted, size-capped OpenRouter body for Feed detail. Never stores secrets."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    text: str | None = None
+    size: int = 0
+    sha256: str | None = None
+    truncated: bool = False
+
+
+class OpenRouterCallView(BaseModel):
+    """Provider call detail projected from council_cycles call_record / raw_response.
+
+    Prefer existing call_record fields (cost/tokens/model/logical_call_id) — no
+    separate provider table. Sanitized request fills only when source is present
+    and call_record lacks a prior sanitized blob.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    present: bool = False
+    model: str | None = None
+    requested_model: str | None = None
+    response_model: str | None = None
+    logical_call_id: str | None = None
+    provider_call_id: str | None = None
+    run_id: str | None = None
+    cycle_id: str | None = None
+    provider: str = "openrouter"
+    provider_success: bool | None = None
+    failure_class: str | None = None
+    outcome: str | None = None
+    input_tokens: int | None = None
+    output_tokens: int | None = None
+    total_tokens: int | None = None
+    reported_cost_usd: float | None = None
+    latency_ms: float | None = None
+    request: SanitizedPayloadView = Field(default_factory=SanitizedPayloadView)
+    response: SanitizedPayloadView = Field(default_factory=SanitizedPayloadView)
+    parsed_summary: str | None = None
+    product_summary: str | None = None
+    request_persisted: bool = False
+    observability_status: str | None = None
+
+
+class CouncilPanel(BaseModel):
+    """Guardian Council live panel. Grand/Commander are legacy when this is active."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    present: bool = False
+    strategy_system: str = "INACTIVE"
+    model: str | None = None
+    status_label: str | None = None
+    run_id: str | None = None
+    cycle_id: str | None = None
+    snapshot_id: str | None = None
+    directive_id: str | None = None
+    install_source: str | None = None
+    install_label: str | None = None
+    is_qwen_success: bool = False
+    strategic_intent: str | None = None
+    valid_until_tick: int | None = None
+    guardians: list[dict[str, Any]] = Field(default_factory=list)
+    guardian_count: int = 0
+    arbiter_conflicts: list[dict[str, Any]] = Field(default_factory=list)
+    needle_source: str | None = None
+    needle_source_id: str | None = None
+    model_order_status: str | None = None
+    failure_class: str | None = None
+    grand_state: str = "LEGACY"
+    commander_state: str = "LEGACY"
+    legacy_label: str = "LEGACY / HISTORICAL"
+    cost: dict[str, Any] = Field(default_factory=dict)
+    openrouter: OpenRouterCallView = Field(default_factory=OpenRouterCallView)
+    raw: dict[str, Any] = Field(default_factory=dict)
+
+
 class DashboardState(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -732,6 +811,7 @@ class DashboardState(BaseModel):
     timeline: list[TimelineEvent] = Field(default_factory=list)
     doctrine: DoctrinePanel = Field(default_factory=DoctrinePanel)
     epoch: EpochPanel = Field(default_factory=EpochPanel)
+    council: CouncilPanel = Field(default_factory=CouncilPanel)
     dialogs: DialogPanel = Field(default_factory=DialogPanel)
     data_health: DataHealthView = Field(default_factory=DataHealthView)
     truth: DashboardTruth | None = None

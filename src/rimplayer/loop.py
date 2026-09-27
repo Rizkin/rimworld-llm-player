@@ -14,6 +14,8 @@ from rimplayer.blocking_dialog.classify import blocking_dialogs
 from rimplayer.blocking_dialog.manager import BlockingDialogManager
 from rimplayer.combat import CombatDirector
 from rimplayer.config import AiMode, KbMode, RagMode, Settings, get_settings
+from rimplayer.council.manager import CouncilManager
+from rimplayer.council.needle import needle_brief_from_directive
 from rimplayer.demo_start import PLAY_SPEED, played_requested_days
 from rimplayer.executor import ActionExecutor
 from rimplayer.grand_strategy.cadence import (
@@ -41,7 +43,7 @@ from rimplayer.knowledge.rag.query_builder import RagQueryBuilder
 from rimplayer.knowledge.rag.service import RagService
 from rimplayer.knowledge.service import KnowledgeService
 from rimplayer.ledger import Ledger
-from rimplayer.lifecycle import Lifecycle, LifecycleError
+from rimplayer.lifecycle import Lifecycle, LifecycleError, SimulationStalledError
 from rimplayer.logging import get_logger
 from rimplayer.map_analyst import MapAnalyst
 from rimplayer.medical import medical_intents
@@ -54,6 +56,7 @@ from rimplayer.planner.needle import NeedlePlanner, load_needle_runtime
 from rimplayer.planner.router import build_observation, proposals_to_intents, stale
 from rimplayer.playbooks.crashlanded import CrashlandedDay0
 from rimplayer.production import production_intents
+from rimplayer.progress_detector import ProgressDetector, ProgressObservation
 from rimplayer.reflexes import reflex_intents
 from rimplayer.reporting import dashboard_line, write_run_report
 from rimplayer.saves import SaveManager
@@ -167,6 +170,7 @@ class GameLoop:
         self._pending_personality_review = False
         self._last_policy_version = ""
         self._stop_requested = False
+        self._progress_detector = ProgressDetector()
         self._knowledge = KnowledgeService(self.settings)
         self._knowledge.set_failure_reporter(self._kb_failure)
         self._rag = RagService(self.settings)
@@ -186,6 +190,7 @@ class GameLoop:
         self._grand_kb = GrandKnowledgeAdapter()
         self._commander_kb = CommanderKnowledgeAdapter()
         self._needle_kb = NeedleKnowledgeAdapter()
+        self._council: CouncilManager | None = None
         self._intel: Any | None = None
         self._intel_startup_done = False
         self._last_intel_refresh_ms: float | None = None
@@ -757,21 +762,30 @@ class GameLoop:
         epoch_days = settings.strategic_epoch_days
         if settings.grand_strategy_days is not None and epoch_days is None:
             epoch_days = min(DEFAULT_COMMANDER_EPOCH_DAYS, float(settings.grand_strategy_days))
-        epochs = StrategicEpochManager(epoch_days) if epoch_days else None
+        council: CouncilManager | None = None
+        epochs: StrategicEpochManager | None = None
         grand: GrandStrategyManager | None = None
-        grand_days = settings.grand_strategy_days
-        if grand_days is not None and epochs is not None:
-            grand = GrandStrategyManager(
-                grand_days,
-                epochs.epoch_days,
-                model=settings.grand_strategy_model,
-                allow_emergency=settings.allow_emergency_grand_strategy_reviews,
-                store=LedgerGrandStore(self.ledger),
-            )
+        if settings.council_enabled:
+            # Guardian Council replaces Grand+Commander on the live loop.
+            # ledger= selects LedgerCouncilStore so cycles survive process exit.
+            council = CouncilManager(settings, ledger=self.ledger, run_id=self.run_id)
+            self._council = council
+            log.info("council mode enabled model=%s", settings.council_model)
+        else:
+            epochs = StrategicEpochManager(epoch_days) if epoch_days else None
+            grand_days = settings.grand_strategy_days
+            if grand_days is not None and epochs is not None:
+                grand = GrandStrategyManager(
+                    grand_days,
+                    epochs.epoch_days,
+                    model=settings.grand_strategy_model,
+                    allow_emergency=settings.allow_emergency_grand_strategy_reviews,
+                    store=LedgerGrandStore(self.ledger),
+                )
         self._restore_run_config(epochs, grand)
         cloud = cloud_planner_for(settings)
         dialogs = BlockingDialogManager(self.ledger, run_id=self.run_id, timeline_id=timeline)
-        heartbeat = asyncio.create_task(self._heartbeat_loop(dialogs, epochs, grand))
+        heartbeat = asyncio.create_task(self._heartbeat_loop(dialogs, epochs, grand, council))
         heartbeat.add_done_callback(self._on_heartbeat_done)
         self.observer.bind_run(ledger=self.ledger, run_id=self.run_id, timeline_id=timeline)
         from rimplayer.dashboard.broadcaster import broadcaster
@@ -830,6 +844,7 @@ class GameLoop:
                         self.observer.transport.lifecycle_exclusive
                         or (epochs is not None and epochs._reviewing)
                         or (grand is not None and grand.pause_owner != PauseOwner.NONE)
+                        or (council is not None and council.pause_owner != PauseOwner.NONE)
                     )
                     still_blocking = bool(blocking_dialogs(list(fresh.windows)))
                     if dialog_speed_resume_allowed(
@@ -842,7 +857,33 @@ class GameLoop:
                         await self._game_speed(speed, fresh.game_tick, "dialog-resume")
                         dialogs.release_pause()
                         state = await self.observer.poll_fast()
-                if epochs is not None and not dialog_cycle.blocks_planning:
+                provider_blocked = self.lifecycle.provider_calls_blocked
+                if provider_blocked:
+                    log.info(
+                        "provider fence active stall=%s recovery=%s; skip council/OpenRouter",
+                        self.lifecycle.stall_active,
+                        self.lifecycle.recovery_in_progress,
+                    )
+                if (
+                    council is not None
+                    and not dialog_cycle.blocks_planning
+                    and not provider_blocked
+                ):
+                    council.intended_speed = PLAY_SPEED
+                    if council.needs_review(state.game_tick):
+                        await self._council_boundary(council, state, timeline)
+                        self.last_plan_tick = -10**9
+                        log.info(
+                            "council review cycles=%s status=%s source=%s",
+                            council.stats.cycles,
+                            council.stats.status_label,
+                            None if council.directive is None else council.directive.install_source.value,
+                        )
+                elif (
+                    epochs is not None
+                    and not dialog_cycle.blocks_planning
+                    and not provider_blocked
+                ):
                     if epochs.policy is None:
                         epochs.intended_speed = PLAY_SPEED
                     else:
@@ -958,6 +999,7 @@ class GameLoop:
                     "epoch_phase": None if epochs is None else epochs.phase.value,
                     "commander_status": None if epochs is None else epochs.stats.commander_status,
                     "grand_strategy_phase": None if grand is None else grand.phase.value,
+                    "council_status": None if council is None else council.status_block(),
                     "dialog_manager": True,
                     "blocking_dialog": dialogs.status_line(),
                     "dialog_pause_owner": dialogs.pause_owner.value,
@@ -1015,8 +1057,24 @@ class GameLoop:
                     )
                 if not dialog_cycle.blocks_planning and self._survival_ran_tick == state.game_tick:
                     intents = [item for item in intents if item.priority not in _IMMEDIATE_RANKS]
-                needle_allowed = epochs is None or epochs.policy is not None
-                if epochs is not None and epochs.policy is not None:
+                needle_allowed = (
+                    (council is not None and council.directive is not None)
+                    or epochs is None
+                    or epochs.policy is not None
+                )
+                if council is not None and council.directive is not None:
+                    policy_version = policy_version_token(
+                        list(council.directive.hard_constraints),
+                        [item.objective_id for item in council.directive.objectives],
+                    )
+                    if policy_version != self._last_policy_version:
+                        self._needle_scheduler.note_event(
+                            state.game_tick,
+                            bypass_cooldown=True,
+                            reason="POLICY_CHANGED",
+                        )
+                        self._last_policy_version = policy_version
+                elif epochs is not None and epochs.policy is not None:
                     policy_version = policy_version_token(
                         [item.statement for item in epochs.policy.plan.hard_constraints],
                         [item.objective_id for item in epochs.policy.plan.objectives],
@@ -1031,6 +1089,7 @@ class GameLoop:
                 needle_due = self._needle_scheduler.due(state.game_tick)
                 if (
                     not dialog_cycle.blocks_planning
+                    and not self.lifecycle.provider_calls_blocked
                     and needle_allowed
                     and settings.ai_mode != AiMode.NONE
                     and needle_due.due
@@ -1051,7 +1110,17 @@ class GameLoop:
                     hard_constraints: list[str] = []
                     objective_ids: list[str] = []
                     epoch_id = ""
-                    if epochs is not None and epochs.policy is not None:
+                    if council is not None and council.directive is not None:
+                        council_brief = needle_brief_from_directive(
+                            council.directive,
+                            amendment=council.amendment,
+                        )
+                        brief = council_brief.commander_brief
+                        hard_constraints = list(council_brief.hard_constraints)
+                        objective_ids = [item.objective_id for item in council.directive.objectives]
+                        epoch_id = council.directive.directive_id
+                        self.strategy = "guardian_council"
+                    elif epochs is not None and epochs.policy is not None:
                         if grand is not None and grand.plan is not None:
                             brief = needle_brief_from_commander(epochs.policy.plan).commander_brief
                         else:
@@ -1155,6 +1224,19 @@ class GameLoop:
                                 reflex="set_draft",
                                 statement=grand.plan.hard_constraints[0].statement,
                             )
+                if council is not None and council.directive is not None and state.derived.hostile_presence:
+                    if any(item.kind == "set_draft" for item in intents):
+                        constraint = (
+                            council.directive.hard_constraints[0]
+                            if council.directive.hard_constraints
+                            else "P0/P1 reflexes preempt council"
+                        )
+                        council.record_override(
+                            tick=state.game_tick,
+                            reflex="set_draft",
+                            constraint=constraint,
+                            statement="P0/P1 reflex acted against council constraint",
+                        )
                 for item in sort_intents(intents):
                     result = await self.executor.execute(item)
                     self.last_action = f"{item.kind}:{result.value}"
@@ -1200,13 +1282,97 @@ class GameLoop:
                     saved = await self.saves.save(self.executor, state.game_tick)
                     if saved:
                         self.last_save_tick = state.game_tick
+                # Pure zero-progress: wall-clock from last tick advance (not watchdog alone).
+                pause_owner = None
+                pause_lease = False
+                ctx = getattr(self.executor, "context", None)
+                if ctx is not None:
+                    pause_owner = getattr(ctx, "pause_owner", None)
+                    pause_lease = getattr(ctx, "pause_lease", None) is not None
+                game = state.raw_fast.get("/api/v1/game/state") if state.raw_fast else None
+                program = ""
+                if isinstance(game, dict):
+                    program = str(game.get("program_state") or "")
+                force_pause = any(
+                    isinstance(item, dict) and item.get("force_pause") for item in state.windows
+                )
+                from datetime import UTC, datetime
+
+                diagnosis = self._progress_detector.observe(
+                    ProgressObservation(
+                        game_tick=int(state.game_tick),
+                        monotonic=time.monotonic(),
+                        utc=datetime.now(UTC).isoformat(),
+                        paused=bool(state.paused),
+                        pause_owner=str(pause_owner) if pause_owner else None,
+                        pause_lease=pause_lease,
+                        lifecycle_exclusive=bool(
+                            getattr(self.observer.transport, "lifecycle_exclusive", False)
+                        ),
+                        program_state=program or None,
+                        force_pause_dialog=force_pause,
+                    )
+                )
+                need_recover = diagnosis.should_diagnose
                 if wd.should_queue_recover or wd.should_relaunch:
                     verified = self.saves.latest_verified()
                     if verified or wd.should_queue_recover:
-                        try:
-                            await self.lifecycle.recover()
-                        except LifecycleError as exc:
-                            log.warning("recovery failed: %s", exc)
+                        need_recover = True
+                if need_recover:
+                    timing = self._progress_detector.timing_fields()
+                    if diagnosis.last_progress_to_candidate_ms is not None:
+                        timing["last_progress_to_candidate_ms"] = (
+                            diagnosis.last_progress_to_candidate_ms
+                        )
+                    if diagnosis.last_progress_to_first_repeat_ms is not None:
+                        timing["last_progress_to_first_repeat_ms"] = (
+                            diagnosis.last_progress_to_first_repeat_ms
+                        )
+                    for key in (
+                        "exclusion_type",
+                        "exclusion_started",
+                        "exclusion_grace_ms",
+                        "exclusion_expired",
+                    ):
+                        val = getattr(diagnosis, key, None)
+                        if val is not None:
+                            timing[key] = val
+                    origin = diagnosis.last_progress_monotonic
+                    deadline = diagnosis.global_deadline_monotonic
+                    try:
+                        # Forensics only on ProgressDetector diagnose — not watchdog-only.
+                        if (
+                            diagnosis.should_diagnose
+                            and origin is not None
+                            and deadline is not None
+                        ):
+                            self.lifecycle.bind_progress_deadline(
+                                progress_origin_monotonic=origin,
+                                global_deadline_monotonic=deadline,
+                                detector_timing=timing,
+                            )
+                            await self.lifecycle.run_stall_visual_forensics()
+                        await self.lifecycle.recover(
+                            progress_origin_monotonic=origin,
+                            global_deadline_monotonic=deadline,
+                            detector_timing=timing,
+                            require_verified_save=not diagnosis.should_diagnose,
+                        )
+                    except SimulationStalledError:
+                        log.error(
+                            "ENGINEERING_SIMULATION_STALLED tick=%s telemetry=%s",
+                            state.game_tick,
+                            getattr(self.lifecycle, "last_recovery_telemetry", {}),
+                        )
+                        raise
+                    except LifecycleError as exc:
+                        log.warning("recovery failed: %s", exc)
+                    else:
+                        # Verified progress elsewhere resets via next observe().
+                        if int(self.observer.state.game_tick) > int(state.game_tick):
+                            self._progress_detector.note_progress(
+                                int(self.observer.state.game_tick)
+                            )
                 if state.derived.living_colonists == 0:
                     break
                 if (
@@ -1303,6 +1469,7 @@ class GameLoop:
         dialogs: BlockingDialogManager,
         epochs: StrategicEpochManager | None,
         grand: GrandStrategyManager | None,
+        council: CouncilManager | None = None,
     ) -> None:
         """Wall-clock liveness signal independent of game polls and cloud waits."""
         while self.run_id is not None:
@@ -1313,6 +1480,7 @@ class GameLoop:
             elif (
                 (epochs is not None and epochs._reviewing)
                 or (grand is not None and grand.pause_owner != PauseOwner.NONE)
+                or (council is not None and council.pause_owner != PauseOwner.NONE)
             ):
                 state = "GAME_PAUSED_AI_REVIEW"
             else:
@@ -1611,6 +1779,42 @@ class GameLoop:
         if early:
             self._survival_ran_tick = state.game_tick
 
+    async def _council_boundary(
+        self,
+        council: CouncilManager,
+        state: ColonyState,
+        timeline: str,
+    ) -> None:
+        """Pause → frozen snapshot → ten analysts → arbiter → one Qwen call → install → resume."""
+        profile = self._current_profile(2.0)
+        alert_rows = (
+            self.ledger.alert_history(self.run_id, limit=500) if self.ledger is not None and self.run_id else []
+        )
+        dossier = build_dossier(
+            run_id=self.run_id or "",
+            timeline_id=timeline,
+            state=state,
+            profile=profile,
+            alert_rows=alert_rows,
+        )
+
+        async def pause() -> bool:
+            return await self._game_speed(0, state.game_tick, "council-pause")
+
+        async def resume(speed: int) -> bool:
+            fresh = await self.observer.poll_fast()
+            return await self._game_speed(speed, fresh.game_tick, "council-resume")
+
+        await council.review(
+            tick=state.game_tick,
+            dossier=dossier,
+            pause=pause,
+            resume=resume,
+            p0_p1_constraints=["P0/P1 reflexes preempt council"],
+            state=state,
+            run_id=self.run_id or "council-run",
+        )
+
     async def _grand_boundary(
         self,
         grand: GrandStrategyManager,
@@ -1763,7 +1967,7 @@ class GameLoop:
                 state=fresh,
                 profile=profile,
             )
-            return stamp_from_dossier(refreshed, map_id=fresh.map_id)
+            return stamp_from_dossier(refreshed)
 
         async def rebuild() -> Any:
             fresh = await self.observer.poll_fast()

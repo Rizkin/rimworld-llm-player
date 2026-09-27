@@ -31,7 +31,7 @@ from rimplayer.launcher import (
     windows_compat_runas_admin,
 )
 from rimplayer.ledger import Ledger
-from rimplayer.lifecycle import Lifecycle, LifecycleError
+from rimplayer.lifecycle import Lifecycle
 from rimplayer.logging import get_logger, setup_logging
 from rimplayer.loop import GameLoop
 from rimplayer.map_analyst import MapAnalyst
@@ -83,40 +83,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="checkpoint save name for XML seed/difficulty (never latest-save)",
     )
 
-    smoke = sub.add_parser("smoke")
-    smoke.add_argument(
-        "suite",
-        choices=[
-            "lifecycle",
-            "observer",
-            "replay",
-            "day0",
-            "combat",
-            "planner",
-            "cloud",
-            "hybrid",
-            "regression",
-            "random",
-            "hierarchy",
-        ],
-    )
-    smoke.add_argument("--cycles", type=int, default=3)
-    smoke.add_argument("--days", type=int, default=1)
-    smoke.add_argument(
-        "--climates",
-        nargs="+",
-        choices=["temperate", "arid", "cold", "resource_constrained"],
-        default=None,
-        help="Gate 4 Day-0 climates. Default is temperate only.",
-    )
-    smoke.add_argument(
-        "--tile",
-        default=None,
-        help="day0 suite: replay one specific start tile from the loaded world (autopilot on).",
-    )
 
-    peval = sub.add_parser("planner-eval")
-    peval.add_argument("target", choices=["needle", "cloud", "compare"])
 
     run = sub.add_parser("run")
     run.add_argument("--no-ai", action="store_true")
@@ -269,18 +236,6 @@ def build_parser() -> argparse.ArgumentParser:
         help="resume LATEST incomplete diagnostic run instead of creating a new timestamp",
     )
 
-    latency = sub.add_parser("latency", help="offline model latency benchmarks; does not call RIMAPI")
-    latency_sub = latency.add_subparsers(dest="latency_command", required=True)
-    latency_needle = latency_sub.add_parser("needle", help="real Needle 3 latency distribution")
-    latency_needle.add_argument("--requests", type=int, default=500)
-    latency_needle.add_argument("--warmup", type=int, default=20)
-    latency_needle.add_argument("--seed", type=int, default=42)
-
-    latency_openrouter = latency_sub.add_parser("openrouter", help="Commander OpenRouter latency distribution")
-    latency_openrouter.add_argument("--requests", type=int, default=300)
-    latency_openrouter.add_argument("--warmup", type=int, default=20)
-    latency_openrouter.add_argument("--seed", type=int, default=42)
-    latency_openrouter.add_argument("--max-cost-usd", type=float, default=5.0)
 
     caps = sub.add_parser("capabilities", help="classify the live endpoint dump; does not call RIMAPI")
     caps_sub = caps.add_subparsers(dest="capabilities_command", required=True)
@@ -288,15 +243,7 @@ def build_parser() -> argparse.ArgumentParser:
     certify = caps_sub.add_parser("certify", help="record certification status; does not POST")
     certify.add_argument("--safe-only", action="store_true")
 
-    kb = sub.add_parser("kb", help="knowledge corpus status/validate/compile/query/smoke; read-only")
-    from rimplayer.knowledge.cli import register_kb_subcommands
 
-    register_kb_subcommands(kb)
-
-    rag = sub.add_parser("rag", help="hybrid RAG status/compile/query/eval/smoke; read-only")
-    from rimplayer.knowledge.rag.cli import register_rag_subcommands
-
-    register_rag_subcommands(rag)
     return parser
 
 
@@ -1239,20 +1186,6 @@ async def cmd_run(settings: Settings, max_days: int | None) -> int:
         ledger.close()
 
 
-async def cmd_planner_eval(settings: Settings, target: str) -> int:
-    from rimplayer.planner.eval import evaluate_needle, write_eval_artifacts
-
-    out_dir = settings.artifacts_dir / "planner_eval"
-    if target != "needle":
-        payload = {"target": target, "ok": False, "reason": "not_this_gate", "live": False}
-        print(json.dumps(payload, indent=2))
-        return 0
-    summary = await evaluate_needle(settings)
-    write_eval_artifacts(summary, out_dir)
-    printable = {key: value for key, value in summary.items() if key != "rows"}
-    print(json.dumps(printable, indent=2, default=str))
-    return 0 if summary.get("ok") else 2
-
 
 async def cmd_benchmark(
     settings: Settings, runs: int, random_tiles: bool, *, register_only: bool = False
@@ -1293,14 +1226,44 @@ async def cmd_benchmark(
     except LaunchError as exc:
         print(json.dumps({"suite": "benchmark", "ok": False, "reason": str(exc)}, indent=2))
         return 2
-    settings.ai_mode = AiMode.NONE
-    transport, ledger, observer, executor, lifecycle, saves, _, analyst = _runtime(settings)
+    # Gate 9B consumes ordinary production Settings. Do not force AiMode.NONE.
+    if settings.ai_mode == AiMode.NONE:
+        print(
+            json.dumps(
+                {
+                    "suite": "benchmark",
+                    "ok": False,
+                    "reason": "production_ai_mode_is_none",
+                    "ai_mode": settings.ai_mode.value,
+                    "READY_FOR_GATE9B": False,
+                },
+                indent=2,
+            )
+        )
+        return 2
+    transport, ledger, observer, executor, lifecycle, saves, watchdog, analyst = _runtime(settings)
     try:
-        runner = BenchmarkRunner(observer, lifecycle, executor, saves, ledger, analyst, settings)
+        runner = BenchmarkRunner(
+            observer,
+            lifecycle,
+            executor,
+            saves,
+            ledger,
+            analyst,
+            settings,
+            watchdog=watchdog,
+        )
         report = await runner.run(runs=runs, random_tiles=True, register_only=register_only)
-        run_id = ledger.start_run(ai_mode=AiMode.NONE.value)
-        report["run_id"] = run_id
-        write_run_report(run_id, report, settings)
+        # Prefer last attempt run_id; series report is not a single GameLoop run.
+        runs_rows = report.get("runs") if isinstance(report.get("runs"), list) else []
+        last_run_id = None
+        for row in reversed(runs_rows):
+            if isinstance(row, dict) and row.get("run_id"):
+                last_run_id = str(row["run_id"])
+                break
+        report_id = last_run_id or str(report.get("run_id") or "benchmark-series")
+        report["run_id"] = report_id
+        write_run_report(report_id, report, settings)
         live_path = settings.artifacts_dir / "rimapi_live" / "benchmark.json"
         live_path.parent.mkdir(parents=True, exist_ok=True)
         live_path.write_text(json.dumps(report, indent=2, default=str), encoding="utf-8")
@@ -1358,636 +1321,6 @@ def cmd_dashboard(settings: Settings, port: int) -> int:
     return 0
 
 
-async def cmd_smoke_observer(settings: Settings, days: int = 1) -> int:
-    from rimplayer.observer_day import ObserverDayRunner
-
-    savedata = settings.isolated_savedata_dir()
-    if not is_bot_disposable_session(savedata):
-        print("refusing smoke observer: isolated session_provenance=BOT_DISPOSABLE_TEST is missing")
-        return 2
-    launcher = Launcher(settings)
-    try:
-        launcher.assert_unattended_executable()
-    except LaunchError as exc:
-        print(json.dumps({"suite": "observer_day", "ok": False, "reason": str(exc)}, indent=2))
-        return 2
-    settings.ai_mode = AiMode.NONE
-    transport, ledger, observer, executor, lifecycle, saves, _, _ = _runtime(settings)
-    try:
-        runner = ObserverDayRunner(observer, lifecycle, executor, saves, settings)
-        report = await runner.run(days=max(1, days))
-        run_id = ledger.start_run(ai_mode=AiMode.NONE.value)
-        report["run_id"] = run_id
-        write_run_report(run_id, report, settings)
-        live_path = settings.artifacts_dir / "rimapi_live" / "observer_day.json"
-        live_path.parent.mkdir(parents=True, exist_ok=True)
-        live_path.write_text(json.dumps(report, indent=2, default=str), encoding="utf-8")
-        print(json.dumps(report, indent=2, default=str))
-        return 0 if report.get("ok") else 2
-    finally:
-        await transport.aclose()
-        ledger.close()
-
-
-async def cmd_smoke_replay(settings: Settings) -> int:
-    from rimplayer.replay import ReplayRunner
-
-    savedata = settings.isolated_savedata_dir()
-    if not is_bot_disposable_session(savedata):
-        print("refusing smoke replay: isolated session_provenance=BOT_DISPOSABLE_TEST is missing")
-        return 2
-    launcher = Launcher(settings)
-    try:
-        launcher.assert_unattended_executable()
-    except LaunchError as exc:
-        print(json.dumps({"suite": "replay", "ok": False, "reason": str(exc)}, indent=2))
-        return 2
-    settings.ai_mode = AiMode.NONE
-    transport, ledger, observer, executor, lifecycle, saves, _, _ = _runtime(settings)
-    try:
-        runner = ReplayRunner(observer, lifecycle, executor, saves, ledger, settings)
-        report = await runner.run()
-        if report.get("run_id") is None:
-            report["run_id"] = ledger.start_run(ai_mode=AiMode.NONE.value)
-        write_run_report(str(report["run_id"]), report, settings)
-        live_path = settings.artifacts_dir / "rimapi_live" / "replay.json"
-        live_path.parent.mkdir(parents=True, exist_ok=True)
-        live_path.write_text(json.dumps(report, indent=2, default=str), encoding="utf-8")
-        print(json.dumps(report, indent=2, default=str))
-        return 0 if report.get("ok") else 2
-    finally:
-        await transport.aclose()
-        ledger.close()
-
-
-async def cmd_smoke_day0(
-    settings: Settings,
-    days: int = 1,
-    climates: tuple[str, ...] | None = None,
-    tile: str | None = None,
-) -> int:
-    from rimplayer.day0_start import Day0StartRunner
-
-    savedata = settings.isolated_savedata_dir()
-    if not is_bot_disposable_session(savedata):
-        print("refusing smoke day0: isolated session_provenance=BOT_DISPOSABLE_TEST is missing")
-        return 2
-    launcher = Launcher(settings)
-    try:
-        launcher.assert_unattended_executable()
-    except LaunchError as exc:
-        print(json.dumps({"suite": "day0", "ok": False, "reason": str(exc)}, indent=2))
-        return 2
-    settings.ai_mode = AiMode.NONE
-    autopilot = days >= 3 or tile is not None
-    chosen = climates or (("temperate", "arid", "cold") if autopilot else ("temperate",))
-    transport, ledger, observer, executor, lifecycle, saves, _, analyst = _runtime(settings)
-    try:
-        runner = Day0StartRunner(observer, lifecycle, executor, saves, ledger, analyst, settings)
-        run_id = ledger.start_run(ai_mode=AiMode.NONE.value)
-        runner.run_id = run_id
-        executor.context.run_id = run_id
-        report = await runner.run(
-            days=max(1, days), climates=chosen, autopilot=autopilot, tile_id=tile
-        )
-        report["run_id"] = run_id
-        write_run_report(run_id, report, settings)
-        if tile is not None:
-            artifact = f"targeted_{tile}.json"
-        else:
-            artifact = "gate5.json" if autopilot else "day0.json"
-        live_path = settings.artifacts_dir / "rimapi_live" / artifact
-        live_path.parent.mkdir(parents=True, exist_ok=True)
-        live_path.write_text(json.dumps(report, indent=2, default=str), encoding="utf-8")
-        print(json.dumps(report, indent=2, default=str))
-        return 0 if report.get("ok") else 2
-    finally:
-        await transport.aclose()
-        ledger.close()
-
-
-async def cmd_smoke_combat(settings: Settings) -> int:
-    from rimplayer.combat_smoke import CombatSmokeRunner
-
-    savedata = settings.isolated_savedata_dir()
-    if not is_bot_disposable_session(savedata):
-        print("refusing smoke combat: isolated session_provenance=BOT_DISPOSABLE_TEST is missing")
-        return 2
-    launcher = Launcher(settings)
-    try:
-        launcher.assert_unattended_executable()
-    except LaunchError as exc:
-        print(json.dumps({"suite": "combat", "ok": False, "reason": str(exc)}, indent=2))
-        return 2
-    settings.ai_mode = AiMode.NONE
-    transport, ledger, observer, executor, lifecycle, saves, _, analyst = _runtime(settings)
-    try:
-        runner = CombatSmokeRunner(observer, lifecycle, executor, saves, ledger, analyst, settings)
-        report = await runner.run()
-        run_id = ledger.start_run(ai_mode=AiMode.NONE.value)
-        report["run_id"] = run_id
-        write_run_report(run_id, report, settings)
-        live_path = settings.artifacts_dir / "rimapi_live" / "combat.json"
-        live_path.parent.mkdir(parents=True, exist_ok=True)
-        live_path.write_text(json.dumps(report, indent=2, default=str), encoding="utf-8")
-        print(json.dumps(report, indent=2, default=str))
-        return 0 if report.get("ok") else 2
-    finally:
-        await transport.aclose()
-        ledger.close()
-
-
-async def cmd_smoke_planner(settings: Settings) -> int:
-    from rimplayer.planner_smoke import PlannerSmokeRunner
-
-    savedata = settings.isolated_savedata_dir()
-    if not is_bot_disposable_session(savedata):
-        print("refusing smoke planner: isolated session_provenance=BOT_DISPOSABLE_TEST is missing")
-        return 2
-    launcher = Launcher(settings)
-    try:
-        launcher.assert_unattended_executable()
-    except LaunchError as exc:
-        print(json.dumps({"suite": "planner", "ok": False, "reason": str(exc)}, indent=2))
-        return 2
-    settings.ai_mode = AiMode.NEEDLE
-    settings.cloud_enabled = False
-    transport, ledger, observer, executor, lifecycle, saves, _, analyst = _runtime(settings)
-    try:
-        runner = PlannerSmokeRunner(observer, lifecycle, executor, saves, ledger, analyst, settings)
-        report = await runner.run()
-        run_id = ledger.start_run(ai_mode=AiMode.NEEDLE.value)
-        report["run_id"] = run_id
-        write_run_report(run_id, report, settings)
-        live_path = settings.artifacts_dir / "rimapi_live" / "planner.json"
-        live_path.parent.mkdir(parents=True, exist_ok=True)
-        live_path.write_text(json.dumps(report, indent=2, default=str), encoding="utf-8")
-        print(json.dumps(report, indent=2, default=str))
-        return 0 if report.get("ok") else 2
-    finally:
-        await transport.aclose()
-        ledger.close()
-
-
-async def cmd_smoke_cloud(settings: Settings) -> int:
-    from rimplayer.cloud_smoke import CloudSmokeRunner
-
-    savedata = settings.isolated_savedata_dir()
-    if not is_bot_disposable_session(savedata):
-        print("refusing smoke cloud: isolated session_provenance=BOT_DISPOSABLE_TEST is missing")
-        return 2
-    launcher = Launcher(settings)
-    try:
-        launcher.assert_unattended_executable()
-    except LaunchError as exc:
-        print(json.dumps({"suite": "cloud", "ok": False, "reason": str(exc)}, indent=2))
-        return 2
-    settings.ai_mode = AiMode.CLOUD
-    transport, ledger, observer, executor, lifecycle, saves, _, analyst = _runtime(settings)
-    try:
-        runner = CloudSmokeRunner(observer, lifecycle, executor, saves, ledger, analyst, settings)
-        report = await runner.run()
-        run_id = ledger.start_run(ai_mode=AiMode.CLOUD.value)
-        report["run_id"] = run_id
-        write_run_report(run_id, report, settings)
-        live_path = settings.artifacts_dir / "rimapi_live" / "cloud.json"
-        live_path.parent.mkdir(parents=True, exist_ok=True)
-        live_path.write_text(json.dumps(report, indent=2, default=str), encoding="utf-8")
-        print(json.dumps(report, indent=2, default=str))
-        return 0 if report.get("ok") else 2
-    finally:
-        await transport.aclose()
-        ledger.close()
-
-
-async def cmd_smoke_hybrid(settings: Settings) -> int:
-    from rimplayer.hybrid_smoke import HybridSmokeRunner
-
-    savedata = settings.isolated_savedata_dir()
-    if not is_bot_disposable_session(savedata):
-        print("refusing smoke hybrid: isolated session_provenance=BOT_DISPOSABLE_TEST is missing")
-        return 2
-    launcher = Launcher(settings)
-    try:
-        launcher.assert_unattended_executable()
-    except LaunchError as exc:
-        print(json.dumps({"suite": "hybrid", "ok": False, "reason": str(exc)}, indent=2))
-        return 2
-    settings.ai_mode = AiMode.HYBRID
-    transport, ledger, observer, executor, lifecycle, saves, _, analyst = _runtime(settings)
-    try:
-        runner = HybridSmokeRunner(observer, lifecycle, executor, saves, ledger, analyst, settings)
-        report = await runner.run()
-        run_id = ledger.start_run(ai_mode=AiMode.HYBRID.value)
-        report["run_id"] = run_id
-        write_run_report(run_id, report, settings)
-        live_path = settings.artifacts_dir / "rimapi_live" / "hybrid.json"
-        live_path.parent.mkdir(parents=True, exist_ok=True)
-        live_path.write_text(json.dumps(report, indent=2, default=str), encoding="utf-8")
-        print(json.dumps(report, indent=2, default=str))
-        return 0 if report.get("ok") else 2
-    finally:
-        await transport.aclose()
-        ledger.close()
-
-
-async def cmd_smoke_regression(settings: Settings) -> int:
-    from rimplayer.regression_smoke import RegressionSmokeRunner
-
-    savedata = settings.isolated_savedata_dir()
-    if not is_bot_disposable_session(savedata):
-        print("refusing smoke regression: isolated session_provenance=BOT_DISPOSABLE_TEST is missing")
-        return 2
-    launcher = Launcher(settings)
-    try:
-        launcher.assert_unattended_executable()
-    except LaunchError as exc:
-        print(json.dumps({"suite": "regression", "ok": False, "reason": str(exc)}, indent=2))
-        return 2
-    settings.ai_mode = AiMode.NONE
-    transport, ledger, observer, executor, lifecycle, saves, _, analyst = _runtime(settings)
-    try:
-        runner = RegressionSmokeRunner(observer, lifecycle, executor, saves, ledger, analyst, settings)
-        report = await runner.run()
-        run_id = ledger.start_run(ai_mode=AiMode.NONE.value)
-        report["run_id"] = run_id
-        write_run_report(run_id, report, settings)
-        live_path = settings.artifacts_dir / "rimapi_live" / "regression.json"
-        live_path.parent.mkdir(parents=True, exist_ok=True)
-        live_path.write_text(json.dumps(report, indent=2, default=str), encoding="utf-8")
-        print(json.dumps(report, indent=2, default=str))
-        return 0 if report.get("ok") else 2
-    finally:
-        await transport.aclose()
-        ledger.close()
-
-
-async def cmd_smoke_random(settings: Settings) -> int:
-    from rimplayer.random_smoke import RandomSmokeRunner
-
-    savedata = settings.isolated_savedata_dir()
-    if not is_bot_disposable_session(savedata):
-        print("refusing smoke random: isolated session_provenance=BOT_DISPOSABLE_TEST is missing")
-        return 2
-    launcher = Launcher(settings)
-    try:
-        launcher.assert_unattended_executable()
-    except LaunchError as exc:
-        print(json.dumps({"suite": "random", "ok": False, "reason": str(exc)}, indent=2))
-        return 2
-    settings.ai_mode = AiMode.NONE
-    transport, ledger, observer, executor, lifecycle, saves, _, analyst = _runtime(settings)
-    try:
-        runner = RandomSmokeRunner(observer, lifecycle, executor, saves, ledger, analyst, settings)
-        report = await runner.run()
-        run_id = ledger.start_run(ai_mode=AiMode.NONE.value)
-        report["run_id"] = run_id
-        write_run_report(run_id, report, settings)
-        live_path = settings.artifacts_dir / "rimapi_live" / "random.json"
-        live_path.parent.mkdir(parents=True, exist_ok=True)
-        live_path.write_text(json.dumps(report, indent=2, default=str), encoding="utf-8")
-        print(json.dumps(report, indent=2, default=str))
-        return 0 if report.get("ok") else 2
-    finally:
-        await transport.aclose()
-        ledger.close()
-
-
-async def cmd_smoke_hierarchy(settings: Settings) -> int:
-    """Bounded all-layer acceptance harness. Always writes its run artifact."""
-    from uuid import uuid4
-
-    from rimplayer.demo_start import ensure_playing_colony
-    from rimplayer.planner.cloud_preflight import hierarchy_cloud_preflight
-    from rimplayer.qualification.hierarchy import (
-        _evaluate,
-        is_disqualified_pass_evidence,
-        smoke_rag_settings,
-    )
-
-    # Force smoke RAG: Grand/Commander SHADOW, Needle OFF, vector OFF (not .env).
-    settings = settings.model_copy(update=smoke_rag_settings())
-
-    artifact_run_id = str(uuid4())
-    artifact: dict[str, Any] = {
-        "run_id": artifact_run_id,
-        "timeline_id": None,
-        "start_tick": None,
-        "end_tick": None,
-        "intervals": {"grand_days": 2, "strategist_days": 1, "needle_hours": 6},
-        "grand_boundaries": [],
-        "grand_start": 0,
-        "grand_completed": 0,
-        "grand_provider_success": False,
-        "grand_fallbacks": 0,
-        "strategist_boundaries": [],
-        "strategist_start": 0,
-        "strategist_completed": 0,
-        "strategist_provider_success": False,
-        "strategist_fallbacks": 0,
-        "schema_repairs": {"attempted": 0, "failed": 0},
-        "needle_runtime": None,
-        "needle_scheduled_calls": 0,
-        "needle_event_calls": 0,
-        "needle_complete_calls": 0,
-        "needle_real_calls": 0,
-        "needle_fallback_calls": 0,
-        "needle_empty_calls": 0,
-        "needle_escalation_calls": 0,
-        "needle_coalesced_calls": 0,
-        "shared_expected": 1,
-        "shared_completed": 0,
-        "pause": 0,
-        "resume": 0,
-        "dialogs": {},
-        "unknown": 0,
-        "alerts": {},
-        "actions": {},
-        "planner_decisions": 0,
-        "rag_grand_rows": 0,
-        "rag_commander_rows": 0,
-        "ok": False,
-        "failure_reasons": [],
-    }
-    path = settings.artifacts_dir / "rimapi_live" / f"hierarchy_smoke_{artifact_run_id}.json"
-    parts: tuple[Any, ...] | None = None
-    try:
-        if settings.ai_mode == AiMode.NONE:
-            artifact["failure_reasons"].append("ALL_LAYER_SMOKE_INVALID_CONFIGURATION")
-            return 2
-        preflight = await hierarchy_cloud_preflight(settings)
-        artifact["cloud_preflight"] = preflight
-        if not preflight.get("ok"):
-            artifact["failure_reasons"].append("ALL_LAYER_SMOKE_CLOUD_PREFLIGHT_FAILED")
-            return 2
-        parts = _runtime(settings)
-        transport, ledger, observer, executor, lifecycle, saves, watchdog, analyst = parts
-        executor.context.pause_allowed = True
-        prepared = await ensure_playing_colony(
-            observer,
-            lifecycle,
-            saves,
-            executor,
-            force_new=True,
-        )
-        artifact["prepared"] = prepared
-        if not prepared.get("ok"):
-            artifact["failure_reasons"].append(str(prepared.get("reason") or "prepare_failed"))
-            return 2
-        loop = GameLoop(observer, executor, lifecycle, saves, ledger, watchdog, analyst, settings)
-        payload = await loop.run(max_days=3)
-        artifact_run_id = str(payload.get("run_id") or artifact_run_id)
-        if is_disqualified_pass_evidence(artifact_run_id):
-            artifact["failure_reasons"].append("HISTORICAL_FAIL_RUN_NOT_PASS_EVIDENCE")
-            artifact["run_id"] = artifact_run_id
-            return 2
-        artifact.update(
-            run_id=artifact_run_id,
-            timeline_id=payload.get("timeline_id"),
-            start_tick=payload.get("start_tick"),
-            end_tick=payload.get("end_tick"),
-            dialogs=payload.get("blocking_dialogs") or {},
-            alerts=payload.get("alerts") or {},
-        )
-        epoch = payload.get("strategic_epochs") or {}
-        grand = payload.get("grand_strategy") or {}
-        needle = payload.get("needle_schedule") or {}
-        artifact.update(
-            grand_start=grand.get("grand_calls", 0),
-            grand_completed=grand.get("grand_scheduled", 0) + grand.get("grand_event", 0),
-            grand_provider_success=grand.get("status_label") == "ACTIVE",
-            grand_fallbacks=grand.get("failures", 0),
-            strategist_start=epoch.get("epochs_started", 0),
-            strategist_completed=epoch.get("epochs_completed", 0),
-            strategist_provider_success=epoch.get("commander_status") == "OK",
-            strategist_fallbacks=epoch.get("commander_failures", 0),
-            needle_runtime=epoch.get("needle_runtime"),
-            needle_scheduled_calls=needle.get("scheduled_calls", 0),
-            needle_event_calls=needle.get("event_calls", 0),
-            needle_complete_calls=epoch.get("real_needle_calls", 0)
-            + epoch.get("heuristic_fallback_calls", 0),
-            needle_real_calls=epoch.get("real_needle_calls", 0),
-            needle_fallback_calls=epoch.get("heuristic_fallback_calls", 0),
-            needle_empty_calls=epoch.get("needle_empty_calls", 0),
-            needle_escalation_calls=epoch.get("needle_escalations", 0),
-            needle_coalesced_calls=needle.get("coalesced_events", 0),
-            pause=grand.get("pause_calls", 0),
-            resume=grand.get("resume_calls", 0),
-        )
-        artifact["schema_repairs"] = {
-            "attempted": epoch.get("schema_repair_attempted", 0),
-            "failed": epoch.get("schema_repair_failed", 0),
-        }
-        planner_decisions = 0
-        rag_grand_rows = 0
-        rag_commander_rows = 0
-        rag_needle_injected = 0
-        row = ledger._conn.execute(
-            "SELECT COUNT(*) AS n FROM planner_decisions WHERE run_id = ?",
-            (artifact_run_id,),
-        ).fetchone()
-        planner_decisions = int(row["n"]) if row is not None else 0
-        for rag_row in ledger.rag_retrievals(artifact_run_id, limit=500):
-            layer = str(rag_row.get("layer") or "").lower()
-            mode = str(rag_row.get("rag_mode") or "").lower()
-            injected = int(rag_row.get("context_injected") or 0)
-            if layer == "grand" and mode == "shadow":
-                rag_grand_rows += 1
-            elif layer == "commander" and mode == "shadow":
-                rag_commander_rows += 1
-            elif layer == "needle" and injected:
-                rag_needle_injected += 1
-        artifact.update(
-            planner_decisions=planner_decisions,
-            rag_grand_rows=rag_grand_rows,
-            rag_commander_rows=rag_commander_rows,
-        )
-        start_tick = payload.get("start_tick")
-        end_tick = payload.get("end_tick")
-        ok, reasons, metrics = _evaluate(
-            ai_mode=settings.ai_mode.value,
-            grand=grand if isinstance(grand, dict) else {},
-            epoch=epoch if isinstance(epoch, dict) else {},
-            needle=needle if isinstance(needle, dict) else {},
-            dialogs=artifact["dialogs"] if isinstance(artifact["dialogs"], dict) else {},
-            grand_real=1 if artifact.get("grand_provider_success") else 0,
-            commander_real=1 if artifact.get("strategist_provider_success") else 0,
-            start_tick=int(start_tick) if start_tick is not None else None,
-            end_tick=int(end_tick) if end_tick is not None else None,
-            planner_decisions=planner_decisions,
-            run_id=artifact_run_id,
-            rag_grand_rows=rag_grand_rows,
-            rag_commander_rows=rag_commander_rows,
-            rag_needle_injected=rag_needle_injected,
-        )
-        artifact["metrics"] = metrics
-        artifact["failure_reasons"] = list(reasons)
-        if artifact["needle_complete_calls"] < 1 and "NEEDLE_NOT_CALLED" not in artifact["failure_reasons"]:
-            artifact["failure_reasons"].append("NEEDLE_NOT_CALLED")
-        artifact["shared_completed"] = metrics.get("shared_boundaries_completed", 0)
-        artifact["ok"] = bool(ok) and not artifact["failure_reasons"]
-        if not ok:
-            for reason in reasons:
-                if reason not in artifact["failure_reasons"]:
-                    artifact["failure_reasons"].append(reason)
-            artifact["ok"] = False
-        return 0 if artifact["ok"] else 2
-    except Exception as exc:
-        log.exception("hierarchy smoke failed")
-        artifact["failure_reasons"].append(f"{type(exc).__name__}: {exc}"[:500])
-        return 2
-    finally:
-        final_path = settings.artifacts_dir / "rimapi_live" / f"hierarchy_smoke_{artifact_run_id}.json"
-        final_path.parent.mkdir(parents=True, exist_ok=True)
-        final_path.write_text(json.dumps(artifact, indent=2, default=str), encoding="utf-8")
-        if final_path != path and path.exists():
-            path.unlink()
-        if parts is not None:
-            await parts[0].aclose()
-            parts[1].close()
-
-
-async def cmd_smoke(
-    settings: Settings,
-    suite: str,
-    cycles: int = 3,
-    days: int = 1,
-    climates: tuple[str, ...] | None = None,
-    tile: str | None = None,
-) -> int:
-    if suite == "observer":
-        return await cmd_smoke_observer(settings, days)
-    if suite == "replay":
-        return await cmd_smoke_replay(settings)
-    if suite == "day0":
-        return await cmd_smoke_day0(settings, days, climates, tile=tile)
-    if suite == "combat":
-        return await cmd_smoke_combat(settings)
-    if suite == "planner":
-        return await cmd_smoke_planner(settings)
-    if suite == "cloud":
-        return await cmd_smoke_cloud(settings)
-    if suite == "hybrid":
-        return await cmd_smoke_hybrid(settings)
-    if suite == "regression":
-        return await cmd_smoke_regression(settings)
-    if suite == "random":
-        return await cmd_smoke_random(settings)
-    if suite == "hierarchy":
-        from rimplayer.qualification.hierarchy import smoke_rag_settings
-
-        smoke_settings = settings.model_copy(
-            update={
-                "ai_mode": AiMode.HYBRID,
-                "grand_strategy_days": 2,
-                "strategic_epoch_days": 1.0,
-                "needle_interval_hours": 6.0,
-                **smoke_rag_settings(),
-            }
-        )
-        return await cmd_smoke_hierarchy(smoke_settings)
-    if suite != "lifecycle":
-        print(json.dumps({"suite": suite, "status": "not_this_gate", "live": False}))
-        return 0
-    savedata = settings.isolated_savedata_dir()
-    if not is_bot_disposable_session(savedata):
-        print("refusing smoke lifecycle: isolated session_provenance=BOT_DISPOSABLE_TEST is missing")
-        return 2
-    requested = max(1, cycles)
-    launcher = Launcher(settings)
-    try:
-        launcher.assert_unattended_executable()
-    except LaunchError as exc:
-        print(
-            json.dumps(
-                {
-                    "suite": suite,
-                    "requested_cycles": requested,
-                    "completed_cycles": 0,
-                    "successful_cycles": 0,
-                    "ok": False,
-                    "reason": str(exc),
-                },
-                indent=2,
-                default=str,
-            )
-        )
-        return 2
-    transport, ledger, _, executor, lifecycle, saves, _, _ = _runtime(settings)
-    run_id = ledger.start_run(ai_mode=settings.ai_mode.value)
-    saves.run_id = run_id
-    timeline = ledger.start_timeline(run_id)
-    saves.timeline_id = timeline
-    executor.context.run_id = run_id
-    executor.context.timeline_id = timeline
-    reports: list[dict[str, object]] = []
-    try:
-        for index in range(requested):
-            try:
-                report = await lifecycle.run_gate1_cycle(cycle=index + 1)
-            except (LifecycleError, LaunchError) as exc:
-                report = {"cycle": index + 1, "ok": False, "reason": str(exc)}
-            reports.append(report)
-            if not report.get("ok"):
-                break
-        completed = len(reports)
-        successful = sum(1 for item in reports if item.get("ok"))
-        configuration_accepted = bool(reports) and all(
-            item.get("configuration_accepted") for item in reports
-        )
-        summary = {
-            "suite": suite,
-            "requested_cycles": requested,
-            "completed_cycles": completed,
-            "successful_cycles": successful,
-            "ok": requested == completed == successful,
-            "configuration_accepted": configuration_accepted,
-            "cycles": reports,
-        }
-        print(json.dumps(summary, indent=2, default=str))
-        return 0 if summary["ok"] else 2
-    finally:
-        await transport.aclose()
-        ledger.close()
-
-
-def cmd_latency(settings: Settings, ns: argparse.Namespace) -> int:
-    if ns.warmup < 0:
-        print("warmup must be >= 0", flush=True)
-        return 2
-    if ns.latency_command == "needle":
-        if ns.requests <= 0 or ns.requests % 5 != 0:
-            print("requests must be a positive multiple of 5", flush=True)
-            return 2
-        from rimplayer.latency.runner import run_needle_benchmark
-
-        return run_needle_benchmark(
-            settings,
-            requests=ns.requests,
-            warmup=ns.warmup,
-            seed=ns.seed,
-        )
-    if ns.latency_command == "openrouter":
-        if ns.requests <= 0 or ns.requests % 10 != 0:
-            print("requests must be a positive multiple of 10", flush=True)
-            return 2
-        if ns.max_cost_usd <= 0:
-            print("max-cost-usd must be positive", flush=True)
-            return 2
-        from rimplayer.latency.openrouter_runner import run_openrouter_benchmark
-
-        return asyncio.run(
-            run_openrouter_benchmark(
-                settings,
-                requests=ns.requests,
-                warmup=ns.warmup,
-                seed=ns.seed,
-                max_cost_usd=ns.max_cost_usd,
-            )
-        )
-    print("unknown latency command", flush=True)
-    return 2
-
 
 def cmd_capabilities(settings: Settings, capabilities_command: str, ns: argparse.Namespace) -> int:
     """Classify the saved live endpoint dump. Never calls RIMAPI and never POSTs."""
@@ -2036,19 +1369,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         return asyncio.run(cmd_probe(settings, ns.live_write, ns.resume))
     if ns.command == "observe":
         return asyncio.run(cmd_observe(settings, ns.save_name))
-    if ns.command == "smoke":
-        return asyncio.run(
-            cmd_smoke(
-                settings,
-                ns.suite,
-                ns.cycles,
-                ns.days,
-                tuple(ns.climates) if ns.climates else None,
-                tile=getattr(ns, "tile", None),
-            )
-        )
-    if ns.command == "planner-eval":
-        return asyncio.run(cmd_planner_eval(settings, ns.target))
     if ns.command == "run":
         return asyncio.run(cmd_run(settings, ns.max_days))
     if ns.command == "benchmark":
@@ -2107,17 +1427,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             ns.stage,
             resume=bool(getattr(ns, "resume", False)),
         )
-    if ns.command == "latency":
-        return cmd_latency(settings, ns)
     if ns.command == "capabilities":
         return cmd_capabilities(settings, ns.capabilities_command, ns)
-    if ns.command == "kb":
-        from rimplayer.knowledge.cli import cmd_kb
-
-        return cmd_kb(ns, settings)
-    if ns.command == "rag":
-        from rimplayer.knowledge.rag.cli import cmd_rag
-
-        return cmd_rag(ns, settings)
     parser.error("unknown command")
     return 2

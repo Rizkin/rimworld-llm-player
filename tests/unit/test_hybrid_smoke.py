@@ -3,10 +3,10 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+from tools.validation.hybrid_smoke import HybridSmokeRunner
 
 from rimplayer.arbiter import IntentArbiter
 from rimplayer.config import Settings
-from rimplayer.hybrid_smoke import HybridSmokeRunner
 from rimplayer.intents import ActionIntent
 from rimplayer.ledger import Ledger
 from rimplayer.map_analyst import MapAnalyst
@@ -112,7 +112,7 @@ async def test_hybrid_smoke_five_routes(monkeypatch: pytest.MonkeyPatch, tmp_pat
         async def load(self, name: str, executor: object) -> ActionResult:
             return ActionResult.ACCEPTED_PENDING
 
-    monkeypatch.setattr("rimplayer.hybrid_smoke.rimworld_pid", lambda: 11)
+    monkeypatch.setattr("tools.validation.hybrid_smoke.rimworld_pid", lambda: 11)
     ledger = Ledger(tmp_path / "hybrid.sqlite3")
     runner = HybridSmokeRunner(
         FakeObserver(),  # type: ignore[arg-type]
@@ -121,7 +121,7 @@ async def test_hybrid_smoke_five_routes(monkeypatch: pytest.MonkeyPatch, tmp_pat
         FakeSaves(),  # type: ignore[arg-type]
         ledger,
         MapAnalyst(),
-        Settings(ai_mode="hybrid", needle_enabled=True, cloud_enabled=True, openai_api_key=""),
+        Settings(ai_mode="hybrid", needle_enabled=True, cloud_enabled=True, openrouter_api_key=""),
     )
     report = await runner.run()
     assert report["ok"] is True

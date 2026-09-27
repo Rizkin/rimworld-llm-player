@@ -1,0 +1,60 @@
+{
+  "task": "COUNCIL-DASHBOARD-REVAMP-02",
+  "lane": "H",
+  "harvest_stopped_reason": "20-25 usable files reached (22 SVG)",
+  "budget": { "minutes_cap": 12, "files_target": [20, 25], "files_hard_cap": 30 },
+  "selected": [
+    { "file": "guardians/guardian-hostile.svg", "source": "tabler", "upstream": "sword.svg", "license": "MIT" },
+    { "file": "guardians/guardian-medical.svg", "source": "tabler", "upstream": "heartbeat.svg", "license": "MIT" },
+    { "file": "guardians/guardian-food.svg", "source": "tabler", "upstream": "plant-2.svg", "license": "MIT" },
+    { "file": "guardians/guardian-environment.svg", "source": "tabler", "upstream": "home.svg", "license": "MIT" },
+    { "file": "guardians/guardian-population.svg", "source": "tabler", "upstream": "users.svg", "license": "MIT" },
+    { "file": "guardians/guardian-power.svg", "source": "tabler", "upstream": "bolt.svg", "license": "MIT" },
+    { "file": "guardians/guardian-resources.svg", "source": "tabler", "upstream": "box.svg", "license": "MIT" },
+    { "file": "guardians/guardian-technology.svg", "source": "tabler", "upstream": "flask.svg", "license": "MIT" },
+    { "file": "guardians/guardian-diplomacy.svg", "source": "tabler", "upstream": "world.svg", "license": "MIT" },
+    { "file": "guardians/guardian-prosperity.svg", "source": "tabler", "upstream": "chart-bar.svg", "license": "MIT" },
+    { "file": "status/status-alert.svg", "source": "tabler", "upstream": "alert-triangle.svg", "license": "MIT" },
+    { "file": "status/status-check.svg", "source": "tabler", "upstream": "circle-check.svg", "license": "MIT" },
+    { "file": "hud-reticle.svg", "source": "tabler", "upstream": "crosshair.svg", "license": "MIT" },
+    { "file": "hud-divider.svg", "source": "tabler", "upstream": "minus.svg", "license": "MIT" },
+    { "file": "hud-bracket.svg", "source": "tabler", "upstream": "brackets.svg", "license": "MIT" },
+    { "file": "hud-frame.svg", "source": "tabler", "upstream": "box-align-top-left.svg", "license": "MIT" },
+    { "file": "hud-shield.svg", "source": "game-icons", "upstream": "lorc/checked-shield.svg", "license": "CC-BY-3.0", "attribution": "Lorc" },
+    { "file": "hud-corner.svg", "source": "game-icons", "upstream": "delapouite/plain-square.svg", "license": "CC-BY-3.0", "attribution": "Delapouite" },
+    { "file": "hud-corners.svg", "source": "original", "license": "CC0-1.0" },
+    { "file": "hud-separator.svg", "source": "original", "license": "CC0-1.0" },
+    { "file": "textures/tex-grid.svg", "source": "original", "license": "CC0-1.0" },
+    { "file": "textures/tex-noise.svg", "source": "original", "license": "CC0-1.0" }
+  ],
+  "rejected": [
+    { "candidate": "Kenney UI Pack Sci-Fi ZIP", "license_if_acquired": "CC0", "why": "Download hung past harvest time budget" },
+    { "candidate": "game-icons delapouite/bracket.svg", "why": "404 on raw GitHub" },
+    { "candidate": "game-icons delapouite/angle-brackets.svg", "why": "404 on raw GitHub" },
+    { "candidate": "game-icons lorc/death-skull.svg", "why": "404 on raw GitHub" },
+    { "candidate": "npm @tabler/icons-react", "why": "Hard ban — no icon packages" },
+    { "candidate": "Shutterstock HUD stills", "why": "Watermarked moodboard only" }
+  ],
+  "inspiration_urls": [
+    { "url": "https://kenney.nl/assets/ui-pack-sci-fi", "use": "CC0 frame/corner language", "do_not_copy": "Full pack layout or donate-gated packaging as dependency" },
+    { "url": "https://tabler.io/icons", "use": "MIT outline icons keyed to guardian_id", "do_not_copy": "npm package or React icon components" },
+    { "url": "https://game-icons.net/", "use": "CC BY silhouette motifs with attribution", "do_not_copy": "Unattributed reuse" },
+    { "url": "https://opengameart.org/content/ui-pack-sci-fi", "use": "Kenney CC0 mirror reference", "do_not_copy": "Slow/hanging bulk ZIP as blocking dependency" },
+    { "url": "https://github.com/tabler/tabler-icons", "use": "Raw SVG paths", "do_not_copy": "Full icon font embed" },
+    { "url": "https://github.com/game-icons/icons", "use": "Verified SVG paths", "do_not_copy": "Missing filenames without license check" },
+    { "url": "https://svgrepo.com/", "use": "Per-file license check only if needed", "do_not_copy": "Unclear-license packs" },
+    { "url": "https://fonts.google.com/", "use": "One display font only if UI type fails", "do_not_copy": "Font bloat; not used this harvest" }
+  ],
+  "guardian_id_map": {
+    "HOSTILE_DEFENSE": "guardians/guardian-hostile.svg",
+    "MEDICAL_HEALTH": "guardians/guardian-medical.svg",
+    "FOOD_AGRICULTURE": "guardians/guardian-food.svg",
+    "ENVIRONMENT_SHELTER": "guardians/guardian-environment.svg",
+    "POPULATION_WORKFORCE": "guardians/guardian-population.svg",
+    "POWER_INFRASTRUCTURE": "guardians/guardian-power.svg",
+    "RESOURCES_LOGISTICS": "guardians/guardian-resources.svg",
+    "TECHNOLOGY_RESEARCH": "guardians/guardian-technology.svg",
+    "WORLD_DIPLOMACY": "guardians/guardian-diplomacy.svg",
+    "PROSPERITY_DEVELOPMENT": "guardians/guardian-prosperity.svg"
+  }
+}

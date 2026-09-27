@@ -274,7 +274,7 @@ async def _fault_commander_injected(
     expected_class: str,
     label: str,
 ) -> dict[str, Any]:
-    settings = Settings(cloud_enabled=True, openai_api_key="fault-test-key", ai_mode=AiMode.HYBRID)
+    settings = Settings(cloud_enabled=True, openrouter_api_key="fault-test-key", ai_mode=AiMode.HYBRID)
     dossier = _epoch_dossier()
 
     async def boom(*_a: Any, **_k: Any) -> str:

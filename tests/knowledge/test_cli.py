@@ -6,9 +6,10 @@ import io
 from types import SimpleNamespace
 from typing import Any
 
-import rimplayer.knowledge.cli as kb_cli
+import research.kb_cli.knowledge_cli as kb_cli
+from research.kb_cli.knowledge_cli import build_standalone_parser, cmd_kb
+
 from rimplayer.config import KbMode
-from rimplayer.knowledge.cli import build_standalone_parser, cmd_kb
 from rimplayer.knowledge.context import KnowledgeContext
 from rimplayer.knowledge.models import (
     KnowledgeBundle,

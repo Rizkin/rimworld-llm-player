@@ -1,0 +1,18 @@
+{
+  "campaign_id": "OVERNIGHT-50D-DEBUG-CAMPAIGN-01",
+  "stamp": "20260927_155205",
+  "status": "PROPOSED_ONLY_NOT_APPLIED",
+  "code_frozen": true,
+  "title": "Recognize RimWorld native auto-pause instead of treating it as paused_unknown",
+  "evidence": [
+    "lifecycle._handle_version_ok_simulation: paused with no controller owner -> _soft_no_progress += 1, telemetry paused_unknown, no unpause; after 3 escalates to strong restart/engineering.",
+    "Isolated Prefs automaticPauseMode=MajorThreat.",
+    "Freeze began seconds after a new threat (PREPARE, high alerts 5->6) with pause_owner=None."
+  ],
+  "options": [
+    "A (config, preferred for AFK): launcher prelaunch sets isolated Prefs automaticPauseMode=Never, the same way it already forces runInBackground=True. Requires live verification of the Prefs key/value in 1.5.4063 before merging.",
+    "B (controller): add a RIMWORLD_AUTOPAUSE pause-owner class that the combat reflex acknowledges and then resumes via the existing allowlisted set_speed intent through ActionExecutor."
+  ],
+  "risk": "B needs a live-observed signal that distinguishes auto-pause from user pause; do not guess.",
+  "verification": "Live qualification: induce a MajorThreat raid on a disposable save and assert ticks keep advancing (or resume <=63s) with zero SimulationStalledError."
+}

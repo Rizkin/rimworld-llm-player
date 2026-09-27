@@ -61,7 +61,7 @@ async def test_cloud_valid_output() -> None:
 
 
 def test_cloud_planner_for_missing_key() -> None:
-    settings = Settings(cloud_enabled=True, openai_api_key="")
+    settings = Settings(cloud_enabled=True, openrouter_api_key="")
     assert has_cloud_credentials(settings) is False
     planner = cloud_planner_for(settings)
     assert planner.provider is None
@@ -110,7 +110,7 @@ class _FakeClient:
 
 
 @pytest.mark.asyncio
-async def test_openai_provider_passes_reasoning_and_json(
+async def test_openrouter_provider_passes_reasoning_and_json(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     import openai as openai_mod
@@ -125,13 +125,13 @@ async def test_openai_provider_passes_reasoning_and_json(
 
     monkeypatch.setattr(cloud_mod, "_http_client", lambda: _Http())
     settings = Settings(
-        openai_api_key="sk-test",
-        openai_model="~deepseek/deepseek-flash-latest",
-        openai_base_url="https://openrouter.ai/api/v1",
+        openrouter_api_key="sk-test",
+        openrouter_model="~deepseek/deepseek-flash-latest",
+        openrouter_base_url="https://openrouter.ai/api/v1",
         llm_api_mode="chat_completions",
         llm_reasoning_effort="low",
     )
-    provider = cloud_mod.OpenAIProvider(settings)
+    provider = cloud_mod.OpenRouterProvider(settings)
     obs = PlannerObservation(planner_request_id="x", observation_game_tick=1, day=1)
     decision = await provider.decide(obs, SEMANTIC_TOOLS)
     assert decision.proposals[0].tool == "choose_research_goal"

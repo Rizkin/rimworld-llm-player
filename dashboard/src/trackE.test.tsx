@@ -4,7 +4,7 @@ import { dashboardFetchPath } from "./App";
 import { ActionFeed, AlertStack, SystemHealthCard } from "./components";
 import { applyLiveTick, connectLiveSocket, liveWsUrl } from "./liveSocket";
 import { emptyActionsMessage, emptyAlertsMessage, normalizeState, parseRoute, ragSummary, runMode } from "./model";
-import { CommandCenter, RunsPage, TimelinePage } from "./pages";
+import { CommandCenter, FeedPage, RunsPage } from "./pages";
 import {
   SECTION8_ARCHIVED_RUN_ID,
   SECTION8_LIVE_RUN_ID,
@@ -16,16 +16,16 @@ import {
 } from "./section8Fixture";
 
 describe("Track E section-8 fixture reflection", () => {
-  it("E002 maps all deck routes including /run/:id", () => {
-    expect(parseRoute("/").page).toBe("live");
-    expect(parseRoute("/strategy").page).toBe("strategy");
-    expect(parseRoute("/colonists").page).toBe("colonists");
-    expect(parseRoute("/timeline").page).toBe("timeline");
-    expect(parseRoute("/dialogs").page).toBe("dialogs");
-    expect(parseRoute("/system").page).toBe("system");
-    expect(parseRoute("/runs").page).toBe("runs");
+  it("E002 maps all deck routes including /run/:id with legacy redirects", () => {
+    expect(parseRoute("/").page).toBe("overview");
+    expect(parseRoute("/strategy").page).toBe("overview");
+    expect(parseRoute("/colonists").page).toBe("colony");
+    expect(parseRoute("/timeline").page).toBe("feed");
+    expect(parseRoute("/dialogs").page).toBe("feed");
+    expect(parseRoute("/system")).toEqual({ page: "overview", runId: null, diagnostics: true });
+    expect(parseRoute("/runs")).toEqual({ page: "feed", runId: null, feedFocus: "runs" });
     expect(parseRoute(`/run/${SECTION8_ARCHIVED_RUN_ID}`)).toEqual({
-      page: "live",
+      page: "overview",
       runId: SECTION8_ARCHIVED_RUN_ID,
     });
   });
@@ -43,7 +43,7 @@ describe("Track E section-8 fixture reflection", () => {
     expect(dashboardFetchPath(null)).toBe("/api/dashboard/live");
   });
 
-  it("E005–E015 live fixture shows status, actions, failures, alerts, layers, RAG, save", () => {
+  it("E005–E015 live fixture shows status on Overview summaries; details on Feed; RAG on SystemHealthCard", () => {
     const state = section8LiveState();
     expect(state.run.badge).toBe("LIVE");
     expect(state.run.run_id).toBe(SECTION8_LIVE_RUN_ID);
@@ -57,27 +57,28 @@ describe("Track E section-8 fixture reflection", () => {
     expect(runMode(state)).toBe("normal");
 
     const home = renderToStaticMarkup(<CommandCenter state={state} />);
-    expect(home).toContain("set_draft");
-    expect(home).toContain("Starvation");
+    expect(home).toContain("LEGACY");
     expect(home).toContain("Survive winter");
-    expect(home).toContain("Epoch day 0–2");
-    expect(home).toContain("16L");
-    expect(home).toContain("Autosave-d");
-    expect(home).toContain("poll lagged");
-    expect(home).toContain("Grand SHADOW");
-    expect(home).toContain("Commander SHADOW");
-    expect(home).toContain("Needle OFF");
-    expect(home).toContain("NOT INSTRUMENTED");
+    expect(home).toContain("Cook");
+    expect(home).not.toContain('data-card="concerns"');
+    expect(home).not.toContain('data-card="timeline"');
+
+    const feed = renderToStaticMarkup(<FeedPage state={state} />);
+    expect(feed).toContain("set_draft");
+    expect(feed).toContain("Starvation");
+    expect(feed).toContain("Autosave-d");
+    expect(feed).toContain("poll lagged");
 
     const system = renderToStaticMarkup(<SystemHealthCard state={state} />);
     expect(system).toContain(SECTION8_LIVE_RUN_ID);
     expect(system).toContain("Data health OK");
+    expect(system).toContain("16L");
     expect(ragSummary(state.rag)).toBe("Grand SHADOW · Commander SHADOW · Needle OFF");
   });
 
-  it("E007 timeline action count matches fixture", () => {
+  it("E007 feed action count matches fixture", () => {
     const state = section8LiveState();
-    const html = renderToStaticMarkup(<TimelinePage state={state} />);
+    const html = renderToStaticMarkup(<FeedPage state={state} />);
     expect(state.actions).toHaveLength(1);
     expect(html).toContain("set_draft");
     expect(html).toContain("SUCCESS");
@@ -90,7 +91,7 @@ describe("Track E section-8 fixture reflection", () => {
     const hot = section8InstrumentedDialogState();
     expect(hot.dialogs.instrumented).toBe(true);
     expect(hot.dialogs.status).toBe("DETECTED");
-    const html = renderToStaticMarkup(<CommandCenter state={hot} />);
+    const html = renderToStaticMarkup(<FeedPage state={hot} />);
     expect(html).toContain("DETECTED");
     expect(html).not.toContain("NOT INSTRUMENTED");
   });

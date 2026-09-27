@@ -4,8 +4,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from research.kb_cli.rag_eval import wrong_layer_leakage
+
 from rimplayer.knowledge.models import KnowledgeLayer
-from rimplayer.knowledge.rag.eval import wrong_layer_leakage
 from rimplayer.strategy.models import ObjectiveCategory, ObjectiveStatus, StrategicObjective, SuccessMetric
 from tests.rag.factories import make_rag_document
 from tests.strategy_eval.fake_providers import (

@@ -1,0 +1,15 @@
+{
+  "campaign_id": "OVERNIGHT-50D-DEBUG-CAMPAIGN-01",
+  "stamp": "20260927_155205",
+  "status": "PROPOSED_ONLY_NOT_APPLIED",
+  "code_frozen": true,
+  "title": "SimulationStalledError crashes cmd_run (exit 2); pawn/job NullReference while paused",
+  "evidence": [
+    "cli.cmd_run 'controller crash' traceback ending in SimulationStalledError.",
+    "POST /api/v1/pawn/job refused 'Object reference not set' repeatedly during the freeze; watchdog ACTION_NO_EFFECT_LOOP for equip_generic_job (pawns 670/673, thing 11278) and goto (pawn 667)."
+  ],
+  "options": [
+    "Treat ENGINEERING_SIMULATION_STALLED as a clean terminal outcome with a closeout record rather than an uncaught crash (still exit non-zero).",
+    "Gate equip/goto intents while speed=0 and pause_owner is unknown; investigate the RIMAPI pawn/job NRE from live discovery only."
+  ]
+}

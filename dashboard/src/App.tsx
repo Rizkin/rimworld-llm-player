@@ -2,17 +2,13 @@ import { useEffect, useState } from "react";
 import { SeverityRail, StatusPill } from "./components";
 import { connectLiveSocket } from "./liveSocket";
 import { activeLayerName, emptyState, normalizeState, num, pagePath, parseRoute, runMode, threatLabel } from "./model";
-import { ColonistsPage, CommandCenter, DialogsPage, RunsPage, StrategyPage, SystemPage, TimelinePage } from "./pages";
+import { ColonyPageFromState, FeedPage, OverviewPage } from "./pages";
 import type { DashState, Page, RunItem } from "./types";
 
 const NAV: { page: Page; label: string }[] = [
-  { page: "live", label: "Command" },
-  { page: "strategy", label: "Strategy" },
-  { page: "colonists", label: "Colonists" },
-  { page: "timeline", label: "Timeline" },
-  { page: "dialogs", label: "Dialogs" },
-  { page: "system", label: "System" },
-  { page: "runs", label: "Runs" },
+  { page: "overview", label: "Overview" },
+  { page: "colony", label: "Colony" },
+  { page: "feed", label: "Feed" },
 ];
 
 function modeTone(mode: string): string {
@@ -28,20 +24,31 @@ export function dashboardFetchPath(runId: string | null): string {
 }
 
 export function App() {
-  const [route, setRoute] = useState(() => parseRoute(window.location.pathname));
+  const [route, setRoute] = useState(() => parseRoute(window.location.pathname, window.location.hash));
   const [state, setState] = useState<DashState>(emptyState);
   const [runs, setRuns] = useState<RunItem[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   function go(path: string) {
-    if (window.location.pathname !== path) window.history.pushState(null, "", path);
-    setRoute(parseRoute(path));
+    const [pathname, hashPart] = path.split("#");
+    const next = hashPart ? `${pathname}#${hashPart}` : pathname;
+    const current = `${window.location.pathname}${window.location.hash || ""}`;
+    if (current !== next) window.history.pushState(null, "", next);
+    setRoute(parseRoute(pathname, hashPart ? `#${hashPart}` : window.location.hash));
   }
 
   useEffect(() => {
-    const onPop = () => setRoute(parseRoute(window.location.pathname));
+    const onPop = () => setRoute(parseRoute(window.location.pathname, window.location.hash));
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  useEffect(() => {
+    // Canonicalize /runs → /feed#runs so the URL matches the three-tab IA.
+    if (window.location.pathname.replace(/\/+$/, "") === "/runs") {
+      window.history.replaceState(null, "", "/feed#runs");
+      setRoute(parseRoute("/feed", "#runs"));
+    }
   }, []);
 
   useEffect(() => {
@@ -84,7 +91,7 @@ export function App() {
   }, [route.runId]);
 
   useEffect(() => {
-    if (route.page !== "runs") return;
+    if (route.page !== "feed") return;
     void fetch("/api/dashboard/runs")
       .then((response) => response.json())
       .then((body: RunItem[]) => setRuns(body))
@@ -116,7 +123,7 @@ export function App() {
             <span className="micro">Run id</span>
             <strong title={state.run.run_id ?? undefined}>{state.run.run_id ? state.run.run_id.slice(0, 8) : "—"}</strong>
           </div>
-          <div className="strip-item">
+          <div className="strip-item" data-testid="status-badge">
             <span className="micro">Run</span>
             <StatusPill tone={["LIVE", "RUNNING"].includes(state.run.badge) ? "teal" : state.run.badge === "NO_RUN" ? "blue" : "amber"} title="Ledger run status">
               {state.run.badge}
@@ -132,7 +139,7 @@ export function App() {
             <span className="micro">Storyteller</span>
             <strong>{story || "—"}</strong>
           </div>
-          <div className="strip-item">
+          <div className="strip-item" data-testid="status-personality">
             <span className="micro">Personality</span>
             <strong>{state.doctrine.personality || state.epoch.personality || "—"}</strong>
           </div>
@@ -156,13 +163,13 @@ export function App() {
             <span className="micro">Threat</span>
             <strong>{threatLabel(state)}</strong>
           </div>
-          <div className="strip-item">
+          <div className="strip-item" data-testid="status-dialog">
             <span className="micro">Dialog</span>
             <StatusPill tone="amber" title={state.dialogs.note}>
               {state.dialogs.status.replaceAll("_", " ")}
             </StatusPill>
           </div>
-          <div className="strip-item">
+          <div className="strip-item" data-testid="status-speed">
             <span className="micro">Speed</span>
             <strong>{speed}</strong>
           </div>
@@ -189,9 +196,9 @@ export function App() {
         </div>
         <SeverityRail state={state} />
       </header>
-      <nav className="nav" aria-label="Deck pages">
+      <nav className="nav" aria-label="Deck pages" data-testid="deck-nav">
         {NAV.map((item) => {
-          const path = pagePath(item.page, item.page === "live" ? route.runId : null);
+          const path = pagePath(item.page, item.page === "overview" ? route.runId : null);
           const current = route.page === item.page;
           return (
             <a key={item.page} href={path} aria-current={current ? "page" : undefined} onClick={(event) => { event.preventDefault(); go(path); }}>
@@ -209,13 +216,16 @@ export function App() {
       {healthBanner ? <p className="banner stale" data-testid="data-health-banner">{healthBanner}</p> : null}
       {state.controller.note && state.controller.note !== healthBanner ? <p className="banner dim">{state.controller.note}</p> : null}
       {route.runId ? <p className="banner dim">Reading archived run {route.runId}. Still read only.</p> : null}
-      {route.page === "live" ? <CommandCenter state={state} /> : null}
-      {route.page === "strategy" ? <StrategyPage state={state} /> : null}
-      {route.page === "colonists" ? <ColonistsPage people={state.colonists} /> : null}
-      {route.page === "timeline" ? <TimelinePage state={state} /> : null}
-      {route.page === "system" ? <SystemPage state={state} /> : null}
-      {route.page === "runs" ? <RunsPage items={runs} onOpen={(id) => go(`/run/${encodeURIComponent(id)}`)} /> : null}
-      {route.page === "dialogs" ? <DialogsPage state={state} /> : null}
+      {route.page === "overview" ? <OverviewPage state={state} diagnosticsOpen={Boolean(route.diagnostics)} /> : null}
+      {route.page === "colony" ? <ColonyPageFromState state={state} /> : null}
+      {route.page === "feed" ? (
+        <FeedPage
+          state={state}
+          runs={runs}
+          onOpenRun={(id) => go(`/run/${encodeURIComponent(id)}`)}
+          focusRuns={route.feedFocus === "runs"}
+        />
+      ) : null}
     </div>
   );
 }

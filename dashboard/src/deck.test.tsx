@@ -1,11 +1,11 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { SeverityRail } from "./components";
-import { CommandCenter, DialogsPage, StrategyPage, SystemPage } from "./pages";
+import { CommandCenter, FeedPage, OverviewPage } from "./pages";
 import { emptyState, parseRoute } from "./model";
 import type { DashState } from "./types";
 
-const CARDS = ["colony", "concerns", "layers", "plan", "alerts", "timeline", "colonists", "trends", "system", "dialogs", "ai-chain"];
+const OVERVIEW_CARDS = ["colony-stress", "subsystem-telemetry", "concern-counts", "needle-summary"];
 
 function withPatch(patch: Partial<DashState>): DashState {
   return {
@@ -19,21 +19,19 @@ function withPatch(patch: Partial<DashState>): DashState {
 }
 
 describe("operations deck", () => {
-  it("renders the main cards on empty data", () => {
+  it("renders Overview summaries without detailed concern/timeline cards", () => {
     const html = renderToStaticMarkup(<CommandCenter state={emptyState} />);
-    for (const card of CARDS) {
+    for (const card of OVERVIEW_CARDS) {
       expect(html).toContain(`data-card="${card}"`);
     }
-    expect(html).toContain("No colony snapshot is loaded");
-    expect(html).toContain("No active concerns");
-    expect(html).toContain("No objectives recorded");
-    expect(html).toContain("No actions recorded");
-    expect(html).toContain("NOT INSTRUMENTED");
-    expect(html).toContain("not instrumented");
-    expect(html).toContain("NOT_RECORDED");
+    expect(html).not.toContain('data-card="concerns"');
+    expect(html).not.toContain('data-card="timeline"');
+    expect(html).not.toContain('data-card="dialogs"');
+    expect(html).toContain("NO CURRENT COUNCIL CYCLE");
+    expect(html).not.toContain("Grand → Commander → Needle → Reflex");
   });
 
-  it("shows staleness when the snapshot is old", () => {
+  it("shows staleness banner fields via stress zone when snapshot is old", () => {
     const html = renderToStaticMarkup(
       <CommandCenter
         state={withPatch({
@@ -42,84 +40,66 @@ describe("operations deck", () => {
         })}
       />,
     );
-    expect(html).toContain("snapshot is stale");
-    expect(html).toContain("GAME_DISCONNECTED");
+    expect(html).toContain('data-testid="command-center-revamp"');
+    expect(html).toContain('data-card="colony-stress"');
+    expect(html).toContain("NO CURRENT COUNCIL CYCLE");
   });
 
-  it("renders a critical concern as P0", () => {
+  it("keeps Feed as the only detailed concern home", () => {
+    const concern = {
+      key: "food",
+      title: "Food buffer low",
+      severity: "critical",
+      category: "food",
+      summary: "Current food buffer is 0.2 days.",
+      first_seen_tick: 40,
+      last_seen_tick: 40,
+      controller_response: "Food reflexes stay eligible.",
+    };
+    const state = withPatch({ concerns: [concern] });
+    const overview = renderToStaticMarkup(<OverviewPage state={state} />);
+    const feed = renderToStaticMarkup(<FeedPage state={state} />);
+    expect(overview).toContain("Critical");
+    expect(overview).not.toContain("Food buffer low");
+    expect(overview).not.toContain('data-card="concerns"');
+    expect(feed).toContain("Food buffer low");
+    expect(feed).toContain("CRITICAL");
+    expect(feed).toContain("REFLEX");
+  });
+
+  it("renders Council chain on current Council fixture, not Grand Strategist", () => {
     const html = renderToStaticMarkup(
-      <CommandCenter
+      <OverviewPage
         state={withPatch({
-          concerns: [
-            {
-              key: "food",
-              title: "Food buffer low",
-              severity: "critical",
-              category: "food",
-              summary: "Current food buffer is 0.2 days.",
-              first_seen_tick: 40,
-              last_seen_tick: 40,
-              controller_response: "Food reflexes stay eligible.",
-            },
-          ],
+          run: { ...emptyState.run, run_id: "run-council", badge: "RUNNING" },
+          council: {
+            ...emptyState.council!,
+            present: true,
+            status_label: "ACTIVE",
+            directive_id: "dir-1",
+            strategic_intent: "Hold food",
+            install_source: "PROVIDER",
+          },
         })}
       />,
     );
-    expect(html).toContain("P0");
-    expect(html).toContain("CRITICAL");
-    expect(html).toContain("Food buffer low");
-    expect(html).toContain("Reflex");
+    expect(html).toContain("Council → Directive → Needle → ActionExecutor");
+    expect(html).not.toContain("Grand Strategist");
+    expect(html).not.toContain("Grand → Commander → Needle → Reflex");
   });
 
-  it("renders the blocking dialog card and dialogs page", () => {
-    const home = renderToStaticMarkup(<CommandCenter state={emptyState} />);
-    const page = renderToStaticMarkup(<DialogsPage state={emptyState} />);
-    expect(home).toContain("data-card=\"dialogs\"");
-    expect(page).toContain("NOT INSTRUMENTED");
-    expect(page).toContain("Blocking Dialog Manager is not instrumented");
-    expect(page).toContain("No dialog events are stored.");
-  });
-
-  it("renders strategy and system shells", () => {
-    const strategy = renderToStaticMarkup(<StrategyPage state={emptyState} />);
-    const system = renderToStaticMarkup(<SystemPage state={emptyState} />);
-    expect(strategy).toContain("data-card=\"plan\"");
-    expect(strategy).toContain("data-card=\"ai-chain\"");
-    expect(strategy).toContain("data-card=\"personality\"");
-    expect(strategy).toContain("data-card=\"cadence\"");
-    expect(strategy).toContain("data-card=\"intelligence-overview\"");
-    expect(strategy).toContain("data-card=\"intelligence-swot\"");
-    expect(strategy).toContain("data-card=\"intelligence-capability\"");
-    expect(strategy).toContain("AI PERSONALITY");
-    expect(strategy).toContain("AI CADENCE");
-    expect(strategy).toContain("Grand → Commander → Needle → Reflex");
-    expect(system).toContain("Last AI latency NOT_RECORDED");
-    expect(system).toContain("cannot draft, build, or call RIMAPI");
-  });
-
-  it("renders intelligence UNKNOWN labels without inventing zeros", () => {
-    const html = renderToStaticMarkup(<StrategyPage state={emptyState} />);
-    expect(html).toContain("NO_DATA");
-    expect(html).toContain("Combat remains FROZEN");
-    expect(html).not.toContain("food_days\":0");
-  });
-
-  it("renders a readable AI handoff chain from ledger fields", () => {
+  it("may render LEGACY Grand/Commander only for historical legacy hierarchy runs", () => {
     const html = renderToStaticMarkup(
-      <CommandCenter
+      <OverviewPage
         state={withPatch({
+          run: { ...emptyState.run, run_id: "run-legacy", badge: "FINISHED" },
           doctrine: {
             ...emptyState.doctrine,
             present: true,
             title: "Survive the frost",
             summary: "Hold food and heat.",
             goal: "Food buffer",
-            constraints: ["No raid bait"],
-            objectives: ["Food buffer", "Warm beds"],
             status: "ACTIVE",
-            next_review: "planned end tick 120000",
-            risks: [],
-            personality: "Survivalist",
           },
           epoch: {
             ...emptyState.epoch,
@@ -128,13 +108,27 @@ describe("operations deck", () => {
             summary: "Personality change forced a new window.",
             goal: "Stabilize meals",
             status: "OPEN",
-            next_review: "planned end day 0–2",
-            needle_focus: "Cook and haul food",
-            constraints: [],
-            risks: [],
-            objectives: ["Stabilize meals"],
-            personality: "Survivalist",
-            window: "day 0–2",
+          },
+        })}
+      />,
+    );
+    expect(html).toContain("LEGACY");
+    expect(html).toContain("Grand Strategist");
+    expect(html).toContain("Commander");
+  });
+
+  it("renders a readable Council handoff chain from ledger fields", () => {
+    const html = renderToStaticMarkup(
+      <CommandCenter
+        state={withPatch({
+          run: { ...emptyState.run, run_id: "run-1", badge: "RUNNING" },
+          council: {
+            ...emptyState.council!,
+            present: true,
+            directive_id: "dir-frost",
+            strategic_intent: "Survive the frost",
+            status_label: "ACTIVE",
+            install_source: "PROVIDER",
           },
           planner: {
             ...emptyState.planner,
@@ -172,13 +166,10 @@ describe("operations deck", () => {
         })}
       />,
     );
-    expect(html).toContain("data-card=\"ai-chain\"");
-    expect(html).toContain("Thesis: Survive the frost.");
-    expect(html).toContain("Status: ACTIVE");
-    expect(html).toContain("Epoch objective: Stabilize meals");
-    expect(html).toContain("Why it changed: Personality change forced a new window.");
+    expect(html).toContain('data-card="ai-chain"');
+    expect(html).toContain("Guardian Council");
+    expect(html).toContain("Five-Day Directive");
     expect(html).toContain("Last chosen tool was increase_meal_production");
-    expect(html).toContain("Validator recorded result accepted.");
     expect(html).toContain("Last P1 reflex intent was undraft");
     expect(html).not.toContain("SECRET_CHAIN_OF_THOUGHT");
   });
@@ -232,14 +223,17 @@ describe("operations deck", () => {
     expect(clear).toContain('data-lamp="SAFE" data-lit="true"');
   });
 
-  it("maps deck routes", () => {
-    expect(parseRoute("/").page).toBe("live");
-    expect(parseRoute("/strategy").page).toBe("strategy");
-    expect(parseRoute("/colonists").page).toBe("colonists");
-    expect(parseRoute("/timeline").page).toBe("timeline");
-    expect(parseRoute("/system").page).toBe("system");
-    expect(parseRoute("/runs").page).toBe("runs");
-    expect(parseRoute("/dialogs").page).toBe("dialogs");
-    expect(parseRoute("/run/abc-1")).toEqual({ page: "live", runId: "abc-1" });
+  it("maps deck routes to four primary views with legacy redirects", () => {
+    expect(parseRoute("/").page).toBe("overview");
+    expect(parseRoute("/strategy")).toEqual({ page: "overview", runId: null });
+    expect(parseRoute("/colonists")).toEqual({ page: "colony", runId: null });
+    expect(parseRoute("/timeline")).toEqual({ page: "feed", runId: null });
+    expect(parseRoute("/dialogs")).toEqual({ page: "feed", runId: null });
+    expect(parseRoute("/system")).toEqual({ page: "overview", runId: null, diagnostics: true });
+    expect(parseRoute("/runs")).toEqual({ page: "feed", runId: null, feedFocus: "runs" });
+    expect(parseRoute("/colony").page).toBe("colony");
+    expect(parseRoute("/feed").page).toBe("feed");
+    expect(parseRoute("/feed", "#runs")).toEqual({ page: "feed", runId: null, feedFocus: "runs" });
+    expect(parseRoute("/run/abc-1")).toEqual({ page: "overview", runId: "abc-1" });
   });
 });

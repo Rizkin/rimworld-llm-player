@@ -1,4 +1,5 @@
-export type Page = "live" | "strategy" | "colonists" | "timeline" | "system" | "runs" | "dialogs";
+/** Primary deck views: Overview / Colony / Feed. /runs redirects into Feed. */
+export type Page = "overview" | "colony" | "feed";
 
 export interface Colonist {
   pawn_id: number;
@@ -476,6 +477,69 @@ export interface DashState {
   timeline: TimelineRow[];
   doctrine: DoctrinePanel;
   epoch: EpochPanel;
+  council?: {
+    present: boolean;
+    strategy_system: string;
+    model: string | null;
+    status_label: string | null;
+    run_id: string | null;
+    cycle_id?: string | null;
+    snapshot_id: string | null;
+    directive_id: string | null;
+    install_source: string | null;
+    install_label: string | null;
+    is_qwen_success: boolean;
+    strategic_intent: string | null;
+    valid_until_tick?: number | null;
+    guardians: Array<Record<string, unknown>>;
+    guardian_count: number;
+    arbiter_conflicts: Array<Record<string, unknown>>;
+    arbiter?: Record<string, unknown> | null;
+    needle_source: string | null;
+    needle_source_id: string | null;
+    model_order_status?: string | null;
+    failure_class?: string | null;
+    grand_state: string;
+    commander_state: string;
+    legacy_label: string;
+    cost: Record<string, unknown>;
+    openrouter?: {
+      present: boolean;
+      model?: string | null;
+      requested_model?: string | null;
+      response_model?: string | null;
+      logical_call_id?: string | null;
+      run_id?: string | null;
+      cycle_id?: string | null;
+      provider?: string;
+      provider_success?: boolean | null;
+      failure_class?: string | null;
+      outcome?: string | null;
+      input_tokens?: number | null;
+      output_tokens?: number | null;
+      total_tokens?: number | null;
+      reported_cost_usd?: number | null;
+      latency_ms?: number | null;
+      request?: { text?: string | null; size?: number; sha256?: string | null; truncated?: boolean };
+      response?: { text?: string | null; size?: number; sha256?: string | null; truncated?: boolean };
+      parsed_summary?: string | null;
+      product_summary?: string | null;
+      request_persisted?: boolean;
+    };
+    /** Why-this-directive fields (lane B). Missing → NOT AVAILABLE in UI. */
+    top_risk?: string | null;
+    top_objective?: string | null;
+    material_conflict?: string | null;
+    model_requested_order?: string[];
+    effective_compiled_order?: string[];
+    corrections?: Array<Record<string, unknown>>;
+    council_schema_version?: string | null;
+    arbiter_policy_version?: string | null;
+    compiler_policy_version?: string | null;
+    historical?: boolean;
+    cycles?: Array<Record<string, unknown>>;
+    amendment_id?: string | null;
+  };
   dialogs: DialogPanel;
   data_health: DataHealth;
   rag?: RagPanel | null;
@@ -496,6 +560,10 @@ export interface RunItem {
 export interface RouteState {
   page: Page;
   runId: string | null;
+  /** True when /system (or #diagnostics) should expand collapsed diagnostics on Overview. */
+  diagnostics?: boolean;
+  /** Feed tab: highlight the Runs phosphor window (from /runs or #runs). */
+  feedFocus?: "live" | "runs";
 }
 
 export type DeckMode = "normal" | "paused" | "review" | "emergency";
@@ -506,7 +574,7 @@ export type ActionClass = "strategic" | "operational" | "emergency" | "recovery"
 export interface LayerView {
   id: string;
   name: string;
-  tone: "violet" | "magenta" | "cyan" | "orange" | "amber" | "blue";
+  tone: "violet" | "magenta" | "cyan" | "orange" | "amber" | "blue" | "teal";
   status: string;
   detail: string;
   nextReview: string;
@@ -515,8 +583,8 @@ export interface LayerView {
 }
 
 export interface AiChainStep {
-  id: "grand" | "commander" | "needle" | "reflex";
+  id: "grand" | "commander" | "needle" | "reflex" | "council" | "directive" | "executor";
   name: string;
-  tone: "violet" | "magenta" | "cyan" | "orange";
+  tone: "violet" | "magenta" | "cyan" | "orange" | "teal";
   sentences: string[];
 }

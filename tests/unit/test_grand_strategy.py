@@ -525,7 +525,7 @@ async def test_provider_records_cache_and_one_validation_retry() -> None:
             return _Done("not-json")
         return _Done(good)
 
-    settings = Settings(cloud_enabled=False, openai_api_key="")
+    settings = Settings(cloud_enabled=False, openrouter_api_key="")
     failed, first = await request_grand_plan(
         settings,
         dossier,
@@ -631,3 +631,125 @@ async def test_stale_dossier_is_discarded_and_rebuilt_once() -> None:
     assert result is not None
     assert result.fallback is None
     assert clock.resumes == 1
+
+
+def test_effective_grand_model_is_sol_pro() -> None:
+    """GRAND-STAMP-CLOSE-01 Stage 0: production Grand default/effective is Sol Pro."""
+    assert GRAND_STRATEGY_MODEL == "openai/gpt-5.6-sol-pro"
+    assert Settings.model_fields["grand_strategy_model"].default == "openai/gpt-5.6-sol-pro"
+    assert (Settings().grand_strategy_model or "").strip() == "openai/gpt-5.6-sol-pro"
+
+
+def test_same_material_predicates_and_day0_map_id_bug() -> None:
+    """Confirm-01 zero-delta rejection: unset manager._map_id vs colony map_id.
+
+    BEFORE_FIX: stamp_from_dossier(..., map_id=None) vs colony map_id=0 fails map_match.
+    AFTER_FIX: dossier carries state.map_id; same_stamp ignores manager._map_id.
+    """
+    from rimplayer.grand_strategy.dossier import personality_version, stamp_from_dossier
+    from rimplayer.grand_strategy.manager import same_stamp
+    from rimplayer.grand_strategy.models import same_material
+    from rimplayer.state import compute_derived
+
+    timeline = "9bda6825-b683-4092-9c76-0485cda0b8c6"
+    profile = _profile(PersonalityPreset.SURVIVALIST)
+    pawns = [
+        {"id": 101, "name": "A", "skills": [], "traits": []},
+        {"id": 102, "name": "B", "skills": [], "traits": []},
+        {"id": 103, "name": "C", "skills": [], "traits": []},
+    ]
+    state = ColonyState(
+        game_tick=3465,
+        day=0,
+        map_id=0,
+        pawns=pawns,
+        resources={"silver": 10},
+    )
+    state.derived = compute_derived(state)
+    dossier = build_dossier(run_id="c1ba2d73", timeline_id=timeline, state=state, profile=profile)
+    assert dossier.map_id == 0
+
+    # Captured zero-delta fresh stamp (colony map present).
+    fresh = stamp_from_dossier(dossier)
+    assert fresh.map_id == 0
+    assert fresh.current_tick == 3465
+
+    # BEFORE_FIX representation: left stamp used manager._map_id (None on Day-0).
+    buggy_left = stamp_from_dossier(dossier, map_id=None).model_copy(update={"map_id": None})
+    assert buggy_left.map_id is None
+    assert same_material(buggy_left, fresh) is False
+    assert buggy_left.timeline_id == fresh.timeline_id
+    assert set(buggy_left.population_ids) == set(fresh.population_ids)
+    assert buggy_left.personality_version == fresh.personality_version
+    assert abs(buggy_left.current_tick - fresh.current_tick) <= 2500
+
+    # AFTER_FIX: same_stamp uses dossier.map_id even when manager._map_id is None.
+    manager_map_id = None
+    assert same_stamp(dossier, fresh, map_id=manager_map_id) is True
+
+    # Negatives — real identity differences must still reject.
+    assert same_material(fresh, fresh.model_copy(update={"map_id": 1})) is False
+    assert same_material(fresh, fresh.model_copy(update={"timeline_id": "other"})) is False
+    assert (
+        same_material(fresh, fresh.model_copy(update={"population_ids": [101, 102]})) is False
+    )
+    assert (
+        same_material(
+            fresh,
+            fresh.model_copy(
+                update={"personality_version": personality_version(_profile(PersonalityPreset.AGGRESSIVE))}
+            ),
+        )
+        is False
+    )
+    assert same_material(fresh, fresh.model_copy(update={"current_tick": fresh.current_tick + 2501})) is False
+    # Tick within threshold still matches when other fields equal.
+    assert same_material(fresh, fresh.model_copy(update={"current_tick": fresh.current_tick + 570})) is True
+
+
+@pytest.mark.asyncio
+async def test_day0_unset_manager_map_id_installs_when_colony_map_matches() -> None:
+    """End-to-end: Day-0 review with manager._map_id unset must install on same colony."""
+    from rimplayer.grand_strategy.dossier import stamp_from_dossier
+
+    clock = _Clock()
+    manager = _manager()
+    assert manager._map_id is None
+    dossier = _dossier(tick=3465)
+    assert dossier.map_id == 7
+
+    async def produce(current, validation_error):
+        del validation_error
+        return _model_plan(current)
+
+    async def fresh_stamp():
+        return stamp_from_dossier(dossier)
+
+    async def rebuild():
+        return dossier
+
+    async def commander(compact_json: str):
+        del compact_json
+        return conservative_continuity(start_day=0, epoch_length_days=20, epoch_id="epoch-map")
+
+    async def needle(brief: object) -> None:
+        del brief
+
+    result = await manager.review(
+        tick=3465,
+        dossier=dossier,
+        pause=clock.pause,
+        resume=clock.resume,
+        produce=produce,
+        commander=commander,  # type: ignore[arg-type]
+        needle=needle,
+        run_id="run-map",
+        timeline_id="timeline-1",
+        fresh_stamp=fresh_stamp,
+        rebuild=rebuild,
+    )
+    assert result is not None
+    assert result.fallback is None
+    assert manager.stats.status_label == "ACTIVE"
+    assert manager.stats.retries == 0
+    assert manager._map_id is None  # still unset; stamp no longer depends on it

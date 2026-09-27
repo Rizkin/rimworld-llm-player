@@ -1,0 +1,17 @@
+{
+  "campaign_id": "OVERNIGHT-50D-DEBUG-CAMPAIGN-01",
+  "stamp": "20260927_155205",
+  "status": "PROPOSED_ONLY_NOT_APPLIED",
+  "code_frozen": true,
+  "title": "Wrapper/evidence-lane fixes for the next campaign stamp (not src/)",
+  "evidence": [
+    "Old wrapper required psutil (missing in C:\\Python313) and fingerprinted __pycache__.",
+    "OS telemetry game fields read the latest dashboard_metric_samples row regardless of run, so early records carried a 2026-09-26 run's tick.",
+    "Launcher writes rimplayer_session.txt before Popen, so marker_mtime >= process start needs a post-launch re-assert (done via Launcher.create_session in operator_setup)."
+  ],
+  "options": [
+    "Keep ctypes process helpers and bytecode exclusion (already in this stamp's run_campaign.py).",
+    "Filter SQLite game fields by created_at >= RUN_START.",
+    "Record launcher marker/process ordering as a known property instead of re-asserting."
+  ]
+}

@@ -229,6 +229,7 @@ class GrandStrategyDossier(GrandModel):
     timeline_id: str
     current_tick: int = Field(ge=0)
     colony_day: float
+    map_id: int | None = None
     user_personality: StrategyProfile
     environment: EnvironmentDossier
     map: StrategicMapDossier
@@ -268,9 +269,11 @@ def personality_version(profile: StrategyProfile) -> str:
 
 
 def stamp_from_dossier(dossier: GrandStrategyDossier, *, map_id: int | None = None) -> DossierStamp:
+    """Build a stamp. Explicit map_id overrides; otherwise use dossier.map_id from state."""
+    effective = dossier.map_id if map_id is None else map_id
     return DossierStamp(
         timeline_id=dossier.timeline_id,
-        map_id=map_id,
+        map_id=effective,
         population_ids=[pawn.pawn_id for pawn in dossier.pawns],
         current_tick=dossier.current_tick,
         personality_version=personality_version(dossier.user_personality),
@@ -598,6 +601,7 @@ def build_dossier(
         timeline_id=timeline_id,
         current_tick=state.game_tick,
         colony_day=float(state.day),
+        map_id=state.map_id,
         user_personality=profile,
         environment=EnvironmentDossier(
             biome=game_map.biome,

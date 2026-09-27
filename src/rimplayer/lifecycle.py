@@ -1,6 +1,12 @@
 from __future__ import annotations
 
 import asyncio
+import json
+import time
+from collections.abc import Awaitable, Callable, Coroutine
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any, TypeVar, cast
 
 from rimplayer.config import Settings, difficulty_def_name_for_start, get_settings
 from rimplayer.dialogs import (
@@ -20,10 +26,23 @@ from rimplayer.launcher import (
     rimworld_pids,
 )
 from rimplayer.logging import get_logger
-from rimplayer.models import ActionClass, ActionResult, LifecyclePhase, Priority, SessionProvenance
+from rimplayer.models import (
+    ActionClass,
+    ActionResult,
+    LifecyclePhase,
+    Priority,
+    SessionProvenance,
+    TransportResult,
+)
 from rimplayer.observer import Observer
 from rimplayer.queue_health import QueueHealthState
 from rimplayer.saves import SaveManager, save_file_fingerprint
+from rimplayer.stall_incident import (
+    StallIncidentRecorder,
+    capture_forensic_sequence,
+    inspect_rimworld_window_state,
+    write_stall_log_tail,
+)
 from rimplayer.transport import Transport
 
 log = get_logger(__name__)
@@ -38,10 +57,56 @@ def start_game_bounced(seen: list[str], *, playable: bool, tile_ok: bool) -> boo
 API_WAIT_SECONDS = 90.0
 START_WAIT_SECONDS = 180.0
 TICK_ADVANCE_SECONDS = 45.0
+# Soft recovery may probe tick progress a few times; never treat /version alone as recovered.
+SOFT_NO_PROGRESS_MAX = 3
+STRONG_RECOVERY_MAX = 1
+FROZEN_TICK_CEILING_SECONDS = 180.0
+SOFT_TICK_VERIFY_SECONDS = 12.0
+TRANSITION_WAIT_SECONDS = 20.0
+ENGINEERING_SIMULATION_STALLED = "ENGINEERING_SIMULATION_STALLED"
+STRONG_RECOVERY_UNAVAILABLE_NO_VERIFIED_SAVE = "STRONG_RECOVERY_UNAVAILABLE_NO_VERIFIED_SAVE"
+GLOBAL_RECOVERY_DEADLINE_EXCEEDED = "GLOBAL_RECOVERY_DEADLINE_EXCEEDED"
+DEADLINE_MUTATION_OUTCOME_AMBIGUOUS = "AMBIGUOUS"
+DEADLINE_RESERVE_SECONDS = 2.0
+SCHEDULER_TOLERANCE_SECONDS = 1.0
+
+# Absolute-deadline stage tags for INCIDENT / telemetry.
+STOP_WAIT_API = "STOP_WAIT_API"
+STOP_QUIT = "STOP_QUIT"
+STOP_WAIT_EXIT = "STOP_WAIT_EXIT"
+STOP_FORCE_TERMINATE = "STOP_FORCE_TERMINATE"
+START_LAUNCH = "START_LAUNCH"
+START_WAIT_PID = "START_WAIT_PID"
+START_WAIT_API = "START_WAIT_API"
+START_WAIT_PLAYABLE = "START_WAIT_PLAYABLE"
+LOAD_SAVE = "LOAD_SAVE"
+WAIT_MAP = "WAIT_MAP"
+VERIFY_TICK = "VERIFY_TICK"
+QUEUE_BACKOFF = "QUEUE_BACKOFF"
+QUEUE_VERSION_PROBE = "QUEUE_VERSION_PROBE"
+MAP_RELOAD = "MAP_RELOAD"
+TRANSITION_WAIT = "TRANSITION_WAIT"
+
+_T = TypeVar("_T")
 
 
 class LifecycleError(RuntimeError):
     pass
+
+
+class SimulationStalledError(LifecycleError):
+    """Frozen tick exhausted soft+strong recovery; attempt must end."""
+
+    def __init__(
+        self,
+        message: str = ENGINEERING_SIMULATION_STALLED,
+        *,
+        subreason: str | None = None,
+        deadline_stage: str | None = None,
+    ) -> None:
+        super().__init__(message)
+        self.subreason = subreason
+        self.deadline_stage = deadline_stage
 
 
 def _is_randy(storyteller: object) -> bool:
@@ -89,6 +154,8 @@ class Lifecycle:
         launcher: Launcher,
         saves: SaveManager,
         settings: Settings | None = None,
+        *,
+        monotonic_clock: Callable[[], float] | None = None,
     ) -> None:
         self.transport = transport
         self.observer = observer
@@ -96,8 +163,546 @@ class Lifecycle:
         self.launcher = launcher
         self.saves = saves
         self.settings = settings or get_settings()
+        self._monotonic_clock: Callable[[], float] = monotonic_clock or time.monotonic
         self.session: IsolatedSession | None = None
         self.relaunch_attempts = 0
+        self._stall_tick: int | None = None
+        self._stall_since: float | None = None
+        self._soft_no_progress: int = 0
+        self._strong_attempts: int = 0
+        self._recovery_gate: bool = False
+        # End-to-end bound from last verified tick advance (not recovery start).
+        self._progress_origin_monotonic: float | None = None
+        self._global_deadline_monotonic: float | None = None
+        self._detector_timing: dict[str, object] = {}
+        self._recovery_stage_timeline: list[dict[str, object]] = []
+        self._terminalized: bool = False
+        self._terminalized_monotonic: float | None = None
+        self._cleanup_started_monotonic: float | None = None
+        self._cleanup_finished_monotonic: float | None = None
+        self._deadline_stage: str | None = None
+        self._deadline_slip_ms: float | None = None
+        self._post_terminal_mutations: int = 0
+        self._deadline_mutation_outcome: str | None = None
+        self._stages_started_after_terminal: int = 0
+        self.last_recovery_telemetry: dict[str, object] = {}
+        self.run_id: str | None = None
+        self.stall_recorder: StallIncidentRecorder | None = StallIncidentRecorder(
+            Path(self.settings.artifacts_dir) / "stall_incidents"
+        )
+        self.last_stall_visual_failed: bool = False
+
+    def _now(self) -> float:
+        """Shared monotonic clock — never mix with asyncio loop time for deadlines."""
+        return self._monotonic_clock()
+
+    def _reset_stall_tracking(self) -> None:
+        self._stall_tick = None
+        self._stall_since = None
+        self._soft_no_progress = 0
+        self._strong_attempts = 0
+        self._progress_origin_monotonic = None
+        self._global_deadline_monotonic = None
+        self._detector_timing = {}
+        self._recovery_stage_timeline = []
+        self._terminalized = False
+        self._terminalized_monotonic = None
+        self._cleanup_started_monotonic = None
+        self._cleanup_finished_monotonic = None
+        self._deadline_stage = None
+        self._deadline_slip_ms = None
+        self._post_terminal_mutations = 0
+        self._deadline_mutation_outcome = None
+        self._stages_started_after_terminal = 0
+
+    def bind_progress_deadline(
+        self,
+        *,
+        progress_origin_monotonic: float,
+        global_deadline_monotonic: float,
+        detector_timing: dict[str, object] | None = None,
+    ) -> None:
+        """Authoritative stall origin is last tick advance — not recover() start."""
+        # Repeated recover must not move an already-bound deadline.
+        if self._progress_origin_monotonic is None:
+            self._progress_origin_monotonic = progress_origin_monotonic
+        if self._global_deadline_monotonic is None:
+            self._global_deadline_monotonic = global_deadline_monotonic
+        # Ceiling uses T0; do not refresh to "now" when recovery begins.
+        if self._stall_since is None or self._stall_since > self._progress_origin_monotonic:
+            self._stall_since = self._progress_origin_monotonic
+        if detector_timing:
+            self._detector_timing = dict(detector_timing)
+
+    def _remaining_global_budget_s(self, *, now: float | None = None) -> float | None:
+        if self._global_deadline_monotonic is None:
+            return None
+        mono = self._now() if now is None else now
+        return max(0.0, self._global_deadline_monotonic - mono)
+
+    def _bounded_timeout(self, requested: float, *, stage: str) -> float:
+        """Clip requested wait to remaining global budget minus terminalization reserve."""
+        del stage  # stage recorded by caller; kept for call-site clarity
+        rem = self._remaining_global_budget_s()
+        if rem is None:
+            return requested
+        available = max(0.0, rem - DEADLINE_RESERVE_SECONDS)
+        return min(requested, available)
+
+    def _deadline_active(self) -> bool:
+        return self._global_deadline_monotonic is not None
+
+    def _assert_not_terminal(self, stage: str) -> None:
+        if self._terminalized:
+            self._stages_started_after_terminal += 1
+            raise SimulationStalledError(
+                ENGINEERING_SIMULATION_STALLED,
+                subreason=GLOBAL_RECOVERY_DEADLINE_EXCEEDED,
+                deadline_stage=self._deadline_stage or stage,
+            )
+
+    def _append_stage_timeline(
+        self,
+        *,
+        stage: str,
+        remaining_at_start: float | None,
+        requested_timeout: float,
+        effective_timeout: float,
+        duration: float,
+        outcome: str,
+        remaining_at_end: float | None,
+    ) -> None:
+        entry: dict[str, object] = {
+            "stage": stage,
+            "utc": datetime.now(UTC).isoformat(),
+            "remaining_at_start_s": remaining_at_start,
+            "requested_timeout_s": requested_timeout,
+            "effective_timeout_s": effective_timeout,
+            "duration_s": duration,
+            "outcome": outcome,
+            "remaining_at_end_s": remaining_at_end,
+        }
+        if self._progress_origin_monotonic is not None:
+            entry["last_progress_to_strong_start_ms"] = (
+                (self._now() - self._progress_origin_monotonic) * 1000.0
+            )
+        entry["global_deadline_ms"] = 180_000.0
+        self._recovery_stage_timeline.append(entry)
+        recorder = self.stall_recorder
+        if recorder is not None and recorder.active is not None:
+            timeline = recorder.active.incident.setdefault("recovery_stage_timeline", [])
+            if isinstance(timeline, list):
+                timeline.append(entry)
+
+    def _terminalize_deadline(self, stage: str, *, tick_after: int | None = None) -> None:
+        """Mark attempt terminal at or before global deadline. Cleanup is separate."""
+        if self._terminalized:
+            return
+        now = self._now()
+        self._terminalized = True
+        self._terminalized_monotonic = now
+        self._deadline_stage = stage
+        if self._global_deadline_monotonic is not None:
+            self._deadline_slip_ms = max(
+                0.0, (now - self._global_deadline_monotonic) * 1000.0
+            )
+        else:
+            self._deadline_slip_ms = 0.0
+        tick = tick_after
+        if tick is None and self.observer is not None:
+            tick = int(self.observer.state.game_tick)
+        if tick is None:
+            tick = 0
+        telemetry = self._emit_recovery_telemetry(
+            recovery_level="engineering",
+            restart_attempted=self._strong_attempts > 0,
+            save_loaded=False,
+            tick_before=self._stall_tick if self._stall_tick is not None else tick,
+            tick_after=tick,
+            verified_progress=False,
+            reason=ENGINEERING_SIMULATION_STALLED,
+            subreason=GLOBAL_RECOVERY_DEADLINE_EXCEEDED,
+            deadline_stage=stage,
+            deadline_slip_ms=self._deadline_slip_ms,
+            terminalized_monotonic=self._terminalized_monotonic,
+            global_deadline_ms=180_000.0,
+            DEADLINE_MUTATION_OUTCOME=self._deadline_mutation_outcome,
+            recovery_stage_timeline=list(self._recovery_stage_timeline),
+        )
+        recorder = self.stall_recorder
+        if recorder is not None and recorder.active is not None:
+            for key in (
+                "subreason",
+                "deadline_stage",
+                "deadline_slip_ms",
+                "terminalized_monotonic",
+                "global_deadline_ms",
+                "DEADLINE_MUTATION_OUTCOME",
+                "recovery_stage_timeline",
+            ):
+                val = telemetry.get(key)
+                if val is not None:
+                    recorder.active.incident[key] = val
+            recorder.active.incident["cleanup_started_monotonic"] = None
+        self._finish_stall_blackbox(
+            tick_after=tick,
+            recovered=False,
+            reason=ENGINEERING_SIMULATION_STALLED,
+        )
+        # Best-effort exclusivity release; does not resume recovery.
+        try:
+            self.end_exclusive()
+        except Exception:  # noqa: BLE001 — cleanup must not change terminal outcome
+            log.warning("end_exclusive during deadline terminalization failed", exc_info=True)
+
+    def _raise_deadline(self, stage: str, *, tick_after: int | None = None) -> None:
+        self._terminalize_deadline(stage, tick_after=tick_after)
+        raise SimulationStalledError(
+            ENGINEERING_SIMULATION_STALLED,
+            subreason=GLOBAL_RECOVERY_DEADLINE_EXCEEDED,
+            deadline_stage=stage,
+        )
+
+    async def _await_deadline_stage(
+        self,
+        stage: str,
+        requested: float,
+        factory: Callable[[float], Awaitable[_T]],
+        *,
+        mutation: bool = False,
+        mutation_meta: dict[str, object] | None = None,
+    ) -> _T:
+        """Cooperative stage timeout + absolute outer tripwire when deadline bound."""
+        self._assert_not_terminal(stage)
+        now = self._now()
+        remaining_start = self._remaining_global_budget_s(now=now)
+        if remaining_start is not None and remaining_start <= 0:
+            self._raise_deadline(stage)
+        if remaining_start is not None:
+            effective = self._bounded_timeout(requested, stage=stage)
+            if effective <= 0:
+                self._raise_deadline(stage)
+        else:
+            effective = requested
+        started = self._now()
+        outcome = "ok"
+        try:
+            if self._deadline_active() and self._global_deadline_monotonic is not None:
+                coro = cast(Coroutine[Any, Any, _T], factory(effective))
+                task: asyncio.Task[_T] = asyncio.create_task(coro)
+                try:
+                    while not task.done():
+                        if self._now() >= self._global_deadline_monotonic:
+                            outcome = "deadline"
+                            task.cancel()
+                            try:
+                                await task
+                            except (asyncio.CancelledError, Exception):  # noqa: BLE001
+                                pass
+                            if mutation:
+                                self._deadline_mutation_outcome = (
+                                    DEADLINE_MUTATION_OUTCOME_AMBIGUOUS
+                                )
+                                if (
+                                    mutation_meta
+                                    and self.stall_recorder
+                                    and self.stall_recorder.active
+                                ):
+                                    self.stall_recorder.active.incident[
+                                        "deadline_mutation"
+                                    ] = dict(mutation_meta)
+                                    self.stall_recorder.active.incident[
+                                        "DEADLINE_MUTATION_OUTCOME"
+                                    ] = DEADLINE_MUTATION_OUTCOME_AMBIGUOUS
+                            self._raise_deadline(stage)
+                        stage_elapsed = self._now() - started
+                        if stage_elapsed >= effective:
+                            outcome = "deadline"
+                            task.cancel()
+                            try:
+                                await task
+                            except (asyncio.CancelledError, Exception):  # noqa: BLE001
+                                pass
+                            if mutation:
+                                self._deadline_mutation_outcome = (
+                                    DEADLINE_MUTATION_OUTCOME_AMBIGUOUS
+                                )
+                            self._raise_deadline(stage)
+                        await asyncio.sleep(0.05)
+                    return task.result()
+                except SimulationStalledError:
+                    outcome = "deadline"
+                    raise
+            return await factory(effective)
+        except SimulationStalledError:
+            outcome = "deadline"
+            raise
+        except Exception:
+            outcome = "error"
+            raise
+        finally:
+            ended = self._now()
+            self._append_stage_timeline(
+                stage=stage,
+                remaining_at_start=remaining_start,
+                requested_timeout=requested,
+                effective_timeout=effective,
+                duration=ended - started,
+                outcome=outcome,
+                remaining_at_end=self._remaining_global_budget_s(now=ended),
+            )
+
+    async def _absolute_tripwire(
+        self,
+        stage_on_timeout: str,
+        awaitable: Awaitable[_T],
+    ) -> _T:
+        """Outer absolute-deadline tripwire. Does not replace cooperative stage control."""
+        if not self._deadline_active() or self._global_deadline_monotonic is None:
+            return await awaitable
+        rem = self._remaining_global_budget_s()
+        if rem is None or rem <= 0:
+            self._raise_deadline(stage_on_timeout)
+        coro = cast(Coroutine[Any, Any, _T], awaitable)
+        task: asyncio.Task[_T] = asyncio.create_task(coro)
+        try:
+            while not task.done():
+                if self._now() >= self._global_deadline_monotonic:
+                    task.cancel()
+                    try:
+                        await task
+                    except (asyncio.CancelledError, Exception):  # noqa: BLE001
+                        pass
+                    self._raise_deadline(stage_on_timeout)
+                await asyncio.sleep(0.05)
+            return task.result()
+        except SimulationStalledError:
+            raise
+        finally:
+            if not task.done():
+                task.cancel()
+                try:
+                    await task
+                except (asyncio.CancelledError, Exception):  # noqa: BLE001
+                    pass
+        # Unreachable — _raise_deadline always raises.
+        raise AssertionError("absolute tripwire exited without result")
+
+    def _stall_context_ids(self) -> dict[str, object | None]:
+        """Cheap refs for INCIDENT.json — never copy council/action log bodies."""
+        last_action = None
+        last_verified = None
+        council_cycle = None
+        needle = None
+        reflex = None
+        ctx = getattr(self.executor, "context", None) if self.executor is not None else None
+        if ctx is not None:
+            last_action = getattr(ctx, "last_action_id", None)
+            last_verified = getattr(ctx, "last_verified_action_id", None)
+        return {
+            "last_action_id": str(last_action) if last_action else None,
+            "last_verified_action_id": str(last_verified) if last_verified else None,
+            "latest_council_cycle": council_cycle,
+            "latest_needle_decision": needle,
+            "latest_reflex_id": reflex,
+        }
+
+    def _begin_stall_blackbox(self, ctx: dict[str, object], tick: int) -> None:
+        recorder = self.stall_recorder
+        if recorder is None:
+            return
+        if recorder.active is not None and recorder.active.tick_before == tick:
+            return
+        ids = self._stall_context_ids()
+        health = {
+            "queue_recovery_attempted": bool(self.transport.queue_health.recovery_attempted),
+            "last_method": self.transport.queue_health.last_method,
+            "last_route": self.transport.queue_health.last_route,
+        }
+        windows = list(self.observer.state.windows) if self.observer is not None else []
+        timing = dict(self._detector_timing)
+        now = self._now()
+        if self._progress_origin_monotonic is not None:
+            timing.setdefault("last_tick_advance_monotonic", self._progress_origin_monotonic)
+            timing.setdefault(
+                "last_progress_to_recovery_start_ms",
+                (now - self._progress_origin_monotonic) * 1000.0,
+            )
+        timing.setdefault("recovery_started_utc", timing.get("recovery_started_utc"))
+        timing["recovery_started_utc"] = datetime.now(UTC).isoformat()
+        living_raw = ctx.get("living_colonists")
+        living = int(living_raw) if isinstance(living_raw, int) else None
+        pause_owner = ctx.get("pause_owner")
+        window_types = ctx.get("window_types")
+        types_list = (
+            [str(x) for x in window_types] if isinstance(window_types, list) else None
+        )
+        iconic = ctx.get("window_iconic")
+        foreground = ctx.get("window_foreground")
+        bg = ctx.get("run_in_background")
+        recorder.begin(
+            run_id=self.run_id,
+            tick_before=tick,
+            pause=bool(ctx.get("paused")) if ctx.get("paused") is not None else None,
+            speed=(
+                int(speed_val)
+                if isinstance((speed_val := ctx.get("speed")), int)
+                else None
+            ),
+            lifecycle_state=str(ctx.get("program_state") or ctx.get("controller_phase") or ""),
+            transport_health=health,
+            last_action_id=ids["last_action_id"] if isinstance(ids["last_action_id"], str) else None,
+            last_verified_action_id=(
+                ids["last_verified_action_id"]
+                if isinstance(ids["last_verified_action_id"], str)
+                else None
+            ),
+            latest_council_cycle=None,
+            latest_needle_decision=None,
+            latest_reflex_id=None,
+            windows=windows,
+            program_state=str(ctx.get("program_state") or "") or None,
+            detector_timing=timing,
+            run_in_background=bg if isinstance(bg, (bool, str)) else None,
+            window_iconic=iconic if isinstance(iconic, bool) else None,
+            window_foreground=foreground if isinstance(foreground, bool) else None,
+            living_colonists=living,
+            pause_owner=str(pause_owner) if isinstance(pause_owner, str) else None,
+            window_types=types_list,
+        )
+        if recorder.last_visual_failed:
+            self.last_stall_visual_failed = True
+
+    async def run_stall_visual_forensics(self) -> dict[str, object] | None:
+        """Passive forensic sequence before recover mutations. Deadline already bound.
+
+        Never resets/extends T0. No focus/restore/SendInput. Watchdog-only recover
+        must not call this — loop gates on diagnosis.should_diagnose.
+        """
+        if self._progress_origin_monotonic is None or self._global_deadline_monotonic is None:
+            log.warning("stall_forensics_skipped reason=deadline_unbound")
+            return None
+        recorder = self.stall_recorder
+        if recorder is None:
+            return None
+        ctx = await self._snapshot_stall_context()
+        tick_raw = ctx.get("game_tick")
+        tick = int(tick_raw) if isinstance(tick_raw, int) else 0
+        if recorder.active is None or recorder.active.tick_before != tick:
+            self._begin_stall_blackbox(ctx, tick)
+        bundle = recorder.active
+        if bundle is None:
+            return None
+
+        async def _snapshot() -> dict[str, Any]:
+            # Bounded by wait_for in capture_forensic_sequence; never hang recovery.
+            if self.observer is not None:
+                await self.observer.poll_fast(lifecycle=True)
+            snap = await self._snapshot_stall_context()
+            return {
+                "program_state": snap.get("program_state"),
+                "living_colonists": snap.get("living_colonists"),
+                "pause_owner": snap.get("pause_owner"),
+                "windows": snap.get("windows") or [],
+                "window_types": snap.get("window_types") or [],
+            }
+
+        clock = self._monotonic_clock
+        origin = self._progress_origin_monotonic
+        deadline = self._global_deadline_monotonic
+        sequence = await capture_forensic_sequence(
+            bundle.dir,
+            progress_origin_monotonic=origin,
+            global_deadline_monotonic=deadline,
+            monotonic_clock=clock,
+            snapshot_fn=_snapshot,
+            capture_fn=recorder.capture_fn,
+        )
+        log_meta = write_stall_log_tail(bundle.dir / "LOG_TAIL.txt")
+        sequence["log_tail"] = log_meta
+        hwnd = inspect_rimworld_window_state()
+        sequence["hwnd_pre_sequence"] = hwnd
+        (bundle.dir / "VISUAL_SEQUENCE.json").write_text(
+            json.dumps(sequence, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+        bundle.incident["FORENSIC_SEQUENCE_TRUNCATED_DEADLINE"] = sequence.get(
+            "FORENSIC_SEQUENCE_TRUNCATED_DEADLINE"
+        )
+        bundle.incident["forensic_machine_class"] = sequence.get("machine_class")
+        bundle.incident["forensic_visual_class"] = sequence.get("visual_class")
+        bundle.incident["IMAGE_ANALYSIS_PERFORMED"] = False
+        (bundle.dir / "INCIDENT.json").write_text(
+            json.dumps(bundle.incident, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+        log.info(
+            "stall_visual_forensics frames=%s truncated=%s machine=%s",
+            len(sequence.get("frames") or []),
+            sequence.get("FORENSIC_SEQUENCE_TRUNCATED_DEADLINE"),
+            sequence.get("machine_class"),
+        )
+        return sequence
+
+    def _finish_stall_blackbox(
+        self,
+        *,
+        tick_after: int,
+        recovered: bool,
+        reason: str | None = None,
+    ) -> None:
+        recorder = self.stall_recorder
+        if recorder is None or recorder.active is None:
+            return
+        now = self._now()
+        resolution_ms = None
+        violated = False
+        if self._progress_origin_monotonic is not None:
+            resolution_ms = (now - self._progress_origin_monotonic) * 1000.0
+        if self._global_deadline_monotonic is not None:
+            violated = now > self._global_deadline_monotonic
+        extra: dict[str, object] = {}
+        if self._deadline_stage is not None:
+            extra["deadline_stage"] = self._deadline_stage
+        if self._deadline_slip_ms is not None:
+            extra["deadline_slip_ms"] = self._deadline_slip_ms
+        if self._terminalized_monotonic is not None:
+            extra["terminalized_monotonic"] = self._terminalized_monotonic
+        if self._cleanup_started_monotonic is not None:
+            extra["cleanup_started_monotonic"] = self._cleanup_started_monotonic
+        if self._recovery_stage_timeline:
+            extra["recovery_stage_timeline"] = list(self._recovery_stage_timeline)
+        if self._deadline_mutation_outcome is not None:
+            extra["DEADLINE_MUTATION_OUTCOME"] = self._deadline_mutation_outcome
+        if reason == ENGINEERING_SIMULATION_STALLED and self._deadline_stage:
+            extra["subreason"] = GLOBAL_RECOVERY_DEADLINE_EXCEEDED
+        recorder.finish(
+            tick_after=tick_after,
+            recovered=recovered,
+            reason=reason,
+            last_progress_to_resolution_ms=resolution_ms,
+            detector_bound_violated=violated,
+            extra_incident=extra or None,
+        )
+        if recorder.last_visual_failed:
+            self.last_stall_visual_failed = True
+
+    @property
+    def stall_active(self) -> bool:
+        return (
+            self._soft_no_progress > 0
+            or self._strong_attempts > 0
+            or self._stall_since is not None
+        )
+
+    @property
+    def recovery_in_progress(self) -> bool:
+        return bool(self._recovery_gate)
+
+    @property
+    def provider_calls_blocked(self) -> bool:
+        """Council / OpenRouter must not run while recovery queued or stall active."""
+        return self.recovery_in_progress or self.stall_active
 
     def _record_lifecycle_failure(
         self,
@@ -149,8 +754,14 @@ class Lifecycle:
 
     async def wait_for_api(self, timeout: float = API_WAIT_SECONDS) -> None:
         exclusive = self._lifecycle_poll()
-        deadline = asyncio.get_event_loop().time() + timeout
-        while asyncio.get_event_loop().time() < deadline:
+        if self._deadline_active():
+            timeout = self._bounded_timeout(timeout, stage=START_WAIT_API)
+            if timeout <= 0:
+                self._raise_deadline(START_WAIT_API)
+        deadline = self._now() + timeout
+        while self._now() < deadline:
+            if self._deadline_active() and self._frozen_ceiling_exceeded(now=self._now()):
+                self._raise_deadline(START_WAIT_API)
             health = self.transport.queue_health
             if not exclusive and not health.allows_traffic(health_probe=True):
                 await asyncio.sleep(min(1.0, health.remaining_backoff() or 1.0))
@@ -225,22 +836,62 @@ class Lifecycle:
     ) -> IsolatedSession:
         session = self.launcher.create_session(provenance)
         self.session = session
-        self.launcher.launch(session)
-        await self._wait_new_pid(session)
+
+        async def _launch(_timeout: float) -> None:
+            self.launcher.launch(session)
+
+        if self._deadline_active():
+            await self._await_deadline_stage(START_LAUNCH, 0.01, _launch)
+        else:
+            self.launcher.launch(session)
+
+        async def _pid(timeout: float) -> int | None:
+            return await self._wait_new_pid(session, timeout=timeout)
+
+        if self._deadline_active():
+            await self._await_deadline_stage(START_WAIT_PID, 30.0, _pid)
+        else:
+            await self._wait_new_pid(session)
         focus_rimworld_window()
-        await self.wait_for_api()
-        playable = await self.observer.wait_until_playable(
-            timeout=8.0,
-            lifecycle=self._lifecycle_poll(),
-            raise_on_timeout=False,
-        )
+
+        async def _api(timeout: float) -> None:
+            await self.wait_for_api(timeout=timeout)
+
+        if self._deadline_active():
+            await self._await_deadline_stage(START_WAIT_API, API_WAIT_SECONDS, _api)
+        else:
+            await self.wait_for_api()
+
+        async def _playable(timeout: float) -> bool:
+            return await self.observer.wait_until_playable(
+                timeout=timeout,
+                lifecycle=self._lifecycle_poll(),
+                raise_on_timeout=False,
+            )
+
+        if self._deadline_active():
+            playable = await self._await_deadline_stage(
+                START_WAIT_PLAYABLE, 8.0, _playable
+            )
+        else:
+            playable = await self.observer.wait_until_playable(
+                timeout=8.0,
+                lifecycle=self._lifecycle_poll(),
+                raise_on_timeout=False,
+            )
         if playable:
             await self.observer.poll_fast(lifecycle=self._lifecycle_poll())
         return session
 
     async def _wait_new_pid(self, session: IsolatedSession, timeout: float = 30.0) -> int | None:
-        deadline = asyncio.get_event_loop().time() + timeout
-        while asyncio.get_event_loop().time() < deadline:
+        if self._deadline_active():
+            timeout = self._bounded_timeout(timeout, stage=START_WAIT_PID)
+            if timeout <= 0:
+                self._raise_deadline(START_WAIT_PID)
+        deadline = self._now() + timeout
+        while self._now() < deadline:
+            if self._deadline_active() and self._frozen_ceiling_exceeded(now=self._now()):
+                self._raise_deadline(START_WAIT_PID)
             pid = rimworld_pid()
             if pid is not None:
                 session.pid = pid
@@ -514,6 +1165,10 @@ class Lifecycle:
         return latest
 
     async def _wait_map_loaded(self, timeout: float = START_WAIT_SECONDS) -> None:
+        if self._deadline_active():
+            timeout = self._bounded_timeout(timeout, stage=WAIT_MAP)
+            if timeout <= 0:
+                self._raise_deadline(WAIT_MAP)
         try:
             await self.observer.wait_until_playable(
                 timeout=timeout,
@@ -521,6 +1176,8 @@ class Lifecycle:
                 raise_on_timeout=True,
             )
         except TimeoutError as exc:
+            if self._deadline_active() and self._frozen_ceiling_exceeded(now=self._now()):
+                self._raise_deadline(WAIT_MAP)
             raise LifecycleError(str(exc)) from exc
         await self.observer.poll_fast(lifecycle=self._lifecycle_poll())
         if self.observer.state.derived.living_colonists > 0:
@@ -572,18 +1229,57 @@ class Lifecycle:
             self.begin_exclusive()
         try:
             try:
+                if self._deadline_active() and self._frozen_ceiling_exceeded(now=self._now()):
+                    self._raise_deadline(STOP_WAIT_API)
                 await self._stop_rimworld()
+                if self._terminalized:
+                    raise SimulationStalledError(
+                        ENGINEERING_SIMULATION_STALLED,
+                        subreason=GLOBAL_RECOVERY_DEADLINE_EXCEEDED,
+                        deadline_stage=self._deadline_stage,
+                    )
                 self.relaunch_attempts += 1
                 if self.observer is not None:
                     self.observer.invalidate()
                 await self.cold_start(
                     self.session.provenance if self.session else SessionProvenance.BOT_DISPOSABLE_TEST
                 )
-                await self.saves.load(save_name, self.executor)
+
+                async def _load(timeout: float) -> None:
+                    del timeout
+                    await self.saves.load(save_name, self.executor)
+
+                if self._deadline_active():
+                    rem = self._remaining_global_budget_s() or 0.0
+                    await self._await_deadline_stage(
+                        LOAD_SAVE,
+                        max(rem, 0.01),
+                        _load,
+                        mutation=True,
+                        mutation_meta={
+                            "action": "load_game",
+                            "intent": "load_game",
+                            "save_name": save_name,
+                            "remote_outcome": "UNKNOWN",
+                        },
+                    )
+                else:
+                    await self.saves.load(save_name, self.executor)
                 path = self.saves.existing_save_path(save_name)
                 if path is not None:
                     self.observer.bind_save_config(path)
-                await self._wait_map_loaded()
+
+                async def _map(timeout: float) -> None:
+                    await self._wait_map_loaded(timeout=timeout)
+
+                if self._deadline_active():
+                    await self._await_deadline_stage(
+                        WAIT_MAP, START_WAIT_SECONDS, _map
+                    )
+                else:
+                    await self._wait_map_loaded()
+            except SimulationStalledError:
+                raise
             except Exception as exc:
                 self._record_lifecycle_failure(
                     category="LIFECYCLE_RESTART",
@@ -592,48 +1288,136 @@ class Lifecycle:
                 )
                 raise
         finally:
-            if not held:
+            if not held and not self._terminalized:
                 self.end_exclusive()
 
     async def _stop_rimworld(self) -> None:
-        if self.session is None or not self.launcher.process_running(self.session):
+        session = self.session
+        if session is None or not self.launcher.process_running(session):
             return
-        try:
-            await self.wait_for_api(timeout=60.0)
-        except LifecycleError:
-            log.warning("API not ready after save; posting quit anyway")
-        await self.executor.execute(
-            intent(
-                source="lifecycle",
-                priority=Priority.P0_LIFECYCLE,
-                kind="quit_game",
-                semantic="quit_game",
-                args={"body": {}},
-                created_game_tick=self.observer.state.game_tick,
-                action_class=ActionClass.LIFECYCLE,
-                idempotency_key=f"quit:{self.observer.state.game_tick}",
-            )
-        )
-        deadline = asyncio.get_event_loop().time() + 90.0
-        while asyncio.get_event_loop().time() < deadline:
-            if not self.launcher.process_running(self.session) and not rimworld_pids():
-                await asyncio.sleep(2.0)
-                return
-            await asyncio.sleep(0.5)
-        self.launcher.terminate(self.session)
-        extra = asyncio.get_event_loop().time() + 15.0
-        while asyncio.get_event_loop().time() < extra:
-            if not self.launcher.process_running(self.session) and not rimworld_pids():
-                await asyncio.sleep(2.0)
-                return
-            await asyncio.sleep(0.5)
-        raise LifecycleError("could not stop RimWorld process")
 
-    async def recover(self) -> None:
+        async def _api(timeout: float) -> None:
+            try:
+                await self.wait_for_api(timeout=timeout)
+            except LifecycleError:
+                log.warning("API not ready after save; posting quit anyway")
+
+        if self._deadline_active():
+            await self._await_deadline_stage(STOP_WAIT_API, 60.0, _api)
+        else:
+            try:
+                await self.wait_for_api(timeout=60.0)
+            except LifecycleError:
+                log.warning("API not ready after save; posting quit anyway")
+
+        quit_intent = intent(
+            source="lifecycle",
+            priority=Priority.P0_LIFECYCLE,
+            kind="quit_game",
+            semantic="quit_game",
+            args={"body": {}},
+            created_game_tick=self.observer.state.game_tick,
+            action_class=ActionClass.LIFECYCLE,
+            idempotency_key=f"quit:{self.observer.state.game_tick}",
+        )
+
+        async def _quit(timeout: float) -> ActionResult:
+            del timeout
+            if self._terminalized:
+                self._post_terminal_mutations += 1
+                return ActionResult.UNKNOWN_RESULT
+            return await self.executor.execute(quit_intent)
+
+        if self._deadline_active():
+            rem = self._remaining_global_budget_s() or 0.0
+            await self._await_deadline_stage(
+                STOP_QUIT,
+                max(rem, 0.01),
+                _quit,
+                mutation=True,
+                mutation_meta={
+                    "action": "quit_game",
+                    "intent": "quit_game",
+                    "idempotency_key": quit_intent.idempotency_key,
+                    "remote_outcome": "UNKNOWN",
+                },
+            )
+        else:
+            await self.executor.execute(quit_intent)
+
+        async def _wait_exit(timeout: float) -> None:
+            deadline = self._now() + timeout
+            while self._now() < deadline:
+                if self._deadline_active() and self._frozen_ceiling_exceeded(now=self._now()):
+                    self._raise_deadline(STOP_WAIT_EXIT)
+                if not self.launcher.process_running(session) and not rimworld_pids():
+                    await asyncio.sleep(min(2.0, max(0.0, deadline - self._now())))
+                    return
+                await asyncio.sleep(0.5)
+            self.launcher.terminate(session)
+
+        if self._deadline_active():
+            await self._await_deadline_stage(STOP_WAIT_EXIT, 90.0, _wait_exit)
+        else:
+            await _wait_exit(90.0)
+
+        async def _force(timeout: float) -> None:
+            # Cleanup after terminalization is best-effort and must not resume recovery.
+            if self._terminalized and self._cleanup_started_monotonic is None:
+                self._cleanup_started_monotonic = self._now()
+            extra = self._now() + timeout
+            while self._now() < extra:
+                if (
+                    self._deadline_active()
+                    and not self._terminalized
+                    and self._frozen_ceiling_exceeded(now=self._now())
+                ):
+                    self._raise_deadline(STOP_FORCE_TERMINATE)
+                if not self.launcher.process_running(session) and not rimworld_pids():
+                    await asyncio.sleep(min(2.0, max(0.0, extra - self._now())))
+                    return
+                await asyncio.sleep(0.5)
+            raise LifecycleError("could not stop RimWorld process")
+
+        if self._deadline_active():
+            rem_force = self._remaining_global_budget_s()
+            if rem_force is not None and rem_force <= 0:
+                self._raise_deadline(STOP_FORCE_TERMINATE)
+            await self._await_deadline_stage(STOP_FORCE_TERMINATE, 15.0, _force)
+        else:
+            await _force(15.0)
+
+    async def recover(
+        self,
+        *,
+        progress_origin_monotonic: float | None = None,
+        global_deadline_monotonic: float | None = None,
+        detector_timing: dict[str, object] | None = None,
+        require_verified_save: bool = True,
+    ) -> None:
+        if progress_origin_monotonic is not None and global_deadline_monotonic is not None:
+            self.bind_progress_deadline(
+                progress_origin_monotonic=progress_origin_monotonic,
+                global_deadline_monotonic=global_deadline_monotonic,
+                detector_timing=detector_timing,
+            )
+        now = self._now()
+        if self._frozen_ceiling_exceeded(now=now):
+            stage = self._deadline_stage or VERIFY_TICK
+            if self._deadline_active():
+                self._raise_deadline(stage)
+            self._finish_stall_blackbox(
+                tick_after=int(self.observer.state.game_tick) if self.observer else 0,
+                recovered=False,
+                reason=ENGINEERING_SIMULATION_STALLED,
+            )
+            raise SimulationStalledError()
         health = self.transport.queue_health
         if not health.recovery_attempted:
             try:
                 outcome = await self.recover_queue()
+            except SimulationStalledError:
+                raise
             except Exception as exc:
                 self._record_lifecycle_failure(
                     category="LIFECYCLE_RECOVER",
@@ -641,9 +1425,28 @@ class Lifecycle:
                     exc=exc,
                 )
                 raise
-            if outcome in {"healthy", "reloaded"}:
+            if outcome in {"healthy", "recovered", "reloaded"}:
+                return
+            if outcome == "paused_unknown":
+                return
+            if outcome == "transition_wait":
+                return
+            if outcome == ENGINEERING_SIMULATION_STALLED:
+                raise SimulationStalledError()
+            if outcome == STRONG_RECOVERY_UNAVAILABLE_NO_VERIFIED_SAVE:
+                # Pure zero-progress: missing save is not indefinite freeze.
+                if self._frozen_ceiling_exceeded(now=self._now()):
+                    if self._deadline_active():
+                        self._raise_deadline(VERIFY_TICK)
+                    raise SimulationStalledError()
                 return
             if outcome == "failed_no_save":
+                if not require_verified_save:
+                    if self._frozen_ceiling_exceeded(now=self._now()):
+                        if self._deadline_active():
+                            self._raise_deadline(VERIFY_TICK)
+                        raise SimulationStalledError()
+                    return
                 err = LifecycleError("no verified save for queue recovery")
                 self._record_lifecycle_failure(
                     category="LIFECYCLE_RECOVER",
@@ -651,8 +1454,28 @@ class Lifecycle:
                     exc=err,
                 )
                 raise err
+            if outcome == "simulation_still_stalled":
+                # Soft path already counted; loop may call again until caps/ceiling.
+                return
         verified = self.saves.latest_verified()
         if verified is None:
+            self._emit_recovery_telemetry(
+                recovery_level="engineering",
+                restart_attempted=False,
+                save_loaded=False,
+                reason=STRONG_RECOVERY_UNAVAILABLE_NO_VERIFIED_SAVE,
+            )
+            if not require_verified_save or self._progress_origin_monotonic is not None:
+                if self._frozen_ceiling_exceeded(now=self._now()):
+                    if self._deadline_active():
+                        self._raise_deadline(VERIFY_TICK)
+                    self._finish_stall_blackbox(
+                        tick_after=int(self.observer.state.game_tick) if self.observer else 0,
+                        recovered=False,
+                        reason=ENGINEERING_SIMULATION_STALLED,
+                    )
+                    raise SimulationStalledError()
+                return
             err = LifecycleError("no verified save for recovery")
             self._record_lifecycle_failure(
                 category="LIFECYCLE_RECOVER",
@@ -660,10 +1483,442 @@ class Lifecycle:
                 exc=err,
             )
             raise err
+        if self._deadline_active() and self._frozen_ceiling_exceeded(now=self._now()):
+            self._raise_deadline(STOP_WAIT_API)
         await self.restart_and_load(verified)
 
+    def _controller_pause_owned(self, ctx: dict[str, object]) -> bool:
+        if ctx.get("lifecycle_exclusive"):
+            return True
+        if ctx.get("pause_lease"):
+            return True
+        owner = str(ctx.get("pause_owner") or "").strip().upper()
+        if owner in {
+            "COMMANDER_REVIEW",
+            "GRAND_STRATEGY_REVIEW",
+            "BLOCKING_DIALOG",
+            "LIFECYCLE",
+        }:
+            return True
+        if ctx.get("force_pause_dialog"):
+            return True
+        return False
+
+    def _transition_in_progress(self, ctx: dict[str, object]) -> bool:
+        if ctx.get("save_load_restart"):
+            return True
+        program = str(ctx.get("program_state") or "").strip().lower()
+        if program and program not in {"playing", ""}:
+            return True
+        return False
+
+    async def _snapshot_stall_context(self) -> dict[str, object]:
+        state = self.observer.state if self.observer is not None else None
+        game = state.raw_fast.get("/api/v1/game/state") if state is not None else None
+        program = ""
+        if isinstance(game, dict):
+            program = str(game.get("program_state") or "")
+        windows = list(state.windows) if state is not None else []
+        force_pause = any(
+            isinstance(item, dict) and item.get("force_pause") for item in windows
+        )
+        pause_owner = None
+        pause_lease = False
+        ctx = getattr(self.executor, "context", None) if self.executor is not None else None
+        if ctx is not None:
+            pause_owner = getattr(ctx, "pause_owner", None)
+            pause_lease = getattr(ctx, "pause_lease", None) is not None
+        living = None
+        if state is not None and state.derived is not None:
+            living = int(state.derived.living_colonists)
+        hwnd = inspect_rimworld_window_state()
+        window_types = [
+            str(item.get("type") or item.get("window_type") or "")
+            for item in windows
+            if isinstance(item, dict)
+            and str(item.get("type") or item.get("window_type") or "")
+        ]
+        return {
+            "paused": bool(state.paused) if state is not None else None,
+            "speed": int(state.speed) if state is not None else None,
+            "game_tick": int(state.game_tick) if state is not None else None,
+            "program_state": program or None,
+            "pause_owner": str(pause_owner) if pause_owner is not None else None,
+            "pause_lease": pause_lease,
+            "force_pause_dialog": force_pause,
+            "lifecycle_exclusive": self._lifecycle_poll(),
+            "save_load_restart": bool(self._lifecycle_poll() and self.relaunch_attempts > 0),
+            "controller_phase": (
+                self.classify_phase().value if self.session is not None else None
+            ),
+            "living_colonists": living,
+            "window_types": window_types,
+            "windows": windows,
+            "window_iconic": hwnd.get("window_iconic"),
+            "window_foreground": hwnd.get("window_foreground"),
+            "run_in_background": hwnd.get("run_in_background"),
+            "hwnd": hwnd.get("hwnd"),
+        }
+
+    def _note_frozen_tick(self, tick: int, *, now: float) -> None:
+        if self._stall_tick != tick:
+            self._stall_tick = tick
+            # Prefer global T0 from last tick advance; never start a fresh 180s clock.
+            if self._progress_origin_monotonic is not None:
+                self._stall_since = self._progress_origin_monotonic
+            elif self._stall_since is None:
+                self._stall_since = now
+            self._soft_no_progress = 0
+            self._strong_attempts = 0
+
+    def _frozen_ceiling_exceeded(self, *, now: float) -> bool:
+        if self._global_deadline_monotonic is not None:
+            return now >= self._global_deadline_monotonic
+        if self._stall_since is None:
+            return False
+        return (now - self._stall_since) >= FROZEN_TICK_CEILING_SECONDS
+
+    def _emit_recovery_telemetry(self, **fields: object) -> dict[str, object]:
+        payload = dict(fields)
+        self.last_recovery_telemetry = payload
+        log.info(
+            "recovery_telemetry %s",
+            " ".join(f"{key}={value}" for key, value in payload.items()),
+        )
+        return payload
+
+    async def _release_controller_pause(self, tick: int) -> bool:
+        if self.executor is None:
+            return False
+        result = await self.executor.execute(
+            intent(
+                source="lifecycle",
+                priority=Priority.P0_LIFECYCLE,
+                kind="set_speed",
+                semantic="set_speed",
+                args={"query": {"speed": 1}},
+                created_game_tick=tick,
+                action_class=ActionClass.LIFECYCLE,
+                idempotency_key=f"recover-unpause:{tick}",
+            )
+        )
+        return result in {
+            ActionResult.SUCCESS,
+            ActionResult.ACCEPTED_PENDING,
+            ActionResult.ALREADY_SATISFIED,
+        }
+
+    async def _verify_tick_progress(
+        self,
+        start_tick: int,
+        *,
+        timeout: float,
+    ) -> tuple[bool, int]:
+        now = self._now()
+        budget = self._remaining_global_budget_s(now=now)
+        if budget is not None:
+            if budget <= 0:
+                return False, start_tick
+            timeout = min(timeout, self._bounded_timeout(timeout, stage=VERIFY_TICK))
+            if timeout <= 0:
+                return False, start_tick
+        deadline = now + timeout
+        latest = start_tick
+        while self._now() < deadline:
+            if self._deadline_active() and self._frozen_ceiling_exceeded(now=self._now()):
+                return False, latest
+            if self.observer is None:
+                break
+            state = await self.observer.poll_fast(lifecycle=self._lifecycle_poll())
+            latest = int(state.game_tick)
+            if latest > start_tick:
+                return True, latest
+            remaining = deadline - self._now()
+            if remaining <= 0:
+                break
+            await asyncio.sleep(min(1.0, remaining))
+        return False, latest
+
+    async def _handle_version_ok_simulation(self) -> str:
+        """/version alone is never RECOVERED. Require tick progress or classify stall."""
+        now = self._now()
+        if self.observer is not None:
+            await self.observer.poll_fast(lifecycle=self._lifecycle_poll())
+        ctx = await self._snapshot_stall_context()
+        tick_raw = ctx.get("game_tick")
+        tick = int(tick_raw) if isinstance(tick_raw, int) else 0
+        prior_soft = self._soft_no_progress
+        prior_strong = self._strong_attempts
+        self._note_frozen_tick(tick, now=now)
+        # Black-box once per stall episode, before soft/strong recovery actions.
+        if prior_soft == 0 and prior_strong == 0 and (
+            self.stall_recorder is None or self.stall_recorder.active is None
+        ):
+            self._begin_stall_blackbox(ctx, tick)
+
+        if self._frozen_ceiling_exceeded(now=now):
+            self._emit_recovery_telemetry(
+                recovery_level="engineering",
+                restart_attempted=self._strong_attempts > 0,
+                save_loaded=False,
+                tick_before=tick,
+                tick_after=tick,
+                verified_progress=False,
+                reason=ENGINEERING_SIMULATION_STALLED,
+                frozen_s=round(now - (self._stall_since or now), 1),
+                **{k: ctx[k] for k in ("paused", "speed", "pause_owner", "program_state")},
+            )
+            if self._deadline_active():
+                self._raise_deadline(VERIFY_TICK, tick_after=tick)
+            self._finish_stall_blackbox(
+                tick_after=tick, recovered=False, reason=ENGINEERING_SIMULATION_STALLED
+            )
+            raise SimulationStalledError()
+
+        if self._transition_in_progress(ctx):
+            wait_s = TRANSITION_WAIT_SECONDS
+            budget = self._remaining_global_budget_s(now=self._now())
+            if budget is not None:
+                if budget <= 0:
+                    self._raise_deadline(TRANSITION_WAIT, tick_after=tick)
+                wait_s = min(wait_s, self._bounded_timeout(wait_s, stage=TRANSITION_WAIT))
+            async def _transition_sleep(timeout: float) -> None:
+                await asyncio.sleep(timeout)
+
+            if self._deadline_active():
+                await self._await_deadline_stage(TRANSITION_WAIT, wait_s, _transition_sleep)
+            else:
+                await asyncio.sleep(wait_s)
+            advanced, after = await self._verify_tick_progress(
+                tick, timeout=SOFT_TICK_VERIFY_SECONDS
+            )
+            self._emit_recovery_telemetry(
+                recovery_level="transition_wait",
+                restart_attempted=False,
+                save_loaded=False,
+                tick_before=tick,
+                tick_after=after,
+                verified_progress=advanced,
+                paused=ctx.get("paused"),
+                speed=ctx.get("speed"),
+                pause_owner=ctx.get("pause_owner"),
+                program_state=ctx.get("program_state"),
+            )
+            if advanced:
+                self._finish_stall_blackbox(tick_after=after, recovered=True)
+                self._reset_stall_tracking()
+                return "recovered"
+            # Fall through as stall after one bounded wait.
+
+        speed_raw = ctx.get("speed")
+        speed_val = int(speed_raw) if isinstance(speed_raw, int) else 0
+        paused = bool(ctx.get("paused")) or speed_val == 0
+        if paused and self._controller_pause_owned(ctx):
+            await self._release_controller_pause(tick)
+            advanced, after = await self._verify_tick_progress(
+                tick, timeout=SOFT_TICK_VERIFY_SECONDS
+            )
+            self._emit_recovery_telemetry(
+                recovery_level="soft_unpause",
+                restart_attempted=False,
+                save_loaded=False,
+                tick_before=tick,
+                tick_after=after,
+                verified_progress=advanced,
+                pause_owner=ctx.get("pause_owner"),
+            )
+            if advanced:
+                self._finish_stall_blackbox(tick_after=after, recovered=True)
+                self._reset_stall_tracking()
+                return "recovered"
+            self._soft_no_progress += 1
+            if self.stall_recorder is not None:
+                self.stall_recorder.capture_soft(self._soft_no_progress)
+        elif paused and not self._controller_pause_owned(ctx):
+            self._soft_no_progress += 1
+            self._emit_recovery_telemetry(
+                recovery_level="paused_unknown",
+                restart_attempted=False,
+                save_loaded=False,
+                tick_before=tick,
+                tick_after=tick,
+                verified_progress=False,
+                paused=True,
+                speed=ctx.get("speed"),
+                pause_owner=ctx.get("pause_owner"),
+                soft_no_progress=self._soft_no_progress,
+            )
+            if self.stall_recorder is not None:
+                self.stall_recorder.capture_soft(self._soft_no_progress)
+            if self._soft_no_progress >= SOFT_NO_PROGRESS_MAX:
+                return await self._escalate_strong_or_engineering(tick)
+            return "paused_unknown"
+        else:
+            advanced, after = await self._verify_tick_progress(
+                tick, timeout=SOFT_TICK_VERIFY_SECONDS
+            )
+            if advanced:
+                self._emit_recovery_telemetry(
+                    recovery_level="soft_verify",
+                    restart_attempted=False,
+                    save_loaded=False,
+                    tick_before=tick,
+                    tick_after=after,
+                    verified_progress=True,
+                )
+                self._finish_stall_blackbox(tick_after=after, recovered=True)
+                self._reset_stall_tracking()
+                return "recovered"
+            self._soft_no_progress += 1
+            self._emit_recovery_telemetry(
+                recovery_level="soft",
+                restart_attempted=False,
+                save_loaded=False,
+                tick_before=tick,
+                tick_after=after,
+                verified_progress=False,
+                soft_no_progress=self._soft_no_progress,
+                paused=ctx.get("paused"),
+                speed=ctx.get("speed"),
+                pause_owner=ctx.get("pause_owner"),
+                program_state=ctx.get("program_state"),
+            )
+            if self.stall_recorder is not None:
+                self.stall_recorder.capture_soft(self._soft_no_progress)
+
+        if self._soft_no_progress >= SOFT_NO_PROGRESS_MAX:
+            return await self._escalate_strong_or_engineering(tick)
+        return "simulation_still_stalled"
+
+    async def _escalate_strong_or_engineering(self, tick: int) -> str:
+        if self._strong_attempts >= STRONG_RECOVERY_MAX:
+            self._emit_recovery_telemetry(
+                recovery_level="engineering",
+                restart_attempted=True,
+                save_loaded=self._strong_attempts > 0,
+                tick_before=tick,
+                tick_after=tick,
+                verified_progress=False,
+                reason=ENGINEERING_SIMULATION_STALLED,
+                soft_no_progress=self._soft_no_progress,
+                strong_attempts=self._strong_attempts,
+            )
+            self._finish_stall_blackbox(
+                tick_after=tick, recovered=False, reason=ENGINEERING_SIMULATION_STALLED
+            )
+            raise SimulationStalledError()
+        verified = self.saves.latest_verified() if self.saves is not None else None
+        if verified is None:
+            self._emit_recovery_telemetry(
+                recovery_level="engineering",
+                restart_attempted=False,
+                save_loaded=False,
+                tick_before=tick,
+                tick_after=tick,
+                verified_progress=False,
+                reason=STRONG_RECOVERY_UNAVAILABLE_NO_VERIFIED_SAVE,
+            )
+            if self.stall_recorder is not None and self.stall_recorder.active is not None:
+                self.stall_recorder.active.incident["strong_recovery"] = (
+                    STRONG_RECOVERY_UNAVAILABLE_NO_VERIFIED_SAVE
+                )
+            now = self._now()
+            if self._frozen_ceiling_exceeded(now=now):
+                if self._deadline_active():
+                    self._raise_deadline(VERIFY_TICK, tick_after=tick)
+                self._finish_stall_blackbox(
+                    tick_after=tick, recovered=False, reason=ENGINEERING_SIMULATION_STALLED
+                )
+                raise SimulationStalledError()
+            self._finish_stall_blackbox(
+                tick_after=tick,
+                recovered=False,
+                reason=STRONG_RECOVERY_UNAVAILABLE_NO_VERIFIED_SAVE,
+            )
+            return STRONG_RECOVERY_UNAVAILABLE_NO_VERIFIED_SAVE
+        if self._deadline_active() and self._frozen_ceiling_exceeded(now=self._now()):
+            self._raise_deadline(STOP_WAIT_API, tick_after=tick)
+        self._strong_attempts += 1
+        self.transport.queue_health.recovery_attempted = True
+        log.warning(
+            "simulation still stalled tick=%s soft=%s; strong restart/load (%s/%s)",
+            tick,
+            self._soft_no_progress,
+            self._strong_attempts,
+            STRONG_RECOVERY_MAX,
+        )
+
+        async def _restart(timeout: float) -> None:
+            del timeout
+            await self.restart_and_load(verified)
+
+        if self._deadline_active():
+            await self._absolute_tripwire(STOP_WAIT_API, _restart(0.0))
+        else:
+            await self.restart_and_load(verified)
+
+        if self._terminalized:
+            raise SimulationStalledError(
+                ENGINEERING_SIMULATION_STALLED,
+                subreason=GLOBAL_RECOVERY_DEADLINE_EXCEEDED,
+                deadline_stage=self._deadline_stage,
+            )
+
+        after_state = (
+            await self.observer.poll_fast(lifecycle=True)
+            if self.observer is not None
+            else None
+        )
+        after_tick = int(after_state.game_tick) if after_state is not None else tick
+
+        async def _verify(timeout: float) -> tuple[bool, int]:
+            return await self._verify_tick_progress(after_tick, timeout=timeout)
+
+        if self._deadline_active():
+            advanced, verified_tick = await self._await_deadline_stage(
+                VERIFY_TICK, TICK_ADVANCE_SECONDS, _verify
+            )
+        else:
+            advanced, verified_tick = await self._verify_tick_progress(
+                after_tick, timeout=TICK_ADVANCE_SECONDS
+            )
+        if self.stall_recorder is not None:
+            self.stall_recorder.capture_stage("after_strong")
+        self._emit_recovery_telemetry(
+            recovery_level="strong",
+            restart_attempted=True,
+            save_loaded=True,
+            tick_before=tick,
+            tick_after=verified_tick,
+            verified_progress=advanced,
+            soft_no_progress=self._soft_no_progress,
+            strong_attempts=self._strong_attempts,
+        )
+        if advanced:
+            self._finish_stall_blackbox(tick_after=verified_tick, recovered=True)
+            self._reset_stall_tracking()
+            self.transport.queue_health.reset()
+            return "recovered"
+        if self._deadline_active() and self._frozen_ceiling_exceeded(now=self._now()):
+            self._raise_deadline(VERIFY_TICK, tick_after=verified_tick)
+        self._emit_recovery_telemetry(
+            recovery_level="engineering",
+            restart_attempted=True,
+            save_loaded=True,
+            tick_before=tick,
+            tick_after=verified_tick,
+            verified_progress=False,
+            reason=ENGINEERING_SIMULATION_STALLED,
+        )
+        self._finish_stall_blackbox(
+            tick_after=verified_tick,
+            recovered=False,
+            reason=ENGINEERING_SIMULATION_STALLED,
+        )
+        raise SimulationStalledError()
+
     async def recover_queue(self) -> str:
-        """Backoff, one health probe, then map reload before process restart."""
+        """Backoff, version probe, then simulation-progress recovery (never /version alone)."""
         health = self.transport.queue_health
         wait = health.remaining_backoff()
         log.info(
@@ -673,34 +1928,93 @@ class Lifecycle:
             health.last_route,
             health.last_was_mutation,
         )
-        if wait > 0:
-            await asyncio.sleep(wait)
-        probe = await self.transport.request(
-            "GET",
-            "/api/v1/version",
-            timeout=5.0,
-            max_read_retries=0,
-            health_probe=True,
-            lifecycle=self._lifecycle_poll(),
-        )
-        if probe.ok:
-            return "healthy"
-        health.recovery_attempted = True
-        verified = self.saves.latest_verified()
-        process_up = self.session is not None and self.launcher.process_running(self.session)
-        if verified and process_up:
-            reloaded = await self._try_map_reload(verified)
-            if reloaded:
-                try:
-                    await self.wait_for_api(timeout=30.0)
-                    return "reloaded"
-                except LifecycleError:
-                    log.warning("map reload did not restore RIMAPI")
+        self._recovery_gate = True
+        try:
+            if wait > 0:
+                async def _backoff(timeout: float) -> None:
+                    await asyncio.sleep(timeout)
+
+                if self._deadline_active():
+                    clipped = self._bounded_timeout(wait, stage=QUEUE_BACKOFF)
+                    if clipped <= 0:
+                        self._raise_deadline(QUEUE_BACKOFF)
+                    await self._await_deadline_stage(QUEUE_BACKOFF, wait, _backoff)
+                else:
+                    await asyncio.sleep(wait)
+
+            async def _probe(timeout: float) -> TransportResult:
+                return await self.transport.request(
+                    "GET",
+                    "/api/v1/version",
+                    timeout=min(5.0, timeout) if timeout > 0 else 5.0,
+                    max_read_retries=0,
+                    health_probe=True,
+                    lifecycle=self._lifecycle_poll(),
+                )
+
+            if self._deadline_active():
+                probe = await self._await_deadline_stage(
+                    QUEUE_VERSION_PROBE, 5.0, _probe
+                )
+            else:
+                probe = await self.transport.request(
+                    "GET",
+                    "/api/v1/version",
+                    timeout=5.0,
+                    max_read_retries=0,
+                    health_probe=True,
+                    lifecycle=self._lifecycle_poll(),
+                )
+            if probe.ok:
+                # API reachable ≠ simulation progress. Classify pause/transition/stall.
+                return await self._handle_version_ok_simulation()
+            health.recovery_attempted = True
+            verified = self.saves.latest_verified()
+            process_up = self.session is not None and self.launcher.process_running(self.session)
+            if verified and process_up:
+                async def _reload(timeout: float) -> bool:
+                    del timeout
+                    return await self._try_map_reload(verified)
+
+                if self._deadline_active():
+                    rem = self._remaining_global_budget_s() or 0.0
+                    reloaded = await self._await_deadline_stage(
+                        MAP_RELOAD,
+                        max(rem, 0.01),
+                        _reload,
+                        mutation=True,
+                        mutation_meta={
+                            "action": "load_game",
+                            "intent": "load_game",
+                            "save_name": verified,
+                            "remote_outcome": "UNKNOWN",
+                        },
+                    )
+                else:
+                    reloaded = await self._try_map_reload(verified)
+                if reloaded:
+                    try:
+                        async def _api(timeout: float) -> None:
+                            await self.wait_for_api(timeout=timeout)
+
+                        if self._deadline_active():
+                            await self._await_deadline_stage(
+                                START_WAIT_API, 30.0, _api
+                            )
+                        else:
+                            await self.wait_for_api(timeout=30.0)
+                        return "reloaded"
+                    except SimulationStalledError:
+                        raise
+                    except LifecycleError:
+                        log.warning("map reload did not restore RIMAPI")
+                return "failed_restart"
+            if not verified:
+                log.warning("queue wedged with no verified save; not restarting RimWorld")
+                return "failed_no_save"
             return "failed_restart"
-        if not verified:
-            log.warning("queue wedged with no verified save; not restarting RimWorld")
-            return "failed_no_save"
-        return "failed_restart"
+        finally:
+            self._recovery_gate = False
 
     async def _try_map_reload(self, save_name: str) -> bool:
         self.transport.queue_health.allow_next_recovery_request()

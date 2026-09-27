@@ -533,6 +533,13 @@ class GrandStrategyManager:
 
 
 def same_stamp(dossier: GrandStrategyDossier, stamp: DossierStamp, *, map_id: int | None) -> bool:
+    """Compare the paused colony to the dossier that was sent to the provider.
+
+    Colony map identity is carried on the dossier from the observed state.
+    ``map_id`` / manager._map_id is emergency-tracking only and may stay unset
+    on Day-0 before a Commander policy exists — do not use it for stamps.
+    """
+    del map_id
     from rimplayer.grand_strategy.models import same_material
 
-    return same_material(stamp_from_dossier(dossier, map_id=map_id), stamp)
+    return same_material(stamp_from_dossier(dossier), stamp)

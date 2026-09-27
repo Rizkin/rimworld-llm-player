@@ -78,12 +78,14 @@ class Settings(BaseSettings):
     needle_tool_index_path: str = "runtime/models/rimworld_needle_tools.idx"
 
     cloud_enabled: bool = True
-    cloud_provider: str = "openai"
-    openai_api_key: str = ""
-    openai_model: str = "gpt-5.6-luna"
+    cloud_provider: str = "openrouter"
+    openrouter_api_key: str = ""
+    openrouter_model: str = "qwen/qwen3.7-flash"
     commander_model: str = "~deepseek/deepseek-flash-latest"
     grand_strategy_model: str = "openai/gpt-5.6-sol-pro"
-    openai_base_url: str = ""
+    council_model: str = "qwen/qwen3.7-flash"
+    council_enabled: bool = False
+    openrouter_base_url: str = "https://openrouter.ai/api/v1"
     llm_api_mode: LlmApiMode = LlmApiMode.AUTO
     llm_reasoning_effort: str = "low"
 

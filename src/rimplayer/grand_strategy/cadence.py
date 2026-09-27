@@ -11,6 +11,9 @@ DEFAULT_COMMANDER_EPOCH_DAYS = 2
 STRATEGIC_EPOCH_DAYS = DEFAULT_COMMANDER_EPOCH_DAYS
 NEEDLE_INTERVAL_HOURS = 6
 
+# Guardian Council replaces Grand+Commander on the live loop (5-day directive).
+COUNCIL_DAYS = 5
+
 GRAND_INPUT_TARGET_TOKENS = 500_000
 GRAND_INPUT_CEILING_TOKENS = 750_000
 GRAND_MAX_OUTPUT_TOKENS = 16_000
@@ -44,6 +47,19 @@ def needle_interval_ticks(hours: float = NEEDLE_INTERVAL_HOURS) -> int:
 GRAND_STRATEGY_TICKS = grand_strategy_ticks(DEFAULT_GRAND_STRATEGY_DAYS)
 STRATEGIC_EPOCH_TICKS = strategic_epoch_ticks(STRATEGIC_EPOCH_DAYS)
 NEEDLE_INTERVAL_TICKS = needle_interval_ticks(NEEDLE_INTERVAL_HOURS)
+COUNCIL_INTERVAL_TICKS = TICKS_PER_DAY * COUNCIL_DAYS
+
+
+def council_interval_ticks(days: float = COUNCIL_DAYS) -> int:
+    """RimWorld ticks in one Guardian Council cycle. Production 5 days is 300_000 ticks."""
+    if days <= 0:
+        raise ValueError("council days must be positive")
+    return int(days * TICKS_PER_DAY)
+
+
+def council_over_needle_ok(*, council_days: float = COUNCIL_DAYS, needle_hours: float = NEEDLE_INTERVAL_HOURS) -> bool:
+    """Council interval must be strictly greater than the Needle interval."""
+    return council_interval_ticks(council_days) > needle_interval_ticks(needle_hours)
 
 
 def phase_count(grand_days: float, epoch_days: float) -> int:

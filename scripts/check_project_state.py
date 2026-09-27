@@ -2,6 +2,7 @@
 """Cheap objective checks for PROJECT_STATE.md drift prevention.
 
 Does not prove every prose claim. Exit 0 on pass, 1 on failure.
+STATUS-CONTRACT-01: canonical product-status enum + blocker protocol.
 """
 
 from __future__ import annotations
@@ -51,13 +52,10 @@ ARCHIVED_TRACKERS = (
     "archive/pre_pod/2026-09-24/docs/tracking/LAY_OF_THE_LAND.md",
 )
 
-# CLI names expected to appear in PROJECT_STATE §10 / README.
 ACTIVE_CLI_NAMES = (
     "doctor",
     "probe",
     "observe",
-    "smoke",
-    "planner-eval",
     "run",
     "benchmark",
     "report",
@@ -65,10 +63,47 @@ ACTIVE_CLI_NAMES = (
     "dashboard-check",
     "qualify",
     "diagnose",
-    "latency",
     "capabilities",
-    "kb",
-    "rag",
+)
+
+PRODUCT_STATUSES = frozenset(
+    {
+        "PROVEN",
+        "DEPLOYED_UNPROVEN",
+        "KNOWN_GAP",
+        "BLOCKED_ENGINEERING",
+        "USER_ACTION_REQUIRED",
+        "NOT_PRODUCT",
+    }
+)
+RUNTIME_VALUES = frozenset({"ENABLED", "DISABLED", "N/A"})
+TEST_EVIDENCE_VALUES = frozenset({"NONE", "OFFLINE", "LIVE", "BOTH"})
+CHANGE_POLICY_VALUES = frozenset({"LOCKED", "NORMAL"})
+FORBIDDEN_STATUS_CELLS = frozenset(
+    {
+        "FROZEN_PASS",
+        "FROZEN_OFF",
+        "ACTIVE",
+        "DEGRADED",
+        "ARCHIVE_CANDIDATE",
+        "FROZEN",
+    }
+)
+OPENROUTER_AXES = (
+    "OPENROUTER_CONNECTIVITY",
+    "OPENROUTER_SCHEMA_INTEGRATION",
+    "REAL_MODEL_STRATEGIC_QUALITY_SAMPLE",
+    "OPENROUTER_LATENCY_BENCHMARK",
+)
+BLOCKER_HEADER_COLS = (
+    "ID",
+    "STATUS",
+    "COMPONENT",
+    "IMPACT",
+    "USER_ACTION",
+    "ENGINEERING_ACTION",
+    "WORKAROUND",
+    "EVIDENCE",
 )
 
 
@@ -98,9 +133,6 @@ def _cli_top_level_names() -> set[str]:
             and isinstance(node.args[0], ast.Constant)
             and isinstance(node.args[0].value, str)
         ):
-            # Only count calls whose receiver is likely the top-level subparsers
-            # (attribute name "sub" in build_parser). Nested parsers also use
-            # add_parser; filter by first-arg membership in known top-level set later.
             names.add(node.args[0].value)
     return names
 
@@ -116,6 +148,155 @@ def _git_commit() -> str:
         return out.strip()
     except (OSError, subprocess.CalledProcessError):
         return "unknown"
+
+
+def _parse_tables(state: str) -> list[list[list[str]]]:
+    tables: list[list[list[str]]] = []
+    current: list[list[str]] = []
+    for line in state.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("|") and stripped.endswith("|"):
+            cells = [c.strip() for c in stripped.strip("|").split("|")]
+            if cells and all(re.fullmatch(r":?-{3,}:?", c or "") for c in cells):
+                continue
+            current.append(cells)
+        else:
+            if current:
+                tables.append(current)
+                current = []
+    if current:
+        tables.append(current)
+    return tables
+
+
+def _check_status_contract(state: str) -> list[str]:
+    """Cheap canonical PRODUCT_STATUS / blocker / OpenRouter checks."""
+    errors: list[str] = []
+
+    if not re.search(r"Status schema version:\s*1\.0", state):
+        errors.append("PROJECT_STATE.md missing Status schema version: 1.0")
+
+    if "USER_ACTION_REQUIRED protocol" not in state:
+        errors.append("PROJECT_STATE.md missing USER_ACTION_REQUIRED protocol section")
+    for token in ("WHAT IS REQUIRED", "WHAT WILL HAPPEN AFTER", "CURRENT EVIDENCE"):
+        if token not in state:
+            errors.append(f"PROJECT_STATE.md missing USER_ACTION_REQUIRED protocol token {token!r}")
+
+    if "CHANGE_POLICY" not in state:
+        errors.append("PROJECT_STATE.md missing CHANGE_POLICY (frozen is change-control)")
+
+    for axis in OPENROUTER_AXES:
+        if axis not in state:
+            errors.append(f"PROJECT_STATE.md missing OpenRouter axis {axis!r}")
+
+    if "| Feature | PRODUCT_STATUS | RUNTIME | TEST_EVIDENCE |" not in state:
+        errors.append(
+            "PROJECT_STATE.md feature table missing canonical "
+            "PRODUCT_STATUS/RUNTIME/TEST_EVIDENCE header"
+        )
+
+    blocker_hdr = "| " + " | ".join(BLOCKER_HEADER_COLS) + " |"
+    if blocker_hdr not in state:
+        errors.append(
+            "PROJECT_STATE.md blocker table missing required columns: "
+            + ", ".join(BLOCKER_HEADER_COLS)
+        )
+
+    tables = _parse_tables(state)
+    feature_rows = 0
+    for table in tables:
+        if not table:
+            continue
+        header = [h.upper() for h in table[0]]
+        if "PRODUCT_STATUS" not in header or "RUNTIME" not in header:
+            continue
+        status_i = header.index("PRODUCT_STATUS")
+        runtime_i = header.index("RUNTIME")
+        evidence_i = header.index("TEST_EVIDENCE") if "TEST_EVIDENCE" in header else None
+        policy_i = header.index("CHANGE_POLICY") if "CHANGE_POLICY" in header else None
+        name_key = header[0]
+        for row in table[1:]:
+            if len(row) <= max(status_i, runtime_i):
+                errors.append(f"status table row too short: {row!r}")
+                continue
+            name = row[0]
+            status = row[status_i].strip().strip("`")
+            runtime = row[runtime_i].strip().strip("`")
+            if status in FORBIDDEN_STATUS_CELLS:
+                errors.append(f"forbidden legacy PRODUCT_STATUS {status!r} for {name!r}")
+            elif status not in PRODUCT_STATUSES:
+                errors.append(
+                    f"non-canonical PRODUCT_STATUS {status!r} for {name!r}; "
+                    f"allowed={sorted(PRODUCT_STATUSES)}"
+                )
+            else:
+                if name_key == "FEATURE":
+                    feature_rows += 1
+            if runtime not in RUNTIME_VALUES:
+                errors.append(f"invalid RUNTIME {runtime!r} for {name!r}")
+            if evidence_i is not None and len(row) > evidence_i:
+                evidence = row[evidence_i].strip().strip("`")
+                if evidence not in TEST_EVIDENCE_VALUES:
+                    errors.append(f"invalid TEST_EVIDENCE {evidence!r} for {name!r}")
+            if policy_i is not None and len(row) > policy_i:
+                policy = row[policy_i].strip().strip("`")
+                if policy not in CHANGE_POLICY_VALUES:
+                    errors.append(f"invalid CHANGE_POLICY {policy!r} for {name!r}")
+
+    if feature_rows < 10:
+        errors.append(
+            f"expected ≥10 feature rows with canonical PRODUCT_STATUS, found {feature_rows}"
+        )
+
+    # Blocker protocol: USER_ACTION_REQUIRED rows need a real USER_ACTION.
+    for table in tables:
+        if not table:
+            continue
+        header = [h.upper() for h in table[0]]
+        if not (
+            "STATUS" in header
+            and "USER_ACTION" in header
+            and "ENGINEERING_ACTION" in header
+            and "COMPONENT" in header
+            and "ID" in header
+        ):
+            continue
+        status_i = header.index("STATUS")
+        user_i = header.index("USER_ACTION")
+        eng_i = header.index("ENGINEERING_ACTION")
+        for row in table[1:]:
+            if len(row) <= max(status_i, user_i, eng_i):
+                errors.append(f"blocker row too short: {row!r}")
+                continue
+            status = row[status_i].strip().strip("`")
+            user_action = row[user_i].strip()
+            eng_action = row[eng_i].strip()
+            if status not in PRODUCT_STATUSES:
+                errors.append(f"blocker {row[0]!r} has non-canonical STATUS {status!r}")
+            if status == "USER_ACTION_REQUIRED":
+                if not user_action or user_action in {"—", "-", "n/a", "N/A"}:
+                    errors.append(
+                        f"blocker {row[0]!r} is USER_ACTION_REQUIRED but USER_ACTION is empty"
+                    )
+            if status == "BLOCKED_ENGINEERING":
+                if not eng_action or eng_action in {"—", "-", "n/a", "N/A"}:
+                    errors.append(
+                        f"blocker {row[0]!r} is BLOCKED_ENGINEERING but ENGINEERING_ACTION is empty"
+                    )
+
+    features_section = re.search(
+        r"## 4\. ACTIVE FEATURES\n(.*?)(?=\n## 5\.|\Z)",
+        state,
+        re.S,
+    )
+    if features_section:
+        body = features_section.group(1)
+        if re.search(r"\bFROZEN_PASS\b", body):
+            errors.append("ACTIVE FEATURES section still contains FROZEN_PASS as status language")
+        if re.search(r"ACTIVE\s*/\s*DEGRADED", body):
+            errors.append("ACTIVE FEATURES section still contains ACTIVE/DEGRADED compound status")
+
+    return errors
 
 
 def check() -> list[str]:
@@ -141,7 +322,6 @@ def check() -> list[str]:
         if name not in cli_names:
             errors.append(f"CLI parser missing expected top-level command {name!r}")
         if name not in state and f"`{name}`" not in state:
-            # Allow presence as bare word in §10 list
             if not re.search(rf"\b{re.escape(name)}\b", state):
                 errors.append(f"PROJECT_STATE.md does not list active CLI {name!r}")
 
@@ -166,7 +346,8 @@ def check() -> list[str]:
                 errors.append(f"forbidden root tracker pattern: {name}")
                 break
 
-    # Report commit for operators (not a hard failure).
+    errors.extend(_check_status_contract(state))
+
     print(f"git_commit={_git_commit()}")
     print(f"rimworld_version={version}")
     print(f"project_state={PROJECT_STATE.relative_to(ROOT)}")

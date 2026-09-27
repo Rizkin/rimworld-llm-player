@@ -7,10 +7,10 @@ import time
 from pathlib import Path
 
 from fastapi.testclient import TestClient
+from tools.validation.perf_fixture import assert_wal_reader_not_blocked, p95_ms, seed_synthetic_50d_metrics
 
 from rimplayer.dashboard.app import create_app
 from rimplayer.dashboard.metric_extract import estimate_metric_table_mb, projected_50d_sample_rows
-from rimplayer.dashboard.perf_fixture import assert_wal_reader_not_blocked, p95_ms, seed_synthetic_50d_metrics
 from rimplayer.dashboard.projection import DashboardProjection
 from rimplayer.dashboard.repository import DashboardRepository
 

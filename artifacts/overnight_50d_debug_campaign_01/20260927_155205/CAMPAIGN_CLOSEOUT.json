@@ -1,0 +1,129 @@
+{
+  "campaign_id": "OVERNIGHT-50D-DEBUG-CAMPAIGN-01",
+  "stamp": "20260927_155205",
+  "generated_utc": "2026-09-27T10:43:18.981109+00:00",
+  "runbook": "overnight_campaign_relaunch_runbook_7b39df96",
+  "ONE_ATTEMPT_ONLY": true,
+  "attempts": 1,
+  "attempt_ran": true,
+  "PREFLIGHT_VERDICT": "PASS",
+  "RUN_START_UTC": "2026-09-27T10:26:02.493989+00:00",
+  "RUN_END_UTC": "2026-09-27T10:33:44.251371+00:00",
+  "STOP_REASON": "CONTROLLER_EXIT",
+  "STOP_REASON_DETAIL": "ENGINEERING_SIMULATION_STALLED / GLOBAL_RECOVERY_DEADLINE_EXCEEDED at START_WAIT_PLAYABLE",
+  "controller_exit_code": 2,
+  "wall_elapsed_s": 461.7225270001218,
+  "wall_limit_s": 34200.0,
+  "wall_stop_triggered": false,
+  "stall_incident_count": 1,
+  "stall_incident_ids": [
+    "stall_243471_97b75a2736"
+  ],
+  "scores": {
+    "ROOT_CAUSE_EVIDENCE": "hypothesis",
+    "DETECTOR_CONTRACT": "FAIL",
+    "AUTONOMOUS_RECOVERY": "NOT_PROVEN",
+    "RECOVERY_RESULT": "ENGINEERING_SIMULATION_STALLED",
+    "VISUAL_EVIDENCE": "FAILED"
+  },
+  "OPERATOR_HANDS_OFF_ATTESTATION": false,
+  "OPERATOR_HANDS_OFF_TEXT": "",
+  "OPERATOR_HANDS_OFF_ATTESTED_UTC": null,
+  "OPERATOR_INTERVENTION_OBSERVED": false,
+  "UNATTRIBUTED_WINDOW_MINIMIZE_OBSERVED": true,
+  "unattributed_window_minimize_note": "RimWorld window turned iconic between 10:26:49Z and 10:27:35Z. Agent and wrapper issued no window calls; controller attach had called SetForegroundWindow at 10:26:04Z. Cause not attributable.",
+  "agent_interactive_actions": {
+    "focus_calls": 0,
+    "mouse_keyboard_input": 0,
+    "window_restore_minimize_move": 0,
+    "dialog_dismiss": 0
+  },
+  "production_interactive_actions": [
+    "Controller attach focus_rimworld_window (ShowWindow 9 + SetForegroundWindow) at run start.",
+    "Strong restart attempted focus; no window found."
+  ],
+  "NO_EXTRA_RIMAPI_WRAPPER": true,
+  "NO_EXTRA_RIMAPI_ANALYSIS": true,
+  "operator_setup_rimapi_calls": "Before RUN_START only: GET /api/v1/version (health probe), GET playable probe, POST /api/v1/game/load via ActionExecutor (allowlisted), Observer GETs, one doctor call in preflight step 4.",
+  "code_frozen": true,
+  "src_edits": false,
+  "commits": false,
+  "rimworld_left_running": true,
+  "rimworld_pid_at_start": 21312,
+  "rimworld_pids_at_end": [
+    68236
+  ],
+  "rimworld_replacement_note": "Production strong restart stopped PID 21312 and launched PID 68236 (save load never completed before the deadline). Wrapper/agent did not kill RimWorld; 68236 left running.",
+  "baseline_save": {
+    "name": "rimplayer_B",
+    "sha256_recorded": "4061b2a02e02a6b01935a9f1dd4f62b34081b3bc9834cb59fef82e2ea0542190",
+    "sha256_now": "4061b2a02e02a6b01935a9f1dd4f62b34081b3bc9834cb59fef82e2ea0542190",
+    "unchanged": true,
+    "controller_checkpoint_save": "rimplayer_A (written 15:57:59 IST by controller)"
+  },
+  "isolated_profile_only": true,
+  "user_profile_written": false,
+  "GATE_9B_CLAIMED": false,
+  "SOAK50_CLAIMED": false,
+  "series4_explained": false,
+  "series4_note": "One incident with a hypothesis-grade cause does not explain the Series-4 stall pattern.",
+  "controller_ledger_run_id": "7656ee4e-58a4-46f5-a5bf-3eaa22e1b8dc",
+  "sqlite_harvest_counts": {
+    "timelines": 1,
+    "actions": 272,
+    "pending_actions": 14,
+    "planner_decisions": 2,
+    "save_checkpoints": 1,
+    "failures": 1,
+    "alerts": 12,
+    "dashboard_snapshots": 1,
+    "dashboard_metric_samples": 10,
+    "alert_events": 36,
+    "controller_heartbeats": 1,
+    "knowledge_retrievals": 2,
+    "council_cycles": 1
+  },
+  "heartbeat_records": 11,
+  "openrouter_council_calls": 1,
+  "log_excerpt": {
+    "window_local_ist": [
+      "2026-09-27T15:54:02.493989",
+      "2026-09-27T16:05:44.251371"
+    ],
+    "lines": 130,
+    "colony_snapshots": 21
+  },
+  "player_logs": {
+    "Player.log": {
+      "bytes": 5191,
+      "copied_to": "attempt_01/player_log_excerpt.txt",
+      "pid_hint": null,
+      "mentions_pause": false,
+      "mentions_letter_threat": true,
+      "mode": "read-only copy (Ludeon profile never written)"
+    },
+    "Player-prev.log": {
+      "bytes": 6573,
+      "copied_to": "attempt_01/player_prev_log_excerpt.txt",
+      "pid_hint": null,
+      "mentions_pause": false,
+      "mentions_letter_threat": true,
+      "mode": "read-only copy (Ludeon profile never written)"
+    }
+  },
+  "proposed_fixes": [
+    "PROPOSED_FIX_01_rimworld_autopause_owner.json",
+    "PROPOSED_FIX_02_strong_restart_budget.json",
+    "PROPOSED_FIX_03_detector_candidate_latency.json",
+    "PROPOSED_FIX_04_window_focus_minimize.json",
+    "PROPOSED_FIX_05_controller_crash_and_pawn_job.json",
+    "PROPOSED_FIX_06_wrapper_evidence_lane.json"
+  ],
+  "deviations": [
+    "operator_setup/launch_and_load.py composes the existing Launcher, SaveManager+ActionExecutor load_game and Observer; no new launcher logic, no src/config edits.",
+    "Launcher writes the provenance marker before Popen; marker was re-asserted via existing Launcher.create_session() after load, only while the spawned PID was the sole RimWorld process.",
+    "run_campaign.py copy carries evidence-lane robustness edits beyond the listed checks (psutil-free ctypes process helpers, bytecode excluded from fingerprint, exception-safe heartbeat, SQLite game fields from dashboard_metric_samples). Wall-stop behavior unchanged.",
+    "Controller's own production attach focus call ran at run start (not agent-issued).",
+    "Production strong restart replaced RimWorld PID 21312 with 68236."
+  ]
+}

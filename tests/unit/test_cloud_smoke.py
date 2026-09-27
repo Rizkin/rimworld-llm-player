@@ -3,9 +3,9 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+from tools.validation.cloud_smoke import CloudSmokeRunner
 
 from rimplayer.arbiter import IntentArbiter
-from rimplayer.cloud_smoke import CloudSmokeRunner
 from rimplayer.config import Settings
 from rimplayer.intents import ActionIntent
 from rimplayer.ledger import Ledger
@@ -114,7 +114,7 @@ async def test_cloud_smoke_outage_continues_without_key(
         async def load(self, name: str, executor: object) -> ActionResult:
             return ActionResult.ACCEPTED_PENDING
 
-    monkeypatch.setattr("rimplayer.cloud_smoke.rimworld_pid", lambda: 11)
+    monkeypatch.setattr("tools.validation.cloud_smoke.rimworld_pid", lambda: 11)
     ledger = Ledger(tmp_path / "cloud.sqlite3")
     runner = CloudSmokeRunner(
         FakeObserver(),  # type: ignore[arg-type]
@@ -123,12 +123,12 @@ async def test_cloud_smoke_outage_continues_without_key(
         FakeSaves(),  # type: ignore[arg-type]
         ledger,
         MapAnalyst(),
-        Settings(ai_mode="cloud", cloud_enabled=True, openai_api_key=""),
+        Settings(ai_mode="cloud", cloud_enabled=True, openrouter_api_key=""),
     )
     report = await runner.run()
     assert report["outage"]["ok"] is True
     assert report["outage"]["escalation_reason"] == "cloud_unavailable"
-    assert report["decision"]["reason"] == "missing_openai_api_key"
+    assert report["decision"]["reason"] == "missing_openrouter_api_key"
     assert report["ok"] is False
     assert report["sse_connected"] is False
     ledger.close()

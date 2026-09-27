@@ -3,9 +3,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from rimplayer.latency.report import answer_lines, render_report
-from rimplayer.latency.scenarios import build_scenarios, render_prompt
-from rimplayer.latency.stats import (
+from tools.latency.report import answer_lines, render_report
+from tools.latency.scenarios import build_scenarios, render_prompt
+from tools.latency.stats import (
     bucket_counts,
     latency_bucket,
     percentile,

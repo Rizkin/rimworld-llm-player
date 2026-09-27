@@ -4,9 +4,10 @@ import json
 from pathlib import Path
 
 import pytest
+from tools.validation.hierarchy_smoke import cmd_smoke_hierarchy
 
 from rimplayer.blocking_dialog.manager import BlockingDialogManager
-from rimplayer.cli import _apply_run_flags, build_parser, cmd_smoke_hierarchy
+from rimplayer.cli import _apply_run_flags, build_parser
 from rimplayer.config import AiMode, Settings
 from rimplayer.dashboard.projection import DashboardProjection
 from rimplayer.dashboard.repository import DashboardRepository
@@ -191,7 +192,7 @@ async def test_commander_repairs_once_then_passes(monkeypatch: pytest.MonkeyPatc
 
     monkeypatch.setattr(commander_client, "_complete", complete)
     plan, degraded = await request_commander_plan(
-        Settings(openai_api_key="test", cloud_enabled=True),
+        Settings(openrouter_api_key="test", cloud_enabled=True),
         dossier,
         epoch_days=1,
     )
@@ -213,7 +214,7 @@ async def test_commander_invalid_twice_falls_back(monkeypatch: pytest.MonkeyPatc
 
     monkeypatch.setattr(commander_client, "_complete", complete)
     plan, degraded = await request_commander_plan(
-        Settings(openai_api_key="test", cloud_enabled=True),
+        Settings(openrouter_api_key="test", cloud_enabled=True),
         dossier,
         epoch_days=1,
     )

@@ -1,0 +1,122 @@
+{
+  "incidents": [
+    {
+      "campaign_id": "OVERNIGHT-50D-DEBUG-CAMPAIGN-01",
+      "stamp": "20260927_155205",
+      "attempt_id": "attempt_01",
+      "incident_id": "stall_243471_97b75a2736",
+      "generated_utc": "2026-09-27T10:43:18.972559+00:00",
+      "tick_before": 243471,
+      "ROOT_CAUSE_EVIDENCE": "hypothesis",
+      "root_cause_hypothesis": "RimWorld native auto-pause (isolated Prefs automaticPauseMode=MajorThreat) fired when a new threat appeared (combat_phase=PREPARE, active_high_alerts 5->6 at tick 243387, 10:30:20Z; combat set_draft 10:30:22-23Z). Game then sat at speed=0 with pause_owner=None, no force-pause dialog, only ImmediateWindows. Lifecycle classifies this as paused_unknown and by design never unpauses; it counts 3 soft cycles (~26s each) then strong restart, which cannot fit the remaining ~50s budget.",
+      "root_cause_not_decisive_because": [
+        "No RimWorld-side evidence of the pause source (Player-prev.log has no pause/letter lines; RIMAPI letter stream was not harvested and the wrapper may not call RIMAPI).",
+        "Frames are 160x28 captures of a minimized window, so the pause UI/letter is not visible.",
+        "Earlier threat at 10:27Z (THREAT_DETECTED->DRAFT->ENGAGE) did not pause the game, so the MajorThreat trigger for the second event is inferred, not observed."
+      ],
+      "ruled_out_or_weakened": [
+        "Window minimization alone: window was iconic from ~10:27Z and ticks advanced for ~3 min afterwards (runInBackground=True).",
+        "Process hang: IsHungAppWindow false, RIMAPI answered (version probes ok, GET /map/buildings last route).",
+        "Controller-owned pause: no pause/set_speed(0) action in the freeze window; last pause action was REJECTED at 10:26:18Z and followed by set_speed 3 at 10:27:05Z."
+      ],
+      "DETECTOR_CONTRACT": "FAIL",
+      "detector_checks": {
+        "candidate_latency_s": 66.119,
+        "candidate_bound_s": 63.0,
+        "candidate_within_bound": false,
+        "same_T0_detector_forensics_deadline": true,
+        "terminal_latency_s_production_T0": 172.996,
+        "terminal_bound_s": 181.0,
+        "terminal_within_bound_production_T0": true,
+        "deadline_slip_ms": 0.0,
+        "production_DETECTOR_BOUND_VIOLATED_field": false,
+        "production_field_semantics": "progress_detector.timing_fields sets DETECTOR_BOUND_VIOLATED only when monotonic > T0+180s; it does not check the 60s(+3s) candidate bound, so false here does not contradict the 66.1s candidate.",
+        "T0_lag_note": "Detector T0 (last_tick_advance_utc) is the first loop observation of tick 243471 at 2026-09-27T10:30:30.585879+00:00; SQLite actions show tick 243471 already at 2026-09-27T10:30:23.421096+00:00 and 243443 at 2026-09-27T10:30:22.033498+00:00. Real last advance is therefore >=7.2s before detector T0.",
+        "terminal_latency_s_true_T0_range": [
+          180.16,
+          181.548
+        ]
+      },
+      "AUTONOMOUS_RECOVERY": "NOT_PROVEN",
+      "autonomous_recovery_reasons": [
+        "Terminal ENGINEERING_SIMULATION_STALLED / GLOBAL_RECOVERY_DEADLINE_EXCEEDED at START_WAIT_PLAYABLE.",
+        "No recovery action followed by verified progress (verified_progress=false, tick_after=0).",
+        "OPERATOR_HANDS_OFF_ATTESTATION=false (declined), so PASS is impossible regardless."
+      ],
+      "RECOVERY_RESULT": "ENGINEERING_SIMULATION_STALLED",
+      "VISUAL_EVIDENCE": "FAILED",
+      "visual_evidence_reasons": [
+        "Window iconic at rect left/top=-32000 for the whole incident; production machine class WINDOW_NOT_CAPTURABLE.",
+        "Sequence frames: 1 distinct sha256 across 4 frames, 160x28 title-bar-only images; 00_DETECTED.png is 93 bytes.",
+        "Production RESULT.json says STALL_VISUAL_EVIDENCE=OK and VISUAL_SEQUENCE.json confidence WEAK; the independent score overrides both because no frame shows game content.",
+        "Preflight passive capture smoke (2,391,975-byte map frame) PASSED, so the capture path works when the window is not minimized."
+      ],
+      "visual_frames": [
+        {
+          "frame": "seq_t0",
+          "bytes": 1796,
+          "sha256": "4d9f83d12c460f89237e38ee5db870075346a870b79fb2e693aa089394228429",
+          "width": 160,
+          "height": 28,
+          "window_rect": {
+            "bottom": -31972,
+            "left": -32000,
+            "right": -31840,
+            "top": -32000
+          },
+          "iconic": true,
+          "machine_class": "WINDOW_NOT_CAPTURABLE",
+          "visual_confidence": "WEAK"
+        },
+        {
+          "frame": "seq_t2",
+          "bytes": 1796,
+          "sha256": "4d9f83d12c460f89237e38ee5db870075346a870b79fb2e693aa089394228429",
+          "width": 160,
+          "height": 28,
+          "window_rect": {
+            "bottom": -31972,
+            "left": -32000,
+            "right": -31840,
+            "top": -32000
+          },
+          "iconic": true,
+          "machine_class": "WINDOW_NOT_CAPTURABLE",
+          "visual_confidence": "WEAK"
+        },
+        {
+          "frame": "seq_t5",
+          "bytes": 1796,
+          "sha256": "4d9f83d12c460f89237e38ee5db870075346a870b79fb2e693aa089394228429",
+          "width": 160,
+          "height": 28,
+          "window_rect": {
+            "bottom": -31972,
+            "left": -32000,
+            "right": -31840,
+            "top": -32000
+          },
+          "iconic": true,
+          "machine_class": "WINDOW_NOT_CAPTURABLE",
+          "visual_confidence": "WEAK"
+        },
+        {
+          "frame": "seq_t10",
+          "bytes": 1796,
+          "sha256": "4d9f83d12c460f89237e38ee5db870075346a870b79fb2e693aa089394228429",
+          "width": 160,
+          "height": 28,
+          "window_rect": {
+            "bottom": -31972,
+            "left": -32000,
+            "right": -31840,
+            "top": -32000
+          },
+          "iconic": true,
+          "machine_class": "WINDOW_NOT_CAPTURABLE",
+          "visual_confidence": "WEAK"
+        }
+      ]
+    }
+  ]
+}

@@ -209,7 +209,7 @@ def estimate_cost_usd(
 
 
 def cloud_credentials_present() -> bool:
-    return bool(os.environ.get("OPENAI_API_KEY") or os.environ.get("OPENROUTER_API_KEY"))
+    return bool(os.environ.get("OPENROUTER_API_KEY"))
 
 
 def run_tier2(

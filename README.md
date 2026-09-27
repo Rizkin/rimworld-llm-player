@@ -2,9 +2,9 @@
 
 Python controller that plays live Steam RimWorld 1.5.4063 through RIMAPI on Windows 11.
 
-Deterministic systems own lifecycle, safety, food, medical care, combat, and recovery. AI hierarchy: User → Grand Strategist → Commander → Needle → Reflexes → `ActionExecutor` → RimWorld. Only `ActionExecutor` mutates the game. LangGraph ends at `list[ActionIntent]`.
+Deterministic systems own lifecycle, safety, food, medical care, combat, and recovery. Current strategy path: Guardian Council → FiveDayDirective → Needle → `ActionIntent`; P0/P1 Reflex is a parallel safety path into intents (not upstream of Council). Only `ActionExecutor` mutates the game. LangGraph ends at `list[ActionIntent]`. Legacy Grand → Commander remains only when Council is off.
 
-**Living project state:** [PROJECT_STATE.md](PROJECT_STATE.md) (single source of truth). Do not add parallel STATUS / CHECKLIST / ERROR_LOG trackers at repo root.
+**Status:** see [PROJECT_STATE.md](PROJECT_STATE.md) (single source of truth). Do not add parallel STATUS / CHECKLIST / ERROR_LOG trackers at repo root.
 
 ## Requirements
 

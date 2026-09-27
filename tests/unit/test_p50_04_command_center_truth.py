@@ -6,11 +6,11 @@ import time
 from pathlib import Path
 
 from fastapi.testclient import TestClient
+from tools.validation.perf_fixture import seed_rich_contract_run
 
 from rimplayer.dashboard.app import create_app
 from rimplayer.dashboard.check import main as check_main
 from rimplayer.dashboard.check import run_dashboard_check
-from rimplayer.dashboard.perf_fixture import seed_rich_contract_run
 from rimplayer.dashboard.projection import DashboardProjection
 from rimplayer.dashboard.repository import DashboardRepository
 from rimplayer.ledger import Ledger

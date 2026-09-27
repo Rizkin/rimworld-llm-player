@@ -62,16 +62,18 @@ class CloudPlanner:
 
 
 def has_cloud_credentials(settings: Settings) -> bool:
-    return bool((settings.openai_api_key or "").strip())
+    return bool((settings.openrouter_api_key or "").strip())
 
 
 def cloud_planner_for(settings: Settings) -> CloudPlanner:
     if not settings.cloud_enabled or not has_cloud_credentials(settings):
         return CloudPlanner(None)
-    return CloudPlanner(OpenAIProvider(settings))
+    return CloudPlanner(OpenRouterProvider(settings))
 
 
-class OpenAIProvider:
+class OpenRouterProvider:
+    """Cloud brain via OpenRouter (OpenAI-compatible HTTP SDK)."""
+
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
 
@@ -80,22 +82,22 @@ class OpenAIProvider:
         observation: PlannerObservation,
         tools: list[ToolDefinition],
     ) -> PlannerDecision:
-        if not (self.settings.openai_api_key or "").strip():
-            raise RuntimeError("openai_api_key missing")
+        if not (self.settings.openrouter_api_key or "").strip():
+            raise RuntimeError("openrouter_api_key missing")
         try:
             from openai import AsyncOpenAI
         except ImportError as exc:
             raise RuntimeError("openai extra is not installed") from exc
         kwargs: dict[str, Any] = {
-            "api_key": self.settings.openai_api_key or None,
+            "api_key": self.settings.openrouter_api_key or None,
             "max_retries": 1,
         }
-        if self.settings.openai_base_url:
-            kwargs["base_url"] = self.settings.openai_base_url
+        if self.settings.openrouter_base_url:
+            kwargs["base_url"] = self.settings.openrouter_base_url
         http_client = _http_client()
         kwargs["http_client"] = http_client
         client = AsyncOpenAI(**kwargs)
-        model = self.settings.openai_model
+        model = self.settings.openrouter_model
         payload = {
             "observation": observation.model_dump(),
             "tools": [tool.model_dump() for tool in tools],

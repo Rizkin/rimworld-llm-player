@@ -107,7 +107,7 @@ async def test_03_commander_exception_continuity(tmp_path: Path, monkeypatch: py
     run_id = ledger.start_run(ai_mode="hybrid")
     manager = StrategicEpochManager(2)
     dossier = manager._dossier(ColonySnapshot(game_tick=60_000, day=1.0, population=3, food_days=4.0), [])
-    settings = Settings(cloud_enabled=True, openai_api_key="sk-test", openai_model="test-model")
+    settings = Settings(cloud_enabled=True, openrouter_api_key="sk-test", openrouter_model="test-model")
 
     async def boom(*_args: Any, **_kwargs: Any) -> str:
         raise ConnectionError("provider down")
@@ -320,13 +320,13 @@ def test_10_secrets_stripped_from_diagnostic(tmp_path: Path) -> None:
         {
             "api_key": "sk-secret",
             "Authorization": "Bearer tok",
-            "nested": {"openai_api_key": "x", "ok": 1},
+            "nested": {"openrouter_api_key": "x", "ok": 1},
             "note": "Authorization: Bearer abc123",
         }
     )
     assert scrubbed["api_key"] == "[redacted]"
     assert scrubbed["Authorization"] == "[redacted]"
-    assert scrubbed["nested"]["openai_api_key"] == "[redacted]"
+    assert scrubbed["nested"]["openrouter_api_key"] == "[redacted]"
     assert scrubbed["nested"]["ok"] == 1
     assert "[redacted]" in scrubbed["note"]
     record_exception(

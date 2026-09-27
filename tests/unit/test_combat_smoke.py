@@ -3,9 +3,9 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+from tools.validation.combat_smoke import CombatSmokeRunner
 
 from rimplayer.arbiter import IntentArbiter
-from rimplayer.combat_smoke import CombatSmokeRunner
 from rimplayer.config import Settings
 from rimplayer.intents import ActionIntent
 from rimplayer.ledger import Ledger
@@ -135,7 +135,7 @@ async def test_combat_smoke_drill(monkeypatch: pytest.MonkeyPatch, tmp_path: Pat
         async def load(self, name: str, executor: object) -> ActionResult:
             return ActionResult.ACCEPTED_PENDING
 
-    monkeypatch.setattr("rimplayer.combat_smoke.rimworld_pid", lambda: 11)
+    monkeypatch.setattr("tools.validation.combat_smoke.rimworld_pid", lambda: 11)
     ledger = Ledger(tmp_path / "combat.sqlite3")
     runner = CombatSmokeRunner(
         observer,  # type: ignore[arg-type]
@@ -280,7 +280,7 @@ async def test_combat_smoke_drill_without_live_draft_field(
         async def load(self, name: str, executor: object) -> ActionResult:
             return ActionResult.ACCEPTED_PENDING
 
-    monkeypatch.setattr("rimplayer.combat_smoke.rimworld_pid", lambda: 11)
+    monkeypatch.setattr("tools.validation.combat_smoke.rimworld_pid", lambda: 11)
     ledger = Ledger(tmp_path / "combat_omit.sqlite3")
     runner = CombatSmokeRunner(
         observer,  # type: ignore[arg-type]

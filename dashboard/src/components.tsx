@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import {
+  concernCountBands,
   concernSummary,
-  controlSummary,
+  councilModeActive,
   DECK_LAMPS,
   deckLamps,
   dialogSummary,
@@ -10,8 +11,8 @@ import {
   emptyIntelligence,
   healthLabel,
   lampHint,
-  layersFrom,
   metricOrUnknown,
+  needleStatusLabel,
   num,
   observerLine,
   ownerForConcern,
@@ -21,6 +22,7 @@ import {
   priorityBand,
   ragSummary,
   responseLabel,
+  runUsesLegacyHierarchy,
   seriesSummary,
   severityWord,
   aiChainFrom,
@@ -71,7 +73,7 @@ export function GlowCard({
 }) {
   const kind = ["glow-card", quiet ? "quiet" : "", emphasis ? "emphasis" : ""].filter(Boolean).join(" ");
   return (
-    <section className={kind} data-card={testId}>
+    <section className={kind} data-card={testId} data-testid={testId}>
       <span className="micro">{kicker}</span>
       <h2>{title}</h2>
       {summary ? <p className="summary">{summary}</p> : null}
@@ -207,13 +209,15 @@ export function LayerStatusCard({ layer }: { layer: LayerView }) {
 
 export function AiChainCard({ state }: { state: DashState }) {
   const steps = aiChainFrom(state);
+  const legacy = runUsesLegacyHierarchy(state) && !councilModeActive(state);
+  const title = legacy
+    ? "LEGACY · Grand → Commander → Needle → Reflex"
+    : "Council → Directive → Needle → ActionExecutor";
+  const summary = legacy
+    ? "Historical Grand / Commander chain for this run. Labeled LEGACY / HISTORICAL."
+    : "Live Guardian Council hierarchy. Reflex is an immediate safety override, not a queued step.";
   return (
-    <GlowCard
-      kicker="AI handoff"
-      title="Grand → Commander → Needle → Reflex"
-      summary="Plain ledger reading of the hierarchy. Omits model reasoning traces. Dashboard never calls RIMAPI."
-      testId="ai-chain"
-    >
+    <GlowCard kicker="AI handoff" title={title} summary={summary} testId="ai-chain">
       <div className="ai-chain">
         {steps.map((step) => (
           <article key={step.id} className={`chain-step tone-${step.tone}`} data-chain={step.id}>
@@ -558,79 +562,56 @@ export function ActionFeed({ state }: { state: DashState }) {
   );
 }
 
-export function HomeDeck({ state }: { state: DashState }) {
-  const samples = state.metrics.samples;
-  const risks = [...state.doctrine.risks, ...state.epoch.risks];
+/** Overview summaries only — detailed concerns/timeline/dialogs live on Feed. */
+export function OverviewBrief({ state }: { state: DashState }) {
+  const counts = concernCountBands(state);
+  const legacy = runUsesLegacyHierarchy(state) && !councilModeActive(state);
+  const showChain = councilModeActive(state) || legacy;
   return (
-    <div className="layout">
-      <div className="col">
-        <ColonyStatusCard state={state} />
-        <ObjectivesCard state={state} />
-        <GlowCard kicker="Alerts" title="Incidents" summary={alertSummary(state)} testId="alerts">
-          <AlertStack alerts={state.alerts} state={state} />
-        </GlowCard>
-      </div>
-      <div className="col">
-        <AiChainCard state={state} />
-        <GlowCard kicker="AI control" title="Who is in command" summary={controlSummary(state)} testId="layers">
-          {layersFrom(state).map((layer) => (
-            <LayerStatusCard key={layer.id} layer={layer} />
-          ))}
-        </GlowCard>
-        <GlowCard kicker="Timeline" title="Events" summary="Decisions, semantic actions, alerts, dialogs, saves, and lifecycle events from the ledger." testId="timeline">
-          <div className="feed-scroll">
-            <TimelineFeed rows={state.timeline.slice(0, 12)} />
+    <div className="layout overview-brief" data-testid="overview-brief">
+      <GlowCard
+        kicker="Counts"
+        title="Concern bands"
+        summary="Summaries only. Open Feed for full rows."
+        testId="concern-counts"
+        emphasis
+      >
+        <div className="metric-grid count-grid">
+          <MetricTile label="Critical" value={String(counts.critical)} hint="P0 / CRITICAL / DANGER" tone="red" />
+          <MetricTile label="Warning" value={String(counts.warning)} hint="WARNING band" tone="amber" />
+          <MetricTile label="Watch" value={String(counts.watch)} hint="WATCH / INFO band" tone="blue" />
+        </div>
+        <p className="dim">{concernSummary(state.concerns)}</p>
+      </GlowCard>
+      {showChain ? <AiChainCard state={state} /> : null}
+      <GlowCard kicker="Needle" title="Operational planner" summary={needleStatusLabel(state)} testId="needle-summary" quiet={!state.epoch.needle_focus}>
+        <p data-testid="needle-runtime-overview">
+          Needle {needleStatusLabel(state)}
+          {state.epoch.needle_focus ? ` · ${state.epoch.needle_focus}` : ""}
+        </p>
+        {state.epoch.needle_focus ? <StatusPill tone="cyan">operational</StatusPill> : null}
+      </GlowCard>
+      {state.colonists.length > 0 ? (
+        <GlowCard
+          kicker="Colonists"
+          title="Mini roster"
+          summary={`${state.colonists.length} in snapshot · Colony page for full cards`}
+          testId="colonists-mini"
+        >
+          <div className="colonist-mini-strip">
+            {state.colonists.slice(0, 4).map((pawn) => (
+              <ColonistCard key={pawn.pawn_id} pawn={pawn} />
+            ))}
           </div>
         </GlowCard>
-        <StrategySummaryCard state={state} />
-        <ActionFeed state={state} />
-      </div>
-      <div className="col">
-        <GlowCard kicker="Active concerns" title="Concerns" summary={concernSummary(state.concerns)} testId="concerns" emphasis>
-          <ConcernList concerns={state.concerns} />
-        </GlowCard>
-        <GlowCard kicker="Rationale" title="Why this plan" summary={state.strategy.rationale || "No short operational rationale is recorded for this run."} testId="rationale">
-          <p className="dim">Trigger {state.strategy.review_trigger || state.planner.trigger || "—"}</p>
-          <p className="dim">Result {state.planner.result ?? "—"}</p>
-        </GlowCard>
-        <GlowCard kicker="Doctrine" title={state.doctrine.title} summary={state.doctrine.summary} testId="doctrine">
-          <p className="dim">{state.doctrine.personality ? `Personality ${state.doctrine.personality}` : "Personality not stored on the doctrine."}</p>
-        </GlowCard>
-        <GlowCard kicker="Risks" title="Risk register" summary={risks.length ? "Recorded risks from doctrine and the open epoch." : "No risks recorded."} testId="risks">
-          <ConstraintList label="Risks" items={risks} />
-        </GlowCard>
-        <BlockingDialogCard dialog={state.dialogs} />
-      </div>
-      <div className="lower">
-        <GlowCard kicker="Colonists" title="Roster" summary={state.colonists.length ? `${state.colonists.length} in the latest snapshot.` : "No colonist snapshot."} testId="colonists">
-          {state.colonists.length === 0 ? <p className="dim">No colonist snapshot.</p> : state.colonists.slice(0, 4).map((pawn) => <ColonistCard key={pawn.pawn_id} pawn={pawn} />)}
-        </GlowCard>
-        <GlowCard kicker="Trends" title="Resources" summary="Metric samples write on the existing sampler cadence. Missing values stay not recorded, not zero." testId="trends">
-          <div className="trend-grid">
-            <MiniTrendChart label="Food" values={samples.map((item) => item.food_days)} summary={seriesSummary("Food days", samples.map((item) => item.food_days))} />
-            <MiniTrendChart label="Medicine" values={samples.map((item) => item.medicine ?? null)} summary={seriesSummary("Medicine", samples.map((item) => item.medicine ?? null), 0)} tone="teal" />
-            <MiniTrendChart label="Power" values={samples.map((item) => item.power_margin ?? null)} summary={seriesSummary("Power margin", samples.map((item) => item.power_margin ?? null), 0)} tone="orange" />
-            <MiniTrendChart label="Population" values={samples.map((item) => item.population)} summary={seriesSummary("Population", samples.map((item) => item.population), 0)} tone="blue" />
-            <MiniTrendChart label="Wealth" values={samples.map((item) => item.wealth ?? null)} summary={seriesSummary("Wealth", samples.map((item) => item.wealth ?? null), 0)} tone="violet" />
-            <MiniTrendChart label="Research" values={samples.map((item) => item.research_progress ?? null)} summary={seriesSummary("Research progress", samples.map((item) => item.research_progress ?? null))} tone="magenta" />
-          </div>
-        </GlowCard>
-        <SystemHealthCard state={state} />
-      </div>
+      ) : null}
     </div>
   );
 }
 
-function alertSummary(state: DashState): string {
-  if (state.alerts.length === 0) {
-  if (state.data_health?.status === "DATA_ERROR" || state.data_health?.status === "DB_MISMATCH" || state.data_health?.status === "DASHBOARD_DB_MISMATCH") {
-      return emptyAlertsMessage(state);
-    }
-    return "No incidents are stored for this run.";
-  }
-  const active = state.alerts.filter((item) => item.active).length;
-  const resolved = state.alerts.length - active;
-  return `${active} active, ${resolved} resolved in the recent ledger window.`;
+/** @deprecated Use OverviewBrief — HomeDeck removed detailed concern/timeline/dialog duplication. */
+export function HomeDeck({ state }: { state: DashState }) {
+  return <OverviewBrief state={state} />;
 }
 
 function intelTone(status: string): "teal" | "amber" | "red" | "blue" | "violet" {

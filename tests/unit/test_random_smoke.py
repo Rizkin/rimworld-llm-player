@@ -3,6 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+from tools.validation.random_smoke import RandomSmokeRunner
 
 from rimplayer.arbiter import IntentArbiter
 from rimplayer.config import Settings
@@ -10,7 +11,6 @@ from rimplayer.intents import ActionIntent
 from rimplayer.ledger import Ledger
 from rimplayer.map_analyst import MapAnalyst
 from rimplayer.models import ActionResult, ApiEnvelope, LifecyclePhase, TransportCategory, TransportResult
-from rimplayer.random_smoke import RandomSmokeRunner
 from rimplayer.state import ColonyState, ObservationProvenance, compute_derived
 from rimplayer.tile_select import RANDOM_CLIMATES
 
@@ -184,7 +184,7 @@ async def test_random_smoke_starts_each_climate(
         async def load(self, name: str, executor: object) -> ActionResult:
             return ActionResult.ACCEPTED_PENDING
 
-    monkeypatch.setattr("rimplayer.random_smoke.rimworld_pid", lambda: 11)
+    monkeypatch.setattr("tools.validation.random_smoke.rimworld_pid", lambda: 11)
     ledger = Ledger(tmp_path / "random.sqlite3")
     runner = RandomSmokeRunner(
         FakeObserver(),  # type: ignore[arg-type]

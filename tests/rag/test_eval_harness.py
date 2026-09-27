@@ -6,9 +6,7 @@ from pathlib import Path
 
 import pytest
 from pydantic import ValidationError
-
-from rimplayer.knowledge.models import KnowledgeClass, KnowledgeLayer
-from rimplayer.knowledge.rag.eval import (
+from research.kb_cli.rag_eval import (
     BudgetLimits,
     EvalCase,
     MetamorphicCase,
@@ -33,6 +31,8 @@ from rimplayer.knowledge.rag.eval import (
     wrong_layer_leakage,
     wrong_version_leakage,
 )
+
+from rimplayer.knowledge.models import KnowledgeClass, KnowledgeLayer
 from tests.rag.factories import make_rag_document, make_rag_query, make_scored_document
 
 CASES_DIR = Path(__file__).resolve().parent

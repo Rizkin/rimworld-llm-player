@@ -228,6 +228,96 @@ class Day0StartRunner:
         finally:
             report["elapsed_s"] = round(time.time() - started_wall, 3)
 
+    async def prepare_climate_colony(
+        self,
+        *,
+        climate: str,
+        tile: dict[str, Any],
+        world_seed: str,
+        play_speed: int,
+        start_new: bool,
+        speed_source: str | None = None,
+    ) -> dict[str, Any]:
+        """World/tile/colony construction and Day-0 baseline. Does not run the lifetime loop."""
+        tile_id = str(tile["id"])
+        row: dict[str, Any] = {
+            "ok": False,
+            "climate": climate,
+            "tile_id": tile_id,
+            "sse_required": False,
+            "day0_setup_preserved": True,
+        }
+        self.executor.arbiter.reset_volatile()
+        self._locked_farms = {}
+        if self.combat is not None:
+            self.combat.reset()
+        if start_new:
+            start_result = await self.lifecycle.start_new_colony(
+                world_seed=world_seed,
+                starting_tile=tile_id,
+            )
+            row["start_result"] = start_result.value
+            if start_result != ActionResult.SUCCESS:
+                row["reason"] = (
+                    "start_game_dialog"
+                    if start_result == ActionResult.REJECTED
+                    else "start_game_failed"
+                )
+                return row
+        else:
+            row["start_result"] = "attached"
+        baseline = await self.observer.poll_fast()
+        await self.observer.poll_config()
+        await self.observer.poll_construction()
+        await self.observer.poll_strategic(force=True)
+        await self.observer.world_cache.ensure(
+            self.observer.state.map_id, self.observer.state.starting_tile or tile_id
+        )
+        self.analyst.analyze(self.observer.state, self.observer.world_cache)
+        self.observer.state.defs = self.observer.world_cache.defs
+        await self._refine_farms()
+        pid = rimworld_pid()
+        if pid is None or not baseline.observation.bound_to(pid):
+            row["reason"] = "stale_pid_at_baseline"
+            return row
+        if baseline.derived.living_colonists <= 0:
+            row["reason"] = "startup_population"
+            return row
+        source = speed_source or ("gate5" if self.autopilot else "gate4")
+        await self.executor.execute(
+            intent(
+                source=source,
+                priority=Priority.P0_LIFECYCLE,
+                kind="set_speed",
+                semantic="set_speed",
+                args={"query": {"speed": play_speed}},
+                created_game_tick=baseline.game_tick,
+                action_class=ActionClass.IMMEDIATE,
+                idempotency_key=f"{source}:speed:{climate}:{tile_id}:{play_speed}",
+            )
+        )
+        row.update(
+            {
+                "ok": True,
+                "start_tick": self.observer.state.game_tick,
+                "start_pid": pid,
+                "start_population": self.observer.state.derived.living_colonists,
+                "day_start": self.observer.state.day,
+                "food_start": self.observer.state.derived.food_days,
+                "environment": [item.value for item in self.observer.state.environment],
+                "candidates": [
+                    {
+                        "name": item.name,
+                        "valid": item.valid,
+                        "score": item.score,
+                        "reasons": list(item.reasons),
+                    }
+                    for item in self.observer.state.candidates
+                ],
+            }
+        )
+        return row
+
     async def _run_climate(
         self,
         *,
@@ -249,73 +339,20 @@ class Day0StartRunner:
             "sse_required": False,
         }
         playbook = CrashlandedDay0(self.analyst)
-        self.executor.arbiter.reset_volatile()
-        self._locked_farms = {}
-        if self.combat is not None:
-            self.combat.reset()
         try:
-            if start_new:
-                start_result = await self.lifecycle.start_new_colony(
-                    world_seed=world_seed,
-                    starting_tile=tile_id,
-                )
-                row["start_result"] = start_result.value
-                if start_result != ActionResult.SUCCESS:
-                    row["reason"] = (
-                        "start_game_dialog"
-                        if start_result == ActionResult.REJECTED
-                        else "start_game_failed"
-                    )
-                    return row
-            else:
-                row["start_result"] = "attached"
-            baseline = await self.observer.poll_fast()
-            await self.observer.poll_config()
-            await self.observer.poll_construction()
-            await self.observer.poll_strategic(force=True)
-            await self.observer.world_cache.ensure(
-                self.observer.state.map_id, self.observer.state.starting_tile or tile_id
+            prepared = await self.prepare_climate_colony(
+                climate=climate,
+                tile=tile,
+                world_seed=world_seed,
+                play_speed=play_speed,
+                start_new=start_new,
             )
-            self.analyst.analyze(self.observer.state, self.observer.world_cache)
-            self.observer.state.defs = self.observer.world_cache.defs
-            await self._refine_farms()
-            pid = rimworld_pid()
-            if pid is None or not baseline.observation.bound_to(pid):
-                row["reason"] = "stale_pid_at_baseline"
+            row.update(prepared)
+            if not prepared.get("ok"):
                 return row
-            if baseline.derived.living_colonists <= 0:
-                row["reason"] = "startup_population"
-                return row
-            await self.executor.execute(
-                intent(
-                    source="gate5" if self.autopilot else "gate4",
-                    priority=Priority.P0_LIFECYCLE,
-                    kind="set_speed",
-                    semantic="set_speed",
-                    args={"query": {"speed": play_speed}},
-                    created_game_tick=baseline.game_tick,
-                    action_class=ActionClass.IMMEDIATE,
-                    idempotency_key=(
-                        f"{'gate5' if self.autopilot else 'gate4'}"
-                        f":speed:{climate}:{tile_id}:{play_speed}"
-                    ),
-                )
-            )
-            start_tick = self.observer.state.game_tick
+            start_tick = int(prepared["start_tick"])
+            pid = int(prepared["start_pid"])
             target_ticks = max(1, days) * ticks_per_day
-            row["start_tick"] = start_tick
-            row["start_pid"] = pid
-            row["start_population"] = self.observer.state.derived.living_colonists
-            row["environment"] = [item.value for item in self.observer.state.environment]
-            row["candidates"] = [
-                {
-                    "name": item.name,
-                    "valid": item.valid,
-                    "score": item.score,
-                    "reasons": list(item.reasons),
-                }
-                for item in self.observer.state.candidates
-            ]
             self.observer.transport.reset_request_stats()
             self.executor.mutation_attempts = 0
             results: list[ActionResult] = []

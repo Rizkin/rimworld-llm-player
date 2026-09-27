@@ -326,7 +326,7 @@ def certify_environment(
         "needle_sha256": _sha256(needle_path),
         "needle_layers": _needle_layers(needle_path),
         "openrouter_configured": bool(
-            settings.openai_api_key or os.environ.get("OPENROUTER_API_KEY") or os.environ.get("OPENAI_API_KEY")
+            settings.openrouter_api_key or os.environ.get("OPENROUTER_API_KEY")
         ),
         "grand_requested_model": settings.grand_strategy_model or "openai/gpt-5.6-sol-pro",
         "commander_requested_model": settings.commander_model or "~deepseek/deepseek-flash-latest",

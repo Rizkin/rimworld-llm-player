@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from enum import StrEnum
 
 from rimplayer.grand_strategy.cadence import phase_index_for_elapsed_day
 from rimplayer.grand_strategy.models import (
@@ -38,6 +39,11 @@ _DOSSIER_MARKERS = (
 )
 
 
+class StrategySource(StrEnum):
+    COMMANDER = "COMMANDER"
+    GUARDIAN_COUNCIL = "GUARDIAN_COUNCIL"
+
+
 class CompactGrandDoctrine(GrandModel):
     """What the Commander may see. Not the original grand dossier."""
 
@@ -60,7 +66,9 @@ class CompactGrandDoctrine(GrandModel):
 class NeedleBrief(GrandModel):
     """Operational brief. The raw grand dossier is not a field on this model."""
 
-    commander_epoch_id: str
+    strategy_source: StrategySource = StrategySource.COMMANDER
+    strategy_source_id: str = ""
+    commander_epoch_id: str | None = None
     commander_brief: str
     objectives: list[str]
     hard_constraints: list[str]
@@ -117,6 +125,8 @@ def needle_brief_from_commander(plan: StrategicEpochPlan) -> NeedleBrief:
     constraints = [item.statement for item in plan.hard_constraints]
     constraints.extend(text for text in plan.grand_hard_constraints if text not in constraints)
     return NeedleBrief(
+        strategy_source=StrategySource.COMMANDER,
+        strategy_source_id=plan.epoch_id,
         commander_epoch_id=plan.epoch_id,
         commander_brief=plan.needle_operating_brief,
         objectives=[item.title for item in plan.objectives],

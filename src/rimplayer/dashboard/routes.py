@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import ast
 import asyncio
+import json
 import re
 from pathlib import Path
+from typing import Any
 
 from fastapi import APIRouter, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
@@ -252,6 +254,284 @@ def intelligence_state(run_id: str | None = None) -> dict[str, object]:
         path = _db_path.parent / "intelligence.db"
     panel = build_intelligence_panel(path, run_id=resolved)
     return panel.model_dump(mode="json")
+
+
+def _ledger_council_reader(ledger: Ledger) -> Any | None:
+    """Prefer LedgerCouncilStore; else duck-type planned Ledger cycle methods.
+
+    Lane A owns the writer/API surface. Lane B only reads via this contract.
+    """
+    try:
+        from rimplayer.council.store import LedgerCouncilStore
+
+        return LedgerCouncilStore(ledger)
+    except ImportError:
+        pass
+
+    get_fn: Any = getattr(ledger, "get_council_cycle", None) or getattr(ledger, "get_cycle", None)
+    latest_fn: Any = getattr(ledger, "latest_council_cycle", None) or getattr(
+        ledger, "latest_cycle", None
+    )
+    list_fn: Any = getattr(ledger, "list_council_cycles", None) or getattr(
+        ledger, "list_cycles", None
+    )
+    if not callable(get_fn) or not callable(latest_fn):
+        return None
+
+    class _LedgerCouncilAlias:
+        def get_cycle(self, run_id: str, cycle_id: str) -> Any:
+            return get_fn(run_id, cycle_id)
+
+        def latest_cycle(self, run_id: str | None = None) -> Any:
+            if run_id is None:
+                return None
+            return latest_fn(run_id)
+
+        def list_cycles(self, run_id: str | None = None) -> list[Any]:
+            if run_id is None or not callable(list_fn):
+                return []
+            return list(list_fn(run_id))
+
+    return _LedgerCouncilAlias()
+
+
+def _read_cycle_from_source(
+    source: Any,
+    *,
+    run_id: str | None,
+    cycle_id: str | None,
+) -> Any | None:
+    """Load one cycle from a store/ledger reader. Exact (run_id, cycle_id) never substitutes."""
+    if source is None:
+        return None
+    if run_id is not None and cycle_id is not None:
+        getter = getattr(source, "get_cycle", None)
+        if callable(getter):
+            return getter(run_id, cycle_id)
+        return None
+    if run_id is not None:
+        latest = getattr(source, "latest_cycle", None)
+        if callable(latest):
+            return latest(run_id)
+        return None
+    # No run_id: only process-local stores can answer latest(None); ledger requires a run.
+    latest = getattr(source, "latest_cycle", None)
+    if callable(latest):
+        return latest(None)
+    return None
+
+
+def _default_run_id(live: dict[str, object]) -> str | None:
+    """Resolve a run for default latest-cycle reads without inventing identity."""
+    live_run = live.get("run_id")
+    if isinstance(live_run, str) and live_run.strip():
+        return live_run
+    try:
+        projected = projection().build_live().run.run_id
+    except Exception:
+        return None
+    if isinstance(projected, str) and projected.strip():
+        return projected
+    return None
+
+
+def _attach_openrouter_detail(block: dict[str, object], *, cycle: Any | None = None) -> dict[str, object]:
+    """Attach sanitized OpenRouter Feed fields from existing cycle call_record / raw_response."""
+    from rimplayer.dashboard.projection import _openrouter_call_view
+
+    if not isinstance(block, dict):
+        return block
+    enriched = dict(block)
+    if cycle is not None:
+        call_json = getattr(cycle, "call_record_json", None)
+        if isinstance(call_json, str) and call_json.strip() and "call_record" not in enriched:
+            try:
+                parsed = json.loads(call_json)
+            except json.JSONDecodeError:
+                parsed = None
+            if isinstance(parsed, dict):
+                enriched["call_record"] = parsed
+        raw_response = getattr(cycle, "raw_response", None)
+    else:
+        raw_response = enriched.get("raw_response")
+    view = _openrouter_call_view(
+        enriched,
+        raw_response=raw_response if isinstance(raw_response, str) else None,
+    )
+    if view.present:
+        enriched["openrouter"] = view.model_dump(mode="json")
+    return enriched
+
+
+@router.get("/api/dashboard/council")
+def council_status(run_id: str | None = None, cycle_id: str | None = None) -> dict[str, object]:
+    """Read-only Guardian Council status from the shared ledger when available.
+
+    Prefer durable ledger cycles over process-local MemoryCouncilStore / module-global
+    status for historical reconstruction. Explicit ``run_id`` + ``cycle_id`` returns that
+    row or a clear not-found body — never another run. ``CURRENT`` only when this
+    process's live status matches; otherwise ``HISTORICAL`` or ``LAST KNOWN``.
+    """
+    from rimplayer.council.dashboard_view import (
+        council_block_from_cycle,
+        council_not_found_block,
+        enrich_council_dashboard_block,
+        live_council_is_controlling,
+        resolve_council_view_label,
+    )
+    from rimplayer.council.status import council_store, read_council_status
+
+    live = enrich_council_dashboard_block(read_council_status())
+    enabled_setting = bool(live.get("enabled_setting"))
+    explicit = run_id is not None or cycle_id is not None
+    # Explicit cycle_id without run_id: bind to live run only when live has one;
+    # never invent a run or fall through across runs.
+    target_run = run_id
+    if target_run is None and cycle_id is not None:
+        live_run = live.get("run_id")
+        target_run = str(live_run) if isinstance(live_run, str) and live_run else None
+    elif target_run is None and cycle_id is None:
+        # Default view: resolve run from live status or projection, then latest cycle.
+        target_run = _default_run_id(live)
+
+    record: Any | None = None
+    source_kind = "none"
+    ledger = _ledger()
+    try:
+        reader = _ledger_council_reader(ledger)
+        if reader is not None:
+            if cycle_id is not None and target_run is None:
+                # Cannot resolve an explicit cycle without a run — clear not-found.
+                return council_not_found_block(
+                    run_id=None, cycle_id=cycle_id, enabled_setting=enabled_setting
+                )
+            record = _read_cycle_from_source(
+                reader, run_id=target_run, cycle_id=cycle_id
+            )
+            if record is not None:
+                source_kind = "ledger"
+    finally:
+        ledger.close()
+
+    if record is None:
+        memory = council_store()
+        if memory is not None:
+            if cycle_id is not None and target_run is None and explicit:
+                return council_not_found_block(
+                    run_id=None, cycle_id=cycle_id, enabled_setting=enabled_setting
+                )
+            record = _read_cycle_from_source(
+                memory, run_id=target_run, cycle_id=cycle_id
+            )
+            if record is None and not explicit:
+                # Default: process-local store may still answer latest(None).
+                record = _read_cycle_from_source(
+                    memory, run_id=None, cycle_id=None
+                )
+            if record is not None:
+                source_kind = "memory"
+
+    if record is None and explicit:
+        # Exact request missed ledger and process-local store — never substitute another run.
+        return council_not_found_block(
+            run_id=target_run if target_run is not None else run_id,
+            cycle_id=cycle_id,
+            enabled_setting=enabled_setting,
+        )
+
+    if record is not None:
+        rec_run = str(getattr(record, "run_id", target_run) or "")
+        rec_cycle = str(getattr(record, "cycle_id", cycle_id) or "")
+        # Belt-and-suspenders: never return a row for a different requested run.
+        if run_id is not None and rec_run and rec_run != run_id:
+            return council_not_found_block(
+                run_id=run_id,
+                cycle_id=cycle_id,
+                enabled_setting=enabled_setting,
+            )
+        if cycle_id is not None and rec_cycle and rec_cycle != cycle_id:
+            return council_not_found_block(
+                run_id=target_run,
+                cycle_id=cycle_id,
+                enabled_setting=enabled_setting,
+            )
+        view_label = resolve_council_view_label(
+            record_run_id=rec_run,
+            record_cycle_id=rec_cycle,
+            live=live,
+            explicit_request=explicit,
+        )
+        block = council_block_from_cycle(
+            run_id=rec_run or target_run,
+            cycle=record,
+            enabled_setting=enabled_setting,
+            status_label=str(live.get("status_label") or "STORED"),
+            view_label=view_label,
+        )
+        block["source"] = source_kind
+        return _attach_openrouter_detail(block, cycle=record)
+
+    # No durable/memory cycle: live status only when it matches the request filter.
+    if live.get("directive_id") or live.get("snapshot_id") or live.get("enabled_setting"):
+        live_run = live.get("run_id")
+        live_cycle = live.get("cycle_id")
+        if run_id is not None and live_run not in {None, run_id}:
+            return council_not_found_block(
+                run_id=run_id, cycle_id=cycle_id, enabled_setting=enabled_setting
+            )
+        if cycle_id is not None and live_cycle not in {None, cycle_id}:
+            return council_not_found_block(
+                run_id=target_run, cycle_id=cycle_id, enabled_setting=enabled_setting
+            )
+        if not explicit:
+            live["view_label"] = (
+                "CURRENT" if live_council_is_controlling(live) else "LAST KNOWN"
+            )
+            live["source"] = "live"
+            return _attach_openrouter_detail(enrich_council_dashboard_block(live))
+        live["view_label"] = (
+            "CURRENT" if live_council_is_controlling(live) else "HISTORICAL"
+        )
+        live["source"] = "live"
+        return _attach_openrouter_detail(enrich_council_dashboard_block(live))
+
+    # Last resort: dashboard snapshot projection (may lack full cycle story).
+    if explicit and run_id is not None:
+        state = projection().build(run_id)
+        panel = state.council.model_dump(mode="json")
+        raw = panel.get("raw") if isinstance(panel.get("raw"), dict) else panel
+        if not state.council.present:
+            return council_not_found_block(
+                run_id=run_id, cycle_id=cycle_id, enabled_setting=enabled_setting
+            )
+        if isinstance(raw, dict):
+            raw = {
+                **raw,
+                "run_id": run_id,
+                "view_label": "HISTORICAL",
+                "source": "snapshot",
+                "openrouter": panel.get("openrouter") or {},
+            }
+            if cycle_id is not None and raw.get("cycle_id") not in {None, cycle_id}:
+                return council_not_found_block(
+                    run_id=run_id, cycle_id=cycle_id, enabled_setting=enabled_setting
+                )
+            return _attach_openrouter_detail(enrich_council_dashboard_block(raw))
+        return _attach_openrouter_detail(enrich_council_dashboard_block(panel))
+
+    state = projection().build_live()
+    panel = state.council.model_dump(mode="json")
+    raw = panel.get("raw") if isinstance(panel.get("raw"), dict) else panel
+    if isinstance(raw, dict):
+        raw = {
+            **raw,
+            "view_label": "LAST KNOWN",
+            "source": "snapshot",
+            "openrouter": panel.get("openrouter") or {},
+        }
+    return _attach_openrouter_detail(
+        enrich_council_dashboard_block(raw if isinstance(raw, dict) else panel)
+    )
 
 
 @router.get("/api/dashboard/strategy/profiles")

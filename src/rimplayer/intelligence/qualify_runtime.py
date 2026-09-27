@@ -375,10 +375,10 @@ async def run_live_intelligence_runtime_qualify(settings: Settings) -> dict[str,
         state = observer.state
         fp = _map_fingerprint(state, cache)
         raw = WorldRawInputs.from_colony_state(state, cache)
-        hook_kwargs = {"cache": cache, "raw": raw, "map_fingerprint": fp}
-
         # GameLoop SCR-P50-01 sequence: startup → strategic poll → forced Commander → Grand.
-        startup = runtime.on_startup_playing(state, **hook_kwargs)
+        startup = runtime.on_startup_playing(
+            state, cache=cache, raw=raw, map_fingerprint=fp
+        )
         if startup.world is not None:
             state.world = startup.world
             observer.state.world = startup.world
@@ -393,8 +393,9 @@ async def run_live_intelligence_runtime_qualify(settings: Settings) -> dict[str,
         await observer.poll_strategic(force=True, lifecycle=False)
         state = observer.state
         raw = WorldRawInputs.from_colony_state(state, cache)
-        hook_kwargs = {"cache": cache, "raw": raw, "map_fingerprint": fp}
-        strategic = runtime.on_strategic_poll(state, **hook_kwargs)
+        strategic = runtime.on_strategic_poll(
+            state, cache=cache, raw=raw, map_fingerprint=fp
+        )
         if strategic.world is not None:
             state.world = strategic.world
             observer.state.world = strategic.world
@@ -405,7 +406,9 @@ async def run_live_intelligence_runtime_qualify(settings: Settings) -> dict[str,
             "elapsed_ms": strategic.elapsed_ms,
         }
 
-        commander = runtime.before_commander(state, **hook_kwargs)
+        commander = runtime.before_commander(
+            state, cache=cache, raw=raw, map_fingerprint=fp
+        )
         if commander.world is not None:
             state.world = commander.world
             observer.state.world = commander.world
@@ -417,7 +420,9 @@ async def run_live_intelligence_runtime_qualify(settings: Settings) -> dict[str,
             "elapsed_ms": commander.elapsed_ms,
         }
 
-        grand = runtime.before_grand(state, **hook_kwargs)
+        grand = runtime.before_grand(
+            state, cache=cache, raw=raw, map_fingerprint=fp
+        )
         if grand.world is not None:
             state.world = grand.world
             observer.state.world = grand.world

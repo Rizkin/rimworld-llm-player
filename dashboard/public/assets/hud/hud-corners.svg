@@ -1,0 +1,6 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <path d="M2 18V2h16" stroke="currentColor" stroke-width="2"/>
+  <path d="M62 18V2H46" stroke="currentColor" stroke-width="2"/>
+  <path d="M2 46v16h16" stroke="currentColor" stroke-width="2"/>
+  <path d="M62 46v16H46" stroke="currentColor" stroke-width="2"/>
+</svg>

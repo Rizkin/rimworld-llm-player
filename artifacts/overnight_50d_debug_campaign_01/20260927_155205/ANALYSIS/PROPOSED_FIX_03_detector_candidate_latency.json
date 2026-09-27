@@ -1,0 +1,16 @@
+{
+  "campaign_id": "OVERNIGHT-50D-DEBUG-CAMPAIGN-01",
+  "stamp": "20260927_155205",
+  "status": "PROPOSED_ONLY_NOT_APPLIED",
+  "code_frozen": true,
+  "title": "Stall candidate created at 66.1s (>60s+3s) because detection is polled at loop cadence",
+  "evidence": [
+    "progress_detector.observe runs once per controller loop iteration (~13s during the freeze).",
+    "Detector T0 is the first loop observation of the frozen tick, >=7.2s after SQLite shows it.",
+    "DETECTOR_BOUND_VIOLATED only checks the 180s deadline, so the candidate miss was not flagged."
+  ],
+  "options": [
+    "Observe progress on every observer tick read (actions already carry game_tick) or schedule a timer at T0+60s so the candidate is created <=63s.",
+    "Add a DETECTOR_CANDIDATE_BOUND_VIOLATED field (candidate_ms > 63000)."
+  ]
+}

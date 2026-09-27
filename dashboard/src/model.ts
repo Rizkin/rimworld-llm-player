@@ -186,6 +186,45 @@ export const emptyState: DashState = {
   timeline: [],
   doctrine: emptyDoctrine,
   epoch: emptyEpoch,
+  council: {
+    present: false,
+    strategy_system: "INACTIVE",
+    model: null,
+    status_label: null,
+    run_id: null,
+    cycle_id: null,
+    snapshot_id: null,
+    directive_id: null,
+    install_source: null,
+    install_label: null,
+    is_qwen_success: false,
+    strategic_intent: null,
+    guardians: [],
+    guardian_count: 0,
+    arbiter_conflicts: [],
+    arbiter: null,
+    needle_source: null,
+    needle_source_id: null,
+    grand_state: "LEGACY",
+    commander_state: "LEGACY",
+    legacy_label: "LEGACY / HISTORICAL",
+    cost: {},
+    openrouter: { present: false },
+    top_risk: null,
+    top_objective: null,
+    material_conflict: null,
+    model_order_status: null,
+    model_requested_order: [],
+    effective_compiled_order: [],
+    corrections: [],
+    council_schema_version: null,
+    arbiter_policy_version: null,
+    compiler_policy_version: null,
+    historical: false,
+    cycles: [],
+    amendment_id: null,
+    failure_class: null,
+  },
   dialogs: emptyDialog,
   data_health: emptyDataHealth,
   rag: null,
@@ -217,6 +256,7 @@ export function normalizeState(body: Partial<DashState> | null | undefined): Das
     },
     doctrine: merge(emptyDoctrine, body.doctrine),
     epoch: merge(emptyEpoch, body.epoch),
+    council: merge(emptyState.council!, body.council),
     dialogs: merge(emptyDialog, body.dialogs),
     data_health: merge(emptyDataHealth, body.data_health),
     rag: body.rag ? merge(emptyRag, body.rag) : body.rag === null ? null : emptyState.rag,
@@ -249,20 +289,38 @@ export function normalizeState(body: Partial<DashState> | null | undefined): Das
   };
 }
 
-const PAGES: Page[] = ["strategy", "colonists", "timeline", "system", "runs", "dialogs"];
+/** Canonical three primary views. Old paths redirect here. */
+const PRIMARY: Page[] = ["overview", "colony", "feed"];
 
-export function parseRoute(pathname: string): RouteState {
+export function parseRoute(pathname: string, hash = ""): RouteState {
   const clean = pathname.replace(/\/+$/, "") || "/";
+  const hashClean = hash.replace(/^#/, "").toLowerCase();
   const run = /^\/run\/([^/]+)$/.exec(clean);
-  if (run) return { page: "live", runId: decodeURIComponent(run[1]) };
-  if (clean === "/") return { page: "live", runId: null };
+  if (run) return { page: "overview", runId: decodeURIComponent(run[1]) };
+  if (clean === "/" || clean === "/overview") return { page: "overview", runId: null };
+  // Legacy → Overview (Command + Strategy absorbed).
+  if (clean === "/strategy" || clean === "/live") return { page: "overview", runId: null };
+  // Legacy System → Overview with diagnostics open.
+  if (clean === "/system") return { page: "overview", runId: null, diagnostics: true };
+  // Legacy Colonists → Colony.
+  if (clean === "/colonists" || clean === "/colony") return { page: "colony", runId: null };
+  // Legacy Timeline + Dialogs → Feed. /runs folds into Feed with Runs window focused.
+  if (clean === "/timeline" || clean === "/dialogs") return { page: "feed", runId: null };
+  if (clean === "/runs") return { page: "feed", runId: null, feedFocus: "runs" };
+  if (clean === "/feed") {
+    return {
+      page: "feed",
+      runId: null,
+      feedFocus: hashClean === "runs" ? "runs" : "live",
+    };
+  }
   const name = clean.slice(1);
-  if ((PAGES as string[]).includes(name)) return { page: name as Page, runId: null };
-  return { page: "live", runId: null };
+  if ((PRIMARY as string[]).includes(name)) return { page: name as Page, runId: null };
+  return { page: "overview", runId: null };
 }
 
 export function pagePath(page: Page, runId: string | null): string {
-  if (page === "live") return runId ? `/run/${encodeURIComponent(runId)}` : "/";
+  if (page === "overview") return runId ? `/run/${encodeURIComponent(runId)}` : "/";
   return `/${page}`;
 }
 
@@ -408,6 +466,26 @@ export function runMode(state: DashState): DeckMode {
   return "normal";
 }
 
+/** True when this run recorded Grand/Commander architecture (no live Council). */
+export function runUsesLegacyHierarchy(state: DashState): boolean {
+  if (state.council?.present) return false;
+  return Boolean(
+    state.doctrine.present ||
+      state.epoch.present ||
+      state.controller.grand_strategy_phase ||
+      state.controller.commander_status ||
+      state.controller.epoch_phase,
+  );
+}
+
+export function councilModeActive(state: DashState): boolean {
+  return Boolean(state.council?.present);
+}
+
+export function needleStatusLabel(state: DashState): string {
+  return needleStatus(state);
+}
+
 export function activeLayerName(state: DashState): string {
   if (!state.run.run_id) return "none";
   const dialogHot = state.dialogs.instrumented && ["DETECTED", "RESOLVING", "ESCALATED"].includes(state.dialogs.status);
@@ -415,16 +493,22 @@ export function activeLayerName(state: DashState): string {
   if (state.run.badge === "RECOVERING" || /recover/i.test(state.controller.watchdog || "")) return "Lifecycle recovery";
   const phase = (state.game.combat_phase || "").toUpperCase();
   if (THREAT_HOT.has(phase) || state.concerns.some((item) => severityWord(item.severity) === "CRITICAL")) return "Reflex";
-  const grand = (state.controller.grand_strategy_phase || "").toUpperCase();
-  if (grand.includes("REVIEW") || grand.includes("PLAN")) return "Grand Strategist";
-  const epochPhase = (state.controller.epoch_phase || "").toUpperCase();
-  const commander = (state.controller.commander_status || "").toUpperCase();
-  if (epochPhase.includes("REVIEW") || commander.includes("REVIEW")) return "Commander";
-  if (state.controller.planner_route === "needle" || state.controller.planner_route === "hybrid") return "Needle 3";
-  if (state.epoch.present) return "Commander";
-  if (state.doctrine.present) return "Grand Strategist";
+  if (councilModeActive(state)) {
+    if (state.controller.planner_route === "needle" || state.controller.planner_route === "hybrid") return "Needle";
+    return "Guardian Council";
+  }
+  if (runUsesLegacyHierarchy(state)) {
+    const grand = (state.controller.grand_strategy_phase || "").toUpperCase();
+    if (grand.includes("REVIEW") || grand.includes("PLAN")) return "Grand Strategist";
+    const epochPhase = (state.controller.epoch_phase || "").toUpperCase();
+    const commander = (state.controller.commander_status || "").toUpperCase();
+    if (epochPhase.includes("REVIEW") || commander.includes("REVIEW")) return "Commander";
+    if (state.epoch.present) return "Commander";
+    if (state.doctrine.present) return "Grand Strategist";
+  }
+  if (state.controller.planner_route === "needle" || state.controller.planner_route === "hybrid") return "Needle";
   if (state.controller.planner_route === "deterministic") return "Reflex";
-  return "Needle 3";
+  return "Needle";
 }
 
 export function colonySummary(state: DashState): string {
@@ -533,6 +617,60 @@ function needleStatus(state: DashState): string {
 
 export function layersFrom(state: DashState): LayerView[] {
   const active = activeLayerName(state);
+  if (councilModeActive(state) || !runUsesLegacyHierarchy(state)) {
+    return [
+      {
+        id: "council",
+        name: "Guardian Council",
+        tone: "violet",
+        status: state.council?.status_label || (state.council?.present ? "ACTIVE" : "NO CURRENT COUNCIL CYCLE"),
+        detail: state.council?.strategic_intent || "Five-day directive when present",
+        nextReview: "—",
+        actionClass: "strategic",
+        active: active === "Guardian Council",
+      },
+      {
+        id: "directive",
+        name: "Five-Day Directive",
+        tone: "magenta",
+        status: state.council?.directive_id || "none",
+        detail: "Compiled directive for Needle",
+        nextReview: "—",
+        actionClass: "strategic",
+        active: false,
+      },
+      {
+        id: "needle",
+        name: "Needle",
+        tone: "cyan",
+        status: needleStatus(state),
+        detail: state.epoch.needle_focus || state.strategy.title || "No Needle focus recorded",
+        nextReview: "—",
+        actionClass: "operational",
+        active: active === "Needle",
+      },
+      {
+        id: "executor",
+        name: "ActionExecutor",
+        tone: "teal",
+        status: state.controller.last_action || "idle",
+        detail: "Sole RIMAPI mutation writer",
+        nextReview: "—",
+        actionClass: "operational",
+        active: false,
+      },
+      {
+        id: "reflex",
+        name: "Reflex",
+        tone: "orange",
+        status: state.game.combat_phase || "standing by",
+        detail: "Immediate safety override — not a live chain step",
+        nextReview: "—",
+        actionClass: "emergency",
+        active: active === "Reflex",
+      },
+    ];
+  }
   const personality = state.doctrine.personality || state.epoch.personality || "personality unknown";
   return [
     {
@@ -557,13 +695,13 @@ export function layersFrom(state: DashState): LayerView[] {
     },
     {
       id: "needle",
-      name: "Needle 3",
+      name: "Needle",
       tone: "cyan",
       status: needleStatus(state),
       detail: state.epoch.needle_focus || state.strategy.title || "No Needle focus recorded",
       nextReview: "—",
       actionClass: "operational",
-      active: active === "Needle 3",
+      active: active === "Needle",
     },
     {
       id: "reflex",
@@ -574,26 +712,6 @@ export function layersFrom(state: DashState): LayerView[] {
       nextReview: "—",
       actionClass: "emergency",
       active: active === "Reflex",
-    },
-    {
-      id: "lifecycle",
-      name: "Lifecycle recovery",
-      tone: "blue",
-      status: state.run.badge === "RECOVERING" ? "recovering" : state.controller.watchdog || "idle",
-      detail: state.lifecycle.last_verified_save ? `Save ${state.lifecycle.last_verified_save}` : "No verified save",
-      nextReview: "—",
-      actionClass: "recovery",
-      active: active === "Lifecycle recovery",
-    },
-    {
-      id: "dialog",
-      name: "Blocking Dialog Manager",
-      tone: "amber",
-      status: state.dialogs.status,
-      detail: state.dialogs.instrumented ? state.dialogs.title || state.dialogs.dialog_class || "watching" : "not instrumented",
-      nextReview: "—",
-      actionClass: "dialog",
-      active: active === "Blocking Dialog Manager",
     },
   ];
 }
@@ -657,53 +775,30 @@ function actionSentence(action: ActionRow): string {
   return `${label}${target} ended ${action.result}.`;
 }
 
-export function aiChainFrom(state: DashState): AiChainStep[] {
-  const grand: string[] = [];
-  if (!state.doctrine.present) {
-    grand.push("Grand Strategist has no doctrine in the ledger. The colony is on the baseline doctrine path.");
-    grand.push("Status is baseline. Next review is not scheduled until a doctrine is written.");
-  } else {
-    grand.push(`Thesis: ${state.doctrine.title}.`);
-    const goals = state.doctrine.objectives.length ? state.doctrine.objectives : state.doctrine.goal ? [state.doctrine.goal] : [];
-    grand.push(`Active goals: ${joinList(goals, "none recorded")}.`);
-    grand.push(`Hard constraints: ${joinList(state.doctrine.constraints, "none recorded")}.`);
-    grand.push(`Next review: ${state.doctrine.next_review || "not recorded"}.`);
-    grand.push(`Status: ${grandStatusLabel(state)}.`);
-  }
-
-  const commander: string[] = [];
-  if (!state.epoch.present) {
-    commander.push("Commander has no open epoch in the ledger.");
-    commander.push("No epoch objective, outcome, or next due tick is available.");
-  } else {
-    commander.push(`Epoch objective: ${state.epoch.goal || state.epoch.title}.`);
-    commander.push(`Outcome: ${state.epoch.status || state.controller.commander_status || "not recorded"}.`);
-    commander.push(`Why it changed: ${state.epoch.summary}`);
-    commander.push(`Next due: ${state.epoch.next_review || "not recorded"}.`);
-  }
-
+function needleChainSentences(state: DashState): string[] {
   const needleActions = state.actions.filter((item) => isNeedleSource(item.source));
   const needle: string[] = [];
   if (state.planner.accepted_summary) {
     needle.push(state.planner.accepted_summary);
   } else if (state.epoch.needle_focus) {
-    needle.push(`Needle focus from the epoch brief: ${state.epoch.needle_focus}.`);
+    needle.push(`Needle focus: ${state.epoch.needle_focus}.`);
   } else {
     needle.push("Needle has no chosen semantic tool recorded in the latest planner row.");
   }
   if (state.planner.rejected_summary) {
     needle.push(state.planner.rejected_summary);
-  } else {
-    needle.push("Validator result is not recorded for the latest planner row.");
   }
   if (needleActions.length === 0) {
-    needle.push("No Needle intents reached the executor for this run window.");
+    needle.push("No Needle intents reached ActionExecutor for this run window.");
   } else {
     const shown = needleActions.slice(0, 3).map((item) => item.semantic || item.kind);
     needle.push(`Resulting intents: ${joinList(shown, "none")}.`);
     needle.push(`Executor outcome: ${actionSentence(needleActions[0])}`);
   }
+  return needle;
+}
 
+function reflexChainSentences(state: DashState): string[] {
   const reflexP = state.actions.find((item) => isReflexSource(item.source) && isP0OrP1(item.priority));
   const reflexConcern = state.concerns.find((item) => {
     const band = priorityBand(item.severity);
@@ -719,13 +814,76 @@ export function aiChainFrom(state: DashState): AiChainStep[] {
     reflex.push(`Last ${band} concern owned by Reflex is ${reflexConcern.title}.`);
     reflex.push(reflexConcern.controller_response || reflexConcern.summary);
   } else {
-    reflex.push("No P0 or P1 reflex intent is recorded. Needle work above is not a reflex override.");
+    reflex.push("Reflex is an immediate safety override. No P0/P1 reflex intent is recorded.");
+  }
+  return reflex;
+}
+
+export function aiChainFrom(state: DashState): AiChainStep[] {
+  if (councilModeActive(state) || !runUsesLegacyHierarchy(state)) {
+    const council: string[] = [];
+    if (state.council?.present) {
+      council.push(`Directive ${state.council.directive_id || "present"}.`);
+      if (state.council.strategic_intent) council.push(String(state.council.strategic_intent));
+      council.push(`Install ${state.council.install_source || "UNKNOWN"}.`);
+    } else {
+      council.push("NO CURRENT COUNCIL CYCLE.");
+    }
+    const directive: string[] = [
+      state.council?.directive_id
+        ? `Five-day directive ${state.council.directive_id} is the Needle brief.`
+        : "Five-day directive not present on this cycle.",
+    ];
+    return [
+      { id: "council", name: "Guardian Council", tone: "violet", sentences: council },
+      { id: "directive", name: "Five-Day Directive", tone: "magenta", sentences: directive },
+      { id: "needle", name: "Needle", tone: "cyan", sentences: needleChainSentences(state) },
+      { id: "executor", name: "ActionExecutor", tone: "teal", sentences: ["Sole writer of allowlisted RIMAPI mutations."] },
+      { id: "reflex", name: "Reflex (override)", tone: "orange", sentences: reflexChainSentences(state) },
+    ];
+  }
+
+  const grand: string[] = [];
+  if (!state.doctrine.present) {
+    grand.push("LEGACY / HISTORICAL: Grand Strategist has no doctrine in the ledger.");
+  } else {
+    grand.push(`LEGACY / HISTORICAL · Thesis: ${state.doctrine.title}.`);
+    const goals = state.doctrine.objectives.length ? state.doctrine.objectives : state.doctrine.goal ? [state.doctrine.goal] : [];
+    grand.push(`Active goals: ${joinList(goals, "none recorded")}.`);
+    grand.push(`Status: ${grandStatusLabel(state)}.`);
+  }
+
+  const commander: string[] = [];
+  if (!state.epoch.present) {
+    commander.push("LEGACY / HISTORICAL: Commander has no open epoch in the ledger.");
+  } else {
+    commander.push(`LEGACY / HISTORICAL · Epoch objective: ${state.epoch.goal || state.epoch.title}.`);
+    commander.push(`Why it changed: ${state.epoch.summary}`);
   }
 
   return [
     { id: "grand", name: "Grand Strategist", tone: "violet", sentences: grand },
     { id: "commander", name: "Commander", tone: "magenta", sentences: commander },
-    { id: "needle", name: "Needle 3", tone: "cyan", sentences: needle },
-    { id: "reflex", name: "Reflex", tone: "orange", sentences: reflex },
+    { id: "needle", name: "Needle", tone: "cyan", sentences: needleChainSentences(state) },
+    { id: "reflex", name: "Reflex (override)", tone: "orange", sentences: reflexChainSentences(state) },
   ];
+}
+
+export function concernCountBands(state: DashState): { critical: number; warning: number; watch: number } {
+  let critical = 0;
+  let warning = 0;
+  let watch = 0;
+  for (const item of state.concerns) {
+    const word = severityWord(item.severity);
+    if (word === "CRITICAL" || word === "DANGER") critical += 1;
+    else if (word === "WARNING") warning += 1;
+    else watch += 1;
+  }
+  const panel = state.alert_panel;
+  if (panel && !panel.clear) {
+    critical = Math.max(critical, panel.critical_count);
+    warning = Math.max(warning, panel.warning_count);
+    watch = Math.max(watch, panel.watch_count);
+  }
+  return { critical, warning, watch };
 }

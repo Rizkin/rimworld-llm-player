@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from pathlib import Path
-
 import httpx
 import pytest
 import respx
@@ -18,23 +16,6 @@ def test_cli_surface() -> None:
     parser.parse_args(["probe", "--live-write"])
     parser.parse_args(["probe", "--live-write", "--resume"])
     parser.parse_args(["observe"])
-    parser.parse_args(["smoke", "lifecycle"])
-    parser.parse_args(["smoke", "lifecycle", "--cycles", "1"])
-    parser.parse_args(["smoke", "observer"])
-    parser.parse_args(["smoke", "observer", "--days", "1"])
-    parser.parse_args(["smoke", "replay"])
-    parser.parse_args(["smoke", "day0"])
-    parser.parse_args(["smoke", "day0", "--climates", "arid", "cold", "resource_constrained"])
-    parser.parse_args(["smoke", "day0", "--days", "3", "--climates", "temperate", "arid", "cold"])
-    parser.parse_args(["smoke", "combat"])
-    parser.parse_args(["smoke", "planner"])
-    parser.parse_args(["smoke", "cloud"])
-    parser.parse_args(["smoke", "hybrid"])
-    parser.parse_args(["smoke", "regression"])
-    parser.parse_args(["smoke", "random"])
-    parser.parse_args(["planner-eval", "needle"])
-    parser.parse_args(["planner-eval", "cloud"])
-    parser.parse_args(["planner-eval", "compare"])
     parser.parse_args(["run", "--no-ai"])
     parser.parse_args(["run", "--local-ai"])
     parser.parse_args(["run", "--cloud-ai"])
@@ -135,70 +116,9 @@ def test_bind_facts_keep_listener_distinct_from_localhost() -> None:
     assert facts["unfocused_api_safe"] is True
 
 
-@pytest.mark.asyncio
-async def test_smoke_fails_unless_requested_cycles_complete(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
-) -> None:
-    from rimplayer.cli import cmd_smoke
-    from rimplayer.config import Settings
-    from rimplayer.launcher import prepare_isolated_data
-
-    savedata = tmp_path / "rimworld_data"
-    prepare_isolated_data(savedata)
-    settings = Settings(rimworld_savedata_dir=savedata, rimplayer_db=tmp_path / "db.sqlite3")
-    monkeypatch.setattr(
-        "rimplayer.cli.Launcher.assert_unattended_executable",
-        lambda self: savedata,
-    )
-
-    class FakeTransport:
-        async def aclose(self) -> None:
-            return None
-
-    class FakeLedger:
-        def start_run(self, **_kwargs: object) -> str:
-            return "run"
-
-        def start_timeline(self, _run_id: str) -> str:
-            return "timeline"
-
-        def close(self) -> None:
-            return None
-
-    class FakeSaves:
-        run_id: str | None = None
-        timeline_id: str | None = None
-
-    class FakeContext:
-        run_id: str | None = None
-        timeline_id: str | None = None
-
-    class FakeExecutor:
-        context = FakeContext()
-
-    class FakeLife:
-        async def run_gate1_cycle(self, *, cycle: int) -> dict[str, object]:
-            if cycle == 1:
-                return {"cycle": 1, "ok": True}
-            return {"cycle": cycle, "ok": False, "reason": "stopped"}
-
-    monkeypatch.setattr(
-        "rimplayer.cli._runtime",
-        lambda _settings: (
-            FakeTransport(),
-            FakeLedger(),
-            None,
-            FakeExecutor(),
-            FakeLife(),
-            FakeSaves(),
-            None,
-            None,
-        ),
-    )
-    code = await cmd_smoke(settings, "lifecycle", 3)
-    captured = capsys.readouterr().out
-    assert code == 2
-    assert '"requested_cycles": 3' in captured
-    assert '"completed_cycles": 2' in captured
-    assert '"successful_cycles": 1' in captured
-    assert '"ok": false' in captured.lower() or '"ok": False' in captured
+def test_product_cli_dropped_non_product_commands() -> None:
+    """MINIMAL-CORE-02: smoke/planner-eval/latency/kb/rag removed from product CLI."""
+    parser = build_parser()
+    choices = set(parser._subparsers._group_actions[0].choices)
+    for dropped in ("smoke", "planner-eval", "latency", "kb", "rag"):
+        assert dropped not in choices

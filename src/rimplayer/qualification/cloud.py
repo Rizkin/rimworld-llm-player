@@ -41,7 +41,7 @@ CLOUD_FAILURE_CLASSES = frozenset(
 _SECRET_KEYS = frozenset(
     {
         "api_key",
-        "openai_api_key",
+        "openrouter_api_key",
         "authorization",
         "password",
         "token",
@@ -293,7 +293,7 @@ def _environment_snapshot(settings: Settings) -> dict[str, Any]:
             {
                 "cloud_enabled": bool(settings.cloud_enabled),
                 "credentials_present": has_cloud_credentials(settings),
-                "openai_base_url": settings.openai_base_url,
+                "openrouter_base_url": settings.openrouter_base_url,
                 "grand_requested_model": settings.grand_strategy_model or GRAND_STRATEGY_MODEL,
                 "commander_requested_model": settings.commander_model or COMMANDER_MODEL,
                 "ai_mode": getattr(settings.ai_mode, "value", settings.ai_mode),

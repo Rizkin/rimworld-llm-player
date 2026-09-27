@@ -4,8 +4,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from tools.latency.scenarios import build_scenarios
+
 from rimplayer.config import Settings
-from rimplayer.latency.scenarios import build_scenarios
 from rimplayer.planner.needle import (
     PRODUCTION_MAX_NEW_TOKENS,
     HeuristicNeedleRuntime,

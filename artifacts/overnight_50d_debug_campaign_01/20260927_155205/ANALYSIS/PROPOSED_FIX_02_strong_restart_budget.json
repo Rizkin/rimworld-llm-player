@@ -1,0 +1,15 @@
+{
+  "campaign_id": "OVERNIGHT-50D-DEBUG-CAMPAIGN-01",
+  "stamp": "20260927_155205",
+  "status": "PROPOSED_ONLY_NOT_APPLIED",
+  "code_frozen": true,
+  "title": "Strong restart path cannot fit inside the 180s global deadline after 3 soft cycles",
+  "evidence": [
+    "Soft cycles consumed T0+66s..T0+130s; strong start had 49.8s remaining.",
+    "Stop took ~7s, START_WAIT_API took 27.6s, leaving 15s for START_WAIT_PLAYABLE (save load needs >15s: operator load took 53s end-to-end)."
+  ],
+  "options": [
+    "Short-circuit soft cycles for a stable paused_unknown state (same tick, speed=0, API healthy) so strong gets its budget, or resolve the pause first (FIX_01).",
+    "Leave the 180s contract unchanged; it is a qualification bound."
+  ]
+}

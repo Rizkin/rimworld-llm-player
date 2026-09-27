@@ -88,6 +88,7 @@ def redact_secrets(payload: Any) -> Any:
             if lowered in {
                 "api_key",
                 "openai_api_key",
+                "openrouter_api_key",
                 "authorization",
                 "password",
                 "token",

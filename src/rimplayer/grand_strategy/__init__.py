@@ -1,6 +1,8 @@
 """Grand Strategist doctrine. This package does not call RIMAPI or emit ActionIntents."""
 
 from rimplayer.grand_strategy.cadence import (
+    COUNCIL_DAYS,
+    COUNCIL_INTERVAL_TICKS,
     DEFAULT_COMMANDER_EPOCH_DAYS,
     DEFAULT_GRAND_STRATEGY_DAYS,
     GRAND_STRATEGY_TICKS,
@@ -10,6 +12,7 @@ from rimplayer.grand_strategy.cadence import (
     STRATEGIC_EPOCH_TICKS,
     TICKS_PER_DAY,
     TICKS_PER_HOUR,
+    council_interval_ticks,
     grand_strategy_ticks,
     needle_interval_ticks,
     phase_count,
@@ -18,6 +21,8 @@ from rimplayer.grand_strategy.cadence import (
 from rimplayer.grand_strategy.pause import PauseOwner
 
 __all__ = [
+    "COUNCIL_DAYS",
+    "COUNCIL_INTERVAL_TICKS",
     "DEFAULT_COMMANDER_EPOCH_DAYS",
     "DEFAULT_GRAND_STRATEGY_DAYS",
     "GRAND_STRATEGY_TICKS",
@@ -28,6 +33,7 @@ __all__ = [
     "STRATEGIC_EPOCH_TICKS",
     "TICKS_PER_DAY",
     "TICKS_PER_HOUR",
+    "council_interval_ticks",
     "grand_strategy_ticks",
     "needle_interval_ticks",
     "phase_count",

@@ -1,1 +1,1 @@
-"""Offline latency measurements. This package does not call RIMAPI."""
+"""Production-safe latency helpers. Offline runners live in tools.latency."""

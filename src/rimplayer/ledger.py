@@ -448,6 +448,42 @@ CREATE TABLE IF NOT EXISTS rag_retrievals (
     planner_output_changed_vs_shadow TEXT,
     created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS council_cycles (
+    run_id TEXT NOT NULL,
+    cycle_id TEXT NOT NULL,
+    snapshot_id TEXT NOT NULL,
+    material_hash TEXT NOT NULL,
+    packet_hash TEXT NOT NULL,
+    logical_call_id TEXT NOT NULL,
+    reports_json TEXT NOT NULL,
+    arbiter_json TEXT NOT NULL,
+    proposal_json TEXT,
+    directive_json TEXT,
+    call_record_json TEXT,
+    raw_response TEXT,
+    usage_json TEXT,
+    council_schema_version TEXT,
+    arbiter_policy_version TEXT,
+    compiler_policy_version TEXT,
+    candidates_json TEXT,
+    model_order_status TEXT,
+    model_requested_order_json TEXT,
+    effective_compiled_order_json TEXT,
+    corrections_json TEXT,
+    install_source TEXT,
+    needle_strategy_source TEXT,
+    needle_strategy_source_id TEXT,
+    provider_metadata_json TEXT,
+    timeline_id TEXT,
+    observation_hash TEXT,
+    game_tick INTEGER,
+    game_day REAL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    PRIMARY KEY (run_id, cycle_id)
+);
+CREATE INDEX IF NOT EXISTS idx_council_cycles_run_tick
+    ON council_cycles(run_id, game_tick);
 """
 
 
@@ -2295,6 +2331,193 @@ class Ledger:
             if parsed is not None:
                 found.append(parsed)
         return found
+
+    def save_council_cycle(
+        self,
+        *,
+        run_id: str,
+        cycle_id: str,
+        snapshot_id: str,
+        material_hash: str,
+        packet_hash: str,
+        logical_call_id: str,
+        reports_json: str,
+        arbiter_json: str,
+        proposal_json: str | None = None,
+        directive_json: str | None = None,
+        call_record_json: str | None = None,
+        raw_response: str | None = None,
+        usage_json: str | None = None,
+        council_schema_version: str | None = None,
+        arbiter_policy_version: str | None = None,
+        compiler_policy_version: str | None = None,
+        candidates_json: str | None = None,
+        model_order_status: str | None = None,
+        model_requested_order_json: str | None = None,
+        effective_compiled_order_json: str | None = None,
+        corrections_json: str | None = None,
+        install_source: str | None = None,
+        needle_strategy_source: str | None = None,
+        needle_strategy_source_id: str | None = None,
+        provider_metadata_json: str | None = None,
+        timeline_id: str | None = None,
+        observation_hash: str | None = None,
+        game_tick: int | None = None,
+        game_day: float | None = None,
+    ) -> None:
+        """Upsert one council cycle row. Later NULL fields keep prior non-NULL values."""
+        now = _now()
+        with self._lock:
+            self._conn.execute(
+                """
+                INSERT INTO council_cycles(
+                    run_id, cycle_id, snapshot_id, material_hash, packet_hash,
+                    logical_call_id, reports_json, arbiter_json, proposal_json,
+                    directive_json, call_record_json, raw_response, usage_json,
+                    council_schema_version, arbiter_policy_version, compiler_policy_version,
+                    candidates_json, model_order_status, model_requested_order_json,
+                    effective_compiled_order_json, corrections_json, install_source,
+                    needle_strategy_source, needle_strategy_source_id, provider_metadata_json,
+                    timeline_id, observation_hash, game_tick, game_day,
+                    created_at, updated_at
+                ) VALUES (
+                    ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+                    ?, ?, ?, ?, ?, ?
+                )
+                ON CONFLICT(run_id, cycle_id) DO UPDATE SET
+                    snapshot_id = excluded.snapshot_id,
+                    material_hash = excluded.material_hash,
+                    packet_hash = excluded.packet_hash,
+                    logical_call_id = excluded.logical_call_id,
+                    reports_json = excluded.reports_json,
+                    arbiter_json = excluded.arbiter_json,
+                    proposal_json = COALESCE(excluded.proposal_json, council_cycles.proposal_json),
+                    directive_json = COALESCE(excluded.directive_json, council_cycles.directive_json),
+                    call_record_json = COALESCE(
+                        excluded.call_record_json, council_cycles.call_record_json
+                    ),
+                    raw_response = COALESCE(excluded.raw_response, council_cycles.raw_response),
+                    usage_json = COALESCE(excluded.usage_json, council_cycles.usage_json),
+                    council_schema_version = COALESCE(
+                        excluded.council_schema_version, council_cycles.council_schema_version
+                    ),
+                    arbiter_policy_version = COALESCE(
+                        excluded.arbiter_policy_version, council_cycles.arbiter_policy_version
+                    ),
+                    compiler_policy_version = COALESCE(
+                        excluded.compiler_policy_version, council_cycles.compiler_policy_version
+                    ),
+                    candidates_json = COALESCE(
+                        excluded.candidates_json, council_cycles.candidates_json
+                    ),
+                    model_order_status = COALESCE(
+                        excluded.model_order_status, council_cycles.model_order_status
+                    ),
+                    model_requested_order_json = COALESCE(
+                        excluded.model_requested_order_json,
+                        council_cycles.model_requested_order_json
+                    ),
+                    effective_compiled_order_json = COALESCE(
+                        excluded.effective_compiled_order_json,
+                        council_cycles.effective_compiled_order_json
+                    ),
+                    corrections_json = COALESCE(
+                        excluded.corrections_json, council_cycles.corrections_json
+                    ),
+                    install_source = COALESCE(
+                        excluded.install_source, council_cycles.install_source
+                    ),
+                    needle_strategy_source = COALESCE(
+                        excluded.needle_strategy_source, council_cycles.needle_strategy_source
+                    ),
+                    needle_strategy_source_id = COALESCE(
+                        excluded.needle_strategy_source_id,
+                        council_cycles.needle_strategy_source_id
+                    ),
+                    provider_metadata_json = COALESCE(
+                        excluded.provider_metadata_json, council_cycles.provider_metadata_json
+                    ),
+                    timeline_id = COALESCE(excluded.timeline_id, council_cycles.timeline_id),
+                    observation_hash = COALESCE(
+                        excluded.observation_hash, council_cycles.observation_hash
+                    ),
+                    game_tick = COALESCE(excluded.game_tick, council_cycles.game_tick),
+                    game_day = COALESCE(excluded.game_day, council_cycles.game_day),
+                    updated_at = excluded.updated_at
+                """,
+                (
+                    run_id,
+                    cycle_id,
+                    snapshot_id,
+                    material_hash,
+                    packet_hash,
+                    logical_call_id,
+                    reports_json,
+                    arbiter_json,
+                    proposal_json,
+                    directive_json,
+                    call_record_json,
+                    raw_response,
+                    usage_json,
+                    council_schema_version,
+                    arbiter_policy_version,
+                    compiler_policy_version,
+                    candidates_json,
+                    model_order_status,
+                    model_requested_order_json,
+                    effective_compiled_order_json,
+                    corrections_json,
+                    install_source,
+                    needle_strategy_source,
+                    needle_strategy_source_id,
+                    provider_metadata_json,
+                    timeline_id,
+                    observation_hash,
+                    game_tick,
+                    game_day,
+                    now,
+                    now,
+                ),
+            )
+            self._conn.commit()
+
+    def get_council_cycle(self, run_id: str, cycle_id: str) -> dict[str, Any] | None:
+        with self._lock:
+            row = self._conn.execute(
+                """
+                SELECT * FROM council_cycles
+                WHERE run_id = ? AND cycle_id = ?
+                """,
+                (run_id, cycle_id),
+            ).fetchone()
+        return None if row is None else dict(row)
+
+    def latest_council_cycle(self, run_id: str) -> dict[str, Any] | None:
+        """Highest game_tick, then highest cycle_id. Not insertion order."""
+        with self._lock:
+            row = self._conn.execute(
+                """
+                SELECT * FROM council_cycles
+                WHERE run_id = ?
+                ORDER BY game_tick DESC, cycle_id DESC
+                LIMIT 1
+                """,
+                (run_id,),
+            ).fetchone()
+        return None if row is None else dict(row)
+
+    def list_council_cycles(self, run_id: str) -> list[dict[str, Any]]:
+        """Chronological: game_tick ASC, then cycle_id ASC."""
+        with self._lock:
+            rows = self._conn.execute(
+                """
+                SELECT * FROM council_cycles
+                WHERE run_id = ?
+                ORDER BY game_tick ASC, cycle_id ASC
+                """,
+                (run_id,),
+            ).fetchall()
+        return [dict(row) for row in rows]
 
 
 def _dialog_row(row: sqlite3.Row | None) -> dict[str, Any] | None:
