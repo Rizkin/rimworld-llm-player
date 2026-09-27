@@ -72,6 +72,11 @@ GLOBAL_RECOVERY_DEADLINE_EXCEEDED = "GLOBAL_RECOVERY_DEADLINE_EXCEEDED"
 DEADLINE_MUTATION_OUTCOME_AMBIGUOUS = "AMBIGUOUS"
 DEADLINE_RESERVE_SECONDS = 2.0
 SCHEDULER_TOLERANCE_SECONDS = 1.0
+# Budget kept for one strong restart/load (live 20260927_155205 / 20260926_225321: stop ~7s,
+# launch+PID <1s, wait-API 16-28s, load/playable >15s, verify ~5s). Soft cycles may not use it.
+STRONG_RECOVERY_RESERVE_SECONDS = 70.0
+# Observed wall time of one soft cycle at GameLoop cadence (live spacing 25.6s).
+SOFT_CYCLE_COST_SECONDS = 26.0
 
 # Absolute-deadline stage tags for INCIDENT / telemetry.
 STOP_WAIT_API = "STOP_WAIT_API"
@@ -278,6 +283,25 @@ class Lifecycle:
             return requested
         available = max(0.0, rem - DEADLINE_RESERVE_SECONDS)
         return min(requested, available)
+
+    def _soft_budget_s(self) -> float | None:
+        """Seconds soft recovery may spend without touching the strong-recovery reserve.
+
+        None when no reserve applies: no bound deadline, strong already used, or no verified
+        save (strong impossible, so soft may use the whole budget).
+        """
+        rem = self._remaining_global_budget_s()
+        if rem is None or self._strong_attempts >= STRONG_RECOVERY_MAX:
+            return None
+        if self.saves is None or self.saves.latest_verified() is None:
+            return None
+        return rem - DEADLINE_RESERVE_SECONDS - STRONG_RECOVERY_RESERVE_SECONDS
+
+    def _soft_timeout(self, requested: float) -> float:
+        budget = self._soft_budget_s()
+        if budget is None:
+            return requested
+        return max(0.0, min(requested, budget))
 
     def _deadline_active(self) -> bool:
         return self._global_deadline_monotonic is not None
@@ -1749,8 +1773,32 @@ class Lifecycle:
             )
             raise SimulationStalledError(incident_class=self._incident_class)
 
+        speed_raw = ctx.get("speed")
+        speed_val = int(speed_raw) if isinstance(speed_raw, int) else 0
+        paused = bool(ctx.get("paused")) or speed_val == 0
+        blocking_types = ctx.get("blocking_dialog_types")
+        hold = paused and (
+            (isinstance(blocking_types, list) and bool(blocking_types))
+            or str(ctx.get("pause_owner") or "").upper() == "OPERATOR"
+        )
+        soft_budget = self._soft_budget_s()
+        if not hold and soft_budget is not None and soft_budget < SOFT_CYCLE_COST_SECONDS:
+            self._emit_recovery_telemetry(
+                recovery_level="reserve_escalation",
+                restart_attempted=False,
+                save_loaded=False,
+                tick_before=tick,
+                tick_after=tick,
+                verified_progress=False,
+                soft_no_progress=self._soft_no_progress,
+                soft_budget_s=round(soft_budget, 1),
+                strong_reserve_s=STRONG_RECOVERY_RESERVE_SECONDS,
+                remaining_s=round(self._remaining_global_budget_s() or 0.0, 1),
+            )
+            return await self._escalate_strong_or_engineering(tick)
+
         if self._transition_in_progress(ctx):
-            wait_s = TRANSITION_WAIT_SECONDS
+            wait_s = self._soft_timeout(TRANSITION_WAIT_SECONDS)
             budget = self._remaining_global_budget_s(now=self._now())
             if budget is not None:
                 if budget <= 0:
@@ -1764,7 +1812,7 @@ class Lifecycle:
             else:
                 await asyncio.sleep(wait_s)
             advanced, after = await self._verify_tick_progress(
-                tick, timeout=SOFT_TICK_VERIFY_SECONDS
+                tick, timeout=self._soft_timeout(SOFT_TICK_VERIFY_SECONDS)
             )
             self._emit_recovery_telemetry(
                 recovery_level="transition_wait",
@@ -1784,10 +1832,6 @@ class Lifecycle:
                 return "recovered"
             # Fall through as stall after one bounded wait.
 
-        speed_raw = ctx.get("speed")
-        speed_val = int(speed_raw) if isinstance(speed_raw, int) else 0
-        paused = bool(ctx.get("paused")) or speed_val == 0
-        blocking_types = ctx.get("blocking_dialog_types")
         if paused and isinstance(blocking_types, list) and blocking_types:
             return self._hold_incident(INCIDENT_BLOCKING_DIALOG, ctx, tick)
         if paused and str(ctx.get("pause_owner") or "").upper() == "OPERATOR":
@@ -1795,7 +1839,7 @@ class Lifecycle:
         if paused and self._controller_pause_owned(ctx):
             await self._release_controller_pause(tick)
             advanced, after = await self._verify_tick_progress(
-                tick, timeout=SOFT_TICK_VERIFY_SECONDS
+                tick, timeout=self._soft_timeout(SOFT_TICK_VERIFY_SECONDS)
             )
             self._emit_recovery_telemetry(
                 recovery_level="soft_unpause",
@@ -1834,7 +1878,7 @@ class Lifecycle:
             return "paused_unknown"
         else:
             advanced, after = await self._verify_tick_progress(
-                tick, timeout=SOFT_TICK_VERIFY_SECONDS
+                tick, timeout=self._soft_timeout(SOFT_TICK_VERIFY_SECONDS)
             )
             if advanced:
                 self._emit_recovery_telemetry(
