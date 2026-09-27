@@ -1,7 +1,7 @@
 # RIMPLAYER PROJECT STATE
 
 Last updated: 2026-09-27
-Repository commit: 3898402 (`main`; base of the V2.1 Phase 0 docs refresh)
+Repository commit: 5eb1ed3 (`main`; last V2.1 Phase 1B code commit, base of the Phase 1B docs closeout)
 State schema version: 2.0 (STATUS-CONTRACT-01)
 Status schema version: 1.0
 Machine artifact: `artifacts/status/STATUS_CONTRACT_01.json`
@@ -76,11 +76,21 @@ Plan: `RIMPLAYER-V2_1-MEASURE-FIRST-RELIABILITY-01` (measure-first reliability p
 
 ```text
 PROJECT_POSTURE=PAUSED_BY_OPERATOR
-NEXT_ENGINEERING_PHASE=PHASE_0_5_MEASURE_FIRST
+LAST_COMPLETED_PHASE=PHASE_1B_CONTROL_PLANE_CLOSE (V2_1-CONTROL-PLANE-CLOSE-01; offline only, no RimWorld launch)
+NEXT_ENGINEERING_PHASE=GATE_B_RELIABILITY (pending explicit operator GO)
 NO_AUTORUN=true
-IMPLEMENTATION_AUTHORIZED=false   (Phase 0.5 and every later phase; each needs its own explicit operator GO)
-PHASE_0=docs-only truth refresh of PROJECT_STATE.md + README.md (this file)
+IMPLEMENTATION_AUTHORIZED=false   (Gate B and every later phase; each needs its own explicit operator GO)
+PHASE_0=docs-only truth refresh of PROJECT_STATE.md + README.md
 ```
+
+Phase progress (each ran on its own operator GO):
+
+| Phase | Result | Artifact |
+| --- | --- | --- |
+| 0 — documentation truth | COMPLETE (`5b9ef91`) | this file |
+| 0.5 — measure-first (read-only Series-4 metrics) | COMPLETE | `artifacts/v2_measure_first/20260927_204327/MEASURE_FIRST_CLOSEOUT.json` |
+| 1A — Prefs / pause / background experiments (isolated only) | COMPLETE: `pauseOnLoad` pause reproduced 3/3+3/3; `automaticPauseMode=MajorThreat` autopause INCONCLUSIVE (1 event vs 0); native force-pause naming dialog 2/2 runs, not cleared by `set_speed` | `artifacts/v2_pause_prefs_qual/20260927_210137/` |
+| 1B — control-plane close | COMPLETE: 7/7 issues IMPLEMENTED offline (commits `0506cb3` `bb3e8f5` `34e5233` `7e5dfec` `ce228f9` `d8c7bd4` `5eb1ed3`); live proof deferred to Gate B | `artifacts/v2_control_plane_close/20260927_220123/CLOSEOUT.json` |
 
 Canonical resumption order (do not skip earlier failed gates):
 
@@ -101,13 +111,15 @@ Canonical resumption order (do not skip earlier failed gates):
 15. Gate E — 15-day
 16. Gate F — 50-day
 
-**Not next:** Steward, typed commitments, digest / scene graph, Council ablations, memory, and any 2d/5d/15d/50d run, soak, or Gate 9B. Global stops still apply (normal-profile hash change, ActionExecutor bypass, unplanned mutation route, RIMAPI build differs from pinned identity, secret in tracked artifact, locked domain modified without ADR, new test failure, unexplained git drift).
+**Next:** Gate B only, on explicit operator GO. **Not next:** Steward, typed commitments, digest / scene graph, Council ablations, memory, and any 2d/5d/15d/50d run, soak, or Gate 9B. Global stops still apply (normal-profile hash change, ActionExecutor bypass, unplanned mutation route, RIMAPI build differs from pinned identity, secret in tracked artifact, locked domain modified without ADR, new test failure, unexplained git drift).
 
 ## 1. EXECUTIVE HANDOFF
 
 RimPlayer is a Windows Python controller that plays live RimWorld 1.5.4063 through RIMAPI. Deterministic systems own lifecycle, survival, combat, medical, and recovery; AI proposes strategy only. **Current effective runtime** (Council on): Observer → GameLoop with parallel P0/P1 Reflex → ActionIntent, and Guardian Council → FiveDayDirective → Needle → ActionIntent; sole mutator **ActionExecutor**. Reflex is a parallel safety path into intents, **not** upstream of Council. LangGraph ends at `list[ActionIntent]`. Legacy Grand → Commander path remains in code only when `settings.council_enabled=false`.
 
-**Project posture (2026-09-27):** `PROJECT_POSTURE=PAUSED_BY_OPERATOR` · `NEXT_ENGINEERING_PHASE=PHASE_0_5_MEASURE_FIRST` · `NO_AUTORUN=true` · later phases `IMPLEMENTATION_AUTHORIZED=false`. Canonical branch `main` @ `3898402`; rollback tag `pre-refactor-20260927` → `52177ce`. See **V2.1 POSTURE (PARKED) AND RESUMPTION ORDER** above.
+**Project posture (2026-09-27):** `PROJECT_POSTURE=PAUSED_BY_OPERATOR` · V2.1 Phases 0, 0.5, 1A, 1B complete · `NEXT_ENGINEERING_PHASE=GATE_B_RELIABILITY` (pending GO) · `NO_AUTORUN=true` · later phases `IMPLEMENTATION_AUTHORIZED=false`. Canonical branch `main` @ `5eb1ed3` (Phase 1B code tip); rollback tag `pre-refactor-20260927` → `52177ce`. See **V2.1 POSTURE (PARKED) AND RESUMPTION ORDER** above.
+
+**Phase 1B control-plane close (2026-09-27, offline only):** isolated Prefs pinned `automaticPauseMode=Never` / `pauseOnLoad=False` / `runInBackground=True` at every disposable launch (normal profile refused); `PauseCoordinator` single controller-pause lease → `ExecutorContext.pause_owner`; paused + blocking window classified `BLOCKING_DIALOG` (no mutation, no restart; dialogs stay LOCKED); `SimulationStalledError` → one structured engineering closeout (no "controller crash"); DESIGNATION/JOB/LONG_RUNNING intents deferred `DEFERRED_PAUSED_UNKNOWN` under unowned pause; additive `actions.outcome_class` truth label (VERIFIED_EFFECT only with state readback); no window foregrounding when RiB pinned; detector candidate from a 1s memory-only timer (`CANDIDATE_BOUND_VIOLATED` separate from `TOTAL_DEADLINE_BOUND_VIOLATED`); 70s strong-recovery reserve soft cycles cannot consume. **All live claims are pending Gate B** — nothing here is `PROVEN`.
 
 **Product posture (canonical):** Survival food/temp/power/equip, medical basic, combat basic, intelligence runtime, KnowledgeService lexical KB, alerts rail, Guardian Council live, council UI persistence, and dashboard backend/HTTP/WS are `PROVEN`. Historical Grand install identity stays `PROVEN` (CONFIRM-01); under Council mode Grand/Commander **RUNTIME=DISABLED**. Needle product quality, lexical RAG shadow, and SSE stay `DEPLOYED_UNPROVEN`. Dialog automation, hostile positioning, dashboard browser MCP truth, meal bills, and research DefName safety are `KNOWN_GAP`. Semantic/vector RAG, Needle RAG, Pre50 qualifier, Gate 9B tooling, soak, benchmarks/smokes, and latency tooling are `NOT_PRODUCT`. Lexical RAG shadow remains `RUNTIME=ENABLED` without a removal decision.
 
@@ -117,13 +129,15 @@ RimPlayer is a Windows Python controller that plays live RimWorld 1.5.4063 throu
 
 **Latest natural incident (2026-09-27):** `OVERNIGHT-50D-DEBUG-CAMPAIGN-01` stamp `20260927_155205`, incident `stall_243471_97b75a2736`, one attempt · `artifacts/overnight_50d_debug_campaign_01/20260927_155205/CAMPAIGN_CLOSEOUT.json`. Stop `ENGINEERING_SIMULATION_STALLED` / `GLOBAL_RECOVERY_DEADLINE_EXCEEDED` at `START_WAIT_PLAYABLE`, controller exit 2, wall ~462s. Scores: `DETECTOR_CONTRACT=FAIL` (candidate 66.1s vs 60s+3s bound; PROPOSED_FIX_03 `PROPOSED_ONLY_NOT_APPLIED`), `AUTONOMOUS_RECOVERY=NOT_PROVEN`, `VISUAL_EVIDENCE=FAILED` (window iconic; 160x28 title-bar frames), `ROOT_CAUSE_EVIDENCE=hypothesis` (RimWorld native auto-pause on MajorThreat — inferred, not observed). Window went iconic with no agent window calls (unattributed). Does not explain Series-4.
 
-**T0+180 path — old defect vs current issue:** The nested-timeout defect recorded 2026-09-26 (recovery stages not clipped to the shared T0 deadline) is **repaired in code**: `lifecycle.py` at `52177ce` (carried to `main`) binds one global T0 deadline, runs `_stop_rimworld` / `cold_start` (launch, PID, wait-API, wait-playable) / save load / `_wait_map_loaded` stages through `_await_deadline_stage` bounded by remaining global budget (code audit, not live-proven), and terminalizes with `GLOBAL_RECOVERY_DEADLINE_EXCEEDED`; the 2026-09-27 incident terminated on that reason (terminal 173.0s from production T0, slip 0ms). **Current issue:** recovery-budget starvation — three soft cycles consumed T0+66s..T0+130s, leaving ~50s for strong restart/load (RP2-003, `INFERENCE_TO_TEST`, not authorized before Phase 1A). End-to-end 180s ceiling is still **not PROVEN** (no successful in-budget recovery on record; true-T0 terminal ~180.2–181.5s).
+**T0+180 path — old defect vs current issue:** The nested-timeout defect recorded 2026-09-26 (recovery stages not clipped to the shared T0 deadline) is **repaired in code**: `lifecycle.py` at `52177ce` (carried to `main`) binds one global T0 deadline, runs `_stop_rimworld` / `cold_start` (launch, PID, wait-API, wait-playable) / save load / `_wait_map_loaded` stages through `_await_deadline_stage` bounded by remaining global budget (code audit, not live-proven), and terminalizes with `GLOBAL_RECOVERY_DEADLINE_EXCEEDED`; the 2026-09-27 incident terminated on that reason (terminal 173.0s from production T0, slip 0ms). **Current issue:** recovery-budget starvation — three soft cycles consumed T0+66s..T0+130s, leaving ~50s for strong restart/load (RP2-003, `INFERENCE_TO_TEST`, not authorized before Phase 1A). End-to-end 180s ceiling is still **not PROVEN** (no successful in-budget recovery on record; true-T0 terminal ~180.2–181.5s). Phase 1B (`5eb1ed3`) adds a strong-recovery reserve (70s + 2s terminalization reserve inside T0+180; offline replay of the 155205 timeline escalates at ~T0+89 with ~91s left vs 49.8s live); in-budget recovery still needs Gate B live proof.
 
 **Campaign:** `PRE50_READY=true` is a soak readiness flag only — **not** Gate 9B GO. Soak remains operator **GO** (`USER_ACTION_REQUIRED`). `NEXT_FULL_PRODUCT_RUN_TYPE=UNDECIDED`. Do **not** write `soak50_lock`, start soak, Gate 9B, Cycle 3, or patches without explicit GO.
 
 **Offline gate (historical MINIMAL-CORE-02):** ruff/mypy/pytest **1132**/2 skipped, `check_project_state` PASS, wheel `PACKAGE_BUILD_PASS`. Later stall closeouts used **touched-module** ruff/mypy/pytest only — not a fresh full-repo clean claim.
 
 **Current offline baseline (refactor closeout, `main`):** extras `openai` | `needle` | `rag` | `dev` (`planner` extra removed); CLI 11 top-level commands; pytest collects **1260** (re-verified 2026-09-27); pytest **4 failed** / 1254 passed / 2 skipped — all pre-existing (`ENGINEERING_SIMULATION_STALLED` has no regression scenario); ruff **30** pre-existing (all `scripts/hierarchy_sim`); mypy **11** pre-existing; package build PASS. See §9.
+
+**Current offline baseline (after Phase 1B, `main` @ `5eb1ed3`):** pytest **1 failed** / 1354 passed / 2 skipped (only pre-existing `test_faults_offline_suite_passes` → `commander_timeout` fault, hierarchy LOCKED); ruff **30** / mypy **11** unchanged (all pre-existing, none in touched files). See §9.
 
 **OpenRouter transcript:** `OPENROUTER-TRANSCRIPT-LIVE-CLOSE-01` stamp `20260926_192932` → `FULL_PRODUCT_TRANSCRIPT=PASS` (1 real provider call; request + raw response captured; no secret in artifacts). Older `LIVE_CAPTURE=NOT_YET` lines refer to the minimize/detector stamps only.
 
@@ -461,9 +475,13 @@ Non-product (relocated MINIMAL-CORE-02): smokes / latency runners / planner-eval
 | GameLoop | PROVEN | ENABLED | BOTH | Gates 1–5; ACTIVE-CORE offline | NORMAL | Sole tick loop; single writer via executor |
 | Observer (poll) | PROVEN | ENABLED | BOTH | unit + live attach | NORMAL | Poll path production |
 | Ledger (SQLite) | PROVEN | ENABLED | BOTH | dashboard + run path | NORMAL | Authoritative run/action store |
-| ActionExecutor | PROVEN | ENABLED | BOTH | Gate 0B + unit | NORMAL | Deny-by-default DTOs |
+| ActionExecutor | PROVEN | ENABLED | BOTH | Gate 0B + unit | NORMAL | Deny-by-default DTOs. Phase 1B additions (paused gating, outcome labels) are separate rows below |
+| Paused action gating | DEPLOYED_UNPROVEN | ENABLED | OFFLINE | Phase 1B `34e5233` | NORMAL | Unowned pause (paused/speed 0, `pause_owner=None`) → DESIGNATION/JOB/LONG_RUNNING not POSTed, ledger `DEFERRED_PAUSED_UNKNOWN`; LIFECYCLE/IMMEDIATE/time control allowed. Gate B: zero gated POSTs while paused_unknown |
+| Mutation outcome truth labels (ADR-007) | DEPLOYED_UNPROVEN | ENABLED | OFFLINE | Phase 1B `7e5dfec` | NORMAL | Additive `actions.outcome_class` (8 classes); per-semantic `ReadbackSpec` for all 42 allowlisted semantics; 2xx without readback = `SUBMITTED_UNVERIFIED`. ActionResult flow unchanged. Game speed level unobservable (RIMAPI 1.10.0 gap) |
+| Pause coordinator + isolated Prefs pause policy | DEPLOYED_UNPROVEN | ENABLED | OFFLINE | Phase 1B `0506cb3`; Phase 1A `v2_pause_prefs_qual/20260927_210137` | NORMAL | Launcher pins isolated `automaticPauseMode=Never`, `pauseOnLoad=False`, `runInBackground=True` (normal profile refused); one controller-pause lease exposed as `pause_owner`; native/unknown pause never owned. Gate B: prefs hold at launch + natural threat |
+| Structured engineering terminal | DEPLOYED_UNPROVEN | ENABLED | OFFLINE | Phase 1B `bb3e8f5` | NORMAL | `SimulationStalledError` → one `artifacts/run_closeout/<run_id>_ENGINEERING_CLOSEOUT.json`, exit 2; `UNHANDLED_DIALOG` when `incident_class=BLOCKING_DIALOG`; soak/five_day/benchmark share mapping; regression scenario `simulation_stalled` |
 | Authorization | PROVEN | ENABLED | OFFLINE | unit allowlist | NORMAL | AllowedMutation + forbid extras |
-| Lifecycle / launcher | PROVEN | ENABLED | BOTH | lifecycle 3/3 save endurance | NORMAL | Isolated -savedatafolder |
+| Lifecycle / launcher | PROVEN | ENABLED | BOTH | lifecycle 3/3 save endurance | NORMAL | Isolated -savedatafolder. Phase 1B (`ce228f9`): no window foregrounding when isolated RiB=True (passive window state only); recovery reserve is the stall row below |
 | Food survival | PROVEN | ENABLED | BOTH | P50-03; `20260923T191138Z/food` | LOCKED | Selective live evidence |
 | Temperature safety | PROVEN | ENABLED | BOTH | P50-03; selective heat effect | LOCKED | Safe + selective artifacts |
 | Power recovery | PROVEN | ENABLED | BOTH | `20260923T190053Z/power` | LOCKED | Detect + recover + calm reset |
@@ -476,7 +494,7 @@ Non-product (relocated MINIMAL-CORE-02): smokes / latency runners / planner-eval
 | Needle 16L | DEPLOYED_UNPROVEN | ENABLED | BOTH | QUAL-01 + Series-4 Council→Needle; GRAND-INSTALL-CONFIRM-01 rebrief | NORMAL | Consumes Council directive when Council on; strategic quality not PROVEN |
 | Guardian Council | PROVEN | ENABLED | BOTH | FINAL-INTEGRATION-01 + Series-4 overnight | NORMAL | Effective strategy system when `council_enabled` / `PERSISTENT_COUNCIL_ENABLED=true` |
 | Hierarchy integration | PROVEN | ENABLED | BOTH | GRAND-STAMP-CLOSE-01; Council path Series-4 | LOCKED | REAL_GRAND_INSTALL historical PROVEN; live hierarchy now Council→Needle |
-| Progress / stall detector | DEPLOYED_UNPROVEN | ENABLED | BOTH | `overnight_50d_debug_campaign_01/20260927_155205` (live FAIL); `stall_detector_bound_close_01/20260926_140616` (offline) | NORMAL | T0+60/180 wired; shared global T0 deadline repaired in `lifecycle.py` (`52177ce`). Latest live: candidate 66.1s > 63s bound → `DETECTOR_CONTRACT=FAIL`; recovery `NOT_PROVEN`; recovery-budget starvation RP2-003 |
+| Progress / stall detector | DEPLOYED_UNPROVEN | ENABLED | BOTH | `overnight_50d_debug_campaign_01/20260927_155205` (live FAIL); `stall_detector_bound_close_01/20260926_140616` (offline); Phase 1B `d8c7bd4` / `5eb1ed3` (offline) | NORMAL | T0+60/180 wired; shared global T0 deadline repaired in `lifecycle.py` (`52177ce`). Latest live: candidate 66.1s > 63s bound → `DETECTOR_CONTRACT=FAIL`; recovery `NOT_PROVEN`. Phase 1B: candidate from 1s memory-only timer + observer tick listener (RP2-002), `CANDIDATE_BOUND_VIOLATED` / `TOTAL_DEADLINE_BOUND_VIOLATED` separate; 70s strong-recovery reserve soft cycles cannot consume (RP2-003); paused + blocking window → `BLOCKING_DIALOG` hold (no restart). Live proof pending Gate B |
 | Intelligence runtime | PROVEN | ENABLED | BOTH | P50-01 mutations=0 | NORMAL | GameLoop hooks |
 | KnowledgeService (lexical KB) | PROVEN | ENABLED | OFFLINE | validate_kb 190/958 | NORMAL | kb_mode=SHADOW default (retrieve+record) |
 | Lexical RAG shadow | DEPLOYED_UNPROVEN | ENABLED | BOTH | shadow retrieve+record; RAG tests | NORMAL | Wired; no ACTIVE inject; no removal decision |
@@ -486,7 +504,7 @@ Non-product (relocated MINIMAL-CORE-02): smokes / latency runners / planner-eval
 | Semantic / vector RAG | NOT_PRODUCT | DISABLED | OFFLINE | rag_vector_enabled=False | LOCKED | ARCHIVE_CANDIDATE; stay off |
 | Dashboard backend / HTTP / WS | PROVEN | ENABLED | BOTH | P50-04; WEBUI-AVAILABILITY-01 `20260924T160334Z` | NORMAL | SQLite projection truth; start via `python -m rimplayer dashboard` |
 | Dashboard browser MCP truth | KNOWN_GAP | N/A | LIVE | LIVE_BROWSER_REPORT (no MCP) | NORMAL | Impact=no IDE MCP; workaround=HTTP/WS accepted |
-| Blocking Dialog Manager | KNOWN_GAP | ENABLED | OFFLINE | `07_dialogs` reused | LOCKED | Impact=unknown pause stall; workaround=fail-closed offline |
+| Blocking Dialog Manager | KNOWN_GAP | ENABLED | OFFLINE | `07_dialogs` reused | LOCKED | Impact=unknown pause stall; workaround=fail-closed offline. Phase 1B added read-only `BLOCKING_DIALOG` stall classification only; no dismissal/automation change |
 | Alerts (pipeline + home rail) | PROVEN | ENABLED | OFFLINE | ERROR_LOG §19; SeverityRail | NORMAL | Optional /alerts page separate gap |
 | Meal bill capability | KNOWN_GAP | ENABLED | NONE | archived C-10 | NORMAL | Impact=bill_add target gap; workaround=hide Needle tools |
 | Research selection safety | KNOWN_GAP | ENABLED | NONE | archived R-3 | NORMAL | Impact=free-form DefName; deferred validate |
@@ -519,15 +537,16 @@ NEXT: historical closed; tip = PROJECT_STATE §17 (Gate9B engineering-blocked; n
 
 ## 5. CURRENT BLOCKERS
 
-One blocker table only. Campaign soak has **no** engineering blocker for `PRE50_READY`; remaining soak gate is operator GO. Hierarchy stamp install blocker is **closed** (moved to §7 resolved register). Gate 9B product progress is **engineering-blocked** (stalls + detector candidate contract + recovery budget). Project is `PAUSED_BY_OPERATOR`: no row below is authorized for engineering until the matching V2.1 phase GO.
+One blocker table only. Campaign soak has **no** engineering blocker for `PRE50_READY`; remaining soak gate is operator GO. Hierarchy stamp install blocker is **closed** (moved to §7 resolved register). Gate 9B product progress is **engineering-blocked** (stalls + detector candidate contract + recovery budget). Phase 1B deployed offline fixes for the stall / detector / budget rows (now `DEPLOYED_UNPROVEN`); closing them needs Gate B live evidence (`B-GATE-B-GO`). Project is `PAUSED_BY_OPERATOR`: no row below is authorized for engineering until the matching V2.1 phase GO.
 
 **Canonical hierarchy blocker:** none — `REAL_GRAND_INSTALL=PROVEN` (GRAND-STAMP-CLOSE-01). Live strategy path is Council.
 
 | ID | STATUS | COMPONENT | IMPACT | USER_ACTION | ENGINEERING_ACTION | WORKAROUND | EVIDENCE |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| B-STALL-180-OVERRUN | BLOCKED_ENGINEERING | lifecycle recovery budget (RP2-003) | Nested-timeout defect repaired (global T0 deadline now fires); residual: soft cycles starve strong restart/load inside 180s, so recovery cannot complete in budget. 180s ceiling **not PROVEN** | GO Phase 1A, then 1B only if 1A closeout still justifies | After Phase 1A only: measure stage distributions; if still needed, strong-recovery reserve / state-aware escalation; never extend 180s; no fresh stage clock | None — clean engineering terminal at deadline | Repair in code: `lifecycle.py` `_await_deadline_stage` / `GLOBAL_RECOVERY_DEADLINE_EXCEEDED` (landed `52177ce`). Live: `overnight_50d_debug_campaign_01/20260927_155205` terminal at `START_WAIT_PLAYABLE`, 173.0s production T0; `ANALYSIS/PROPOSED_FIX_02_strong_restart_budget.json` (`PROPOSED_ONLY_NOT_APPLIED`). Historical class A ~458s: `minimize_background_stall_probe_01/20260926_190221` |
-| B-DETECTOR-CANDIDATE | BLOCKED_ENGINEERING | progress detector (RP2-002) | Live candidate at 66.1s vs 60s+3s bound → `DETECTOR_CONTRACT=FAIL`; `DETECTOR_BOUND_VIOLATED` checks only 180s | GO Phase 1A, then 1B only if still needed | After Phase 1A only: decouple candidate check from GameLoop cadence; separate candidate vs total-deadline violation fields | None | `…/20260927_155205/ANALYSIS/STALL_SCORES.json`; `ANALYSIS/PROPOSED_FIX_03_detector_candidate_latency.json` (`PROPOSED_ONLY_NOT_APPLIED` — not an authorized fix) |
-| B-GATE9B-STALL | BLOCKED_ENGINEERING | simulation stall / recovery | 7/12 Series-4 ENGINEERING_SIMULATION_STALLED; pause_owner=None root cause still **hypothesis** (latest: native auto-pause on MajorThreat, inferred); recovery `NOT_PROVEN`; visual evidence `FAILED` (window iconic) | GO Phase 0.5 (measure), then Phase 1A prefs experiments | After GO: Phase 0.5 metrics → Phase 1A E1/E2/E3 → Phase 1B pause owner / focus-capture only if evidence supports | None | Overnight `20260925_224826`; stall diag `20260926_164449`; minimize `20260926_190221`; natural incident `overnight_50d_debug_campaign_01/20260927_155205` |
+| B-STALL-180-OVERRUN | DEPLOYED_UNPROVEN | lifecycle recovery budget (RP2-003) | Nested-timeout defect repaired (global T0 deadline fires). Soft-cycle starvation fix deployed offline in Phase 1B (`5eb1ed3`): 70s strong-recovery reserve + 2s terminalization reserve inside T0+180, escalate to strong when a 26s soft cycle no longer fits; hold incidents never escalate. Reserve sized from 2 live incidents (`INFERENCE_TO_TEST`). 180s ceiling **not PROVEN** | GO Gate B (see `B-GATE-B-GO`) | Gate B: controlled no-progress → strong restart/load verifies tick advance inside T0+180; if strong path >70s, retune reserve from Gate B distributions (never extend 180s) | None — clean engineering terminal at deadline | `lifecycle.py` `_await_deadline_stage` (`52177ce`) + reserve (`5eb1ed3`); `tests/unit/test_recovery_reserve.py`; live pre-fix `overnight_50d_debug_campaign_01/20260927_155205` (terminal at `START_WAIT_PLAYABLE`, 173.0s production T0); `artifacts/v2_control_plane_close/20260927_220123/ASSESSMENT_1B-7_RP2-003.txt` |
+| B-DETECTOR-CANDIDATE | DEPLOYED_UNPROVEN | progress detector (RP2-002) | Live candidate at 66.1s vs 60s+3s bound → `DETECTOR_CONTRACT=FAIL` (pre-fix). Phase 1B (`d8c7bd4`): candidate created when due by a 1s memory-only timer + observer tick listener (no new RIMAPI reads); `CANDIDATE_BOUND_VIOLATED` and `TOTAL_DEADLINE_BOUND_VIOLATED` recorded separately | GO Gate B (see `B-GATE-B-GO`) | Gate B controlled no-progress micro-qualification: candidate ≤ T0+63s; if still late, investigate event-loop starvation (no new pollers) | None | `…/20260927_155205/ANALYSIS/STALL_SCORES.json` (pre-fix FAIL); `tests/unit/test_detector_candidate_timing.py`; `artifacts/v2_control_plane_close/20260927_220123/ASSESSMENT_1B-6_RP2-002.txt` |
+| B-GATE9B-STALL | DEPLOYED_UNPROVEN | simulation stall / recovery | 7/12 Series-4 ENGINEERING_SIMULATION_STALLED. Phase 1A: `pauseOnLoad` pause reproduced; MajorThreat autopause INCONCLUSIVE; native force-pause naming dialog not cleared by `set_speed`. Phase 1B mitigations deployed offline: isolated Prefs pinned Never/False/True, `PauseCoordinator` owner, `BLOCKING_DIALOG` hold (no restart), paused action gating, structured terminal. Recovery `NOT_PROVEN` | GO Gate B (see `B-GATE-B-GO`) | Gate B frozen micro-campaign; no mid-batch patches | None | Overnight `20260925_224826`; natural incident `overnight_50d_debug_campaign_01/20260927_155205`; Phase 0.5 `v2_measure_first/20260927_204327`; Phase 1A `v2_pause_prefs_qual/20260927_210137`; Phase 1B `v2_control_plane_close/20260927_220123/CLOSEOUT.json` |
+| B-GATE-B-GO | USER_ACTION_REQUIRED | V2.1 Gate B reliability | Phase 1B fixes are offline-only; no live proof exists for pause policy, detector candidate, recovery reserve, focus, gating, or outcome labels | Explicit operator **GO Gate B** | On GO: frozen reliability micro-campaign on isolated `BOT_DISPOSABLE_TEST` (see §18 for what it must prove) | None — wait | `artifacts/v2_control_plane_close/20260927_220123/CLOSEOUT.json` (`next_recommended_phase=GATE_B_RELIABILITY`, `operator_go_required=true`) |
 | B-OPENROUTER-T2 | DEPLOYED_UNPROVEN | OpenRouter sample / OPENROUTER-CLOSE-01 | Formal fixture strategic-quality sample still optional/unrun | Optional: approve ≤$5 CLOSE-01 fixture budget | Optional CLOSE-01 fixtures on production clients | Live QUAL/CONFIRM provider calls already used real models | `artifacts/openrouter/current_model_validation.json` (stale blank-key claim); live confirm artifact supersedes key blocker |
 | B-SOAK-GO | USER_ACTION_REQUIRED | soak50 | Cannot start 50-day colony | Explicit soak GO after review | On GO: fingerprint + ModsConfig revalidate → immutable `soak50_lock` → dashboard → ONE run | None — wait | `artifacts/soak50/READY_FOR_SOAK50.md`; PRE50_READY=true |
 | B-PHASE5-LIVE | USER_ACTION_REQUIRED | RIMAPI live re-verify | Optional Phase 5 live short still blocked | Start RIMAPI + isolated save; re-run diagnose / intelligence-runtime | None until reachable | Rely on prior P50-01 LIVE_PASS | `artifacts/diagnostic/20260924T055715Z/`; ACTIVE_CORE_01_REPORT |
@@ -574,6 +593,7 @@ Compact deduped rows (food/temp/power collapsed once). Historical narrative: `ar
 | Series 1/2 | Gate 9B | Archived aborted | `artifacts/runs/series1_aborted`, `series2_aborted` |
 | B-HIERARCHY-STAMP | Grand `same_material` / install | Was UNPROVEN Day-0 map_id stamp mismatch → applied dossier.map_id + same_stamp uses dossier map; GRAND-INSTALL-CONFIRM-01 PASS (moved from §5 blocker table 2026-09-27; outcome unchanged) | `artifacts/grand_stamp_repair_01/20260924T162342Z`; `artifacts/grand_install_confirm_01/20260924T163058Z` |
 | T0-NESTED-TIMEOUT | lifecycle | Recovery stages bound to one shared global T0 deadline; terminal `GLOBAL_RECOVERY_DEADLINE_EXCEEDED` (code at `52177ce`). Residual recovery-budget starvation stays open as B-STALL-180-OVERRUN / RP2-003 | `src/rimplayer/lifecycle.py`; live terminal `artifacts/overnight_50d_debug_campaign_01/20260927_155205/CAMPAIGN_CLOSEOUT.json` |
+| REG-SIM-STALLED | regressions / classify | `ENGINEERING_SIMULATION_STALLED` gained `simulation_stalled` regression scenario + classify signal (Phase 1B `bb3e8f5`); 3 of 4 pre-existing pytest failures pass with tests unmodified | `tests/unit/test_regressions.py`; `tests/unit/test_engineering_terminal.py` |
 
 ## 8. STRUCTURED FAILURE STATUS
 
@@ -591,9 +611,19 @@ Fingerprint/category summary belongs in diagnostic artifacts; PROJECT_STATE only
 
 ## 9. ACTIVE TEST / QUALIFICATION STATUS
 
-Current baseline on `main` (source: `docs/refactor/REFACTOR_CLOSEOUT.json`, identical before/after efficiency prune; 0 new failures):
+Current baseline after V2.1 Phase 1B (source: `artifacts/v2_control_plane_close/20260927_220123/CLOSEOUT.json`):
 
-| Check | Current (`main` @ 3898402) |
+| Check | Current (`main` @ 5eb1ed3) |
+| --- | --- |
+| ruff | FAIL — 30 pre-existing (unchanged; touched files clean) |
+| mypy `src/rimplayer` | FAIL — 11 pre-existing (unchanged; touched modules clean) |
+| pytest | 1 failed / 1354 passed / 2 skipped — only pre-existing `test_qualification_harness::test_faults_offline_suite_passes` (`commander_timeout` fault; hierarchy `LOCKED`, out of Phase 1B scope) |
+| New Phase 1B test files | `test_isolated_prefs_policy`, `test_pause_coordinator`, `test_blocking_dialog_stall`, `test_engineering_terminal`, `test_paused_action_gating`, `test_mutation_outcome`, `test_window_focus_policy`, `test_detector_candidate_timing`, `test_recovery_reserve` |
+| Live evidence for Phase 1B | none (Gate B) |
+
+Pre-Phase-1B baseline on `main` (source: `docs/refactor/REFACTOR_CLOSEOUT.json`, identical before/after efficiency prune; 0 new failures):
+
+| Check | Pre-Phase-1B (`main` @ 3898402) |
 | --- | --- |
 | ruff | FAIL — 30 pre-existing, all in `scripts/hierarchy_sim` (EXPERIMENTAL) |
 | mypy `src/rimplayer` | FAIL — 11 pre-existing (`dashboard/projection.py` 9, `benchmark_runner.py` 1, `cli.py` 1) |
@@ -706,7 +736,9 @@ Full table: `archive/pre_pod/2026-09-24/MANIFEST.md`.
 - Root cause of Series-4 / diag `paused_unknown` (speed=0, `pause_owner=None`) — map vs dialog still unresolved; early diag screenshot minimized. Latest incident `stall_243471_97b75a2736` hypothesis (not decisive): RimWorld native auto-pause (`automaticPauseMode=MajorThreat`) on a new threat; to be tested in Phase 1A.
 - Whether original stall `runInBackground` was true — minimize probe left RiB `UNKNOWN`.
 - Cause of the unattributed window minimize in `20260927_155205` (no agent window calls).
-- Whether strong recovery can complete inside T0+180 after soft cycles (deadline now fires in code; recovery-budget starvation RP2-003 `INFERENCE_TO_TEST`).
+- Whether strong recovery can complete inside T0+180 after soft cycles (deadline now fires in code; recovery-budget starvation RP2-003 `INFERENCE_TO_TEST`; Phase 1B reserve deployed offline, Gate B must measure).
+- Whether pinned isolated Prefs (`automaticPauseMode=Never`) survive RimWorld runtime and remove natural `paused_unknown`; whether the RIMAPI queue drains with RimWorld unfocused across relaunch (Phase 1B stopped foregrounding under RiB=True).
+- RIMAPI 1.10.0 interface gaps: no game speed field (speed>0 verified only via `is_paused`), no letters GET, no per-mutation effect echo.
 - True multi-day hierarchy soak (PRE50 reused frozen smoke + tip hooks).
 - IDE browser MCP dashboard verification.
 - `NEXT_FULL_PRODUCT_RUN_TYPE` — UNDECIDED (soak GO ≠ Gate 9B GO).
@@ -761,6 +793,8 @@ Accepted limitations for proposal: OpenRouter Tier-2 NOT_RUN; no browser MCP; co
 | T0+180 restart path | `lifecycle.py` code audit (`main`) | Stages bound to shared global deadline | CODE + one LIVE terminal | `_await_deadline_stage` bounds stop / cold_start / load / map-wait; `GLOBAL_RECOVERY_DEADLINE_EXCEEDED` fired live | Full-path ceiling PROVEN; successful strong recovery within budget |
 | Detector unit tests | `test_progress_detector.py` | tautology at exclusion post-grace | OFFLINE | Tick reset / candidate@60 / deadline constant | Instant `should_diagnose` after grace (`False or True`) |
 | Stall closeout lint | `OFFLINE_PROOF.json` | touched-module ruff/mypy/pytest | OFFLINE | Focused suites for stall modules | Full-repo ruff/mypy/pytest clean |
+| V2.1 Phase 1B control-plane close | `artifacts/v2_control_plane_close/20260927_220123/CLOSEOUT.json` | 7/7 IMPLEMENTED; pytest 1F/1354P/2S; ruff 30 / mypy 11 unchanged | OFFLINE | Pause policy pin + lease, BLOCKING_DIALOG hold, structured terminal, paused gating, outcome labels, no-focus under RiB, due-time detector candidate, strong-recovery reserve — all by unit test with fake clocks/transports | Any live behavior; candidate ≤63s live; in-budget strong recovery; prefs honored by RimWorld |
+| Detector test tautology | `test_progress_detector.py` @ `5eb1ed3` | no `or True` / `or False` expression found | OFFLINE | Post-grace candidate timing pinned by exact due-time assertions in `test_detector_candidate_timing.py` | Live detector timing |
 | OpenRouter transcript | `…/openrouter_transcript_live_close_01/20260926_192932/` | `FULL_PRODUCT_TRANSCRIPT=PASS` | LIVE | 1 real call: request at provider boundary + raw response pre-parse + parsed product result; secret scan clean | Transcript on minimize/detector stamps (`NOT_YET`); strategic quality |
 | Council runtime | Series-4 + `loop.py` | ENABLED under Council | LIVE+CODE | Grand/Commander managers absent when `council_enabled` | Grand/Commander effective on Council runs |
 
@@ -775,7 +809,7 @@ Accepted limitations for proposal: OpenRouter Tier-2 NOT_RUN; no browser MCP; co
 
 | id | problem | evidence | exact close | code required | live evidence required |
 | --- | --- | --- | --- | --- | --- |
-| H-180-OVERRUN | Stage clipping repaired (global deadline fires); residual: soft cycles starve strong restart/load inside 180s (RP2-003) | `lifecycle.py` @ `main`; `20260927_155205` terminal at `START_WAIT_PLAYABLE`; historical class A ~458s | Phase 1A first; then, only if still needed, strong-recovery reserve / state-aware escalation without extending 180s | maybe (after Phase 1A) | **yes** — in-budget recovery or clean terminal |
+| H-180-OVERRUN | Stage clipping repaired (global deadline fires); soft-cycle starvation (RP2-003) addressed offline by the Phase 1B strong-recovery reserve (`5eb1ed3`) | `lifecycle.py` @ `main`; `20260927_155205` terminal at `START_WAIT_PLAYABLE` (pre-fix); historical class A ~458s | Gate B live: strong restart/load inside T0+180 or clean terminal; retune reserve from Gate B stage distributions if needed | done offline; retune only if Gate B shows >70s strong path | **yes** — in-budget recovery or clean terminal |
 | H-GATE9B-ENG | Series-4 verdict engineering-blocked; 7/12 stalled | overnight + stall stamps | Operator names run type + authorizes engineering track; stalls addressed | yes (after GO) | yes for Gate 9B-class run |
 | H-RUN-TYPE | Next full product run type unset | this file | Operator sets soak vs Gate9B vs other | no | no |
 
@@ -783,9 +817,9 @@ Accepted limitations for proposal: OpenRouter Tier-2 NOT_RUN; no browser MCP; co
 
 | id | problem | evidence | exact close | code required | live evidence required |
 | --- | --- | --- | --- | --- | --- |
-| P-LIVE-STALL | Controlled real-stall proof `NOT_YET`; natural live stall 2026-09-27 triggered detector but candidate 66.1s > 63s (`DETECTOR_CONTRACT=FAIL`) | detector closeout `LIVE_STALL_TRIGGERED=false`; `20260927_155205/ANALYSIS/STALL_SCORES.json` | Controlled no-progress micro-qualification with candidate ≤63s | maybe (RP2-002 after Phase 1A) | **yes** |
+| P-LIVE-STALL | Controlled real-stall proof `NOT_YET`; natural live stall 2026-09-27 triggered detector but candidate 66.1s > 63s (`DETECTOR_CONTRACT=FAIL`) | detector closeout `LIVE_STALL_TRIGGERED=false`; `20260927_155205/ANALYSIS/STALL_SCORES.json` | Controlled no-progress micro-qualification with candidate ≤63s (Gate B) | done offline (RP2-002, `d8c7bd4`) | **yes** |
 | P-ATT0 | Att0 not autonomous recovery control | `HUMAN_INTERVENTION_OBSERVED` | Clean recovery control without popup ack | maybe | **yes** |
-| P-ROOT-CAUSE | `pause_owner=None` / speed0 root unresolved (latest: native auto-pause **hypothesis**) | stall_216000; Series-4 cluster; `stall_243471_97b75a2736` | Phase 1A E1/E2/E3 prefs experiments → identified cause + fix or accepted mitigation | likely | **yes** |
+| P-ROOT-CAUSE | `pause_owner=None` / speed0 root unresolved; Phase 1A: `pauseOnLoad` pause reproduced, MajorThreat autopause INCONCLUSIVE, force-pause naming dialog observed | stall_216000; Series-4 cluster; `stall_243471_97b75a2736`; `v2_pause_prefs_qual/20260927_210137` | Phase 1B mitigation deployed (Prefs pin + `BLOCKING_DIALOG` hold + pause owner); Gate B measures residual `paused_unknown` | done offline (mitigation) | **yes** |
 | P-OR-TRANSCRIPT | Closed for transcript capture: `FULL_PRODUCT_TRANSCRIPT=PASS` (minimize/detector stamps remain `NOT_YET`, historical) | `openrouter_transcript_live_close_01/20260926_192932` | — | no | done |
 
 ### Non-blocking known gaps
@@ -823,9 +857,16 @@ Dialog live microcheck; combat positioning; browser MCP; meal bills; research De
 
 ## 18. EXACT NEXT STEPS
 
-1. **STOP for operator.** `PROJECT_POSTURE=PAUSED_BY_OPERATOR`; V2.1 Phase 0 (docs truth) complete. No implementation, Cycle 3, Gate 9B, or soak auto-start.
-2. Next engineering phase only on explicit **`GO Phase 0.5`**: read-only Series-4 metrics under `artifacts/v2_measure_first/<stamp>/`; no production code; no RimWorld. Then Phase 1A → 1B → Gate B per the V2.1 resumption order (each its own GO).
-3. `B-STALL-180-OVERRUN` (RP2-003) and `B-DETECTOR-CANDIDATE` (RP2-002) are **not** authorized before Phase 1A closeout. `PROPOSED_FIX_0x` files under `20260927_155205/ANALYSIS/` are proposals, not authorized fixes.
+1. **STOP for operator.** `PROJECT_POSTURE=PAUSED_BY_OPERATOR`; V2.1 Phases 0, 0.5, 1A, 1B complete. No implementation, Cycle 3, Gate 9B, or soak auto-start.
+2. Next engineering phase only on explicit **`GO Gate B`** (`B-GATE-B-GO`): frozen reliability micro-campaign on isolated `BOT_DISPOSABLE_TEST`; no mid-batch patches. Gate B must prove, live:
+   - isolated Prefs `automaticPauseMode=Never` / `pauseOnLoad=False` / `runInBackground=True` survive launch and play; no native letter pause on a natural threat;
+   - a force-pause dialog is held as `BLOCKING_DIALOG` with no restart and ends in one structured closeout (`UNHANDLED_DIALOG`);
+   - controlled no-progress: candidate ≤ T0+63s (`CANDIDATE_BOUND_VIOLATED=false`);
+   - controlled no-progress: strong restart/load starts with ≥72s left and verifies tick advance inside T0+180;
+   - zero DESIGNATION/JOB/LONG_RUNNING POSTs while `paused_unknown`;
+   - unfocused/minimized RimWorld keeps the RIMAPI queue draining across a relaunch without foregrounding;
+   - every action row carries `outcome_class`; record the `SUBMITTED_UNVERIFIED` vs `VERIFIED_EFFECT` distribution.
+3. Deferred from Phase 1B (not authorized without GO): NO_EFFECT relabel on overdue pending reconcile; state-aware early escalation for stable `paused_unknown`; `commander_timeout` offline fault (hierarchy LOCKED); OPERATOR pause lease producer. `PROPOSED_FIX_0x` files under `20260927_155205/ANALYSIS/` remain proposals.
 4. Soak remains independent: explicit soak **GO** only → fingerprint + ModsConfig → `soak50_lock` → ONE 50-day colony. Soak GO ≠ Gate 9B GO. V2.1 places 50-day runs last (Gate F).
 5. Combat remains `CHANGE_POLICY=LOCKED`.
 
@@ -848,13 +889,25 @@ Dialog live microcheck; combat positioning; browser MCP; meal bills; research De
 ```text
 POSTURE:
   PROJECT_POSTURE=PAUSED_BY_OPERATOR
-  NEXT_ENGINEERING_PHASE=PHASE_0_5_MEASURE_FIRST
+  LAST_COMPLETED_PHASE=PHASE_1B_CONTROL_PLANE_CLOSE (offline; artifacts/v2_control_plane_close/20260927_220123/CLOSEOUT.json)
+  NEXT_ENGINEERING_PHASE=GATE_B_RELIABILITY (pending explicit "GO Gate B")
   NO_AUTORUN=true
-  IMPLEMENTATION_AUTHORIZED=false (Phase 0.5+ each need explicit "GO Phase <n>"; do not chain phases)
+  IMPLEMENTATION_AUTHORIZED=false (Gate B+ each need explicit GO; do not chain phases)
   Plan: RIMPLAYER-V2_1-MEASURE-FIRST-RELIABILITY-01; order in "V2.1 POSTURE (PARKED) AND RESUMPTION ORDER".
 
+PHASE 1B (V2_1-CONTROL-PLANE-CLOSE-01, offline only, no RimWorld launch):
+  0506cb3 RP2-019 pause policy prefs pin + PauseCoordinator + BLOCKING_DIALOG classification
+  bb3e8f5 RP2-005 structured engineering terminal + simulation_stalled regression scenario
+  34e5233 RP2-006 paused action gating (DEFERRED_PAUSED_UNKNOWN)
+  7e5dfec RP2-020 mutation outcome truth labels (actions.outcome_class)
+  ce228f9 RP2-004 no window foregrounding under pinned RiB
+  d8c7bd4 RP2-002 detector candidate when due (1s memory-only timer)
+  5eb1ed3 RP2-003 70s strong-recovery reserve inside T0+180
+  pytest 4F/1254P/2S -> 1F/1354P/2S (remaining: commander_timeout, hierarchy LOCKED); ruff 30 / mypy 11 unchanged.
+  All Phase 1B behavior DEPLOYED_UNPROVEN until Gate B live evidence.
+
 CURRENT STATUS:
-  Canonical branch main @ 3898402 (= origin/main before this docs commit); rollback tag pre-refactor-20260927 -> 52177cee9d4ae999a90c3412b5a94a73c6e9b228.
+  Canonical branch main @ 5eb1ed3 (Phase 1B code tip; local, not pushed); rollback tag pre-refactor-20260927 -> 52177cee9d4ae999a90c3412b5a94a73c6e9b228.
   refactor/active-core-01 @ 83053d1 is historical (ancestor of main).
   Runtime architecture: Observer→GameLoop; P0/P1 Reflex∥Council→Directive→Needle→ActionIntent→ActionExecutor.
   Grand/Commander RUNTIME=DISABLED when council_enabled; legacy only if council_enabled=false.
@@ -865,25 +918,26 @@ CURRENT STATUS:
   Latest natural stall 20260927_155205 / stall_243471_97b75a2736: GLOBAL_RECOVERY_DEADLINE_EXCEEDED at START_WAIT_PLAYABLE;
     DETECTOR_CONTRACT=FAIL (candidate 66.1s > 63s; PROPOSED_FIX_03 PROPOSED_ONLY); AUTONOMOUS_RECOVERY=NOT_PROVEN;
     VISUAL_EVIDENCE=FAILED (window iconic, unattributed); ROOT_CAUSE_EVIDENCE=hypothesis (native auto-pause, not observed).
-  T0 nested-timeout defect REPAIRED in code (52177ce): global deadline fires. Residual recovery-budget starvation = RP2-003
-    (INFERENCE_TO_TEST until Phase 1A). 180s ceiling NOT PROVEN.
+  T0 nested-timeout defect REPAIRED in code (52177ce): global deadline fires. Recovery-budget starvation RP2-003
+    addressed offline by Phase 1B reserve (5eb1ed3). 180s ceiling NOT PROVEN.
   OpenRouter transcript: FULL_PRODUCT_TRANSCRIPT=PASS on 20260926_192932.
-  Offline baseline: extras openai|needle|rag|dev; CLI 11; pytest collect 1260; 4 pre-existing failures
-    (ENGINEERING_SIMULATION_STALLED lacks regression scenario); ruff 30 / mypy 11 pre-existing; check_project_state PASS.
+  Offline baseline (after Phase 1B): extras openai|needle|rag|dev; CLI 11; pytest 1 failed / 1354 passed / 2 skipped
+    (pre-existing commander_timeout fault); ruff 30 / mypy 11 pre-existing; check_project_state PASS.
   NEXT_FULL_PRODUCT_RUN_TYPE=UNDECIDED; READY_TO_START_NEXT_FULL_PRODUCT_RUN=NO.
   PRE50_READY=true ≠ Gate9B GO; B-SOAK-GO USER_ACTION_REQUIRED.
   CHANGE_POLICY=LOCKED: combat, food, temp, power, equip, dialogs, hierarchy, vector RAG off.
 
 ACTIVE BLOCKERS:
-  B-STALL-180-OVERRUN BLOCKED_ENGINEERING — recovery-budget starvation (RP2-003); not before Phase 1A.
-  B-DETECTOR-CANDIDATE BLOCKED_ENGINEERING — candidate latency 66.1s (RP2-002); not before Phase 1A.
-  B-GATE9B-STALL BLOCKED_ENGINEERING — pause root cause hypothesis; needs Phase 0.5 → 1A.
+  B-GATE-B-GO USER_ACTION_REQUIRED — operator "GO Gate B" needed for live proof of Phase 1B.
+  B-STALL-180-OVERRUN DEPLOYED_UNPROVEN — strong-recovery reserve deployed offline (RP2-003); Gate B proves.
+  B-DETECTOR-CANDIDATE DEPLOYED_UNPROVEN — due-time candidate deployed offline (RP2-002); Gate B proves ≤63s.
+  B-GATE9B-STALL DEPLOYED_UNPROVEN — prefs pin / pause owner / BLOCKING_DIALOG hold deployed offline; Gate B measures.
   B-SOAK-GO USER_ACTION_REQUIRED — independent soak track.
   (B-HIERARCHY-STAMP closed; see §7 resolved register.)
 
 NEXT COMMAND/TASK:
-  Wait for operator "GO Phase 0.5". Do not implement. Do not launch RimWorld. Do not start soak / Gate 9B / Cycle 3.
-  Read PROJECT_STATE.md V2.1 POSTURE, §§1, 3, 5, 17–17D, 20.
+  Wait for operator "GO Gate B". Do not implement. Do not launch RimWorld. Do not start soak / Gate 9B / Cycle 3.
+  Read PROJECT_STATE.md V2.1 POSTURE, §§1, 3, 5, 17–17D, 18 (Gate B proof list), 20.
 
 DO NOT:
   Write soak50_lock / start 50-day / start Gate 9B without explicit GO.
