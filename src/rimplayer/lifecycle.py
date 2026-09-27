@@ -23,6 +23,8 @@ from rimplayer.launcher import (
     IsolatedSession,
     Launcher,
     focus_rimworld_window,
+    isolated_prefs_path,
+    read_prefs_values,
     rimworld_pid,
     rimworld_pids,
 )
@@ -174,6 +176,7 @@ class Lifecycle:
         self._monotonic_clock: Callable[[], float] = monotonic_clock or time.monotonic
         self.session: IsolatedSession | None = None
         self.relaunch_attempts = 0
+        self.last_window_policy: dict[str, Any] | None = None
         self._stall_tick: int | None = None
         self._stall_since: float | None = None
         self._soft_no_progress: int = 0
@@ -833,6 +836,39 @@ class Lifecycle:
             return LifecyclePhase.MAIN_MENU
         return LifecyclePhase.PROCESS_PRESENT_API_ABSENT
 
+    def _window_policy(self, session: IsolatedSession | None) -> dict[str, Any]:
+        """Record RimWorld window state passively; foreground it only without runInBackground=True.
+
+        RIMAPI drains on the Unity main thread, which only keeps updating unfocused when the
+        isolated Prefs pin runInBackground=True (enforced at launch for disposable sessions).
+        """
+        rib: str | None = None
+        if session is not None:
+            rib = read_prefs_values(isolated_prefs_path(session.savedata), ("runInBackground",)).get(
+                "runInBackground"
+            )
+        enforced = rib == "True"
+        try:
+            window_state: dict[str, Any] | None = inspect_rimworld_window_state()
+        except Exception as exc:
+            window_state = {"error": f"{type(exc).__name__}: {exc}"}
+        focused = False if enforced else focus_rimworld_window()
+        record: dict[str, Any] = {
+            "run_in_background": rib,
+            "run_in_background_enforced": enforced,
+            "focus_called": not enforced,
+            "focused": focused,
+            "window_state": window_state,
+        }
+        self.last_window_policy = record
+        log.info(
+            "window policy run_in_background=%s focus_called=%s foreground=%s",
+            rib,
+            not enforced,
+            (window_state or {}).get("window_foreground"),
+        )
+        return record
+
     async def attach_or_cold_start(
         self,
         provenance: SessionProvenance = SessionProvenance.BOT_DISPOSABLE_TEST,
@@ -843,7 +879,7 @@ class Lifecycle:
             if self.launcher.process_running(session):
                 log.info("attaching to running RimWorld process")
                 session.pid = rimworld_pid()
-                focus_rimworld_window()
+                self._window_policy(session)
                 await self.wait_for_api()
                 playable = await self.observer.wait_until_playable(
                     timeout=8.0,
@@ -884,7 +920,7 @@ class Lifecycle:
             await self._await_deadline_stage(START_WAIT_PID, 30.0, _pid)
         else:
             await self._wait_new_pid(session)
-        focus_rimworld_window()
+        self._window_policy(session)
 
         async def _api(timeout: float) -> None:
             await self.wait_for_api(timeout=timeout)
@@ -2219,8 +2255,9 @@ class Lifecycle:
             if new_pid is None or new_pid == old_pid:
                 raise LifecycleError(f"new PID {new_pid} is not distinct from old PID {old_pid}")
             self._phase(cycle, "WAITING_FOR_WINDOW")
-            focused = focus_rimworld_window()
-            report["window_focused"] = focused
+            window = self._window_policy(session)
+            report["window_focused"] = window["focused"]
+            report["window_policy"] = window
             self._phase(cycle, "WAITING_FOR_API")
             await self.wait_for_api()
             version = await self.transport.request(
