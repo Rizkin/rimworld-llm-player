@@ -3,6 +3,7 @@ from __future__ import annotations
 from enum import StrEnum
 from pathlib import Path
 from typing import Literal
+from urllib.parse import urlparse
 
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -255,3 +256,31 @@ def difficulty_def_name_for_start(settings: Settings | None = None) -> str:
     if raw and " " not in raw:
         return raw
     return "Medium"
+
+
+def rimapi_candidate_urls(configured_url: str) -> list[str]:
+    """Probe order: configured RIMAPI_URL, then 127.0.0.1, [::1], localhost.
+
+    Duplicates are skipped. The configured URL is never rewritten.
+    """
+    configured = configured_url.strip().rstrip("/")
+    parsed = urlparse(configured)
+    scheme = parsed.scheme or "http"
+    port = parsed.port
+    if port is None:
+        port = 443 if scheme == "https" else 80
+    ordered = [
+        configured,
+        f"{scheme}://127.0.0.1:{port}",
+        f"{scheme}://[::1]:{port}",
+        f"{scheme}://localhost:{port}",
+    ]
+    seen: set[str] = set()
+    unique: list[str] = []
+    for url in ordered:
+        key = url.rstrip("/").lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(url.rstrip("/"))
+    return unique

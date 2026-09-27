@@ -11,6 +11,7 @@ from typing import Any
 
 from rimplayer.cloud.failures import classify_http_failure
 from rimplayer.cloud.strict_schema import dump_provider_schema_report, validate_provider_schema
+from rimplayer.diagnostic.offline import npm_command
 from rimplayer.grand_strategy.wire import grand_wire_provider_schema
 from rimplayer.qualification.levels import EvidenceLevel
 from rimplayer.qualification.run import MatrixRow, QualificationRun
@@ -133,20 +134,6 @@ def _bridge_build(run: QualificationRun, repo_root: Path) -> dict[str, Any]:
     return result
 
 
-def _npm_command(script: list[str]) -> list[str]:
-    npm = shutil.which("npm.cmd") or shutil.which("npm")
-    if npm is None:
-        return []
-    # Prefer .cmd on Windows; bare `npm` is often a shell stub CreateProcess cannot run.
-    if sys.platform.startswith("win") and not npm.lower().endswith((".cmd", ".exe", ".bat")):
-        candidate = Path(npm).with_suffix(".cmd")
-        if candidate.is_file():
-            npm = str(candidate)
-        else:
-            return []
-    return [npm, *script]
-
-
 def run_offline_suite(run: QualificationRun, *, repo_root: Path) -> dict[str, Any]:
     offline = run.phase_dir("01_offline")
     (offline / "NOT_RUN.json").unlink(missing_ok=True)
@@ -159,8 +146,8 @@ def run_offline_suite(run: QualificationRun, *, repo_root: Path) -> dict[str, An
     ]
     dashboard = repo_root / "dashboard"
     if (dashboard / "package.json").is_file():
-        test_cmd = _npm_command(["test", "--", "--run"])
-        build_cmd = _npm_command(["run", "build"])
+        test_cmd = npm_command(["test", "--", "--run"])
+        build_cmd = npm_command(["run", "build"])
         if test_cmd:
             steps.append(("npm_test", test_cmd, dashboard))
         else:

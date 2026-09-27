@@ -11,9 +11,8 @@ import asyncio
 import sqlite3
 from datetime import UTC, datetime
 from typing import Any
-from urllib.parse import urlparse
 
-from rimplayer.config import Settings
+from rimplayer.config import Settings, rimapi_candidate_urls
 from rimplayer.dashboard.repository import DashboardRepository
 from rimplayer.diagnostic.run import DiagnosticRun
 from rimplayer.logging import get_logger
@@ -79,31 +78,6 @@ def _now() -> str:
 
 def _pick(row: dict[str, Any], keys: tuple[str, ...]) -> dict[str, Any]:
     return {key: row.get(key) for key in keys if key in row}
-
-
-def rimapi_candidate_urls(configured_url: str) -> list[str]:
-    """Probe order: configured URL, then 127.0.0.1, [::1], localhost."""
-    configured = configured_url.strip().rstrip("/")
-    parsed = urlparse(configured)
-    scheme = parsed.scheme or "http"
-    port = parsed.port
-    if port is None:
-        port = 443 if scheme == "https" else 80
-    ordered = [
-        configured,
-        f"{scheme}://127.0.0.1:{port}",
-        f"{scheme}://[::1]:{port}",
-        f"{scheme}://localhost:{port}",
-    ]
-    seen: set[str] = set()
-    unique: list[str] = []
-    for url in ordered:
-        key = url.rstrip("/").lower()
-        if key in seen:
-            continue
-        seen.add(key)
-        unique.append(url.rstrip("/"))
-    return unique
 
 
 async def probe_rimapi_connectivity(

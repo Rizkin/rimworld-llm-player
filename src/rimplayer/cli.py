@@ -6,7 +6,6 @@ import json
 from collections.abc import Awaitable, Callable, Sequence
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlparse
 
 from rimplayer.arbiter import IntentArbiter
 from rimplayer.bind_facts import bind_facts_from_probes, load_bind_facts, persist_bind_facts
@@ -16,6 +15,7 @@ from rimplayer.capabilities import (
 )
 from rimplayer.capability_catalog import write_catalogue
 from rimplayer.config import AiMode, Settings, get_settings, reset_settings
+from rimplayer.config import rimapi_candidate_urls as doctor_rimapi_candidate_urls
 from rimplayer.diagnostic.stages import STAGE_NAMES as DIAGNOSE_STAGES
 from rimplayer.executor import ActionExecutor, ExecutorContext
 from rimplayer.intents import ActionIntent, intent
@@ -306,34 +306,6 @@ def _runtime(
 def _mod_active(mods: object, tokens: tuple[str, ...]) -> bool:
     blob = json.dumps(mods or {}).lower()
     return any(token in blob for token in tokens)
-
-
-def doctor_rimapi_candidate_urls(configured_url: str) -> list[str]:
-    """Probe order: configured RIMAPI_URL, then 127.0.0.1, [::1], localhost.
-
-    Duplicates are skipped. The configured URL is never rewritten.
-    """
-    configured = configured_url.strip().rstrip("/")
-    parsed = urlparse(configured)
-    scheme = parsed.scheme or "http"
-    port = parsed.port
-    if port is None:
-        port = 443 if scheme == "https" else 80
-    ordered = [
-        configured,
-        f"{scheme}://127.0.0.1:{port}",
-        f"{scheme}://[::1]:{port}",
-        f"{scheme}://localhost:{port}",
-    ]
-    seen: set[str] = set()
-    unique: list[str] = []
-    for url in ordered:
-        key = url.rstrip("/").lower()
-        if key in seen:
-            continue
-        seen.add(key)
-        unique.append(url.rstrip("/"))
-    return unique
 
 
 def format_doctor_report(payload: dict[str, Any]) -> str:

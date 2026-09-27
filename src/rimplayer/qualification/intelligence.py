@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-from rimplayer.config import Settings
+from rimplayer.config import Settings, rimapi_candidate_urls
 from rimplayer.dashboard.intelligence_panel import build_intelligence_panel
 from rimplayer.intelligence.analyzers.calendar import analyze_calendar
 from rimplayer.intelligence.analyzers.construction import analyze_construction
@@ -157,34 +157,9 @@ async def _probe_get(
     }
 
 
-def _candidate_urls(configured_url: str) -> list[str]:
-    """Same probe order as doctor: configured → 127.0.0.1 → [::1] → localhost."""
-    configured = configured_url.strip().rstrip("/")
-    parsed = urlparse(configured)
-    scheme = parsed.scheme or "http"
-    port = parsed.port
-    if port is None:
-        port = 443 if scheme == "https" else 80
-    ordered = [
-        configured,
-        f"{scheme}://127.0.0.1:{port}",
-        f"{scheme}://[::1]:{port}",
-        f"{scheme}://localhost:{port}",
-    ]
-    seen: set[str] = set()
-    unique: list[str] = []
-    for url in ordered:
-        key = url.rstrip("/").lower()
-        if key in seen:
-            continue
-        seen.add(key)
-        unique.append(url.rstrip("/"))
-    return unique
-
-
 async def resolve_reachable_base_url(settings: Settings) -> dict[str, Any]:
     """Probe configured → 127.0.0.1 → [::1] → localhost; return first that answers."""
-    candidates = _candidate_urls(settings.rimapi_url)
+    candidates = rimapi_candidate_urls(settings.rimapi_url)
     probes: list[dict[str, Any]] = []
     first: str | None = None
     for url in candidates:

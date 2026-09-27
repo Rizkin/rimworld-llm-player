@@ -37,10 +37,11 @@ def _run_logged(command: list[str], *, cwd: Path, log_path: Path, timeout: int =
     }
 
 
-def _npm_command(script: list[str]) -> list[str]:
+def npm_command(script: list[str]) -> list[str]:
     npm = shutil.which("npm.cmd") or shutil.which("npm")
     if npm is None:
         return []
+    # Prefer .cmd on Windows; bare `npm` is often a shell stub CreateProcess cannot run.
     if sys.platform.startswith("win") and not npm.lower().endswith((".cmd", ".exe", ".bat")):
         candidate = Path(npm).with_suffix(".cmd")
         if candidate.is_file():
@@ -111,8 +112,8 @@ def run_repo_offline(run: DiagnosticRun, *, repo_root: Path) -> dict[str, Any]:
 
     dashboard = repo_root / "dashboard"
     if (dashboard / "package.json").is_file():
-        test_cmd = _npm_command(["test", "--", "--run"])
-        build_cmd = _npm_command(["run", "build"])
+        test_cmd = npm_command(["test", "--", "--run"])
+        build_cmd = npm_command(["run", "build"])
         if test_cmd:
             steps.append(("npm_test", test_cmd, dashboard, repo_dir / "npm_test.log"))
         else:
