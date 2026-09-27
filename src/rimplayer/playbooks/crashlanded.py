@@ -11,20 +11,6 @@ from rimplayer.models import ActionClass, ActionResult, EnvironmentClass, Priori
 from rimplayer.state import ColonyState
 from rimplayer.work_policy import day0_work_priorities, pawn_work_rows, work_type_def_names
 
-DAY0_STEPS = (
-    "supplies_accessible",
-    "weapons_assigned",
-    "storage_exists",
-    "construction_resources",
-    "food_strategy",
-    "growing_zone",
-    "sleeping_capacity",
-    "enclosed_shelter",
-    "work_policy",
-    "meal_production",
-    "research",
-)
-
 # Live categories on a fresh start: corpses and chunks are forbidden too and must stay so.
 NEVER_UNFORBID_CATEGORY_PREFIXES = ("Corpses", "Chunks", "StoneChunks")
 UNFORBID_BATCH = 64

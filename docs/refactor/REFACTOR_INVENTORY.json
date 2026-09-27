@@ -1,0 +1,6806 @@
+{
+ "schema": "REFACTOR_INVENTORY_V1",
+ "branch": "refactor/efficiency-prune-01",
+ "base_sha": "52177cee9d4ae999a90c3412b5a94a73c6e9b228",
+ "classes": [
+  "CORE_RUNTIME",
+  "CORE_RECOVERY",
+  "CORE_OBSERVABILITY",
+  "ACTIVE_AI",
+  "ACTIVE_CLI",
+  "TEST_SUPPORT",
+  "QUALIFICATION_TOOLING",
+  "LEGACY_FALLBACK",
+  "EXPERIMENTAL",
+  "NOT_PRODUCT",
+  "DEAD_CONFIRMED",
+  "GENERATED"
+ ],
+ "evidence_method": {
+  "imports": "AST import graph over all tracked .py (src, tests, tools, scripts, research, archive, artifacts) incl. relative imports and `from pkg import submodule`",
+  "references": "whole-word identifier scan across tracked .py, tracked .ts/.tsx/.js/.md/.toml/.json/.ps1/.yml, and ALL untracked artifacts/**/*.py harnesses",
+  "cli_registration": "argparse build_parser(): 11 top-level commands, 13 incl. subcommands; none reference removed symbols",
+  "config": "Settings (91 fields) + pyproject; no removed symbol named in config",
+  "entry_points": "pyproject [project.scripts] rimplayer = rimplayer.cli:main only",
+  "dynamic_imports": "importlib.import_module targets: needle, onnxruntime, tokenizers, numpy; __import__: rimplayer.grand_strategy.models; alerts.__getattr__ lazy names -> alerts.tracker. No string-built module/attr lookups for removed symbols",
+  "sqlite_schema": "removed symbols are not ledger/store schema; ledger-row-shaped models kept as candidates",
+  "tests": "no test imports or monkeypatch strings reference removed symbols"
+ },
+ "fence": {
+  "ActionExecutor / authorization": [
+   "rimplayer.executor",
+   "rimplayer.authorization",
+   "rimplayer.verification"
+  ],
+  "launcher / isolated profile / ModsConfig order": [
+   "rimplayer.launcher"
+  ],
+  "save handling": [
+   "rimplayer.saves"
+  ],
+  "ProgressDetector + 60s/180s stall contract": [
+   "rimplayer.progress_detector",
+   "rimplayer.watchdog",
+   "rimplayer.watchdogs"
+  ],
+  "lifecycle deadline + stall visual forensics": [
+   "rimplayer.lifecycle",
+   "rimplayer.stall_incident"
+  ],
+  "Observer core": [
+   "rimplayer.observer",
+   "rimplayer.world_cache",
+   "rimplayer.transport"
+  ],
+  "Guardian Council / Needle / Reflex production paths": [
+   "rimplayer.council",
+   "rimplayer.planner.needle",
+   "rimplayer.planner.tools",
+   "rimplayer.planner.semantic_registry",
+   "rimplayer.planner.router",
+   "rimplayer.strategy.needle_context",
+   "rimplayer.strategy.needle_policy",
+   "rimplayer.strategy.needle_runtime",
+   "rimplayer.strategy.needle_schedule",
+   "rimplayer.strategy.tool_index",
+   "rimplayer.strategy.models",
+   "rimplayer.reflexes"
+  ],
+  "OpenRouter transcript capture": [
+   "rimplayer.planner.openrouter_client",
+   "rimplayer.openrouter_budget",
+   "rimplayer.cloud"
+  ],
+  "SQLite ledger/schema": [
+   "rimplayer.ledger",
+   "rimplayer.council.store",
+   "rimplayer.grand_strategy.store",
+   "rimplayer.intelligence.store",
+   "rimplayer.dashboard.repository"
+  ]
+ },
+ "src_module_counts": {
+  "ACTIVE_AI": 129,
+  "ACTIVE_CLI": 2,
+  "CORE_OBSERVABILITY": 26,
+  "CORE_RECOVERY": 15,
+  "CORE_RUNTIME": 42,
+  "EXPERIMENTAL": 6,
+  "LEGACY_FALLBACK": 22,
+  "QUALIFICATION_TOOLING": 75
+ },
+ "non_src_file_counts": {
+  "EXPERIMENTAL": 10,
+  "GENERATED": 3,
+  "NOT_PRODUCT": 22,
+  "QUALIFICATION_TOOLING": 64,
+  "TEST_SUPPORT": 168
+ },
+ "dead_confirmed_removed": [
+  {
+   "kind": "module",
+   "target": "src/rimplayer/intelligence/models/provenance.py",
+   "evidence": "compat shim re-exporting models.common; 0 importers anywhere (incl. untracked artifacts); docstring says kept only 'during WAVE 1 merge'",
+   "commit": 1
+  },
+  {
+   "kind": "script",
+   "target": "scripts/minimal_core_02_cli_surgery.py",
+   "evidence": "one-shot MINIMAL-CORE-02 migration script (stamp 20260924T103038Z) already applied; outputs frozen in artifacts/minimal_core_02/20260924T103038Z (do_not_overwrite). Not imported, not in CLI/pyproject/tests/docs; re-running would re-apply regex surgery, fail on moved files, or overwrite frozen evidence. Preserved at tag pre-refactor-20260927",
+   "commit": 1
+  },
+  {
+   "kind": "script",
+   "target": "scripts/minimal_core_02_discover.py",
+   "evidence": "one-shot MINIMAL-CORE-02 migration script (stamp 20260924T103038Z) already applied; outputs frozen in artifacts/minimal_core_02/20260924T103038Z (do_not_overwrite). Not imported, not in CLI/pyproject/tests/docs; re-running would re-apply regex surgery, fail on moved files, or overwrite frozen evidence. Preserved at tag pre-refactor-20260927",
+   "commit": 1
+  },
+  {
+   "kind": "script",
+   "target": "scripts/minimal_core_02_fix_rewrites.py",
+   "evidence": "one-shot MINIMAL-CORE-02 migration script (stamp 20260924T103038Z) already applied; outputs frozen in artifacts/minimal_core_02/20260924T103038Z (do_not_overwrite). Not imported, not in CLI/pyproject/tests/docs; re-running would re-apply regex surgery, fail on moved files, or overwrite frozen evidence. Preserved at tag pre-refactor-20260927",
+   "commit": 1
+  },
+  {
+   "kind": "script",
+   "target": "scripts/minimal_core_02_freeze.py",
+   "evidence": "one-shot MINIMAL-CORE-02 migration script (stamp 20260924T103038Z) already applied; outputs frozen in artifacts/minimal_core_02/20260924T103038Z (do_not_overwrite). Not imported, not in CLI/pyproject/tests/docs; re-running would re-apply regex surgery, fail on moved files, or overwrite frozen evidence. Preserved at tag pre-refactor-20260927",
+   "commit": 1
+  },
+  {
+   "kind": "script",
+   "target": "scripts/minimal_core_02_prune.py",
+   "evidence": "one-shot MINIMAL-CORE-02 migration script (stamp 20260924T103038Z) already applied; outputs frozen in artifacts/minimal_core_02/20260924T103038Z (do_not_overwrite). Not imported, not in CLI/pyproject/tests/docs; re-running would re-apply regex surgery, fail on moved files, or overwrite frozen evidence. Preserved at tag pre-refactor-20260927",
+   "commit": 1
+  },
+  {
+   "kind": "dependency",
+   "target": "pyproject [project.optional-dependencies].planner (langchain, langchain-core, langgraph, langchain-openai)",
+   "evidence": "0 imports of langchain*/langgraph in any tree (incl. untracked artifacts). Only consumer planner/graph.py::compile_graph was archived in ACTIVE-CORE-01 (archive MANIFEST). plan() does not use LangGraph",
+   "commit": 1
+  },
+  {
+   "kind": "symbol",
+   "target": "src/rimplayer/blocking_dialog/models.py: ROUTE_NOT_ALLOWLISTED, DIALOG_ALERTS",
+   "evidence": "0 references in src/tests/tools/scripts/research/archive, untracked artifacts/**/*.py, tracked docs/frontend",
+   "commit": 1
+  },
+  {
+   "kind": "symbol",
+   "target": "src/rimplayer/capabilities.py: fingerprint_endpoints, load_readonly_capabilities, capability_or_null",
+   "evidence": "0 references in src/tests/tools/scripts/research/archive, untracked artifacts/**/*.py, tracked docs/frontend",
+   "commit": 1
+  },
+  {
+   "kind": "symbol",
+   "target": "src/rimplayer/models.py: CapabilityRecord (cascade: only user was capability_or_null)",
+   "evidence": "0 references in src/tests/tools/scripts/research/archive, untracked artifacts/**/*.py, tracked docs/frontend",
+   "commit": 1
+  },
+  {
+   "kind": "symbol",
+   "target": "src/rimplayer/dashboard/config_schema.py: ScheduleRail, AiCallMetrics, ticks_to_hours, ticks_to_days, PersonalityConfigBodyStrict",
+   "evidence": "0 references in src/tests/tools/scripts/research/archive, untracked artifacts/**/*.py, tracked docs/frontend",
+   "commit": 1
+  },
+  {
+   "kind": "symbol",
+   "target": "src/rimplayer/diagnostic/bundle.py: dump_bundle_pretty",
+   "evidence": "0 references in src/tests/tools/scripts/research/archive, untracked artifacts/**/*.py, tracked docs/frontend",
+   "commit": 1
+  },
+  {
+   "kind": "symbol",
+   "target": "src/rimplayer/intelligence/analyzers/wildlife.py: wildlife_opportunities_by_kind",
+   "evidence": "0 references in src/tests/tools/scripts/research/archive, untracked artifacts/**/*.py, tracked docs/frontend",
+   "commit": 1
+  },
+  {
+   "kind": "symbol",
+   "target": "src/rimplayer/intelligence/refresh.py: _CLASS_FROM_BOUNDARY",
+   "evidence": "0 references in src/tests/tools/scripts/research/archive, untracked artifacts/**/*.py, tracked docs/frontend",
+   "commit": 1
+  },
+  {
+   "kind": "symbol",
+   "target": "src/rimplayer/knowledge/index.py: INDEX_FILENAMES",
+   "evidence": "0 references in src/tests/tools/scripts/research/archive, untracked artifacts/**/*.py, tracked docs/frontend",
+   "commit": 1
+  },
+  {
+   "kind": "symbol",
+   "target": "src/rimplayer/knowledge/rag/compiler.py: compile_counts_by_type",
+   "evidence": "0 references in src/tests/tools/scripts/research/archive, untracked artifacts/**/*.py, tracked docs/frontend",
+   "commit": 1
+  },
+  {
+   "kind": "symbol",
+   "target": "src/rimplayer/knowledge/rag/vector.py: default_vector_dir",
+   "evidence": "0 references in src/tests/tools/scripts/research/archive, untracked artifacts/**/*.py, tracked docs/frontend",
+   "commit": 1
+  },
+  {
+   "kind": "symbol",
+   "target": "src/rimplayer/playbooks/crashlanded.py: DAY0_STEPS",
+   "evidence": "0 references in src/tests/tools/scripts/research/archive, untracked artifacts/**/*.py, tracked docs/frontend",
+   "commit": 1
+  },
+  {
+   "kind": "symbol",
+   "target": "src/rimplayer/qualification/commands.py: assert_cloud_blocked_without_offline",
+   "evidence": "0 references in src/tests/tools/scripts/research/archive, untracked artifacts/**/*.py, tracked docs/frontend",
+   "commit": 1
+  },
+  {
+   "kind": "symbol",
+   "target": "src/rimplayer/qualification/dashboard.py: _list_memories",
+   "evidence": "0 references in src/tests/tools/scripts/research/archive, untracked artifacts/**/*.py, tracked docs/frontend",
+   "commit": 1
+  },
+  {
+   "kind": "symbol",
+   "target": "src/rimplayer/qualification/gates.py: mark_not_run_phases",
+   "evidence": "0 references in src/tests/tools/scripts/research/archive, untracked artifacts/**/*.py, tracked docs/frontend",
+   "commit": 1
+  },
+  {
+   "kind": "symbol",
+   "target": "src/rimplayer/qualification/scenarios/food_contract.py: FOOD_CTRL001_WORK",
+   "evidence": "0 references in src/tests/tools/scripts/research/archive, untracked artifacts/**/*.py, tracked docs/frontend",
+   "commit": 1
+  },
+  {
+   "kind": "symbol",
+   "target": "src/rimplayer/qualification/scenarios/guards.py: active_scenario",
+   "evidence": "0 references in src/tests/tools/scripts/research/archive, untracked artifacts/**/*.py, tracked docs/frontend",
+   "commit": 1
+  },
+  {
+   "kind": "symbol",
+   "target": "src/rimplayer/qualification/scenarios/power_contract.py: POWER_INFO_METHOD, BUILDINGS_LIST_ROUTE",
+   "evidence": "0 references in src/tests/tools/scripts/research/archive, untracked artifacts/**/*.py, tracked docs/frontend",
+   "commit": 1
+  },
+  {
+   "kind": "symbol",
+   "target": "src/rimplayer/qualification/scenarios/power_helpers.py: POWER_JOB_TOKENS",
+   "evidence": "0 references in src/tests/tools/scripts/research/archive, untracked artifacts/**/*.py, tracked docs/frontend",
+   "commit": 1
+  },
+  {
+   "kind": "symbol",
+   "target": "src/rimplayer/qualification/soak/classify.py: classify_from_summary",
+   "evidence": "0 references in src/tests/tools/scripts/research/archive, untracked artifacts/**/*.py, tracked docs/frontend",
+   "commit": 1
+  },
+  {
+   "kind": "symbol",
+   "target": "src/rimplayer/qualification/soak/elapsed.py: days_for_ticks",
+   "evidence": "0 references in src/tests/tools/scripts/research/archive, untracked artifacts/**/*.py, tracked docs/frontend",
+   "commit": 1
+  },
+  {
+   "kind": "symbol",
+   "target": "src/rimplayer/qualification/soak/runner.py: evaluate_infra_watchdogs, SOAK_CADENCE",
+   "evidence": "0 references in src/tests/tools/scripts/research/archive, untracked artifacts/**/*.py, tracked docs/frontend",
+   "commit": 1
+  },
+  {
+   "kind": "symbol",
+   "target": "src/rimplayer/regressions.py: classified_from_live",
+   "evidence": "0 references in src/tests/tools/scripts/research/archive, untracked artifacts/**/*.py, tracked docs/frontend",
+   "commit": 1
+  },
+  {
+   "kind": "symbol",
+   "target": "src/rimplayer/strategy/profiles.py: load_profiles",
+   "evidence": "0 references in src/tests/tools/scripts/research/archive, untracked artifacts/**/*.py, tracked docs/frontend",
+   "commit": 1
+  },
+  {
+   "kind": "symbol",
+   "target": "tests/unit/test_council.py: unused imports prune_candidates_for_packet, evaluate_level_c, project_council_snapshot (ruff F401)",
+   "evidence": "ruff F401 unused import",
+   "commit": 1
+  },
+  {
+   "kind": "symbol",
+   "target": "tests/unit/test_council_closeout.py: unused import pytest (ruff F401)",
+   "evidence": "ruff F401 unused import",
+   "commit": 1
+  }
+ ],
+ "dead_fenced_not_removed": [
+  {
+   "target": "src/rimplayer/launcher.py: STEAM_APP_ID",
+   "fence": "launcher / isolated profile"
+  },
+  {
+   "target": "src/rimplayer/lifecycle.py: SCHEDULER_TOLERANCE_SECONDS",
+   "fence": "lifecycle deadline"
+  },
+  {
+   "target": "src/rimplayer/council/catalog.py: severity_for_kind",
+   "fence": "Guardian Council"
+  },
+  {
+   "target": "src/rimplayer/council/emergency.py: MAX_EMERGENCY_CALLS_PER_DAY, amendment_may_drop_base_constraint",
+   "fence": "Guardian Council"
+  },
+  {
+   "target": "src/rimplayer/verification.py: prefer_realtime_route",
+   "fence": "ActionExecutor (imported by executor)"
+  },
+  {
+   "target": "src/rimplayer/world_cache.py: STATIC_ROUTES",
+   "fence": "Observer core (imported by observer)"
+  },
+  {
+   "target": "src/rimplayer/planner/tools.py: FORBIDDEN_MODEL_TOOLS, registry_tool_count, needle_catalogue_tool_count, needle_catalogue_tool_names",
+   "fence": "Needle (imported by planner.needle)"
+  },
+  {
+   "target": "src/rimplayer/planner/semantic_registry.py: specs_for_domain",
+   "fence": "Needle tool catalogue"
+  },
+  {
+   "target": "src/rimplayer/planner/router.py: needs_planning",
+   "fence": "Needle routing (1 doc text reference)"
+  },
+  {
+   "target": "src/rimplayer/strategy/models.py: OperationalObjective, StrategicReviewRequest, ReflexOverride",
+   "fence": "AI contract models imported by Needle/Council"
+  }
+ ],
+ "candidates_kept": [
+  {
+   "target": "src/rimplayer/knowledge/models.py: KnowledgeRetrievalRecord",
+   "reason": "0 refs but documents knowledge_retrievals ledger row shape (SQLite schema fence-adjacent)"
+  },
+  {
+   "target": "src/rimplayer/dashboard/config_schema.py: ControllerConfigRequest",
+   "reason": "0 refs but mirrors ledger controller_config_requests table"
+  },
+  {
+   "target": "src/rimplayer/knowledge/rag/embeddings.py: PINNED_ONNXRUNTIME_SPEC, PINNED_TOKENIZERS_SPEC, PINNED_NUMPY_SPEC",
+   "reason": "0 refs; documentation of [rag] extra pins referenced from pyproject"
+  },
+  {
+   "target": "src/rimplayer/diagnostic/stages.py: TRUTH_CLASSES",
+   "reason": "0 refs; truth-class vocabulary constant"
+  },
+  {
+   "target": "src/rimplayer/qualification/soak/constants.py: TICK_STALL_WALL_SECONDS_MIN/MAX, INTENTIONAL_PAUSE_OWNERS, WD_PENDING_HORIZON",
+   "reason": "0 refs; soak watchdog vocabulary/thresholds adjacent to the stall contract"
+  },
+  {
+   "target": "src/rimplayer/analysis_telemetry.py",
+   "reason": "0 in-repo refs, but imported by untracked overnight campaign controller on disk"
+  },
+  {
+   "target": "scripts/hierarchy_sim/*",
+   "reason": "30 pre-existing ruff errors; still used by tools via sys.path"
+  },
+  {
+   "target": "tools/* one-shot live runners (gate9b_livelock_qual, grand_stamp_repair, guardian_council_*)",
+   "reason": "qualification tooling; plan keeps old qualification unless unreachable; entry points by design"
+  }
+ ],
+ "duplicates": {
+  "method": "AST-normalized top-level function bodies (name + docstring stripped) hashed across src/rimplayer",
+  "groups_found": 43,
+  "consolidated_in_commit_2": [
+   "rimapi candidate URL order x3: cli.doctor_rimapi_candidate_urls, diagnostic.bundle.rimapi_candidate_urls, qualification.intelligence._candidate_urls -> diagnostic.bundle.rimapi_candidate_urls",
+   "npm command resolution x2: diagnostic.offline._npm_command, qualification.offline._npm_command -> diagnostic.offline.npm_command"
+  ],
+  "left_in_place": "remaining groups are 2-11 line private helpers (_as_dict, _as_int, _now, _pi, _norm, ...) or involve fence modules (launcher._active_mods_from_xml, council, ledger._now, stall_incident._now_utc, planner.needle._confidence); consolidating adds cross-package coupling for little gain"
+ },
+ "dependencies": {
+  "core": {
+   "httpx": "used",
+   "httpx-sse": "used",
+   "pydantic": "used",
+   "pydantic-settings": "used",
+   "fastapi": "used",
+   "uvicorn": "used"
+  },
+  "optional": {
+   "openai": "used (planner/cloud clients)",
+   "needle/cactus-needle": "used: importlib.import_module('needle') in planner/needle.py",
+   "planner/langchain,langchain-core,langgraph,langchain-openai": "UNUSED -> removed (DEAD_CONFIRMED)",
+   "rag/onnxruntime,tokenizers,numpy": "used lazily by knowledge/rag/embeddings.py (EXPERIMENTAL)",
+   "dev/pytest,pytest-asyncio,respx,ruff,mypy": "used (pytest-asyncio as plugin, asyncio_mode=auto)"
+  }
+ },
+ "src_modules": [
+  {
+   "module": "rimplayer",
+   "path": "src/rimplayer/__init__.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 4,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 271,
+    "tests": 148,
+    "other": 52,
+    "string_refs": 60
+   }
+  },
+  {
+   "module": "rimplayer.__main__",
+   "path": "src/rimplayer/__main__.py",
+   "class": "ACTIVE_CLI",
+   "why": "python -m rimplayer",
+   "loc": 4,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": false,
+   "importers": {
+    "src": 0,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.alert_kinds",
+   "path": "src/rimplayer/alert_kinds.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 15,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 4,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.alerts",
+   "path": "src/rimplayer/alerts/__init__.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 108,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 21,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 1
+   }
+  },
+  {
+   "module": "rimplayer.alerts.models",
+   "path": "src/rimplayer/alerts/models.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 368,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 11,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.alerts.normalizer",
+   "path": "src/rimplayer/alerts/normalizer.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 325,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 5,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.alerts.routing",
+   "path": "src/rimplayer/alerts/routing.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 118,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.alerts.severity",
+   "path": "src/rimplayer/alerts/severity.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 76,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 5,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.alerts.summaries",
+   "path": "src/rimplayer/alerts/summaries.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 304,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 6,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.alerts.tracker",
+   "path": "src/rimplayer/alerts/tracker.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 420,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.analysis_telemetry",
+   "path": "src/rimplayer/analysis_telemetry.py",
+   "class": "EXPERIMENTAL",
+   "why": "no in-repo importer; imported by untracked overnight campaign controller artifacts/rimplayer_overnight_final_closeout_01/20260925_224826/cycle2_controller.py",
+   "loc": 98,
+   "fence": null,
+   "product_reachable": false,
+   "test_reachable": false,
+   "importers": {
+    "src": 0,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.arbiter",
+   "path": "src/rimplayer/arbiter.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 179,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 8,
+    "tests": 16,
+    "other": 6,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.authorization",
+   "path": "src/rimplayer/authorization.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 503,
+   "fence": "ActionExecutor / authorization",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 10,
+    "tests": 13,
+    "other": 1,
+    "string_refs": 6
+   }
+  },
+  {
+   "module": "rimplayer.benchmark",
+   "path": "src/rimplayer/benchmark.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer benchmark (NOT_PRODUCT tooling)",
+   "loc": 248,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 1,
+    "other": 3,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.benchmark_runner",
+   "path": "src/rimplayer/benchmark_runner.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 802,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 2,
+    "other": 3,
+    "string_refs": 2
+   }
+  },
+  {
+   "module": "rimplayer.bind_facts",
+   "path": "src/rimplayer/bind_facts.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 58,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.blocking_dialog",
+   "path": "src/rimplayer/blocking_dialog/__init__.py",
+   "class": "CORE_RECOVERY",
+   "why": "blocking dialog manager",
+   "loc": 21,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 6,
+    "tests": 5,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.blocking_dialog.classify",
+   "path": "src/rimplayer/blocking_dialog/classify.py",
+   "class": "CORE_RECOVERY",
+   "why": "blocking dialog manager",
+   "loc": 338,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 4,
+    "tests": 3,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.blocking_dialog.manager",
+   "path": "src/rimplayer/blocking_dialog/manager.py",
+   "class": "CORE_RECOVERY",
+   "why": "blocking dialog manager",
+   "loc": 656,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 5,
+    "tests": 4,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.blocking_dialog.models",
+   "path": "src/rimplayer/blocking_dialog/models.py",
+   "class": "CORE_RECOVERY",
+   "why": "blocking dialog manager",
+   "loc": 52,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 4,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.blocking_dialog.naming",
+   "path": "src/rimplayer/blocking_dialog/naming.py",
+   "class": "CORE_RECOVERY",
+   "why": "blocking dialog manager",
+   "loc": 108,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.capabilities",
+   "path": "src/rimplayer/capabilities.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 206,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.capability_catalog",
+   "path": "src/rimplayer/capability_catalog.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 331,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.classify",
+   "path": "src/rimplayer/classify.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 207,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 1,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.cli",
+   "path": "src/rimplayer/cli.py",
+   "class": "ACTIVE_CLI",
+   "why": "console entry point rimplayer.cli:main (pyproject [project.scripts])",
+   "loc": 1433,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 7,
+    "other": 7,
+    "string_refs": 2
+   }
+  },
+  {
+   "module": "rimplayer.cloud",
+   "path": "src/rimplayer/cloud/__init__.py",
+   "class": "ACTIVE_AI",
+   "why": "OpenRouter provider schema + failure classes",
+   "loc": 17,
+   "fence": "OpenRouter transcript capture",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 6,
+    "tests": 2,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.cloud.failures",
+   "path": "src/rimplayer/cloud/failures.py",
+   "class": "ACTIVE_AI",
+   "why": "OpenRouter provider schema + failure classes",
+   "loc": 143,
+   "fence": "OpenRouter transcript capture",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 6,
+    "tests": 2,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.cloud.strict_schema",
+   "path": "src/rimplayer/cloud/strict_schema.py",
+   "class": "ACTIVE_AI",
+   "why": "OpenRouter provider schema + failure classes",
+   "loc": 160,
+   "fence": "OpenRouter transcript capture",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 4,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.combat",
+   "path": "src/rimplayer/combat.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 324,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 12,
+    "tests": 4,
+    "other": 5,
+    "string_refs": 1
+   }
+  },
+  {
+   "module": "rimplayer.config",
+   "path": "src/rimplayer/config.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 257,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 57,
+    "tests": 47,
+    "other": 31,
+    "string_refs": 2
+   }
+  },
+  {
+   "module": "rimplayer.council",
+   "path": "src/rimplayer/council/__init__.py",
+   "class": "ACTIVE_AI",
+   "why": "Guardian Council (PROVEN live)",
+   "loc": 18,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 20,
+    "tests": 6,
+    "other": 9,
+    "string_refs": 1
+   }
+  },
+  {
+   "module": "rimplayer.council.analysts",
+   "path": "src/rimplayer/council/analysts.py",
+   "class": "ACTIVE_AI",
+   "why": "Guardian Council (PROVEN live)",
+   "loc": 549,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 3,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.council.arbiter",
+   "path": "src/rimplayer/council/arbiter.py",
+   "class": "ACTIVE_AI",
+   "why": "Guardian Council (PROVEN live)",
+   "loc": 171,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 3,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.council.baseline",
+   "path": "src/rimplayer/council/baseline.py",
+   "class": "ACTIVE_AI",
+   "why": "Guardian Council (PROVEN live)",
+   "loc": 89,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.council.candidates",
+   "path": "src/rimplayer/council/candidates.py",
+   "class": "ACTIVE_AI",
+   "why": "Guardian Council (PROVEN live)",
+   "loc": 43,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 1,
+    "other": 3,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.council.catalog",
+   "path": "src/rimplayer/council/catalog.py",
+   "class": "ACTIVE_AI",
+   "why": "Guardian Council (PROVEN live)",
+   "loc": 240,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 3,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.council.client",
+   "path": "src/rimplayer/council/client.py",
+   "class": "ACTIVE_AI",
+   "why": "Guardian Council (PROVEN live)",
+   "loc": 845,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 4,
+    "other": 6,
+    "string_refs": 1
+   }
+  },
+  {
+   "module": "rimplayer.council.compiler",
+   "path": "src/rimplayer/council/compiler.py",
+   "class": "ACTIVE_AI",
+   "why": "Guardian Council (PROVEN live)",
+   "loc": 295,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 4,
+    "tests": 2,
+    "other": 2,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.council.dashboard_view",
+   "path": "src/rimplayer/council/dashboard_view.py",
+   "class": "ACTIVE_AI",
+   "why": "Guardian Council (PROVEN live)",
+   "loc": 497,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 2,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.council.digest",
+   "path": "src/rimplayer/council/digest.py",
+   "class": "ACTIVE_AI",
+   "why": "Guardian Council (PROVEN live)",
+   "loc": 34,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 3,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.council.emergency",
+   "path": "src/rimplayer/council/emergency.py",
+   "class": "ACTIVE_AI",
+   "why": "Guardian Council (PROVEN live)",
+   "loc": 226,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.council.manager",
+   "path": "src/rimplayer/council/manager.py",
+   "class": "ACTIVE_AI",
+   "why": "Guardian Council (PROVEN live)",
+   "loc": 584,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 1,
+    "other": 3,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.council.models",
+   "path": "src/rimplayer/council/models.py",
+   "class": "ACTIVE_AI",
+   "why": "Guardian Council (PROVEN live)",
+   "loc": 711,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 17,
+    "tests": 5,
+    "other": 5,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.council.needle",
+   "path": "src/rimplayer/council/needle.py",
+   "class": "ACTIVE_AI",
+   "why": "Guardian Council (PROVEN live)",
+   "loc": 62,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 1,
+    "other": 3,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.council.scheduler",
+   "path": "src/rimplayer/council/scheduler.py",
+   "class": "ACTIVE_AI",
+   "why": "Guardian Council (PROVEN live)",
+   "loc": 79,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.council.snapshot",
+   "path": "src/rimplayer/council/snapshot.py",
+   "class": "ACTIVE_AI",
+   "why": "Guardian Council (PROVEN live)",
+   "loc": 677,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 1,
+    "other": 3,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.council.status",
+   "path": "src/rimplayer/council/status.py",
+   "class": "ACTIVE_AI",
+   "why": "Guardian Council (PROVEN live)",
+   "loc": 54,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.council.store",
+   "path": "src/rimplayer/council/store.py",
+   "class": "ACTIVE_AI",
+   "why": "Guardian Council (PROVEN live)",
+   "loc": 743,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 4,
+    "tests": 4,
+    "other": 3,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.council.synthesis",
+   "path": "src/rimplayer/council/synthesis.py",
+   "class": "ACTIVE_AI",
+   "why": "Guardian Council (PROVEN live)",
+   "loc": 123,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 3,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.council.validate",
+   "path": "src/rimplayer/council/validate.py",
+   "class": "ACTIVE_AI",
+   "why": "Guardian Council (PROVEN live)",
+   "loc": 76,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.dashboard",
+   "path": "src/rimplayer/dashboard/__init__.py",
+   "class": "CORE_OBSERVABILITY",
+   "why": "read-only FastAPI dashboard over SQLite",
+   "loc": 5,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 18,
+    "tests": 14,
+    "other": 4,
+    "string_refs": 2
+   }
+  },
+  {
+   "module": "rimplayer.dashboard.app",
+   "path": "src/rimplayer/dashboard/app.py",
+   "class": "CORE_OBSERVABILITY",
+   "why": "read-only FastAPI dashboard over SQLite",
+   "loc": 77,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 5,
+    "tests": 7,
+    "other": 2,
+    "string_refs": 1
+   }
+  },
+  {
+   "module": "rimplayer.dashboard.broadcaster",
+   "path": "src/rimplayer/dashboard/broadcaster.py",
+   "class": "CORE_OBSERVABILITY",
+   "why": "read-only FastAPI dashboard over SQLite",
+   "loc": 70,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 0,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.dashboard.check",
+   "path": "src/rimplayer/dashboard/check.py",
+   "class": "CORE_OBSERVABILITY",
+   "why": "read-only FastAPI dashboard over SQLite",
+   "loc": 129,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.dashboard.config_schema",
+   "path": "src/rimplayer/dashboard/config_schema.py",
+   "class": "CORE_OBSERVABILITY",
+   "why": "read-only FastAPI dashboard over SQLite",
+   "loc": 122,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.dashboard.intelligence_panel",
+   "path": "src/rimplayer/dashboard/intelligence_panel.py",
+   "class": "CORE_OBSERVABILITY",
+   "why": "read-only FastAPI dashboard over SQLite",
+   "loc": 1349,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 5,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.dashboard.metric_extract",
+   "path": "src/rimplayer/dashboard/metric_extract.py",
+   "class": "CORE_OBSERVABILITY",
+   "why": "read-only FastAPI dashboard over SQLite",
+   "loc": 395,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 3,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.dashboard.models",
+   "path": "src/rimplayer/dashboard/models.py",
+   "class": "CORE_OBSERVABILITY",
+   "why": "read-only FastAPI dashboard over SQLite",
+   "loc": 834,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.dashboard.projection",
+   "path": "src/rimplayer/dashboard/projection.py",
+   "class": "CORE_OBSERVABILITY",
+   "why": "read-only FastAPI dashboard over SQLite",
+   "loc": 1902,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 4,
+    "tests": 11,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.dashboard.repository",
+   "path": "src/rimplayer/dashboard/repository.py",
+   "class": "CORE_OBSERVABILITY",
+   "why": "read-only FastAPI dashboard over SQLite",
+   "loc": 408,
+   "fence": "SQLite ledger/schema",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 6,
+    "tests": 9,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.dashboard.routes",
+   "path": "src/rimplayer/dashboard/routes.py",
+   "class": "CORE_OBSERVABILITY",
+   "why": "read-only FastAPI dashboard over SQLite",
+   "loc": 616,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 2,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.dashboard.sampler",
+   "path": "src/rimplayer/dashboard/sampler.py",
+   "class": "CORE_OBSERVABILITY",
+   "why": "read-only FastAPI dashboard over SQLite",
+   "loc": 305,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 3,
+    "other": 2,
+    "string_refs": 1
+   }
+  },
+  {
+   "module": "rimplayer.dashboard.strategy_config",
+   "path": "src/rimplayer/dashboard/strategy_config.py",
+   "class": "CORE_OBSERVABILITY",
+   "why": "read-only FastAPI dashboard over SQLite",
+   "loc": 210,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.dashboard.truth",
+   "path": "src/rimplayer/dashboard/truth.py",
+   "class": "CORE_OBSERVABILITY",
+   "why": "read-only FastAPI dashboard over SQLite",
+   "loc": 168,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.day0_start",
+   "path": "src/rimplayer/day0_start.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 560,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 2
+   }
+  },
+  {
+   "module": "rimplayer.demo_start",
+   "path": "src/rimplayer/demo_start.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 134,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 14,
+    "tests": 1,
+    "other": 6,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.diagnostic",
+   "path": "src/rimplayer/diagnostic/__init__.py",
+   "class": "CORE_OBSERVABILITY",
+   "why": "rimplayer diagnose / debug bundle",
+   "loc": 7,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 7,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.diagnostic.bundle",
+   "path": "src/rimplayer/diagnostic/bundle.py",
+   "class": "CORE_OBSERVABILITY",
+   "why": "rimplayer diagnose / debug bundle",
+   "loc": 503,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.diagnostic.commands",
+   "path": "src/rimplayer/diagnostic/commands.py",
+   "class": "CORE_OBSERVABILITY",
+   "why": "rimplayer diagnose / debug bundle",
+   "loc": 203,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.diagnostic.offline",
+   "path": "src/rimplayer/diagnostic/offline.py",
+   "class": "CORE_OBSERVABILITY",
+   "why": "rimplayer diagnose / debug bundle",
+   "loc": 256,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.diagnostic.preflight",
+   "path": "src/rimplayer/diagnostic/preflight.py",
+   "class": "CORE_OBSERVABILITY",
+   "why": "rimplayer diagnose / debug bundle",
+   "loc": 395,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.diagnostic.reconcile",
+   "path": "src/rimplayer/diagnostic/reconcile.py",
+   "class": "CORE_OBSERVABILITY",
+   "why": "rimplayer diagnose / debug bundle",
+   "loc": 227,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.diagnostic.run",
+   "path": "src/rimplayer/diagnostic/run.py",
+   "class": "CORE_OBSERVABILITY",
+   "why": "rimplayer diagnose / debug bundle",
+   "loc": 316,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 6,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.diagnostic.stages",
+   "path": "src/rimplayer/diagnostic/stages.py",
+   "class": "CORE_OBSERVABILITY",
+   "why": "rimplayer diagnose / debug bundle",
+   "loc": 116,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 4,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.dialogs",
+   "path": "src/rimplayer/dialogs.py",
+   "class": "CORE_RECOVERY",
+   "why": "window/dialog detection",
+   "loc": 110,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 5,
+    "tests": 1,
+    "other": 4,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.executor",
+   "path": "src/rimplayer/executor.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 286,
+   "fence": "ActionExecutor / authorization",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 16,
+    "tests": 4,
+    "other": 8,
+    "string_refs": 10
+   }
+  },
+  {
+   "module": "rimplayer.failures",
+   "path": "src/rimplayer/failures.py",
+   "class": "CORE_OBSERVABILITY",
+   "why": "failure recording",
+   "loc": 309,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 13,
+    "tests": 4,
+    "other": 2,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.farm",
+   "path": "src/rimplayer/farm.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 268,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 5,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.grand_strategy",
+   "path": "src/rimplayer/grand_strategy/__init__.py",
+   "class": "LEGACY_FALLBACK",
+   "why": "Grand Strategist RUNTIME=DISABLED under council_enabled; reachable iff council_enabled=false",
+   "loc": 41,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 35,
+    "tests": 14,
+    "other": 13,
+    "string_refs": 2
+   }
+  },
+  {
+   "module": "rimplayer.grand_strategy.baseline",
+   "path": "src/rimplayer/grand_strategy/baseline.py",
+   "class": "LEGACY_FALLBACK",
+   "why": "Grand Strategist RUNTIME=DISABLED under council_enabled; reachable iff council_enabled=false",
+   "loc": 248,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 3,
+    "other": 2,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.grand_strategy.cadence",
+   "path": "src/rimplayer/grand_strategy/cadence.py",
+   "class": "LEGACY_FALLBACK",
+   "why": "Grand Strategist RUNTIME=DISABLED under council_enabled; reachable iff council_enabled=false",
+   "loc": 195,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 21,
+    "tests": 9,
+    "other": 6,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.grand_strategy.cards",
+   "path": "src/rimplayer/grand_strategy/cards.py",
+   "class": "LEGACY_FALLBACK",
+   "why": "Grand Strategist RUNTIME=DISABLED under council_enabled; reachable iff council_enabled=false",
+   "loc": 45,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.grand_strategy.client",
+   "path": "src/rimplayer/grand_strategy/client.py",
+   "class": "LEGACY_FALLBACK",
+   "why": "Grand Strategist RUNTIME=DISABLED under council_enabled; reachable iff council_enabled=false",
+   "loc": 361,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 5,
+    "other": 3,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.grand_strategy.compact",
+   "path": "src/rimplayer/grand_strategy/compact.py",
+   "class": "LEGACY_FALLBACK",
+   "why": "Grand Strategist RUNTIME=DISABLED under council_enabled; reachable iff council_enabled=false",
+   "loc": 137,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 1,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.grand_strategy.doctrine_view",
+   "path": "src/rimplayer/grand_strategy/doctrine_view.py",
+   "class": "LEGACY_FALLBACK",
+   "why": "Grand Strategist RUNTIME=DISABLED under council_enabled; reachable iff council_enabled=false",
+   "loc": 139,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 5,
+    "tests": 2,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.grand_strategy.dossier",
+   "path": "src/rimplayer/grand_strategy/dossier.py",
+   "class": "LEGACY_FALLBACK",
+   "why": "Grand Strategist RUNTIME=DISABLED under council_enabled; reachable iff council_enabled=false",
+   "loc": 664,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 12,
+    "tests": 9,
+    "other": 8,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.grand_strategy.invalidation",
+   "path": "src/rimplayer/grand_strategy/invalidation.py",
+   "class": "LEGACY_FALLBACK",
+   "why": "Grand Strategist RUNTIME=DISABLED under council_enabled; reachable iff council_enabled=false",
+   "loc": 38,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.grand_strategy.manager",
+   "path": "src/rimplayer/grand_strategy/manager.py",
+   "class": "LEGACY_FALLBACK",
+   "why": "Grand Strategist RUNTIME=DISABLED under council_enabled; reachable iff council_enabled=false",
+   "loc": 545,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 5,
+    "other": 5,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.grand_strategy.map_analysis",
+   "path": "src/rimplayer/grand_strategy/map_analysis.py",
+   "class": "LEGACY_FALLBACK",
+   "why": "Grand Strategist RUNTIME=DISABLED under council_enabled; reachable iff council_enabled=false",
+   "loc": 217,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.grand_strategy.models",
+   "path": "src/rimplayer/grand_strategy/models.py",
+   "class": "LEGACY_FALLBACK",
+   "why": "Grand Strategist RUNTIME=DISABLED under council_enabled; reachable iff council_enabled=false",
+   "loc": 324,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 11,
+    "tests": 2,
+    "other": 4,
+    "string_refs": 2
+   }
+  },
+  {
+   "module": "rimplayer.grand_strategy.pause",
+   "path": "src/rimplayer/grand_strategy/pause.py",
+   "class": "LEGACY_FALLBACK",
+   "why": "Grand Strategist RUNTIME=DISABLED under council_enabled; reachable iff council_enabled=false",
+   "loc": 12,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 6,
+    "tests": 3,
+    "other": 2,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.grand_strategy.review",
+   "path": "src/rimplayer/grand_strategy/review.py",
+   "class": "LEGACY_FALLBACK",
+   "why": "Grand Strategist RUNTIME=DISABLED under council_enabled; reachable iff council_enabled=false",
+   "loc": 89,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.grand_strategy.scorecard",
+   "path": "src/rimplayer/grand_strategy/scorecard.py",
+   "class": "LEGACY_FALLBACK",
+   "why": "Grand Strategist RUNTIME=DISABLED under council_enabled; reachable iff council_enabled=false",
+   "loc": 95,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.grand_strategy.store",
+   "path": "src/rimplayer/grand_strategy/store.py",
+   "class": "LEGACY_FALLBACK",
+   "why": "Grand Strategist RUNTIME=DISABLED under council_enabled; reachable iff council_enabled=false",
+   "loc": 247,
+   "fence": "SQLite ledger/schema",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.grand_strategy.transaction",
+   "path": "src/rimplayer/grand_strategy/transaction.py",
+   "class": "LEGACY_FALLBACK",
+   "why": "Grand Strategist RUNTIME=DISABLED under council_enabled; reachable iff council_enabled=false",
+   "loc": 32,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.grand_strategy.wire",
+   "path": "src/rimplayer/grand_strategy/wire.py",
+   "class": "LEGACY_FALLBACK",
+   "why": "Grand Strategist RUNTIME=DISABLED under council_enabled; reachable iff council_enabled=false",
+   "loc": 450,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 2,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence",
+   "path": "src/rimplayer/intelligence/__init__.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 40,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 55,
+    "tests": 20,
+    "other": 1,
+    "string_refs": 1
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.adapters",
+   "path": "src/rimplayer/intelligence/adapters.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 152,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 4,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.analyzers",
+   "path": "src/rimplayer/intelligence/analyzers/__init__.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 101,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 6,
+    "tests": 10,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.analyzers.calendar",
+   "path": "src/rimplayer/intelligence/analyzers/calendar.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 463,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.analyzers.construction",
+   "path": "src/rimplayer/intelligence/analyzers/construction.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 1193,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 3,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.analyzers.defense",
+   "path": "src/rimplayer/intelligence/analyzers/defense.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 290,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.analyzers.dlc",
+   "path": "src/rimplayer/intelligence/analyzers/dlc.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 176,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.analyzers.human_capital",
+   "path": "src/rimplayer/intelligence/analyzers/human_capital.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 1143,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 4,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.analyzers.resources",
+   "path": "src/rimplayer/intelligence/analyzers/resources.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 451,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.analyzers.synthesis",
+   "path": "src/rimplayer/intelligence/analyzers/synthesis.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 988,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 3,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.analyzers.topology",
+   "path": "src/rimplayer/intelligence/analyzers/topology.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 790,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 5,
+    "tests": 5,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.analyzers.wildlife",
+   "path": "src/rimplayer/intelligence/analyzers/wildlife.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 69,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.analyzers.world",
+   "path": "src/rimplayer/intelligence/analyzers/world.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 502,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 4,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.collectors",
+   "path": "src/rimplayer/intelligence/collectors/__init__.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 74,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 9,
+    "tests": 8,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.collectors.colony_systems",
+   "path": "src/rimplayer/intelligence/collectors/colony_systems.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 336,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.collectors.dlc",
+   "path": "src/rimplayer/intelligence/collectors/dlc.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 325,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.collectors.economy",
+   "path": "src/rimplayer/intelligence/collectors/economy.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 726,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.collectors.local_map",
+   "path": "src/rimplayer/intelligence/collectors/local_map.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 105,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.collectors.pawns",
+   "path": "src/rimplayer/intelligence/collectors/pawns.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 591,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.collectors.resources",
+   "path": "src/rimplayer/intelligence/collectors/resources.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 117,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.collectors.social",
+   "path": "src/rimplayer/intelligence/collectors/social.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 180,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.collectors.wildlife",
+   "path": "src/rimplayer/intelligence/collectors/wildlife.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 638,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.collectors.world",
+   "path": "src/rimplayer/intelligence/collectors/world.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 758,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 9,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.collectors.world_observation",
+   "path": "src/rimplayer/intelligence/collectors/world_observation.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 460,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.context",
+   "path": "src/rimplayer/intelligence/context.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 708,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.deltas",
+   "path": "src/rimplayer/intelligence/deltas.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 319,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 3,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.diagnostics",
+   "path": "src/rimplayer/intelligence/diagnostics.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 41,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 3,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.fixtures_runtime",
+   "path": "src/rimplayer/intelligence/fixtures_runtime.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "offline runtime fixtures for qualify",
+   "loc": 375,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 5,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.kb",
+   "path": "src/rimplayer/intelligence/kb/__init__.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 17,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.kb.animal_entities",
+   "path": "src/rimplayer/intelligence/kb/animal_entities.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 112,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.models",
+   "path": "src/rimplayer/intelligence/models/__init__.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 237,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 49,
+    "tests": 18,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.models.briefs",
+   "path": "src/rimplayer/intelligence/models/briefs.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 141,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 2,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.models.bundle",
+   "path": "src/rimplayer/intelligence/models/bundle.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 40,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 7,
+    "tests": 2,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.models.calendar",
+   "path": "src/rimplayer/intelligence/models/calendar.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 132,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.models.colony_systems",
+   "path": "src/rimplayer/intelligence/models/colony_systems.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 149,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.models.common",
+   "path": "src/rimplayer/intelligence/models/common.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 147,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 41,
+    "tests": 12,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.models.construction",
+   "path": "src/rimplayer/intelligence/models/construction.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 161,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 4,
+    "tests": 4,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.models.defense",
+   "path": "src/rimplayer/intelligence/models/defense.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 127,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 4,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.models.dlc",
+   "path": "src/rimplayer/intelligence/models/dlc.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 178,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 5,
+    "tests": 4,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.models.economy",
+   "path": "src/rimplayer/intelligence/models/economy.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 219,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 5,
+    "tests": 3,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.models.human_capital",
+   "path": "src/rimplayer/intelligence/models/human_capital.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 185,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 5,
+    "tests": 5,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.models.local_map",
+   "path": "src/rimplayer/intelligence/models/local_map.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 104,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 8,
+    "tests": 4,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.models.pawns",
+   "path": "src/rimplayer/intelligence/models/pawns.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 182,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 4,
+    "tests": 3,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.models.persistence",
+   "path": "src/rimplayer/intelligence/models/persistence.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 159,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 8,
+    "tests": 6,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.models.resources",
+   "path": "src/rimplayer/intelligence/models/resources.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 64,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 5,
+    "tests": 4,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.models.social",
+   "path": "src/rimplayer/intelligence/models/social.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 62,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.models.synthesis",
+   "path": "src/rimplayer/intelligence/models/synthesis.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 83,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 5,
+    "tests": 1,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.models.wildlife",
+   "path": "src/rimplayer/intelligence/models/wildlife.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 167,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 5,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.models.world",
+   "path": "src/rimplayer/intelligence/models/world.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 233,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 9,
+    "tests": 6,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.models.world_observation",
+   "path": "src/rimplayer/intelligence/models/world_observation.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 105,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.perf",
+   "path": "src/rimplayer/intelligence/perf.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 90,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.qualify_runtime",
+   "path": "src/rimplayer/intelligence/qualify_runtime.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "qualify intelligence-runtime",
+   "loc": 701,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.refresh",
+   "path": "src/rimplayer/intelligence/refresh.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 478,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 3,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.runtime",
+   "path": "src/rimplayer/intelligence/runtime.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 503,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intelligence.store",
+   "path": "src/rimplayer/intelligence/store.py",
+   "class": "ACTIVE_AI",
+   "why": "intelligence runtime (PROVEN) feeding strategy layers",
+   "loc": 844,
+   "fence": "SQLite ledger/schema",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 5,
+    "tests": 6,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.intents",
+   "path": "src/rimplayer/intents.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 71,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 32,
+    "tests": 21,
+    "other": 3,
+    "string_refs": 1
+   }
+  },
+  {
+   "module": "rimplayer.knowledge",
+   "path": "src/rimplayer/knowledge/__init__.py",
+   "class": "ACTIVE_AI",
+   "why": "KnowledgeService lexical KB (PROVEN)",
+   "loc": 21,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 28,
+    "tests": 32,
+    "other": 5,
+    "string_refs": 2
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.adapters",
+   "path": "src/rimplayer/knowledge/adapters/__init__.py",
+   "class": "ACTIVE_AI",
+   "why": "KnowledgeService lexical KB (PROVEN)",
+   "loc": 9,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 5,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.adapters._mapping",
+   "path": "src/rimplayer/knowledge/adapters/_mapping.py",
+   "class": "ACTIVE_AI",
+   "why": "KnowledgeService lexical KB (PROVEN)",
+   "loc": 241,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 4,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.adapters.commander",
+   "path": "src/rimplayer/knowledge/adapters/commander.py",
+   "class": "ACTIVE_AI",
+   "why": "KnowledgeService lexical KB (PROVEN)",
+   "loc": 79,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.adapters.grand",
+   "path": "src/rimplayer/knowledge/adapters/grand.py",
+   "class": "ACTIVE_AI",
+   "why": "KnowledgeService lexical KB (PROVEN)",
+   "loc": 109,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.adapters.needle",
+   "path": "src/rimplayer/knowledge/adapters/needle.py",
+   "class": "ACTIVE_AI",
+   "why": "KnowledgeService lexical KB (PROVEN)",
+   "loc": 156,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.compiler",
+   "path": "src/rimplayer/knowledge/compiler.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "KB compile; research/kb_cli + tests",
+   "loc": 155,
+   "fence": null,
+   "product_reachable": false,
+   "test_reachable": true,
+   "importers": {
+    "src": 0,
+    "tests": 1,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.context",
+   "path": "src/rimplayer/knowledge/context.py",
+   "class": "ACTIVE_AI",
+   "why": "KnowledgeService lexical KB (PROVEN)",
+   "loc": 200,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 4,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.diagnostics",
+   "path": "src/rimplayer/knowledge/diagnostics.py",
+   "class": "ACTIVE_AI",
+   "why": "KnowledgeService lexical KB (PROVEN)",
+   "loc": 128,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 2,
+    "other": 3,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.index",
+   "path": "src/rimplayer/knowledge/index.py",
+   "class": "ACTIVE_AI",
+   "why": "KnowledgeService lexical KB (PROVEN)",
+   "loc": 196,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 5,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.library",
+   "path": "src/rimplayer/knowledge/library.py",
+   "class": "ACTIVE_AI",
+   "why": "KnowledgeService lexical KB (PROVEN)",
+   "loc": 201,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.loader",
+   "path": "src/rimplayer/knowledge/loader.py",
+   "class": "ACTIVE_AI",
+   "why": "KnowledgeService lexical KB (PROVEN)",
+   "loc": 580,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 5,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.models",
+   "path": "src/rimplayer/knowledge/models.py",
+   "class": "ACTIVE_AI",
+   "why": "KnowledgeService lexical KB (PROVEN)",
+   "loc": 186,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 22,
+    "tests": 28,
+    "other": 5,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.query",
+   "path": "src/rimplayer/knowledge/query.py",
+   "class": "ACTIVE_AI",
+   "why": "KnowledgeService lexical KB (PROVEN)",
+   "loc": 87,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.rag",
+   "path": "src/rimplayer/knowledge/rag/__init__.py",
+   "class": "ACTIVE_AI",
+   "why": "lexical RAG SHADOW (RUNTIME=ENABLED, no prompt injection)",
+   "loc": 125,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 12,
+    "tests": 18,
+    "other": 4,
+    "string_refs": 2
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.rag.bm25",
+   "path": "src/rimplayer/knowledge/rag/bm25.py",
+   "class": "ACTIVE_AI",
+   "why": "lexical RAG SHADOW (RUNTIME=ENABLED, no prompt injection)",
+   "loc": 105,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.rag.compiler",
+   "path": "src/rimplayer/knowledge/rag/compiler.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "RAG compile; research/kb_cli + tests",
+   "loc": 448,
+   "fence": null,
+   "product_reachable": false,
+   "test_reachable": true,
+   "importers": {
+    "src": 0,
+    "tests": 1,
+    "other": 2,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.rag.context",
+   "path": "src/rimplayer/knowledge/rag/context.py",
+   "class": "ACTIVE_AI",
+   "why": "lexical RAG SHADOW (RUNTIME=ENABLED, no prompt injection)",
+   "loc": 207,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 3,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.rag.documents",
+   "path": "src/rimplayer/knowledge/rag/documents.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "RAG document build for compiler",
+   "loc": 413,
+   "fence": null,
+   "product_reachable": false,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.rag.eligibility",
+   "path": "src/rimplayer/knowledge/rag/eligibility.py",
+   "class": "ACTIVE_AI",
+   "why": "lexical RAG SHADOW (RUNTIME=ENABLED, no prompt injection)",
+   "loc": 60,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 3,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.rag.embeddings",
+   "path": "src/rimplayer/knowledge/rag/embeddings.py",
+   "class": "EXPERIMENTAL",
+   "why": "ONNX embeddings for vector RAG; lazy import",
+   "loc": 354,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 4,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.rag.fallback",
+   "path": "src/rimplayer/knowledge/rag/fallback.py",
+   "class": "ACTIVE_AI",
+   "why": "lexical RAG SHADOW (RUNTIME=ENABLED, no prompt injection)",
+   "loc": 98,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.rag.hybrid",
+   "path": "src/rimplayer/knowledge/rag/hybrid.py",
+   "class": "EXPERIMENTAL",
+   "why": "hybrid lexical+vector fusion; vector OFF by default",
+   "loc": 750,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 3,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.rag.lexical",
+   "path": "src/rimplayer/knowledge/rag/lexical.py",
+   "class": "ACTIVE_AI",
+   "why": "lexical RAG SHADOW (RUNTIME=ENABLED, no prompt injection)",
+   "loc": 235,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 5,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.rag.models",
+   "path": "src/rimplayer/knowledge/rag/models.py",
+   "class": "ACTIVE_AI",
+   "why": "lexical RAG SHADOW (RUNTIME=ENABLED, no prompt injection)",
+   "loc": 171,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 12,
+    "tests": 9,
+    "other": 4,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.rag.modes",
+   "path": "src/rimplayer/knowledge/rag/modes.py",
+   "class": "ACTIVE_AI",
+   "why": "lexical RAG SHADOW (RUNTIME=ENABLED, no prompt injection)",
+   "loc": 38,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.rag.protocols",
+   "path": "src/rimplayer/knowledge/rag/protocols.py",
+   "class": "ACTIVE_AI",
+   "why": "lexical RAG SHADOW (RUNTIME=ENABLED, no prompt injection)",
+   "loc": 57,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 5,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.rag.query_builder",
+   "path": "src/rimplayer/knowledge/rag/query_builder.py",
+   "class": "ACTIVE_AI",
+   "why": "lexical RAG SHADOW (RUNTIME=ENABLED, no prompt injection)",
+   "loc": 419,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 2,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.rag.service",
+   "path": "src/rimplayer/knowledge/rag/service.py",
+   "class": "ACTIVE_AI",
+   "why": "lexical RAG SHADOW (RUNTIME=ENABLED, no prompt injection)",
+   "loc": 636,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 3,
+    "other": 2,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.rag.vector",
+   "path": "src/rimplayer/knowledge/rag/vector.py",
+   "class": "EXPERIMENTAL",
+   "why": "vector RAG; rag_vector_enabled=False (NOT_PRODUCT)",
+   "loc": 494,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 4,
+    "tests": 4,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.retriever",
+   "path": "src/rimplayer/knowledge/retriever.py",
+   "class": "ACTIVE_AI",
+   "why": "KnowledgeService lexical KB (PROVEN)",
+   "loc": 401,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.security",
+   "path": "src/rimplayer/knowledge/security.py",
+   "class": "ACTIVE_AI",
+   "why": "KnowledgeService lexical KB (PROVEN)",
+   "loc": 63,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.knowledge.service",
+   "path": "src/rimplayer/knowledge/service.py",
+   "class": "ACTIVE_AI",
+   "why": "KnowledgeService lexical KB (PROVEN)",
+   "loc": 326,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 4,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.latency",
+   "path": "src/rimplayer/latency/__init__.py",
+   "class": "EXPERIMENTAL",
+   "why": "latency package marker",
+   "loc": 1,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 0,
+    "other": 7,
+    "string_refs": 3
+   }
+  },
+  {
+   "module": "rimplayer.latency.depth_models",
+   "path": "src/rimplayer/latency/depth_models.py",
+   "class": "EXPERIMENTAL",
+   "why": "Needle depth model inspect/hash; tools/latency only",
+   "loc": 487,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 0,
+    "other": 3,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.launcher",
+   "path": "src/rimplayer/launcher.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 463,
+   "fence": "launcher / isolated profile / ModsConfig order",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 29,
+    "tests": 5,
+    "other": 12,
+    "string_refs": 1
+   }
+  },
+  {
+   "module": "rimplayer.ledger",
+   "path": "src/rimplayer/ledger.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 2526,
+   "fence": "SQLite ledger/schema",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 21,
+    "tests": 34,
+    "other": 13,
+    "string_refs": 2
+   }
+  },
+  {
+   "module": "rimplayer.lifecycle",
+   "path": "src/rimplayer/lifecycle.py",
+   "class": "CORE_RECOVERY",
+   "why": "lifecycle deadlines",
+   "loc": 2222,
+   "fence": "lifecycle deadline + stall visual forensics",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 10,
+    "tests": 8,
+    "other": 7,
+    "string_refs": 5
+   }
+  },
+  {
+   "module": "rimplayer.logging",
+   "path": "src/rimplayer/logging.py",
+   "class": "CORE_OBSERVABILITY",
+   "why": "logging setup",
+   "loc": 36,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 30,
+    "tests": 0,
+    "other": 7,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.loop",
+   "path": "src/rimplayer/loop.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 2098,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 9,
+    "tests": 7,
+    "other": 8,
+    "string_refs": 1
+   }
+  },
+  {
+   "module": "rimplayer.map_analyst",
+   "path": "src/rimplayer/map_analyst.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 183,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 18,
+    "tests": 13,
+    "other": 7,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.medical",
+   "path": "src/rimplayer/medical.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 180,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 3,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.models",
+   "path": "src/rimplayer/models.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 448,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 63,
+    "tests": 56,
+    "other": 10,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.observer",
+   "path": "src/rimplayer/observer.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 764,
+   "fence": "Observer core",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 16,
+    "tests": 6,
+    "other": 7,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.observer_day",
+   "path": "src/rimplayer/observer_day.py",
+   "class": "LEGACY_FALLBACK",
+   "why": "historical Gate observer-day harness; tests only, no CLI",
+   "loc": 209,
+   "fence": null,
+   "product_reachable": false,
+   "test_reachable": true,
+   "importers": {
+    "src": 0,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 1
+   }
+  },
+  {
+   "module": "rimplayer.openrouter_budget",
+   "path": "src/rimplayer/openrouter_budget.py",
+   "class": "ACTIVE_AI",
+   "why": "OpenRouter budget/transcript accounting",
+   "loc": 300,
+   "fence": "OpenRouter transcript capture",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.planner",
+   "path": "src/rimplayer/planner/__init__.py",
+   "class": "ACTIVE_AI",
+   "why": "Needle/cloud planner hierarchy ending at ActionIntent",
+   "loc": 1,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 24,
+    "tests": 20,
+    "other": 22,
+    "string_refs": 2
+   }
+  },
+  {
+   "module": "rimplayer.planner.capability_router",
+   "path": "src/rimplayer/planner/capability_router.py",
+   "class": "ACTIVE_AI",
+   "why": "Needle/cloud planner hierarchy ending at ActionIntent",
+   "loc": 309,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.planner.cloud",
+   "path": "src/rimplayer/planner/cloud.py",
+   "class": "ACTIVE_AI",
+   "why": "Needle/cloud planner hierarchy ending at ActionIntent",
+   "loc": 161,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 8,
+    "tests": 5,
+    "other": 12,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.planner.cloud_preflight",
+   "path": "src/rimplayer/planner/cloud_preflight.py",
+   "class": "ACTIVE_AI",
+   "why": "Needle/cloud planner hierarchy ending at ActionIntent",
+   "loc": 151,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 0,
+    "other": 3,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.planner.commander_client",
+   "path": "src/rimplayer/planner/commander_client.py",
+   "class": "LEGACY_FALLBACK",
+   "why": "Commander client; legacy path",
+   "loc": 448,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 6,
+    "other": 2,
+    "string_refs": 1
+   }
+  },
+  {
+   "module": "rimplayer.planner.graph",
+   "path": "src/rimplayer/planner/graph.py",
+   "class": "ACTIVE_AI",
+   "why": "Needle/cloud planner hierarchy ending at ActionIntent",
+   "loc": 50,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 3,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.planner.needle",
+   "path": "src/rimplayer/planner/needle.py",
+   "class": "ACTIVE_AI",
+   "why": "Needle/cloud planner hierarchy ending at ActionIntent",
+   "loc": 632,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 4,
+    "tests": 7,
+    "other": 10,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.planner.openrouter_client",
+   "path": "src/rimplayer/planner/openrouter_client.py",
+   "class": "ACTIVE_AI",
+   "why": "Needle/cloud planner hierarchy ending at ActionIntent",
+   "loc": 94,
+   "fence": "OpenRouter transcript capture",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 4,
+    "tests": 2,
+    "other": 3,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.planner.prompts",
+   "path": "src/rimplayer/planner/prompts.py",
+   "class": "ACTIVE_AI",
+   "why": "Needle/cloud planner hierarchy ending at ActionIntent",
+   "loc": 12,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.planner.providers",
+   "path": "src/rimplayer/planner/providers.py",
+   "class": "ACTIVE_AI",
+   "why": "Needle/cloud planner hierarchy ending at ActionIntent",
+   "loc": 14,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.planner.router",
+   "path": "src/rimplayer/planner/router.py",
+   "class": "ACTIVE_AI",
+   "why": "Needle/cloud planner hierarchy ending at ActionIntent",
+   "loc": 238,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 5,
+    "other": 6,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.planner.semantic_registry",
+   "path": "src/rimplayer/planner/semantic_registry.py",
+   "class": "ACTIVE_AI",
+   "why": "Needle/cloud planner hierarchy ending at ActionIntent",
+   "loc": 475,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 7,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.planner.state",
+   "path": "src/rimplayer/planner/state.py",
+   "class": "ACTIVE_AI",
+   "why": "Needle/cloud planner hierarchy ending at ActionIntent",
+   "loc": 82,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 14,
+    "tests": 10,
+    "other": 7,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.planner.tool_retrieval",
+   "path": "src/rimplayer/planner/tool_retrieval.py",
+   "class": "ACTIVE_AI",
+   "why": "Needle/cloud planner hierarchy ending at ActionIntent",
+   "loc": 359,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.planner.tools",
+   "path": "src/rimplayer/planner/tools.py",
+   "class": "ACTIVE_AI",
+   "why": "Needle/cloud planner hierarchy ending at ActionIntent",
+   "loc": 55,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 5,
+    "other": 9,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.planner.validators",
+   "path": "src/rimplayer/planner/validators.py",
+   "class": "ACTIVE_AI",
+   "why": "Needle/cloud planner hierarchy ending at ActionIntent",
+   "loc": 82,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 2,
+    "other": 7,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.playbooks",
+   "path": "src/rimplayer/playbooks/__init__.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 3,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 14,
+    "tests": 3,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.playbooks.crashlanded",
+   "path": "src/rimplayer/playbooks/crashlanded.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 468,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 15,
+    "tests": 3,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.power",
+   "path": "src/rimplayer/power.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 284,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 4,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.production",
+   "path": "src/rimplayer/production.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 650,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 4,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.progress_detector",
+   "path": "src/rimplayer/progress_detector.py",
+   "class": "CORE_RECOVERY",
+   "why": "ProgressDetector 60s/180s stall contract",
+   "loc": 331,
+   "fence": "ProgressDetector + 60s/180s stall contract",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification",
+   "path": "src/rimplayer/qualification/__init__.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 12,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 50,
+    "tests": 14,
+    "other": 3,
+    "string_refs": 9
+   }
+  },
+  {
+   "module": "rimplayer.qualification.actions",
+   "path": "src/rimplayer/qualification/actions.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 1143,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.cloud",
+   "path": "src/rimplayer/qualification/cloud.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 495,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.combat",
+   "path": "src/rimplayer/qualification/combat.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 1269,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.commands",
+   "path": "src/rimplayer/qualification/commands.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 1400,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 1
+   }
+  },
+  {
+   "module": "rimplayer.qualification.dashboard",
+   "path": "src/rimplayer/qualification/dashboard.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 1064,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.dialogs",
+   "path": "src/rimplayer/qualification/dialogs.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 860,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.dlc",
+   "path": "src/rimplayer/qualification/dlc.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 752,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.environment",
+   "path": "src/rimplayer/qualification/environment.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 463,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 0,
+    "other": 2,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.faults",
+   "path": "src/rimplayer/qualification/faults.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 955,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.five_day",
+   "path": "src/rimplayer/qualification/five_day.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 1119,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.gates",
+   "path": "src/rimplayer/qualification/gates.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 364,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.hierarchy",
+   "path": "src/rimplayer/qualification/hierarchy.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 563,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 2,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.intelligence",
+   "path": "src/rimplayer/qualification/intelligence.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 787,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.levels",
+   "path": "src/rimplayer/qualification/levels.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 60,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 17,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.lifecycle",
+   "path": "src/rimplayer/qualification/lifecycle.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 392,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 14,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.offline",
+   "path": "src/rimplayer/qualification/offline.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 308,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.pre50",
+   "path": "src/rimplayer/qualification/pre50.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 600,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.report",
+   "path": "src/rimplayer/qualification/report.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 1147,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.run",
+   "path": "src/rimplayer/qualification/run.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 605,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 16,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios",
+   "path": "src/rimplayer/qualification/scenarios/__init__.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 29,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 23,
+    "tests": 10,
+    "other": 2,
+    "string_refs": 8
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.artifacts",
+   "path": "src/rimplayer/qualification/scenarios/artifacts.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 25,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 8,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.combat_waves",
+   "path": "src/rimplayer/qualification/scenarios/combat_waves.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 40,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.combat_waves_contract",
+   "path": "src/rimplayer/qualification/scenarios/combat_waves_contract.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 123,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.combat_waves_dto",
+   "path": "src/rimplayer/qualification/scenarios/combat_waves_dto.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 33,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.combat_waves_flow",
+   "path": "src/rimplayer/qualification/scenarios/combat_waves_flow.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 920,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.combat_waves_helpers",
+   "path": "src/rimplayer/qualification/scenarios/combat_waves_helpers.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 154,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.contract",
+   "path": "src/rimplayer/qualification/scenarios/contract.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 99,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 4,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.driver",
+   "path": "src/rimplayer/qualification/scenarios/driver.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 1767,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 15,
+    "tests": 5,
+    "other": 1,
+    "string_refs": 1
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.dto",
+   "path": "src/rimplayer/qualification/scenarios/dto.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 165,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 5,
+    "tests": 4,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.fire",
+   "path": "src/rimplayer/qualification/scenarios/fire.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 22,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.fire_contract",
+   "path": "src/rimplayer/qualification/scenarios/fire_contract.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 101,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.fire_flow",
+   "path": "src/rimplayer/qualification/scenarios/fire_flow.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 992,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.fire_helpers",
+   "path": "src/rimplayer/qualification/scenarios/fire_helpers.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 452,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.food",
+   "path": "src/rimplayer/qualification/scenarios/food.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 22,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.food_contract",
+   "path": "src/rimplayer/qualification/scenarios/food_contract.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 139,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 4,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.food_flow",
+   "path": "src/rimplayer/qualification/scenarios/food_flow.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 760,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.food_helpers",
+   "path": "src/rimplayer/qualification/scenarios/food_helpers.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 658,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 2,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.guards",
+   "path": "src/rimplayer/qualification/scenarios/guards.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 166,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 8,
+    "tests": 2,
+    "other": 2,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.injury_contract",
+   "path": "src/rimplayer/qualification/scenarios/injury_contract.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 78,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.medical",
+   "path": "src/rimplayer/qualification/scenarios/medical.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 22,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.medical_flow",
+   "path": "src/rimplayer/qualification/scenarios/medical_flow.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 835,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.medical_helpers",
+   "path": "src/rimplayer/qualification/scenarios/medical_helpers.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 200,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.phases",
+   "path": "src/rimplayer/qualification/scenarios/phases.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 267,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 8,
+    "tests": 9,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.power",
+   "path": "src/rimplayer/qualification/scenarios/power.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 22,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.power_contract",
+   "path": "src/rimplayer/qualification/scenarios/power_contract.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 214,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.power_dto",
+   "path": "src/rimplayer/qualification/scenarios/power_dto.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 102,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 4,
+    "tests": 1,
+    "other": 2,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.power_flow",
+   "path": "src/rimplayer/qualification/scenarios/power_flow.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 895,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.power_helpers",
+   "path": "src/rimplayer/qualification/scenarios/power_helpers.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 778,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 2,
+    "other": 2,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.raid",
+   "path": "src/rimplayer/qualification/scenarios/raid.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 26,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.survival_pack",
+   "path": "src/rimplayer/qualification/scenarios/survival_pack.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 293,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.temperature",
+   "path": "src/rimplayer/qualification/scenarios/temperature.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 32,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.temperature_contract",
+   "path": "src/rimplayer/qualification/scenarios/temperature_contract.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 167,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.temperature_dto",
+   "path": "src/rimplayer/qualification/scenarios/temperature_dto.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 99,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 4,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.temperature_flow",
+   "path": "src/rimplayer/qualification/scenarios/temperature_flow.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 1196,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.temperature_helpers",
+   "path": "src/rimplayer/qualification/scenarios/temperature_helpers.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 700,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 2,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.scenarios.transport",
+   "path": "src/rimplayer/qualification/scenarios/transport.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 872,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 7,
+    "tests": 5,
+    "other": 2,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.soak",
+   "path": "src/rimplayer/qualification/soak/__init__.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 50,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 9,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.soak.artifacts",
+   "path": "src/rimplayer/qualification/soak/artifacts.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 241,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.soak.classify",
+   "path": "src/rimplayer/qualification/soak/classify.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 72,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.soak.constants",
+   "path": "src/rimplayer/qualification/soak/constants.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 83,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 8,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.soak.dashboard_proc",
+   "path": "src/rimplayer/qualification/soak/dashboard_proc.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 181,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.soak.elapsed",
+   "path": "src/rimplayer/qualification/soak/elapsed.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 57,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 4,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.soak.lock",
+   "path": "src/rimplayer/qualification/soak/lock.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 212,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.soak.metrics",
+   "path": "src/rimplayer/qualification/soak/metrics.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 59,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.soak.runner",
+   "path": "src/rimplayer/qualification/soak/runner.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 480,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.qualification.soak.watchdogs",
+   "path": "src/rimplayer/qualification/soak/watchdogs.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer qualify ... (Pre50/soak/scenarios)",
+   "loc": 285,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.queue_health",
+   "path": "src/rimplayer/queue_health.py",
+   "class": "CORE_OBSERVABILITY",
+   "why": "pending queue health",
+   "loc": 142,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 4,
+    "tests": 6,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.reflexes",
+   "path": "src/rimplayer/reflexes.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 135,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 6,
+    "tests": 6,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.regressions",
+   "path": "src/rimplayer/regressions.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "regression catalog; tests + tools/validation/regression_smoke.py",
+   "loc": 568,
+   "fence": null,
+   "product_reachable": false,
+   "test_reachable": true,
+   "importers": {
+    "src": 0,
+    "tests": 1,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.replay",
+   "path": "src/rimplayer/replay.py",
+   "class": "LEGACY_FALLBACK",
+   "why": "historical replay harness; tests only, no CLI",
+   "loc": 371,
+   "fence": null,
+   "product_reachable": false,
+   "test_reachable": true,
+   "importers": {
+    "src": 0,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 1
+   }
+  },
+  {
+   "module": "rimplayer.reporting",
+   "path": "src/rimplayer/reporting.py",
+   "class": "CORE_OBSERVABILITY",
+   "why": "run report from ledger",
+   "loc": 68,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.saves",
+   "path": "src/rimplayer/saves.py",
+   "class": "CORE_RECOVERY",
+   "why": "save handling",
+   "loc": 277,
+   "fence": "save handling",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 12,
+    "tests": 2,
+    "other": 7,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.stall_incident",
+   "path": "src/rimplayer/stall_incident.py",
+   "class": "CORE_RECOVERY",
+   "why": "stall visual forensics",
+   "loc": 1007,
+   "fence": "lifecycle deadline + stall visual forensics",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 1
+   }
+  },
+  {
+   "module": "rimplayer.state",
+   "path": "src/rimplayer/state.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 597,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 71,
+    "tests": 68,
+    "other": 12,
+    "string_refs": 1
+   }
+  },
+  {
+   "module": "rimplayer.strategy",
+   "path": "src/rimplayer/strategy/__init__.py",
+   "class": "ACTIVE_AI",
+   "why": "strategy models/Needle policy/profiles",
+   "loc": 1,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 29,
+    "tests": 23,
+    "other": 16,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.strategy.commander",
+   "path": "src/rimplayer/strategy/commander.py",
+   "class": "LEGACY_FALLBACK",
+   "why": "Commander DISABLED under Council; legacy path",
+   "loc": 151,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 5,
+    "tests": 9,
+    "other": 3,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.strategy.epoch_manager",
+   "path": "src/rimplayer/strategy/epoch_manager.py",
+   "class": "ACTIVE_AI",
+   "why": "strategy models/Needle policy/profiles",
+   "loc": 457,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 5,
+    "tests": 6,
+    "other": 3,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.strategy.models",
+   "path": "src/rimplayer/strategy/models.py",
+   "class": "ACTIVE_AI",
+   "why": "strategy models/Needle policy/profiles",
+   "loc": 354,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 25,
+    "tests": 18,
+    "other": 13,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.strategy.needle_context",
+   "path": "src/rimplayer/strategy/needle_context.py",
+   "class": "ACTIVE_AI",
+   "why": "strategy models/Needle policy/profiles",
+   "loc": 1063,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 6,
+    "tests": 6,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.strategy.needle_policy",
+   "path": "src/rimplayer/strategy/needle_policy.py",
+   "class": "ACTIVE_AI",
+   "why": "strategy models/Needle policy/profiles",
+   "loc": 50,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 3,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.strategy.needle_runtime",
+   "path": "src/rimplayer/strategy/needle_runtime.py",
+   "class": "ACTIVE_AI",
+   "why": "strategy models/Needle policy/profiles",
+   "loc": 63,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 5,
+    "tests": 4,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.strategy.needle_schedule",
+   "path": "src/rimplayer/strategy/needle_schedule.py",
+   "class": "ACTIVE_AI",
+   "why": "strategy models/Needle policy/profiles",
+   "loc": 163,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 1,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.strategy.profiles",
+   "path": "src/rimplayer/strategy/profiles.py",
+   "class": "ACTIVE_AI",
+   "why": "strategy models/Needle policy/profiles",
+   "loc": 295,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 8,
+    "tests": 11,
+    "other": 8,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.strategy.regime_change",
+   "path": "src/rimplayer/strategy/regime_change.py",
+   "class": "ACTIVE_AI",
+   "why": "strategy models/Needle policy/profiles",
+   "loc": 190,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.strategy.tool_index",
+   "path": "src/rimplayer/strategy/tool_index.py",
+   "class": "ACTIVE_AI",
+   "why": "strategy models/Needle policy/profiles",
+   "loc": 52,
+   "fence": "Guardian Council / Needle / Reflex production paths",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 1,
+    "tests": 1,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.temperature_safety",
+   "path": "src/rimplayer/temperature_safety.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 598,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 3,
+    "tests": 3,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.tile_select",
+   "path": "src/rimplayer/tile_select.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 403,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 7,
+    "tests": 2,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.transport",
+   "path": "src/rimplayer/transport.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 317,
+   "fence": "Observer core",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 16,
+    "tests": 8,
+    "other": 1,
+    "string_refs": 10
+   }
+  },
+  {
+   "module": "rimplayer.verification",
+   "path": "src/rimplayer/verification.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 198,
+   "fence": "ActionExecutor / authorization",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 5,
+    "tests": 5,
+    "other": 2,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.watchdog",
+   "path": "src/rimplayer/watchdog.py",
+   "class": "CORE_RECOVERY",
+   "why": "process/stall watchdog",
+   "loc": 84,
+   "fence": "ProgressDetector + 60s/180s stall contract",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 4,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.watchdogs",
+   "path": "src/rimplayer/watchdogs/__init__.py",
+   "class": "CORE_RECOVERY",
+   "why": "action-effect / pending-horizon watchdogs",
+   "loc": 32,
+   "fence": "ProgressDetector + 60s/180s stall contract",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 5,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 1
+   }
+  },
+  {
+   "module": "rimplayer.watchdogs.action_effect",
+   "path": "src/rimplayer/watchdogs/action_effect.py",
+   "class": "CORE_RECOVERY",
+   "why": "action-effect / pending-horizon watchdogs",
+   "loc": 93,
+   "fence": "ProgressDetector + 60s/180s stall contract",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.watchdogs.pending_horizon",
+   "path": "src/rimplayer/watchdogs/pending_horizon.py",
+   "class": "CORE_RECOVERY",
+   "why": "action-effect / pending-horizon watchdogs",
+   "loc": 45,
+   "fence": "ProgressDetector + 60s/180s stall contract",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.watchdogs.types",
+   "path": "src/rimplayer/watchdogs/types.py",
+   "class": "CORE_RECOVERY",
+   "why": "action-effect / pending-horizon watchdogs",
+   "loc": 22,
+   "fence": "ProgressDetector + 60s/180s stall contract",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 4,
+    "tests": 0,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.work_policy",
+   "path": "src/rimplayer/work_policy.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 191,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 7,
+    "tests": 2,
+    "other": 0,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.world_cache",
+   "path": "src/rimplayer/world_cache.py",
+   "class": "CORE_RUNTIME",
+   "why": "product-reachable from rimplayer.cli / GameLoop",
+   "loc": 76,
+   "fence": "Observer core",
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 13,
+    "tests": 5,
+    "other": 1,
+    "string_refs": 0
+   }
+  },
+  {
+   "module": "rimplayer.write_probe",
+   "path": "src/rimplayer/write_probe.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "rimplayer probe write capability probe",
+   "loc": 143,
+   "fence": null,
+   "product_reachable": true,
+   "test_reachable": true,
+   "importers": {
+    "src": 2,
+    "tests": 1,
+    "other": 0,
+    "string_refs": 0
+   }
+  }
+ ],
+ "non_src_python": [
+  {
+   "path": "archive/pre_pod/2026-09-24/src/rimplayer/intelligence/rag_queries.py",
+   "class": "NOT_PRODUCT",
+   "why": "archived pre-POD slice (ACTIVE-CORE-01); excluded from package/ruff/mypy/pytest"
+  },
+  {
+   "path": "archive/pre_pod/2026-09-24/src/rimplayer/knowledge/rag/phase4_runner.py",
+   "class": "NOT_PRODUCT",
+   "why": "archived pre-POD slice (ACTIVE-CORE-01); excluded from package/ruff/mypy/pytest"
+  },
+  {
+   "path": "archive/pre_pod/2026-09-24/src/rimplayer/latency/depth.py",
+   "class": "NOT_PRODUCT",
+   "why": "archived pre-POD slice (ACTIVE-CORE-01); excluded from package/ruff/mypy/pytest"
+  },
+  {
+   "path": "archive/pre_pod/2026-09-24/src/rimplayer/latency/depth_cases.py",
+   "class": "NOT_PRODUCT",
+   "why": "archived pre-POD slice (ACTIVE-CORE-01); excluded from package/ruff/mypy/pytest"
+  },
+  {
+   "path": "archive/pre_pod/2026-09-24/src/rimplayer/latency/depth_compare.py",
+   "class": "NOT_PRODUCT",
+   "why": "archived pre-POD slice (ACTIVE-CORE-01); excluded from package/ruff/mypy/pytest"
+  },
+  {
+   "path": "archive/pre_pod/2026-09-24/src/rimplayer/latency/depth_report.py",
+   "class": "NOT_PRODUCT",
+   "why": "archived pre-POD slice (ACTIVE-CORE-01); excluded from package/ruff/mypy/pytest"
+  },
+  {
+   "path": "archive/pre_pod/2026-09-24/src/rimplayer/latency/depth_worker.py",
+   "class": "NOT_PRODUCT",
+   "why": "archived pre-POD slice (ACTIVE-CORE-01); excluded from package/ruff/mypy/pytest"
+  },
+  {
+   "path": "archive/pre_pod/2026-09-24/src/rimplayer/latency/optimization.py",
+   "class": "NOT_PRODUCT",
+   "why": "archived pre-POD slice (ACTIVE-CORE-01); excluded from package/ruff/mypy/pytest"
+  },
+  {
+   "path": "archive/pre_pod/2026-09-24/src/rimplayer/planner/memory.py",
+   "class": "NOT_PRODUCT",
+   "why": "archived pre-POD slice (ACTIVE-CORE-01); excluded from package/ruff/mypy/pytest"
+  },
+  {
+   "path": "archive/pre_pod/2026-09-24/tests/unit/test_needle_depth.py",
+   "class": "NOT_PRODUCT",
+   "why": "archived pre-POD slice (ACTIVE-CORE-01); excluded from package/ruff/mypy/pytest"
+  },
+  {
+   "path": "artifacts/pre50/dashboard/_p50_04_live_probe.py",
+   "class": "GENERATED",
+   "why": "tracked campaign probe script inside artifacts tree; not packaged"
+  },
+  {
+   "path": "artifacts/scenarios/_wip/power_fixture_probe.py",
+   "class": "GENERATED",
+   "why": "tracked campaign probe script inside artifacts tree; not packaged"
+  },
+  {
+   "path": "artifacts/scenarios/_wip/repair04_microchecks.py",
+   "class": "GENERATED",
+   "why": "tracked campaign probe script inside artifacts tree; not packaged"
+  },
+  {
+   "path": "research/__init__.py",
+   "class": "NOT_PRODUCT",
+   "why": "KB research corpus tooling / KB CLIs (research.kb_cli used by tests)"
+  },
+  {
+   "path": "research/kb_cli/__init__.py",
+   "class": "NOT_PRODUCT",
+   "why": "KB research corpus tooling / KB CLIs (research.kb_cli used by tests)"
+  },
+  {
+   "path": "research/kb_cli/knowledge_cli.py",
+   "class": "NOT_PRODUCT",
+   "why": "KB research corpus tooling / KB CLIs (research.kb_cli used by tests)"
+  },
+  {
+   "path": "research/kb_cli/rag_cli.py",
+   "class": "NOT_PRODUCT",
+   "why": "KB research corpus tooling / KB CLIs (research.kb_cli used by tests)"
+  },
+  {
+   "path": "research/kb_cli/rag_eval.py",
+   "class": "NOT_PRODUCT",
+   "why": "KB research corpus tooling / KB CLIs (research.kb_cli used by tests)"
+  },
+  {
+   "path": "research/rimworld_kb/_staging/merge_qa.py",
+   "class": "NOT_PRODUCT",
+   "why": "KB research corpus tooling / KB CLIs (research.kb_cli used by tests)"
+  },
+  {
+   "path": "research/rimworld_kb/_staging/wave-colony/_gen_wave_colony.py",
+   "class": "NOT_PRODUCT",
+   "why": "KB research corpus tooling / KB CLIs (research.kb_cli used by tests)"
+  },
+  {
+   "path": "research/rimworld_kb/_staging/wave-colony/_merge_append.py",
+   "class": "NOT_PRODUCT",
+   "why": "KB research corpus tooling / KB CLIs (research.kb_cli used by tests)"
+  },
+  {
+   "path": "research/rimworld_kb/_staging/wave-colony/_restore_core_unique.py",
+   "class": "NOT_PRODUCT",
+   "why": "KB research corpus tooling / KB CLIs (research.kb_cli used by tests)"
+  },
+  {
+   "path": "research/rimworld_kb/_staging/wave-core/generate_wave_core.py",
+   "class": "NOT_PRODUCT",
+   "why": "KB research corpus tooling / KB CLIs (research.kb_cli used by tests)"
+  },
+  {
+   "path": "research/rimworld_kb/_staging/wave-doctrine/generate_wave_doctrine.py",
+   "class": "NOT_PRODUCT",
+   "why": "KB research corpus tooling / KB CLIs (research.kb_cli used by tests)"
+  },
+  {
+   "path": "research/rimworld_kb/scripts/validate_kb.py",
+   "class": "NOT_PRODUCT",
+   "why": "KB research corpus tooling / KB CLIs (research.kb_cli used by tests)"
+  },
+  {
+   "path": "scripts/check_project_state.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "PROJECT_STATE.md drift gate"
+  },
+  {
+   "path": "scripts/hierarchy_sim/_common.py",
+   "class": "EXPERIMENTAL",
+   "why": "SYN-FAST hierarchy simulation; used by tools/grand_model_space_bunny and tools/guardian_council_v2 via sys.path"
+  },
+  {
+   "path": "scripts/hierarchy_sim/syn00_corpus.py",
+   "class": "EXPERIMENTAL",
+   "why": "SYN-FAST hierarchy simulation; used by tools/grand_model_space_bunny and tools/guardian_council_v2 via sys.path"
+  },
+  {
+   "path": "scripts/hierarchy_sim/syn01a_field_discovery.py",
+   "class": "EXPERIMENTAL",
+   "why": "SYN-FAST hierarchy simulation; used by tools/grand_model_space_bunny and tools/guardian_council_v2 via sys.path"
+  },
+  {
+   "path": "scripts/hierarchy_sim/syn01a_r_overlay.py",
+   "class": "EXPERIMENTAL",
+   "why": "SYN-FAST hierarchy simulation; used by tools/grand_model_space_bunny and tools/guardian_council_v2 via sys.path"
+  },
+  {
+   "path": "scripts/hierarchy_sim/syn01c1_intelligence_attribution.py",
+   "class": "EXPERIMENTAL",
+   "why": "SYN-FAST hierarchy simulation; used by tools/grand_model_space_bunny and tools/guardian_council_v2 via sys.path"
+  },
+  {
+   "path": "scripts/hierarchy_sim/syn_f1_attribution.py",
+   "class": "EXPERIMENTAL",
+   "why": "SYN-FAST hierarchy simulation; used by tools/grand_model_space_bunny and tools/guardian_council_v2 via sys.path"
+  },
+  {
+   "path": "scripts/hierarchy_sim/syn_f2_normalize.py",
+   "class": "EXPERIMENTAL",
+   "why": "SYN-FAST hierarchy simulation; used by tools/grand_model_space_bunny and tools/guardian_council_v2 via sys.path"
+  },
+  {
+   "path": "scripts/hierarchy_sim/syn_f3_transitions.py",
+   "class": "EXPERIMENTAL",
+   "why": "SYN-FAST hierarchy simulation; used by tools/grand_model_space_bunny and tools/guardian_council_v2 via sys.path"
+  },
+  {
+   "path": "scripts/hierarchy_sim/syn_f4_generate.py",
+   "class": "EXPERIMENTAL",
+   "why": "SYN-FAST hierarchy simulation; used by tools/grand_model_space_bunny and tools/guardian_council_v2 via sys.path"
+  },
+  {
+   "path": "scripts/hierarchy_sim/syn_replay_01.py",
+   "class": "EXPERIMENTAL",
+   "why": "SYN-FAST hierarchy simulation; used by tools/grand_model_space_bunny and tools/guardian_council_v2 via sys.path"
+  },
+  {
+   "path": "tests/__init__.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/architecture/test_no_pre_pod_imports.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/architecture/test_one_tracker_rule.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/conftest.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/integration/__init__.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/integration/test_dashboard_api.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/integration/test_playbooks.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/intelligence/__init__.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/intelligence/quality/__init__.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/intelligence/quality/test_strategic_quality.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/intelligence/runtime/__init__.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/intelligence/runtime/test_brief_adapters.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/intelligence/runtime/test_deltas.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/intelligence/runtime/test_fixtures_and_loop.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/intelligence/runtime/test_runtime_refresh.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/intelligence/runtime/test_store_migration.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/intelligence/runtime/test_world_observation.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/knowledge/__init__.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/knowledge/fixture_corpus.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/knowledge/test_adapters.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/knowledge/test_cli.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/knowledge/test_context_security.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/knowledge/test_diagnostics.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/knowledge/test_loader_compiler.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/knowledge/test_perf_benchmark.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/knowledge/test_phase0_surface.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/knowledge/test_phase2_integration.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/knowledge/test_retrieval_canaries.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/knowledge/test_service.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/live/__init__.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/live/test_readonly.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/live_support/__init__.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/live_support/helpers.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/planner/__init__.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/planner/test_cloud_errors.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/planner/test_eval.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/planner/test_graph_routing.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/planner/test_planner.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/rag/__init__.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/rag/factories.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/rag/test_compile.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/rag/test_context_packer.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/rag/test_dlc_filter.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/rag/test_documents.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/rag/test_embeddings.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/rag/test_eval_harness.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/rag/test_fallback.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/rag/test_hybrid.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/rag/test_lexical.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/rag/test_metadata_filter.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/rag/test_phase0_surface.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/rag/test_phase3_integration.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/rag/test_query_builder.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/rag/test_rag_service.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/rag/test_security.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/rag/test_vector.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/rag/test_version_filter.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/strategy_eval/__init__.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/strategy_eval/fake_providers.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/strategy_eval/harness.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/strategy_eval/test_tier1_tier2.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/survival/test_p50_03_survival_closure.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/__init__.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/intelligence/__init__.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/intelligence/fixtures_wave5.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/intelligence/test_wave5_offline_matrix.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/intelligence/test_world.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_ai_cadence.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_alerts.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_architecture_guards.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_authorization.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_autopilot.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_baseline_ready.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_benchmark_runner.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_benchmark_stall_taxonomy.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_blocking_dialogs.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_capability_catalog.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_capability_evidence.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_classify.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_cli.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_cloud_smoke.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_combat_smoke.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_commander_parse.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_controller_config.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_council.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_council_closeout.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_council_dashboard_ui.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_council_ledger_store.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_council_persistence_api.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_dashboard_architecture.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_dashboard_backend_truth.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_dashboard_intelligence.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_dashboard_metrics.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_dashboard_perf_50d.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_dashboard_projection.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_day0_start.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_debug_bundle.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_defect_reaudit.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_demo_start.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_diagnostic_harness.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_dialogs.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_epoch_manager.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_executor.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_grand_model_space_bunny.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_grand_provider_schema.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_grand_strategy.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_hierarchy_pre50.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_hierarchy_repair.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_hybrid_smoke.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_idempotent_zones.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_intelligence_construction_defense_calendar.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_intelligence_dlc.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_intelligence_economy.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_intelligence_human_capital.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_intelligence_local_map.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_intelligence_pawns.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_intelligence_persistence.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_intelligence_synthesis_briefs.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_intelligence_wildlife.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_knowledge.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_latency_stats.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_launcher_preference.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_lifecycle.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_lifecycle_recovery.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_loop_recovery_fence.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_map_analyst.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_naming_bridge.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_needle_context.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_needle_runtime.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_observability_failures.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_observer.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_observer_day.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_openrouter_budget.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_openrouter_commit_before_send.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_openrouter_latency.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_p50_04_command_center_truth.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_planner_smoke.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_progress_detector.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_qualification_harness.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_qualify_pre50.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_queue_health.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_random_smoke.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_regression_smoke.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_regressions.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_replay.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_rollback.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_scenario_bounded_runner.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_scenario_combat_waves.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_scenario_fire.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_scenario_food.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_scenario_medical.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_scenario_power.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_scenario_raid.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_scenario_temperature.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_semantic_tools.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_shared_boundary_cadence.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_soak_harness.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_stall_180_hard_deadline.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_stall_blackbox.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_stall_visual_forensics.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_start_game.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_strategy.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_survival_standdown.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_tile_select.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_transport.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_verification.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_work_policy.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tests/unit/test_write_probe.py",
+   "class": "TEST_SUPPORT",
+   "why": "pytest suite"
+  },
+  {
+   "path": "tools/__init__.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/council_ui_shared_persistence/__init__.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/council_ui_shared_persistence/fixtures.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/council_ui_shared_persistence/run_lane_c.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/council_ui_shared_persistence/run_stage_d.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/gate9b_livelock_qual/launch_series4.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/gate9b_livelock_qual/prove_series4_routing.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/gate9b_livelock_qual/run_liveness.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/gate9b_livelock_qual/watch_series4.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/grand_install_confirm/__init__.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/grand_install_confirm/run.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/grand_model_space_bunny/__init__.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/grand_model_space_bunny/dossiers.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/grand_model_space_bunny/harness.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/grand_model_space_bunny/kpis.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/grand_model_space_bunny/manifest.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/grand_model_space_bunny/paths.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/grand_model_space_bunny/run.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/grand_model_space_bunny/store.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/grand_stamp_repair/__init__.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/grand_stamp_repair/write_stage_a.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/guardian_council_closeout/__init__.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/guardian_council_closeout/run_closeout.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/guardian_council_final_integration/__init__.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/guardian_council_final_integration/run_final_live.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/guardian_council_live_qual/__init__.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/guardian_council_live_qual/run_live_qual.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/guardian_council_v2/replay_f4_300.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/latency/__init__.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/latency/commander_cases.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/latency/openrouter_report.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/latency/openrouter_runner.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/latency/openrouter_stats.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/latency/report.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/latency/runner.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/latency/scenarios.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/latency/stats.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/live_hierarchy_confirm/__init__.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/live_hierarchy_confirm/run_live_hierarchy_confirm.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/live_hierarchy_qual/__init__.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/live_hierarchy_qual/run_live_hierarchy_qual.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/observability_trust/__init__.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/observability_trust/browser_harness.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/observability_trust/compare.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/observability_trust/contracts.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/observability_trust/run_observability_trust.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/observability_trust/scenarios.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/openrouter_dns_gate/__init__.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/openrouter_dns_gate/run_dns_gate.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/openrouter_transcript_live_close/__init__.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/openrouter_transcript_live_close/run_close.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/qwen_council_smoke/__init__.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/qwen_council_smoke/run_smoke.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/validation/__init__.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/validation/cloud_smoke.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/validation/combat_smoke.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/validation/hierarchy_smoke.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/validation/hybrid_smoke.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/validation/perf_fixture.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/validation/planner_eval.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/validation/planner_smoke.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/validation/random_smoke.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  },
+  {
+   "path": "tools/validation/regression_smoke.py",
+   "class": "QUALIFICATION_TOOLING",
+   "why": "python -m tools.* live/offline qualification runners (NOT_PRODUCT)"
+  }
+ ]
+}

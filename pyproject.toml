@@ -22,12 +22,6 @@ dependencies = [
 [project.optional-dependencies]
 openai = ["openai>=1.40"]
 needle = ["cactus-needle"]
-planner = [
-  "langchain>=0.3",
-  "langchain-core>=0.3",
-  "langgraph>=0.2",
-  "langchain-openai>=0.2",
-]
 # Optional local ONNX runtime for hybrid RAG vectors (lazy-imported; core works without it).
 # Pinned model: Xenova/all-MiniLM-L6-v2 @ 751bff3… (quantised ONNX, dim=384). See embeddings.py.
 # Do not download multi-GB models; acquire onnx/model_quantized.onnx into the cache at compile/setup.

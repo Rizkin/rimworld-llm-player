@@ -35,10 +35,6 @@ def ticks_for_days(days: int | float) -> int:
     return int(float(days) * TICKS_PER_DAY)
 
 
-def days_for_ticks(ticks: int) -> float:
-    return int(ticks) / float(TICKS_PER_DAY)
-
-
 def resolve_target_ticks(days: int | None) -> int:
     """Map CLI ``--days`` to elapsed-tick target. Default 50 → 3_000_000."""
     if days is None:

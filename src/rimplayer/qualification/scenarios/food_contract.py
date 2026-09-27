@@ -37,8 +37,6 @@ FOOD_EFFECT_WALL_S = 90.0
 FOOD_EFFECT_TICKS = 15000
 
 FOOD_RESPONSE_WORK = frozenset({"Cooking", "Growing", "Hunting"})
-# Hauling refusals stay CTRL-001 catalogue; not food progress alone.
-FOOD_CTRL001_WORK = frozenset({"Hauling"})
 
 
 class FoodDepleteRequest(StrictDto):

@@ -54,10 +54,6 @@ def exit_scenario_mode() -> None:
     _ACTIVE_SCENARIO = None
 
 
-def active_scenario() -> str | None:
-    return _ACTIVE_SCENARIO
-
-
 def scenario_mode_on() -> bool:
     return _ACTIVE_SCENARIO in ALLOWED_SCENARIOS
 

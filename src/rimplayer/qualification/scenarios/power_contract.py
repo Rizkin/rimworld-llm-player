@@ -30,9 +30,7 @@ from rimplayer.qualification.scenarios.power_dto import (
     DESTROY_POWER_FIXTURE_ROUTE,
 )
 
-POWER_INFO_METHOD = "GET"
 POWER_INFO_ROUTE = "/api/v1/map/power/info"
-BUILDINGS_LIST_ROUTE = "/api/v1/map/buildings"
 
 # Failure / catalogue ids (coordinator DEFECTS.json).
 POWER_RECOVERY_NOT_IMPLEMENTED = "POWER_RECOVERY_NOT_IMPLEMENTED"

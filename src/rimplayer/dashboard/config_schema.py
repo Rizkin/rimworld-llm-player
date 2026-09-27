@@ -4,14 +4,12 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from rimplayer.grand_strategy.cadence import (
     DEFAULT_GRAND_STRATEGY_DAYS,
     NEEDLE_INTERVAL_HOURS,
     STRATEGIC_EPOCH_DAYS,
-    TICKS_PER_DAY,
-    TICKS_PER_HOUR,
     cadence_ordering_ok,
     grand_strategy_ticks,
     needle_interval_ticks,
@@ -95,40 +93,6 @@ class ActiveCadence(BaseModel):
         return needle_interval_ticks(self.needle_interval_hours)
 
 
-class ScheduleRail(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    game_tick: int = 0
-    next_needle_tick: int | None = None
-    next_strategist_tick: int | None = None
-    next_grand_tick: int | None = None
-    needle_countdown_ticks: int | None = None
-    strategist_countdown_ticks: int | None = None
-    grand_countdown_ticks: int | None = None
-    state: Literal["WAITING", "REVIEWING", "SUSPENDED"] = "WAITING"
-
-
-class AiCallMetrics(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    grand_scheduled: int = 0
-    grand_event: int = 0
-    strategist_scheduled: int = 0
-    strategist_event: int = 0
-    needle_scheduled: int = 0
-    needle_event: int = 0
-    needle_coalesced: int = 0
-    cloud_cost_usd: float | None = None
-
-
-def ticks_to_hours(ticks: int) -> float:
-    return round(ticks / TICKS_PER_HOUR, 4)
-
-
-def ticks_to_days(ticks: int) -> float:
-    return round(ticks / TICKS_PER_DAY, 4)
-
-
 def reject_forbidden_keys(payload: dict[str, Any]) -> None:
     """Raise ValueError when a client smuggles gameplay / RIMAPI fields."""
     banned = {
@@ -156,15 +120,3 @@ def reject_forbidden_keys(payload: dict[str, Any]) -> None:
     found = sorted(banned.intersection(payload))
     if found:
         raise ValueError(f"forbidden fields: {', '.join(found)}")
-
-
-class PersonalityConfigBodyStrict(PersonalityConfigBody):
-    """Alias kept for import clarity in routes/tests."""
-
-    @field_validator("run_id")
-    @classmethod
-    def _run_id(cls, value: str) -> str:
-        text = value.strip()
-        if not text:
-            raise ValueError("run_id is required")
-        return text

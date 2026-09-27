@@ -7,7 +7,7 @@ from typing import Any
 
 from rimplayer.config import Settings, get_settings
 from rimplayer.logging import get_logger
-from rimplayer.models import CacheEndpointReport, CapabilityRecord, TransportCategory, VersionInfo
+from rimplayer.models import CacheEndpointReport, TransportCategory, VersionInfo
 from rimplayer.transport import Transport
 
 log = get_logger(__name__)
@@ -197,23 +197,6 @@ async def discover_readonly(transport: Transport, settings: Settings | None = No
     return captured
 
 
-def fingerprint_endpoints(endpoints: list[dict[str, Any]]) -> str:
-    keys = sorted(
-        f"{item.get('method', '')}:{item.get('path') or item.get('route') or ''}"
-        for item in endpoints
-    )
-    return "|".join(keys)
-
-
-def load_readonly_capabilities(settings: Settings | None = None) -> dict[str, Any] | None:
-    cfg = settings or get_settings()
-    path = _probe_dir(cfg) / "capabilities_readonly.json"
-    if not path.exists():
-        return None
-    loaded = json.loads(path.read_text(encoding="utf-8"))
-    return loaded if isinstance(loaded, dict) else None
-
-
 def load_write_capabilities(settings: Settings | None = None) -> dict[str, Any] | None:
     cfg = settings or get_settings()
     path = _probe_dir(cfg) / "capabilities.json"
@@ -221,10 +204,3 @@ def load_write_capabilities(settings: Settings | None = None) -> dict[str, Any] 
         return None
     loaded = json.loads(path.read_text(encoding="utf-8"))
     return loaded if isinstance(loaded, dict) else None
-
-
-def capability_or_null(records: dict[str, CapabilityRecord], key: str) -> dict[str, Any]:
-    record = records.get(key)
-    if record is None:
-        return CapabilityRecord(semantic=key, available=None).model_dump()
-    return record.model_dump()

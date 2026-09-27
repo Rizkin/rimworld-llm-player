@@ -24,13 +24,6 @@ CORPUS_RUNTIME_RELPATHS: tuple[str, ...] = (
     "sources/source_index.json",
 )
 
-INDEX_FILENAMES: tuple[str, ...] = (
-    "topic_index.json",
-    "keyword_index.json",
-    "entity_index.json",
-    "strategy_index.json",
-)
-
 
 def load_json_object(path: Path) -> dict[str, Any]:
     """Load a JSON object from ``path``; empty dict if missing."""

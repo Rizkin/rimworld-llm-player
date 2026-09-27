@@ -42,14 +42,9 @@ class ResolveStrategy(StrEnum):
     DETERMINISTIC_NAME = "DETERMINISTIC_NAME"
 
 
-# No in-repo DTO carries a colony/site/outpost name. See endpoints.json close route.
-ROUTE_NOT_ALLOWLISTED = "route not allowlisted"
-
 ALERT_DETECTED = "Blocking dialog detected"
 ALERT_NAMED = "Naming dialog auto-resolved"
 ALERT_ESCALATED = "Unknown dialog escalated"
-
-DIALOG_ALERTS = frozenset({ALERT_DETECTED, ALERT_NAMED, ALERT_ESCALATED})
 
 # One attempt per handle() call. Exhaustion is 1–3, then escalate.
 MIN_ATTEMPTS = 1

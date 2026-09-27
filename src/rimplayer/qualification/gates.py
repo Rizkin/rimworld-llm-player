@@ -362,24 +362,3 @@ def refuse_live_phase(phase: str, run: QualificationRun | None) -> str:
         f"but live phase `{phase}` is not enabled on this landing "
         f"(status={run.gate_status(phase)}). Do not start Gate 9B."
     )
-
-
-def mark_not_run_phases(run: QualificationRun) -> None:
-    for name, status in list(run.gates.items()):
-        if name == "offline":
-            continue
-        if status == EvidenceLevel.NOT_RUN.value:
-            run.phase_dir(
-                {
-                    "cloud": "02_cloud",
-                    "lifecycle": "03_lifecycle",
-                    "dialogs": "07_dialogs",
-                    "actions": "05_actions",
-                    "combat": "09_combat",
-                    "hierarchy": "20_integrated",
-                    "dashboard": "18_dashboard",
-                    "faults": "19_fault_injection",
-                    "dlc": "17_dlc",
-                    "five-day": "21_qualification",
-                }.get(name, "21_qualification")
-            )

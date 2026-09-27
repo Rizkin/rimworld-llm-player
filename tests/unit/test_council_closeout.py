@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import httpx
-import pytest
 from openai import APITimeoutError
 
 from rimplayer.cloud.failures import classify_http_failure, classify_timeout_chain, failure_details

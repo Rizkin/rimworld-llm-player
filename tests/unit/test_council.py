@@ -11,7 +11,7 @@ from rimplayer.config import Settings
 from rimplayer.council.analysts import run_guardian_analysts
 from rimplayer.council.arbiter import arbitrate, guardian_beats
 from rimplayer.council.baseline import baseline_survival_directive, extend_previous_directive
-from rimplayer.council.candidates import collect_report_candidates, prune_candidates_for_packet
+from rimplayer.council.candidates import collect_report_candidates
 from rimplayer.council.catalog import ObjectiveKind, is_catalog_id
 from rimplayer.council.client import (
     COUNCIL_MODEL,
@@ -28,7 +28,6 @@ from rimplayer.council.digest import build_execution_digest
 from rimplayer.council.emergency import (
     EscalationReason,
     build_emergency_amendment,
-    evaluate_level_c,
     merge_constraints,
     needle_failure_escalates,
     resume_conditions_met,
@@ -64,7 +63,6 @@ from rimplayer.council.scheduler import CouncilScheduler, assert_council_cadence
 from rimplayer.council.snapshot import (
     assert_snapshot_identity_stable,
     build_council_snapshot,
-    project_council_snapshot,
 )
 from rimplayer.council.store import MemoryCouncilStore
 from rimplayer.council.synthesis import build_synthesis_packet

@@ -458,23 +458,6 @@ async def _personality_e2e(
     return evidence
 
 
-def _list_memories(ledger: Ledger, run_id: str) -> list[dict[str, Any]]:
-    with ledger._lock:  # noqa: SLF001 — qualification read of strategic_memory
-        rows = ledger._conn.execute(  # noqa: SLF001
-            "SELECT kind, payload_json FROM strategic_memory WHERE run_id = ? ORDER BY created_at",
-            (run_id,),
-        ).fetchall()
-    out: list[dict[str, Any]] = []
-    for row in rows:
-        item = dict(row)
-        try:
-            item["payload"] = json.loads(str(item.pop("payload_json") or "{}"))
-        except json.JSONDecodeError:
-            item["payload"] = {}
-        out.append(item)
-    return out
-
-
 def _read_heartbeat(ledger: Ledger, run_id: str) -> dict[str, Any] | None:
     with ledger._lock:  # noqa: SLF001
         row = ledger._conn.execute(  # noqa: SLF001

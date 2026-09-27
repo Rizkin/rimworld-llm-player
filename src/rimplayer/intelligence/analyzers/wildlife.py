@@ -11,7 +11,6 @@ from rimplayer.intelligence.models.wildlife import (
     OpportunityKind,
     PredatorRiskBand,
     WildlifeDossier,
-    WildlifeOpportunity,
 )
 
 
@@ -68,15 +67,3 @@ def analyze_wildlife_strategy(dossier: WildlifeDossier) -> dict[str, object]:
         "opportunity_count": len(dossier.opportunities),
         "auto_designate_forbidden": True,
     }
-
-
-def wildlife_opportunities_by_kind(
-    opportunities: list[WildlifeOpportunity],
-) -> dict[str, list[WildlifeOpportunity]]:
-    """Group opportunities by kind for strategy briefs."""
-    out: dict[str, list[WildlifeOpportunity]] = {
-        kind.value: [] for kind in OpportunityKind
-    }
-    for opp in opportunities:
-        out.setdefault(opp.kind.value, []).append(opp)
-    return out

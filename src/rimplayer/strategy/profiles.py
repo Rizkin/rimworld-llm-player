@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import re
 from pathlib import Path
 
@@ -290,16 +289,6 @@ def save_custom_profile(directory: Path, profile: StrategyProfile) -> Path:
         raise ValueError("profile path escaped the runtime directory")
     path.write_text(profile.model_dump_json(indent=2), encoding="utf-8")
     return path
-
-
-def load_profiles(directory: Path) -> list[StrategyProfile]:
-    if not directory.exists():
-        return []
-    loaded: list[StrategyProfile] = []
-    for path in sorted(directory.glob("*.json")):
-        payload = json.loads(path.read_text(encoding="utf-8"))
-        loaded.append(StrategyProfile.model_validate(payload))
-    return loaded
 
 
 def _slug(name: str) -> str:

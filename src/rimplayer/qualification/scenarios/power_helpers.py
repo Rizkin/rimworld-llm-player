@@ -88,15 +88,6 @@ POWER_RESPONSE_KINDS = frozenset(
     }
 )
 POWER_RESPONSE_WORK = frozenset({"Construction", "Crafting", "Hauling"})
-POWER_JOB_TOKENS = (
-    "power",
-    "generator",
-    "battery",
-    "conduit",
-    "flick",
-    "repair",
-    "construct",
-)
 
 
 def _def_name(row: dict[str, Any]) -> str:

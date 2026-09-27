@@ -19,7 +19,7 @@ from rimplayer.knowledge.loader import (
     resolve_kb_root,
     version_compatible,
 )
-from rimplayer.knowledge.models import KnowledgeCard, KnowledgeClass, SourceReference
+from rimplayer.knowledge.models import KnowledgeCard, SourceReference
 from rimplayer.knowledge.rag.documents import (
     authoritative_fact_excluded,
     card_to_rag_document,
@@ -446,10 +446,3 @@ def compile_rag_documents(
     _ensure_stub_dirs(out)
 
     return RagCompileManifest.model_validate(manifest_body)
-
-
-def compile_counts_by_type(documents: Sequence[RagDocument]) -> dict[str, int]:
-    counts: dict[str, int] = {kc.value: 0 for kc in KnowledgeClass}
-    for doc in documents:
-        counts[doc.knowledge_type.value] = counts.get(doc.knowledge_type.value, 0) + 1
-    return counts

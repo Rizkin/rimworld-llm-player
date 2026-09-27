@@ -434,15 +434,3 @@ class CacheEndpointReport(BaseModel):
     ttl: float | None = None
     immediate_verification_safe: bool | None = None
     realtime_alternative: str | None = None
-
-
-class CapabilityRecord(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    semantic: str
-    available: bool | None = None
-    method: str | None = None
-    route: str | None = None
-    selected_mode: str | None = None
-    notes: str | None = None
-    last_result: str | None = None

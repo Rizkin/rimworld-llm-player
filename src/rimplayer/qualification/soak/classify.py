@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from enum import StrEnum
-from typing import Any
 
 from rimplayer.qualification.soak.constants import (
     RESULT_CLEAN_PASS,
@@ -71,24 +70,3 @@ def classify_soak_result(
     if process_recovery_used or save_recovery_used:
         return SoakResultClass.COMPLETED_WITH_RECOVERY
     return SoakResultClass.CLEAN_50D_PASS
-
-
-def classify_from_summary(summary: dict[str, Any]) -> SoakResultClass:
-    return classify_soak_result(
-        elapsed_ticks_value=int(summary.get("elapsed_ticks") or 0),
-        target_ticks=int(summary.get("target_ticks") or TARGET_ELAPSED_TICKS),
-        population_end=int(summary.get("population_end") or 0),
-        engineering_failure=bool(summary.get("engineering_failure")),
-        controller_stayed_up=bool(summary.get("controller_stayed_up", True)),
-        dashboard_truthful_or_one_restart=bool(
-            summary.get("dashboard_truthful_or_one_restart", True)
-        ),
-        manual_intervention=bool(summary.get("manual_intervention")),
-        rollback_used=bool(summary.get("rollback_used")),
-        process_recovery_used=bool(summary.get("process_recovery_used")),
-        save_recovery_used=bool(summary.get("save_recovery_used")),
-        unresolved_engineering=bool(summary.get("unresolved_engineering")),
-        normal_profile_untouched=bool(summary.get("normal_profile_untouched", True)),
-        refused=bool(summary.get("refused")),
-        harness_only=bool(summary.get("harness_only")),
-    )

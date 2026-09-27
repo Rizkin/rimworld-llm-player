@@ -180,13 +180,6 @@ _FAST_DEPENDENCY_SEED = frozenset(
 
 _ALL_DOMAINS = frozenset(IntelDomain)
 
-_CLASS_FROM_BOUNDARY: dict[RefreshTrigger, RefreshClass] = {
-    RefreshTrigger.FULL_STARTUP: RefreshClass.FULL_STARTUP,
-    RefreshTrigger.COMMANDER_BOUNDARY: RefreshClass.COMMANDER_REFRESH,
-    RefreshTrigger.GRAND_BOUNDARY: RefreshClass.GRAND_REFRESH,
-    RefreshTrigger.STRATEGIC_POLL: RefreshClass.FAST_DEPENDENCY,
-}
-
 
 def expand_dependencies(domains: set[IntelDomain]) -> set[IntelDomain]:
     """Close domain set under DOMAIN_DEPENDENTS."""

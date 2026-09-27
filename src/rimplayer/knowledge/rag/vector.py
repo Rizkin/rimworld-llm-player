@@ -81,11 +81,6 @@ class VectorLoadResult:
         return self.artifacts is not None and self.status is VectorIndexStatus.ENABLED
 
 
-def default_vector_dir(rag_runtime_dir: Path | None = None) -> Path:
-    root = rag_runtime_dir if rag_runtime_dir is not None else Path("runtime/knowledge/rag")
-    return (root / "vector").resolve()
-
-
 def document_embedding_text(document: RagDocument) -> str:
     """Stable text used for document embedding (title + topics + body)."""
     topics = " ".join(document.topics)

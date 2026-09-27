@@ -23,7 +23,6 @@ from rimplayer.qualification.soak.constants import (
     CHECKPOINT_DAYS,
     DEFAULT_DASHBOARD_PORT,
     DEFAULT_TARGET_DAYS,
-    SOAK_COMMANDER_DAYS,
     SOAK_GRAND_DAYS,
     SOAK_NEEDLE_HOURS,
     TARGET_ELAPSED_TICKS,
@@ -53,8 +52,6 @@ from rimplayer.qualification.soak.watchdogs import (
     ActionSpamTracker,
     PlannerSpamTracker,
     WatchdogFinding,
-    evaluate_dashboard_health,
-    evaluate_db_health,
     evaluate_tick_stall,
 )
 
@@ -481,42 +478,3 @@ def apply_progress_and_checkpoints(
         artifacts.write_checkpoint_report(day, report)
         fired.append(day)
     return fired
-
-
-def evaluate_infra_watchdogs(
-    *,
-    db_writable: bool,
-    db_size_bytes: int | None = None,
-    query_latency_ms: float | None = None,
-    dashboard_http_ok: bool = True,
-    dashboard_ws_ok: bool | None = True,
-    heartbeat_ok: bool = True,
-    snapshot_fresh: bool = True,
-    current_run_correct: bool = True,
-) -> list[WatchdogFinding]:
-    findings: list[WatchdogFinding] = []
-    db = evaluate_db_health(
-        writable=db_writable,
-        size_bytes=db_size_bytes,
-        query_latency_ms=query_latency_ms,
-    )
-    if db:
-        findings.append(db)
-    dash = evaluate_dashboard_health(
-        http_ok=dashboard_http_ok,
-        websocket_ok=dashboard_ws_ok,
-        heartbeat_ok=heartbeat_ok,
-        snapshot_fresh=snapshot_fresh,
-        current_run_correct=current_run_correct,
-    )
-    if dash:
-        findings.append(dash)
-    return findings
-
-
-# Cadence re-export for manifest / docs.
-SOAK_CADENCE = {
-    "grand_days": SOAK_GRAND_DAYS,
-    "commander_days": SOAK_COMMANDER_DAYS,
-    "needle_hours": SOAK_NEEDLE_HOURS,
-}

@@ -4,7 +4,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
-from rimplayer.classify import ClassifiedRun, DiagnosticSignals, classify_run
+from rimplayer.classify import DiagnosticSignals, classify_run
 from rimplayer.combat import CombatDirector
 from rimplayer.loop import collect_deterministic_intents
 from rimplayer.map_analyst import MapAnalyst, classify_environment
@@ -566,11 +566,3 @@ def evaluate_catalog() -> dict[str, Any]:
         "missing_failure_classes": missing_failures,
         "rows": rows,
     }
-
-
-def classified_from_live(
-    state: ColonyState,
-    *,
-    signals: DiagnosticSignals | None = None,
-) -> ClassifiedRun:
-    return classify_run(state, days=state.day, signals=signals)

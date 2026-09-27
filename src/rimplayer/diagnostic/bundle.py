@@ -8,7 +8,6 @@ SQLite fields are dumped even when RIMAPI is unreachable.
 from __future__ import annotations
 
 import asyncio
-import json
 import sqlite3
 from datetime import UTC, datetime
 from typing import Any
@@ -502,7 +501,3 @@ def format_bundle_summary(payload: dict[str, Any]) -> str:
         f"dashboard={dash.get('health')} "
         f"failures={(payload.get('failures') or {}).get('count', 0)}"
     )
-
-
-def dump_bundle_pretty(payload: dict[str, Any]) -> str:
-    return json.dumps(payload, indent=2, default=str)

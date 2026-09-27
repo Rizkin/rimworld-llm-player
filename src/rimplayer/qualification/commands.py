@@ -1398,12 +1398,3 @@ def cmd_qualify(
 
     print(f"unknown qualify phase: {phase}")
     return 2
-
-
-def assert_cloud_blocked_without_offline(settings: Settings) -> None:
-    run = create_run(settings.artifacts_dir)
-    try:
-        require_offline_pass(run, "cloud")
-    except GateBlocked:
-        return
-    raise AssertionError("cloud should be blocked when offline is NOT_RUN")
