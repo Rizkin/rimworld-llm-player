@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from rimplayer.config import Settings
+from rimplayer.lifecycle import SimulationStalledError
 from rimplayer.qualification.soak.artifacts import (
     SoakArtifactDir,
     progress_row,
@@ -54,6 +55,7 @@ from rimplayer.qualification.soak.watchdogs import (
     WatchdogFinding,
     evaluate_tick_stall,
 )
+from rimplayer.terminal import build_stall_closeout
 
 
 class SoakHarnessRefused(RuntimeError):
@@ -372,17 +374,23 @@ def run_soak_phase(
             target_ticks=int(lock.get("target_ticks") or target_ticks),
         )
     except Exception as exc:  # noqa: BLE001 — crash artifact immediately (I029)
+        closeout = (
+            build_stall_closeout(exc, run_id=None, incident_id=None)
+            if isinstance(exc, SimulationStalledError)
+            else None
+        )
         crash = art.write_crash_artifact(
             {
                 "exception_type": type(exc).__name__,
                 "message": str(exc)[:1000],
                 "automatic_restart": False,
+                "engineering_closeout": closeout,
             }
         )
         summary = {
             "ok": False,
             "result_class": SoakResultClass.ENGINEERING_FAIL.value,
-            "reason": "controller_crash",
+            "reason": closeout["run_outcome"] if closeout else "controller_crash",
             "crash_artifact": str(crash),
             "controller_stayed_up": False,
             "artifact_dir": str(art.root),

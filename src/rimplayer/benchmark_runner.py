@@ -39,6 +39,7 @@ from rimplayer.models import (
 from rimplayer.observer import Observer
 from rimplayer.pause_coordinator import PauseCoordinator
 from rimplayer.saves import SaveManager
+from rimplayer.terminal import stall_run_outcome
 from rimplayer.tile_select import RANDOM_CLIMATES, pick_benchmark_assignments
 from rimplayer.watchdog import Watchdog
 
@@ -723,7 +724,14 @@ class BenchmarkRunner:
                 # Tick-progress stall only; harness status ENGINEERING (not IN_PROGRESS).
                 row["outcome"] = RunStatus.ENGINEERING.value
                 row["classified_outcome"] = RunStatus.ENGINEERING.value
-                row["failure"] = EngineeringFailure.ENGINEERING_SIMULATION_STALLED.value
+                row["failure"] = (
+                    EngineeringFailure.ENGINEERING_SIMULATION_STALLED.value
+                    if exc.incident_class is None
+                    else stall_run_outcome(exc)
+                )
+                row["subreason"] = exc.subreason
+                row["deadline_stage"] = exc.deadline_stage
+                row["incident_class"] = exc.incident_class
             else:
                 row["outcome"] = EngineeringFailure.OTHER_CLASSIFIED.value
                 row["classified_outcome"] = RunStatus.IN_PROGRESS.value

@@ -26,6 +26,7 @@ from rimplayer.launcher import (
     rimworld_pid,
     rimworld_pids,
 )
+from rimplayer.lifecycle import SimulationStalledError
 from rimplayer.loop import GameLoop
 from rimplayer.map_analyst import MapAnalyst
 from rimplayer.models import (
@@ -40,6 +41,7 @@ from rimplayer.qualification.levels import EvidenceLevel
 from rimplayer.qualification.lifecycle import _build_runtime, probe_bridge_health
 from rimplayer.qualification.run import MatrixRow, QualificationRun
 from rimplayer.state import pawn_need
+from rimplayer.terminal import build_stall_closeout, lifecycle_incident_id
 from rimplayer.tile_select import GATE4_CLIMATES, RANDOM_CLIMATES, pick_random_tiles, pick_start_tiles
 
 PHASE_DIR = "21_qualification"
@@ -59,6 +61,7 @@ CONTROLLER_CRITICAL = frozenset(
         EngineeringFailure.MOD_CONFIGURATION_FAILURE.value,
         EngineeringFailure.LIFECYCLE_BLOCK.value,
         EngineeringFailure.UNHANDLED_DIALOG.value,
+        EngineeringFailure.ENGINEERING_SIMULATION_STALLED.value,
         EngineeringFailure.SAVE_FAILURE.value,
         EngineeringFailure.SAVE_RECOVERY_FAILURE.value,
         "ISOLATION_REQUIRED",
@@ -598,6 +601,26 @@ async def _run_one_colony(
     )
     try:
         payload = await loop.run(max_days=MAX_DAYS)
+    except SimulationStalledError as exc:
+        closeout = build_stall_closeout(
+            exc,
+            run_id=loop.run_id,
+            incident_id=lifecycle_incident_id(life),
+            telemetry=dict(life.last_recovery_telemetry),
+        )
+        row.update(
+            {
+                "failure_class": closeout["run_outcome"],
+                "reason": closeout["run_outcome"],
+                "engineering_closeout": closeout,
+                "population_start": prepared.get("population_start"),
+                "population_end": observer.state.derived.living_colonists,
+                "elapsed_s": round(time.time() - started, 3),
+            }
+        )
+        row["classification"] = classify_colony_row(row)
+        (colony_dir / "summary.json").write_text(json.dumps(row, indent=2), encoding="utf-8")
+        return row
     except Exception as exc:  # noqa: BLE001 — count attempt, classify controller
         row.update(
             {

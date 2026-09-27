@@ -388,6 +388,18 @@ SCENARIOS: tuple[RegressionScenario, ...] = (
         ),
     ),
     RegressionScenario(
+        id="simulation_stalled",
+        expected_outcome=RunStatus.IN_PROGRESS.value,
+        expected_failure=EngineeringFailure.ENGINEERING_SIMULATION_STALLED.value,
+        ended=True,
+        continue_play=False,
+        days=2,
+        signals=DiagnosticSignals(simulation_stalled=True),
+        build_state=lambda: _state(
+            day=2, game_tick=187925, paused=True, pawns=[{"id": 1}], resources={"edible_nutrition": 8}
+        ),
+    ),
+    RegressionScenario(
         id="save_failure",
         expected_outcome=RunStatus.IN_PROGRESS.value,
         expected_failure=EngineeringFailure.SAVE_FAILURE.value,

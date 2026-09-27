@@ -31,7 +31,7 @@ from rimplayer.launcher import (
     windows_compat_runas_admin,
 )
 from rimplayer.ledger import Ledger
-from rimplayer.lifecycle import Lifecycle
+from rimplayer.lifecycle import Lifecycle, SimulationStalledError
 from rimplayer.logging import get_logger, setup_logging
 from rimplayer.loop import GameLoop
 from rimplayer.map_analyst import MapAnalyst
@@ -1150,12 +1150,42 @@ async def cmd_run(settings: Settings, max_days: int | None) -> int:
         demo_path.write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
         print(json.dumps(payload, indent=2, default=str))
         return 0
+    except SimulationStalledError as exc:
+        return _stall_terminal(settings, exc, run_id=loop.run_id, lifecycle=lifecycle)
     except Exception:
         log.exception("controller crash")
         return 2
     finally:
         await transport.aclose()
         ledger.close()
+
+
+def _stall_terminal(
+    settings: Settings, exc: SimulationStalledError, *, run_id: str | None, lifecycle: object
+) -> int:
+    from rimplayer.terminal import (
+        build_stall_closeout,
+        lifecycle_incident_id,
+        write_stall_closeout,
+    )
+
+    payload = build_stall_closeout(
+        exc,
+        run_id=run_id,
+        incident_id=lifecycle_incident_id(lifecycle),
+        telemetry=dict(getattr(lifecycle, "last_recovery_telemetry", {}) or {}),
+    )
+    path = write_stall_closeout(settings.artifacts_dir, payload)
+    payload["closeout_path"] = str(path)
+    log.error(
+        "engineering terminal run_outcome=%s subreason=%s stage=%s incident=%s",
+        payload["run_outcome"],
+        payload["subreason"],
+        payload["deadline_stage"],
+        payload["incident_id"],
+    )
+    print(json.dumps(payload, indent=2, default=str))
+    return int(payload["exit_code"])
 
 
 

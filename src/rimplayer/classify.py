@@ -14,6 +14,7 @@ class DiagnosticSignals:
     api_wedged: bool = False
     lifecycle_block: bool = False
     unhandled_dialog: bool = False
+    simulation_stalled: bool = False
     save_failure: bool = False
     save_recovery_failure: bool = False
     mod_config_failure: bool = False
@@ -97,6 +98,7 @@ def classify_run(
         EngineeringFailure.MOD_CONFIGURATION_FAILURE.value,
         EngineeringFailure.LIFECYCLE_BLOCK.value,
         EngineeringFailure.UNHANDLED_DIALOG.value,
+        EngineeringFailure.ENGINEERING_SIMULATION_STALLED.value,
         EngineeringFailure.SAVE_FAILURE.value,
         EngineeringFailure.SAVE_RECOVERY_FAILURE.value,
     }:
@@ -163,6 +165,8 @@ def _engineering_failure(state: ColonyState, sig: DiagnosticSignals) -> str | No
         return EngineeringFailure.LIFECYCLE_BLOCK.value
     if sig.unhandled_dialog:
         return EngineeringFailure.UNHANDLED_DIALOG.value
+    if sig.simulation_stalled:
+        return EngineeringFailure.ENGINEERING_SIMULATION_STALLED.value
     if sig.save_recovery_failure:
         return EngineeringFailure.SAVE_RECOVERY_FAILURE.value
     if sig.save_failure:
