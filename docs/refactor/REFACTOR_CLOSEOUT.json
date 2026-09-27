@@ -1,0 +1,121 @@
+{
+  "schema": "REFACTOR_CLOSEOUT_V1",
+  "task": "GITHUB-BACKUP-AND-REFACTOR-01 sections 4-6",
+  "repo": "Rizkin/rimworld-llm-player (PRIVATE)",
+  "branch": "refactor/efficiency-prune-01",
+  "backup": {
+    "branch": "backup/pre-refactor-20260927",
+    "tag": "pre-refactor-20260927",
+    "sha": "52177cee9d4ae999a90c3412b5a94a73c6e9b228",
+    "default_branch_unchanged": true
+  },
+  "commits": [
+    {"sha": "d9685e1", "subject": "chore: remove confirmed dead and obsolete code", "scope": "DEAD_CONFIRMED only + inventory"},
+    {"sha": "6cfde91", "subject": "refactor: simplify active implementation without behavior change", "scope": "2 duplicate-helper groups collapsed, outside fence"},
+    {"sha": "(this commit)", "subject": "docs: add refactor closeout", "scope": "this file only"}
+  ],
+  "prune_sha_note": "Prune branch tip is the commit that adds this file; its SHA and the remote SHA are verified after push and reported in the handoff summary.",
+  "inventory": "docs/refactor/REFACTOR_INVENTORY.json (+ .md)",
+  "metrics": {
+    "python_loc_tracked": {"before": 192308, "after": 190591, "delta": -1717},
+    "python_files_tracked": {"before": 590, "after": 584, "delta": -6},
+    "src_rimplayer_modules": {"before": 318, "after": 317, "delta": -1},
+    "src_rimplayer_loc": {"before": 106586, "after": 106199, "delta": -387},
+    "dependencies_core": {"before": 6, "after": 6, "delta": 0},
+    "dependencies_optional": {"before": 14, "after": 10, "delta": -4},
+    "optional_extras": {"before": ["openai", "needle", "planner", "rag", "dev"], "after": ["openai", "needle", "rag", "dev"]},
+    "cli_top_level_commands": {"before": 11, "after": 11, "delta": 0},
+    "cli_commands_incl_subcommands": {"before": 13, "after": 13, "delta": 0},
+    "settings_fields": {"before": 91, "after": 91, "delta": 0},
+    "tests_collected": {"before": 1260, "after": 1260, "delta": 0},
+    "test_files": {"before": 168, "after": 168, "delta": 0},
+    "ruff_errors": {"before": 43, "after": 30, "delta": -13, "note": "all 30 remaining are pre-existing, in scripts/hierarchy_sim (EXPERIMENTAL, kept, not edited)"},
+    "mypy_errors": {"before": 11, "after": 11, "delta": 0, "note": "same 11 pre-existing errors in dashboard/projection.py (9), benchmark_runner.py (1), cli.py (1; line moved 1260->1232)"},
+    "duplicate_implementations_removed": 3,
+    "duplicate_groups_collapsed": 2,
+    "dead_modules_removed": 1,
+    "dead_scripts_removed": 5,
+    "dead_top_level_symbols_removed": 32,
+    "dead_conditional_branches_removed": 0,
+    "unused_optional_dependencies_removed": 4,
+    "unused_test_imports_removed": 4,
+    "measurement": "LOC = physical lines (str.splitlines) of git-tracked .py; CLI via argparse build_parser(); settings = Settings.model_fields; tests = pytest --collect-only"
+  },
+  "deleted": {
+    "modules": ["src/rimplayer/intelligence/models/provenance.py"],
+    "scripts": [
+      "scripts/minimal_core_02_cli_surgery.py",
+      "scripts/minimal_core_02_discover.py",
+      "scripts/minimal_core_02_fix_rewrites.py",
+      "scripts/minimal_core_02_freeze.py",
+      "scripts/minimal_core_02_prune.py"
+    ],
+    "dependencies": ["planner extra: langchain, langchain-core, langgraph, langchain-openai"],
+    "symbols": "see REFACTOR_INVENTORY.json dead_confirmed_removed",
+    "why": "0 references in any tracked tree, untracked artifact harnesses, docs, frontend, CLI, config, entry points, dynamic imports, or SQLite schema; one-shot scripts already applied with frozen outputs"
+  },
+  "simplified": [
+    "RIMAPI candidate URL order x3 -> rimplayer.config.rimapi_candidate_urls (cli keeps doctor_rimapi_candidate_urls alias; no new import cost for cli)",
+    "npm command resolution x2 -> rimplayer.diagnostic.offline.npm_command"
+  ],
+  "kept": {
+    "LEGACY_FALLBACK": [
+      "rimplayer.grand_strategy.* (Grand RUNTIME=DISABLED under council_enabled; legacy path iff council_enabled=false)",
+      "rimplayer.strategy.commander, rimplayer.planner.commander_client (Commander legacy path)",
+      "rimplayer.observer_day, rimplayer.replay (historical gate harnesses; tests only, no CLI)"
+    ],
+    "EXPERIMENTAL": [
+      "rimplayer.analysis_telemetry (imported by untracked overnight campaign controller on disk)",
+      "rimplayer.knowledge.rag.vector / embeddings / hybrid (vector RAG, rag_vector_enabled=False)",
+      "rimplayer.latency.depth_models (Needle depth inspect/hash; tools/latency)",
+      "scripts/hierarchy_sim/* (used by tools/grand_model_space_bunny and tools/guardian_council_v2)"
+    ],
+    "dead_but_fenced_not_removed": "see REFACTOR_INVENTORY.json dead_fenced_not_removed (launcher, lifecycle, council, verification, world_cache, planner tools/router/semantic_registry, strategy.models)"
+  },
+  "fence_unchanged": {
+    "verified_by": "git diff 52177ce..6cfde91 over all fence files is empty",
+    "files": [
+      "executor.py", "authorization.py", "verification.py", "launcher.py", "saves.py", "progress_detector.py",
+      "watchdog.py", "watchdogs/*", "lifecycle.py", "stall_incident.py", "observer.py", "world_cache.py",
+      "transport.py", "council/*", "planner/needle.py", "planner/tools.py", "planner/semantic_registry.py",
+      "planner/router.py", "strategy/needle_*.py", "strategy/tool_index.py", "strategy/models.py", "reflexes.py",
+      "planner/openrouter_client.py", "openrouter_budget.py", "cloud/*", "ledger.py", "grand_strategy/store.py",
+      "intelligence/store.py", "dashboard/repository.py", "loop.py"
+    ],
+    "invariants": {
+      "action_executor_single_writer": "UNCHANGED",
+      "stall_contract_60s_180s": "UNCHANGED",
+      "council_needle_reflex_shape": "UNCHANGED",
+      "profile_isolation_modsconfig_order": "UNCHANGED",
+      "sqlite_ledger_schema": "UNCHANGED",
+      "openrouter_transcript_capture": "UNCHANGED"
+    }
+  },
+  "checks": {
+    "ruff_check": {"before": "FAIL (43, pre-existing)", "after": "FAIL (30, pre-existing subset, 0 new)"},
+    "mypy_src_rimplayer": {"before": "FAIL (11, pre-existing)", "after": "FAIL (same 11, 0 new)"},
+    "pytest_q": {
+      "before": "4 failed, 1254 passed, 2 skipped",
+      "after": "4 failed, 1254 passed, 2 skipped (identical set)",
+      "pre_existing_failures": [
+        "tests/unit/test_qualification_harness.py::test_faults_offline_suite_passes",
+        "tests/unit/test_regression_smoke.py::test_regression_smoke_catalog_and_ai_outage",
+        "tests/unit/test_regressions.py::test_regression_catalog_matches_expected_classifications",
+        "tests/unit/test_regressions.py::test_every_engineering_failure_has_a_scenario"
+      ],
+      "pre_existing_cause": "EngineeringFailure.ENGINEERING_SIMULATION_STALLED has no regression scenario in rimplayer.regressions.SCENARIOS"
+    },
+    "package_build": {
+      "command": "python -m build (isolated, from git archive export)",
+      "before": "PASS", "after": "PASS",
+      "wheel_diff": "only rimplayer/intelligence/models/provenance.py removed; Provides-Extra planner removed"
+    },
+    "check_project_state": {"before": "FAIL (pre-existing: blocker B-HIERARCHY-STAMP non-canonical STATUS RESOLVED)", "after": "FAIL (same)"},
+    "new_failures": 0,
+    "not_run": [
+      "live RimWorld/RIMAPI tests (offline-only task; RimWorld may be running)",
+      "dashboard npm test / npm run build (frontend untouched)"
+    ]
+  },
+  "push_policy": {"pushed_branches": ["refactor/efficiency-prune-01"], "force_push": false, "merged": false, "pr_opened": false}
+}
