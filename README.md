@@ -6,6 +6,8 @@ Deterministic systems own lifecycle, safety, food, medical care, combat, and rec
 
 **Status:** see [PROJECT_STATE.md](PROJECT_STATE.md) (single source of truth). Do not add parallel STATUS / CHECKLIST / ERROR_LOG trackers at repo root.
 
+**Posture:** project is parked (`PROJECT_POSTURE=PAUSED_BY_OPERATOR`, `NO_AUTORUN=true`). Next engineering phase is V2.1 Phase 0.5 (measure first), only on explicit operator GO. Canonical branch is `main`; rollback tag `pre-refactor-20260927`. See "V2.1 POSTURE (PARKED) AND RESUMPTION ORDER" in [PROJECT_STATE.md](PROJECT_STATE.md).
+
 ## Requirements
 
 - Python >= 3.11
@@ -22,7 +24,7 @@ python -m venv .venv
 pip install -e ".[dev]"
 ```
 
-Optional extras: `needle`, `planner`, `openai`, `rag`.
+Optional extras: `openai`, `needle`, `rag`, `dev`.
 
 Copy `.env.example` to `.env` and set paths/keys.
 
@@ -49,6 +51,8 @@ python -m rimplayer dashboard-check
 python -m rimplayer report <run-id>
 python -m rimplayer diagnose full
 ```
+
+Top-level commands (11): `doctor`, `probe`, `observe`, `run`, `benchmark`, `report`, `dashboard`, `dashboard-check`, `qualify`, `diagnose`, `capabilities`.
 
 `run` refuses unless the isolated session is `BOT_DISPOSABLE_TEST`. `qualify pre50` checks readiness only — it never starts the 50-day soak. `dashboard` is read-only against SQLite at `http://127.0.0.1:8787`.
 
