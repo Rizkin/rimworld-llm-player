@@ -139,4 +139,5 @@ class RimApiQueueHealth:
             route=route,
             error_message="RIMAPI queue suspected wedged; traffic paused",
             is_mutation=is_mutation,
+            request_delivered=False,
         )

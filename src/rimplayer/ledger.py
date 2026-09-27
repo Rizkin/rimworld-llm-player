@@ -597,6 +597,7 @@ class Ledger:
             self._migrate_grand_strategy()
             self._migrate_failures()
             self._migrate_metric_samples()
+            self._migrate_actions()
             self._conn.execute("PRAGMA journal_mode=WAL")
             self._conn.commit()
 
@@ -643,6 +644,14 @@ class Ledger:
         for column, decl in _METRIC_SAMPLE_COLUMNS:
             if column not in existing:
                 self._conn.execute(f"ALTER TABLE dashboard_metric_samples ADD COLUMN {column} {decl}")
+
+    def _migrate_actions(self) -> None:
+        """Additive mutation outcome label (RP2-020). Historical rows keep NULL."""
+        existing = {
+            str(row["name"]) for row in self._conn.execute("PRAGMA table_info(actions)").fetchall()
+        }
+        if "outcome_class" not in existing:
+            self._conn.execute("ALTER TABLE actions ADD COLUMN outcome_class TEXT")
 
     def close(self) -> None:
         with self._lock:
@@ -711,6 +720,7 @@ class Ledger:
         args: dict[str, Any],
         result: str,
         category: str | None = None,
+        outcome_class: str | None = None,
     ) -> None:
         with self._lock:
             self._conn.execute(
@@ -718,8 +728,8 @@ class Ledger:
                 INSERT OR REPLACE INTO actions(
                     intent_id, run_id, timeline_id, game_tick, map_id, world_seed,
                     starting_tile, source, kind, semantic, priority, args_json,
-                    result, category, created_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    result, category, created_at, outcome_class
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     intent_id,
@@ -737,6 +747,7 @@ class Ledger:
                     result,
                     category,
                     _now(),
+                    outcome_class,
                 ),
             )
             self._conn.commit()

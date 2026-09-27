@@ -9,6 +9,18 @@ from rimplayer.state import ColonyState, pawn_draft_flag
 
 VerifierFn = Callable[[ActionIntent, ColonyState, ColonyState], ActionResult]
 
+STATE_READBACK_KINDS = frozenset(
+    {
+        "set_draft",
+        "toggle_building_power",
+        "stockpile_create",
+        "growing_zone_create",
+        "bill_add",
+        "blueprint_place",
+    }
+)
+COMPLETION_READBACK_KINDS = frozenset({"goto", "medical_tend", "equip"})
+
 
 def zone_matches_name(zone: dict[str, Any], name: object) -> bool:
     if not isinstance(zone, dict) or name is None:
@@ -163,6 +175,48 @@ class Verifier:
         if kind == "medical_tend":
             patient = state.pawn(int(args["patient_pawn_id"]))
             return patient is not None and not patient.get("bleeding")
+        return False
+
+    def effect_observed(self, intent: ActionIntent, state: ColonyState) -> bool | None:
+        """State readback for the intent's effect; None when no observable field proves it.
+
+        Only fields already read from live RIMAPI state are used. Game speed level is not
+        exposed (Phase 1A), so speed changes are only observable through ``is_paused``.
+        """
+        kind = intent.kind
+        try:
+            if kind == "set_draft":
+                flag = pawn_draft_flag(state.pawn(int(self._args(intent)["pawn_id"])))
+                return None if flag is None else flag == bool(self._args(intent)["is_drafted"])
+            if kind == "toggle_building_power" and not self._power_flag_visible(intent, state):
+                return None
+            if kind in STATE_READBACK_KINDS:
+                return self._already_satisfied(intent, state)
+            if kind in COMPLETION_READBACK_KINDS:
+                return self._completed(intent, state)
+            if kind == "pause":
+                return state.paused
+            if kind == "set_speed":
+                speed = self._args(intent).get("speed")
+                if speed is None:
+                    return None
+                return state.paused if int(speed) == 0 else not state.paused
+        except (KeyError, TypeError, ValueError):
+            return None
+        return None
+
+    def _power_flag_visible(self, intent: ActionIntent, state: ColonyState) -> bool:
+        args = self._args(intent)
+        building_id = int(args.get("buildingId") or args.get("building_id") or 0)
+        for row in state.buildings or []:
+            if not isinstance(row, dict):
+                continue
+            try:
+                rid = int(row.get("id") or row.get("thing_id") or 0)
+            except (TypeError, ValueError):
+                continue
+            if rid == building_id:
+                return any(key in row for key in ("power_on", "PowerOn", "SwitchIsOn"))
         return False
 
     def _immediate_satisfied(self, intent: ActionIntent, state: ColonyState) -> bool:

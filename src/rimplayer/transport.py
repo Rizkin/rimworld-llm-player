@@ -15,6 +15,8 @@ log = get_logger(__name__)
 
 READ_METHODS = {"GET", "HEAD"}
 MAX_READ_RETRIES = 2
+# No connection was established, so the server cannot have applied the request.
+_UNDELIVERED_ERRORS = (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout)
 
 
 def _is_mutation(method: str) -> bool:
@@ -33,6 +35,7 @@ def classify_response(
     raw_text: str | None,
     network_error: str | None = None,
     is_mutation: bool,
+    request_delivered: bool | None = None,
 ) -> TransportResult:
     if network_error:
         return TransportResult(
@@ -43,6 +46,7 @@ def classify_response(
             raw_text=raw_text,
             error_message=network_error,
             is_mutation=is_mutation,
+            request_delivered=request_delivered,
         )
     if raw_text is None:
         return TransportResult(
@@ -193,6 +197,7 @@ class Transport:
                     route=route,
                     error_message="mutations blocked",
                     is_mutation=True,
+                    request_delivered=False,
                 )
         if self.lifecycle_exclusive and not lifecycle:
             return TransportResult(
@@ -201,6 +206,7 @@ class Transport:
                 route=route,
                 error_message="lifecycle exclusive mode",
                 is_mutation=mutation,
+                request_delivered=False,
             )
         if not lifecycle:
             self.queue_health.remember_request(method_u, route, is_mutation=mutation)
@@ -307,6 +313,7 @@ class Transport:
                 raw_text=None,
                 network_error=str(exc),
                 is_mutation=is_mutation,
+                request_delivered=False if isinstance(exc, _UNDELIVERED_ERRORS) else None,
             )
         return classify_response(
             method=method,

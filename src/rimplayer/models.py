@@ -181,6 +181,8 @@ class TransportResult(BaseModel):
     error_message: str | None = None
     retried: bool = False
     is_mutation: bool = False
+    # False only when the request provably never reached RIMAPI; None means unknown.
+    request_delivered: bool | None = None
 
     @property
     def ok(self) -> bool:

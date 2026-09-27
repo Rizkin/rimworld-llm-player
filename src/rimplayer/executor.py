@@ -10,6 +10,7 @@ from rimplayer.intents import ActionIntent
 from rimplayer.ledger import Ledger
 from rimplayer.logging import get_logger
 from rimplayer.models import ActionClass, ActionResult, TransportCategory
+from rimplayer.mutation_outcome import MutationOutcome, classify_outcome
 from rimplayer.pause_coordinator import PauseCoordinator, PauseLease
 from rimplayer.state import ColonyState
 from rimplayer.transport import Transport
@@ -95,6 +96,7 @@ class ActionExecutor:
         self._write_lock = asyncio.Lock()
         self.last_api_error: str | None = None
         self.last_response_data: object | None = None
+        self.last_outcome: MutationOutcome | None = None
         self.mutation_attempts = 0
 
     async def execute(self, intent: ActionIntent) -> ActionResult:
@@ -184,6 +186,7 @@ class ActionExecutor:
                 result = ActionResult.REJECTED
                 self._persist(intent, result, now_tick)
                 return result
+        effect_before = self.verifier.effect_observed(intent, before)
         transport_result = await self.transport.request(
             method,
             route,
@@ -194,6 +197,18 @@ class ActionExecutor:
         skip_after = is_lifecycle and intent.semantic in {"save_game", "quit_game"}
         if transport_result.envelope is not None:
             self.last_response_data = transport_result.envelope.data
+
+        def outcome_for(result: ActionResult, after: ColonyState | None = None) -> MutationOutcome:
+            return classify_outcome(
+                result=result,
+                transport=transport_result,
+                effect_before=effect_before,
+                effect_after=(
+                    None if after is None or skip_after else self.verifier.effect_observed(intent, after)
+                ),
+                immediate=intent.action_class == ActionClass.IMMEDIATE,
+            )
+
         if transport_result.category == TransportCategory.NETWORK_FAILURE:
             after = before if skip_after else await self._call_observe(lifecycle=is_lifecycle)
             if self.verifier.classify_acceptance(intent, before, after) in {
@@ -202,17 +217,17 @@ class ActionExecutor:
                 ActionResult.ALREADY_SATISFIED,
             }:
                 result = self.verifier.classify_acceptance(intent, before, after)
-                self._finish(intent, result, now_tick, after)
+                self._finish(intent, result, now_tick, after, outcome_for(result, after))
                 return result
             result = ActionResult.UNKNOWN_RESULT
-            self._persist(intent, result, now_tick)
+            self._persist(intent, result, now_tick, outcome_for(result, after))
             return result
         self.last_api_error = None
         if transport_result.category == TransportCategory.API_FAILURE:
             message = transport_result.error_message or ""
             if intent.semantic == "cache_disable" and "already disabled" in message.lower():
                 result = ActionResult.ALREADY_SATISFIED
-                self._persist(intent, result, now_tick)
+                self._persist(intent, result, now_tick, outcome_for(result))
                 return result
             self.last_api_error = message or transport_result.raw_text
             if not _benign_api_refusal(self.last_api_error or ""):
@@ -224,14 +239,14 @@ class ActionExecutor:
                 route,
                 self.last_api_error,
             )
-            self._persist(intent, result, now_tick)
+            self._persist(intent, result, now_tick, outcome_for(result))
             return result
         if transport_result.category in {
             TransportCategory.UNPARSEABLE_RESPONSE,
             TransportCategory.UNKNOWN_RESULT,
         }:
             result = ActionResult.UNKNOWN_RESULT
-            self._persist(intent, result, now_tick)
+            self._persist(intent, result, now_tick, outcome_for(result))
             return result
         after = before if skip_after else await self._call_observe(lifecycle=is_lifecycle)
         if transport_result.category == TransportCategory.PARTIAL_ACCEPTANCE:
@@ -244,7 +259,7 @@ class ActionExecutor:
                     if intent.action_class != ActionClass.IMMEDIATE
                     else ActionResult.SUCCESS
                 )
-        self._finish(intent, classified, now_tick, after)
+        self._finish(intent, classified, now_tick, after, outcome_for(classified, after))
         return classified
 
     def _finish(
@@ -253,6 +268,7 @@ class ActionExecutor:
         result: ActionResult,
         now_tick: int,
         after: ColonyState,
+        outcome: MutationOutcome,
     ) -> None:
         if result in {ActionResult.SUCCESS, ActionResult.ACCEPTED_PENDING, ActionResult.ALREADY_SATISFIED}:
             self.arbiter.mark_submitted(intent, now_tick)
@@ -270,9 +286,18 @@ class ActionExecutor:
                 created_game_tick=now_tick,
                 deadline_game_tick=self.verifier.pending_deadline(intent, now_tick),
             )
-        self._persist(intent, result, now_tick)
+        self._persist(intent, result, now_tick, outcome)
 
-    def _persist(self, intent: ActionIntent, result: ActionResult, now_tick: int) -> None:
+    def _persist(
+        self,
+        intent: ActionIntent,
+        result: ActionResult,
+        now_tick: int,
+        outcome: MutationOutcome | None = None,
+    ) -> None:
+        if outcome is None:
+            outcome = classify_outcome(result=result, transport=None)
+        self.last_outcome = outcome
         self.ledger.record_action(
             intent_id=intent.intent_id,
             run_id=self.context.run_id,
@@ -287,4 +312,5 @@ class ActionExecutor:
             priority=intent.priority,
             args=intent.args,
             result=result.value,
+            outcome_class=outcome.value,
         )
