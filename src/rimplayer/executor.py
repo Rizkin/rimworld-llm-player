@@ -174,6 +174,7 @@ class ActionExecutor:
                 body=intent.args.get("body"),
                 query=intent.args.get("query"),
                 diagnostic_probe=self.context.diagnostic_probe,
+                source=intent.source,
             )
         except AuthorizationError as exc:
             log.warning("rejected intent %s: %s", intent.intent_id, exc)

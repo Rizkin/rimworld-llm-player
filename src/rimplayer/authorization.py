@@ -6,6 +6,7 @@ from typing import Any
 from pydantic import BaseModel, RootModel, ValidationError
 
 from rimplayer.models import (
+    FACTION_INFO_DIALOG_TYPE,
     BedRestRequest,
     BillAddQuery,
     BillAddRequest,
@@ -18,6 +19,7 @@ from rimplayer.models import (
     DraftStatusRequest,
     EmptyJsonBody,
     EquipJobQuery,
+    FactionInfoDialogCloseRequest,
     ForbiddenToggleRequest,
     GameLoadRequest,
     GameSaveRequest,
@@ -55,6 +57,8 @@ class AllowedMutation:
         query_model: type[BaseModel] | None = None,
         allowed_enums: Mapping[str, set[str]] | None = None,
         diagnostic_only: bool = False,
+        semantic_request_models: Mapping[str, type[BaseModel]] | None = None,
+        semantic_sources: Mapping[str, frozenset[str]] | None = None,
     ) -> None:
         self.method = method.upper()
         self.route = route
@@ -63,9 +67,14 @@ class AllowedMutation:
         self.query_model = query_model
         self.allowed_enums = dict(allowed_enums or {})
         self.diagnostic_only = diagnostic_only
+        self.semantic_request_models = dict(semantic_request_models or {})
+        self.semantic_sources = dict(semantic_sources or {})
 
     def key(self) -> tuple[str, str]:
         return (self.method, self.route)
+
+    def request_model_for(self, semantic: str) -> type[BaseModel]:
+        return self.semantic_request_models.get(semantic, self.request_model)
 
 
 FORBIDDEN_ROUTES: frozenset[tuple[str, str]] = frozenset(
@@ -325,12 +334,17 @@ _register(
         semantics={"quit_game"},
     )
 )
+# ADR-V2_1-DIALOGS-THAW-01: only these sources may close the faction-info dialog.
+FACTION_INFO_DIALOG_CLOSE_SOURCES: frozenset[str] = frozenset({"lifecycle", "dialog_qualification"})
+
 _register(
     AllowedMutation(
         method="POST",
         route="/api/v1/ui/window/close",
         request_model=WindowCloseRequest,
-        semantics={"close_window"},
+        semantics={"close_window", "close_faction_info_dialog"},
+        semantic_request_models={"close_faction_info_dialog": FactionInfoDialogCloseRequest},
+        semantic_sources={"close_faction_info_dialog": FACTION_INFO_DIALOG_CLOSE_SOURCES},
     )
 )
 _register(
@@ -440,6 +454,15 @@ def mutation_for_semantic(semantic: str) -> AllowedMutation | None:
     return _BY_SEMANTIC.get(semantic)
 
 
+def _generic_close_reaches_faction_info_dialog(body: Mapping[str, Any]) -> bool:
+    """RIMAPI closes every force-pause window on an empty list and matches types by substring."""
+    types = body.get("window_types")
+    if not types:
+        return True
+    target = FACTION_INFO_DIALOG_TYPE.lower()
+    return any(str(item).strip().lower() in target for item in types)
+
+
 def authorize(
     method: str,
     route: str,
@@ -448,6 +471,7 @@ def authorize(
     body: Mapping[str, Any] | bool | None = None,
     query: Mapping[str, Any] | None = None,
     diagnostic_probe: bool = False,
+    source: str | None = None,
 ) -> tuple[AllowedMutation, Any, dict[str, Any] | None]:
     method_u = method.upper()
     key = (method_u, route)
@@ -464,11 +488,17 @@ def authorize(
         raise AuthorizationError(
             f"diagnostic-only route {method_u} {route} is not permitted in gameplay"
         )
+    permitted_sources = allowed.semantic_sources.get(semantic)
+    if permitted_sources is not None and source not in permitted_sources:
+        raise AuthorizationError(
+            f"source {source!r} may not emit {semantic!r}; permitted {sorted(permitted_sources)}"
+        )
+    request_model = allowed.request_model_for(semantic)
     query_payload = dict(query or {})
     dumped_query: dict[str, Any] | None = None
-    if issubclass(allowed.request_model, RootModel):
+    if issubclass(request_model, RootModel):
         try:
-            typed_root = allowed.request_model.model_validate(body)
+            typed_root = request_model.model_validate(body)
             dumped_body: Any = typed_root.model_dump()
         except ValidationError as exc:
             raise AuthorizationError(str(exc)) from exc
@@ -480,13 +510,18 @@ def authorize(
             if forbidden in payload:
                 raise AuthorizationError(f"forbidden field {forbidden!r}")
         try:
-            typed_body = allowed.request_model.model_validate(payload or {})
+            typed_body = request_model.model_validate(payload or {})
             dumped_body = typed_body.model_dump(exclude_none=True)
             extra_check = set(payload) - set(type(typed_body).model_fields)
             if extra_check:
                 raise AuthorizationError(f"unknown fields: {sorted(extra_check)}")
         except ValidationError as exc:
             raise AuthorizationError(str(exc)) from exc
+        if semantic == "close_window" and _generic_close_reaches_faction_info_dialog(dumped_body):
+            raise AuthorizationError(
+                f"close_window may not reach {FACTION_INFO_DIALOG_TYPE}; "
+                "name explicit window types (ADR-V2_1-DIALOGS-THAW-01)"
+            )
     if allowed.query_model is not None:
         try:
             typed_query = allowed.query_model.model_validate(query_payload)

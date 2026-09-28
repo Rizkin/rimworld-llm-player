@@ -4,7 +4,7 @@ from collections.abc import Callable
 from typing import Any
 
 from rimplayer.intents import ActionIntent
-from rimplayer.models import ActionClass, ActionResult, CacheEndpointReport
+from rimplayer.models import FACTION_INFO_DIALOG_TYPE, ActionClass, ActionResult, CacheEndpointReport
 from rimplayer.state import ColonyState, pawn_draft_flag
 
 VerifierFn = Callable[[ActionIntent, ColonyState, ColonyState], ActionResult]
@@ -33,6 +33,17 @@ def zone_matches_name(zone: dict[str, Any], name: object) -> bool:
         if value is not None and str(value).strip().lower() == wanted:
             return True
     return False
+
+
+def faction_info_dialog_open(state: ColonyState) -> bool | None:
+    """None when the last /ui/windows read failed; absence must not be inferred from a failed read."""
+    raw = state.raw_fast
+    if "/api/v1/ui/windows" in raw and not isinstance(raw["/api/v1/ui/windows"], list):
+        return None
+    return any(
+        isinstance(item, dict) and item.get("window_type") == FACTION_INFO_DIALOG_TYPE
+        for item in state.windows
+    )
 
 
 def is_cache_safe(route: str, reports: list[CacheEndpointReport]) -> bool:
@@ -131,6 +142,9 @@ class Verifier:
             return any(
                 b.get("def_name") == "Wall" and b.get("is_blueprint") for b in state.buildings
             )
+        if kind == "close_faction_info_dialog":
+            # Never post unless a live windows read shows the dialog open.
+            return faction_info_dialog_open(state) is not True
         return False
 
     def _accepted(self, intent: ActionIntent, state: ColonyState) -> bool:
@@ -190,6 +204,9 @@ class Verifier:
                 return None if flag is None else flag == bool(self._args(intent)["is_drafted"])
             if kind == "toggle_building_power" and not self._power_flag_visible(intent, state):
                 return None
+            if kind == "close_faction_info_dialog":
+                open_now = faction_info_dialog_open(state)
+                return None if open_now is None else not open_now
             if kind in STATE_READBACK_KINDS:
                 return self._already_satisfied(intent, state)
             if kind in COMPLETION_READBACK_KINDS:

@@ -379,6 +379,20 @@ class WindowCloseRequest(StrictDto):
     force_pause_only: StrictBool = True
 
 
+FACTION_INFO_DIALOG_TYPE = "Dialog_NodeTreeWithFactionInfo"
+
+
+class FactionInfoDialogCloseRequest(StrictDto):
+    """ADR-V2_1-DIALOGS-THAW-01: close only the native faction-info NodeTree dialog.
+
+    RIMAPI matches window_types by case-insensitive substring and closes every force-pause
+    window when the list is empty, so the full type name is the only legal entry.
+    """
+
+    window_types: list[Literal["Dialog_NodeTreeWithFactionInfo"]] = Field(min_length=1, max_length=1)
+    force_pause_only: Literal[True] = True
+
+
 class NameFactionRequest(StrictDto):
     name: StrictStr
 

@@ -84,6 +84,9 @@ READBACK_SPECS: dict[str, ReadbackSpec] = {
     "stop_research": _IMMEDIATE_NONE,
     "set_work_priority": _IMMEDIATE_NONE,
     "close_window": _IMMEDIATE_NONE,
+    "close_faction_info_dialog": _spec(
+        "ui.windows[Dialog_NodeTreeWithFactionInfo] absent", IMMEDIATE_TIMEOUT_TICKS
+    ),
     "run_in_background": _IMMEDIATE_NONE,
     "zone_validate": _IMMEDIATE_NONE,
     "name_faction": _IMMEDIATE_NONE,
