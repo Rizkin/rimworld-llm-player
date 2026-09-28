@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import re
 from enum import StrEnum
-from typing import Any
+from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, field_validator, model_validator
+
+from rimplayer.commitments.domain import Domain
 
 _ROUTE_MARKERS = ("/api/", "actionintent", "actionexecutor", "set_draft", "set_work_priority")
 _PAWN_ID_MARKERS = ("pawn_id", "pawnid", "thing_id")
@@ -529,6 +531,71 @@ class ObjectivePlanEntry(CouncilModel):
         return value
 
 
+MAX_COMMITMENT_PROPOSALS = 8
+MAX_DUE_GAME_HOURS = 240.0
+MAX_REVIEW_GAME_HOURS = 120.0
+
+
+class CommitmentProposal(CouncilModel):
+    """Typed commitment selection. objective_id must come from the packet commitment_candidates;
+    the completion predicate is copied from that candidate, never from the model."""
+
+    objective_id: str
+    domain: Domain
+    priority_order: int = Field(ge=1, le=16)
+    phase: Literal["IMMEDIATE", "NEAR", "WINDOW", "DISCRETIONARY"]
+    due_in_game_hours: float | None = Field(default=None, gt=0, le=MAX_DUE_GAME_HOURS)
+    review_in_game_hours: float = Field(gt=0, le=MAX_REVIEW_GAME_HOURS)
+    strategic_reason: str = Field(min_length=1, max_length=240)
+    supersedes_objective_id: str | None = None
+    supersession_reason: str | None = Field(default=None, max_length=240)
+
+    @field_validator("objective_id", "supersedes_objective_id")
+    @classmethod
+    def _id(cls, value: str | None) -> str | None:
+        if value is not None and not _ID_PATTERN.match(value):
+            raise ValueError("objective_id must be a candidate id")
+        return value
+
+    @field_validator("strategic_reason", "supersession_reason")
+    @classmethod
+    def _text(cls, value: str | None) -> str | None:
+        if value is None:
+            return value
+        if not value.strip():
+            raise ValueError("reason must be non-empty")
+        return reject_forbidden_text(value)
+
+    @model_validator(mode="after")
+    def _supersession(self) -> CommitmentProposal:
+        if self.supersedes_objective_id is not None:
+            if not self.supersession_reason:
+                raise ValueError("supersedes_objective_id requires supersession_reason")
+            if self.supersedes_objective_id == self.objective_id:
+                raise ValueError("a commitment cannot supersede itself")
+        elif self.supersession_reason is not None:
+            raise ValueError("supersession_reason requires supersedes_objective_id")
+        return self
+
+
+class CommitmentProposalRejection(CouncilModel):
+    index: int = Field(ge=0)
+    objective_id: str | None = None
+    error: str
+
+
+class CouncilCommitmentContext(CouncilModel):
+    """Optional Phase 2 packet additions. None on the manager path keeps the request unchanged."""
+
+    commitment_candidates: list[dict[str, Any]] | None = None
+    active_commitments: list[dict[str, Any]] | None = None
+    monitoring_signals: list[str] | None = None
+
+    @property
+    def allows_commitments(self) -> bool:
+        return self.commitment_candidates is not None
+
+
 class CouncilDirectiveProposal(CouncilModel):
     """Small Qwen output. Prose is non-authoritative UI-only storage."""
 
@@ -538,6 +605,12 @@ class CouncilDirectiveProposal(CouncilModel):
     rationale_summary: str = ""
     risk_notes: str = ""
     discretionary_notes: str = ""
+    commitments: list[CommitmentProposal] = Field(default_factory=list, max_length=MAX_COMMITMENT_PROPOSALS)
+    _commitment_rejections: list[CommitmentProposalRejection] = PrivateAttr(default_factory=list)
+
+    @property
+    def commitment_rejections(self) -> list[CommitmentProposalRejection]:
+        return list(self._commitment_rejections)
 
     @field_validator("snapshot_id")
     @classmethod
@@ -620,6 +693,17 @@ class CouncilPacket(CouncilModel):
     execution_digest: dict[str, Any]
     synthesis_packet_hash: str
     logical_call_id: str
+    commitment_candidates: list[dict[str, Any]] | None = None
+    active_commitments: list[dict[str, Any]] | None = None
+    monitoring_signals: list[str] | None = None
+
+    def request_json(self) -> str:
+        """Unset Phase 2 fields are omitted so a flag-OFF request is byte-identical."""
+        omit = {name for name in _PHASE2_PACKET_FIELDS if getattr(self, name) is None}
+        return self.model_dump_json(exclude=omit)
+
+
+_PHASE2_PACKET_FIELDS = ("commitment_candidates", "active_commitments", "monitoring_signals")
 
 
 class StrategyOverride(CouncilModel):

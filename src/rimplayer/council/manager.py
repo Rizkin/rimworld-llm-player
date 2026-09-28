@@ -23,6 +23,7 @@ from rimplayer.council.emergency import (
 )
 from rimplayer.council.models import (
     CouncilCallRecord,
+    CouncilCommitmentContext,
     CouncilDirectiveProposal,
     CouncilSnapshot,
     DirectiveCompileResult,
@@ -58,6 +59,8 @@ log = get_logger(__name__)
 
 Pause = Callable[[], Awaitable[bool]]
 Resume = Callable[[int], Awaitable[bool]]
+# Receives the guardian ids active this cycle; returns the optional Phase 2 packet additions.
+CommitmentContextFactory = Callable[[list[str]], CouncilCommitmentContext | None]
 
 
 @dataclass
@@ -249,6 +252,7 @@ class CouncilManager:
         state: ColonyState | None = None,
         run_id: str | None = None,
         cycle_id: str | None = None,
+        commitment_context: CommitmentContextFactory | None = None,
     ) -> FiveDayDirective:
         self.events.clear()
         self.scheduler.prepare(tick)
@@ -341,6 +345,14 @@ class CouncilManager:
             )
             self.events.append("analysts")
             self.events.append("arbiter")
+            context = None
+            if commitment_context is not None:
+                guardians = {c.guardian_id.value for c in pruned}
+                if self.directive is not None:
+                    guardians |= {
+                        o.guardian_id.value for o in self.directive.objectives if o.guardian_id is not None
+                    }
+                context = commitment_context(sorted(guardians))
             directive, record, proposal, compile_result = await request_council_directive(
                 self.settings,
                 snapshot=snapshot,
@@ -352,6 +364,7 @@ class CouncilManager:
                 previous=self.directive,
                 response_store=self.store,
                 run_id=self.run_id,
+                commitment_context=context,
             )
             self.events.append("qwen")
             self.last_record = record

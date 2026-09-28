@@ -9,12 +9,18 @@ import uuid
 from pathlib import Path
 from typing import Any, Protocol
 
+from pydantic import ValidationError
+
 from rimplayer.cloud.failures import failure_details
 from rimplayer.config import Settings
 from rimplayer.council.compiler import CompilerError, compile_directive
 from rimplayer.council.models import (
+    MAX_COMMITMENT_PROPOSALS,
     ArbiterDecision,
+    CommitmentProposal,
+    CommitmentProposalRejection,
     CouncilCallRecord,
+    CouncilCommitmentContext,
     CouncilDirectiveProposal,
     CouncilPacket,
     CouncilSnapshot,
@@ -138,6 +144,18 @@ Do not emit ActionIntents, RIMAPI routes, coordinates as actions, pawn ids, or g
 Do not include chain-of-thought.
 """
 
+COUNCIL_COMMITMENT_ADDENDUM = """
+Optional field commitments: array of 0 to 5 objects, each with objective_id, domain,
+priority_order (1..16), phase (IMMEDIATE|NEAR|WINDOW|DISCRETIONARY), due_in_game_hours (a number
+inside that candidate's allowed_horizon_hours, or null), review_in_game_hours (0.5..120),
+strategic_reason (one short sentence), and optionally supersedes_objective_id (an objective_id from
+active_commitments) with supersession_reason. objective_id and domain MUST be copied from the packet
+commitment_candidates list; never invent ids, predicates, targets or numbers outside the bounds.
+Commitments in active_commitments stay in force unless you supersede them explicitly with a reason.
+monitoring_signals are deterministic colony alerts; weigh them when choosing commitments.
+Use [] when no candidate deserves a commitment.
+"""
+
 
 class CouncilCompletion(Protocol):
     content: str
@@ -211,7 +229,9 @@ def build_council_packet(
     previous: FiveDayDirective | None,
     pruned_candidates: list[ObjectiveCandidate],
     synthesis: CouncilSynthesisPacket,
+    commitment_context: CouncilCommitmentContext | None = None,
 ) -> CouncilPacket:
+    context = commitment_context or CouncilCommitmentContext()
     summaries = [
         {
             "guardian_id": report.guardian_id.value,
@@ -244,6 +264,9 @@ def build_council_packet(
         execution_digest=digest.model_dump(mode="json"),
         synthesis_packet_hash=synthesis.synthesis_packet_hash,
         logical_call_id=synthesis.logical_call_id,
+        commitment_candidates=context.commitment_candidates,
+        active_commitments=context.active_commitments,
+        monitoring_signals=context.monitoring_signals,
     )
 
 
@@ -251,11 +274,14 @@ def council_request_body(*, model: str, packet: CouncilPacket) -> dict[str, Any]
     """JSON object mode. Never send require_parameters or a json_schema response_format."""
     provider_routing: dict[str, Any] = dict(COUNCIL_PROVIDER_ROUTING)
     response_format: dict[str, Any] = {"type": "json_object"}
+    system = COUNCIL_SYSTEM
+    if packet.commitment_candidates is not None:
+        system = COUNCIL_SYSTEM + COUNCIL_COMMITMENT_ADDENDUM
     body: dict[str, Any] = {
         "model": model,
         "messages": [
-            {"role": "system", "content": COUNCIL_SYSTEM},
-            {"role": "user", "content": packet.model_dump_json()},
+            {"role": "system", "content": system},
+            {"role": "user", "content": packet.request_json()},
         ],
         "response_format": response_format,
         "max_completion_tokens": COUNCIL_MAX_OUTPUT_TOKENS,
@@ -268,14 +294,51 @@ def council_request_body(*, model: str, packet: CouncilPacket) -> dict[str, Any]
     return body
 
 
-def parse_proposal(content: str) -> CouncilDirectiveProposal:
+def parse_proposal(content: str, *, allow_commitments: bool = False) -> CouncilDirectiveProposal:
     payload = json.loads(content)
     if not isinstance(payload, dict):
         raise ValueError("council response was not an object")
     # Reject legacy FiveDayDirective-shaped payloads that put string objectives.
     if "objectives" in payload and "objective_plan" not in payload:
         raise ValueError("MODEL_RESULT_INVALID:legacy objectives field; expect objective_plan")
-    return CouncilDirectiveProposal.model_validate(payload)
+    if not allow_commitments:
+        # An empty list is what a serialized flag-OFF proposal carries; anything else is rejected.
+        if payload.get("commitments", []) != []:
+            raise ValueError("MODEL_RESULT_INVALID:commitments field while commitments are disabled")
+        payload.pop("commitments", None)
+        return CouncilDirectiveProposal.model_validate(payload)
+    raw = payload.pop("commitments", None)
+    proposal = CouncilDirectiveProposal.model_validate(payload)
+    accepted, rejected = _parse_commitments(raw)
+    proposal.commitments = accepted
+    proposal._commitment_rejections = rejected
+    return proposal
+
+
+def _parse_commitments(
+    raw: object,
+) -> tuple[list[CommitmentProposal], list[CommitmentProposalRejection]]:
+    """Validate each item alone: a bad commitment is recorded, not fatal to the directive."""
+    if raw is None:
+        return [], []
+    if not isinstance(raw, list):
+        return [], [CommitmentProposalRejection(index=0, error="commitments must be an array")]
+    accepted: list[CommitmentProposal] = []
+    rejected: list[CommitmentProposalRejection] = []
+    for index, item in enumerate(raw):
+        objective_id = item.get("objective_id") if isinstance(item, dict) else None
+        label = str(objective_id)[:80] if objective_id is not None else None
+        if index >= MAX_COMMITMENT_PROPOSALS:
+            rejected.append(
+                CommitmentProposalRejection(index=index, objective_id=label, error="over proposal cap")
+            )
+            continue
+        try:
+            accepted.append(CommitmentProposal.model_validate(item))
+        except ValidationError as exc:
+            error = "; ".join(str(err.get("msg")) for err in exc.errors())[:300]
+            rejected.append(CommitmentProposalRejection(index=index, objective_id=label, error=error))
+    return accepted, rejected
 
 
 def parse_and_compile_directive(
@@ -285,8 +348,9 @@ def parse_and_compile_directive(
     arbiter: ArbiterDecision,
     reports: list[GuardianReport],
     candidates: list[ObjectiveCandidate],
+    allow_commitments: bool = False,
 ) -> tuple[CouncilDirectiveProposal, FiveDayDirective, DirectiveCompileResult]:
-    proposal = parse_proposal(content)
+    proposal = parse_proposal(content, allow_commitments=allow_commitments)
     compiled = compile_directive(
         proposal,
         snapshot=snapshot,
@@ -435,6 +499,7 @@ async def request_council_directive(
     completer: CouncilCompleter | None = None,
     response_store: CouncilResponseStore | None = None,
     run_id: str | None = None,
+    commitment_context: CouncilCommitmentContext | None = None,
 ) -> tuple[
     FiveDayDirective | None,
     CouncilCallRecord,
@@ -442,6 +507,7 @@ async def request_council_directive(
     DirectiveCompileResult | None,
 ]:
     """Exactly one paid call attempt (or reuse persisted raw). No retry on failure."""
+    allow_commitments = commitment_context is not None and commitment_context.allows_commitments
     try:
         model = assert_council_model(settings)
     except CouncilModelGateError as exc:
@@ -465,6 +531,7 @@ async def request_council_directive(
                     arbiter=arbiter,
                     reports=reports,
                     candidates=pruned_candidates,
+                    allow_commitments=allow_commitments,
                 )
             except (json.JSONDecodeError, ValueError, DirectiveValidationError, CompilerError) as exc:
                 _persist_compile_audit(
@@ -508,6 +575,7 @@ async def request_council_directive(
         previous=previous,
         pruned_candidates=pruned_candidates,
         synthesis=synthesis,
+        commitment_context=commitment_context,
     )
     request = council_request_body(model=model, packet=packet)
     provider_call_id = str(uuid.uuid4())
@@ -689,6 +757,7 @@ async def request_council_directive(
             arbiter=arbiter,
             reports=reports,
             candidates=pruned_candidates,
+            allow_commitments=allow_commitments,
         )
     except (json.JSONDecodeError, ValueError, DirectiveValidationError, CompilerError) as exc:
         _persist_compile_audit(
@@ -729,11 +798,14 @@ async def request_council_directive(
         synthesis.logical_call_id,
         compiled=compiled,
     )
-    product = {
+    product: dict[str, Any] = {
         "install_source": InstallSource.PROVIDER.value,
         "directive_id": directive.directive_id,
         "objective_ids": [o.objective_id for o in directive.objectives],
     }
+    if allow_commitments:
+        product["commitment_objective_ids"] = [c.objective_id for c in proposal.commitments]
+        product["commitment_rejections"] = len(proposal.commitment_rejections)
     parsed_ok = {
         "schema_valid": True,
         "semantic_valid": True,

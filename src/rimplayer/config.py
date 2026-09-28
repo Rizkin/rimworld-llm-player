@@ -86,6 +86,9 @@ class Settings(BaseSettings):
     grand_strategy_model: str = "openai/gpt-5.6-sol-pro"
     council_model: str = "qwen/qwen3.7-flash"
     council_enabled: bool = False
+    # Phase 2 (ADR-V2_1-HIERARCHY-THAW-01): OFF until a separate GO after live evidence.
+    commitments_enabled: bool = False
+    monitoring_enabled: bool = False
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
     llm_api_mode: LlmApiMode = LlmApiMode.AUTO
     llm_reasoning_effort: str = "low"
