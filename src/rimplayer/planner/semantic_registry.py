@@ -6,7 +6,11 @@ from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from rimplayer.models import WORK_TYPE_DEF_NAMES
 from rimplayer.planner.state import ToolDefinition
+
+# Routed to set_work_priority.work, which only accepts WorkTypeDef defNames.
+_WORK_TYPE_PARAM: dict[str, object] = {"type": "string", "enum": sorted(WORK_TYPE_DEF_NAMES)}
 
 
 class ToolRisk(StrEnum):
@@ -138,7 +142,7 @@ SEMANTIC_REGISTRY: tuple[SemanticToolSpec, ...] = (
         "LABOUR",
         risk=ToolRisk.LOW,
         relevant_metrics=["population", "food_days", "construction_backlog"],
-        parameters={"emphasis": {"type": "string"}},
+        parameters={"emphasis": _WORK_TYPE_PARAM},
         routed=True,
     ),
     _spec(
@@ -157,7 +161,7 @@ SEMANTIC_REGISTRY: tuple[SemanticToolSpec, ...] = (
         risk=ToolRisk.LOW,
         requires=["living_colonists"],
         relevant_metrics=["population"],
-        parameters={"role": {"type": "string"}},
+        parameters={"role": _WORK_TYPE_PARAM},
         routed=True,
     ),
     _spec(
@@ -380,7 +384,7 @@ SEMANTIC_REGISTRY: tuple[SemanticToolSpec, ...] = (
         "Shift labour toward a work family.",
         "LABOUR",
         legacy=True,
-        parameters={"work": {"type": "string"}},
+        parameters={"work": _WORK_TYPE_PARAM},
     ),
     _spec(
         "set_food_buffer_target",

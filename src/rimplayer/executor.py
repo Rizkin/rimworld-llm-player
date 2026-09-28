@@ -193,7 +193,7 @@ class ActionExecutor:
         except AuthorizationError as exc:
             log.warning("rejected intent %s: %s", intent.intent_id, exc)
             result = ActionResult.REJECTED
-            self._persist(intent, result, now_tick)
+            self._persist(intent, result, now_tick, category="AUTHORIZATION_REJECTED")
             return result
         if intent.semantic in {"pause", "set_speed"} and body is not None:
             speed = (query or {}).get("speed")

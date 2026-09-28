@@ -4,7 +4,15 @@ from collections.abc import Callable
 from typing import Any
 
 from rimplayer.intents import ActionIntent
-from rimplayer.models import FACTION_INFO_DIALOG_TYPE, ActionClass, ActionResult, CacheEndpointReport
+from rimplayer.models import (
+    FACTION_INFO_DIALOG_TYPE,
+    WORK_PRIORITY_MAX,
+    WORK_PRIORITY_MIN,
+    WORK_TYPE_DEF_NAMES,
+    ActionClass,
+    ActionResult,
+    CacheEndpointReport,
+)
 from rimplayer.state import ColonyState, pawn_draft_flag
 from rimplayer.work_policy import (
     WorkPriorityMode,
@@ -112,6 +120,9 @@ class Verifier:
             work = str(args["work"])
             requested = int(args["priority"])
         except (KeyError, TypeError, ValueError):
+            return None
+        # Invalid writes must reach local authorization and be rejected, not read as "absent = 0".
+        if work not in WORK_TYPE_DEF_NAMES or not WORK_PRIORITY_MIN <= requested <= WORK_PRIORITY_MAX:
             return None
         current = work_priority_readback(state.pawn(pawn_id), work)
         mode = infer_work_priority_mode(state.living())

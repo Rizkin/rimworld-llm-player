@@ -207,10 +207,49 @@ class DraftStatusRequest(StrictDto):
     is_drafted: StrictBool
 
 
+# WorkTypeDef defNames of the isolated profile (Core, Biotech, Anomaly Defs/WorkTypeDefs XML;
+# Royalty and Ideology add none). Exact case: RIMAPI resolves the name as a defName.
+WORK_TYPE_DEF_NAMES: frozenset[str] = frozenset(
+    {
+        "Firefighter",
+        "Patient",
+        "Doctor",
+        "PatientBedRest",
+        "Childcare",
+        "BasicWorker",
+        "Warden",
+        "Handling",
+        "Cooking",
+        "Hunting",
+        "Construction",
+        "Growing",
+        "Mining",
+        "PlantCutting",
+        "Smithing",
+        "Tailoring",
+        "Art",
+        "Crafting",
+        "Hauling",
+        "Cleaning",
+        "Research",
+        "DarkStudy",
+    }
+)
+WORK_PRIORITY_MIN = 0
+WORK_PRIORITY_MAX = 4
+
+
 class WorkPriorityRequest(StrictDto):
     id: StrictInt
     work: StrictStr
-    priority: StrictInt
+    priority: StrictInt = Field(ge=WORK_PRIORITY_MIN, le=WORK_PRIORITY_MAX)
+
+    @field_validator("work")
+    @classmethod
+    def _work_type_def(cls, value: str) -> str:
+        if value not in WORK_TYPE_DEF_NAMES:
+            raise ValueError(f"work {value!r} is not a WorkTypeDef defName")
+        return value
 
 
 class EquipJobQuery(StrictDto):
