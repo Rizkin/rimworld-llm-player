@@ -207,6 +207,7 @@ class GameLoop:
         self._needle_kb = NeedleKnowledgeAdapter()
         self._council: CouncilManager | None = None
         self._commitments: Any | None = None
+        self._monitoring: Any | None = None
         self._intel: Any | None = None
         self._intel_startup_done = False
         self._last_intel_refresh_ms: float | None = None
@@ -793,6 +794,13 @@ class GameLoop:
 
                 self._commitments = CommitmentRuntime(LedgerCommitmentStore(self.ledger), self.run_id)
                 log.info("typed commitments enabled")
+            if settings.monitoring_enabled:
+                from rimplayer.monitoring.runtime import MonitoringRuntime
+
+                self._monitoring = MonitoringRuntime(
+                    self.ledger, self.run_id or "run", commitments_enabled=self._commitments is not None
+                )
+                log.info("monitoring scheduler enabled obligations=%s", len(self._monitoring.scheduler.obligations))
         else:
             epochs = StrategicEpochManager(epoch_days) if epoch_days else None
             grand_days = settings.grand_strategy_days
@@ -959,6 +967,13 @@ class GameLoop:
                 state = self.observer.state
                 if self._commitments is not None:
                     self._commitments.on_tick(state)
+                if self._monitoring is not None:
+                    self._monitoring.on_tick(
+                        state,
+                        strategic_tick=self.observer.last_strategic_tick,
+                        commitments=None if self._commitments is None else self._commitments.ledger.all(),
+                        request_counts=dict(getattr(self.observer.transport, "route_counts", {}) or {}),
+                    )
                 if self._intel is not None:
                     try:
                         intel_result = self._intel.on_strategic_poll(
@@ -1176,6 +1191,11 @@ class GameLoop:
                         commitment_lines = self._commitments.needle_lines(state.game_tick)
                         if commitment_lines:
                             obs = obs.model_copy(update={"active_commitments": commitment_lines})
+                    if self._monitoring is not None:
+                        signals = self._monitoring.signals()
+                        if signals:
+                            obs = obs.model_copy(update={"monitoring_signals": signals})
+                        self._monitoring.record_needle_surfacing(state.game_tick, signals)
                     knowledge_lines = self._needle_knowledge_lines(
                         obs,
                         timeline_id=timeline,
@@ -1854,6 +1874,9 @@ class GameLoop:
             return await self._game_speed(speed, fresh.game_tick, "council-resume")
 
         runtime = self._commitments
+        factory = None if runtime is None else runtime.context_factory(state)
+        if self._monitoring is not None:
+            factory = self._monitoring.council_factory(factory, state.game_tick)
         await council.review(
             tick=state.game_tick,
             dossier=dossier,
@@ -1862,7 +1885,7 @@ class GameLoop:
             p0_p1_constraints=["P0/P1 reflexes preempt council"],
             state=state,
             run_id=self.run_id or "council-run",
-            commitment_context=None if runtime is None else runtime.context_factory(state),
+            commitment_context=factory,
         )
         if runtime is not None:
             runtime.after_council(council, state.game_tick)

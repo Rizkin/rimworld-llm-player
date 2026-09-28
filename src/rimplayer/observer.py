@@ -244,6 +244,11 @@ class Observer:
         self._fast_pawns: list[dict[str, Any]] = []
         self._detailed_pawns: list[dict[str, Any]] = []
 
+    @property
+    def last_strategic_tick(self) -> int | None:
+        """Game tick of the last completed strategic poll; None before the first one."""
+        return self._last_strategic_tick if self._last_strategic_tick >= 0 else None
+
     def _notify_tick(self, tick: int) -> None:
         if self.tick_callback is not None and tick > 0:
             self.tick_callback(tick)

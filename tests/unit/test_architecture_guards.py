@@ -32,6 +32,8 @@ BANNED_PACKAGES = (
     ROOT / "strategy",
     ROOT / "alerts",
     ROOT / "playbooks",
+    ROOT / "commitments",
+    ROOT / "monitoring",
     ROOT / "reflexes.py",
     ROOT / "combat.py",
     ROOT / "medical.py",
