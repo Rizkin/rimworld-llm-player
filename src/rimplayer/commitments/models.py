@@ -138,6 +138,7 @@ class Commitment(_Model):
     created_tick: int = Field(ge=0)
     due_tick: int | None = None
     review_tick: int = Field(ge=0)
+    review_interval_ticks: int = Field(gt=0)
     priority_order: int = Field(ge=1, le=16)
     phase: str
     status: CommitmentStatus
@@ -170,7 +171,6 @@ class CommitmentEventKind(StrEnum):
     CANCELLED = "CANCELLED"
     SUPERSEDED = "SUPERSEDED"
     REVIEW_DUE = "REVIEW_DUE"
-    CHECKED = "CHECKED"
 
 
 class CommitmentEvent(_Model):

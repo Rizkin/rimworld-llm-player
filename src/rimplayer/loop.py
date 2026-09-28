@@ -206,6 +206,7 @@ class GameLoop:
         self._commander_kb = CommanderKnowledgeAdapter()
         self._needle_kb = NeedleKnowledgeAdapter()
         self._council: CouncilManager | None = None
+        self._commitments: Any | None = None
         self._intel: Any | None = None
         self._intel_startup_done = False
         self._last_intel_refresh_ms: float | None = None
@@ -786,6 +787,12 @@ class GameLoop:
             council = CouncilManager(settings, ledger=self.ledger, run_id=self.run_id)
             self._council = council
             log.info("council mode enabled model=%s", settings.council_model)
+            if settings.commitments_enabled:
+                from rimplayer.commitments.runtime import CommitmentRuntime
+                from rimplayer.commitments.store import LedgerCommitmentStore
+
+                self._commitments = CommitmentRuntime(LedgerCommitmentStore(self.ledger), self.run_id)
+                log.info("typed commitments enabled")
         else:
             epochs = StrategicEpochManager(epoch_days) if epoch_days else None
             grand_days = settings.grand_strategy_days
@@ -950,6 +957,8 @@ class GameLoop:
                         state = await self.observer.poll_fast()
                 await self.observer.poll_strategic()
                 state = self.observer.state
+                if self._commitments is not None:
+                    self._commitments.on_tick(state)
                 if self._intel is not None:
                     try:
                         intel_result = self._intel.on_strategic_poll(
@@ -1840,6 +1849,7 @@ class GameLoop:
             fresh = await self.observer.poll_fast()
             return await self._game_speed(speed, fresh.game_tick, "council-resume")
 
+        runtime = self._commitments
         await council.review(
             tick=state.game_tick,
             dossier=dossier,
@@ -1848,7 +1858,10 @@ class GameLoop:
             p0_p1_constraints=["P0/P1 reflexes preempt council"],
             state=state,
             run_id=self.run_id or "council-run",
+            commitment_context=None if runtime is None else runtime.context_factory(state),
         )
+        if runtime is not None:
+            runtime.after_council(council, state.game_tick)
 
     async def _grand_boundary(
         self,

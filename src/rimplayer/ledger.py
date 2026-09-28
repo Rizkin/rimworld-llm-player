@@ -484,6 +484,73 @@ CREATE TABLE IF NOT EXISTS council_cycles (
 );
 CREATE INDEX IF NOT EXISTS idx_council_cycles_run_tick
     ON council_cycles(run_id, game_tick);
+CREATE TABLE IF NOT EXISTS commitments (
+    commitment_id TEXT PRIMARY KEY,
+    run_id TEXT NOT NULL,
+    directive_id TEXT NOT NULL,
+    objective_id TEXT NOT NULL,
+    domain TEXT NOT NULL,
+    status TEXT NOT NULL,
+    created_tick INTEGER NOT NULL,
+    due_tick INTEGER,
+    review_tick INTEGER NOT NULL,
+    last_checked_tick INTEGER NOT NULL,
+    closed_tick INTEGER,
+    predicate_hash TEXT NOT NULL,
+    record_json TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_commitments_run_status ON commitments(run_id, status);
+CREATE TABLE IF NOT EXISTS commitment_events (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    run_id TEXT NOT NULL,
+    commitment_id TEXT,
+    objective_id TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    tick INTEGER NOT NULL,
+    from_status TEXT,
+    to_status TEXT,
+    reason TEXT,
+    evidence_json TEXT,
+    directive_id TEXT,
+    created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_commitment_events_run ON commitment_events(run_id, tick);
+CREATE TABLE IF NOT EXISTS monitoring_evaluations (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    run_id TEXT NOT NULL,
+    tick INTEGER NOT NULL,
+    slot INTEGER NOT NULL,
+    obligation_id TEXT NOT NULL,
+    domain TEXT NOT NULL,
+    status TEXT NOT NULL,
+    severity TEXT,
+    source_tick INTEGER,
+    staleness_ticks INTEGER,
+    value_json TEXT,
+    signal TEXT,
+    created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_monitoring_evaluations_run ON monitoring_evaluations(run_id, tick);
+CREATE TABLE IF NOT EXISTS monitoring_surfacing (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    run_id TEXT NOT NULL,
+    tick INTEGER NOT NULL,
+    consumer TEXT NOT NULL,
+    available_json TEXT NOT NULL,
+    surfaced_json TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS request_counters (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    run_id TEXT NOT NULL,
+    tick INTEGER NOT NULL,
+    wall_time REAL NOT NULL,
+    total INTEGER NOT NULL,
+    by_route_json TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
 """
 
 
@@ -2529,6 +2596,188 @@ class Ledger:
                 (run_id,),
             ).fetchall()
         return [dict(row) for row in rows]
+
+    def upsert_commitment(self, row: dict[str, Any]) -> None:
+        now = _now()
+        with self._lock:
+            self._conn.execute(
+                """
+                INSERT INTO commitments(
+                    commitment_id, run_id, directive_id, objective_id, domain, status,
+                    created_tick, due_tick, review_tick, last_checked_tick, closed_tick,
+                    predicate_hash, record_json, created_at, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(commitment_id) DO UPDATE SET
+                    status = excluded.status,
+                    review_tick = excluded.review_tick,
+                    last_checked_tick = excluded.last_checked_tick,
+                    closed_tick = excluded.closed_tick,
+                    record_json = excluded.record_json,
+                    updated_at = excluded.updated_at
+                """,
+                (
+                    row["commitment_id"],
+                    row["run_id"],
+                    row["directive_id"],
+                    row["objective_id"],
+                    row["domain"],
+                    row["status"],
+                    row["created_tick"],
+                    row.get("due_tick"),
+                    row["review_tick"],
+                    row["last_checked_tick"],
+                    row.get("closed_tick"),
+                    row["predicate_hash"],
+                    json.dumps(row, sort_keys=True),
+                    now,
+                    now,
+                ),
+            )
+            self._conn.commit()
+
+    def list_commitments(self, run_id: str) -> list[dict[str, Any]]:
+        with self._lock:
+            rows = self._conn.execute(
+                "SELECT record_json FROM commitments WHERE run_id = ? ORDER BY created_tick, commitment_id",
+                (run_id,),
+            ).fetchall()
+        return [json.loads(str(row["record_json"])) for row in rows]
+
+    def append_commitment_event(self, event: dict[str, Any]) -> None:
+        with self._lock:
+            self._conn.execute(
+                """
+                INSERT INTO commitment_events(
+                    run_id, commitment_id, objective_id, kind, tick, from_status, to_status,
+                    reason, evidence_json, directive_id, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    event["run_id"],
+                    event.get("commitment_id"),
+                    event["objective_id"],
+                    event["kind"],
+                    event["tick"],
+                    event.get("from_status"),
+                    event.get("to_status"),
+                    event.get("reason") or "",
+                    json.dumps(event.get("evidence") or {}, sort_keys=True),
+                    event.get("directive_id"),
+                    _now(),
+                ),
+            )
+            self._conn.commit()
+
+    def list_commitment_events(self, run_id: str) -> list[dict[str, Any]]:
+        with self._lock:
+            rows = self._conn.execute(
+                "SELECT * FROM commitment_events WHERE run_id = ? ORDER BY id",
+                (run_id,),
+            ).fetchall()
+        events: list[dict[str, Any]] = []
+        for row in rows:
+            item = dict(row)
+            item["evidence"] = json.loads(str(item.pop("evidence_json") or "{}"))
+            events.append(item)
+        return events
+
+    def insert_monitoring_evaluations(self, rows: list[dict[str, Any]]) -> None:
+        if not rows:
+            return
+        now = _now()
+        with self._lock:
+            self._conn.executemany(
+                """
+                INSERT INTO monitoring_evaluations(
+                    run_id, tick, slot, obligation_id, domain, status, severity, source_tick,
+                    staleness_ticks, value_json, signal, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                [
+                    (
+                        row["run_id"],
+                        row["tick"],
+                        row["slot"],
+                        row["obligation_id"],
+                        row["domain"],
+                        row["status"],
+                        row.get("severity"),
+                        row.get("source_tick"),
+                        row.get("staleness_ticks"),
+                        json.dumps(row.get("value"), sort_keys=True),
+                        row.get("signal"),
+                        now,
+                    )
+                    for row in rows
+                ],
+            )
+            self._conn.commit()
+
+    def list_monitoring_evaluations(self, run_id: str) -> list[dict[str, Any]]:
+        with self._lock:
+            rows = self._conn.execute(
+                "SELECT * FROM monitoring_evaluations WHERE run_id = ? ORDER BY id",
+                (run_id,),
+            ).fetchall()
+        result: list[dict[str, Any]] = []
+        for row in rows:
+            item = dict(row)
+            item["value"] = json.loads(str(item.pop("value_json") or "null"))
+            result.append(item)
+        return result
+
+    def record_monitoring_surfacing(
+        self, *, run_id: str, tick: int, consumer: str, available: list[str], surfaced: list[str]
+    ) -> None:
+        with self._lock:
+            self._conn.execute(
+                """
+                INSERT INTO monitoring_surfacing(run_id, tick, consumer, available_json, surfaced_json, created_at)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (run_id, tick, consumer, json.dumps(available), json.dumps(surfaced), _now()),
+            )
+            self._conn.commit()
+
+    def list_monitoring_surfacing(self, run_id: str) -> list[dict[str, Any]]:
+        with self._lock:
+            rows = self._conn.execute(
+                "SELECT * FROM monitoring_surfacing WHERE run_id = ? ORDER BY id",
+                (run_id,),
+            ).fetchall()
+        result: list[dict[str, Any]] = []
+        for row in rows:
+            item = dict(row)
+            item["available"] = json.loads(str(item.pop("available_json")))
+            item["surfaced"] = json.loads(str(item.pop("surfaced_json")))
+            result.append(item)
+        return result
+
+    def record_request_counters(
+        self, *, run_id: str, tick: int, wall_time: float, total: int, by_route: dict[str, int]
+    ) -> None:
+        with self._lock:
+            self._conn.execute(
+                """
+                INSERT INTO request_counters(run_id, tick, wall_time, total, by_route_json, created_at)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (run_id, tick, wall_time, total, json.dumps(by_route, sort_keys=True), _now()),
+            )
+            self._conn.commit()
+
+    def list_request_counters(self, run_id: str) -> list[dict[str, Any]]:
+        with self._lock:
+            rows = self._conn.execute(
+                "SELECT * FROM request_counters WHERE run_id = ? ORDER BY id",
+                (run_id,),
+            ).fetchall()
+        result: list[dict[str, Any]] = []
+        for row in rows:
+            item = dict(row)
+            item["by_route"] = json.loads(str(item.pop("by_route_json")))
+            result.append(item)
+        return result
 
 
 def _dialog_row(row: sqlite3.Row | None) -> dict[str, Any] | None:
