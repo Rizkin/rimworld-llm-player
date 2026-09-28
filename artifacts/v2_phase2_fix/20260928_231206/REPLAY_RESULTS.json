@@ -1,0 +1,156 @@
+{
+  "model": "qwen/qwen3.7-flash (provider Alibaba)",
+  "request_changes": [
+    "required-selection addendum",
+    "compact commitment_candidates/active_commitments rows, bounded Phase 2 sections",
+    "extra_body.reasoning.max_tokens=2048, max_completion_tokens unchanged at 4096"
+  ],
+  "prompt_iterations": 0,
+  "provider_calls": 6,
+  "call_cap": 10,
+  "total_cost_usd": 0.002443,
+  "cost_cap_usd": 1.0,
+  "valid_proposal_rate": 1.0,
+  "calls_with_eligible_candidates": 6,
+  "calls_with_ge1_valid_commitment": 6,
+  "commitments_per_call_mean": 2.0,
+  "truncated": 0,
+  "commitment_rejections_total": 0,
+  "output_tokens_mean": 2603.2,
+  "output_tokens_max": 2694,
+  "output_headroom_min": 1402,
+  "reasoning_tokens_max": 2048,
+  "original_phase2_calls": [
+    {
+      "call": "c0",
+      "outcome": "ok",
+      "failure_class": null,
+      "output_tokens": 3055,
+      "commitments_created": 0
+    },
+    {
+      "call": "c1",
+      "outcome": "JSONDecodeError: Unterminated string starting at: line 2 column 18 (char 19)",
+      "failure_class": "MODEL_RESULT_INVALID",
+      "output_tokens": 4094,
+      "commitments_created": 0
+    },
+    {
+      "call": "c2",
+      "outcome": "ok",
+      "failure_class": null,
+      "output_tokens": 3900,
+      "commitments_created": 0
+    }
+  ],
+  "calls": [
+    {
+      "round": "R1",
+      "call": "c0",
+      "finish_reason": "stop",
+      "eligible_candidates": 1,
+      "commitments": [
+        "workforce.work_type_covered:Construction"
+      ],
+      "commitment_rejections": [],
+      "valid_proposal": true,
+      "input_tokens": 3575,
+      "output_tokens": 2516,
+      "reasoning_tokens": 2048,
+      "content_chars": 1762,
+      "cost_usd": 0.00043433,
+      "latency_ms": 26458
+    },
+    {
+      "round": "R1",
+      "call": "c1",
+      "finish_reason": "stop",
+      "eligible_candidates": 2,
+      "commitments": [
+        "food.days_at_least:3",
+        "workforce.work_type_covered:Construction"
+      ],
+      "commitment_rejections": [],
+      "valid_proposal": true,
+      "input_tokens": 3836,
+      "output_tokens": 2681,
+      "reasoning_tokens": 2048,
+      "content_chars": 2279,
+      "cost_usd": 0.00046361,
+      "latency_ms": 26854
+    },
+    {
+      "round": "R1",
+      "call": "c2",
+      "finish_reason": "stop",
+      "eligible_candidates": 4,
+      "commitments": [
+        "workforce.work_type_covered:Cooking",
+        "food.meals_at_least:3",
+        "workforce.work_type_covered:Construction"
+      ],
+      "commitment_rejections": [],
+      "valid_proposal": true,
+      "input_tokens": 3605,
+      "output_tokens": 2694,
+      "reasoning_tokens": 2048,
+      "content_chars": 2454,
+      "cost_usd": 0.00045837,
+      "latency_ms": 27874
+    },
+    {
+      "round": "R2_stability",
+      "call": "c0",
+      "finish_reason": "stop",
+      "eligible_candidates": 1,
+      "commitments": [
+        "workforce.work_type_covered:Construction"
+      ],
+      "commitment_rejections": [],
+      "valid_proposal": true,
+      "input_tokens": 3575,
+      "output_tokens": 2565,
+      "reasoning_tokens": 2048,
+      "content_chars": 1839,
+      "cost_usd": 0.000357756,
+      "latency_ms": 26892
+    },
+    {
+      "round": "R2_stability",
+      "call": "c1",
+      "finish_reason": "stop",
+      "eligible_candidates": 2,
+      "commitments": [
+        "food.days_at_least:3",
+        "workforce.work_type_covered:Construction"
+      ],
+      "commitment_rejections": [],
+      "valid_proposal": true,
+      "input_tokens": 3836,
+      "output_tokens": 2536,
+      "reasoning_tokens": 2048,
+      "content_chars": 1614,
+      "cost_usd": 0.000361816,
+      "latency_ms": 26406
+    },
+    {
+      "round": "R2_stability",
+      "call": "c2",
+      "finish_reason": "stop",
+      "eligible_candidates": 4,
+      "commitments": [
+        "workforce.work_type_covered:Cooking",
+        "food.meals_at_least:3",
+        "workforce.work_type_covered:Growing"
+      ],
+      "commitment_rejections": [],
+      "valid_proposal": true,
+      "input_tokens": 3605,
+      "output_tokens": 2627,
+      "reasoning_tokens": 2048,
+      "content_chars": 1986,
+      "cost_usd": 0.000366716,
+      "latency_ms": 28390
+    }
+  ]
+}

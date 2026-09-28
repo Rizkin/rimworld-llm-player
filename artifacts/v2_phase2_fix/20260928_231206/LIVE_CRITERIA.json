@@ -1,0 +1,38 @@
+{
+  "schema": "V2_PHASE2_FIX_LIVE_CRITERIA_V1",
+  "declared_before_run": true,
+  "declared_at_git_head": "c2c3852",
+  "adr": "docs/adr/ADR-V2_1-HIERARCHY-THAW-02.md section 7",
+  "run": {
+    "shape": "one hands-off ~30-min production micro-run",
+    "save": "fresh disposable copy (prefix p2fix_) of isolated v21_base_manualprio.rws sha256 6e487aef8da536aa6375a71880b2754122f09402ccc55b91dff0578da6694941",
+    "cli": "python -u -m rimplayer run --hybrid-ai --max-days 50 (same as Phase 2 live run)",
+    "controller_env_only": {"COUNCIL_ENABLED": "true", "COMMITMENTS_ENABLED": "true", "MONITORING_ENABLED": "true"},
+    "env_file": "unchanged (sha checked before/after)",
+    "ledger": "per-run RIMPLAYER_DB / INTELLIGENCE_DB_PATH under micro/MICRO_RUN_phase2_fix_on/ledger",
+    "prefs": "pinned by the launcher; checked unchanged before/after",
+    "focus_calls": 0,
+    "normal_profile": "protected-set hashes before/after must match",
+    "harness_rimapi_requests_during_controller": 0
+  },
+  "criteria": {
+    "C1_valid_commitment_every_eligible_call": "every Council provider call whose request carried >=1 commitment_candidates yields >=1 valid typed commitment (product_result.commitment_objective_ids non-empty, commitments_required_missing false)",
+    "C2_no_truncated_or_broken_replies": "0 Council calls with failure_class MODEL_OUTPUT_TRUNCATED or MODEL_RESULT_INVALID or a JSONDecodeError outcome",
+    "C3_commitments_materialize": ">=1 commitment materialized (MATERIALIZED event) from a PROVIDER directive",
+    "C4_monitor_transition_with_evidence": ">=1 terminal monitor transition (DONE, BLOCKED or EXPIRED) with non-empty evidence; if no commitment could reach due/done inside the run window, report NOT_REACHED honestly (not PASS)",
+    "C5_zero_silent_drops": "silent_drop_count == 0 at harvest (scripts/phase2_metrics.py, now_tick = latest ledger tick)",
+    "C6_monitoring_coverage": "monitoring_coverage_rate >= 0.95 (distinct evaluated slots / expected slots over all obligations); monitoring_fresh_slot_rate reported alongside",
+    "C7_rimapi_rate": "dashboard_samples/min and actions/min each <= +10% vs the flags-OFF same-save run (artifacts/outcome_fixes/20260928_203234 MICRO_RUN_manualprio_on: 6.975 and 33.363 per min), same proxy method as Phase 2 RATE_COMPARISON.json; transport requests/min vs the Phase 2 flags-ON run (435.2/min) reported as supplementary evidence; no RIMAPI route outside the Phase 2 route set",
+    "C8_zero_engineering_stalls": "run classification not ENGINEERING_STALL; 0 stall incident files; 0 engineering terminal log lines",
+    "C9_no_new_no_effect_loops": "no NO_EFFECT loop semantic (>=3 identical NO_EFFECT actions) absent from the outcome_fixes manualprio_on control",
+    "C10_provider_cost": "run provider spend <= $2.00 (harness kills the controller above $2.00)"
+  },
+  "kill_conditions": [
+    "provider spend > $2.00 -> controller terminated by harness",
+    "guard/global check failure (profile, .env, src tree, git head, RIMAPI DLL, base saves, ModsConfig order) -> HALT",
+    "secret found in run artifacts -> HALT"
+  ],
+  "on_pass": "re-lock hierarchy per THAW-02 section 8; recommend (do not perform) default-ON in a later GO; flags stay default OFF in committed config",
+  "on_kill_or_fail": "flags stay/are disabled (default OFF, env-only enablement ends with the controller process); report failing criteria with evidence",
+  "no_retry": "single run; no rerun to chase a pass"
+}

@@ -1,0 +1,1393 @@
+{
+  "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+  "commitments": [
+    {
+      "block_reason": null,
+      "cancellation_reason": null,
+      "closed_tick": 407833,
+      "commitment_id": "cmt-2f4004a508ab1865",
+      "completion_args": {
+        "min_pawns": 1,
+        "work": "Construction"
+      },
+      "completion_predicate_id": "workforce.work_type_covered",
+      "created_tick": 375256,
+      "directive_id": "council-7088bfb4be38",
+      "domain": "WORKFORCE",
+      "due_tick": 405256,
+      "evidence_ids": [
+        "obs:364878:covered=0",
+        "obs:364878:min_pawns=1",
+        "obs:364878:work=Construction"
+      ],
+      "last_checked_tick": 407833,
+      "objective_id": "workforce.work_type_covered:Construction",
+      "phase": "DISCRETIONARY",
+      "predicate_hash": "4535c97b550e700b",
+      "priority_order": 1,
+      "review_interval_ticks": 30000,
+      "review_tick": 405256,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "source_guardian": "POPULATION_WORKFORCE",
+      "status": "EXPIRED",
+      "strategic_reason": "Ensure construction workforce coverage supports ongoing shelter and resource goals without diverting from immediate survival tasks.",
+      "superseded_by": null
+    },
+    {
+      "block_reason": null,
+      "cancellation_reason": null,
+      "closed_tick": 706383,
+      "commitment_id": "cmt-81cb53fb92214deb",
+      "completion_args": {
+        "min_pawns": 1,
+        "work": "Cooking"
+      },
+      "completion_predicate_id": "workforce.work_type_covered",
+      "created_tick": 686771,
+      "directive_id": "council-fb4ece88d086",
+      "domain": "WORKFORCE",
+      "due_tick": 691771,
+      "evidence_ids": [
+        "obs:666351:covered=0",
+        "obs:666351:min_pawns=1",
+        "obs:666351:work=Cooking"
+      ],
+      "last_checked_tick": 706383,
+      "objective_id": "workforce.work_type_covered:Cooking",
+      "phase": "IMMEDIATE",
+      "predicate_hash": "2f27fac69b4feb85",
+      "priority_order": 1,
+      "review_interval_ticks": 5000,
+      "review_tick": 707342,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "source_guardian": "POPULATION_WORKFORCE",
+      "status": "EXPIRED",
+      "strategic_reason": "Ensure the single colonist has food prepared without waste.",
+      "superseded_by": null
+    },
+    {
+      "block_reason": null,
+      "cancellation_reason": null,
+      "closed_tick": 723082,
+      "commitment_id": "cmt-f20bf33d1c909425",
+      "completion_args": {
+        "min_pawns": 1,
+        "work": "Construction"
+      },
+      "completion_predicate_id": "workforce.work_type_covered",
+      "created_tick": 686771,
+      "directive_id": "council-fb4ece88d086",
+      "domain": "WORKFORCE",
+      "due_tick": 706771,
+      "evidence_ids": [
+        "obs:666351:covered=0",
+        "obs:666351:min_pawns=1",
+        "obs:666351:work=Construction"
+      ],
+      "last_checked_tick": 723082,
+      "objective_id": "workforce.work_type_covered:Construction",
+      "phase": "NEAR",
+      "predicate_hash": "4535c97b550e700b",
+      "priority_order": 2,
+      "review_interval_ticks": 20000,
+      "review_tick": 730717,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "source_guardian": "POPULATION_WORKFORCE",
+      "status": "EXPIRED",
+      "strategic_reason": "Prepare for emergency structural repairs or resource gathering as needed.",
+      "superseded_by": null
+    },
+    {
+      "block_reason": null,
+      "cancellation_reason": null,
+      "closed_tick": 1008680,
+      "commitment_id": "cmt-184854f8d8894323",
+      "completion_args": {},
+      "completion_predicate_id": "logistics.no_forbidden_food",
+      "created_tick": 989497,
+      "directive_id": "council-3fd3c1686c7c",
+      "domain": "LOGISTICS",
+      "due_tick": 1004497,
+      "evidence_ids": [
+        "obs:969017:forbidden_food_stacks=7"
+      ],
+      "last_checked_tick": 1008680,
+      "objective_id": "logistics.no_forbidden_food",
+      "phase": "IMMEDIATE",
+      "predicate_hash": "5dfdbd4d8734261b",
+      "priority_order": 1,
+      "review_interval_ticks": 15000,
+      "review_tick": 1019623,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "source_guardian": "RESOURCES_LOGISTICS",
+      "status": "EXPIRED",
+      "strategic_reason": "Unlocking forbidden food stacks can immediately boost the critical food buffer.",
+      "superseded_by": null
+    },
+    {
+      "block_reason": null,
+      "cancellation_reason": null,
+      "closed_tick": 1021553,
+      "commitment_id": "cmt-610bc0e8b0f025d7",
+      "completion_args": {
+        "min_pawns": 1,
+        "work": "Cooking"
+      },
+      "completion_predicate_id": "workforce.work_type_covered",
+      "created_tick": 989497,
+      "directive_id": "council-3fd3c1686c7c",
+      "domain": "WORKFORCE",
+      "due_tick": 1019497,
+      "evidence_ids": [
+        "obs:969017:covered=0",
+        "obs:969017:min_pawns=1",
+        "obs:969017:work=Cooking"
+      ],
+      "last_checked_tick": 1021553,
+      "objective_id": "workforce.work_type_covered:Cooking",
+      "phase": "NEAR",
+      "predicate_hash": "2f27fac69b4feb85",
+      "priority_order": 2,
+      "review_interval_ticks": 30000,
+      "review_tick": 1019497,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "source_guardian": "POPULATION_WORKFORCE",
+      "status": "EXPIRED",
+      "strategic_reason": "Assigning cooking maximizes meal production efficiency for scarce resources.",
+      "superseded_by": null
+    },
+    {
+      "block_reason": null,
+      "cancellation_reason": null,
+      "closed_tick": 1116594,
+      "commitment_id": "cmt-6bbffe6cc21b4077",
+      "completion_args": {
+        "min_days": 5.0
+      },
+      "completion_predicate_id": "food.days_at_least",
+      "created_tick": 989497,
+      "directive_id": "council-3fd3c1686c7c",
+      "domain": "FOOD",
+      "due_tick": 1109497,
+      "evidence_ids": [
+        "obs:969017:food_days=3.938",
+        "obs:969017:min_days=5.0"
+      ],
+      "last_checked_tick": 1116594,
+      "objective_id": "food.days_at_least:5",
+      "phase": "WINDOW",
+      "predicate_hash": "a18f691396f8993c",
+      "priority_order": 3,
+      "review_interval_ticks": 60000,
+      "review_tick": 1173713,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "source_guardian": "FOOD_AGRICULTURE",
+      "status": "EXPIRED",
+      "strategic_reason": "Reaching 5 days food safety margin reduces existential risk from scarcity.",
+      "superseded_by": null
+    },
+    {
+      "block_reason": null,
+      "cancellation_reason": null,
+      "closed_tick": 1293269,
+      "commitment_id": "cmt-471e93da4f904e8e",
+      "completion_args": {
+        "min_pawns": 1,
+        "work": "Cooking"
+      },
+      "completion_predicate_id": "workforce.work_type_covered",
+      "created_tick": 1287379,
+      "directive_id": "council-0f98b7af3e40",
+      "domain": "WORKFORCE",
+      "due_tick": 1289879,
+      "evidence_ids": [
+        "obs:1265626:covered=0",
+        "obs:1265626:min_pawns=1",
+        "obs:1265626:work=Cooking"
+      ],
+      "last_checked_tick": 1293269,
+      "objective_id": "workforce.work_type_covered:Cooking",
+      "phase": "NEAR",
+      "predicate_hash": "2f27fac69b4feb85",
+      "priority_order": 2,
+      "review_interval_ticks": 2500,
+      "review_tick": 1289879,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "source_guardian": "POPULATION_WORKFORCE",
+      "status": "EXPIRED",
+      "strategic_reason": "Cooking prevents mood drops and ensures efficient food utilization.",
+      "superseded_by": null
+    },
+    {
+      "block_reason": null,
+      "cancellation_reason": null,
+      "closed_tick": null,
+      "commitment_id": "cmt-b5669eafa5a91ace",
+      "completion_args": {
+        "min_days": 5.0
+      },
+      "completion_predicate_id": "food.days_at_least",
+      "created_tick": 1287379,
+      "directive_id": "council-0f98b7af3e40",
+      "domain": "FOOD",
+      "due_tick": 1407379,
+      "evidence_ids": [
+        "obs:1265626:food_days=3.938",
+        "obs:1265626:min_days=5.0"
+      ],
+      "last_checked_tick": 1342561,
+      "objective_id": "food.days_at_least:5",
+      "phase": "WINDOW",
+      "predicate_hash": "a18f691396f8993c",
+      "priority_order": 3,
+      "review_interval_ticks": 60000,
+      "review_tick": 1347379,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "source_guardian": "FOOD_AGRICULTURE",
+      "status": "ACTIVE",
+      "strategic_reason": "Establishing a 5-day food buffer secures colony survival against short-term disruptions.",
+      "superseded_by": null
+    },
+    {
+      "block_reason": null,
+      "cancellation_reason": null,
+      "closed_tick": 1304961,
+      "commitment_id": "cmt-e6f9ba076bd40760",
+      "completion_args": {},
+      "completion_predicate_id": "logistics.no_forbidden_food",
+      "created_tick": 1287379,
+      "directive_id": "council-0f98b7af3e40",
+      "domain": "LOGISTICS",
+      "due_tick": 1302379,
+      "evidence_ids": [
+        "obs:1265626:forbidden_food_stacks=7"
+      ],
+      "last_checked_tick": 1304961,
+      "objective_id": "logistics.no_forbidden_food",
+      "phase": "NEAR",
+      "predicate_hash": "5dfdbd4d8734261b",
+      "priority_order": 1,
+      "review_interval_ticks": 15000,
+      "review_tick": 1302379,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "source_guardian": "RESOURCES_LOGISTICS",
+      "status": "EXPIRED",
+      "strategic_reason": "Unlocking food stacks provides immediate caloric relief without resource cost.",
+      "superseded_by": null
+    }
+  ],
+  "commitment_events": [
+    {
+      "id": 1,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-2f4004a508ab1865",
+      "objective_id": "workforce.work_type_covered:Construction",
+      "kind": "MATERIALIZED",
+      "tick": 375256,
+      "from_status": null,
+      "to_status": "PLANNED",
+      "reason": "Ensure construction workforce coverage supports ongoing shelter and resource goals without diverting from immediate survival tasks.",
+      "directive_id": "council-7088bfb4be38",
+      "created_at": "2026-09-28T18:12:39.848788+00:00",
+      "evidence": {
+        "due_tick": 405256,
+        "predicate": "workforce.work_type_covered"
+      }
+    },
+    {
+      "id": 2,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-2f4004a508ab1865",
+      "objective_id": "workforce.work_type_covered:Construction",
+      "kind": "ACTIVATED",
+      "tick": 377417,
+      "from_status": "PLANNED",
+      "to_status": "ACTIVE",
+      "reason": "",
+      "directive_id": "council-7088bfb4be38",
+      "created_at": "2026-09-28T18:12:46.099663+00:00",
+      "evidence": {
+        "covered": 0,
+        "min_pawns": 1,
+        "outcome": "NOT_SATISFIED",
+        "work": "Construction"
+      }
+    },
+    {
+      "id": 3,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-2f4004a508ab1865",
+      "objective_id": "workforce.work_type_covered:Construction",
+      "kind": "EXPIRED",
+      "tick": 407833,
+      "from_status": "ACTIVE",
+      "to_status": "EXPIRED",
+      "reason": "due tick passed before the completion predicate held",
+      "directive_id": "council-7088bfb4be38",
+      "created_at": "2026-09-28T18:14:03.179127+00:00",
+      "evidence": {
+        "covered": 0,
+        "min_pawns": 1,
+        "outcome": "NOT_SATISFIED",
+        "work": "Construction"
+      }
+    },
+    {
+      "id": 4,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-81cb53fb92214deb",
+      "objective_id": "workforce.work_type_covered:Cooking",
+      "kind": "MATERIALIZED",
+      "tick": 686771,
+      "from_status": null,
+      "to_status": "PLANNED",
+      "reason": "Ensure the single colonist has food prepared without waste.",
+      "directive_id": "council-fb4ece88d086",
+      "created_at": "2026-09-28T18:26:41.947940+00:00",
+      "evidence": {
+        "due_tick": 691771,
+        "predicate": "workforce.work_type_covered"
+      }
+    },
+    {
+      "id": 5,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-f20bf33d1c909425",
+      "objective_id": "workforce.work_type_covered:Construction",
+      "kind": "MATERIALIZED",
+      "tick": 686771,
+      "from_status": null,
+      "to_status": "PLANNED",
+      "reason": "Prepare for emergency structural repairs or resource gathering as needed.",
+      "directive_id": "council-fb4ece88d086",
+      "created_at": "2026-09-28T18:26:41.949105+00:00",
+      "evidence": {
+        "due_tick": 706771,
+        "predicate": "workforce.work_type_covered"
+      }
+    },
+    {
+      "id": 6,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-81cb53fb92214deb",
+      "objective_id": "workforce.work_type_covered:Cooking",
+      "kind": "ACTIVATED",
+      "tick": 689364,
+      "from_status": "PLANNED",
+      "to_status": "ACTIVE",
+      "reason": "",
+      "directive_id": "council-fb4ece88d086",
+      "created_at": "2026-09-28T18:26:45.141101+00:00",
+      "evidence": {
+        "covered": 0,
+        "min_pawns": 1,
+        "observed_tick": 686771,
+        "outcome": "NOT_SATISFIED",
+        "work": "Cooking"
+      }
+    },
+    {
+      "id": 7,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-f20bf33d1c909425",
+      "objective_id": "workforce.work_type_covered:Construction",
+      "kind": "ACTIVATED",
+      "tick": 689364,
+      "from_status": "PLANNED",
+      "to_status": "ACTIVE",
+      "reason": "",
+      "directive_id": "council-fb4ece88d086",
+      "created_at": "2026-09-28T18:26:45.142855+00:00",
+      "evidence": {
+        "covered": 0,
+        "min_pawns": 1,
+        "observed_tick": 686771,
+        "outcome": "NOT_SATISFIED",
+        "work": "Construction"
+      }
+    },
+    {
+      "id": 8,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-81cb53fb92214deb",
+      "objective_id": "workforce.work_type_covered:Cooking",
+      "kind": "REVIEW_DUE",
+      "tick": 693686,
+      "from_status": null,
+      "to_status": null,
+      "reason": "review tick reached",
+      "directive_id": "council-fb4ece88d086",
+      "created_at": "2026-09-28T18:26:51.141715+00:00",
+      "evidence": {
+        "covered": 0,
+        "min_pawns": 1,
+        "observed_tick": 686771,
+        "outcome": "NOT_SATISFIED",
+        "work": "Cooking"
+      }
+    },
+    {
+      "id": 9,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-81cb53fb92214deb",
+      "objective_id": "workforce.work_type_covered:Cooking",
+      "kind": "REVIEW_DUE",
+      "tick": 702342,
+      "from_status": null,
+      "to_status": null,
+      "reason": "review tick reached",
+      "directive_id": "council-fb4ece88d086",
+      "created_at": "2026-09-28T18:27:03.161538+00:00",
+      "evidence": {
+        "covered": 0,
+        "min_pawns": 1,
+        "observed_tick": 686771,
+        "outcome": "NOT_SATISFIED",
+        "work": "Cooking"
+      }
+    },
+    {
+      "id": 10,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-81cb53fb92214deb",
+      "objective_id": "workforce.work_type_covered:Cooking",
+      "kind": "EXPIRED",
+      "tick": 706383,
+      "from_status": "ACTIVE",
+      "to_status": "EXPIRED",
+      "reason": "due tick passed before the completion predicate held",
+      "directive_id": "council-fb4ece88d086",
+      "created_at": "2026-09-28T18:27:09.167990+00:00",
+      "evidence": {
+        "covered": 0,
+        "min_pawns": 1,
+        "observed_tick": 704263,
+        "outcome": "NOT_SATISFIED",
+        "work": "Cooking"
+      }
+    },
+    {
+      "id": 11,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-f20bf33d1c909425",
+      "objective_id": "workforce.work_type_covered:Construction",
+      "kind": "REVIEW_DUE",
+      "tick": 710717,
+      "from_status": null,
+      "to_status": null,
+      "reason": "review tick reached",
+      "directive_id": "council-fb4ece88d086",
+      "created_at": "2026-09-28T18:27:15.185299+00:00",
+      "evidence": {
+        "covered": 0,
+        "min_pawns": 1,
+        "observed_tick": 706731,
+        "outcome": "NOT_SATISFIED",
+        "work": "Construction"
+      }
+    },
+    {
+      "id": 12,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-f20bf33d1c909425",
+      "objective_id": "workforce.work_type_covered:Construction",
+      "kind": "EXPIRED",
+      "tick": 723082,
+      "from_status": "ACTIVE",
+      "to_status": "EXPIRED",
+      "reason": "due tick passed before the completion predicate held",
+      "directive_id": "council-fb4ece88d086",
+      "created_at": "2026-09-28T18:27:33.110431+00:00",
+      "evidence": {
+        "covered": 0,
+        "min_pawns": 1,
+        "outcome": "NOT_SATISFIED",
+        "work": "Construction"
+      }
+    },
+    {
+      "id": 13,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-184854f8d8894323",
+      "objective_id": "logistics.no_forbidden_food",
+      "kind": "MATERIALIZED",
+      "tick": 989497,
+      "from_status": null,
+      "to_status": "PLANNED",
+      "reason": "Unlocking forbidden food stacks can immediately boost the critical food buffer.",
+      "directive_id": "council-3fd3c1686c7c",
+      "created_at": "2026-09-28T18:33:47.533661+00:00",
+      "evidence": {
+        "due_tick": 1004497,
+        "predicate": "logistics.no_forbidden_food"
+      }
+    },
+    {
+      "id": 14,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-610bc0e8b0f025d7",
+      "objective_id": "workforce.work_type_covered:Cooking",
+      "kind": "MATERIALIZED",
+      "tick": 989497,
+      "from_status": null,
+      "to_status": "PLANNED",
+      "reason": "Assigning cooking maximizes meal production efficiency for scarce resources.",
+      "directive_id": "council-3fd3c1686c7c",
+      "created_at": "2026-09-28T18:33:47.535218+00:00",
+      "evidence": {
+        "due_tick": 1019497,
+        "predicate": "workforce.work_type_covered"
+      }
+    },
+    {
+      "id": 15,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-6bbffe6cc21b4077",
+      "objective_id": "food.days_at_least:5",
+      "kind": "MATERIALIZED",
+      "tick": 989497,
+      "from_status": null,
+      "to_status": "PLANNED",
+      "reason": "Reaching 5 days food safety margin reduces existential risk from scarcity.",
+      "directive_id": "council-3fd3c1686c7c",
+      "created_at": "2026-09-28T18:33:47.536380+00:00",
+      "evidence": {
+        "due_tick": 1109497,
+        "predicate": "food.days_at_least"
+      }
+    },
+    {
+      "id": 16,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-184854f8d8894323",
+      "objective_id": "logistics.no_forbidden_food",
+      "kind": "ACTIVATED",
+      "tick": 991624,
+      "from_status": "PLANNED",
+      "to_status": "ACTIVE",
+      "reason": "",
+      "directive_id": "council-3fd3c1686c7c",
+      "created_at": "2026-09-28T18:33:50.079714+00:00",
+      "evidence": {
+        "forbidden_food_stacks": 7,
+        "observed_tick": 989497,
+        "outcome": "NOT_SATISFIED"
+      }
+    },
+    {
+      "id": 17,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-610bc0e8b0f025d7",
+      "objective_id": "workforce.work_type_covered:Cooking",
+      "kind": "ACTIVATED",
+      "tick": 991624,
+      "from_status": "PLANNED",
+      "to_status": "ACTIVE",
+      "reason": "",
+      "directive_id": "council-3fd3c1686c7c",
+      "created_at": "2026-09-28T18:33:50.083408+00:00",
+      "evidence": {
+        "covered": 0,
+        "min_pawns": 1,
+        "observed_tick": 989497,
+        "outcome": "NOT_SATISFIED",
+        "work": "Cooking"
+      }
+    },
+    {
+      "id": 18,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-6bbffe6cc21b4077",
+      "objective_id": "food.days_at_least:5",
+      "kind": "ACTIVATED",
+      "tick": 991624,
+      "from_status": "PLANNED",
+      "to_status": "ACTIVE",
+      "reason": "",
+      "directive_id": "council-3fd3c1686c7c",
+      "created_at": "2026-09-28T18:33:50.087009+00:00",
+      "evidence": {
+        "food_days": 3.938,
+        "min_days": 5.0,
+        "observed_tick": 989497,
+        "outcome": "NOT_SATISFIED"
+      }
+    },
+    {
+      "id": 19,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-184854f8d8894323",
+      "objective_id": "logistics.no_forbidden_food",
+      "kind": "REVIEW_DUE",
+      "tick": 1004623,
+      "from_status": null,
+      "to_status": null,
+      "reason": "review tick reached",
+      "directive_id": "council-3fd3c1686c7c",
+      "created_at": "2026-09-28T18:34:08.123852+00:00",
+      "evidence": {
+        "forbidden_food_stacks": 7,
+        "observed_tick": 989497,
+        "outcome": "NOT_SATISFIED"
+      }
+    },
+    {
+      "id": 20,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-184854f8d8894323",
+      "objective_id": "logistics.no_forbidden_food",
+      "kind": "EXPIRED",
+      "tick": 1008680,
+      "from_status": "ACTIVE",
+      "to_status": "EXPIRED",
+      "reason": "due tick passed before the completion predicate held",
+      "directive_id": "council-3fd3c1686c7c",
+      "created_at": "2026-09-28T18:34:14.145251+00:00",
+      "evidence": {
+        "forbidden_food_stacks": 7,
+        "observed_tick": 1007019,
+        "outcome": "NOT_SATISFIED"
+      }
+    },
+    {
+      "id": 21,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-610bc0e8b0f025d7",
+      "objective_id": "workforce.work_type_covered:Cooking",
+      "kind": "EXPIRED",
+      "tick": 1021553,
+      "from_status": "ACTIVE",
+      "to_status": "EXPIRED",
+      "reason": "due tick passed before the completion predicate held",
+      "directive_id": "council-3fd3c1686c7c",
+      "created_at": "2026-09-28T18:34:32.370447+00:00",
+      "evidence": {
+        "covered": 0,
+        "min_pawns": 1,
+        "observed_tick": 1021045,
+        "outcome": "NOT_SATISFIED",
+        "work": "Cooking"
+      }
+    },
+    {
+      "id": 22,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-6bbffe6cc21b4077",
+      "objective_id": "food.days_at_least:5",
+      "kind": "REVIEW_DUE",
+      "tick": 1051608,
+      "from_status": null,
+      "to_status": null,
+      "reason": "review tick reached",
+      "directive_id": "council-3fd3c1686c7c",
+      "created_at": "2026-09-28T18:35:14.466119+00:00",
+      "evidence": {
+        "food_days": 3.938,
+        "min_days": 5.0,
+        "observed_tick": 1043121,
+        "outcome": "NOT_SATISFIED"
+      }
+    },
+    {
+      "id": 23,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-6bbffe6cc21b4077",
+      "objective_id": "food.days_at_least:5",
+      "kind": "REVIEW_DUE",
+      "tick": 1113713,
+      "from_status": null,
+      "to_status": null,
+      "reason": "review tick reached",
+      "directive_id": "council-3fd3c1686c7c",
+      "created_at": "2026-09-28T18:36:41.900162+00:00",
+      "evidence": {
+        "food_days": 3.938,
+        "min_days": 5.0,
+        "observed_tick": 1099933,
+        "outcome": "NOT_SATISFIED"
+      }
+    },
+    {
+      "id": 24,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-6bbffe6cc21b4077",
+      "objective_id": "food.days_at_least:5",
+      "kind": "EXPIRED",
+      "tick": 1116594,
+      "from_status": "ACTIVE",
+      "to_status": "EXPIRED",
+      "reason": "due tick passed before the completion predicate held",
+      "directive_id": "council-3fd3c1686c7c",
+      "created_at": "2026-09-28T18:36:46.321843+00:00",
+      "evidence": {
+        "food_days": 3.938,
+        "min_days": 5.0,
+        "outcome": "NOT_SATISFIED"
+      }
+    },
+    {
+      "id": 25,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-e6f9ba076bd40760",
+      "objective_id": "logistics.no_forbidden_food",
+      "kind": "MATERIALIZED",
+      "tick": 1287379,
+      "from_status": null,
+      "to_status": "PLANNED",
+      "reason": "Unlocking food stacks provides immediate caloric relief without resource cost.",
+      "directive_id": "council-0f98b7af3e40",
+      "created_at": "2026-09-28T18:40:46.607068+00:00",
+      "evidence": {
+        "due_tick": 1302379,
+        "predicate": "logistics.no_forbidden_food"
+      }
+    },
+    {
+      "id": 26,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-471e93da4f904e8e",
+      "objective_id": "workforce.work_type_covered:Cooking",
+      "kind": "MATERIALIZED",
+      "tick": 1287379,
+      "from_status": null,
+      "to_status": "PLANNED",
+      "reason": "Cooking prevents mood drops and ensures efficient food utilization.",
+      "directive_id": "council-0f98b7af3e40",
+      "created_at": "2026-09-28T18:40:46.608874+00:00",
+      "evidence": {
+        "due_tick": 1289879,
+        "predicate": "workforce.work_type_covered"
+      }
+    },
+    {
+      "id": 27,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-b5669eafa5a91ace",
+      "objective_id": "food.days_at_least:5",
+      "kind": "MATERIALIZED",
+      "tick": 1287379,
+      "from_status": null,
+      "to_status": "PLANNED",
+      "reason": "Establishing a 5-day food buffer secures colony survival against short-term disruptions.",
+      "directive_id": "council-0f98b7af3e40",
+      "created_at": "2026-09-28T18:40:46.610344+00:00",
+      "evidence": {
+        "due_tick": 1407379,
+        "predicate": "food.days_at_least"
+      }
+    },
+    {
+      "id": 28,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-471e93da4f904e8e",
+      "objective_id": "workforce.work_type_covered:Cooking",
+      "kind": "ACTIVATED",
+      "tick": 1289168,
+      "from_status": "PLANNED",
+      "to_status": "ACTIVE",
+      "reason": "",
+      "directive_id": "council-0f98b7af3e40",
+      "created_at": "2026-09-28T18:40:48.682720+00:00",
+      "evidence": {
+        "covered": 0,
+        "min_pawns": 1,
+        "observed_tick": 1287379,
+        "outcome": "NOT_SATISFIED",
+        "work": "Cooking"
+      }
+    },
+    {
+      "id": 29,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-b5669eafa5a91ace",
+      "objective_id": "food.days_at_least:5",
+      "kind": "ACTIVATED",
+      "tick": 1289168,
+      "from_status": "PLANNED",
+      "to_status": "ACTIVE",
+      "reason": "",
+      "directive_id": "council-0f98b7af3e40",
+      "created_at": "2026-09-28T18:40:48.685633+00:00",
+      "evidence": {
+        "food_days": 3.375,
+        "min_days": 5.0,
+        "observed_tick": 1287379,
+        "outcome": "NOT_SATISFIED"
+      }
+    },
+    {
+      "id": 30,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-e6f9ba076bd40760",
+      "objective_id": "logistics.no_forbidden_food",
+      "kind": "ACTIVATED",
+      "tick": 1289168,
+      "from_status": "PLANNED",
+      "to_status": "ACTIVE",
+      "reason": "",
+      "directive_id": "council-0f98b7af3e40",
+      "created_at": "2026-09-28T18:40:48.687849+00:00",
+      "evidence": {
+        "forbidden_food_stacks": 7,
+        "observed_tick": 1287379,
+        "outcome": "NOT_SATISFIED"
+      }
+    },
+    {
+      "id": 31,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-471e93da4f904e8e",
+      "objective_id": "workforce.work_type_covered:Cooking",
+      "kind": "EXPIRED",
+      "tick": 1293269,
+      "from_status": "ACTIVE",
+      "to_status": "EXPIRED",
+      "reason": "due tick passed before the completion predicate held",
+      "directive_id": "council-0f98b7af3e40",
+      "created_at": "2026-09-28T18:40:54.688121+00:00",
+      "evidence": {
+        "covered": 0,
+        "min_pawns": 1,
+        "observed_tick": 1291112,
+        "outcome": "NOT_SATISFIED",
+        "work": "Cooking"
+      }
+    },
+    {
+      "id": 32,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "commitment_id": "cmt-e6f9ba076bd40760",
+      "objective_id": "logistics.no_forbidden_food",
+      "kind": "EXPIRED",
+      "tick": 1304961,
+      "from_status": "ACTIVE",
+      "to_status": "EXPIRED",
+      "reason": "due tick passed before the completion predicate held",
+      "directive_id": "council-0f98b7af3e40",
+      "created_at": "2026-09-28T18:41:11.378936+00:00",
+      "evidence": {
+        "forbidden_food_stacks": 7,
+        "outcome": "NOT_SATISFIED"
+      }
+    }
+  ],
+  "monitoring_surfacing_tail": [
+    {
+      "id": 41,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "tick": 1023203,
+      "consumer": "needle",
+      "created_at": "2026-09-28T18:34:35.417195+00:00",
+      "available": [],
+      "surfaced": []
+    },
+    {
+      "id": 42,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "tick": 1043121,
+      "consumer": "needle",
+      "created_at": "2026-09-28T18:35:04.081316+00:00",
+      "available": [],
+      "surfaced": []
+    },
+    {
+      "id": 43,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "tick": 1061788,
+      "consumer": "needle",
+      "created_at": "2026-09-28T18:35:29.995974+00:00",
+      "available": [],
+      "surfaced": []
+    },
+    {
+      "id": 44,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "tick": 1081578,
+      "consumer": "needle",
+      "created_at": "2026-09-28T18:35:58.176919+00:00",
+      "available": [],
+      "surfaced": []
+    },
+    {
+      "id": 45,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "tick": 1099933,
+      "consumer": "needle",
+      "created_at": "2026-09-28T18:36:24.166904+00:00",
+      "available": [],
+      "surfaced": []
+    },
+    {
+      "id": 46,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "tick": 1119963,
+      "consumer": "needle",
+      "created_at": "2026-09-28T18:36:52.277703+00:00",
+      "available": [],
+      "surfaced": []
+    },
+    {
+      "id": 47,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "tick": 1138652,
+      "consumer": "needle",
+      "created_at": "2026-09-28T18:37:18.599593+00:00",
+      "available": [
+        "CRITICAL outdoor_temp=-13.5C"
+      ],
+      "surfaced": [
+        "CRITICAL outdoor_temp=-13.5C"
+      ]
+    },
+    {
+      "id": 48,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "tick": 1143544,
+      "consumer": "needle",
+      "created_at": "2026-09-28T18:37:24.744129+00:00",
+      "available": [
+        "CRITICAL outdoor_temp=-11.7C",
+        "CRITICAL downed=0 bleeding=1"
+      ],
+      "surfaced": [
+        "CRITICAL outdoor_temp=-11.7C",
+        "CRITICAL downed=0 bleeding=1"
+      ]
+    },
+    {
+      "id": 49,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "tick": 1160282,
+      "consumer": "needle",
+      "created_at": "2026-09-28T18:37:48.612902+00:00",
+      "available": [
+        "CRITICAL downed=0 bleeding=1"
+      ],
+      "surfaced": [
+        "CRITICAL downed=0 bleeding=1"
+      ]
+    },
+    {
+      "id": 50,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "tick": 1178613,
+      "consumer": "needle",
+      "created_at": "2026-09-28T18:38:14.855711+00:00",
+      "available": [],
+      "surfaced": []
+    },
+    {
+      "id": 51,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "tick": 1190015,
+      "consumer": "needle",
+      "created_at": "2026-09-28T18:38:30.609489+00:00",
+      "available": [
+        "CRITICAL outdoor_temp=-13.2C"
+      ],
+      "surfaced": [
+        "CRITICAL outdoor_temp=-13.2C"
+      ]
+    },
+    {
+      "id": 52,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "tick": 1208014,
+      "consumer": "needle",
+      "created_at": "2026-09-28T18:38:56.347803+00:00",
+      "available": [
+        "CRITICAL outdoor_temp=-10.6C"
+      ],
+      "surfaced": [
+        "CRITICAL outdoor_temp=-10.6C"
+      ]
+    },
+    {
+      "id": 53,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "tick": 1218319,
+      "consumer": "needle",
+      "created_at": "2026-09-28T18:39:10.347612+00:00",
+      "available": [],
+      "surfaced": []
+    },
+    {
+      "id": 54,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "tick": 1236302,
+      "consumer": "needle",
+      "created_at": "2026-09-28T18:39:35.982248+00:00",
+      "available": [],
+      "surfaced": []
+    },
+    {
+      "id": 55,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "tick": 1250610,
+      "consumer": "needle",
+      "created_at": "2026-09-28T18:39:56.474125+00:00",
+      "available": [
+        "CRITICAL outdoor_temp=-15.6C"
+      ],
+      "surfaced": [
+        "CRITICAL outdoor_temp=-15.6C"
+      ]
+    },
+    {
+      "id": 56,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "tick": 1265290,
+      "consumer": "council",
+      "created_at": "2026-09-28T18:40:16.695627+00:00",
+      "available": [
+        "CRITICAL outdoor_temp=-15.1C"
+      ],
+      "surfaced": [
+        "CRITICAL outdoor_temp=-15.1C"
+      ]
+    },
+    {
+      "id": 57,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "tick": 1287379,
+      "consumer": "needle",
+      "created_at": "2026-09-28T18:40:47.590373+00:00",
+      "available": [],
+      "surfaced": []
+    },
+    {
+      "id": 58,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "tick": 1293749,
+      "consumer": "needle",
+      "created_at": "2026-09-28T18:40:56.125461+00:00",
+      "available": [
+        "CRITICAL downed=0 bleeding=1"
+      ],
+      "surfaced": [
+        "CRITICAL downed=0 bleeding=1"
+      ]
+    },
+    {
+      "id": 59,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "tick": 1310537,
+      "consumer": "needle",
+      "created_at": "2026-09-28T18:41:19.626761+00:00",
+      "available": [
+        "CRITICAL outdoor_temp=-15.1C",
+        "CRITICAL downed=0 bleeding=1"
+      ],
+      "surfaced": [
+        "CRITICAL outdoor_temp=-15.1C",
+        "CRITICAL downed=0 bleeding=1"
+      ]
+    },
+    {
+      "id": 60,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "tick": 1330316,
+      "consumer": "needle",
+      "created_at": "2026-09-28T18:41:48.461426+00:00",
+      "available": [
+        "CRITICAL outdoor_temp=-10.2C"
+      ],
+      "surfaced": [
+        "CRITICAL outdoor_temp=-10.2C"
+      ]
+    }
+  ],
+  "request_counters_first_last": [
+    {
+      "id": 1,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "tick": 363182,
+      "wall_time": 1790619126.2985134,
+      "total": 51,
+      "created_at": "2026-09-28T18:12:06.298566+00:00",
+      "by_route": {
+        "/api/v1/colonists": 5,
+        "/api/v1/colonists/positions": 5,
+        "/api/v1/datetime": 5,
+        "/api/v1/game/speed": 1,
+        "/api/v1/game/state": 7,
+        "/api/v1/map/buildings": 2,
+        "/api/v1/map/creatures/summary": 5,
+        "/api/v1/map/weather": 5,
+        "/api/v1/map/zones": 2,
+        "/api/v1/maps": 2,
+        "/api/v1/ui/alerts": 5,
+        "/api/v1/ui/windows": 5,
+        "/api/v1/version": 2
+      }
+    },
+    {
+      "id": 434,
+      "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+      "tick": 1342561,
+      "wall_time": 1790620923.8075218,
+      "total": 9835,
+      "created_at": "2026-09-28T18:42:03.807577+00:00",
+      "by_route": {
+        "/api/v1/colonist/work-priority": 12,
+        "/api/v1/colonists": 929,
+        "/api/v1/colonists/detailed": 62,
+        "/api/v1/colonists/positions": 929,
+        "/api/v1/datetime": 929,
+        "/api/v1/def/all": 1,
+        "/api/v1/game/save": 27,
+        "/api/v1/game/speed": 5,
+        "/api/v1/game/state": 931,
+        "/api/v1/map/animals": 62,
+        "/api/v1/map/buildings": 745,
+        "/api/v1/map/creatures/summary": 929,
+        "/api/v1/map/farm/summary": 62,
+        "/api/v1/map/ore": 1,
+        "/api/v1/map/power/info": 62,
+        "/api/v1/map/rooms": 62,
+        "/api/v1/map/terrain": 1,
+        "/api/v1/map/things": 63,
+        "/api/v1/map/weather": 929,
+        "/api/v1/map/work-tables": 62,
+        "/api/v1/map/zones": 745,
+        "/api/v1/maps": 3,
+        "/api/v1/order/designate/area": 4,
+        "/api/v1/pawn/edit/status": 5,
+        "/api/v1/pawn/job": 14,
+        "/api/v1/pawn/medical/bed-rest": 3,
+        "/api/v1/pawn/medical/tend": 7,
+        "/api/v1/research/progress": 66,
+        "/api/v1/research/summary": 62,
+        "/api/v1/research/target": 4,
+        "/api/v1/research/tree": 62,
+        "/api/v1/resources/stored": 62,
+        "/api/v1/resources/summary": 62,
+        "/api/v1/things/set-forbidden": 1,
+        "/api/v1/ui/alerts": 929,
+        "/api/v1/ui/windows": 929,
+        "/api/v1/version": 2,
+        "/api/v2/colonists/detailed": 72
+      }
+    }
+  ],
+  "council": {
+    "cycles": 4,
+    "provider_calls": 4,
+    "tokens": {
+      "input": 15225,
+      "output": 10505,
+      "total": 25730
+    },
+    "spend": {
+      "reported_spend": 0.001822,
+      "estimated_spend": 0.0,
+      "tracked_spend": 0.001822,
+      "calls": 4,
+      "methods": {
+        "provider_reported": 4
+      }
+    },
+    "per_cycle": [
+      {
+        "cycle_id": "c0",
+        "game_tick": 364878,
+        "install_source": "PROVIDER",
+        "provider_success": true,
+        "failure_class": null,
+        "outcome": "ok",
+        "output_tokens": 2479,
+        "truncated_or_broken": false,
+        "eligible_candidates": 1,
+        "commitments_required_missing": false,
+        "request_reasoning_capped": true,
+        "reused_persisted_response": false,
+        "reported_cost_usd": 0.00042973,
+        "total_tokens": 6061,
+        "proposal_commitments": [
+          {
+            "objective_id": "workforce.work_type_covered:Construction",
+            "domain": "WORKFORCE",
+            "priority_order": 1,
+            "phase": "DISCRETIONARY",
+            "due_in_game_hours": 12.0,
+            "review_in_game_hours": 24.0,
+            "strategic_reason": "Ensure construction workforce coverage supports ongoing shelter and resource goals without diverting from immediate survival tasks.",
+            "supersedes_objective_id": null,
+            "supersession_reason": null
+          }
+        ],
+        "commitment_objective_ids": [
+          "workforce.work_type_covered:Construction"
+        ],
+        "commitment_rejections": 0,
+        "request_has_candidates": true,
+        "request_has_signals": true
+      },
+      {
+        "cycle_id": "c1",
+        "game_tick": 666351,
+        "install_source": "PROVIDER",
+        "provider_success": true,
+        "failure_class": null,
+        "outcome": "ok",
+        "output_tokens": 2561,
+        "truncated_or_broken": false,
+        "eligible_candidates": 3,
+        "commitments_required_missing": false,
+        "request_reasoning_capped": true,
+        "reused_persisted_response": false,
+        "reported_cost_usd": 0.00044609,
+        "total_tokens": 6333,
+        "proposal_commitments": [
+          {
+            "objective_id": "workforce.work_type_covered:Cooking",
+            "domain": "WORKFORCE",
+            "priority_order": 1,
+            "phase": "IMMEDIATE",
+            "due_in_game_hours": 2.0,
+            "review_in_game_hours": 12.0,
+            "strategic_reason": "Ensure the single colonist has food prepared without waste.",
+            "supersedes_objective_id": null,
+            "supersession_reason": null
+          },
+          {
+            "objective_id": "workforce.work_type_covered:Construction",
+            "domain": "WORKFORCE",
+            "priority_order": 2,
+            "phase": "NEAR",
+            "due_in_game_hours": 8.0,
+            "review_in_game_hours": 24.0,
+            "strategic_reason": "Prepare for emergency structural repairs or resource gathering as needed.",
+            "supersedes_objective_id": null,
+            "supersession_reason": null
+          }
+        ],
+        "commitment_objective_ids": [
+          "workforce.work_type_covered:Cooking",
+          "workforce.work_type_covered:Construction"
+        ],
+        "commitment_rejections": 0,
+        "request_has_candidates": true,
+        "request_has_signals": true
+      },
+      {
+        "cycle_id": "c2",
+        "game_tick": 969017,
+        "install_source": "PROVIDER",
+        "provider_success": true,
+        "failure_class": null,
+        "outcome": "ok",
+        "output_tokens": 2743,
+        "truncated_or_broken": false,
+        "eligible_candidates": 5,
+        "commitments_required_missing": false,
+        "request_reasoning_capped": true,
+        "reused_persisted_response": false,
+        "reported_cost_usd": 0.00047413,
+        "total_tokens": 6661,
+        "proposal_commitments": [
+          {
+            "objective_id": "logistics.no_forbidden_food",
+            "domain": "LOGISTICS",
+            "priority_order": 1,
+            "phase": "IMMEDIATE",
+            "due_in_game_hours": 6.0,
+            "review_in_game_hours": 6.0,
+            "strategic_reason": "Unlocking forbidden food stacks can immediately boost the critical food buffer.",
+            "supersedes_objective_id": null,
+            "supersession_reason": null
+          },
+          {
+            "objective_id": "workforce.work_type_covered:Cooking",
+            "domain": "WORKFORCE",
+            "priority_order": 2,
+            "phase": "NEAR",
+            "due_in_game_hours": 12.0,
+            "review_in_game_hours": 12.0,
+            "strategic_reason": "Assigning cooking maximizes meal production efficiency for scarce resources.",
+            "supersedes_objective_id": null,
+            "supersession_reason": null
+          },
+          {
+            "objective_id": "food.days_at_least:5",
+            "domain": "FOOD",
+            "priority_order": 3,
+            "phase": "WINDOW",
+            "due_in_game_hours": 48.0,
+            "review_in_game_hours": 24.0,
+            "strategic_reason": "Reaching 5 days food safety margin reduces existential risk from scarcity.",
+            "supersedes_objective_id": null,
+            "supersession_reason": null
+          }
+        ],
+        "commitment_objective_ids": [
+          "logistics.no_forbidden_food",
+          "workforce.work_type_covered:Cooking",
+          "food.days_at_least:5"
+        ],
+        "commitment_rejections": 0,
+        "request_has_candidates": true,
+        "request_has_signals": true
+      },
+      {
+        "cycle_id": "c3",
+        "game_tick": 1265626,
+        "install_source": "PROVIDER",
+        "provider_success": true,
+        "failure_class": null,
+        "outcome": "ok",
+        "output_tokens": 2722,
+        "truncated_or_broken": false,
+        "eligible_candidates": 5,
+        "commitments_required_missing": false,
+        "request_reasoning_capped": true,
+        "reused_persisted_response": false,
+        "reported_cost_usd": 0.00047245,
+        "total_tokens": 6675,
+        "proposal_commitments": [
+          {
+            "objective_id": "logistics.no_forbidden_food",
+            "domain": "LOGISTICS",
+            "priority_order": 1,
+            "phase": "NEAR",
+            "due_in_game_hours": 6.0,
+            "review_in_game_hours": 6.0,
+            "strategic_reason": "Unlocking food stacks provides immediate caloric relief without resource cost.",
+            "supersedes_objective_id": null,
+            "supersession_reason": null
+          },
+          {
+            "objective_id": "workforce.work_type_covered:Cooking",
+            "domain": "WORKFORCE",
+            "priority_order": 2,
+            "phase": "NEAR",
+            "due_in_game_hours": 1.0,
+            "review_in_game_hours": 1.0,
+            "strategic_reason": "Cooking prevents mood drops and ensures efficient food utilization.",
+            "supersedes_objective_id": null,
+            "supersession_reason": null
+          },
+          {
+            "objective_id": "food.days_at_least:5",
+            "domain": "FOOD",
+            "priority_order": 3,
+            "phase": "WINDOW",
+            "due_in_game_hours": 48.0,
+            "review_in_game_hours": 24.0,
+            "strategic_reason": "Establishing a 5-day food buffer secures colony survival against short-term disruptions.",
+            "supersedes_objective_id": null,
+            "supersession_reason": null
+          }
+        ],
+        "commitment_objective_ids": [
+          "logistics.no_forbidden_food",
+          "workforce.work_type_covered:Cooking",
+          "food.days_at_least:5"
+        ],
+        "commitment_rejections": 0,
+        "request_has_candidates": true,
+        "request_has_signals": true
+      }
+    ]
+  }
+}

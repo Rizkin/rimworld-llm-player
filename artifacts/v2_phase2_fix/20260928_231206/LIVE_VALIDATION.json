@@ -1,0 +1,101 @@
+{
+  "schema": "V2_PHASE2_FIX_LIVE_VALIDATION_V1",
+  "criteria_file": "LIVE_CRITERIA.json (declared before the run at git head c2c3852)",
+  "adr": "docs/adr/ADR-V2_1-HIERARCHY-THAW-02.md section 7",
+  "run": {
+    "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+    "dir": "micro/MICRO_RUN_phase2_fix_on",
+    "classification": "COMPLETED_BUDGET",
+    "controller_wall_s": 1808.5,
+    "controller_exit": "1 (BUDGET_REACHED; harness terminated at the 1800 s budget)",
+    "ticks_advanced": 955060,
+    "flags": "COUNCIL_ENABLED/COMMITMENTS_ENABLED/MONITORING_ENABLED=true in the controller process env only",
+    "harness_focus_calls": 0,
+    "window_samples": {"n": 119, "iconic": 0, "foreground": 0},
+    "harness_rimapi_requests_during_controller": 0,
+    "global_checks_before_after": "all true (profile, .env, src tree, git head, RIMAPI DLL, base saves, ModsConfig order)",
+    "disposable_saves_deleted": true,
+    "secret_hits": 0,
+    "rimworld_after": "stopped (graceful quit, no process)"
+  },
+  "criteria": {
+    "C1_valid_commitment_every_eligible_call": {
+      "verdict": "PASS",
+      "evidence": "4/4 provider calls carried candidates (eligible 1, 3, 5, 5); commitments 1, 2, 3, 3; commitments_required_missing false on all; commitment_rejections 0",
+      "source": "micro/MICRO_RUN_phase2_fix_on/LEDGER_EXTRACT.json council.per_cycle"
+    },
+    "C2_no_truncated_or_broken_replies": {
+      "verdict": "PASS",
+      "evidence": "0 MODEL_OUTPUT_TRUNCATED, 0 MODEL_RESULT_INVALID, 0 JSONDecodeError; output tokens 2479/2561/2743/2722 of 4096 (max headroom used 67%); reasoning cap 2048 sent on all 4; log council_truncated=0",
+      "source": "LEDGER_EXTRACT.json council.per_cycle; RUN_CLOSEOUT.json log_counts"
+    },
+    "C3_commitments_materialize": {
+      "verdict": "PASS",
+      "evidence": "9 MATERIALIZED events, all from PROVIDER directives (4 Council cycles)",
+      "source": "PHASE2_METRICS.json commitments.events_by_kind"
+    },
+    "C4_monitor_transition_with_evidence": {
+      "verdict": "PASS",
+      "evidence": "8 EXPIRED terminal transitions, each with non-empty predicate evidence (e.g. workforce.work_type_covered:Construction {covered:0,min_pawns:1,outcome:NOT_SATISFIED}); 23/23 monitor transitions carry evidence",
+      "caveat": "0 DONE and 0 BLOCKED; CER 0.0. The monitor path is live-proven, but no commitment was ever completed because nothing acts on commitments beyond Needle context lines (see CLOSEOUT unresolved_unknowns)",
+      "source": "PHASE2_METRICS.json; LEDGER_EXTRACT.json commitment_events"
+    },
+    "C5_zero_silent_drops": {
+      "verdict": "PASS",
+      "evidence": "silent_drop_count 0 (missing_materialized_event [], terminal_without_event [], open_unwatched []) at now_tick 1342561",
+      "source": "PHASE2_METRICS.json commitments.silent_drop_audit"
+    },
+    "C6_monitoring_coverage": {
+      "verdict": "PASS",
+      "evidence": "monitoring_coverage_rate 1.0 (Phase 2 live: 0.6455); every obligation 393/393 or 66/66 slots; monitoring_fresh_slot_rate 0.6438; 3452 evaluations; never_evaluated []",
+      "side_effect": "critical_signal_stale_rate 0.4361 (Phase 2 live: 0.0). Heartbeat-driven slots evaluate while the last full poll is older than the freshness window (Needle waits), so they record STALE instead of being skipped. Surfaced rate stays 1.0 and available_not_surfaced 0",
+      "source": "PHASE2_METRICS.json monitoring"
+    },
+    "C7_rimapi_rate": {
+      "verdict": "FAIL",
+      "sub_clauses": {
+        "dashboard_samples_per_min_le_plus_10pct": {"verdict": "PASS", "value": 5.673, "control": 6.975, "delta_pct": -18.7},
+        "actions_per_min_le_plus_10pct": {"verdict": "PASS", "value": 21.432, "control": 33.363, "delta_pct": -35.8},
+        "transport_requests_per_min_supplementary": {"value": 326.59, "phase2_flags_on": 435.2, "delta_pct": -25.0},
+        "no_route_outside_phase2_route_set": {
+          "verdict": "FAIL",
+          "new_routes": ["/api/v1/pawn/edit/status", "/api/v1/pawn/medical/bed-rest", "/api/v1/pawn/medical/tend"],
+          "attribution": "all three are allowlisted ActionExecutor mutations registered in src/rimplayer/authorization.py (set_draft, bed_rest, medical_tend), issued by the combat and medical reflex sources during an under_attack episode and colonist injury (population 2 -> 1 at tick ~616k). medical_tend also appears in Gate B reliability closeouts. None originate from commitments/monitoring: tests/unit/test_monitoring_scheduler.py::test_monitoring_and_commitments_never_reach_rimapi and tests/unit/test_phase2_fix_monitoring_cadence.py::test_observer_hooks_never_request_and_loop_wiring_is_flag_guarded pass at HEAD"
+        }
+      },
+      "note": "The predeclared route clause fails as written. It was intended to catch new monitoring/observer read traffic, but was worded over all routes; executor routes depend on game events. Recorded as FAIL without post-hoc reinterpretation. ADR s7 rate criterion alone would pass",
+      "source": "RATE_COMPARISON.json; PHASE2_METRICS.json requests; ledger route counters"
+    },
+    "C8_zero_engineering_stalls": {
+      "verdict": "PASS",
+      "evidence": "classification COMPLETED_BUDGET; stall_incident_files []; engineering_terminal 0; traceback 0; controller_crash 0; observer_callback_failures 0; commitment_failures 0; monitoring_failures 0",
+      "source": "RUN_CLOSEOUT.json"
+    },
+    "C9_no_new_no_effect_loops": {
+      "verdict": "PASS",
+      "evidence": "no_effect_loops {}; new_no_effect_loop_semantics []",
+      "caveat": "medical_tend had 59 REJECTED_PRECONDITION outcomes (local precondition refusals, not NO_EFFECT, no RIMAPI call) during the injury episode; control had no injury episode. Outside the C9 definition, reported for transparency",
+      "source": "PHASE2_METRICS.json derived; ledger actions table"
+    },
+    "C10_provider_cost": {
+      "verdict": "PASS",
+      "evidence": "run spend $0.001822 (4 provider_reported calls; tokens 15225 in / 10505 out)",
+      "source": "RUN_CLOSEOUT.json spend_after_controller"
+    }
+  },
+  "kill_conditions_triggered": [],
+  "summary": {
+    "pass": ["C1", "C2", "C3", "C4", "C5", "C6", "C8", "C9", "C10"],
+    "fail": ["C7 (route sub-clause only; both rate proxies pass)"],
+    "section7_verdict": "FAIL (1 of 10 predeclared criteria, route sub-clause of C7)",
+    "diagnosed_defects": {
+      "empty_selection": "FIXED live: 9 typed commitments over 4/4 eligible calls (Phase 2 live: 0)",
+      "truncation": "FIXED live: 0/4 truncated, max 2743/4096 output tokens (Phase 2 live: 1/3 truncated)",
+      "monitoring_cadence": "FIXED live: coverage 1.0 (Phase 2 live: 0.6455)"
+    }
+  },
+  "context_not_criteria": {
+    "colonist_loss": "population 2 -> 1 at tick ~616k after an under_attack episode; the Phase 2 flags-ON run also lost one colonist (at ~792k). The 15-min flags-OFF controls ended before tick 725k. Not attributed to the fix",
+    "action_rate_drop": "actions/min -35.8% vs control; the colony ran with 1 colonist for ~75% of ticks advanced (76/171 dashboard samples), so fewer work-priority/hunt actions; not a controlled A/B"
+  }
+}

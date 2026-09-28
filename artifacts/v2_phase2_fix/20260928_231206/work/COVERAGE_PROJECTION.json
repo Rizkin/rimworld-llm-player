@@ -1,0 +1,8 @@
+{
+ "model": "Project 2500-tick slot coverage of the Phase 2 live run if monitoring ran on every fast poll.\n\nInputs: dashboard iteration (wall, tick) points and Needle/Council markers from the Phase 2 log slice,\nplus the measured fast polls per iteration (request_counters). Needle/Council calls are awaited inline,\nso an iteration that contains one is modelled as polls in its first/last NORMAL_ITER_S seconds and a\npoll-free window in between. Ticks are interpolated linearly in wall time inside an iteration.",
+ "iterations": 203,
+ "coverage_2500_loop_hook_projected": 0.6306,
+ "coverage_2500_loop_hook_measured_live": 0.6306,
+ "coverage_2500_fast_poll_hook_projected": 0.7575,
+ "blocked_iterations": 45
+}

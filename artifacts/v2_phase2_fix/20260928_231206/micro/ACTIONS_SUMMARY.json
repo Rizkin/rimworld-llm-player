@@ -1,0 +1,82 @@
+{
+  "phase2_on": {
+    "actions": 646,
+    "by_semantic": {
+      "bed_rest": 3,
+      "equip_generic_job": 6,
+      "goto": 11,
+      "load_game": 1,
+      "medical_tend": 66,
+      "pause": 4,
+      "quit_game": 1,
+      "safe_hunt": 121,
+      "save_game": 27,
+      "seek_temperature_safety": 12,
+      "set_draft": 6,
+      "set_forbidden": 1,
+      "set_research": 15,
+      "set_speed": 5,
+      "set_work_priority": 250,
+      "tree_harvest": 117
+    },
+    "by_source": {
+      "combat": 15,
+      "day0": 18,
+      "demo": 1,
+      "epoch": 8,
+      "medical": 77,
+      "outcomefix_harness_stop": 1,
+      "planner:needle": 28,
+      "production": 240,
+      "reflexes": 230,
+      "saves": 28
+    },
+    "outcome_class": {
+      "GAME_REJECTED": 16,
+      "REJECTED_PRECONDITION": 83,
+      "SUBMITTED_UNVERIFIED": 47,
+      "UNCHANGED": 489,
+      "VERIFIED_EFFECT": 11
+    }
+  },
+  "outcome_fixes_manualprio_on": {
+    "actions": 507,
+    "by_semantic": {
+      "equip_generic_job": 6,
+      "load_game": 1,
+      "pause": 2,
+      "quit_game": 1,
+      "safe_hunt": 127,
+      "save_game": 11,
+      "set_forbidden": 1,
+      "set_research": 18,
+      "set_speed": 3,
+      "set_work_priority": 232,
+      "tree_harvest": 105
+    },
+    "by_source": {
+      "day0": 18,
+      "demo": 1,
+      "epoch": 4,
+      "outcomefix_harness_stop": 1,
+      "planner:needle": 18,
+      "production": 234,
+      "reflexes": 219,
+      "saves": 12
+    },
+    "outcome_class": {
+      "GAME_REJECTED": 5,
+      "REJECTED_PRECONDITION": 2,
+      "SUBMITTED_UNVERIFIED": 20,
+      "UNCHANGED": 471,
+      "VERIFIED_EFFECT": 9
+    }
+  },
+  "semantics_new_vs_control": [
+    "bed_rest",
+    "goto",
+    "medical_tend",
+    "seek_temperature_safety",
+    "set_draft"
+  ]
+}

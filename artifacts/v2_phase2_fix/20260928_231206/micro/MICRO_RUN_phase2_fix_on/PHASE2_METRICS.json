@@ -1,0 +1,207 @@
+{
+  "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+  "now_tick": 1342561,
+  "commitments": {
+    "now_tick": 1342561,
+    "commitments": 9,
+    "cer_6h": 0.0,
+    "cer_6h_eligible": 9,
+    "cer_6h_done": 0,
+    "cer_1d": 0.0,
+    "cer_1d_eligible": 6,
+    "cer_1d_done": 0,
+    "by_status": {
+      "ACTIVE": 1,
+      "EXPIRED": 8
+    },
+    "events_by_kind": {
+      "ACTIVATED": 9,
+      "EXPIRED": 8,
+      "MATERIALIZED": 9,
+      "REVIEW_DUE": 6
+    },
+    "blocked_count": 0,
+    "blocked_open_count": 0,
+    "expired_count": 8,
+    "done_count": 0,
+    "cancelled_count": 0,
+    "superseded_count": 0,
+    "supersession_with_reason_rate": null,
+    "rejected_count": 0,
+    "rejected_by_reason": {},
+    "silent_drop_audit": {
+      "missing_materialized_event": [],
+      "terminal_without_event": [],
+      "open_unwatched": []
+    },
+    "silent_drop_count": 0
+  },
+  "monitoring": {
+    "now_tick": 1342561,
+    "evaluations": 3452,
+    "monitoring_coverage_rate": 1.0,
+    "monitoring_fresh_slot_rate": 0.6438,
+    "critical_signal_stale_rate": 0.4361,
+    "critical_signal_surfaced_rate": 1.0,
+    "available_not_surfaced_count": 0,
+    "surfacing_by_consumer": {
+      "council": {
+        "calls": 4,
+        "available": 2,
+        "surfaced": 2
+      },
+      "needle": {
+        "calls": 56,
+        "available": 30,
+        "surfaced": 30
+      }
+    },
+    "per_obligation": {
+      "alerts.lethal_needs": {
+        "evaluated_slots": 393,
+        "expected_slots": 393,
+        "coverage": 1.0,
+        "fresh_slots": 234,
+        "statuses": {
+          "FRESH": 234,
+          "STALE": 181
+        }
+      },
+      "commitments.open": {
+        "evaluated_slots": 393,
+        "expected_slots": 393,
+        "coverage": 1.0,
+        "fresh_slots": 393,
+        "statuses": {
+          "FRESH": 393
+        }
+      },
+      "fire.alert": {
+        "evaluated_slots": 393,
+        "expected_slots": 393,
+        "coverage": 1.0,
+        "fresh_slots": 234,
+        "statuses": {
+          "FRESH": 234,
+          "STALE": 181
+        }
+      },
+      "food.days": {
+        "evaluated_slots": 393,
+        "expected_slots": 393,
+        "coverage": 1.0,
+        "fresh_slots": 210,
+        "statuses": {
+          "FRESH": 210,
+          "STALE": 196,
+          "UNAVAILABLE": 6
+        }
+      },
+      "hostiles.presence": {
+        "evaluated_slots": 393,
+        "expected_slots": 393,
+        "coverage": 1.0,
+        "fresh_slots": 234,
+        "statuses": {
+          "FRESH": 234,
+          "STALE": 181
+        }
+      },
+      "medicine.stock": {
+        "evaluated_slots": 66,
+        "expected_slots": 66,
+        "coverage": 1.0,
+        "fresh_slots": 63,
+        "statuses": {
+          "FRESH": 63,
+          "STALE": 15,
+          "UNAVAILABLE": 2
+        }
+      },
+      "population.downed": {
+        "evaluated_slots": 393,
+        "expected_slots": 393,
+        "coverage": 1.0,
+        "fresh_slots": 210,
+        "statuses": {
+          "FRESH": 210,
+          "STALE": 196,
+          "UNAVAILABLE": 6
+        }
+      },
+      "population.living": {
+        "evaluated_slots": 393,
+        "expected_slots": 393,
+        "coverage": 1.0,
+        "fresh_slots": 234,
+        "statuses": {
+          "FRESH": 234,
+          "STALE": 181
+        }
+      },
+      "research.current": {
+        "evaluated_slots": 66,
+        "expected_slots": 66,
+        "coverage": 1.0,
+        "fresh_slots": 63,
+        "statuses": {
+          "FRESH": 63,
+          "STALE": 15,
+          "UNAVAILABLE": 2
+        }
+      },
+      "temperature.outdoor": {
+        "evaluated_slots": 393,
+        "expected_slots": 393,
+        "coverage": 1.0,
+        "fresh_slots": 234,
+        "statuses": {
+          "FRESH": 234,
+          "STALE": 181
+        }
+      }
+    },
+    "never_evaluated": []
+  },
+  "requests": {
+    "samples": 434,
+    "wall_minutes": 29.96,
+    "requests": 9784,
+    "requests_per_min": 326.59
+  },
+  "derived": {
+    "typed_proposals_total": 9,
+    "cycles_with_candidates_in_request": 4,
+    "cycles_with_signals_in_request": 4,
+    "materialized_commitments": 9,
+    "monitor_transitions": 23,
+    "monitor_transitions_with_evidence": 23,
+    "monitor_transitions_by_kind": {
+      "ACTIVATED": 9,
+      "EXPIRED": 8,
+      "REVIEW_DUE": 6
+    },
+    "needle_surfacing_calls": 56,
+    "council_surfacing_calls": 4,
+    "request_route_delta_top": {
+      "/api/v1/colonists": 924,
+      "/api/v1/colonists/positions": 924,
+      "/api/v1/datetime": 924,
+      "/api/v1/game/state": 924,
+      "/api/v1/map/creatures/summary": 924,
+      "/api/v1/map/weather": 924,
+      "/api/v1/ui/alerts": 924,
+      "/api/v1/ui/windows": 924,
+      "/api/v1/map/buildings": 743,
+      "/api/v1/map/zones": 743,
+      "/api/v2/colonists/detailed": 72,
+      "/api/v1/research/progress": 66,
+      "/api/v1/map/things": 63,
+      "/api/v1/colonists/detailed": 62,
+      "/api/v1/map/animals": 62
+    },
+    "no_effect_loops": {},
+    "no_effect_loops_baseline_outcome_fixes_on": {},
+    "new_no_effect_loop_semantics": []
+  }
+}

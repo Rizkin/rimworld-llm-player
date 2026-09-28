@@ -1,0 +1,43 @@
+{
+  "calls": [
+    {
+      "call": "c0",
+      "cycle_id": "c0",
+      "candidates": 1,
+      "phase2_section_bytes_before": 293,
+      "phase2_section_bytes_after": 234,
+      "system_chars_before": 1563,
+      "system_chars_after": 1969,
+      "request_chars_before": 12910,
+      "request_chars_after": 13283,
+      "input_tokens_before_measured": 3500,
+      "input_tokens_after_estimated": 3601
+    },
+    {
+      "call": "c1",
+      "cycle_id": "c1",
+      "candidates": 2,
+      "phase2_section_bytes_before": 553,
+      "phase2_section_bytes_after": 443,
+      "system_chars_before": 1563,
+      "system_chars_after": 1969,
+      "request_chars_before": 13804,
+      "request_chars_after": 14100,
+      "input_tokens_before_measured": 3782,
+      "input_tokens_after_estimated": 3863
+    },
+    {
+      "call": "c2",
+      "cycle_id": "c2",
+      "candidates": 4,
+      "phase2_section_bytes_before": 887,
+      "phase2_section_bytes_after": 663,
+      "system_chars_before": 1563,
+      "system_chars_after": 1969,
+      "request_chars_before": 13116,
+      "request_chars_after": 13298,
+      "input_tokens_before_measured": 3577,
+      "input_tokens_after_estimated": 3627
+    }
+  ]
+}

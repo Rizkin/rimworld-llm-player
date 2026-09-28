@@ -1,0 +1,17 @@
+{
+  "timeline": "6 s iterations; every 3rd +24 s Needle block, every 10th +53 s; heartbeat 3 s; 368 ticks/s",
+  "fast_poll_plus_heartbeat": {
+    "game_ticks": 349048,
+    "coverage": 1.0,
+    "fresh_slot_rate": 0.5351,
+    "evaluations": 1282,
+    "max_commitment_unchecked_ticks": 3092
+  },
+  "fast_poll_only": {
+    "game_ticks": 349048,
+    "coverage": 0.3493,
+    "fresh_slot_rate": 0.3151,
+    "evaluations": 418,
+    "max_commitment_unchecked_ticks": 23736
+  }
+}

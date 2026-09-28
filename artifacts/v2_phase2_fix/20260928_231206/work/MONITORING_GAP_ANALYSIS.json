@@ -1,0 +1,109 @@
+{
+ "source": "artifacts\\v2_phase2\\20260928_215715\\micro\\MICRO_RUN_phase2_on\\ledger\\rimplayer.sqlite3",
+ "fire_alert_evaluation_ticks": 169,
+ "tick_gap_between_evaluations": {
+  "min": 1384,
+  "median": 2553,
+  "max": 22004,
+  "histogram_slots_skipped(gap//2500)": {
+   "0": 82,
+   "1": 56,
+   "2": 10,
+   "3": 7,
+   "4": 5,
+   "5": 5,
+   "7": 1,
+   "8": 2
+  }
+ },
+ "dashboard_iterations": 203,
+ "dashboard_iteration_wall_s_median": 5.94,
+ "dashboard_iteration_ticks_median": 2184,
+ "iterations_advancing_more_than_2500_ticks": 72,
+ "big_gap_causes": {
+  "needle": 42,
+  "none": 28,
+  "council+council": 1,
+  "needle+council+council+council": 1
+ },
+ "big_gap_examples": [
+  {
+   "wall_s": 36.3,
+   "ticks": 12897,
+   "during": [
+    "needle"
+   ]
+  },
+  {
+   "wall_s": 8.7,
+   "ticks": 3398,
+   "during": []
+  },
+  {
+   "wall_s": 8.2,
+   "ticks": 2977,
+   "during": [
+    "needle"
+   ]
+  },
+  {
+   "wall_s": 6.5,
+   "ticks": 2820,
+   "during": []
+  },
+  {
+   "wall_s": 6.5,
+   "ticks": 3688,
+   "during": []
+  },
+  {
+   "wall_s": 5.1,
+   "ticks": 3665,
+   "during": []
+  },
+  {
+   "wall_s": 8.2,
+   "ticks": 5378,
+   "during": [
+    "needle"
+   ]
+  },
+  {
+   "wall_s": 8.2,
+   "ticks": 2689,
+   "during": [
+    "needle"
+   ]
+  },
+  {
+   "wall_s": 8.5,
+   "ticks": 2785,
+   "during": [
+    "needle"
+   ]
+  },
+  {
+   "wall_s": 7.3,
+   "ticks": 2525,
+   "during": []
+  },
+  {
+   "wall_s": 8.9,
+   "ticks": 2953,
+   "during": [
+    "needle"
+   ]
+  },
+  {
+   "wall_s": 5.8,
+   "ticks": 3687,
+   "during": []
+  }
+ ],
+ "game_state_fast_polls_between_monitoring_passes": {
+  "samples": 168,
+  "min": 3,
+  "median": 6,
+  "max": 41
+ }
+}

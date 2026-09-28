@@ -1,0 +1,310 @@
+{
+  "schema": "RIMPLAYER_V2_1_PHASE_CLOSEOUT_V1",
+  "phase": "V2_1-PHASE2-FIX-COUNCIL-SELECTION-MONITORING-CADENCE-01",
+  "issue_ids": [
+    "V2_1-PHASE2-FIX-COUNCIL-SELECTION-MONITORING-CADENCE-01",
+    "ADR-V2_1-HIERARCHY-THAW-02",
+    "P2FIX-A-REQUIRED-SELECTION-COMPACT-PACKET",
+    "P2FIX-B-REASONING-BUDGET-TRUNCATION-FALLBACK",
+    "P2FIX-C-MONITORING-FAST-POLL-HEARTBEAT"
+  ],
+  "baseline_sha": "6fca0f5",
+  "result": "PARTIAL",
+  "result_detail": "all three diagnosed defects fixed offline and live (9 typed commitments over 4/4 eligible Council calls, 0 truncated replies, monitoring coverage 1.0); section 7 live verdict FAIL on 1 of 10 predeclared criteria: C7 route sub-clause (3 allowlisted ActionExecutor medical/combat routes absent from the Phase 2 route set; both rate proxies pass). Flags stay default OFF; hierarchy re-locked per ADR-02 s8 condition 2.",
+  "diagnosis": {
+    "file": "DIAGNOSIS.md",
+    "why_empty": "the Phase 2 addendum made commitments optional ('may', default []) and the schema accepted an empty list, so the model took the cheap path; candidate rows were verbose; nothing rejected an empty selection when candidates existed",
+    "why_truncated": "qwen3.7-flash reasoning tokens count against max_completion_tokens=4096 and were uncapped; the Phase 2 prompt growth pushed reasoning plus JSON past 4096 (finish_reason=length, empty/partial content, JSONDecodeError)",
+    "why_coverage_low": "the monitoring hook ran after poll_strategic on the planning cadence (~3950 ticks at live speed), so 2500-tick obligations missed about a third of their slots"
+  },
+  "files_changed": [
+    "docs/adr/ADR-V2_1-HIERARCHY-THAW-02.md",
+    "src/rimplayer/commitments/monitor.py",
+    "src/rimplayer/commitments/runtime.py",
+    "src/rimplayer/council/client.py",
+    "src/rimplayer/council/models.py",
+    "src/rimplayer/loop.py",
+    "src/rimplayer/monitoring/metrics.py",
+    "src/rimplayer/monitoring/runtime.py",
+    "src/rimplayer/monitoring/scheduler.py",
+    "src/rimplayer/observer.py",
+    "tests/unit/test_council_commitment_proposal.py",
+    "tests/unit/test_phase2_fix_council_selection.py",
+    "tests/unit/test_phase2_fix_council_truncation.py",
+    "tests/unit/test_phase2_fix_monitoring_cadence.py"
+  ],
+  "commits": [
+    {
+      "item": "ADR",
+      "sha": "da3afe08518a23403fd559b12278b4e569fb79bc",
+      "subject": "docs: scoped hierarchy thaw ADR-02 for Phase 2 Council selection, output budget and monitoring cadence fix"
+    },
+    {
+      "item": "A",
+      "sha": "4b4b28dcdaa694f5a863645c9dbea849d5754c62",
+      "subject": "fix(council): require typed commitment selection when candidates exist"
+    },
+    {
+      "item": "B",
+      "sha": "8d003f80beceeef522f62728bd2fb87fc985016f",
+      "subject": "fix(council): cap reasoning budget and fall back on truncated replies"
+    },
+    {
+      "item": "C",
+      "sha": "c2c38529c7704eca1bc6be6ca9661672315a3252",
+      "subject": "fix(monitoring): drive scheduler from fast polls and SSE heartbeat ticks"
+    }
+  ],
+  "tests": {
+    "before": {
+      "pytest": "1 failed (pre-existing: test_qualification_harness::test_faults_offline_suite_passes), 1607 passed, 2 skipped",
+      "ruff_check_dot": "30 errors (pre-existing)",
+      "mypy_src": "11 errors in 3 files (pre-existing), 335 source files"
+    },
+    "after": {
+      "pytest": "1 failed (same pre-existing test), 1642 passed, 2 skipped",
+      "ruff_check_dot": "30 errors, per-rule statistics identical",
+      "mypy_src": "11 errors in 3 files, identical set, 335 source files"
+    },
+    "gate_diff": {
+      "pytest": {
+        "baseline": "1F/1607P/2S",
+        "final": "1F/1642P/2S",
+        "new_failures": [],
+        "new_passing": 35
+      },
+      "mypy": {
+        "baseline_count": 11,
+        "final_count": 11,
+        "new": [],
+        "identical": true
+      },
+      "ruff_statistics": {
+        "baseline_count": 30,
+        "final_count": 30,
+        "new": [],
+        "identical": true
+      }
+    },
+    "new_test_files": [
+      "tests/unit/test_phase2_fix_council_selection.py (15)",
+      "tests/unit/test_phase2_fix_council_truncation.py (8)",
+      "tests/unit/test_phase2_fix_monitoring_cadence.py (12)"
+    ],
+    "static_no_rimapi_proof": [
+      "tests/unit/test_monitoring_scheduler.py::test_monitoring_and_commitments_never_reach_rimapi PASS",
+      "tests/unit/test_phase2_fix_monitoring_cadence.py::test_observer_hooks_never_request_and_loop_wiring_is_flag_guarded PASS",
+      "tests/unit/test_phase2_fix_monitoring_cadence.py::test_fast_poll_callback_runs_after_full_polls_only_without_extra_requests PASS"
+    ]
+  },
+  "offline_replay": {
+    "file": "REPLAY_RESULTS.json",
+    "calls": 6,
+    "cap": "10 calls / $1",
+    "spend_usd": 0.002443,
+    "valid_commitment_rate": 1.0,
+    "truncated": 0,
+    "commitments_per_call_mean": 2.0,
+    "output_tokens_mean": 2603,
+    "output_tokens_max": 2694,
+    "headroom_min_tokens": 1402,
+    "prompt_iterations": 0,
+    "validity_method": "compile-lite (parse + selection checks + packet plan ids), not the full production compiler"
+  },
+  "live_runs": {
+    "micro_phase2_fix_on": "COMPLETED_BUDGET",
+    "run_id": "ec1602e7-7e12-4916-970f-a9f76f00f1f1",
+    "wall_budget_s": 1800,
+    "controller_wall_s": 1808.5,
+    "controller_cmd": "python -u -m rimplayer run --hybrid-ai --max-days 50",
+    "flags": "COUNCIL_ENABLED/COMMITMENTS_ENABLED/MONITORING_ENABLED=true in the controller process env only",
+    "base_save": "v21_base_manualprio (disposable copy p2fix_A, deleted)",
+    "section7_verdict": "FAIL (C7 route sub-clause)",
+    "detail": "LIVE_VALIDATION.json"
+  },
+  "metrics_before": {
+    "phase2_live": {
+      "source": "artifacts/v2_phase2/20260928_215715 (flags ON, pre-fix)",
+      "typed_proposals": 0,
+      "materialized": 0,
+      "council_truncated": "1/3",
+      "monitoring_coverage_rate": 0.6455,
+      "critical_signal_stale_rate": 0.0,
+      "requests_per_min": 435.2
+    },
+    "same_save_control": {
+      "source": "artifacts/outcome_fixes/20260928_203234 MICRO_RUN_manualprio_on (flags OFF, 900 s)",
+      "dashboard_samples_per_min": 6.975,
+      "actions_per_min": 33.363
+    }
+  },
+  "metrics_after": {
+    "council": {
+      "provider_calls": 4,
+      "eligible_candidates_per_call": [
+        1,
+        3,
+        5,
+        5
+      ],
+      "commitments_per_call": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "rejections": 0,
+      "commitments_required_missing": 0,
+      "truncated_or_broken": 0,
+      "output_tokens": [
+        2479,
+        2561,
+        2743,
+        2722
+      ],
+      "reasoning_capped": "4/4",
+      "tokens_in": 15225,
+      "tokens_out": 10505,
+      "spend_usd": 0.001822
+    },
+    "commitments": {
+      "materialized": 9,
+      "by_status": {
+        "EXPIRED": 8,
+        "ACTIVE": 1
+      },
+      "done": 0,
+      "blocked": 0,
+      "cer_6h": 0.0,
+      "cer_1d": 0.0,
+      "events": {
+        "MATERIALIZED": 9,
+        "ACTIVATED": 9,
+        "EXPIRED": 8,
+        "REVIEW_DUE": 6
+      },
+      "monitor_transitions_with_evidence": "23/23",
+      "silent_drop_count": 0,
+      "objectives": [
+        "workforce.work_type_covered:Construction x2",
+        "workforce.work_type_covered:Cooking x3",
+        "logistics.no_forbidden_food x2",
+        "food.days_at_least:5 x2"
+      ]
+    },
+    "monitoring": {
+      "evaluations": 3452,
+      "monitoring_coverage_rate": 1.0,
+      "monitoring_fresh_slot_rate": 0.6438,
+      "critical_signal_stale_rate": 0.4361,
+      "critical_signal_surfaced_rate": 1.0,
+      "available_not_surfaced_count": 0,
+      "never_evaluated": []
+    },
+    "rimapi": {
+      "requests_total": 9784,
+      "requests_per_min": 326.59,
+      "vs_phase2_live_pct": -25.0,
+      "dashboard_samples_per_min": 5.673,
+      "actions_per_min": 21.432,
+      "vs_same_save_control_proxy_pct": {
+        "dashboard_samples": -18.7,
+        "actions": -35.8
+      },
+      "new_routes_vs_phase2": [
+        "/api/v1/pawn/edit/status",
+        "/api/v1/pawn/medical/bed-rest",
+        "/api/v1/pawn/medical/tend"
+      ],
+      "new_routes_origin": "ActionExecutor, allowlisted (set_draft, bed_rest, medical_tend), combat/medical reflex sources during an attack/injury episode",
+      "monitoring_requests": 0
+    },
+    "run": {
+      "ticks_advanced": 955060,
+      "actions": 645,
+      "stall_incidents": 0,
+      "no_effect_loops": 0,
+      "population": "2 -> 1 at tick ~616k (Phase 2 pre-fix run also lost one colonist, at ~792k)",
+      "log_counts": {
+        "paused_unknown": 0,
+        "blocking_dialog": 0,
+        "focus_calls": 0,
+        "stall_candidate": 0,
+        "engineering_terminal": 0,
+        "controller_crash": 0,
+        "traceback": 0,
+        "commitment_failures": 0,
+        "monitoring_failures": 0,
+        "council_truncated": 0,
+        "observer_callback_failures": 0
+      }
+    }
+  },
+  "new_failures": [
+    "LIVE C7: route sub-clause 'no RIMAPI route outside the Phase 2 route set' failed as written: /api/v1/pawn/edit/status, /api/v1/pawn/medical/bed-rest, /api/v1/pawn/medical/tend (allowlisted executor mutations from combat/medical reflexes; not monitoring)"
+  ],
+  "regressions_observed": [
+    "critical_signal_stale_rate 0.0 -> 0.4361: heartbeat-driven slots are evaluated between full polls and record STALE instead of being skipped; coverage counts them. Surfacing is unaffected (1.0)"
+  ],
+  "profile_breach": false,
+  "action_executor_bypass": 0,
+  "action_executor_bypass_method": "commitments/monitoring packages banned from transport/executor imports (test_architecture_guards + static scans above); observer hooks only forward already-fetched state and SSE heartbeat ticks; run ledger shows only allowlisted semantics",
+  "research_inferences_used": [
+    "SSE heartbeat event name and payload {timestamp, tick} taken from live capture artifacts/rimapi_build_contract/20260928_161738/SSE_EVENT_TYPES.json",
+    "action and sample rate decreases attributed mainly to the colonist loss and longer run (1 colonist for ~75% of ticks); not a controlled A/B",
+    "reasoning cap 2048 chosen from replay/live output distribution (max 2743/4096 live); n=10 calls total"
+  ],
+  "unresolved_unknowns": [
+    "commitments never complete: 0 DONE over 9; the Council keeps re-selecting uncovered work types and forbidden-food objectives, but no deterministic owner turns a commitment into work (Needle sees context lines only; set_work_priority had 13 REJECTED_PRECONDITION)",
+    "BLOCKED path still proven offline only",
+    "whether STALE heartbeat evaluations should count toward coverage or be deferred to the next full poll",
+    "whether the C7 route clause should be restricted to observer/monitoring read routes for a future re-evidence"
+  ],
+  "relock_decisions": {
+    "hierarchy": {
+      "decision": "RE-LOCK",
+      "adr": "ADR-V2_1-HIERARCHY-THAW-02",
+      "condition": "s8 condition 2 (a section 7 criterion failed: C7 route sub-clause)",
+      "flags": "council/commitments/monitoring default OFF in committed config; live enablement was controller-env only and ended with the process",
+      "failed_criteria": [
+        "C7_rimapi_rate (route sub-clause; rate proxies pass)"
+      ],
+      "passed_criteria": [
+        "C1",
+        "C2",
+        "C3",
+        "C4 (EXPIRED only)",
+        "C5",
+        "C6",
+        "C8",
+        "C9",
+        "C10"
+      ],
+      "code_deleted": false,
+      "default_on_recommendation": "not recommended yet; see next_recommended_phase"
+    }
+  },
+  "kill_conditions_triggered": [],
+  "kill_conditions_checked": {
+    "cost_over_2_usd": false,
+    "guard_or_global_check_failure": false,
+    "secret_in_artifacts": false,
+    "free_form_model_predicate_needed": false,
+    "monitoring_materially_increases_rimapi_load": false,
+    "queue_instability": false,
+    "engineering_stall": false,
+    "new_no_effect_loop": false,
+    "profile_breach": false,
+    "action_executor_bypass": false
+  },
+  "reverts": [],
+  "locked_domains_touched": {
+    "hierarchy": "ADR-V2_1-HIERARCHY-THAW-02 s4.4 files only (flag-gated)",
+    "combat/food/temperature/power/actions_equip/dialogs": "none"
+  },
+  "artifact_location_note": "all evidence in artifacts/v2_phase2_fix/20260928_231206/; scripts adapted from artifacts/v2_phase2/20260928_215715/scripts",
+  "binary_ledgers_local_only": true,
+  "next_recommended_phase": "separate GO: (1) give commitments a deterministic execution owner or make Needle act on them, so CER can be non-zero; (2) decide STALE-slot handling for heartbeat evaluations; (3) re-declare C7 route clause over observer/monitoring read routes and rerun one micro-run. Default-ON only after that passes",
+  "operator_go_required": true,
+  "finished_utc": "2026-09-28T18:45:44.271125+00:00"
+}

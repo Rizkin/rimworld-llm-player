@@ -1,0 +1,539 @@
+{
+  "method": "Loop/RIMAPI-rate proxy baseline: dashboard samples, actions and ticks per controller wall-minute.\n\nGate B ledgers carry no transport request counts, so the predeclared comparison uses per-run\ndashboard samples/min (one per loop cycle with fresh observer data) and actions/min, vs the Gate B\nmean over qualifying runs, and also vs the outcome_fixes manualprio_on micro-run (same base save).\nRead-only SQLite. Usage: rate_baseline.py OUT_JSON [PHASE2_RUN_DIR]\n",
+  "gate_b_all": {
+    "n": 60,
+    "dashboard_samples_per_min": {
+      "mean": 5.457,
+      "stdev": 1.699
+    },
+    "actions_per_min": {
+      "mean": 33.893,
+      "stdev": 9.303
+    },
+    "ticks_per_min": {
+      "mean": 21766.685,
+      "stdev": 5248.63
+    }
+  },
+  "gate_b_completed": {
+    "n": 56,
+    "dashboard_samples_per_min": {
+      "mean": 5.623,
+      "stdev": 1.606
+    },
+    "actions_per_min": {
+      "mean": 34.108,
+      "stdev": 9.427
+    },
+    "ticks_per_min": {
+      "mean": 22357.014,
+      "stdev": 4882.51
+    }
+  },
+  "outcome_fixes_manualprio_on": {
+    "run": "MICRO_RUN_manualprio_on",
+    "classification": "COMPLETED_BUDGET",
+    "wall_s": 911.8,
+    "dashboard_samples_per_min": 6.975,
+    "actions_per_min": 33.363,
+    "ticks_per_min": 22538.6
+  },
+  "gate_b_runs": [
+    {
+      "run": "run_01",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 907.1,
+      "dashboard_samples_per_min": 5.755,
+      "actions_per_min": 40.745,
+      "ticks_per_min": 21298.1
+    },
+    {
+      "run": "run_02",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 905.5,
+      "dashboard_samples_per_min": 5.897,
+      "actions_per_min": 42.142,
+      "ticks_per_min": 22203.5
+    },
+    {
+      "run": "run_03",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 905.8,
+      "dashboard_samples_per_min": 5.167,
+      "actions_per_min": 39.28,
+      "ticks_per_min": 19202.6
+    },
+    {
+      "run": "run_04",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 903.7,
+      "dashboard_samples_per_min": 1.66,
+      "actions_per_min": 13.611,
+      "ticks_per_min": 7202.3
+    },
+    {
+      "run": "run_05",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 902.5,
+      "dashboard_samples_per_min": 0.665,
+      "actions_per_min": 7.114,
+      "ticks_per_min": 2306.8
+    },
+    {
+      "run": "run_06",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.5,
+      "dashboard_samples_per_min": 4.312,
+      "actions_per_min": 29.983,
+      "ticks_per_min": 21947.6
+    },
+    {
+      "run": "run_07",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.7,
+      "dashboard_samples_per_min": 5.637,
+      "actions_per_min": 40.522,
+      "ticks_per_min": 21960.5
+    },
+    {
+      "run": "run_08",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.5,
+      "dashboard_samples_per_min": 5.97,
+      "actions_per_min": 45.705,
+      "ticks_per_min": 20758.1
+    },
+    {
+      "run": "run_09",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.4,
+      "dashboard_samples_per_min": 7.895,
+      "actions_per_min": 42.393,
+      "ticks_per_min": 22655.3
+    },
+    {
+      "run": "run_10",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.4,
+      "dashboard_samples_per_min": 6.634,
+      "actions_per_min": 25.475,
+      "ticks_per_min": 27867.2
+    },
+    {
+      "run": "run_11",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.4,
+      "dashboard_samples_per_min": 3.052,
+      "actions_per_min": 16.917,
+      "ticks_per_min": 31864.2
+    },
+    {
+      "run": "run_12",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.6,
+      "dashboard_samples_per_min": 5.638,
+      "actions_per_min": 40.792,
+      "ticks_per_min": 21906.6
+    },
+    {
+      "run": "run_13",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.5,
+      "dashboard_samples_per_min": 7.96,
+      "actions_per_min": 39.867,
+      "ticks_per_min": 22086.7
+    },
+    {
+      "run": "run_14",
+      "classification": "BLOCKING_DIALOG_TERMINAL",
+      "wall_s": 490.4,
+      "dashboard_samples_per_min": 2.814,
+      "actions_per_min": 32.79,
+      "ticks_per_min": 12669.1
+    },
+    {
+      "run": "run_15",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.5,
+      "dashboard_samples_per_min": 7.761,
+      "actions_per_min": 39.668,
+      "ticks_per_min": 22010.4
+    },
+    {
+      "run": "run_16",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.1,
+      "dashboard_samples_per_min": 6.172,
+      "actions_per_min": 20.573,
+      "ticks_per_min": 31406.8
+    },
+    {
+      "run": "run_17",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.1,
+      "dashboard_samples_per_min": 3.185,
+      "actions_per_min": 17.52,
+      "ticks_per_min": 31239.1
+    },
+    {
+      "run": "run_18",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.3,
+      "dashboard_samples_per_min": 5.573,
+      "actions_per_min": 38.616,
+      "ticks_per_min": 21223.2
+    },
+    {
+      "run": "run_19",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.8,
+      "dashboard_samples_per_min": 6.101,
+      "actions_per_min": 37.069,
+      "ticks_per_min": 21426.7
+    },
+    {
+      "run": "run_20",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.6,
+      "dashboard_samples_per_min": 10.347,
+      "actions_per_min": 28.853,
+      "ticks_per_min": 22018.8
+    },
+    {
+      "run": "run_21",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.5,
+      "dashboard_samples_per_min": 5.572,
+      "actions_per_min": 40.066,
+      "ticks_per_min": 20652.2
+    },
+    {
+      "run": "run_22",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.5,
+      "dashboard_samples_per_min": 8.491,
+      "actions_per_min": 27.396,
+      "ticks_per_min": 21638.9
+    },
+    {
+      "run": "run_23",
+      "classification": "BLOCKING_DIALOG_TERMINAL",
+      "wall_s": 628.6,
+      "dashboard_samples_per_min": 3.245,
+      "actions_per_min": 24.244,
+      "ticks_per_min": 11618.6
+    },
+    {
+      "run": "run_24",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.1,
+      "dashboard_samples_per_min": 7.566,
+      "actions_per_min": 38.359,
+      "ticks_per_min": 21371.2
+    },
+    {
+      "run": "run_25",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.1,
+      "dashboard_samples_per_min": 8.561,
+      "actions_per_min": 42.075,
+      "ticks_per_min": 21748.7
+    },
+    {
+      "run": "run_26",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.4,
+      "dashboard_samples_per_min": 5.307,
+      "actions_per_min": 40.668,
+      "ticks_per_min": 19923.9
+    },
+    {
+      "run": "run_27",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.4,
+      "dashboard_samples_per_min": 4.71,
+      "actions_per_min": 28.527,
+      "ticks_per_min": 21239.0
+    },
+    {
+      "run": "run_28",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.6,
+      "dashboard_samples_per_min": 7.628,
+      "actions_per_min": 41.521,
+      "ticks_per_min": 22505.8
+    },
+    {
+      "run": "run_29",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.6,
+      "dashboard_samples_per_min": 5.969,
+      "actions_per_min": 41.587,
+      "ticks_per_min": 22511.5
+    },
+    {
+      "run": "run_30",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 906.4,
+      "dashboard_samples_per_min": 5.825,
+      "actions_per_min": 35.084,
+      "ticks_per_min": 21446.7
+    },
+    {
+      "run": "run_31",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.1,
+      "dashboard_samples_per_min": 5.243,
+      "actions_per_min": 35.969,
+      "ticks_per_min": 22069.8
+    },
+    {
+      "run": "run_32",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.3,
+      "dashboard_samples_per_min": 6.37,
+      "actions_per_min": 42.862,
+      "ticks_per_min": 20956.2
+    },
+    {
+      "run": "run_33",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 903.9,
+      "dashboard_samples_per_min": 4.978,
+      "actions_per_min": 35.778,
+      "ticks_per_min": 22781.3
+    },
+    {
+      "run": "run_34",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 903.9,
+      "dashboard_samples_per_min": 6.24,
+      "actions_per_min": 42.814,
+      "ticks_per_min": 21453.6
+    },
+    {
+      "run": "run_35",
+      "classification": "BLOCKING_DIALOG_TERMINAL",
+      "wall_s": 903.5,
+      "dashboard_samples_per_min": 4.848,
+      "actions_per_min": 40.908,
+      "ticks_per_min": 17796.9
+    },
+    {
+      "run": "run_36",
+      "classification": "BLOCKING_DIALOG_TERMINAL",
+      "wall_s": 490.5,
+      "dashboard_samples_per_min": 1.59,
+      "actions_per_min": 25.566,
+      "ticks_per_min": 11923.7
+    },
+    {
+      "run": "run_37",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 903.8,
+      "dashboard_samples_per_min": 6.24,
+      "actions_per_min": 27.285,
+      "ticks_per_min": 21660.8
+    },
+    {
+      "run": "run_38",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 903.9,
+      "dashboard_samples_per_min": 4.846,
+      "actions_per_min": 36.641,
+      "ticks_per_min": 21322.9
+    },
+    {
+      "run": "run_39",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 903.4,
+      "dashboard_samples_per_min": 2.856,
+      "actions_per_min": 16.205,
+      "ticks_per_min": 31620.5
+    },
+    {
+      "run": "run_40",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.3,
+      "dashboard_samples_per_min": 5.971,
+      "actions_per_min": 43.525,
+      "ticks_per_min": 21931.5
+    },
+    {
+      "run": "run_41",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 905.8,
+      "dashboard_samples_per_min": 4.372,
+      "actions_per_min": 26.827,
+      "ticks_per_min": 25236.2
+    },
+    {
+      "run": "run_42",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 905.3,
+      "dashboard_samples_per_min": 3.778,
+      "actions_per_min": 32.873,
+      "ticks_per_min": 18638.8
+    },
+    {
+      "run": "run_43",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 905.9,
+      "dashboard_samples_per_min": 3.709,
+      "actions_per_min": 19.472,
+      "ticks_per_min": 26336.1
+    },
+    {
+      "run": "run_44",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 905.1,
+      "dashboard_samples_per_min": 6.364,
+      "actions_per_min": 18.429,
+      "ticks_per_min": 32081.4
+    },
+    {
+      "run": "run_45",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.9,
+      "dashboard_samples_per_min": 5.106,
+      "actions_per_min": 36.999,
+      "ticks_per_min": 22537.3
+    },
+    {
+      "run": "run_46",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.5,
+      "dashboard_samples_per_min": 5.506,
+      "actions_per_min": 19.502,
+      "ticks_per_min": 27647.2
+    },
+    {
+      "run": "run_47",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.9,
+      "dashboard_samples_per_min": 5.304,
+      "actions_per_min": 37.595,
+      "ticks_per_min": 21806.8
+    },
+    {
+      "run": "run_48",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 905.0,
+      "dashboard_samples_per_min": 4.972,
+      "actions_per_min": 18.033,
+      "ticks_per_min": 32960.2
+    },
+    {
+      "run": "run_50",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.8,
+      "dashboard_samples_per_min": 5.04,
+      "actions_per_min": 37.931,
+      "ticks_per_min": 19753.4
+    },
+    {
+      "run": "run_51",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 906.2,
+      "dashboard_samples_per_min": 5.297,
+      "actions_per_min": 40.587,
+      "ticks_per_min": 21620.1
+    },
+    {
+      "run": "run_52",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 906.2,
+      "dashboard_samples_per_min": 6.091,
+      "actions_per_min": 43.5,
+      "ticks_per_min": 22066.7
+    },
+    {
+      "run": "run_53",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.9,
+      "dashboard_samples_per_min": 5.503,
+      "actions_per_min": 37.396,
+      "ticks_per_min": 20604.8
+    },
+    {
+      "run": "run_54",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.4,
+      "dashboard_samples_per_min": 5.042,
+      "actions_per_min": 41.132,
+      "ticks_per_min": 21096.7
+    },
+    {
+      "run": "run_55",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.6,
+      "dashboard_samples_per_min": 5.638,
+      "actions_per_min": 38.735,
+      "ticks_per_min": 21695.1
+    },
+    {
+      "run": "run_56",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.9,
+      "dashboard_samples_per_min": 7.294,
+      "actions_per_min": 35.474,
+      "ticks_per_min": 18757.8
+    },
+    {
+      "run": "run_57",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.8,
+      "dashboard_samples_per_min": 6.233,
+      "actions_per_min": 44.695,
+      "ticks_per_min": 22908.5
+    },
+    {
+      "run": "run_58",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.6,
+      "dashboard_samples_per_min": 5.638,
+      "actions_per_min": 40.195,
+      "ticks_per_min": 21171.7
+    },
+    {
+      "run": "run_59",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.5,
+      "dashboard_samples_per_min": 5.373,
+      "actions_per_min": 40.199,
+      "ticks_per_min": 21317.7
+    },
+    {
+      "run": "run_60",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.5,
+      "dashboard_samples_per_min": 5.638,
+      "actions_per_min": 40.398,
+      "ticks_per_min": 22343.8
+    },
+    {
+      "run": "run_61",
+      "classification": "COMPLETED_BUDGET",
+      "wall_s": 904.4,
+      "dashboard_samples_per_min": 5.241,
+      "actions_per_min": 36.886,
+      "ticks_per_min": 21993.5
+    }
+  ],
+  "phase2_run": {
+    "run": "MICRO_RUN_phase2_fix_on",
+    "classification": "COMPLETED_BUDGET",
+    "wall_s": 1808.5,
+    "dashboard_samples_per_min": 5.673,
+    "actions_per_min": 21.432,
+    "ticks_per_min": 31685.7
+  },
+  "delta_vs_gate_b": {
+    "dashboard_samples_per_min": 0.0089,
+    "actions_per_min": -0.3716
+  },
+  "delta_vs_outcome_fixes_on": {
+    "dashboard_samples_per_min": -0.1867,
+    "actions_per_min": -0.3576
+  }
+}
