@@ -1172,6 +1172,10 @@ class GameLoop:
                     )
                     if hard_constraints:
                         obs = obs.model_copy(update={"hard_constraints": hard_constraints})
+                    if self._commitments is not None:
+                        commitment_lines = self._commitments.needle_lines(state.game_tick)
+                        if commitment_lines:
+                            obs = obs.model_copy(update={"active_commitments": commitment_lines})
                     knowledge_lines = self._needle_knowledge_lines(
                         obs,
                         timeline_id=timeline,

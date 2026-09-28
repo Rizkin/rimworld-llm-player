@@ -295,6 +295,7 @@ class NeedleContextBuilder:
             _Section("domain", 0, [f"DOMAIN {domain.value}"], mandatory=True),
             _Section("safety", 1, _safety_lines(request.observation), mandatory=True),
             _Section("hard", 2, [f"HARD {line}" for line in constraints], mandatory=True),
+            _Section("signals", 2, signal_lines(request.observation.monitoring_signals), mandatory=True),
             _Section("goal", 3, _goal_lines(goal, dependency), mandatory=True),
             _Section("concern", 4, [f"CONCERN {item}" for item in concerns[:1]], mandatory=True),
             _Section(
@@ -302,6 +303,9 @@ class NeedleContextBuilder:
                 5,
                 _candidate_tool_lines(request.candidate_tools),
                 mandatory=bool(request.candidate_tools),
+            ),
+            _Section(
+                "commitments", 6, commitment_lines(request.observation.active_commitments), mandatory=False
             ),
             _Section("metrics", 6, _metrics_lines(state), mandatory=False),
             _Section("blocked", 7, [f"BLOCKED {blocked}"] if blocked else [], mandatory=False),
@@ -358,6 +362,27 @@ def request_from_observation(
         max_chars=max_chars,
         target_chars=target_chars,
     )
+
+
+MAX_SIGNAL_LINE_CHARS = 160
+MAX_COMMITMENT_LINES = 4
+MAX_COMMITMENT_LINE_CHARS = 72
+
+
+def signal_lines(signals: list[str]) -> list[str]:
+    """One bounded SIGNAL line; the budget keeps the mandatory block from going oversize."""
+    cleaned = [item.strip() for item in signals if item and item.strip()]
+    if not cleaned:
+        return []
+    line = "SIGNAL " + "; ".join(cleaned)
+    if len(line) > MAX_SIGNAL_LINE_CHARS:
+        line = line[: MAX_SIGNAL_LINE_CHARS - 3].rstrip() + "..."
+    return [line]
+
+
+def commitment_lines(commitments: list[str]) -> list[str]:
+    cleaned = [item.strip() for item in commitments if item and item.strip()]
+    return [f"COMMIT {item}"[:MAX_COMMITMENT_LINE_CHARS] for item in cleaned[:MAX_COMMITMENT_LINES]]
 
 
 def _knowledge_section_lines(lines: list[str]) -> list[str]:

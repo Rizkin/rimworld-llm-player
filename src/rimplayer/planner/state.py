@@ -38,6 +38,9 @@ class PlannerObservation(BaseModel):
     strategy_cards: list[dict[str, Any]] = Field(default_factory=list)
     commander_brief: str = ""
     hard_constraints: list[str] = Field(default_factory=list)
+    # Phase 2 Needle-only inputs; excluded from dumps so cloud prompts / hashes stay unchanged.
+    active_commitments: list[str] = Field(default_factory=list, exclude=True)
+    monitoring_signals: list[str] = Field(default_factory=list, exclude=True)
 
 
 class ToolDefinition(BaseModel):
