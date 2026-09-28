@@ -49,6 +49,25 @@ def forbidden_supply_ids(state: ColonyState) -> list[int]:
     return sorted(set(ids))
 
 
+def forbiddable_unforbid_target(row: object) -> int | None:
+    """Thing id when a live /map/things row may be unforbidden (ADR-V2_1-EQUIP-THAW-01 §3.1).
+
+    ``is_forbidden`` reads CompForbiddable, so only a strict ``True`` proves the thing is
+    forbiddable; ForbidUtility.SetForbidden silently ignores things without the comp.
+    """
+    if not isinstance(row, dict) or row.get("is_forbidden") is not True:
+        return None
+    categories = row.get("categories") or []
+    if not isinstance(categories, list):
+        return None
+    if any(str(c).startswith(NEVER_UNFORBID_CATEGORY_PREFIXES) for c in categories):
+        return None
+    ident = row.get("thing_id") if row.get("thing_id") is not None else row.get("id")
+    if isinstance(ident, bool) or not isinstance(ident, int) or ident <= 0:
+        return None
+    return ident
+
+
 class CrashlandedDay0:
     """Idempotent Crashlanded Day-0 survival state machine."""
 

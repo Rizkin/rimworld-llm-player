@@ -5,7 +5,7 @@ from typing import Any
 
 from rimplayer.intents import ActionIntent, intent
 from rimplayer.models import ActionClass, EnvironmentClass, FoodBand, Priority
-from rimplayer.playbooks.crashlanded import nearest_weapon_id
+from rimplayer.playbooks.crashlanded import forbiddable_unforbid_target, nearest_weapon_id
 from rimplayer.power import (
     flickable_generators_to_reenable,
     power_outage_pressure,
@@ -493,18 +493,11 @@ def _hunting_equip_intents(state: ColonyState, tick: int) -> list[ActionIntent]:
         return []
     intents: list[ActionIntent] = []
     # Crashlanded drop pods leave weapons forbidden — unforbid a few so equip can resolve.
+    # Only provably forbiddable live rows; this path never forbids.
     weapon_ids: list[int] = []
     for item in _weapon_thing_rows(state):
-        if item.get("is_forbidden") is not True:
-            continue
-        ident = item.get("id") or item.get("thing_id")
-        if ident is None:
-            continue
-        try:
-            wid = int(ident)
-        except (TypeError, ValueError):
-            continue
-        if wid <= 0:
+        wid = forbiddable_unforbid_target(item)
+        if wid is None or wid in weapon_ids:
             continue
         weapon_ids.append(wid)
         if len(weapon_ids) >= 3:
