@@ -59,6 +59,10 @@ COUNCIL_CONNECT_TIMEOUT_SECONDS = 30.0
 COUNCIL_READ_TIMEOUT_SECONDS = 90.0
 COUNCIL_PROVIDER_BUDGET_SECONDS = COUNCIL_CONNECT_TIMEOUT_SECONDS + COUNCIL_READ_TIMEOUT_SECONDS
 COUNCIL_MAX_OUTPUT_TOKENS = 4096
+# Reasoning tokens count against max_completion_tokens (OpenRouter reasoning docs); without a cap the
+# model can spend the whole budget thinking and return a truncated reply (finish_reason=length).
+COUNCIL_REASONING_MAX_TOKENS = 2048
+MODEL_OUTPUT_TRUNCATED = "MODEL_OUTPUT_TRUNCATED"
 # Inline SQLite / call_record cap; larger bodies go to artifacts/provider_calls/.
 PROVIDER_REQUEST_INLINE_CAP = 128 * 1024
 STORED_FULL = "STORED_FULL"
@@ -68,6 +72,10 @@ OBSERVABILITY_FAILURE = "OBSERVABILITY_FAILURE"
 
 class CouncilTimeoutProfileError(RuntimeError):
     """Effective Council client timeouts are not the intended connect/read profile."""
+
+
+class CouncilOutputTruncatedError(ValueError):
+    """Provider stopped at the output budget (finish_reason=length) before emitting any content."""
 
 
 def assert_council_timeout_profile(settings: Settings) -> dict[str, Any]:
@@ -293,6 +301,8 @@ def council_request_body(*, model: str, packet: CouncilPacket) -> dict[str, Any]
         "max_completion_tokens": COUNCIL_MAX_OUTPUT_TOKENS,
         "extra_body": {"provider": provider_routing},
     }
+    if packet.commitment_candidates is not None:
+        body["extra_body"]["reasoning"] = {"max_tokens": COUNCIL_REASONING_MAX_TOKENS}
     if provider_routing.get("require_parameters"):
         raise RuntimeError("council must not set require_parameters=true")
     if response_format.get("type") != "json_object":
@@ -748,6 +758,8 @@ async def request_council_directive(
     except Exception as exc:
         latency = (time.perf_counter() - started) * 1000
         details = failure_details(exc)
+        if allow_commitments and isinstance(exc, CouncilOutputTruncatedError):
+            details["failure_class"] = MODEL_OUTPUT_TRUNCATED
         log.info(
             "Council orchestrator call failed: %s failure_class=%s",
             type(exc).__name__,
@@ -827,6 +839,38 @@ async def request_council_directive(
             raw=completed.content,
             usage=usage,
         )
+
+    finish_reason = getattr(completed, "finish_reason", None)
+    if allow_commitments and finish_reason == "length":
+        # Bounded handling: no retry and no repair call; the manager installs the prior directive.
+        output_tokens = usage.get("output_tokens")
+        outcome = (
+            f"{MODEL_OUTPUT_TRUNCATED}: finish_reason=length output_tokens={output_tokens}"
+            f"/{COUNCIL_MAX_OUTPUT_TOKENS}; no retry; fallback=prior directive"
+        )
+        log.warning("Council reply truncated: %s", outcome)
+        return None, CouncilCallRecord(
+            model=model,
+            requested_model=model,
+            response_model=getattr(completed, "resolved_model", None),
+            provider_success=True,
+            schema_valid=False,
+            semantic_valid=False,
+            failure_class=MODEL_OUTPUT_TRUNCATED,
+            latency_ms=latency,
+            outcome=outcome,
+            logical_call_id=synthesis.logical_call_id,
+            input_tokens=usage.get("input_tokens"),  # type: ignore[arg-type]
+            output_tokens=output_tokens,  # type: ignore[arg-type]
+            total_tokens=usage.get("total_tokens"),  # type: ignore[arg-type]
+            reported_cost_usd=usage.get("reported_cost_usd"),  # type: ignore[arg-type]
+            provider_call_id=provider_call_id,
+            sanitized_request=sanitized_request,
+            request_storage=storage_status,
+            sanitized_response=sanitized_response,
+            parsed_result={"schema_valid": False, "semantic_valid": False, "error": outcome},
+            observability_status=storage_status,
+        ), None, None
 
     try:
         proposal, directive, compiled = parse_and_compile_directive(
@@ -934,7 +978,9 @@ class _Completion:
         raw_dump: dict[str, Any] | None = None,
         provider_request_id: str | None = None,
         http_status: int | None = 200,
+        finish_reason: str | None = None,
     ) -> None:
+        self.finish_reason = finish_reason
         self.content = content
         self.latency_ms = latency_ms
         self.resolved_model = resolved_model
@@ -968,7 +1014,10 @@ async def _openrouter_complete(settings: Settings, request: dict[str, Any]) -> _
     if provider is None:
         provider = getattr(response, "provider", None)
     choice = response.choices[0].message.content if response.choices else None
+    finish_reason = getattr(response.choices[0], "finish_reason", None) if response.choices else None
     if not choice:
+        if finish_reason == "length":
+            raise CouncilOutputTruncatedError("EMPTY_RESPONSE finish_reason=length")
         raise ValueError("EMPTY_RESPONSE")
     usage = dumped.get("usage") if isinstance(dumped, dict) else None
     input_tokens = output_tokens = total_tokens = None
@@ -997,4 +1046,5 @@ async def _openrouter_complete(settings: Settings, request: dict[str, Any]) -> _
         raw_dump=dumped,
         provider_request_id=provider_request_id,
         http_status=200,
+        finish_reason=str(finish_reason) if finish_reason else None,
     )
