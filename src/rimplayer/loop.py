@@ -62,7 +62,7 @@ from rimplayer.planner.graph import plan as graph_plan
 from rimplayer.planner.needle import NeedlePlanner, load_needle_runtime
 from rimplayer.planner.router import build_observation, proposals_to_intents, stale
 from rimplayer.playbooks.crashlanded import CrashlandedDay0
-from rimplayer.production import production_intents
+from rimplayer.production import food_pressure_active, production_intents
 from rimplayer.progress_detector import ProgressDetector, ProgressObservation
 from rimplayer.reflexes import reflex_intents
 from rimplayer.reporting import dashboard_line, write_run_report
@@ -102,7 +102,12 @@ def collect_deterministic_intents(
     P0/P1 reflexes do not wait for Needle.
     """
     intents: list[ActionIntent] = []
-    blocked = day0.unavailable if day0 is not None else set()
+    blocked: set[str] = set()
+    if day0 is not None:
+        # ADR-V2_1-FOOD-THAW-01 §4.3: the back-stop lasts one food-pressure episode.
+        if not food_pressure_active(state):
+            day0.food_backstop.clear()
+        blocked = day0.unavailable | day0.food_backstop
     intents.extend(reflex_intents(state, combat.is_drafted, blocked))
     intents.extend(combat.plan(state))
     intents.extend(medical_intents(state, combat.is_drafted))

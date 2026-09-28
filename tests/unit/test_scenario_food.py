@@ -1142,7 +1142,11 @@ def test_30_per_pawn_weapon_alert_still_hunts_others() -> None:
     assert hunting_labour_available(state, blocked) is False
     assert hunting_labour_available(state, free) is True
     assert food_priority_works_for_pawn(state, blocked) == ["Growing"]
-    assert food_priority_works_for_pawn(state, free) == ["Hunting"]
+    # ADR-V2_1-FOOD-THAW-01: every row reads 3 (simple-equivalent), so the enabled Hunting row
+    # is already effective and the chain falls through; with Hunting absent it is enabled.
+    assert food_priority_works_for_pawn(state, free) == ["Growing"]
+    free_absent = {**free, "work_info": {"work_priorities": []}}
+    assert food_priority_works_for_pawn(state, free_absent) == ["Hunting"]
     kinds = {i.kind for i in production_intents(state)}
     assert "safe_hunt" in kinds
 

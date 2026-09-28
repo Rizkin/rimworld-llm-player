@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import Any
 
 from rimplayer.intents import ActionIntent, intent
@@ -10,7 +11,13 @@ from rimplayer.power import (
     power_outage_pressure,
 )
 from rimplayer.state import ColonyState
-from rimplayer.work_policy import pawn_work_rows, work_type_blocked
+from rimplayer.work_policy import (
+    WorkPriorityMode,
+    infer_work_priority_mode,
+    work_priority_already_effective,
+    work_priority_readback,
+    work_type_blocked,
+)
 
 WILD_HARVEST_TOKENS = ("tree", "berry", "healroot")
 _FOOD_ALERT_TOKENS = ("low food", "need meal", "starvation", "hungry")
@@ -253,22 +260,39 @@ def growing_labour_available(state: ColonyState) -> bool:
     return EnvironmentClass.NO_PRACTICAL_FARMING not in (state.environment or [])
 
 
-def _work_priority_value(pawn: dict[str, Any], work: str) -> int | None:
-    target = work.lower()
-    for row in pawn_work_rows(pawn):
-        name = str(row.get("work_type") or row.get("work") or row.get("def_name") or "")
-        if name.lower() != target:
-            continue
-        try:
-            raw = row.get("priority")
-            if raw is None:
-                raw = row.get("value")
-            if raw is None:
-                return 0
-            return int(raw)
-        except (TypeError, ValueError):
-            return None
-    return None
+FOOD_WORK_PRIORITY = 1
+
+
+def _food_work_needs_write(pawn: dict[str, Any], work: str, mode: WorkPriorityMode) -> bool:
+    """ADR-V2_1-FOOD-THAW-01 §4.1: write 1 only when the readback shows it changes job selection.
+
+    Absent row reads 0 (enable). Simple-equivalent: any present row is satisfied (ranks are
+    inert). Manual-observed: only a row reading 1 is satisfied. An unknown work list still
+    writes, bounded by the §4.3 back-stop.
+    """
+    current = work_priority_readback(pawn, work)
+    if current is None:
+        return True
+    return not work_priority_already_effective(current, FOOD_WORK_PRIORITY, mode)
+
+
+def _food_chain(
+    state: ColonyState, pawn: dict[str, Any], allowed: Callable[[str], bool]
+) -> list[str]:
+    if cooking_infrastructure_available(state):
+        works = [w for w in ("Cooking", "Hauling") if allowed(w)]
+        if works:
+            return works
+    if hunting_labour_available(state, pawn) and allowed("Hunting"):
+        return ["Hunting"]
+    if growing_labour_available(state) and allowed("Growing"):
+        return ["Growing"]
+    return []
+
+
+def _capable_food_labour_exists(state: ColonyState, pawn: dict[str, Any]) -> bool:
+    """§4.4: a satisfied food work is still feasible labour."""
+    return bool(_food_chain(state, pawn, lambda work: not work_type_blocked(pawn, work)))
 
 
 def food_priority_work_types(state: ColonyState) -> list[str]:
@@ -288,26 +312,16 @@ def food_priority_works_for_pawn(
     *,
     refused_works: set[str] | frozenset[str] | None = None,
 ) -> list[str]:
-    """Per-pawn food works: skip blocked/refused/already-desired; fall through the chain."""
+    """Per-pawn food works: skip blocked/refused/already-effective; fall through the chain."""
     refused = refused_works or set()
+    mode = infer_work_priority_mode(state.living())
 
     def allowed(work: str) -> bool:
         if work in refused or work_type_blocked(pawn, work):
             return False
-        # B024/B025: do not rewrite a priority already at the desired value.
-        if _work_priority_value(pawn, work) == 1:
-            return False
-        return True
+        return _food_work_needs_write(pawn, work, mode)
 
-    if cooking_infrastructure_available(state):
-        works = [w for w in ("Cooking", "Hauling") if allowed(w)]
-        if works:
-            return works
-    if hunting_labour_available(state, pawn) and allowed("Hunting"):
-        return ["Hunting"]
-    if growing_labour_available(state) and allowed("Growing"):
-        return ["Growing"]
-    return []
+    return _food_chain(state, pawn, allowed)
 
 
 def _observed_plants(state: ColonyState) -> list[dict[str, Any]]:
@@ -411,16 +425,12 @@ def food_candidate_feasibility(state: ColonyState) -> dict[str, Any]:
         "plant_fast_crop": plant_ok,
     }
     ordered = [name for name in _FOOD_CANDIDATE_ORDER if feasible[name]]
+    labour = any(_capable_food_labour_exists(state, pawn) for pawn in state.living())
     return {
         "feasible": feasible,
         "ordered": ordered,
-        "blocked": not ordered and not any(
-            food_priority_works_for_pawn(state, pawn) for pawn in state.living()
-        ),
-        "blocker": FOOD_BLOCKED_NO_FEASIBLE_SOURCE
-        if not ordered
-        and not any(food_priority_works_for_pawn(state, pawn) for pawn in state.living())
-        else None,
+        "blocked": not ordered and not labour,
+        "blocker": FOOD_BLOCKED_NO_FEASIBLE_SOURCE if not ordered and not labour else None,
     }
 
 

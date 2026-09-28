@@ -20,6 +20,18 @@ UNFORBID_BATCH = 64
 UNFORBID_CONFIRM_TICKS = 3000
 UNFORBID_CONFIRMATIONS = 2
 _THING_NOT_FOUND = re.compile(r"Thing (\d+) not found", re.IGNORECASE)
+# Food reflex idempotency-key prefix; also the back-stop key of ADR-V2_1-FOOD-THAW-01 §4.3.
+FOOD_BACKSTOP_PREFIX = "foodcrit:"
+# Not sent to RimWorld: the pair may be proposed again. REJECTED is refused via `work:` keys.
+_FOOD_BACKSTOP_SKIP = frozenset(
+    {
+        ActionResult.DEFERRED,
+        ActionResult.DEFERRED_PAUSED_UNKNOWN,
+        ActionResult.CIRCUIT_OPEN,
+        ActionResult.CAPABILITY_MISSING,
+        ActionResult.REJECTED,
+    }
+)
 
 
 def forbidden_supply_ids(state: ColonyState) -> list[int]:
@@ -44,6 +56,8 @@ class CrashlandedDay0:
         self.analyst = analyst
         self.completed: set[str] = set()
         self.unavailable: set[str] = set()
+        # `foodcrit:{pawn}:{work}` pairs already written this food-pressure episode.
+        self.food_backstop: set[str] = set()
         self.vanished_things: set[int] = set()
         self.stuck_forbidden: set[int] = set()
         self._unforbid_posted_tick: dict[int, int] = {}
@@ -304,6 +318,12 @@ class CrashlandedDay0:
             pawn_id = (body or {}).get("id")
             work = (body or {}).get("work")
             self.unavailable.add(f"work:{pawn_id}:{work}")
+        if (
+            item.kind == "set_work_priority"
+            and item.idempotency_key.startswith(FOOD_BACKSTOP_PREFIX)
+            and result not in _FOOD_BACKSTOP_SKIP
+        ):
+            self.food_backstop.add(item.idempotency_key)
         if item.kind == "growing_zone_create" and result in {
             ActionResult.REJECTED,
             ActionResult.FAILED_VERIFIED,

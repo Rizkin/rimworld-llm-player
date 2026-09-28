@@ -7,6 +7,7 @@ from rimplayer.alert_kinds import AlertKind
 from rimplayer.alerts import lethal_needs_targets
 from rimplayer.intents import ActionIntent, intent
 from rimplayer.models import Priority
+from rimplayer.playbooks.crashlanded import FOOD_BACKSTOP_PREFIX
 from rimplayer.production import food_pressure_active, food_priority_works_for_pawn
 from rimplayer.state import ColonyState
 from rimplayer.temperature_safety import temperature_safety_intents
@@ -118,6 +119,9 @@ def reflex_intents(
                 continue
             prefix = f"work:{pawn_id}:"
             refused_works = {key[len(prefix) :] for key in refused if key.startswith(prefix)}
+            # ADR-V2_1-FOOD-THAW-01 §4.3 back-stop: one food write per pair per episode.
+            backstop = f"{FOOD_BACKSTOP_PREFIX}{pawn_id}:"
+            refused_works |= {key[len(backstop) :] for key in refused if key.startswith(backstop)}
             for work in food_priority_works_for_pawn(state, pawn, refused_works=refused_works):
                 intents.append(
                     intent(
@@ -128,7 +132,7 @@ def reflex_intents(
                         args={"body": {"id": pawn_id, "work": work, "priority": 1}},
                         created_game_tick=tick,
                         target_pawn_ids=[pawn_id],
-                        idempotency_key=f"foodcrit:{pawn_id}:{work}",
+                        idempotency_key=f"{FOOD_BACKSTOP_PREFIX}{pawn_id}:{work}",
                         claim_ownership=False,
                     )
                 )
