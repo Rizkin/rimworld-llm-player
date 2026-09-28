@@ -6,6 +6,12 @@ from typing import Any
 from rimplayer.intents import ActionIntent
 from rimplayer.models import FACTION_INFO_DIALOG_TYPE, ActionClass, ActionResult, CacheEndpointReport
 from rimplayer.state import ColonyState, pawn_draft_flag
+from rimplayer.work_policy import (
+    WorkPriorityMode,
+    infer_work_priority_mode,
+    work_priority_already_effective,
+    work_priority_readback,
+)
 
 VerifierFn = Callable[[ActionIntent, ColonyState, ColonyState], ActionResult]
 
@@ -93,9 +99,33 @@ class Verifier:
             return ActionResult.ACCEPTED_PENDING
         return ActionResult.FAILED_VERIFIED
 
+    def work_priority_inert_reason(self, intent: ActionIntent, state: ColonyState) -> str | None:
+        """Reason code when a set_work_priority write cannot change the game, else None."""
+        if intent.kind != "set_work_priority":
+            return None
+        args = self._args(intent)
+        try:
+            pawn_id = int(args["id"])
+            work = str(args["work"])
+            requested = int(args["priority"])
+        except (KeyError, TypeError, ValueError):
+            return None
+        current = work_priority_readback(state.pawn(pawn_id), work)
+        mode = infer_work_priority_mode(state.living())
+        if current is None or not work_priority_already_effective(current, requested, mode):
+            return None
+        if current != requested and mode == WorkPriorityMode.SIMPLE_EQUIVALENT:
+            return "WORK_PRIORITY_INERT_SIMPLE_MODE"
+        return "WORK_PRIORITY_INERT_SAME_VALUE"
+
+    def precheck_reason(self, intent: ActionIntent, state: ColonyState) -> str | None:
+        return self.work_priority_inert_reason(intent, state)
+
     def _already_satisfied(self, intent: ActionIntent, state: ColonyState) -> bool:
         kind = intent.kind
         args = self._args(intent)
+        if kind == "set_work_priority":
+            return self.work_priority_inert_reason(intent, state) is not None
         if kind == "set_draft":
             pawn = state.pawn(int(args["pawn_id"]))
             flag = pawn_draft_flag(pawn)

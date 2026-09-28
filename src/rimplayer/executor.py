@@ -97,6 +97,7 @@ class ActionExecutor:
         self.last_api_error: str | None = None
         self.last_response_data: object | None = None
         self.last_outcome: MutationOutcome | None = None
+        self.last_category: str | None = None
         self.mutation_attempts = 0
 
     async def execute(self, intent: ActionIntent) -> ActionResult:
@@ -157,7 +158,12 @@ class ActionExecutor:
             return deferred
         if self.verifier.classify_acceptance(intent, before, before) == ActionResult.ALREADY_SATISFIED:
             result = ActionResult.ALREADY_SATISFIED
-            self._persist(intent, result, now_tick)
+            self._persist(
+                intent,
+                result,
+                now_tick,
+                category=self.verifier.precheck_reason(intent, before),
+            )
             return result
         mutation = mutation_for_semantic(intent.semantic)
         method = intent.method or (mutation.method if mutation else None)
@@ -295,10 +301,13 @@ class ActionExecutor:
         result: ActionResult,
         now_tick: int,
         outcome: MutationOutcome | None = None,
+        *,
+        category: str | None = None,
     ) -> None:
         if outcome is None:
             outcome = classify_outcome(result=result, transport=None)
         self.last_outcome = outcome
+        self.last_category = category
         self.ledger.record_action(
             intent_id=intent.intent_id,
             run_id=self.context.run_id,
@@ -313,5 +322,6 @@ class ActionExecutor:
             priority=intent.priority,
             args=intent.args,
             result=result.value,
+            category=category,
             outcome_class=outcome.value,
         )
