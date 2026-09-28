@@ -1,0 +1,358 @@
+{
+  "label": "dialogprobe_B_write_00_before",
+  "utc": "2026-09-28T11:48:55.304630+00:00",
+  "monotonic": 1165686.1741379,
+  "reads": {
+    "/api/v1/ui/windows": {
+      "route": "/api/v1/ui/windows",
+      "query": {},
+      "ok": true,
+      "elapsed_ms": 65.0,
+      "error": null,
+      "data": [
+        {
+          "window_type": "ImmediateWindow",
+          "force_pause": false
+        },
+        {
+          "window_type": "ImmediateWindow",
+          "force_pause": false
+        }
+      ]
+    },
+    "/api/v1/game/state": {
+      "route": "/api/v1/game/state",
+      "query": {},
+      "ok": true,
+      "elapsed_ms": 33.4,
+      "error": null,
+      "data": {
+        "game_tick": 599767,
+        "colony_wealth": 8970.7,
+        "colonist_count": 0,
+        "storyteller": "Randy",
+        "is_paused": false,
+        "program_state": "Playing",
+        "current_view": "Map",
+        "is_settings_open": false,
+        "is_mod_settings_open": false,
+        "map_count": 1
+      }
+    },
+    "/api/v1/datetime": {
+      "route": "/api/v1/datetime",
+      "query": {},
+      "ok": true,
+      "elapsed_ms": 33.5,
+      "error": null,
+      "data": {
+        "datetime": "11th of Jugust, 5500, 5h"
+      }
+    },
+    "/api/v1/factions": {
+      "route": "/api/v1/factions",
+      "query": {},
+      "ok": true,
+      "elapsed_ms": 34.7,
+      "error": null,
+      "data": [
+        {
+          "load_id": 0,
+          "def_name": "OutlanderCivil",
+          "name": "Wasus",
+          "is_player": false,
+          "relation": "Neutral",
+          "goodwill": 0
+        },
+        {
+          "load_id": 1,
+          "def_name": "TribeCivil",
+          "name": "The Breixo Covenant",
+          "is_player": false,
+          "relation": "Neutral",
+          "goodwill": 0
+        },
+        {
+          "load_id": 2,
+          "def_name": "Empire",
+          "name": "The Broken Empire",
+          "is_player": false,
+          "relation": "Neutral",
+          "goodwill": 0
+        },
+        {
+          "load_id": 3,
+          "def_name": "TribeRoughNeanderthal",
+          "name": "People of Kisthuuman",
+          "is_player": false,
+          "relation": "Hostile",
+          "goodwill": -80
+        },
+        {
+          "load_id": 4,
+          "def_name": "PirateYttakin",
+          "name": "Kuhawytt",
+          "is_player": false,
+          "relation": "Hostile",
+          "goodwill": -100
+        },
+        {
+          "load_id": 5,
+          "def_name": "TribeSavageImpid",
+          "name": "Vzkachess",
+          "is_player": false,
+          "relation": "Hostile",
+          "goodwill": -100
+        },
+        {
+          "load_id": 6,
+          "def_name": "OutlanderRoughPig",
+          "name": "Poikpoink Pact",
+          "is_player": false,
+          "relation": "Hostile",
+          "goodwill": -80
+        },
+        {
+          "load_id": 7,
+          "def_name": "PirateWaster",
+          "name": "Garbage Trash",
+          "is_player": false,
+          "relation": "Hostile",
+          "goodwill": -100
+        },
+        {
+          "load_id": 8,
+          "def_name": "Ancients",
+          "name": "Ancients",
+          "is_player": false,
+          "relation": "Neutral",
+          "goodwill": 0
+        },
+        {
+          "load_id": 9,
+          "def_name": "AncientsHostile",
+          "name": "Ancients",
+          "is_player": false,
+          "relation": "Hostile",
+          "goodwill": -100
+        },
+        {
+          "load_id": 10,
+          "def_name": "Mechanoid",
+          "name": "Armzen Mechhive",
+          "is_player": false,
+          "relation": "Hostile",
+          "goodwill": -100
+        },
+        {
+          "load_id": 11,
+          "def_name": "Insect",
+          "name": "Sorne Geneline",
+          "is_player": false,
+          "relation": "Hostile",
+          "goodwill": -100
+        },
+        {
+          "load_id": 12,
+          "def_name": "HoraxCult",
+          "name": "The Servants of Horax",
+          "is_player": false,
+          "relation": "Hostile",
+          "goodwill": -100
+        },
+        {
+          "load_id": 13,
+          "def_name": "Entities",
+          "name": "Dark entities",
+          "is_player": false,
+          "relation": "Hostile",
+          "goodwill": -100
+        },
+        {
+          "load_id": 14,
+          "def_name": "PlayerColony",
+          "name": "Minda World's Amalgamation",
+          "is_player": true,
+          "relation": "",
+          "goodwill": 0
+        }
+      ]
+    },
+    "/api/v1/faction/relations?id=0": {
+      "route": "/api/v1/faction/relations",
+      "query": {
+        "id": 0
+      },
+      "ok": true,
+      "elapsed_ms": 31.9,
+      "error": null,
+      "data": {
+        "id": 0,
+        "relations": {
+          "1": {
+            "goodwill": 0,
+            "relation_kind": "Neutral"
+          },
+          "2": {
+            "goodwill": 0,
+            "relation_kind": "Neutral"
+          },
+          "3": {
+            "goodwill": -80,
+            "relation_kind": "Hostile"
+          },
+          "4": {
+            "goodwill": -100,
+            "relation_kind": "Hostile"
+          },
+          "5": {
+            "goodwill": -100,
+            "relation_kind": "Hostile"
+          },
+          "6": {
+            "goodwill": -80,
+            "relation_kind": "Hostile"
+          },
+          "7": {
+            "goodwill": -100,
+            "relation_kind": "Hostile"
+          },
+          "8": {
+            "goodwill": 0,
+            "relation_kind": "Neutral"
+          },
+          "9": {
+            "goodwill": -100,
+            "relation_kind": "Hostile"
+          },
+          "10": {
+            "goodwill": -100,
+            "relation_kind": "Hostile"
+          },
+          "11": {
+            "goodwill": -100,
+            "relation_kind": "Hostile"
+          },
+          "12": {
+            "goodwill": -100,
+            "relation_kind": "Hostile"
+          },
+          "13": {
+            "goodwill": -100,
+            "relation_kind": "Hostile"
+          },
+          "14": {
+            "goodwill": 0,
+            "relation_kind": "Neutral"
+          }
+        }
+      }
+    },
+    "/api/v1/colonists": {
+      "route": "/api/v1/colonists",
+      "query": {},
+      "ok": true,
+      "elapsed_ms": 33.2,
+      "error": null,
+      "data": []
+    },
+    "/api/v1/quests?map_id=0": {
+      "route": "/api/v1/quests",
+      "query": {
+        "map_id": 0
+      },
+      "ok": true,
+      "elapsed_ms": 33.5,
+      "error": null,
+      "data": {
+        "active_quests": [],
+        "historical_quests": []
+      }
+    },
+    "/api/v1/incidents?map_id=0": {
+      "route": "/api/v1/incidents",
+      "query": {
+        "map_id": 0
+      },
+      "ok": true,
+      "elapsed_ms": 35.9,
+      "error": null,
+      "data": {
+        "incidents": [
+          {
+            "incident_def": "AnimalInsanitySingle",
+            "label": "single animal insanity",
+            "category": "ThreatSmall",
+            "incident_hour": 207.2,
+            "days_since_occurred": 1.3652
+          },
+          {
+            "incident_def": "ManhunterPack",
+            "label": "manhunter pack",
+            "category": "ThreatBig",
+            "incident_hour": 201.599991,
+            "days_since_occurred": 1.59853339
+          },
+          {
+            "incident_def": "PsychicDrone",
+            "label": "psychic drone",
+            "category": "Misc",
+            "incident_hour": 175.6,
+            "days_since_occurred": 2.68186665
+          },
+          {
+            "incident_def": "StrangerInBlackJoin",
+            "label": "man in black",
+            "category": "Special",
+            "incident_hour": 99.8932,
+            "days_since_occurred": 5.83631659
+          },
+          {
+            "incident_def": "RaidEnemy",
+            "label": "enemy raid",
+            "category": "ThreatBig",
+            "incident_hour": 86.3999939,
+            "days_since_occurred": 6.39853334
+          },
+          {
+            "incident_def": "HerdMigration",
+            "label": "herd migration",
+            "category": "Misc",
+            "incident_hour": 66.0,
+            "days_since_occurred": 7.24853325
+          },
+          {
+            "incident_def": "ResourcePodCrash",
+            "label": "resource pod crash",
+            "category": "Misc",
+            "incident_hour": 59.6,
+            "days_since_occurred": 7.5152
+          },
+          {
+            "incident_def": "OrbitalTraderArrival",
+            "label": "orbital trader arrival",
+            "category": "None",
+            "incident_hour": 56.0,
+            "days_since_occurred": 7.6652
+          }
+        ]
+      }
+    },
+    "/api/v1/ui/alerts": {
+      "route": "/api/v1/ui/alerts",
+      "query": {},
+      "ok": true,
+      "elapsed_ms": 31.0,
+      "error": null,
+      "data": [
+        {
+          "label": "Need research bench",
+          "explanation": "You have an active research project 'recurve bow'. This project requires you to build a simple research bench.\n\n(Click to open research window)",
+          "priority": "Medium",
+          "targets": [],
+          "cells": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "started_utc": "2026-09-28T11:38:23.368226+00:00",
+  "pids_before": [
+    32336
+  ],
+  "focus_calls": 0,
+  "rimapi_reachable": true,
+  "tick_probe": {
+    "s1": {
+      "utc": "2026-09-28T11:38:24.032327+00:00",
+      "ok": true,
+      "tick": 721044,
+      "paused": false,
+      "program_state": "Playing"
+    },
+    "s2": {
+      "utc": "2026-09-28T11:38:30.061806+00:00",
+      "ok": true,
+      "tick": 723215,
+      "paused": false,
+      "program_state": "Playing"
+    },
+    "advancing": true
+  },
+  "quit_result": "ACCEPTED_PENDING",
+  "exited_gracefully": true,
+  "pids_after": [],
+  "result": "STOPPED",
+  "elapsed_s": 10.9,
+  "finished_utc": "2026-09-28T11:38:34.246402+00:00"
+}

@@ -1,0 +1,83 @@
+{
+  "started_utc": "2026-09-28T11:38:38.437700+00:00",
+  "save_name": "dialogprobe_B",
+  "ledger_db": "D:\\Rim_worldplayer\\artifacts\\dialog_thaw_probe\\20260928_164121\\ledger\\rimplayer.sqlite3",
+  "focus_calls": 0,
+  "mouse_keyboard_input": 0,
+  "window_restore_minimize_move": 0,
+  "dialog_dismiss": 0,
+  "isolated_ne_user_profile": true,
+  "ok": true,
+  "save_sha256_before_launch": "bf7ec8054ebaba5658431c3f075bf9dc857ae0ffa6ef12d564b7519d88a3e7c0",
+  "modsconfig_order_exact": true,
+  "launch_utc": "2026-09-28T11:38:38.654466+00:00",
+  "prefs_policy": {
+    "path": "D:\\Rim_worldplayer\\runtime\\rimworld_data\\Config\\Prefs.xml",
+    "created": false,
+    "changed": false,
+    "changed_keys": [],
+    "before": {
+      "automaticPauseMode": "Never",
+      "pauseOnLoad": "False",
+      "runInBackground": "True"
+    },
+    "after": {
+      "automaticPauseMode": "Never",
+      "pauseOnLoad": "False",
+      "runInBackground": "True"
+    },
+    "sha256": "22c567786e11f534766bc430d95e05c2da5d8948dc490f537543ee70e2e28b93"
+  },
+  "popen_pid": 51828,
+  "phase_elapsed_s": {
+    "pid": 0.6,
+    "port": 28.5,
+    "window": 1.9
+  },
+  "rimapi_version": {
+    "rim_world_version": "1.5.4063",
+    "mod_version": "1.10.0",
+    "api_version": "v1"
+  },
+  "rimapi_ready": true,
+  "rimapi_ready_elapsed_s": 30.9,
+  "playable_before_load": false,
+  "load_begin_utc": "2026-09-28T11:39:19.555680+00:00",
+  "load_result": "ACCEPTED_PENDING",
+  "load_api_error": null,
+  "playable_after_load": true,
+  "load_to_playable_s": 12.0,
+  "post_load_state": {
+    "game_tick": 413474,
+    "living_colonists": 2,
+    "paused": false,
+    "program_state": "Playing",
+    "windows": [
+      "ImmediateWindow",
+      "EditWindow_Log",
+      "ImmediateWindow"
+    ]
+  },
+  "provenance_reasserted_for_pid": 51828,
+  "prefs_values_after_load": {
+    "automaticPauseMode": "Never",
+    "pauseOnLoad": "False",
+    "runInBackground": "True"
+  },
+  "prefs_sha256_after_load": "22c567786e11f534766bc430d95e05c2da5d8948dc490f537543ee70e2e28b93",
+  "save_sha256_after_load": "bf7ec8054ebaba5658431c3f075bf9dc857ae0ffa6ef12d564b7519d88a3e7c0",
+  "window_final": {
+    "hwnd": 2361946,
+    "pid": 51828,
+    "is_iconic": true,
+    "is_foreground": false,
+    "rect": {
+      "left": -32000,
+      "top": -32000,
+      "right": -31840,
+      "bottom": -31972
+    }
+  },
+  "finished_utc": "2026-09-28T11:39:32.485579+00:00",
+  "elapsed_s": 54.0
+}

@@ -1,0 +1,904 @@
+{
+  "schema": "RIMPLAYER_DIALOG_CLOSE_RESULT_V1",
+  "adr": "docs/adr/ADR-V2_1-DIALOGS-THAW-01.md",
+  "thaw_commit": "705eced0a27117f9d914ab1d3341317727125be9",
+  "semantic": "close_faction_info_dialog",
+  "route": "POST /api/v1/ui/window/close",
+  "body": {
+    "window_types": [
+      "Dialog_NodeTreeWithFactionInfo"
+    ],
+    "force_pause_only": true
+  },
+  "source": "dialog_qualification",
+  "reproduced_count": 1,
+  "saves_tried": 3,
+  "close_intents_total": 1,
+  "close_posts_total": 0,
+  "control_valid_trials": [],
+  "verified_effect_count": 0,
+  "operator_intervention": {
+    "observed": true,
+    "trials": [
+      "dialogprobe_B"
+    ],
+    "counts_as_route_evidence": false
+  },
+  "runs": [
+    {
+      "save": "dialogprobe_A",
+      "status": "NOT_REPRODUCED",
+      "route_status": null,
+      "harness_status_raw": null,
+      "control": {
+        "control_valid": null,
+        "reason": "no trial (dialog not reproduced)"
+      },
+      "valid_pre_intervention_evidence": null,
+      "desk_samples": null,
+      "detected": null,
+      "after_load": {
+        "windows": [
+          "ImmediateWindow",
+          "EditWindow_Log",
+          "ImmediateWindow"
+        ],
+        "force_pause_windows": [],
+        "game_tick": 353845,
+        "is_paused": false,
+        "program_state": "Playing",
+        "goodwill": {
+          "1": 0,
+          "2": 0,
+          "3": -80,
+          "4": -100,
+          "5": -100,
+          "6": -80,
+          "7": -100,
+          "8": 0,
+          "9": -100,
+          "10": -100,
+          "11": -100,
+          "12": -100,
+          "13": -100,
+          "14": 0
+        },
+        "relation_kind": {
+          "1": "Neutral",
+          "2": "Neutral",
+          "3": "Hostile",
+          "4": "Hostile",
+          "5": "Hostile",
+          "6": "Hostile",
+          "7": "Hostile",
+          "8": "Neutral",
+          "9": "Hostile",
+          "10": "Hostile",
+          "11": "Hostile",
+          "12": "Hostile",
+          "13": "Hostile",
+          "14": "Neutral"
+        },
+        "faction_count": 15,
+        "colonist_ids": [
+          670,
+          25414
+        ],
+        "active_quests": [],
+        "historical_quests": [],
+        "read_failures": []
+      },
+      "advance_elapsed_s": 900.6,
+      "last_tick_seen": 711935,
+      "speed_issues": [
+        {
+          "intent_id": "ffb9d7ce-2f64-4247-b170-2c10b2f49a4e",
+          "source": "dialog_qualification",
+          "kind": "set_speed",
+          "args": {
+            "query": {
+              "speed": 3
+            }
+          },
+          "tick": 353863,
+          "result": "SUCCESS",
+          "elapsed_ms": 959.8,
+          "outcome": "UNCHANGED",
+          "api_error": null,
+          "response_data": null,
+          "utc_done": "2026-09-28T11:23:08.007617+00:00",
+          "monotonic_done": 1164138.8491689
+        }
+      ],
+      "other_blocking_windows_seen": [],
+      "before": null,
+      "screenshot_before": null,
+      "close_attempts": [],
+      "dialog_gone": null,
+      "post_close_resume": null,
+      "post_close_tick_check": null,
+      "end_summary": null,
+      "end_diff_vs_before": null,
+      "final_snapshot": {
+        "windows": [
+          "ImmediateWindow",
+          "ImmediateWindow"
+        ],
+        "force_pause_windows": [],
+        "game_tick": 711984,
+        "is_paused": false,
+        "program_state": "Playing",
+        "goodwill": {
+          "1": 0,
+          "2": 0,
+          "3": -80,
+          "4": -100,
+          "5": -100,
+          "6": -80,
+          "7": -100,
+          "8": 0,
+          "9": -100,
+          "10": -100,
+          "11": -100,
+          "12": -100,
+          "13": -100,
+          "14": 0
+        },
+        "relation_kind": {
+          "1": "Neutral",
+          "2": "Neutral",
+          "3": "Hostile",
+          "4": "Hostile",
+          "5": "Hostile",
+          "6": "Hostile",
+          "7": "Hostile",
+          "8": "Neutral",
+          "9": "Hostile",
+          "10": "Hostile",
+          "11": "Hostile",
+          "12": "Hostile",
+          "13": "Hostile",
+          "14": "Neutral"
+        },
+        "faction_count": 15,
+        "colonist_ids": [
+          670,
+          25414
+        ],
+        "active_quests": [],
+        "historical_quests": [],
+        "read_failures": []
+      },
+      "error": null
+    },
+    {
+      "save": "dialogprobe_B",
+      "status": "OPERATOR_INTERVENTION_OBSERVED",
+      "route_status": "NOT_ATTRIBUTABLE_NO_POST",
+      "harness_status_raw": "VERIFIED_EFFECT",
+      "control": {
+        "control_valid": false,
+        "reason": "operator confirmed clicking the fullscreen RimWorld window during the trial and closing the dialog by hand",
+        "evidence": [
+          "operator statement 2026-09-28: 'I clicked on the RimWorld window to see what is going on, and I closed the window.'",
+          "screenshot meta is_foreground=true at 11:45:12Z and 11:45:44Z",
+          "ledger: close_faction_info_dialog result ALREADY_SATISFIED (executor pre-read ~1 s after detection already showed no dialog) -> no POST /ui/window/close sent",
+          "post-close screenshot: selection/camera/tab/letter-stack changes no mutation caused",
+          "11:47:50Z RimWorld window minimized (controller never minimizes); system idle <1 s"
+        ]
+      },
+      "valid_pre_intervention_evidence": [
+        "detected",
+        "before",
+        "screenshot_before"
+      ],
+      "desk_samples": null,
+      "detected": {
+        "utc": "2026-09-28T11:45:11.977905+00:00",
+        "tick": 511801,
+        "is_paused": true,
+        "elapsed_s": 335.1,
+        "windows": [
+          {
+            "window_type": "ImmediateWindow",
+            "force_pause": false
+          },
+          {
+            "window_type": "MainTabWindow_Inspect",
+            "force_pause": false
+          },
+          {
+            "window_type": "Dialog_NodeTreeWithFactionInfo",
+            "force_pause": true
+          },
+          {
+            "window_type": "ImmediateWindow",
+            "force_pause": false
+          }
+        ]
+      },
+      "after_load": {
+        "windows": [
+          "ImmediateWindow",
+          "EditWindow_Log",
+          "ImmediateWindow"
+        ],
+        "force_pause_windows": [],
+        "game_tick": 413794,
+        "is_paused": false,
+        "program_state": "Playing",
+        "goodwill": {
+          "1": 0,
+          "2": 0,
+          "3": -80,
+          "4": -100,
+          "5": -100,
+          "6": -80,
+          "7": -100,
+          "8": 0,
+          "9": -100,
+          "10": -100,
+          "11": -100,
+          "12": -100,
+          "13": -100,
+          "14": 0
+        },
+        "relation_kind": {
+          "1": "Neutral",
+          "2": "Neutral",
+          "3": "Hostile",
+          "4": "Hostile",
+          "5": "Hostile",
+          "6": "Hostile",
+          "7": "Hostile",
+          "8": "Neutral",
+          "9": "Hostile",
+          "10": "Hostile",
+          "11": "Hostile",
+          "12": "Hostile",
+          "13": "Hostile",
+          "14": "Neutral"
+        },
+        "faction_count": 15,
+        "colonist_ids": [
+          670,
+          25414
+        ],
+        "active_quests": [],
+        "historical_quests": [],
+        "read_failures": []
+      },
+      "advance_elapsed_s": 335.1,
+      "last_tick_seen": 511801,
+      "speed_issues": [
+        {
+          "intent_id": "144a6db1-e9cc-4be3-8cb8-3eec687f0b49",
+          "source": "dialog_qualification",
+          "kind": "set_speed",
+          "args": {
+            "query": {
+              "speed": 3
+            }
+          },
+          "tick": 413812,
+          "result": "SUCCESS",
+          "elapsed_ms": 992.7,
+          "outcome": "UNCHANGED",
+          "api_error": null,
+          "response_data": null,
+          "utc_done": "2026-09-28T11:39:38.290484+00:00",
+          "monotonic_done": 1165129.1499098
+        }
+      ],
+      "other_blocking_windows_seen": [],
+      "before": {
+        "windows": [
+          "ImmediateWindow",
+          "MainTabWindow_Inspect",
+          "Dialog_NodeTreeWithFactionInfo",
+          "ImmediateWindow"
+        ],
+        "force_pause_windows": [
+          "Dialog_NodeTreeWithFactionInfo"
+        ],
+        "game_tick": 511801,
+        "is_paused": true,
+        "program_state": "Playing",
+        "goodwill": {
+          "1": 0,
+          "2": 0,
+          "3": -80,
+          "4": -100,
+          "5": -100,
+          "6": -80,
+          "7": -100,
+          "8": 0,
+          "9": -100,
+          "10": -100,
+          "11": -100,
+          "12": -100,
+          "13": -100,
+          "14": 0
+        },
+        "relation_kind": {
+          "1": "Neutral",
+          "2": "Neutral",
+          "3": "Hostile",
+          "4": "Hostile",
+          "5": "Hostile",
+          "6": "Hostile",
+          "7": "Hostile",
+          "8": "Neutral",
+          "9": "Hostile",
+          "10": "Hostile",
+          "11": "Hostile",
+          "12": "Hostile",
+          "13": "Hostile",
+          "14": "Neutral"
+        },
+        "faction_count": 15,
+        "colonist_ids": [
+          670,
+          25414
+        ],
+        "active_quests": [],
+        "historical_quests": [],
+        "read_failures": []
+      },
+      "screenshot_before": {
+        "label": "dialogprobe_B_dialog_before_close",
+        "utc": "2026-09-28T11:45:12.541569+00:00",
+        "hwnd": 2361946,
+        "pid": 51828,
+        "is_iconic": false,
+        "is_foreground": true,
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 2560,
+          "bottom": 1080
+        },
+        "focus_calls": 0,
+        "ok": true,
+        "path": "D:\\Rim_worldplayer\\artifacts\\dialog_thaw_probe\\20260928_164121\\dialogprobe_B_dialog_before_close.png",
+        "method": "PrintWindow",
+        "error": null,
+        "png_sha256": "37ae5aa1ef68cb47d54eac1fb6b905e43c32a69c054b8f14825b4bb23711cd31",
+        "width": 2560,
+        "height": 1080
+      },
+      "close_attempts": [
+        {
+          "attempt": 1,
+          "mutation": {
+            "intent_id": "e640f47d-0bcd-4879-bd3b-3a037b85e896",
+            "source": "dialog_qualification",
+            "kind": "close_faction_info_dialog",
+            "args": {
+              "body": {
+                "window_types": [
+                  "Dialog_NodeTreeWithFactionInfo"
+                ],
+                "force_pause_only": true
+              }
+            },
+            "tick": 511803,
+            "result": "ALREADY_SATISFIED",
+            "elapsed_ms": 458.7,
+            "outcome": "UNCHANGED",
+            "api_error": null,
+            "response_data": null,
+            "utc_done": "2026-09-28T11:45:13.720816+00:00",
+            "monotonic_done": 1165464.5863168
+          },
+          "readbacks": {
+            "+1s": {
+              "summary": {
+                "windows": [
+                  "ImmediateWindow",
+                  "MainTabWindow_Inspect",
+                  "ImmediateWindow"
+                ],
+                "force_pause_windows": [],
+                "game_tick": 511895,
+                "is_paused": false,
+                "program_state": "Playing",
+                "goodwill": {
+                  "1": 0,
+                  "2": 0,
+                  "3": -80,
+                  "4": -100,
+                  "5": -100,
+                  "6": -80,
+                  "7": -100,
+                  "8": 0,
+                  "9": -100,
+                  "10": -100,
+                  "11": -100,
+                  "12": -100,
+                  "13": -100,
+                  "14": 0
+                },
+                "relation_kind": {
+                  "1": "Neutral",
+                  "2": "Neutral",
+                  "3": "Hostile",
+                  "4": "Hostile",
+                  "5": "Hostile",
+                  "6": "Hostile",
+                  "7": "Hostile",
+                  "8": "Neutral",
+                  "9": "Hostile",
+                  "10": "Hostile",
+                  "11": "Hostile",
+                  "12": "Hostile",
+                  "13": "Hostile",
+                  "14": "Neutral"
+                },
+                "faction_count": 15,
+                "colonist_ids": [
+                  670,
+                  25414
+                ],
+                "active_quests": [],
+                "historical_quests": [],
+                "read_failures": []
+              },
+              "diff_vs_before": {
+                "windows": {
+                  "before": [
+                    "ImmediateWindow",
+                    "MainTabWindow_Inspect",
+                    "Dialog_NodeTreeWithFactionInfo",
+                    "ImmediateWindow"
+                  ],
+                  "after": [
+                    "ImmediateWindow",
+                    "MainTabWindow_Inspect",
+                    "ImmediateWindow"
+                  ]
+                },
+                "force_pause_windows": {
+                  "before": [
+                    "Dialog_NodeTreeWithFactionInfo"
+                  ],
+                  "after": []
+                },
+                "is_paused": {
+                  "before": true,
+                  "after": false
+                },
+                "tick_delta": 94
+              }
+            },
+            "+5s": {
+              "summary": {
+                "windows": [
+                  "ImmediateWindow",
+                  "MainTabWindow_Inspect",
+                  "ImmediateWindow",
+                  "ImmediateWindow"
+                ],
+                "force_pause_windows": [],
+                "game_tick": 512735,
+                "is_paused": false,
+                "program_state": "Playing",
+                "goodwill": {
+                  "1": 0,
+                  "2": 0,
+                  "3": -80,
+                  "4": -100,
+                  "5": -100,
+                  "6": -80,
+                  "7": -100,
+                  "8": 0,
+                  "9": -100,
+                  "10": -100,
+                  "11": -100,
+                  "12": -100,
+                  "13": -100,
+                  "14": 0
+                },
+                "relation_kind": {
+                  "1": "Neutral",
+                  "2": "Neutral",
+                  "3": "Hostile",
+                  "4": "Hostile",
+                  "5": "Hostile",
+                  "6": "Hostile",
+                  "7": "Hostile",
+                  "8": "Neutral",
+                  "9": "Hostile",
+                  "10": "Hostile",
+                  "11": "Hostile",
+                  "12": "Hostile",
+                  "13": "Hostile",
+                  "14": "Neutral"
+                },
+                "faction_count": 15,
+                "colonist_ids": [
+                  670,
+                  25414
+                ],
+                "active_quests": [],
+                "historical_quests": [],
+                "read_failures": []
+              },
+              "diff_vs_before": {
+                "windows": {
+                  "before": [
+                    "ImmediateWindow",
+                    "MainTabWindow_Inspect",
+                    "Dialog_NodeTreeWithFactionInfo",
+                    "ImmediateWindow"
+                  ],
+                  "after": [
+                    "ImmediateWindow",
+                    "MainTabWindow_Inspect",
+                    "ImmediateWindow",
+                    "ImmediateWindow"
+                  ]
+                },
+                "force_pause_windows": {
+                  "before": [
+                    "Dialog_NodeTreeWithFactionInfo"
+                  ],
+                  "after": []
+                },
+                "is_paused": {
+                  "before": true,
+                  "after": false
+                },
+                "tick_delta": 934
+              }
+            },
+            "+30s": {
+              "summary": {
+                "windows": [
+                  "ImmediateWindow",
+                  "MainTabWindow_Inspect",
+                  "ImmediateWindow",
+                  "ImmediateWindow"
+                ],
+                "force_pause_windows": [],
+                "game_tick": 518201,
+                "is_paused": false,
+                "program_state": "Playing",
+                "goodwill": {
+                  "1": 0,
+                  "2": 0,
+                  "3": -80,
+                  "4": -100,
+                  "5": -100,
+                  "6": -80,
+                  "7": -100,
+                  "8": 0,
+                  "9": -100,
+                  "10": -100,
+                  "11": -100,
+                  "12": -100,
+                  "13": -100,
+                  "14": 0
+                },
+                "relation_kind": {
+                  "1": "Neutral",
+                  "2": "Neutral",
+                  "3": "Hostile",
+                  "4": "Hostile",
+                  "5": "Hostile",
+                  "6": "Hostile",
+                  "7": "Hostile",
+                  "8": "Neutral",
+                  "9": "Hostile",
+                  "10": "Hostile",
+                  "11": "Hostile",
+                  "12": "Hostile",
+                  "13": "Hostile",
+                  "14": "Neutral"
+                },
+                "faction_count": 15,
+                "colonist_ids": [
+                  670,
+                  25414
+                ],
+                "active_quests": [],
+                "historical_quests": [],
+                "read_failures": []
+              },
+              "diff_vs_before": {
+                "windows": {
+                  "before": [
+                    "ImmediateWindow",
+                    "MainTabWindow_Inspect",
+                    "Dialog_NodeTreeWithFactionInfo",
+                    "ImmediateWindow"
+                  ],
+                  "after": [
+                    "ImmediateWindow",
+                    "MainTabWindow_Inspect",
+                    "ImmediateWindow",
+                    "ImmediateWindow"
+                  ]
+                },
+                "force_pause_windows": {
+                  "before": [
+                    "Dialog_NodeTreeWithFactionInfo"
+                  ],
+                  "after": []
+                },
+                "is_paused": {
+                  "before": true,
+                  "after": false
+                },
+                "tick_delta": 6400
+              }
+            }
+          },
+          "screenshot_after": {
+            "label": "dialogprobe_B_after_close_attempt1",
+            "utc": "2026-09-28T11:45:44.226739+00:00",
+            "hwnd": 2361946,
+            "pid": 51828,
+            "is_iconic": false,
+            "is_foreground": true,
+            "rect": {
+              "left": 0,
+              "top": 0,
+              "right": 2560,
+              "bottom": 1080
+            },
+            "focus_calls": 0,
+            "ok": true,
+            "path": "D:\\Rim_worldplayer\\artifacts\\dialog_thaw_probe\\20260928_164121\\dialogprobe_B_after_close_attempt1.png",
+            "method": "PrintWindow",
+            "error": null,
+            "png_sha256": "4eaf418ccdf55fad52131c3b918767beed8c714d8b2559d2e21fce16a0321130",
+            "width": 2560,
+            "height": 1080
+          },
+          "dialog_gone_at_30s": true
+        }
+      ],
+      "dialog_gone": true,
+      "post_close_resume": null,
+      "post_close_tick_check": {
+        "t0": 518580,
+        "t10s": 522198,
+        "paused_t10s": false,
+        "advancing": true
+      },
+      "end_summary": {
+        "windows": [
+          "ImmediateWindow",
+          "MainTabWindow_Inspect",
+          "ImmediateWindow",
+          "ImmediateWindow",
+          "ImmediateWindow"
+        ],
+        "force_pause_windows": [],
+        "game_tick": 522222,
+        "is_paused": false,
+        "program_state": "Playing",
+        "goodwill": {
+          "1": 0,
+          "2": 0,
+          "3": -80,
+          "4": -100,
+          "5": -100,
+          "6": -80,
+          "7": -100,
+          "8": 0,
+          "9": -100,
+          "10": -100,
+          "11": -100,
+          "12": -100,
+          "13": -100,
+          "14": 0
+        },
+        "relation_kind": {
+          "1": "Neutral",
+          "2": "Neutral",
+          "3": "Hostile",
+          "4": "Hostile",
+          "5": "Hostile",
+          "6": "Hostile",
+          "7": "Hostile",
+          "8": "Neutral",
+          "9": "Hostile",
+          "10": "Hostile",
+          "11": "Hostile",
+          "12": "Hostile",
+          "13": "Hostile",
+          "14": "Neutral"
+        },
+        "faction_count": 15,
+        "colonist_ids": [
+          670,
+          25414
+        ],
+        "active_quests": [],
+        "historical_quests": [],
+        "read_failures": []
+      },
+      "end_diff_vs_before": {
+        "windows": {
+          "before": [
+            "ImmediateWindow",
+            "MainTabWindow_Inspect",
+            "Dialog_NodeTreeWithFactionInfo",
+            "ImmediateWindow"
+          ],
+          "after": [
+            "ImmediateWindow",
+            "MainTabWindow_Inspect",
+            "ImmediateWindow",
+            "ImmediateWindow",
+            "ImmediateWindow"
+          ]
+        },
+        "force_pause_windows": {
+          "before": [
+            "Dialog_NodeTreeWithFactionInfo"
+          ],
+          "after": []
+        },
+        "is_paused": {
+          "before": true,
+          "after": false
+        },
+        "tick_delta": 10421
+      },
+      "final_snapshot": null,
+      "error": null
+    },
+    {
+      "save": "dialogprobe_C",
+      "status": "NOT_REPRODUCED",
+      "route_status": null,
+      "harness_status_raw": null,
+      "control": {
+        "control_valid": null,
+        "reason": "no trial (dialog not reproduced)"
+      },
+      "valid_pre_intervention_evidence": null,
+      "desk_samples": [],
+      "detected": null,
+      "after_load": {
+        "windows": [
+          "ImmediateWindow",
+          "EditWindow_Log",
+          "ImmediateWindow"
+        ],
+        "force_pause_windows": [],
+        "game_tick": 413849,
+        "is_paused": false,
+        "program_state": "Playing",
+        "goodwill": {
+          "1": 0,
+          "2": 0,
+          "3": -80,
+          "4": -100,
+          "5": -100,
+          "6": -80,
+          "7": -100,
+          "8": 0,
+          "9": -100,
+          "10": -100,
+          "11": -100,
+          "12": -100,
+          "13": -100,
+          "14": 0
+        },
+        "relation_kind": {
+          "1": "Neutral",
+          "2": "Neutral",
+          "3": "Hostile",
+          "4": "Hostile",
+          "5": "Hostile",
+          "6": "Hostile",
+          "7": "Hostile",
+          "8": "Neutral",
+          "9": "Hostile",
+          "10": "Hostile",
+          "11": "Hostile",
+          "12": "Hostile",
+          "13": "Hostile",
+          "14": "Neutral"
+        },
+        "faction_count": 15,
+        "colonist_ids": [
+          670,
+          25414
+        ],
+        "active_quests": [],
+        "historical_quests": [],
+        "read_failures": []
+      },
+      "advance_elapsed_s": 601.9,
+      "last_tick_seen": 657240,
+      "speed_issues": [
+        {
+          "intent_id": "d71a1856-38db-41b7-b0b6-4511dcd755b2",
+          "source": "dialog_qualification",
+          "kind": "set_speed",
+          "args": {
+            "query": {
+              "speed": 3
+            }
+          },
+          "tick": 413867,
+          "result": "SUCCESS",
+          "elapsed_ms": 939.7,
+          "outcome": "UNCHANGED",
+          "api_error": null,
+          "response_data": null,
+          "utc_done": "2026-09-28T11:51:33.409799+00:00",
+          "monotonic_done": 1165844.2821673
+        }
+      ],
+      "other_blocking_windows_seen": [],
+      "before": null,
+      "screenshot_before": null,
+      "close_attempts": [],
+      "dialog_gone": null,
+      "post_close_resume": null,
+      "post_close_tick_check": null,
+      "end_summary": null,
+      "end_diff_vs_before": null,
+      "final_snapshot": {
+        "windows": [
+          "ImmediateWindow",
+          "EditWindow_Log",
+          "ImmediateWindow"
+        ],
+        "force_pause_windows": [],
+        "game_tick": 657289,
+        "is_paused": false,
+        "program_state": "Playing",
+        "goodwill": {
+          "1": 0,
+          "2": 0,
+          "3": -80,
+          "4": -100,
+          "5": -100,
+          "6": -80,
+          "7": -100,
+          "8": 0,
+          "9": -100,
+          "10": -100,
+          "11": -100,
+          "12": -100,
+          "13": -100,
+          "14": 0
+        },
+        "relation_kind": {
+          "1": "Neutral",
+          "2": "Neutral",
+          "3": "Hostile",
+          "4": "Hostile",
+          "5": "Hostile",
+          "6": "Hostile",
+          "7": "Hostile",
+          "8": "Neutral",
+          "9": "Hostile",
+          "10": "Hostile",
+          "11": "Hostile",
+          "12": "Hostile",
+          "13": "Hostile",
+          "14": "Neutral"
+        },
+        "faction_count": 15,
+        "colonist_ids": [
+          670,
+          25414
+        ],
+        "active_quests": [],
+        "historical_quests": [],
+        "read_failures": []
+      },
+      "error": null
+    }
+  ],
+  "overall": "INCONCLUSIVE",
+  "overall_reason": "no control-valid trial with a close POST: dialogprobe_A=NOT_REPRODUCED, dialogprobe_B=OPERATOR_INTERVENTION_OBSERVED, dialogprobe_C=NOT_REPRODUCED"
+}

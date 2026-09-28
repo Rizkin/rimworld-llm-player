@@ -1,0 +1,447 @@
+{
+  "label": "dialogprobe_B_10_before_close",
+  "utc": "2026-09-28T11:45:12.279005+00:00",
+  "monotonic": 1165463.1444771,
+  "reads": {
+    "/api/v1/ui/windows": {
+      "route": "/api/v1/ui/windows",
+      "query": {},
+      "ok": true,
+      "elapsed_ms": 32.8,
+      "error": null,
+      "data": [
+        {
+          "window_type": "ImmediateWindow",
+          "force_pause": false
+        },
+        {
+          "window_type": "MainTabWindow_Inspect",
+          "force_pause": false
+        },
+        {
+          "window_type": "Dialog_NodeTreeWithFactionInfo",
+          "force_pause": true
+        },
+        {
+          "window_type": "ImmediateWindow",
+          "force_pause": false
+        }
+      ]
+    },
+    "/api/v1/game/state": {
+      "route": "/api/v1/game/state",
+      "query": {},
+      "ok": true,
+      "elapsed_ms": 33.5,
+      "error": null,
+      "data": {
+        "game_tick": 511801,
+        "colony_wealth": 10850.5117,
+        "colonist_count": 2,
+        "storyteller": "Randy",
+        "is_paused": true,
+        "program_state": "Playing",
+        "current_view": "Map",
+        "is_settings_open": false,
+        "is_mod_settings_open": false,
+        "map_count": 1
+      }
+    },
+    "/api/v1/datetime": {
+      "route": "/api/v1/datetime",
+      "query": {},
+      "ok": true,
+      "elapsed_ms": 33.4,
+      "error": null,
+      "data": {
+        "datetime": "9th of Jugust, 5500, 18h"
+      }
+    },
+    "/api/v1/factions": {
+      "route": "/api/v1/factions",
+      "query": {},
+      "ok": true,
+      "elapsed_ms": 33.6,
+      "error": null,
+      "data": [
+        {
+          "load_id": 0,
+          "def_name": "OutlanderCivil",
+          "name": "Wasus",
+          "is_player": false,
+          "relation": "Neutral",
+          "goodwill": 0
+        },
+        {
+          "load_id": 1,
+          "def_name": "TribeCivil",
+          "name": "The Breixo Covenant",
+          "is_player": false,
+          "relation": "Neutral",
+          "goodwill": 0
+        },
+        {
+          "load_id": 2,
+          "def_name": "Empire",
+          "name": "The Broken Empire",
+          "is_player": false,
+          "relation": "Neutral",
+          "goodwill": 0
+        },
+        {
+          "load_id": 3,
+          "def_name": "TribeRoughNeanderthal",
+          "name": "People of Kisthuuman",
+          "is_player": false,
+          "relation": "Hostile",
+          "goodwill": -80
+        },
+        {
+          "load_id": 4,
+          "def_name": "PirateYttakin",
+          "name": "Kuhawytt",
+          "is_player": false,
+          "relation": "Hostile",
+          "goodwill": -100
+        },
+        {
+          "load_id": 5,
+          "def_name": "TribeSavageImpid",
+          "name": "Vzkachess",
+          "is_player": false,
+          "relation": "Hostile",
+          "goodwill": -100
+        },
+        {
+          "load_id": 6,
+          "def_name": "OutlanderRoughPig",
+          "name": "Poikpoink Pact",
+          "is_player": false,
+          "relation": "Hostile",
+          "goodwill": -80
+        },
+        {
+          "load_id": 7,
+          "def_name": "PirateWaster",
+          "name": "Garbage Trash",
+          "is_player": false,
+          "relation": "Hostile",
+          "goodwill": -100
+        },
+        {
+          "load_id": 8,
+          "def_name": "Ancients",
+          "name": "Ancients",
+          "is_player": false,
+          "relation": "Neutral",
+          "goodwill": 0
+        },
+        {
+          "load_id": 9,
+          "def_name": "AncientsHostile",
+          "name": "Ancients",
+          "is_player": false,
+          "relation": "Hostile",
+          "goodwill": -100
+        },
+        {
+          "load_id": 10,
+          "def_name": "Mechanoid",
+          "name": "Armzen Mechhive",
+          "is_player": false,
+          "relation": "Hostile",
+          "goodwill": -100
+        },
+        {
+          "load_id": 11,
+          "def_name": "Insect",
+          "name": "Sorne Geneline",
+          "is_player": false,
+          "relation": "Hostile",
+          "goodwill": -100
+        },
+        {
+          "load_id": 12,
+          "def_name": "HoraxCult",
+          "name": "The Servants of Horax",
+          "is_player": false,
+          "relation": "Hostile",
+          "goodwill": -100
+        },
+        {
+          "load_id": 13,
+          "def_name": "Entities",
+          "name": "Dark entities",
+          "is_player": false,
+          "relation": "Hostile",
+          "goodwill": -100
+        },
+        {
+          "load_id": 14,
+          "def_name": "PlayerColony",
+          "name": "Minda World's Amalgamation",
+          "is_player": true,
+          "relation": "",
+          "goodwill": 0
+        }
+      ]
+    },
+    "/api/v1/faction/relations?id=0": {
+      "route": "/api/v1/faction/relations",
+      "query": {
+        "id": 0
+      },
+      "ok": true,
+      "elapsed_ms": 33.5,
+      "error": null,
+      "data": {
+        "id": 0,
+        "relations": {
+          "1": {
+            "goodwill": 0,
+            "relation_kind": "Neutral"
+          },
+          "2": {
+            "goodwill": 0,
+            "relation_kind": "Neutral"
+          },
+          "3": {
+            "goodwill": -80,
+            "relation_kind": "Hostile"
+          },
+          "4": {
+            "goodwill": -100,
+            "relation_kind": "Hostile"
+          },
+          "5": {
+            "goodwill": -100,
+            "relation_kind": "Hostile"
+          },
+          "6": {
+            "goodwill": -80,
+            "relation_kind": "Hostile"
+          },
+          "7": {
+            "goodwill": -100,
+            "relation_kind": "Hostile"
+          },
+          "8": {
+            "goodwill": 0,
+            "relation_kind": "Neutral"
+          },
+          "9": {
+            "goodwill": -100,
+            "relation_kind": "Hostile"
+          },
+          "10": {
+            "goodwill": -100,
+            "relation_kind": "Hostile"
+          },
+          "11": {
+            "goodwill": -100,
+            "relation_kind": "Hostile"
+          },
+          "12": {
+            "goodwill": -100,
+            "relation_kind": "Hostile"
+          },
+          "13": {
+            "goodwill": -100,
+            "relation_kind": "Hostile"
+          },
+          "14": {
+            "goodwill": 0,
+            "relation_kind": "Neutral"
+          }
+        }
+      }
+    },
+    "/api/v1/colonists": {
+      "route": "/api/v1/colonists",
+      "query": {},
+      "ok": true,
+      "elapsed_ms": 32.8,
+      "error": null,
+      "data": [
+        {
+          "id": 25414,
+          "name": "Speedy",
+          "gender": "Male",
+          "age": 43,
+          "health": 0.40551433,
+          "mood": 0.437849671,
+          "hunger": 0.181998387,
+          "position": {
+            "x": 117,
+            "y": 0,
+            "z": 72
+          }
+        },
+        {
+          "id": 670,
+          "name": "Winnie",
+          "gender": "Female",
+          "age": 76,
+          "health": 0.587475657,
+          "mood": 0.612587452,
+          "hunger": 0.233998492,
+          "position": {
+            "x": 124,
+            "y": 0,
+            "z": 114
+          }
+        }
+      ]
+    },
+    "/api/v1/quests?map_id=0": {
+      "route": "/api/v1/quests",
+      "query": {
+        "map_id": 0
+      },
+      "ok": true,
+      "elapsed_ms": 34.0,
+      "error": null,
+      "data": {
+        "active_quests": [],
+        "historical_quests": []
+      }
+    },
+    "/api/v1/incidents?map_id=0": {
+      "route": "/api/v1/incidents",
+      "query": {
+        "map_id": 0
+      },
+      "ok": true,
+      "elapsed_ms": 33.0,
+      "error": null,
+      "data": {
+        "incidents": [
+          {
+            "incident_def": "ManhunterPack",
+            "label": "manhunter pack",
+            "category": "ThreatBig",
+            "incident_hour": 201.599991,
+            "days_since_occurred": 0.13001667
+          },
+          {
+            "incident_def": "PsychicDrone",
+            "label": "psychic drone",
+            "category": "Misc",
+            "incident_hour": 175.6,
+            "days_since_occurred": 1.21335
+          },
+          {
+            "incident_def": "StrangerInBlackJoin",
+            "label": "man in black",
+            "category": "Special",
+            "incident_hour": 99.8932,
+            "days_since_occurred": 4.3678
+          },
+          {
+            "incident_def": "RaidEnemy",
+            "label": "enemy raid",
+            "category": "ThreatBig",
+            "incident_hour": 86.3999939,
+            "days_since_occurred": 4.93001652
+          },
+          {
+            "incident_def": "HerdMigration",
+            "label": "herd migration",
+            "category": "Misc",
+            "incident_hour": 66.0,
+            "days_since_occurred": 5.780017
+          },
+          {
+            "incident_def": "ResourcePodCrash",
+            "label": "resource pod crash",
+            "category": "Misc",
+            "incident_hour": 59.6,
+            "days_since_occurred": 6.04668331
+          },
+          {
+            "incident_def": "OrbitalTraderArrival",
+            "label": "orbital trader arrival",
+            "category": "None",
+            "incident_hour": 56.0,
+            "days_since_occurred": 6.19668341
+          }
+        ]
+      }
+    },
+    "/api/v1/ui/alerts": {
+      "route": "/api/v1/ui/alerts",
+      "query": {},
+      "ok": true,
+      "elapsed_ms": 34.6,
+      "error": null,
+      "data": [
+        {
+          "label": "Low food",
+          "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 2\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+          "priority": "High",
+          "targets": [],
+          "cells": []
+        },
+        {
+          "label": "Need research bench",
+          "explanation": "You have an active research project 'recurve bow'. This project requires you to build a simple research bench.\n\n(Click to open research window)",
+          "priority": "Medium",
+          "targets": [],
+          "cells": []
+        },
+        {
+          "label": "Low medicine",
+          "explanation": "You have no medicine left in storage.\n\nBuy more medicine from traders.",
+          "priority": "High",
+          "targets": [],
+          "cells": []
+        },
+        {
+          "label": "Need warm clothes",
+          "explanation": "At least 1 of your colonists will lack warm clothes when the cold season comes.\n\nThe outdoor temperature is going to reach -13C.\n\nYou can tailor warm clothes at the tailoring bench, or buy them from traders.",
+          "priority": "High",
+          "targets": [
+            670
+          ],
+          "cells": []
+        },
+        {
+          "label": "Colonist left unburied",
+          "explanation": "A colonist is left unburied.\n\nThis may negatively affect your colonists' mood.",
+          "priority": "High",
+          "targets": [
+            25197
+          ],
+          "cells": []
+        },
+        {
+          "label": "Need meal source",
+          "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+          "priority": "Medium",
+          "targets": [],
+          "cells": []
+        },
+        {
+          "label": "Colonists need rescue",
+          "explanation": "These colonists are incapacitated on the ground:\n  - Winnie\r\n  - Speedy\r\n\nSend another colonist to rescue them and carry them back to bed.\n\n(To rescue, select another colonist, then right click on the victim and select Rescue.)",
+          "priority": "Critical",
+          "targets": [
+            670,
+            25414
+          ],
+          "cells": []
+        },
+        {
+          "label": "Need doctor",
+          "explanation": "These colonists need medical care, but you have no healthy colonists assigned as doctors.\n  - Speedy\r\n  - Winnie\n\nAssign a healthy colonist to the Doctor work type. If left untreated, wounds may never heal properly and may become permanent.",
+          "priority": "High",
+          "targets": [
+            25414,
+            670
+          ],
+          "cells": []
+        }
+      ]
+    }
+  }
+}

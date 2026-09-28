@@ -1,0 +1,130 @@
+{
+  "utc": "2026-09-28T11:22:05.857397+00:00",
+  "normal_profile": {
+    "path": "C:\\Users\\rizwa\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios",
+    "exists": true,
+    "protected_set": {
+      "Config/Prefs.xml": "797572b9e7ef1db0dfcd276689a24fe177010a003bef614676241a52ec016940",
+      "Config/ModsConfig.xml": "56bd904c027b0f7729b32b535ca1c8a6af85f1034147f4693bdcb6ef29c672d1",
+      "Config/KeyPrefs.xml": "50c26d123613edba3ad5ac10f483a356d56d8add5b3fe949fbcda9b73cf6bdf2",
+      "Config/Knowledge.xml": "940b7200902ecd396e03fb8e29ba926c5be9914ef690d7cd78e1e3ca37d0e30e",
+      "Config/LastPlayedVersion.txt": "dca0de2d04af5cf8a535686c1d4372ec9393840ec5e4d56ea184e64020e31fbb",
+      "Saves/Autosave-1.rws": "2f2b1ec2384e6576ae816b7f42857ebd60034acac50f2e762375ccd44680652f",
+      "Saves/New Arrivals1.rws": "6ff2641874b7d4b519a71251341dc7f5a77cdb04470f3ed3c7f981751bb31de0",
+      "Saves/rimplayer_A.rws": "72f96150c9eff294b138cc06a91a35cfa68720861a50fd9553c4a1a0b7410c77"
+    },
+    "protected_set_sha256": "ff3f6033af1e7d99d3981d2698cc39d5126cfd07687cb4e53bc5b795808dce3c",
+    "excluded": [
+      "Player.log",
+      "Player-prev.log"
+    ]
+  },
+  "isolated_saves": {
+    "Autosave-1.rws": "f024b72159003c80c8df4b5c2834fb1c4361cd1c376146042888eba678964e45",
+    "Autosave-2.rws": "d2334870dcb8b6e87201a7448878c430b9b495ee4b97ce0fc1646f35373cdbc9",
+    "Autosave-3.rws": "bf7ec8054ebaba5658431c3f075bf9dc857ae0ffa6ef12d564b7519d88a3e7c0",
+    "Autosave-4.rws": "617f674b7e64203c4d8875f7c2136f8316097d16a3e73e310ece322713126dde",
+    "Autosave-5.rws": "49c252a57e704fb86d23f91c3d080811127911594aa8c55acdb11869a04e2d24",
+    "gateb_frozen_base.rws": "af6a572e51ee2120e7eff438f666fe6940e0d7abba967d85a0cb11705efc87ff",
+    "gateb_prep_raw.rws": "4061b2a02e02a6b01935a9f1dd4f62b34081b3bc9834cb59fef82e2ea0542190",
+    "gateb_r49_A.rws": "af6a572e51ee2120e7eff438f666fe6940e0d7abba967d85a0cb11705efc87ff",
+    "phase1c_contract_A.rws": "af6a572e51ee2120e7eff438f666fe6940e0d7abba967d85a0cb11705efc87ff",
+    "randy_gate1_base.rws": "354207208ad123e6f26ac27581e440093c5e0ba205d4a156d67232f627e60cdb",
+    "rimplayer_A.rws": "37f5e282bb10bbe39cde39c5514b7f61de7cecae675edc55ffd28f1806af0a4c",
+    "rimplayer_B.rws": "4061b2a02e02a6b01935a9f1dd4f62b34081b3bc9834cb59fef82e2ea0542190",
+    "rimplayer_C.rws": "b5fd6b685633e8baf64bdf74817ae9b7f11a40bcf2a779334afff11a4203d066",
+    "rimplayer_D.rws": "b715424d6bb6a6bd34cf764d525204675db13ab2a7d71ca8b7549dfd97a1451f",
+    "rimplayer_gate4_arid.rws": "061f6bf7afab57bb2c6637374b4eeb475f7abee9bee014ba16286037ec002786",
+    "rimplayer_gate4_attached.rws": "05252a1b91fe671de7174e2cfbdef1c7f01ee8e89d8b408dfde8e01355f141ef",
+    "rimplayer_gate4_cold.rws": "87518534381e3cc3e11ae96476b3c6ce1a258c5e686cd1cbcb9b0eb87d190244",
+    "rimplayer_gate4_resource_constrained.rws": "6457d103faee274bf8ca03fe3c700c12b7aada3223c2ca6f859db66a0eacdfb5",
+    "rimplayer_gate4_temperate.rws": "724e9bfe24bdb52f8f9cb358fc2fb2ff95a07ac50221576f7c815f7ec8c45608",
+    "rimplayer_gate5_arid.rws": "f28fcd0d18a01ac7999a279c6334552e4990cc8bec0be4f6a1c7b31e7d6479c9",
+    "rimplayer_gate5_attached.rws": "bd674dd578455162945df6e4a277f62eb92c76818caf15aeb160ed0c05ed7636",
+    "rimplayer_gate5_cold.rws": "7b8090a0451b0014aecf82833d0d354f88fdc2ad80e922ebc0b62cba7395cd26",
+    "rimplayer_gate5_targeted.rws": "487068657f266d23d896d706d435b35bc4f1fb0c31d69bf474d59a15c56d8854",
+    "rimplayer_gate5_temperate.rws": "b838c84cbf388240d770d624b65c0d0882069bffb473b52049720749aa7e4cef",
+    "rimplayer_gate6_combat.rws": "8f9c1c245c39966a8bda41999e6c4fb19b896f48032b49323288b9075cb01608",
+    "rimplayer_gate7a_planner.rws": "12e43b0a2231f6edc254a67b921ee182a6cb17bd4bd4581442a3efb45f58224d",
+    "rimplayer_gate7b_cloud.rws": "d9a9d20d70fc493875d80c6764a1c6b01dad3d14095a6459cc10d904b3047cbc",
+    "rimplayer_gate7c_hybrid.rws": "f252731d998c1fc3edd6541f68d63eb19de681d5615bd076751f12ed112fed0d",
+    "rimplayer_gate8_regression.rws": "34d1d295b082d156c37591d43ca7dbd9d7b4e0232986a681ed5249b385e9bc3d",
+    "rimplayer_gate9a_arid.rws": "9e33d873ffbdbf9861ea8a532199879d794d4b5f9fdc43db0ddf630dd5b96f06",
+    "rimplayer_gate9a_boreal.rws": "8debdfeaca3e6e7f8c08b578be57dcc239731f08d3b4993b1c68f810ed548762",
+    "rimplayer_gate9a_desert.rws": "23bee19b1064e23ebd7b8899b1a2daad03220f9446b49fa534fb28dda8d08aa7",
+    "rimplayer_gate9a_extreme_cold_resource_poor.rws": "7d45f930995d6964fcb685e91dcf0f5f1bb4f84b5586d3b2b589206420e5afa3",
+    "rimplayer_gate9a_extreme_hot_resource_poor.rws": "0f5d82bf1caf5066b5fce8bbeda5e5dd0c0b8a50516d721e0fe7a01b0ac6eb0d",
+    "rimplayer_gate9a_temperate.rws": "3f2907a29e9f36e890b0605ed11f690e357daadc9cb7877a1f6e50207ead62eb",
+    "rimplayer_gate9a_tropical.rws": "2034806114ec01eb2915394709062af8fadf27e0bed58b302564752b17be4440",
+    "rimplayer_gate9a_tundra.rws": "b6e3f383408d7041960c6677c6770284934a2ee175e3d8e7298e1386399130ea",
+    "rimplayer_gate9b_00.rws": "f4ac2712155a8372b797b6aa1e38155c4acea0a09ea8d02c7f314fb1c9c871d4",
+    "rimplayer_gate9b_01.rws": "35bdc83d6430c31cf7dadb65e145ae8eeb753b89c8a62f9f36b13a21b2955221",
+    "rimplayer_gate9b_02.rws": "07a66df22cff87c74d097898b9e6c7caf44562d4ebe8ca52e5e08468cc0351fe",
+    "rimplayer_gate9b_03.rws": "17550fad18575c1f6b41a8f7102adaf7c012b99ac75531894321926503323e17",
+    "rimplayer_gate9b_06.rws": "72bb0a1a6ffb5d0aea8792360b0d9030ca78bafa7372de0147284eebbcfa48ec",
+    "rimplayer_gate9b_10.rws": "1a62ff5344461a8609d685b3c15d85b5e8b184160de8dd327ebb6a2c7e251467",
+    "rimplayer_qualify_actions.rws": "3ca1fad4340ae6a0b9126839ffad2876deb834c7640d22600c9b02a50f8082ba",
+    "rimplayer_qualify_combat.rws": "00a1ae90f36a33ad7793cfcbed75739ffe1fc4bf1abb86f8a5bbb8c202ad57dd",
+    "rimplayer_scenario_fire_baseline.rws": "144ec6570bd3cdad27920e70432256fc8af100ed5eb48acb30ec5d35b9fb092f",
+    "rimplayer_scenario_food_baseline.rws": "f1ff43249b95b6706e9ed84699b7e7ba5abe09629695f7c898c6af4cca117ce6",
+    "rimplayer_scenario_medical_baseline.rws": "08b57e1084e1d22ceeadb696c04609245556fb2d45d26bf2084dacf41402b323",
+    "rimplayer_scenario_power_baseline.rws": "92b8d552a8d4d90389c2c2dd6f84c3e3d0e7b4adbb5d2a4e22b2842d63f86d72",
+    "rimplayer_scenario_raid_baseline.rws": "8112eaa8074304d22774530dd49d17991dcb3144f8244ca706dc19ff637b9dfc",
+    "rimplayer_scenario_temperature_baseline.rws": "70afa799f93996b26b56023f065e121e36eb08b61e94c5c5ca918b19f9d6d525",
+    "rimplayer_survival_pack_baseline.rws": "b13e7b661f3416d4e60260ea7edc13251b6cadc2b0743980ba57f841f3cb7909"
+  },
+  "rimapi_mod_tree_sha256": "4f16fb3993f48b26e5ed8082cd919032af11fd1e5f19b76c4b302d808184b052",
+  "rimapi_dll_1_5_sha256": "daa5163cddef2521de391ada07ef63b3ebe03879774230ac97cb4d14e7387304",
+  "bridge_dll_sha256": "f03872e625122ca01ec4c0ae095e59e5eba0a0f1544f43cf834abfbdd52b82ef",
+  "modsconfig": {
+    "order": [
+      "brrainz.harmony",
+      "ludeon.rimworld",
+      "ludeon.rimworld.royalty",
+      "ludeon.rimworld.ideology",
+      "ludeon.rimworld.biotech",
+      "ludeon.rimworld.anomaly",
+      "redeyedev.rimapi",
+      "rimplayer.bridge"
+    ],
+    "sha256": "1fa8095b0a13bac17b9cb83b2e4365a98bbaf2bfe41bb3aeb23b4fe174639b87"
+  },
+  "prefs": {
+    "values": {
+      "automaticPauseMode": "Never",
+      "pauseOnLoad": "False",
+      "runInBackground": "True"
+    },
+    "sha256": "22c567786e11f534766bc430d95e05c2da5d8948dc490f537543ee70e2e28b93"
+  },
+  "git_head": "705eced0a27117f9d914ab1d3341317727125be9",
+  "src_tree_hash": "c7bbffc2625b335a89466d6e51c6a9d3c98ca8eaa2703a8b4997d8072195c10f",
+  "git_status_tracked": [
+    "M artifacts/kb_integration/perf.json",
+    " M artifacts/pre50/PRE50_READINESS_REPORT.md",
+    " M artifacts/pre50/dashboard/PERF_50D.json",
+    " M artifacts/rimapi_live/benchmark.json",
+    " M artifacts/rimapi_live/strategic_epoch_real_needle_2.0day.json",
+    " M artifacts/soak50/READY_FOR_SOAK50.md"
+  ],
+  "disposable_saves": {
+    "dialogprobe_A": {
+      "path": "D:\\Rim_worldplayer\\runtime\\rimworld_data\\Saves\\dialogprobe_A.rws",
+      "sha256": "d2334870dcb8b6e87201a7448878c430b9b495ee4b97ce0fc1646f35373cdbc9",
+      "copied_from": "Autosave-2.rws",
+      "copied_from_sha256": "d2334870dcb8b6e87201a7448878c430b9b495ee4b97ce0fc1646f35373cdbc9"
+    },
+    "dialogprobe_B": {
+      "path": "D:\\Rim_worldplayer\\runtime\\rimworld_data\\Saves\\dialogprobe_B.rws",
+      "sha256": "bf7ec8054ebaba5658431c3f075bf9dc857ae0ffa6ef12d564b7519d88a3e7c0",
+      "copied_from": "Autosave-3.rws",
+      "copied_from_sha256": "bf7ec8054ebaba5658431c3f075bf9dc857ae0ffa6ef12d564b7519d88a3e7c0"
+    },
+    "dialogprobe_W": {
+      "path": "D:\\Rim_worldplayer\\runtime\\rimworld_data\\Saves\\dialogprobe_W.rws",
+      "sha256": "af6a572e51ee2120e7eff438f666fe6940e0d7abba967d85a0cb11705efc87ff",
+      "copied_from": "gateb_frozen_base.rws",
+      "copied_from_sha256": "af6a572e51ee2120e7eff438f666fe6940e0d7abba967d85a0cb11705efc87ff"
+    }
+  }
+}

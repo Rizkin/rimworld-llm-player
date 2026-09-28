@@ -1,0 +1,64 @@
+{
+  "save": "dialogprobe_B",
+  "started_utc": "2026-09-28T11:48:54.971806+00:00",
+  "source": "write_probe_qualification",
+  "max_attempts": 2,
+  "probes": {},
+  "before_snapshot": {
+    "windows": [
+      "ImmediateWindow",
+      "ImmediateWindow"
+    ],
+    "force_pause_windows": [],
+    "game_tick": 599767,
+    "is_paused": false,
+    "program_state": "Playing",
+    "goodwill": {
+      "1": 0,
+      "2": 0,
+      "3": -80,
+      "4": -100,
+      "5": -100,
+      "6": -80,
+      "7": -100,
+      "8": 0,
+      "9": -100,
+      "10": -100,
+      "11": -100,
+      "12": -100,
+      "13": -100,
+      "14": 0
+    },
+    "relation_kind": {
+      "1": "Neutral",
+      "2": "Neutral",
+      "3": "Hostile",
+      "4": "Hostile",
+      "5": "Hostile",
+      "6": "Hostile",
+      "7": "Hostile",
+      "8": "Neutral",
+      "9": "Hostile",
+      "10": "Hostile",
+      "11": "Hostile",
+      "12": "Hostile",
+      "13": "Hostile",
+      "14": "Neutral"
+    },
+    "faction_count": 15,
+    "colonist_ids": [],
+    "active_quests": [],
+    "historical_quests": [],
+    "read_failures": []
+  },
+  "colonist_health": {},
+  "pawn_id": null,
+  "desk_at_start": {
+    "utc": "2026-09-28T11:48:55.533074+00:00",
+    "idle_s": 0.047,
+    "rw_foreground": false,
+    "rw_iconic": true
+  },
+  "mutations_sent_by_this_script": 0,
+  "finished_utc": "2026-09-28T11:48:55.533108+00:00"
+}

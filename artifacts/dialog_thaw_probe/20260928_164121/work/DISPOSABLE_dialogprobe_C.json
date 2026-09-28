@@ -1,0 +1,10 @@
+{
+  "utc": "2026-09-28T11:50:30.306983+00:00",
+  "name": "dialogprobe_C",
+  "path": "D:\\Rim_worldplayer\\runtime\\rimworld_data\\Saves\\dialogprobe_C.rws",
+  "sha256": "bf7ec8054ebaba5658431c3f075bf9dc857ae0ffa6ef12d564b7519d88a3e7c0",
+  "copied_from": "dialogprobe_B.rws",
+  "copied_from_sha256": "bf7ec8054ebaba5658431c3f075bf9dc857ae0ffa6ef12d564b7519d88a3e7c0",
+  "original_gate_b_save": "Autosave-3.rws",
+  "matches_original_gate_b_save_sha": true
+}

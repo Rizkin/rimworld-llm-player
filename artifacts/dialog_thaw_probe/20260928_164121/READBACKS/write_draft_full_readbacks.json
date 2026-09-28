@@ -1,0 +1,4655 @@
+{
+  "before": {
+    "/api/v1/colonist/detailed": {
+      "colonist": {
+        "id": 25414,
+        "name": "Speedy",
+        "gender": "Male",
+        "age": 43,
+        "health": 1.0,
+        "mood": 0.67065,
+        "hunger": 0.3079986,
+        "position": {
+          "x": 118,
+          "y": 0,
+          "z": 108
+        }
+      },
+      "body_size": 0.0,
+      "sleep": 0.99525,
+      "comfort": 0.8352001,
+      "beauty": 0.402253956,
+      "joy": 0.9189995,
+      "energy": 0.0,
+      "drugs_desire": 0.5,
+      "surrounding_beauty": 0.402253956,
+      "fresh_air": 1.0,
+      "colonist_work_info": {
+        "skills": [
+          {
+            "name": "Shooting",
+            "level": 13,
+            "description": "Ranged combat, with both high-tech and low-tech weapons.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Strong expert",
+            "permanently_disabled": false,
+            "totally_disabled": false,
+            "xp_total_earned": 97000.0,
+            "xp_progress_percent": -0.007566659,
+            "xp_required_for_level_up": 18000.0,
+            "xp_since_last_level": -136.19986,
+            "aptitude": 0,
+            "passion": 2,
+            "disabled_work_tags": 8
+          },
+          {
+            "name": "Melee",
+            "level": 4,
+            "description": "Melee combat, both armed and unarmed.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Some familiarity",
+            "permanently_disabled": false,
+            "totally_disabled": false,
+            "xp_total_earned": 10000.0,
+            "xp_progress_percent": 0.0,
+            "xp_required_for_level_up": 5000.0,
+            "xp_since_last_level": 0.0,
+            "aptitude": 0,
+            "passion": 0,
+            "disabled_work_tags": 8
+          },
+          {
+            "name": "Construction",
+            "level": 0,
+            "description": "Constructing and deconstructing structures and furniture.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Barely heard of it",
+            "permanently_disabled": true,
+            "totally_disabled": true,
+            "xp_total_earned": 3000.0,
+            "xp_progress_percent": 0.0,
+            "xp_required_for_level_up": 3000.0,
+            "xp_since_last_level": 0.0,
+            "aptitude": 0,
+            "passion": 0,
+            "disabled_work_tags": 0
+          },
+          {
+            "name": "Mining",
+            "level": 0,
+            "description": "Digging tunnels and extracting buried resources.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Barely heard of it",
+            "permanently_disabled": true,
+            "totally_disabled": true,
+            "xp_total_earned": 3000.0,
+            "xp_progress_percent": 0.0,
+            "xp_required_for_level_up": 3000.0,
+            "xp_since_last_level": 0.0,
+            "aptitude": 0,
+            "passion": 0,
+            "disabled_work_tags": 0
+          },
+          {
+            "name": "Cooking",
+            "level": 0,
+            "description": "Creating meals from raw ingredients quickly and without accidental food poisoning.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Barely heard of it",
+            "permanently_disabled": true,
+            "totally_disabled": true,
+            "xp_total_earned": 0.0,
+            "xp_progress_percent": 0.0,
+            "xp_required_for_level_up": 1000.0,
+            "xp_since_last_level": 0.0,
+            "aptitude": 0,
+            "passion": 0,
+            "disabled_work_tags": 0
+          },
+          {
+            "name": "Plants",
+            "level": 0,
+            "description": "Sowing, caring for and harvesting crops, and foraging for food while traveling.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Barely heard of it",
+            "permanently_disabled": true,
+            "totally_disabled": true,
+            "xp_total_earned": 15000.0,
+            "xp_progress_percent": 0.0,
+            "xp_required_for_level_up": 6000.0,
+            "xp_since_last_level": 0.0,
+            "aptitude": 0,
+            "passion": 0,
+            "disabled_work_tags": 0
+          },
+          {
+            "name": "Animals",
+            "level": 8,
+            "description": "Taming, training, and controlling animals.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Employable professional",
+            "permanently_disabled": false,
+            "totally_disabled": false,
+            "xp_total_earned": 36000.0,
+            "xp_progress_percent": 0.0,
+            "xp_required_for_level_up": 9000.0,
+            "xp_since_last_level": 0.0,
+            "aptitude": 0,
+            "passion": 2,
+            "disabled_work_tags": 0
+          },
+          {
+            "name": "Crafting",
+            "level": 0,
+            "description": "Crafting general items including weapons, components, and refined resources.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Barely heard of it",
+            "permanently_disabled": true,
+            "totally_disabled": true,
+            "xp_total_earned": 10000.0,
+            "xp_progress_percent": 0.0,
+            "xp_required_for_level_up": 5000.0,
+            "xp_since_last_level": 0.0,
+            "aptitude": 0,
+            "passion": 0,
+            "disabled_work_tags": 0
+          },
+          {
+            "name": "Artistic",
+            "level": 4,
+            "description": "Crafting art.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Some familiarity",
+            "permanently_disabled": false,
+            "totally_disabled": false,
+            "xp_total_earned": 10000.0,
+            "xp_progress_percent": 0.0,
+            "xp_required_for_level_up": 5000.0,
+            "xp_since_last_level": 0.0,
+            "aptitude": 0,
+            "passion": 0,
+            "disabled_work_tags": 0
+          },
+          {
+            "name": "Medicine",
+            "level": 7,
+            "description": "Tending wounds and diseases and performing surgery.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Weak professional",
+            "permanently_disabled": false,
+            "totally_disabled": false,
+            "xp_total_earned": 28000.0,
+            "xp_progress_percent": 0.065625,
+            "xp_required_for_level_up": 8000.0,
+            "xp_since_last_level": 525.0,
+            "aptitude": 0,
+            "passion": 2,
+            "disabled_work_tags": 0
+          },
+          {
+            "name": "Social",
+            "level": 5,
+            "description": "Negotiating, convincing, manipulating, leading, and cheering up others.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Significant familiarity",
+            "permanently_disabled": false,
+            "totally_disabled": false,
+            "xp_total_earned": 15000.0,
+            "xp_progress_percent": 0.0,
+            "xp_required_for_level_up": 6000.0,
+            "xp_since_last_level": 0.0,
+            "aptitude": 0,
+            "passion": 0,
+            "disabled_work_tags": 0
+          },
+          {
+            "name": "Intellectual",
+            "level": 7,
+            "description": "Researching and drug synthesis.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Weak professional",
+            "permanently_disabled": false,
+            "totally_disabled": false,
+            "xp_total_earned": 28000.0,
+            "xp_progress_percent": 0.0129873753,
+            "xp_required_for_level_up": 8000.0,
+            "xp_since_last_level": 103.899,
+            "aptitude": 0,
+            "passion": 1,
+            "disabled_work_tags": 0
+          }
+        ],
+        "current_job": "Reading",
+        "traits": [
+          {
+            "name": "ShootingAccuracy",
+            "label": "careful shooter",
+            "disabled_work_tags": 0,
+            "suppressed": false
+          }
+        ],
+        "work_priorities": [
+          {
+            "work_type": "Firefighter",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "Patient",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "Doctor",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "PatientBedRest",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "BasicWorker",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "Warden",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "Handling",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "Hunting",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "Hauling",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "Cleaning",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "Research",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "Childcare",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "DarkStudy",
+            "priority": 3,
+            "is_totally_disabled": false
+          }
+        ]
+      },
+      "policies_info": {
+        "food_policy_id": 1,
+        "hostility_response": 2
+      },
+      "colonist_medical_info": {
+        "is_dead": false,
+        "is_downed": false,
+        "consciousness": 0.0,
+        "moving": 0.0,
+        "health": 1.0,
+        "hediffs": [],
+        "medical_policy_id": 4,
+        "is_self_tend_allowed": false
+      },
+      "social_info": {
+        "id": "Human25414",
+        "name": "Gleb 'Speedy' Pitts",
+        "direct_relations": [
+          {
+            "relation_def_name": "Parent",
+            "other_pawn_id": "Human690",
+            "other_pawn_name": "Martin 'Codina' Codina"
+          }
+        ],
+        "children_count": 0
+      }
+    },
+    "/api/v2/colonist/detailed": {
+      "pawn": {
+        "id": 25414,
+        "name": "Speedy",
+        "gender": "Male",
+        "age": 43,
+        "health": 1.0,
+        "mood": 0.67065,
+        "hunger": 0.3079986,
+        "position": {
+          "x": 119,
+          "y": 0,
+          "z": 109
+        }
+      },
+      "detailes": {
+        "body_size": 0.0,
+        "sleep": 0.99525,
+        "comfort": 0.8352001,
+        "beauty": 0.402253956,
+        "joy": 0.9189995,
+        "energy": 0.0,
+        "drugs_desire": 0.5,
+        "surrounding_beauty": 0.402253956,
+        "fresh_air": 1.0,
+        "work_info": {
+          "skills": [
+            {
+              "name": "Shooting",
+              "level": 13,
+              "description": "Ranged combat, with both high-tech and low-tech weapons.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Strong expert",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 97000.0,
+              "xp_progress_percent": -0.007566659,
+              "xp_required_for_level_up": 18000.0,
+              "xp_since_last_level": -136.19986,
+              "aptitude": 0,
+              "passion": 2,
+              "disabled_work_tags": 8
+            },
+            {
+              "name": "Melee",
+              "level": 4,
+              "description": "Melee combat, both armed and unarmed.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Some familiarity",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 10000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 5000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 8
+            },
+            {
+              "name": "Construction",
+              "level": 0,
+              "description": "Constructing and deconstructing structures and furniture.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 3000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 3000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Mining",
+              "level": 0,
+              "description": "Digging tunnels and extracting buried resources.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 3000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 3000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Cooking",
+              "level": 0,
+              "description": "Creating meals from raw ingredients quickly and without accidental food poisoning.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 0.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 1000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Plants",
+              "level": 0,
+              "description": "Sowing, caring for and harvesting crops, and foraging for food while traveling.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 15000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 6000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Animals",
+              "level": 8,
+              "description": "Taming, training, and controlling animals.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Employable professional",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 36000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 9000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 2,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Crafting",
+              "level": 0,
+              "description": "Crafting general items including weapons, components, and refined resources.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 10000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 5000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Artistic",
+              "level": 4,
+              "description": "Crafting art.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Some familiarity",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 10000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 5000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Medicine",
+              "level": 7,
+              "description": "Tending wounds and diseases and performing surgery.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Weak professional",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 28000.0,
+              "xp_progress_percent": 0.065625,
+              "xp_required_for_level_up": 8000.0,
+              "xp_since_last_level": 525.0,
+              "aptitude": 0,
+              "passion": 2,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Social",
+              "level": 5,
+              "description": "Negotiating, convincing, manipulating, leading, and cheering up others.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Significant familiarity",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 15000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 6000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Intellectual",
+              "level": 7,
+              "description": "Researching and drug synthesis.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Weak professional",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 28000.0,
+              "xp_progress_percent": 0.0129873753,
+              "xp_required_for_level_up": 8000.0,
+              "xp_since_last_level": 103.899,
+              "aptitude": 0,
+              "passion": 1,
+              "disabled_work_tags": 0
+            }
+          ],
+          "current_job": "Reading",
+          "traits": [
+            {
+              "name": "ShootingAccuracy",
+              "label": "careful shooter",
+              "disabled_work_tags": 0,
+              "suppressed": false
+            }
+          ],
+          "work_priorities": [
+            {
+              "work_type": "Firefighter",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Patient",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Doctor",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "PatientBedRest",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "BasicWorker",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Warden",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Handling",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Hunting",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Hauling",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Cleaning",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Research",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Childcare",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "DarkStudy",
+              "priority": 3,
+              "is_totally_disabled": false
+            }
+          ]
+        },
+        "policies_info": {
+          "food_policy_id": 1,
+          "hostility_response": 2
+        },
+        "medical_info": {
+          "is_dead": false,
+          "is_downed": false,
+          "consciousness": 0.0,
+          "moving": 0.0,
+          "health": 1.0,
+          "hediffs": [],
+          "medical_policy_id": 4,
+          "is_self_tend_allowed": false
+        },
+        "social_info": {
+          "id": "Human25414",
+          "name": "Gleb 'Speedy' Pitts",
+          "direct_relations": [
+            {
+              "relation_def_name": "Parent",
+              "other_pawn_id": "Human690",
+              "other_pawn_name": "Martin 'Codina' Codina"
+            }
+          ],
+          "children_count": 0
+        }
+      }
+    },
+    "/api/v1/colonists/detailed": [
+      {
+        "colonist": {
+          "id": 25414,
+          "name": "Speedy",
+          "gender": "Male",
+          "age": 43,
+          "health": 1.0,
+          "mood": 0.67065,
+          "hunger": 0.3079986,
+          "position": {
+            "x": 119,
+            "y": 0,
+            "z": 109
+          }
+        },
+        "body_size": 0.0,
+        "sleep": 0.99525,
+        "comfort": 0.8352001,
+        "beauty": 0.402253956,
+        "joy": 0.9189995,
+        "energy": 0.0,
+        "drugs_desire": 0.5,
+        "surrounding_beauty": 0.402253956,
+        "fresh_air": 1.0,
+        "colonist_work_info": {
+          "skills": [
+            {
+              "name": "Shooting",
+              "level": 13,
+              "description": "Ranged combat, with both high-tech and low-tech weapons.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Strong expert",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 97000.0,
+              "xp_progress_percent": -0.007566659,
+              "xp_required_for_level_up": 18000.0,
+              "xp_since_last_level": -136.19986,
+              "aptitude": 0,
+              "passion": 2,
+              "disabled_work_tags": 8
+            },
+            {
+              "name": "Melee",
+              "level": 4,
+              "description": "Melee combat, both armed and unarmed.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Some familiarity",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 10000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 5000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 8
+            },
+            {
+              "name": "Construction",
+              "level": 0,
+              "description": "Constructing and deconstructing structures and furniture.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 3000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 3000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Mining",
+              "level": 0,
+              "description": "Digging tunnels and extracting buried resources.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 3000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 3000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Cooking",
+              "level": 0,
+              "description": "Creating meals from raw ingredients quickly and without accidental food poisoning.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 0.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 1000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Plants",
+              "level": 0,
+              "description": "Sowing, caring for and harvesting crops, and foraging for food while traveling.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 15000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 6000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Animals",
+              "level": 8,
+              "description": "Taming, training, and controlling animals.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Employable professional",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 36000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 9000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 2,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Crafting",
+              "level": 0,
+              "description": "Crafting general items including weapons, components, and refined resources.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 10000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 5000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Artistic",
+              "level": 4,
+              "description": "Crafting art.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Some familiarity",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 10000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 5000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Medicine",
+              "level": 7,
+              "description": "Tending wounds and diseases and performing surgery.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Weak professional",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 28000.0,
+              "xp_progress_percent": 0.065625,
+              "xp_required_for_level_up": 8000.0,
+              "xp_since_last_level": 525.0,
+              "aptitude": 0,
+              "passion": 2,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Social",
+              "level": 5,
+              "description": "Negotiating, convincing, manipulating, leading, and cheering up others.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Significant familiarity",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 15000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 6000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Intellectual",
+              "level": 7,
+              "description": "Researching and drug synthesis.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Weak professional",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 28000.0,
+              "xp_progress_percent": 0.0129873753,
+              "xp_required_for_level_up": 8000.0,
+              "xp_since_last_level": 103.899,
+              "aptitude": 0,
+              "passion": 1,
+              "disabled_work_tags": 0
+            }
+          ],
+          "current_job": "Reading",
+          "traits": [
+            {
+              "name": "ShootingAccuracy",
+              "label": "careful shooter",
+              "disabled_work_tags": 0,
+              "suppressed": false
+            }
+          ],
+          "work_priorities": [
+            {
+              "work_type": "Firefighter",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Patient",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Doctor",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "PatientBedRest",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "BasicWorker",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Warden",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Handling",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Hunting",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Hauling",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Cleaning",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Research",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Childcare",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "DarkStudy",
+              "priority": 3,
+              "is_totally_disabled": false
+            }
+          ]
+        },
+        "policies_info": {
+          "food_policy_id": 1,
+          "hostility_response": 2
+        },
+        "colonist_medical_info": {
+          "is_dead": false,
+          "is_downed": false,
+          "consciousness": 0.0,
+          "moving": 0.0,
+          "health": 1.0,
+          "hediffs": [],
+          "medical_policy_id": 4,
+          "is_self_tend_allowed": false
+        },
+        "social_info": {
+          "id": "Human25414",
+          "name": "Gleb 'Speedy' Pitts",
+          "direct_relations": [
+            {
+              "relation_def_name": "Parent",
+              "other_pawn_id": "Human690",
+              "other_pawn_name": "Martin 'Codina' Codina"
+            }
+          ],
+          "children_count": 0
+        }
+      },
+      {
+        "colonist": {
+          "id": 670,
+          "name": "Winnie",
+          "gender": "Female",
+          "age": 76,
+          "health": 1.0,
+          "mood": 0.574587464,
+          "hunger": 0.3719987,
+          "position": {
+            "x": 115,
+            "y": 0,
+            "z": 106
+          }
+        },
+        "body_size": 0.0,
+        "sleep": 0.7909994,
+        "comfort": 0.0,
+        "beauty": 0.5,
+        "joy": 0.315629065,
+        "energy": 0.0,
+        "drugs_desire": 0.5,
+        "surrounding_beauty": 0.5,
+        "fresh_air": 1.0,
+        "colonist_work_info": {
+          "skills": [
+            {
+              "name": "Shooting",
+              "level": 2,
+              "description": "Ranged combat, with both high-tech and low-tech weapons.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Beginner",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 3000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 3000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 8
+            },
+            {
+              "name": "Melee",
+              "level": 0,
+              "description": "Melee combat, both armed and unarmed.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 0.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 1000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 8
+            },
+            {
+              "name": "Construction",
+              "level": 0,
+              "description": "Constructing and deconstructing structures and furniture.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 0.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 1000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Mining",
+              "level": 10,
+              "description": "Digging tunnels and extracting buried resources.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Skilled professional",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 55000.0,
+              "xp_progress_percent": -0.0122916466,
+              "xp_required_for_level_up": 12000.0,
+              "xp_since_last_level": -147.499756,
+              "aptitude": 0,
+              "passion": 2,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Cooking",
+              "level": 2,
+              "description": "Creating meals from raw ingredients quickly and without accidental food poisoning.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Beginner",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 3000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 3000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Plants",
+              "level": 2,
+              "description": "Sowing, caring for and harvesting crops, and foraging for food while traveling.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Beginner",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 3000.0,
+              "xp_progress_percent": 0.1244057,
+              "xp_required_for_level_up": 3000.0,
+              "xp_since_last_level": 373.2171,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Animals",
+              "level": 4,
+              "description": "Taming, training, and controlling animals.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Some familiarity",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 10000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 5000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Crafting",
+              "level": 5,
+              "description": "Crafting general items including weapons, components, and refined resources.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Significant familiarity",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 15000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 6000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 1,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Artistic",
+              "level": 6,
+              "description": "Crafting art.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Capable amateur",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 21000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 7000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 2,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Medicine",
+              "level": 0,
+              "description": "Tending wounds and diseases and performing surgery.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 15000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 6000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Social",
+              "level": 7,
+              "description": "Negotiating, convincing, manipulating, leading, and cheering up others.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Weak professional",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 28000.0,
+              "xp_progress_percent": 0.0165,
+              "xp_required_for_level_up": 8000.0,
+              "xp_since_last_level": 132.0,
+              "aptitude": 0,
+              "passion": 2,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Intellectual",
+              "level": 1,
+              "description": "Researching and drug synthesis.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Utter beginner",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 1000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 2000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            }
+          ],
+          "current_job": "GotoWander",
+          "traits": [
+            {
+              "name": "DrugDesire",
+              "label": "teetotaler",
+              "disabled_work_tags": 0,
+              "suppressed": false
+            }
+          ],
+          "work_priorities": [
+            {
+              "work_type": "Firefighter",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Patient",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "PatientBedRest",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "BasicWorker",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Warden",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Handling",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Cooking",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Hunting",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Growing",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Mining",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Smithing",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Tailoring",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Art",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Crafting",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Hauling",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Cleaning",
+              "priority": 3,
+              "is_totally_disabled": false
+            }
+          ]
+        },
+        "policies_info": {
+          "food_policy_id": 1,
+          "hostility_response": 2
+        },
+        "colonist_medical_info": {
+          "is_dead": false,
+          "is_downed": false,
+          "consciousness": 0.0,
+          "moving": 0.0,
+          "health": 1.0,
+          "hediffs": [
+            {
+              "load_id": 60,
+              "def_name": "Scarification",
+              "label": "scarification (itchy)",
+              "label_cap": "Scarification (itchy)",
+              "label_in_brackets": "itchy",
+              "severity": 0.5,
+              "severity_label": "0.5",
+              "cur_stage_index": 0,
+              "part_label": "torso",
+              "part_def_name": "Torso",
+              "age_ticks": 295014,
+              "age_string": "4.9 days",
+              "visible": true,
+              "is_permanent": true,
+              "is_tended": false,
+              "tendable_now": false,
+              "bleeding": false,
+              "bleed_rate": 0.0,
+              "is_lethal": false,
+              "is_currently_life_threatening": false,
+              "can_ever_kill": false,
+              "tip_string_extra": "  - Pain: +4%\r\n",
+              "pain_factor": 1.0,
+              "pain_offset": 0.0375
+            },
+            {
+              "load_id": 79,
+              "def_name": "Scarification",
+              "label": "scarification (itchy)",
+              "label_cap": "Scarification (itchy)",
+              "label_in_brackets": "itchy",
+              "severity": 0.5,
+              "severity_label": "0.5",
+              "cur_stage_index": 0,
+              "part_label": "right arm",
+              "part_def_name": "Arm",
+              "age_ticks": 295014,
+              "age_string": "4.9 days",
+              "visible": true,
+              "is_permanent": true,
+              "is_tended": false,
+              "tendable_now": false,
+              "bleeding": false,
+              "bleed_rate": 0.0,
+              "is_lethal": false,
+              "is_currently_life_threatening": false,
+              "can_ever_kill": false,
+              "tip_string_extra": "  - Pain: +4%\r\n",
+              "pain_factor": 1.0,
+              "pain_offset": 0.0375
+            },
+            {
+              "load_id": 117,
+              "def_name": "Scarification",
+              "label": "scarification (itchy)",
+              "label_cap": "Scarification (itchy)",
+              "label_in_brackets": "itchy",
+              "severity": 0.5,
+              "severity_label": "0.5",
+              "cur_stage_index": 0,
+              "part_label": "nose",
+              "part_def_name": "Nose",
+              "age_ticks": 295014,
+              "age_string": "4.9 days",
+              "visible": true,
+              "is_permanent": true,
+              "is_tended": false,
+              "tendable_now": false,
+              "bleeding": false,
+              "bleed_rate": 0.0,
+              "is_lethal": false,
+              "is_currently_life_threatening": false,
+              "can_ever_kill": false,
+              "tip_string_extra": "  - Pain: +4%\r\n",
+              "pain_factor": 1.0,
+              "pain_offset": 0.0375
+            },
+            {
+              "load_id": 118,
+              "def_name": "MissingBodyPart",
+              "label": "Cut out",
+              "label_cap": "Cut out",
+              "label_in_brackets": "",
+              "severity": 0.5,
+              "cur_stage_index": 0,
+              "part_label": "left eye",
+              "part_def_name": "Eye",
+              "age_ticks": 295014,
+              "age_string": "4.9 days",
+              "visible": true,
+              "is_permanent": false,
+              "is_tended": false,
+              "tendable_now": false,
+              "bleeding": false,
+              "bleed_rate": 0.0,
+              "is_lethal": false,
+              "is_currently_life_threatening": false,
+              "can_ever_kill": false,
+              "tip_string_extra": "",
+              "pain_factor": 1.0,
+              "pain_offset": 0.0
+            },
+            {
+              "load_id": 119,
+              "def_name": "MissingBodyPart",
+              "label": "Cut out",
+              "label_cap": "Cut out",
+              "label_in_brackets": "",
+              "severity": 0.5,
+              "cur_stage_index": 0,
+              "part_label": "right eye",
+              "part_def_name": "Eye",
+              "age_ticks": 295014,
+              "age_string": "4.9 days",
+              "visible": true,
+              "is_permanent": false,
+              "is_tended": false,
+              "tendable_now": false,
+              "bleeding": false,
+              "bleed_rate": 0.0,
+              "is_lethal": false,
+              "is_currently_life_threatening": false,
+              "can_ever_kill": false,
+              "tip_string_extra": "",
+              "pain_factor": 1.0,
+              "pain_offset": 0.0
+            },
+            {
+              "load_id": 665,
+              "def_name": "ToxicBuildup",
+              "label": "toxic buildup (serious)",
+              "label_cap": "Toxic buildup (serious)",
+              "label_in_brackets": "serious",
+              "severity": 0.7747529,
+              "severity_label": "77%",
+              "cur_stage_index": 4,
+              "cur_stage_label": "serious",
+              "age_ticks": 57107,
+              "age_string": "23 hours",
+              "visible": true,
+              "is_permanent": false,
+              "is_tended": false,
+              "tendable_now": false,
+              "bleeding": false,
+              "bleed_rate": 0.0,
+              "is_lethal": true,
+              "is_currently_life_threatening": false,
+              "can_ever_kill": true,
+              "tip_string_extra": "  - Consciousness: -25%\r\n",
+              "pain_factor": 1.0,
+              "pain_offset": 0.0
+            },
+            {
+              "load_id": 693,
+              "def_name": "Carcinoma",
+              "label": "carcinoma (minor, stable)",
+              "label_cap": "Carcinoma (minor, stable)",
+              "label_in_brackets": "minor, stable",
+              "severity": 0.298559964,
+              "cur_stage_index": 1,
+              "cur_stage_label": "minor",
+              "part_label": "spine",
+              "part_def_name": "Spine",
+              "age_ticks": 45057,
+              "age_string": "18 hours",
+              "visible": true,
+              "is_permanent": false,
+              "is_tended": true,
+              "tendable_now": false,
+              "bleeding": false,
+              "bleed_rate": 0.0,
+              "is_lethal": false,
+              "is_currently_life_threatening": false,
+              "can_ever_kill": false,
+              "tip_string_extra": "  - Pain: +20%\r\n  - Part efficiency: -25%\r\n\r\nTend quality: 76%\r\nCan be tended in 3.3 days\r\nTending expires in 3.4 days\r\n",
+              "pain_factor": 1.0,
+              "pain_offset": 0.2
+            }
+          ],
+          "medical_policy_id": 4,
+          "is_self_tend_allowed": false
+        },
+        "social_info": {
+          "id": "Human670",
+          "name": "Winnie 'Winnie' Henson",
+          "direct_relations": [
+            {
+              "relation_def_name": "Parent",
+              "other_pawn_id": "Human680",
+              "other_pawn_name": "Betty 'Missy' Henson"
+            },
+            {
+              "relation_def_name": "Parent",
+              "other_pawn_id": "Human684",
+              "other_pawn_name": "Nicholas 'Nicholas' Nolan"
+            },
+            {
+              "relation_def_name": "Bond",
+              "other_pawn_id": "LabradorRetriever11284",
+              "other_pawn_name": "Pilar"
+            }
+          ],
+          "children_count": 1
+        }
+      }
+    ]
+  },
+  "while_drafted": {
+    "/api/v1/colonist/detailed": {
+      "colonist": {
+        "id": 25414,
+        "name": "Speedy",
+        "gender": "Male",
+        "age": 43,
+        "health": 1.0,
+        "mood": 0.69225,
+        "hunger": 0.295998573,
+        "position": {
+          "x": 120,
+          "y": 0,
+          "z": 110
+        }
+      },
+      "body_size": 0.0,
+      "sleep": 0.988124967,
+      "comfort": 0.8280001,
+      "beauty": 0.3966805,
+      "joy": 0.914499462,
+      "energy": 0.0,
+      "drugs_desire": 0.5,
+      "surrounding_beauty": 0.3966805,
+      "fresh_air": 1.0,
+      "colonist_work_info": {
+        "skills": [
+          {
+            "name": "Shooting",
+            "level": 13,
+            "description": "Ranged combat, with both high-tech and low-tech weapons.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Strong expert",
+            "permanently_disabled": false,
+            "totally_disabled": false,
+            "xp_total_earned": 97000.0,
+            "xp_progress_percent": -0.007633326,
+            "xp_required_for_level_up": 18000.0,
+            "xp_since_last_level": -137.399872,
+            "aptitude": 0,
+            "passion": 2,
+            "disabled_work_tags": 8
+          },
+          {
+            "name": "Melee",
+            "level": 4,
+            "description": "Melee combat, both armed and unarmed.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Some familiarity",
+            "permanently_disabled": false,
+            "totally_disabled": false,
+            "xp_total_earned": 10000.0,
+            "xp_progress_percent": 0.0,
+            "xp_required_for_level_up": 5000.0,
+            "xp_since_last_level": 0.0,
+            "aptitude": 0,
+            "passion": 0,
+            "disabled_work_tags": 8
+          },
+          {
+            "name": "Construction",
+            "level": 0,
+            "description": "Constructing and deconstructing structures and furniture.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Barely heard of it",
+            "permanently_disabled": true,
+            "totally_disabled": true,
+            "xp_total_earned": 3000.0,
+            "xp_progress_percent": 0.0,
+            "xp_required_for_level_up": 3000.0,
+            "xp_since_last_level": 0.0,
+            "aptitude": 0,
+            "passion": 0,
+            "disabled_work_tags": 0
+          },
+          {
+            "name": "Mining",
+            "level": 0,
+            "description": "Digging tunnels and extracting buried resources.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Barely heard of it",
+            "permanently_disabled": true,
+            "totally_disabled": true,
+            "xp_total_earned": 3000.0,
+            "xp_progress_percent": 0.0,
+            "xp_required_for_level_up": 3000.0,
+            "xp_since_last_level": 0.0,
+            "aptitude": 0,
+            "passion": 0,
+            "disabled_work_tags": 0
+          },
+          {
+            "name": "Cooking",
+            "level": 0,
+            "description": "Creating meals from raw ingredients quickly and without accidental food poisoning.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Barely heard of it",
+            "permanently_disabled": true,
+            "totally_disabled": true,
+            "xp_total_earned": 0.0,
+            "xp_progress_percent": 0.0,
+            "xp_required_for_level_up": 1000.0,
+            "xp_since_last_level": 0.0,
+            "aptitude": 0,
+            "passion": 0,
+            "disabled_work_tags": 0
+          },
+          {
+            "name": "Plants",
+            "level": 0,
+            "description": "Sowing, caring for and harvesting crops, and foraging for food while traveling.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Barely heard of it",
+            "permanently_disabled": true,
+            "totally_disabled": true,
+            "xp_total_earned": 15000.0,
+            "xp_progress_percent": 0.0,
+            "xp_required_for_level_up": 6000.0,
+            "xp_since_last_level": 0.0,
+            "aptitude": 0,
+            "passion": 0,
+            "disabled_work_tags": 0
+          },
+          {
+            "name": "Animals",
+            "level": 8,
+            "description": "Taming, training, and controlling animals.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Employable professional",
+            "permanently_disabled": false,
+            "totally_disabled": false,
+            "xp_total_earned": 36000.0,
+            "xp_progress_percent": 0.0,
+            "xp_required_for_level_up": 9000.0,
+            "xp_since_last_level": 0.0,
+            "aptitude": 0,
+            "passion": 2,
+            "disabled_work_tags": 0
+          },
+          {
+            "name": "Crafting",
+            "level": 0,
+            "description": "Crafting general items including weapons, components, and refined resources.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Barely heard of it",
+            "permanently_disabled": true,
+            "totally_disabled": true,
+            "xp_total_earned": 10000.0,
+            "xp_progress_percent": 0.0,
+            "xp_required_for_level_up": 5000.0,
+            "xp_since_last_level": 0.0,
+            "aptitude": 0,
+            "passion": 0,
+            "disabled_work_tags": 0
+          },
+          {
+            "name": "Artistic",
+            "level": 4,
+            "description": "Crafting art.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Some familiarity",
+            "permanently_disabled": false,
+            "totally_disabled": false,
+            "xp_total_earned": 10000.0,
+            "xp_progress_percent": 0.0,
+            "xp_required_for_level_up": 5000.0,
+            "xp_since_last_level": 0.0,
+            "aptitude": 0,
+            "passion": 0,
+            "disabled_work_tags": 0
+          },
+          {
+            "name": "Medicine",
+            "level": 7,
+            "description": "Tending wounds and diseases and performing surgery.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Weak professional",
+            "permanently_disabled": false,
+            "totally_disabled": false,
+            "xp_total_earned": 28000.0,
+            "xp_progress_percent": 0.065625,
+            "xp_required_for_level_up": 8000.0,
+            "xp_since_last_level": 525.0,
+            "aptitude": 0,
+            "passion": 2,
+            "disabled_work_tags": 0
+          },
+          {
+            "name": "Social",
+            "level": 5,
+            "description": "Negotiating, convincing, manipulating, leading, and cheering up others.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Significant familiarity",
+            "permanently_disabled": false,
+            "totally_disabled": false,
+            "xp_total_earned": 15000.0,
+            "xp_progress_percent": 0.0,
+            "xp_required_for_level_up": 6000.0,
+            "xp_since_last_level": 0.0,
+            "aptitude": 0,
+            "passion": 0,
+            "disabled_work_tags": 0
+          },
+          {
+            "name": "Intellectual",
+            "level": 7,
+            "description": "Researching and drug synthesis.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Weak professional",
+            "permanently_disabled": false,
+            "totally_disabled": false,
+            "xp_total_earned": 28000.0,
+            "xp_progress_percent": 0.0129873753,
+            "xp_required_for_level_up": 8000.0,
+            "xp_since_last_level": 103.899,
+            "aptitude": 0,
+            "passion": 1,
+            "disabled_work_tags": 0
+          }
+        ],
+        "current_job": "Wait_Combat",
+        "traits": [
+          {
+            "name": "ShootingAccuracy",
+            "label": "careful shooter",
+            "disabled_work_tags": 0,
+            "suppressed": false
+          }
+        ],
+        "work_priorities": [
+          {
+            "work_type": "Firefighter",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "Patient",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "Doctor",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "PatientBedRest",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "BasicWorker",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "Warden",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "Handling",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "Hunting",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "Hauling",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "Cleaning",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "Research",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "Childcare",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "DarkStudy",
+            "priority": 3,
+            "is_totally_disabled": false
+          }
+        ]
+      },
+      "policies_info": {
+        "food_policy_id": 1,
+        "hostility_response": 2
+      },
+      "colonist_medical_info": {
+        "is_dead": false,
+        "is_downed": false,
+        "consciousness": 0.0,
+        "moving": 0.0,
+        "health": 1.0,
+        "hediffs": [],
+        "medical_policy_id": 4,
+        "is_self_tend_allowed": false
+      },
+      "social_info": {
+        "id": "Human25414",
+        "name": "Gleb 'Speedy' Pitts",
+        "direct_relations": [
+          {
+            "relation_def_name": "Parent",
+            "other_pawn_id": "Human690",
+            "other_pawn_name": "Martin 'Codina' Codina"
+          }
+        ],
+        "children_count": 0
+      }
+    },
+    "/api/v2/colonist/detailed": {
+      "pawn": {
+        "id": 25414,
+        "name": "Speedy",
+        "gender": "Male",
+        "age": 43,
+        "health": 1.0,
+        "mood": 0.69225,
+        "hunger": 0.295998573,
+        "position": {
+          "x": 120,
+          "y": 0,
+          "z": 110
+        }
+      },
+      "detailes": {
+        "body_size": 0.0,
+        "sleep": 0.988124967,
+        "comfort": 0.8280001,
+        "beauty": 0.3966805,
+        "joy": 0.914499462,
+        "energy": 0.0,
+        "drugs_desire": 0.5,
+        "surrounding_beauty": 0.3966805,
+        "fresh_air": 1.0,
+        "work_info": {
+          "skills": [
+            {
+              "name": "Shooting",
+              "level": 13,
+              "description": "Ranged combat, with both high-tech and low-tech weapons.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Strong expert",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 97000.0,
+              "xp_progress_percent": -0.007633326,
+              "xp_required_for_level_up": 18000.0,
+              "xp_since_last_level": -137.399872,
+              "aptitude": 0,
+              "passion": 2,
+              "disabled_work_tags": 8
+            },
+            {
+              "name": "Melee",
+              "level": 4,
+              "description": "Melee combat, both armed and unarmed.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Some familiarity",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 10000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 5000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 8
+            },
+            {
+              "name": "Construction",
+              "level": 0,
+              "description": "Constructing and deconstructing structures and furniture.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 3000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 3000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Mining",
+              "level": 0,
+              "description": "Digging tunnels and extracting buried resources.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 3000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 3000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Cooking",
+              "level": 0,
+              "description": "Creating meals from raw ingredients quickly and without accidental food poisoning.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 0.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 1000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Plants",
+              "level": 0,
+              "description": "Sowing, caring for and harvesting crops, and foraging for food while traveling.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 15000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 6000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Animals",
+              "level": 8,
+              "description": "Taming, training, and controlling animals.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Employable professional",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 36000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 9000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 2,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Crafting",
+              "level": 0,
+              "description": "Crafting general items including weapons, components, and refined resources.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 10000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 5000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Artistic",
+              "level": 4,
+              "description": "Crafting art.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Some familiarity",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 10000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 5000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Medicine",
+              "level": 7,
+              "description": "Tending wounds and diseases and performing surgery.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Weak professional",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 28000.0,
+              "xp_progress_percent": 0.065625,
+              "xp_required_for_level_up": 8000.0,
+              "xp_since_last_level": 525.0,
+              "aptitude": 0,
+              "passion": 2,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Social",
+              "level": 5,
+              "description": "Negotiating, convincing, manipulating, leading, and cheering up others.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Significant familiarity",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 15000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 6000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Intellectual",
+              "level": 7,
+              "description": "Researching and drug synthesis.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Weak professional",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 28000.0,
+              "xp_progress_percent": 0.0129873753,
+              "xp_required_for_level_up": 8000.0,
+              "xp_since_last_level": 103.899,
+              "aptitude": 0,
+              "passion": 1,
+              "disabled_work_tags": 0
+            }
+          ],
+          "current_job": "Wait_Combat",
+          "traits": [
+            {
+              "name": "ShootingAccuracy",
+              "label": "careful shooter",
+              "disabled_work_tags": 0,
+              "suppressed": false
+            }
+          ],
+          "work_priorities": [
+            {
+              "work_type": "Firefighter",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Patient",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Doctor",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "PatientBedRest",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "BasicWorker",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Warden",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Handling",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Hunting",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Hauling",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Cleaning",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Research",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Childcare",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "DarkStudy",
+              "priority": 3,
+              "is_totally_disabled": false
+            }
+          ]
+        },
+        "policies_info": {
+          "food_policy_id": 1,
+          "hostility_response": 2
+        },
+        "medical_info": {
+          "is_dead": false,
+          "is_downed": false,
+          "consciousness": 0.0,
+          "moving": 0.0,
+          "health": 1.0,
+          "hediffs": [],
+          "medical_policy_id": 4,
+          "is_self_tend_allowed": false
+        },
+        "social_info": {
+          "id": "Human25414",
+          "name": "Gleb 'Speedy' Pitts",
+          "direct_relations": [
+            {
+              "relation_def_name": "Parent",
+              "other_pawn_id": "Human690",
+              "other_pawn_name": "Martin 'Codina' Codina"
+            }
+          ],
+          "children_count": 0
+        }
+      }
+    },
+    "/api/v1/colonists/detailed": [
+      {
+        "colonist": {
+          "id": 25414,
+          "name": "Speedy",
+          "gender": "Male",
+          "age": 43,
+          "health": 1.0,
+          "mood": 0.69225,
+          "hunger": 0.295998573,
+          "position": {
+            "x": 120,
+            "y": 0,
+            "z": 110
+          }
+        },
+        "body_size": 0.0,
+        "sleep": 0.988124967,
+        "comfort": 0.8280001,
+        "beauty": 0.3966805,
+        "joy": 0.914499462,
+        "energy": 0.0,
+        "drugs_desire": 0.5,
+        "surrounding_beauty": 0.3966805,
+        "fresh_air": 1.0,
+        "colonist_work_info": {
+          "skills": [
+            {
+              "name": "Shooting",
+              "level": 13,
+              "description": "Ranged combat, with both high-tech and low-tech weapons.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Strong expert",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 97000.0,
+              "xp_progress_percent": -0.007633326,
+              "xp_required_for_level_up": 18000.0,
+              "xp_since_last_level": -137.399872,
+              "aptitude": 0,
+              "passion": 2,
+              "disabled_work_tags": 8
+            },
+            {
+              "name": "Melee",
+              "level": 4,
+              "description": "Melee combat, both armed and unarmed.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Some familiarity",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 10000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 5000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 8
+            },
+            {
+              "name": "Construction",
+              "level": 0,
+              "description": "Constructing and deconstructing structures and furniture.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 3000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 3000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Mining",
+              "level": 0,
+              "description": "Digging tunnels and extracting buried resources.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 3000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 3000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Cooking",
+              "level": 0,
+              "description": "Creating meals from raw ingredients quickly and without accidental food poisoning.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 0.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 1000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Plants",
+              "level": 0,
+              "description": "Sowing, caring for and harvesting crops, and foraging for food while traveling.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 15000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 6000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Animals",
+              "level": 8,
+              "description": "Taming, training, and controlling animals.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Employable professional",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 36000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 9000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 2,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Crafting",
+              "level": 0,
+              "description": "Crafting general items including weapons, components, and refined resources.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 10000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 5000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Artistic",
+              "level": 4,
+              "description": "Crafting art.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Some familiarity",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 10000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 5000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Medicine",
+              "level": 7,
+              "description": "Tending wounds and diseases and performing surgery.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Weak professional",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 28000.0,
+              "xp_progress_percent": 0.065625,
+              "xp_required_for_level_up": 8000.0,
+              "xp_since_last_level": 525.0,
+              "aptitude": 0,
+              "passion": 2,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Social",
+              "level": 5,
+              "description": "Negotiating, convincing, manipulating, leading, and cheering up others.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Significant familiarity",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 15000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 6000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Intellectual",
+              "level": 7,
+              "description": "Researching and drug synthesis.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Weak professional",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 28000.0,
+              "xp_progress_percent": 0.0129873753,
+              "xp_required_for_level_up": 8000.0,
+              "xp_since_last_level": 103.899,
+              "aptitude": 0,
+              "passion": 1,
+              "disabled_work_tags": 0
+            }
+          ],
+          "current_job": "Wait_Combat",
+          "traits": [
+            {
+              "name": "ShootingAccuracy",
+              "label": "careful shooter",
+              "disabled_work_tags": 0,
+              "suppressed": false
+            }
+          ],
+          "work_priorities": [
+            {
+              "work_type": "Firefighter",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Patient",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Doctor",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "PatientBedRest",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "BasicWorker",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Warden",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Handling",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Hunting",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Hauling",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Cleaning",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Research",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Childcare",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "DarkStudy",
+              "priority": 3,
+              "is_totally_disabled": false
+            }
+          ]
+        },
+        "policies_info": {
+          "food_policy_id": 1,
+          "hostility_response": 2
+        },
+        "colonist_medical_info": {
+          "is_dead": false,
+          "is_downed": false,
+          "consciousness": 0.0,
+          "moving": 0.0,
+          "health": 1.0,
+          "hediffs": [],
+          "medical_policy_id": 4,
+          "is_self_tend_allowed": false
+        },
+        "social_info": {
+          "id": "Human25414",
+          "name": "Gleb 'Speedy' Pitts",
+          "direct_relations": [
+            {
+              "relation_def_name": "Parent",
+              "other_pawn_id": "Human690",
+              "other_pawn_name": "Martin 'Codina' Codina"
+            }
+          ],
+          "children_count": 0
+        }
+      },
+      {
+        "colonist": {
+          "id": 670,
+          "name": "Winnie",
+          "gender": "Female",
+          "age": 76,
+          "health": 1.0,
+          "mood": 0.5721875,
+          "hunger": 0.359998673,
+          "position": {
+            "x": 114,
+            "y": 0,
+            "z": 109
+          }
+        },
+        "body_size": 0.0,
+        "sleep": 0.7838744,
+        "comfort": 0.0,
+        "beauty": 0.5,
+        "joy": 0.311129034,
+        "energy": 0.0,
+        "drugs_desire": 0.5,
+        "surrounding_beauty": 0.5,
+        "fresh_air": 1.0,
+        "colonist_work_info": {
+          "skills": [
+            {
+              "name": "Shooting",
+              "level": 2,
+              "description": "Ranged combat, with both high-tech and low-tech weapons.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Beginner",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 3000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 3000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 8
+            },
+            {
+              "name": "Melee",
+              "level": 0,
+              "description": "Melee combat, both armed and unarmed.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 0.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 1000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 8
+            },
+            {
+              "name": "Construction",
+              "level": 0,
+              "description": "Constructing and deconstructing structures and furniture.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 0.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 1000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Mining",
+              "level": 10,
+              "description": "Digging tunnels and extracting buried resources.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Skilled professional",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 55000.0,
+              "xp_progress_percent": -0.0123083144,
+              "xp_required_for_level_up": 12000.0,
+              "xp_since_last_level": -147.699768,
+              "aptitude": 0,
+              "passion": 2,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Cooking",
+              "level": 2,
+              "description": "Creating meals from raw ingredients quickly and without accidental food poisoning.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Beginner",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 3000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 3000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Plants",
+              "level": 2,
+              "description": "Sowing, caring for and harvesting crops, and foraging for food while traveling.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Beginner",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 3000.0,
+              "xp_progress_percent": 0.1244057,
+              "xp_required_for_level_up": 3000.0,
+              "xp_since_last_level": 373.2171,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Animals",
+              "level": 4,
+              "description": "Taming, training, and controlling animals.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Some familiarity",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 10000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 5000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Crafting",
+              "level": 5,
+              "description": "Crafting general items including weapons, components, and refined resources.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Significant familiarity",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 15000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 6000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 1,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Artistic",
+              "level": 6,
+              "description": "Crafting art.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Capable amateur",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 21000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 7000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 2,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Medicine",
+              "level": 0,
+              "description": "Tending wounds and diseases and performing surgery.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 15000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 6000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Social",
+              "level": 7,
+              "description": "Negotiating, convincing, manipulating, leading, and cheering up others.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Weak professional",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 28000.0,
+              "xp_progress_percent": 0.0165,
+              "xp_required_for_level_up": 8000.0,
+              "xp_since_last_level": 132.0,
+              "aptitude": 0,
+              "passion": 2,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Intellectual",
+              "level": 1,
+              "description": "Researching and drug synthesis.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Utter beginner",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 1000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 2000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            }
+          ],
+          "current_job": "GotoWander",
+          "traits": [
+            {
+              "name": "DrugDesire",
+              "label": "teetotaler",
+              "disabled_work_tags": 0,
+              "suppressed": false
+            }
+          ],
+          "work_priorities": [
+            {
+              "work_type": "Firefighter",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Patient",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "PatientBedRest",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "BasicWorker",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Warden",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Handling",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Cooking",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Hunting",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Growing",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Mining",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Smithing",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Tailoring",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Art",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Crafting",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Hauling",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Cleaning",
+              "priority": 3,
+              "is_totally_disabled": false
+            }
+          ]
+        },
+        "policies_info": {
+          "food_policy_id": 1,
+          "hostility_response": 2
+        },
+        "colonist_medical_info": {
+          "is_dead": false,
+          "is_downed": false,
+          "consciousness": 0.0,
+          "moving": 0.0,
+          "health": 1.0,
+          "hediffs": [
+            {
+              "load_id": 60,
+              "def_name": "Scarification",
+              "label": "scarification (itchy)",
+              "label_cap": "Scarification (itchy)",
+              "label_in_brackets": "itchy",
+              "severity": 0.5,
+              "severity_label": "0.5",
+              "cur_stage_index": 0,
+              "part_label": "torso",
+              "part_def_name": "Torso",
+              "age_ticks": 295534,
+              "age_string": "4.9 days",
+              "visible": true,
+              "is_permanent": true,
+              "is_tended": false,
+              "tendable_now": false,
+              "bleeding": false,
+              "bleed_rate": 0.0,
+              "is_lethal": false,
+              "is_currently_life_threatening": false,
+              "can_ever_kill": false,
+              "tip_string_extra": "  - Pain: +4%\r\n",
+              "pain_factor": 1.0,
+              "pain_offset": 0.0375
+            },
+            {
+              "load_id": 79,
+              "def_name": "Scarification",
+              "label": "scarification (itchy)",
+              "label_cap": "Scarification (itchy)",
+              "label_in_brackets": "itchy",
+              "severity": 0.5,
+              "severity_label": "0.5",
+              "cur_stage_index": 0,
+              "part_label": "right arm",
+              "part_def_name": "Arm",
+              "age_ticks": 295534,
+              "age_string": "4.9 days",
+              "visible": true,
+              "is_permanent": true,
+              "is_tended": false,
+              "tendable_now": false,
+              "bleeding": false,
+              "bleed_rate": 0.0,
+              "is_lethal": false,
+              "is_currently_life_threatening": false,
+              "can_ever_kill": false,
+              "tip_string_extra": "  - Pain: +4%\r\n",
+              "pain_factor": 1.0,
+              "pain_offset": 0.0375
+            },
+            {
+              "load_id": 117,
+              "def_name": "Scarification",
+              "label": "scarification (itchy)",
+              "label_cap": "Scarification (itchy)",
+              "label_in_brackets": "itchy",
+              "severity": 0.5,
+              "severity_label": "0.5",
+              "cur_stage_index": 0,
+              "part_label": "nose",
+              "part_def_name": "Nose",
+              "age_ticks": 295534,
+              "age_string": "4.9 days",
+              "visible": true,
+              "is_permanent": true,
+              "is_tended": false,
+              "tendable_now": false,
+              "bleeding": false,
+              "bleed_rate": 0.0,
+              "is_lethal": false,
+              "is_currently_life_threatening": false,
+              "can_ever_kill": false,
+              "tip_string_extra": "  - Pain: +4%\r\n",
+              "pain_factor": 1.0,
+              "pain_offset": 0.0375
+            },
+            {
+              "load_id": 118,
+              "def_name": "MissingBodyPart",
+              "label": "Cut out",
+              "label_cap": "Cut out",
+              "label_in_brackets": "",
+              "severity": 0.5,
+              "cur_stage_index": 0,
+              "part_label": "left eye",
+              "part_def_name": "Eye",
+              "age_ticks": 295534,
+              "age_string": "4.9 days",
+              "visible": true,
+              "is_permanent": false,
+              "is_tended": false,
+              "tendable_now": false,
+              "bleeding": false,
+              "bleed_rate": 0.0,
+              "is_lethal": false,
+              "is_currently_life_threatening": false,
+              "can_ever_kill": false,
+              "tip_string_extra": "",
+              "pain_factor": 1.0,
+              "pain_offset": 0.0
+            },
+            {
+              "load_id": 119,
+              "def_name": "MissingBodyPart",
+              "label": "Cut out",
+              "label_cap": "Cut out",
+              "label_in_brackets": "",
+              "severity": 0.5,
+              "cur_stage_index": 0,
+              "part_label": "right eye",
+              "part_def_name": "Eye",
+              "age_ticks": 295534,
+              "age_string": "4.9 days",
+              "visible": true,
+              "is_permanent": false,
+              "is_tended": false,
+              "tendable_now": false,
+              "bleeding": false,
+              "bleed_rate": 0.0,
+              "is_lethal": false,
+              "is_currently_life_threatening": false,
+              "can_ever_kill": false,
+              "tip_string_extra": "",
+              "pain_factor": 1.0,
+              "pain_offset": 0.0
+            },
+            {
+              "load_id": 665,
+              "def_name": "ToxicBuildup",
+              "label": "toxic buildup (serious)",
+              "label_cap": "Toxic buildup (serious)",
+              "label_in_brackets": "serious",
+              "severity": 0.7742196,
+              "severity_label": "77%",
+              "cur_stage_index": 4,
+              "cur_stage_label": "serious",
+              "age_ticks": 57627,
+              "age_string": "23 hours",
+              "visible": true,
+              "is_permanent": false,
+              "is_tended": false,
+              "tendable_now": false,
+              "bleeding": false,
+              "bleed_rate": 0.0,
+              "is_lethal": true,
+              "is_currently_life_threatening": false,
+              "can_ever_kill": true,
+              "tip_string_extra": "  - Consciousness: -25%\r\n",
+              "pain_factor": 1.0,
+              "pain_offset": 0.0
+            },
+            {
+              "load_id": 693,
+              "def_name": "Carcinoma",
+              "label": "carcinoma (minor, stable)",
+              "label_cap": "Carcinoma (minor, stable)",
+              "label_in_brackets": "minor, stable",
+              "severity": 0.2985463,
+              "cur_stage_index": 1,
+              "cur_stage_label": "minor",
+              "part_label": "spine",
+              "part_def_name": "Spine",
+              "age_ticks": 45577,
+              "age_string": "18 hours",
+              "visible": true,
+              "is_permanent": false,
+              "is_tended": true,
+              "tendable_now": false,
+              "bleeding": false,
+              "bleed_rate": 0.0,
+              "is_lethal": false,
+              "is_currently_life_threatening": false,
+              "can_ever_kill": false,
+              "tip_string_extra": "  - Pain: +20%\r\n  - Part efficiency: -25%\r\n\r\nTend quality: 76%\r\nCan be tended in 3.3 days\r\nTending expires in 3.4 days\r\n",
+              "pain_factor": 1.0,
+              "pain_offset": 0.2
+            }
+          ],
+          "medical_policy_id": 4,
+          "is_self_tend_allowed": false
+        },
+        "social_info": {
+          "id": "Human670",
+          "name": "Winnie 'Winnie' Henson",
+          "direct_relations": [
+            {
+              "relation_def_name": "Parent",
+              "other_pawn_id": "Human680",
+              "other_pawn_name": "Betty 'Missy' Henson"
+            },
+            {
+              "relation_def_name": "Parent",
+              "other_pawn_id": "Human684",
+              "other_pawn_name": "Nicholas 'Nicholas' Nolan"
+            },
+            {
+              "relation_def_name": "Bond",
+              "other_pawn_id": "LabradorRetriever11284",
+              "other_pawn_name": "Pilar"
+            }
+          ],
+          "children_count": 1
+        }
+      }
+    ]
+  },
+  "after_undraft": {
+    "/api/v1/colonist/detailed": {
+      "colonist": {
+        "id": 25414,
+        "name": "Speedy",
+        "gender": "Male",
+        "age": 43,
+        "health": 1.0,
+        "mood": 0.72105,
+        "hunger": 0.279998541,
+        "position": {
+          "x": 122,
+          "y": 0,
+          "z": 111
+        }
+      },
+      "body_size": 0.0,
+      "sleep": 0.97862494,
+      "comfort": 0.8184002,
+      "beauty": 0.382280529,
+      "joy": 0.9084994,
+      "energy": 0.0,
+      "drugs_desire": 0.5,
+      "surrounding_beauty": 0.382280529,
+      "fresh_air": 1.0,
+      "colonist_work_info": {
+        "skills": [
+          {
+            "name": "Shooting",
+            "level": 13,
+            "description": "Ranged combat, with both high-tech and low-tech weapons.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Strong expert",
+            "permanently_disabled": false,
+            "totally_disabled": false,
+            "xp_total_earned": 97000.0,
+            "xp_progress_percent": -0.00773332734,
+            "xp_required_for_level_up": 18000.0,
+            "xp_since_last_level": -139.19989,
+            "aptitude": 0,
+            "passion": 2,
+            "disabled_work_tags": 8
+          },
+          {
+            "name": "Melee",
+            "level": 4,
+            "description": "Melee combat, both armed and unarmed.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Some familiarity",
+            "permanently_disabled": false,
+            "totally_disabled": false,
+            "xp_total_earned": 10000.0,
+            "xp_progress_percent": 0.0,
+            "xp_required_for_level_up": 5000.0,
+            "xp_since_last_level": 0.0,
+            "aptitude": 0,
+            "passion": 0,
+            "disabled_work_tags": 8
+          },
+          {
+            "name": "Construction",
+            "level": 0,
+            "description": "Constructing and deconstructing structures and furniture.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Barely heard of it",
+            "permanently_disabled": true,
+            "totally_disabled": true,
+            "xp_total_earned": 3000.0,
+            "xp_progress_percent": 0.0,
+            "xp_required_for_level_up": 3000.0,
+            "xp_since_last_level": 0.0,
+            "aptitude": 0,
+            "passion": 0,
+            "disabled_work_tags": 0
+          },
+          {
+            "name": "Mining",
+            "level": 0,
+            "description": "Digging tunnels and extracting buried resources.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Barely heard of it",
+            "permanently_disabled": true,
+            "totally_disabled": true,
+            "xp_total_earned": 3000.0,
+            "xp_progress_percent": 0.0,
+            "xp_required_for_level_up": 3000.0,
+            "xp_since_last_level": 0.0,
+            "aptitude": 0,
+            "passion": 0,
+            "disabled_work_tags": 0
+          },
+          {
+            "name": "Cooking",
+            "level": 0,
+            "description": "Creating meals from raw ingredients quickly and without accidental food poisoning.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Barely heard of it",
+            "permanently_disabled": true,
+            "totally_disabled": true,
+            "xp_total_earned": 0.0,
+            "xp_progress_percent": 0.0,
+            "xp_required_for_level_up": 1000.0,
+            "xp_since_last_level": 0.0,
+            "aptitude": 0,
+            "passion": 0,
+            "disabled_work_tags": 0
+          },
+          {
+            "name": "Plants",
+            "level": 0,
+            "description": "Sowing, caring for and harvesting crops, and foraging for food while traveling.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Barely heard of it",
+            "permanently_disabled": true,
+            "totally_disabled": true,
+            "xp_total_earned": 15000.0,
+            "xp_progress_percent": 0.0,
+            "xp_required_for_level_up": 6000.0,
+            "xp_since_last_level": 0.0,
+            "aptitude": 0,
+            "passion": 0,
+            "disabled_work_tags": 0
+          },
+          {
+            "name": "Animals",
+            "level": 8,
+            "description": "Taming, training, and controlling animals.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Employable professional",
+            "permanently_disabled": false,
+            "totally_disabled": false,
+            "xp_total_earned": 36000.0,
+            "xp_progress_percent": 0.0,
+            "xp_required_for_level_up": 9000.0,
+            "xp_since_last_level": 0.0,
+            "aptitude": 0,
+            "passion": 2,
+            "disabled_work_tags": 0
+          },
+          {
+            "name": "Crafting",
+            "level": 0,
+            "description": "Crafting general items including weapons, components, and refined resources.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Barely heard of it",
+            "permanently_disabled": true,
+            "totally_disabled": true,
+            "xp_total_earned": 10000.0,
+            "xp_progress_percent": 0.0,
+            "xp_required_for_level_up": 5000.0,
+            "xp_since_last_level": 0.0,
+            "aptitude": 0,
+            "passion": 0,
+            "disabled_work_tags": 0
+          },
+          {
+            "name": "Artistic",
+            "level": 4,
+            "description": "Crafting art.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Some familiarity",
+            "permanently_disabled": false,
+            "totally_disabled": false,
+            "xp_total_earned": 10000.0,
+            "xp_progress_percent": 0.0,
+            "xp_required_for_level_up": 5000.0,
+            "xp_since_last_level": 0.0,
+            "aptitude": 0,
+            "passion": 0,
+            "disabled_work_tags": 0
+          },
+          {
+            "name": "Medicine",
+            "level": 7,
+            "description": "Tending wounds and diseases and performing surgery.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Weak professional",
+            "permanently_disabled": false,
+            "totally_disabled": false,
+            "xp_total_earned": 28000.0,
+            "xp_progress_percent": 0.065625,
+            "xp_required_for_level_up": 8000.0,
+            "xp_since_last_level": 525.0,
+            "aptitude": 0,
+            "passion": 2,
+            "disabled_work_tags": 0
+          },
+          {
+            "name": "Social",
+            "level": 5,
+            "description": "Negotiating, convincing, manipulating, leading, and cheering up others.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Significant familiarity",
+            "permanently_disabled": false,
+            "totally_disabled": false,
+            "xp_total_earned": 15000.0,
+            "xp_progress_percent": 0.0,
+            "xp_required_for_level_up": 6000.0,
+            "xp_since_last_level": 0.0,
+            "aptitude": 0,
+            "passion": 0,
+            "disabled_work_tags": 0
+          },
+          {
+            "name": "Intellectual",
+            "level": 7,
+            "description": "Researching and drug synthesis.",
+            "min_level": 0,
+            "max_level": 20,
+            "level_descriptor": "Weak professional",
+            "permanently_disabled": false,
+            "totally_disabled": false,
+            "xp_total_earned": 28000.0,
+            "xp_progress_percent": 0.0129873753,
+            "xp_required_for_level_up": 8000.0,
+            "xp_since_last_level": 103.899,
+            "aptitude": 0,
+            "passion": 1,
+            "disabled_work_tags": 0
+          }
+        ],
+        "current_job": "Ingest",
+        "traits": [
+          {
+            "name": "ShootingAccuracy",
+            "label": "careful shooter",
+            "disabled_work_tags": 0,
+            "suppressed": false
+          }
+        ],
+        "work_priorities": [
+          {
+            "work_type": "Firefighter",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "Patient",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "Doctor",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "PatientBedRest",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "BasicWorker",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "Warden",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "Handling",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "Hunting",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "Hauling",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "Cleaning",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "Research",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "Childcare",
+            "priority": 3,
+            "is_totally_disabled": false
+          },
+          {
+            "work_type": "DarkStudy",
+            "priority": 3,
+            "is_totally_disabled": false
+          }
+        ]
+      },
+      "policies_info": {
+        "food_policy_id": 1,
+        "hostility_response": 2
+      },
+      "colonist_medical_info": {
+        "is_dead": false,
+        "is_downed": false,
+        "consciousness": 0.0,
+        "moving": 0.0,
+        "health": 1.0,
+        "hediffs": [],
+        "medical_policy_id": 4,
+        "is_self_tend_allowed": false
+      },
+      "social_info": {
+        "id": "Human25414",
+        "name": "Gleb 'Speedy' Pitts",
+        "direct_relations": [
+          {
+            "relation_def_name": "Parent",
+            "other_pawn_id": "Human690",
+            "other_pawn_name": "Martin 'Codina' Codina"
+          }
+        ],
+        "children_count": 0
+      }
+    },
+    "/api/v2/colonist/detailed": {
+      "pawn": {
+        "id": 25414,
+        "name": "Speedy",
+        "gender": "Male",
+        "age": 43,
+        "health": 1.0,
+        "mood": 0.72105,
+        "hunger": 0.279998541,
+        "position": {
+          "x": 122,
+          "y": 0,
+          "z": 111
+        }
+      },
+      "detailes": {
+        "body_size": 0.0,
+        "sleep": 0.97862494,
+        "comfort": 0.8184002,
+        "beauty": 0.382280529,
+        "joy": 0.9084994,
+        "energy": 0.0,
+        "drugs_desire": 0.5,
+        "surrounding_beauty": 0.382280529,
+        "fresh_air": 1.0,
+        "work_info": {
+          "skills": [
+            {
+              "name": "Shooting",
+              "level": 13,
+              "description": "Ranged combat, with both high-tech and low-tech weapons.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Strong expert",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 97000.0,
+              "xp_progress_percent": -0.00773332734,
+              "xp_required_for_level_up": 18000.0,
+              "xp_since_last_level": -139.19989,
+              "aptitude": 0,
+              "passion": 2,
+              "disabled_work_tags": 8
+            },
+            {
+              "name": "Melee",
+              "level": 4,
+              "description": "Melee combat, both armed and unarmed.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Some familiarity",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 10000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 5000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 8
+            },
+            {
+              "name": "Construction",
+              "level": 0,
+              "description": "Constructing and deconstructing structures and furniture.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 3000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 3000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Mining",
+              "level": 0,
+              "description": "Digging tunnels and extracting buried resources.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 3000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 3000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Cooking",
+              "level": 0,
+              "description": "Creating meals from raw ingredients quickly and without accidental food poisoning.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 0.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 1000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Plants",
+              "level": 0,
+              "description": "Sowing, caring for and harvesting crops, and foraging for food while traveling.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 15000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 6000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Animals",
+              "level": 8,
+              "description": "Taming, training, and controlling animals.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Employable professional",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 36000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 9000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 2,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Crafting",
+              "level": 0,
+              "description": "Crafting general items including weapons, components, and refined resources.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 10000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 5000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Artistic",
+              "level": 4,
+              "description": "Crafting art.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Some familiarity",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 10000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 5000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Medicine",
+              "level": 7,
+              "description": "Tending wounds and diseases and performing surgery.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Weak professional",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 28000.0,
+              "xp_progress_percent": 0.065625,
+              "xp_required_for_level_up": 8000.0,
+              "xp_since_last_level": 525.0,
+              "aptitude": 0,
+              "passion": 2,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Social",
+              "level": 5,
+              "description": "Negotiating, convincing, manipulating, leading, and cheering up others.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Significant familiarity",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 15000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 6000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Intellectual",
+              "level": 7,
+              "description": "Researching and drug synthesis.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Weak professional",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 28000.0,
+              "xp_progress_percent": 0.0129873753,
+              "xp_required_for_level_up": 8000.0,
+              "xp_since_last_level": 103.899,
+              "aptitude": 0,
+              "passion": 1,
+              "disabled_work_tags": 0
+            }
+          ],
+          "current_job": "Ingest",
+          "traits": [
+            {
+              "name": "ShootingAccuracy",
+              "label": "careful shooter",
+              "disabled_work_tags": 0,
+              "suppressed": false
+            }
+          ],
+          "work_priorities": [
+            {
+              "work_type": "Firefighter",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Patient",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Doctor",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "PatientBedRest",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "BasicWorker",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Warden",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Handling",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Hunting",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Hauling",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Cleaning",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Research",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Childcare",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "DarkStudy",
+              "priority": 3,
+              "is_totally_disabled": false
+            }
+          ]
+        },
+        "policies_info": {
+          "food_policy_id": 1,
+          "hostility_response": 2
+        },
+        "medical_info": {
+          "is_dead": false,
+          "is_downed": false,
+          "consciousness": 0.0,
+          "moving": 0.0,
+          "health": 1.0,
+          "hediffs": [],
+          "medical_policy_id": 4,
+          "is_self_tend_allowed": false
+        },
+        "social_info": {
+          "id": "Human25414",
+          "name": "Gleb 'Speedy' Pitts",
+          "direct_relations": [
+            {
+              "relation_def_name": "Parent",
+              "other_pawn_id": "Human690",
+              "other_pawn_name": "Martin 'Codina' Codina"
+            }
+          ],
+          "children_count": 0
+        }
+      }
+    },
+    "/api/v1/colonists/detailed": [
+      {
+        "colonist": {
+          "id": 25414,
+          "name": "Speedy",
+          "gender": "Male",
+          "age": 43,
+          "health": 1.0,
+          "mood": 0.72105,
+          "hunger": 0.279998541,
+          "position": {
+            "x": 122,
+            "y": 0,
+            "z": 111
+          }
+        },
+        "body_size": 0.0,
+        "sleep": 0.97862494,
+        "comfort": 0.8184002,
+        "beauty": 0.382280529,
+        "joy": 0.9084994,
+        "energy": 0.0,
+        "drugs_desire": 0.5,
+        "surrounding_beauty": 0.382280529,
+        "fresh_air": 1.0,
+        "colonist_work_info": {
+          "skills": [
+            {
+              "name": "Shooting",
+              "level": 13,
+              "description": "Ranged combat, with both high-tech and low-tech weapons.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Strong expert",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 97000.0,
+              "xp_progress_percent": -0.00773332734,
+              "xp_required_for_level_up": 18000.0,
+              "xp_since_last_level": -139.19989,
+              "aptitude": 0,
+              "passion": 2,
+              "disabled_work_tags": 8
+            },
+            {
+              "name": "Melee",
+              "level": 4,
+              "description": "Melee combat, both armed and unarmed.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Some familiarity",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 10000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 5000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 8
+            },
+            {
+              "name": "Construction",
+              "level": 0,
+              "description": "Constructing and deconstructing structures and furniture.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 3000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 3000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Mining",
+              "level": 0,
+              "description": "Digging tunnels and extracting buried resources.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 3000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 3000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Cooking",
+              "level": 0,
+              "description": "Creating meals from raw ingredients quickly and without accidental food poisoning.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 0.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 1000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Plants",
+              "level": 0,
+              "description": "Sowing, caring for and harvesting crops, and foraging for food while traveling.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 15000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 6000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Animals",
+              "level": 8,
+              "description": "Taming, training, and controlling animals.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Employable professional",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 36000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 9000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 2,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Crafting",
+              "level": 0,
+              "description": "Crafting general items including weapons, components, and refined resources.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 10000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 5000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Artistic",
+              "level": 4,
+              "description": "Crafting art.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Some familiarity",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 10000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 5000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Medicine",
+              "level": 7,
+              "description": "Tending wounds and diseases and performing surgery.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Weak professional",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 28000.0,
+              "xp_progress_percent": 0.065625,
+              "xp_required_for_level_up": 8000.0,
+              "xp_since_last_level": 525.0,
+              "aptitude": 0,
+              "passion": 2,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Social",
+              "level": 5,
+              "description": "Negotiating, convincing, manipulating, leading, and cheering up others.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Significant familiarity",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 15000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 6000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Intellectual",
+              "level": 7,
+              "description": "Researching and drug synthesis.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Weak professional",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 28000.0,
+              "xp_progress_percent": 0.0129873753,
+              "xp_required_for_level_up": 8000.0,
+              "xp_since_last_level": 103.899,
+              "aptitude": 0,
+              "passion": 1,
+              "disabled_work_tags": 0
+            }
+          ],
+          "current_job": "Ingest",
+          "traits": [
+            {
+              "name": "ShootingAccuracy",
+              "label": "careful shooter",
+              "disabled_work_tags": 0,
+              "suppressed": false
+            }
+          ],
+          "work_priorities": [
+            {
+              "work_type": "Firefighter",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Patient",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Doctor",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "PatientBedRest",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "BasicWorker",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Warden",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Handling",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Hunting",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Hauling",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Cleaning",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Research",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Childcare",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "DarkStudy",
+              "priority": 3,
+              "is_totally_disabled": false
+            }
+          ]
+        },
+        "policies_info": {
+          "food_policy_id": 1,
+          "hostility_response": 2
+        },
+        "colonist_medical_info": {
+          "is_dead": false,
+          "is_downed": false,
+          "consciousness": 0.0,
+          "moving": 0.0,
+          "health": 1.0,
+          "hediffs": [],
+          "medical_policy_id": 4,
+          "is_self_tend_allowed": false
+        },
+        "social_info": {
+          "id": "Human25414",
+          "name": "Gleb 'Speedy' Pitts",
+          "direct_relations": [
+            {
+              "relation_def_name": "Parent",
+              "other_pawn_id": "Human690",
+              "other_pawn_name": "Martin 'Codina' Codina"
+            }
+          ],
+          "children_count": 0
+        }
+      },
+      {
+        "colonist": {
+          "id": 670,
+          "name": "Winnie",
+          "gender": "Female",
+          "age": 76,
+          "health": 1.0,
+          "mood": 0.5721875,
+          "hunger": 0.343998641,
+          "position": {
+            "x": 113,
+            "y": 0,
+            "z": 114
+          }
+        },
+        "body_size": 0.0,
+        "sleep": 0.774374366,
+        "comfort": 0.0,
+        "beauty": 0.5,
+        "joy": 0.305129,
+        "energy": 0.0,
+        "drugs_desire": 0.5,
+        "surrounding_beauty": 0.5,
+        "fresh_air": 1.0,
+        "colonist_work_info": {
+          "skills": [
+            {
+              "name": "Shooting",
+              "level": 2,
+              "description": "Ranged combat, with both high-tech and low-tech weapons.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Beginner",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 3000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 3000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 8
+            },
+            {
+              "name": "Melee",
+              "level": 0,
+              "description": "Melee combat, both armed and unarmed.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 0.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 1000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 8
+            },
+            {
+              "name": "Construction",
+              "level": 0,
+              "description": "Constructing and deconstructing structures and furniture.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 0.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 1000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Mining",
+              "level": 10,
+              "description": "Digging tunnels and extracting buried resources.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Skilled professional",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 55000.0,
+              "xp_progress_percent": -0.0123333158,
+              "xp_required_for_level_up": 12000.0,
+              "xp_since_last_level": -147.999786,
+              "aptitude": 0,
+              "passion": 2,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Cooking",
+              "level": 2,
+              "description": "Creating meals from raw ingredients quickly and without accidental food poisoning.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Beginner",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 3000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 3000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Plants",
+              "level": 2,
+              "description": "Sowing, caring for and harvesting crops, and foraging for food while traveling.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Beginner",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 3000.0,
+              "xp_progress_percent": 0.1244057,
+              "xp_required_for_level_up": 3000.0,
+              "xp_since_last_level": 373.2171,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Animals",
+              "level": 4,
+              "description": "Taming, training, and controlling animals.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Some familiarity",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 10000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 5000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Crafting",
+              "level": 5,
+              "description": "Crafting general items including weapons, components, and refined resources.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Significant familiarity",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 15000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 6000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 1,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Artistic",
+              "level": 6,
+              "description": "Crafting art.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Capable amateur",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 21000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 7000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 2,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Medicine",
+              "level": 0,
+              "description": "Tending wounds and diseases and performing surgery.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Barely heard of it",
+              "permanently_disabled": true,
+              "totally_disabled": true,
+              "xp_total_earned": 15000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 6000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Social",
+              "level": 7,
+              "description": "Negotiating, convincing, manipulating, leading, and cheering up others.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Weak professional",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 28000.0,
+              "xp_progress_percent": 0.0165,
+              "xp_required_for_level_up": 8000.0,
+              "xp_since_last_level": 132.0,
+              "aptitude": 0,
+              "passion": 2,
+              "disabled_work_tags": 0
+            },
+            {
+              "name": "Intellectual",
+              "level": 1,
+              "description": "Researching and drug synthesis.",
+              "min_level": 0,
+              "max_level": 20,
+              "level_descriptor": "Utter beginner",
+              "permanently_disabled": false,
+              "totally_disabled": false,
+              "xp_total_earned": 1000.0,
+              "xp_progress_percent": 0.0,
+              "xp_required_for_level_up": 2000.0,
+              "xp_since_last_level": 0.0,
+              "aptitude": 0,
+              "passion": 0,
+              "disabled_work_tags": 0
+            }
+          ],
+          "current_job": "GotoWander",
+          "traits": [
+            {
+              "name": "DrugDesire",
+              "label": "teetotaler",
+              "disabled_work_tags": 0,
+              "suppressed": false
+            }
+          ],
+          "work_priorities": [
+            {
+              "work_type": "Firefighter",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Patient",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "PatientBedRest",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "BasicWorker",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Warden",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Handling",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Cooking",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Hunting",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Growing",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Mining",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Smithing",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Tailoring",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Art",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Crafting",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Hauling",
+              "priority": 3,
+              "is_totally_disabled": false
+            },
+            {
+              "work_type": "Cleaning",
+              "priority": 3,
+              "is_totally_disabled": false
+            }
+          ]
+        },
+        "policies_info": {
+          "food_policy_id": 1,
+          "hostility_response": 2
+        },
+        "colonist_medical_info": {
+          "is_dead": false,
+          "is_downed": false,
+          "consciousness": 0.0,
+          "moving": 0.0,
+          "health": 1.0,
+          "hediffs": [
+            {
+              "load_id": 60,
+              "def_name": "Scarification",
+              "label": "scarification (itchy)",
+              "label_cap": "Scarification (itchy)",
+              "label_in_brackets": "itchy",
+              "severity": 0.5,
+              "severity_label": "0.5",
+              "cur_stage_index": 0,
+              "part_label": "torso",
+              "part_def_name": "Torso",
+              "age_ticks": 296056,
+              "age_string": "4.9 days",
+              "visible": true,
+              "is_permanent": true,
+              "is_tended": false,
+              "tendable_now": false,
+              "bleeding": false,
+              "bleed_rate": 0.0,
+              "is_lethal": false,
+              "is_currently_life_threatening": false,
+              "can_ever_kill": false,
+              "tip_string_extra": "  - Pain: +4%\r\n",
+              "pain_factor": 1.0,
+              "pain_offset": 0.0375
+            },
+            {
+              "load_id": 79,
+              "def_name": "Scarification",
+              "label": "scarification (itchy)",
+              "label_cap": "Scarification (itchy)",
+              "label_in_brackets": "itchy",
+              "severity": 0.5,
+              "severity_label": "0.5",
+              "cur_stage_index": 0,
+              "part_label": "right arm",
+              "part_def_name": "Arm",
+              "age_ticks": 296056,
+              "age_string": "4.9 days",
+              "visible": true,
+              "is_permanent": true,
+              "is_tended": false,
+              "tendable_now": false,
+              "bleeding": false,
+              "bleed_rate": 0.0,
+              "is_lethal": false,
+              "is_currently_life_threatening": false,
+              "can_ever_kill": false,
+              "tip_string_extra": "  - Pain: +4%\r\n",
+              "pain_factor": 1.0,
+              "pain_offset": 0.0375
+            },
+            {
+              "load_id": 117,
+              "def_name": "Scarification",
+              "label": "scarification (itchy)",
+              "label_cap": "Scarification (itchy)",
+              "label_in_brackets": "itchy",
+              "severity": 0.5,
+              "severity_label": "0.5",
+              "cur_stage_index": 0,
+              "part_label": "nose",
+              "part_def_name": "Nose",
+              "age_ticks": 296056,
+              "age_string": "4.9 days",
+              "visible": true,
+              "is_permanent": true,
+              "is_tended": false,
+              "tendable_now": false,
+              "bleeding": false,
+              "bleed_rate": 0.0,
+              "is_lethal": false,
+              "is_currently_life_threatening": false,
+              "can_ever_kill": false,
+              "tip_string_extra": "  - Pain: +4%\r\n",
+              "pain_factor": 1.0,
+              "pain_offset": 0.0375
+            },
+            {
+              "load_id": 118,
+              "def_name": "MissingBodyPart",
+              "label": "Cut out",
+              "label_cap": "Cut out",
+              "label_in_brackets": "",
+              "severity": 0.5,
+              "cur_stage_index": 0,
+              "part_label": "left eye",
+              "part_def_name": "Eye",
+              "age_ticks": 296056,
+              "age_string": "4.9 days",
+              "visible": true,
+              "is_permanent": false,
+              "is_tended": false,
+              "tendable_now": false,
+              "bleeding": false,
+              "bleed_rate": 0.0,
+              "is_lethal": false,
+              "is_currently_life_threatening": false,
+              "can_ever_kill": false,
+              "tip_string_extra": "",
+              "pain_factor": 1.0,
+              "pain_offset": 0.0
+            },
+            {
+              "load_id": 119,
+              "def_name": "MissingBodyPart",
+              "label": "Cut out",
+              "label_cap": "Cut out",
+              "label_in_brackets": "",
+              "severity": 0.5,
+              "cur_stage_index": 0,
+              "part_label": "right eye",
+              "part_def_name": "Eye",
+              "age_ticks": 296056,
+              "age_string": "4.9 days",
+              "visible": true,
+              "is_permanent": false,
+              "is_tended": false,
+              "tendable_now": false,
+              "bleeding": false,
+              "bleed_rate": 0.0,
+              "is_lethal": false,
+              "is_currently_life_threatening": false,
+              "can_ever_kill": false,
+              "tip_string_extra": "",
+              "pain_factor": 1.0,
+              "pain_offset": 0.0
+            },
+            {
+              "load_id": 665,
+              "def_name": "ToxicBuildup",
+              "label": "toxic buildup (serious)",
+              "label_cap": "Toxic buildup (serious)",
+              "label_in_brackets": "serious",
+              "severity": 0.773419559,
+              "severity_label": "77%",
+              "cur_stage_index": 4,
+              "cur_stage_label": "serious",
+              "age_ticks": 58149,
+              "age_string": "23 hours",
+              "visible": true,
+              "is_permanent": false,
+              "is_tended": false,
+              "tendable_now": false,
+              "bleeding": false,
+              "bleed_rate": 0.0,
+              "is_lethal": true,
+              "is_currently_life_threatening": false,
+              "can_ever_kill": true,
+              "tip_string_extra": "  - Consciousness: -25%\r\n",
+              "pain_factor": 1.0,
+              "pain_offset": 0.0
+            },
+            {
+              "load_id": 693,
+              "def_name": "Carcinoma",
+              "label": "carcinoma (minor, stable)",
+              "label_cap": "Carcinoma (minor, stable)",
+              "label_in_brackets": "minor, stable",
+              "severity": 0.29852584,
+              "cur_stage_index": 1,
+              "cur_stage_label": "minor",
+              "part_label": "spine",
+              "part_def_name": "Spine",
+              "age_ticks": 46099,
+              "age_string": "18 hours",
+              "visible": true,
+              "is_permanent": false,
+              "is_tended": true,
+              "tendable_now": false,
+              "bleeding": false,
+              "bleed_rate": 0.0,
+              "is_lethal": false,
+              "is_currently_life_threatening": false,
+              "can_ever_kill": false,
+              "tip_string_extra": "  - Pain: +20%\r\n  - Part efficiency: -25%\r\n\r\nTend quality: 76%\r\nCan be tended in 3.3 days\r\nTending expires in 3.4 days\r\n",
+              "pain_factor": 1.0,
+              "pain_offset": 0.2
+            }
+          ],
+          "medical_policy_id": 4,
+          "is_self_tend_allowed": false
+        },
+        "social_info": {
+          "id": "Human670",
+          "name": "Winnie 'Winnie' Henson",
+          "direct_relations": [
+            {
+              "relation_def_name": "Parent",
+              "other_pawn_id": "Human680",
+              "other_pawn_name": "Betty 'Missy' Henson"
+            },
+            {
+              "relation_def_name": "Parent",
+              "other_pawn_id": "Human684",
+              "other_pawn_name": "Nicholas 'Nicholas' Nolan"
+            },
+            {
+              "relation_def_name": "Bond",
+              "other_pawn_id": "LabradorRetriever11284",
+              "other_pawn_name": "Pilar"
+            }
+          ],
+          "children_count": 1
+        }
+      }
+    ]
+  }
+}

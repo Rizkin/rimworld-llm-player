@@ -1,0 +1,1080 @@
+{
+  "schema": "RIMPLAYER_WRITE_PROBE_RESULTS_V1",
+  "save": "dialogprobe_W",
+  "source": "write_probe_qualification",
+  "max_attempts": 2,
+  "table": [
+    {
+      "probe": "work_priority",
+      "classification": "NO_EFFECT",
+      "restore_verified": true,
+      "readback_route": "GET /api/v1/colonist/detailed?id -> colonist_work_info.work_priorities[work_type].priority",
+      "direct_readback": null,
+      "note": "Ranked 3->2 read back 3 (2 attempts). All 13 listed work types read 3 before the probe, consistent with manual priorities OFF (Phase 1C U7, no readable mode field) -> ranked value not observable.",
+      "attempts_change": 2,
+      "attempts_restore": 1,
+      "ledger_outcome_classes": [
+        "SUBMITTED_UNVERIFIED",
+        "SUBMITTED_UNVERIFIED",
+        "SUBMITTED_UNVERIFIED"
+      ]
+    },
+    {
+      "probe": "research",
+      "classification": "VERIFIED_EFFECT",
+      "restore_verified": true,
+      "readback_route": "GET /api/v1/research/progress -> name",
+      "direct_readback": null,
+      "note": null,
+      "attempts_change": 1,
+      "attempts_restore": 1,
+      "ledger_outcome_classes": [
+        "SUBMITTED_UNVERIFIED",
+        "SUBMITTED_UNVERIFIED"
+      ]
+    },
+    {
+      "probe": "draft",
+      "classification": "SUBMITTED_UNVERIFIED",
+      "restore_verified": false,
+      "readback_route": null,
+      "direct_readback": "NONE (no drafted field in any RIMAPI 1.10.0 GET route)",
+      "note": "INDIRECT: current_job Reading -> Wait_Combat (drafted idle job) -> Ingest after undraft; no drafted field in any GET route, so not VERIFIED_EFFECT.",
+      "attempts_change": 1,
+      "attempts_restore": 1,
+      "ledger_outcome_classes": [
+        "SUBMITTED_UNVERIFIED",
+        "SUBMITTED_UNVERIFIED"
+      ]
+    },
+    {
+      "probe": "forbid_first_pass",
+      "classification": "SKIPPED",
+      "restore_verified": null,
+      "readback_route": null,
+      "direct_readback": null,
+      "note": "harness filter used non-existent category 'Item'; 0 mutations sent; rerun in WRITE_PROBE_FOLLOWUP",
+      "attempts_change": 0,
+      "attempts_restore": 0,
+      "ledger_outcome_classes": []
+    },
+    {
+      "probe": "forbid",
+      "classification": "NO_EFFECT",
+      "restore_verified": true,
+      "readback_route": "GET /api/v1/map/things?map_id=0 -> [thing_id].is_forbidden",
+      "direct_readback": null,
+      "note": "HTTP success on both attempts; GET /map/things is_forbidden stayed false at +1 s/+3 s. Possible RIMAPI read cache not verified; not assumed.",
+      "attempts_change": 2,
+      "attempts_restore": 1,
+      "ledger_outcome_classes": [
+        "SUBMITTED_UNVERIFIED",
+        "SUBMITTED_UNVERIFIED",
+        "SUBMITTED_UNVERIFIED"
+      ]
+    },
+    {
+      "probe": "work_type_toggle",
+      "classification": "NO_EFFECT",
+      "restore_verified": true,
+      "readback_route": "GET /api/v1/colonist/detailed?id -> colonist_work_info.work_priorities[work_type].priority",
+      "direct_readback": null,
+      "note": "INDIRECT: after priority-0 POSTs the Cleaning row was absent from work_priorities (read_ok=False) and returned as 3 after restore; baseline list had 13 of ~22 work types, suggesting RIMAPI omits priority-0 rows (INFERENCE_TO_TEST). Harness read did not separate 'row absent' from 'read failed', so not claimed as VERIFIED_EFFECT.",
+      "attempts_change": 2,
+      "attempts_restore": 1,
+      "ledger_outcome_classes": [
+        "SUBMITTED_UNVERIFIED",
+        "SUBMITTED_UNVERIFIED",
+        "SUBMITTED_UNVERIFIED"
+      ]
+    }
+  ],
+  "desk": {
+    "first_pass": {
+      "utc": "2026-09-28T12:02:59.789066+00:00",
+      "idle_s": 295.828,
+      "rw_foreground": false,
+      "rw_iconic": false
+    },
+    "followup": {
+      "utc": "2026-09-28T12:04:38.512880+00:00",
+      "idle_s": 394.547,
+      "rw_foreground": false,
+      "rw_iconic": false
+    }
+  },
+  "probes": {
+    "work_priority": {
+      "probe": "work_priority",
+      "pawn_id": 25414,
+      "work_type": "Hauling",
+      "original": 3,
+      "target": 2,
+      "readback_route": "GET /api/v1/colonist/detailed?id -> colonist_work_info.work_priorities[work_type].priority",
+      "all_rows_before": [
+        {
+          "work_type": "Firefighter",
+          "priority": 3,
+          "is_totally_disabled": false
+        },
+        {
+          "work_type": "Patient",
+          "priority": 3,
+          "is_totally_disabled": false
+        },
+        {
+          "work_type": "Doctor",
+          "priority": 3,
+          "is_totally_disabled": false
+        },
+        {
+          "work_type": "PatientBedRest",
+          "priority": 3,
+          "is_totally_disabled": false
+        },
+        {
+          "work_type": "BasicWorker",
+          "priority": 3,
+          "is_totally_disabled": false
+        },
+        {
+          "work_type": "Warden",
+          "priority": 3,
+          "is_totally_disabled": false
+        },
+        {
+          "work_type": "Handling",
+          "priority": 3,
+          "is_totally_disabled": false
+        },
+        {
+          "work_type": "Hunting",
+          "priority": 3,
+          "is_totally_disabled": false
+        },
+        {
+          "work_type": "Hauling",
+          "priority": 3,
+          "is_totally_disabled": false
+        },
+        {
+          "work_type": "Cleaning",
+          "priority": 3,
+          "is_totally_disabled": false
+        },
+        {
+          "work_type": "Research",
+          "priority": 3,
+          "is_totally_disabled": false
+        },
+        {
+          "work_type": "Childcare",
+          "priority": 3,
+          "is_totally_disabled": false
+        },
+        {
+          "work_type": "DarkStudy",
+          "priority": 3,
+          "is_totally_disabled": false
+        }
+      ],
+      "change": {
+        "name": "work_priority_change",
+        "classification": "NO_EFFECT",
+        "attempts": [
+          {
+            "attempt": 1,
+            "mutation": {
+              "intent_id": "9ecf79d7-4cd3-47e7-a27e-102c06e65a1c",
+              "source": "write_probe_qualification",
+              "kind": "set_work_priority",
+              "args": {
+                "body": {
+                  "id": 25414,
+                  "work": "Hauling",
+                  "priority": 2
+                }
+              },
+              "tick": 293948,
+              "result": "SUCCESS",
+              "elapsed_ms": 958.1,
+              "outcome": "SUBMITTED_UNVERIFIED",
+              "api_error": null,
+              "response_data": null,
+              "utc_done": "2026-09-28T12:03:00.986093+00:00",
+              "monotonic_done": 1166531.8725176,
+              "desk_before": {
+                "utc": "2026-09-28T12:02:59.993107+00:00",
+                "idle_s": 296.031,
+                "rw_foreground": false,
+                "rw_iconic": false
+              }
+            },
+            "readbacks": [
+              {
+                "after_s": 1.0,
+                "value": 3,
+                "read_ok": true,
+                "utc": "2026-09-28T12:03:02.010888+00:00"
+              },
+              {
+                "after_s": 3.0,
+                "value": 3,
+                "read_ok": true,
+                "utc": "2026-09-28T12:03:05.044749+00:00"
+              }
+            ],
+            "effect_seen": false,
+            "desk_after": {
+              "utc": "2026-09-28T12:03:05.238358+00:00",
+              "idle_s": 301.281,
+              "rw_foreground": false,
+              "rw_iconic": false
+            }
+          },
+          {
+            "attempt": 2,
+            "mutation": {
+              "intent_id": "2012a74d-438a-46b7-b73e-9679f5bd1689",
+              "source": "write_probe_qualification",
+              "kind": "set_work_priority",
+              "args": {
+                "body": {
+                  "id": 25414,
+                  "work": "Hauling",
+                  "priority": 2
+                }
+              },
+              "tick": 294260,
+              "result": "SUCCESS",
+              "elapsed_ms": 970.9,
+              "outcome": "SUBMITTED_UNVERIFIED",
+              "api_error": null,
+              "response_data": null,
+              "utc_done": "2026-09-28T12:03:06.415213+00:00",
+              "monotonic_done": 1166537.3017864,
+              "desk_before": {
+                "utc": "2026-09-28T12:03:05.421777+00:00",
+                "idle_s": 301.453,
+                "rw_foreground": false,
+                "rw_iconic": false
+              }
+            },
+            "readbacks": [
+              {
+                "after_s": 1.0,
+                "value": 3,
+                "read_ok": true,
+                "utc": "2026-09-28T12:03:07.445435+00:00"
+              },
+              {
+                "after_s": 3.0,
+                "value": 3,
+                "read_ok": true,
+                "utc": "2026-09-28T12:03:10.481194+00:00"
+              }
+            ],
+            "effect_seen": false,
+            "desk_after": {
+              "utc": "2026-09-28T12:03:10.671584+00:00",
+              "idle_s": 306.703,
+              "rw_foreground": false,
+              "rw_iconic": false
+            }
+          }
+        ],
+        "rejected_any": false
+      },
+      "restore": {
+        "name": "work_priority_restore",
+        "classification": "VERIFIED_EFFECT",
+        "attempts": [
+          {
+            "attempt": 1,
+            "mutation": {
+              "intent_id": "399b64c3-8354-4bd8-b4b3-eb5c127c68bb",
+              "source": "write_probe_qualification",
+              "kind": "set_work_priority",
+              "args": {
+                "body": {
+                  "id": 25414,
+                  "work": "Hauling",
+                  "priority": 3
+                }
+              },
+              "tick": 294586,
+              "result": "SUCCESS",
+              "elapsed_ms": 949.9,
+              "outcome": "SUBMITTED_UNVERIFIED",
+              "api_error": null,
+              "response_data": null,
+              "utc_done": "2026-09-28T12:03:11.829833+00:00",
+              "monotonic_done": 1166542.7165612,
+              "desk_before": {
+                "utc": "2026-09-28T12:03:10.852075+00:00",
+                "idle_s": 306.89,
+                "rw_foreground": false,
+                "rw_iconic": false
+              }
+            },
+            "readbacks": [
+              {
+                "after_s": 1.0,
+                "value": 3,
+                "read_ok": true,
+                "utc": "2026-09-28T12:03:12.864507+00:00"
+              }
+            ],
+            "effect_seen": true,
+            "desk_after": {
+              "utc": "2026-09-28T12:03:13.049463+00:00",
+              "idle_s": 309.078,
+              "rw_foreground": false,
+              "rw_iconic": false
+            }
+          }
+        ],
+        "rejected_any": false
+      },
+      "classification": "NO_EFFECT",
+      "restore_verified": true,
+      "note": "Ranked 3->2 read back 3 (2 attempts). All 13 listed work types read 3 before the probe, consistent with manual priorities OFF (Phase 1C U7, no readable mode field) -> ranked value not observable."
+    },
+    "research": {
+      "probe": "research",
+      "original": "none",
+      "target": "ColoredLights",
+      "target_row": {
+        "name": "ColoredLights",
+        "label": "advanced lights",
+        "research_points": 300,
+        "can_start_now": true,
+        "prerequisites": [
+          "Electricity"
+        ],
+        "tech_level": "Industrial"
+      },
+      "readback_route": "GET /api/v1/research/progress -> name",
+      "change": {
+        "name": "research_change",
+        "classification": "VERIFIED_EFFECT",
+        "attempts": [
+          {
+            "attempt": 1,
+            "mutation": {
+              "intent_id": "187de98c-59fa-4728-a709-5494a0f72115",
+              "source": "write_probe_qualification",
+              "kind": "set_research",
+              "args": {
+                "query": {
+                  "name": "ColoredLights"
+                }
+              },
+              "tick": 294734,
+              "result": "SUCCESS",
+              "elapsed_ms": 940.6,
+              "outcome": "SUBMITTED_UNVERIFIED",
+              "api_error": null,
+              "response_data": {
+                "name": "ColoredLights",
+                "label": "advanced lights",
+                "progress": 0,
+                "research_points": 300,
+                "description": "Build powerful outdoors lights. Additionally, customize the color of electric lights and reduce their power consumption by half. This does not affect sun lamps.",
+                "is_finished": false,
+                "can_start_now": true,
+                "player_has_any_appropriate_research_bench": false,
+                "required_analyzed_thing_count": 0,
+                "analyzed_things_completed": 0,
+                "tech_level": "Industrial",
+                "prerequisites": [
+                  "Electricity"
+                ],
+                "hidden_prerequisites": [],
+                "required_by_this": [],
+                "progress_percent": 0.0
+              },
+              "utc_done": "2026-09-28T12:03:14.272116+00:00",
+              "monotonic_done": 1166545.1589086,
+              "desk_before": {
+                "utc": "2026-09-28T12:03:13.304014+00:00",
+                "idle_s": 309.343,
+                "rw_foreground": false,
+                "rw_iconic": false
+              }
+            },
+            "readbacks": [
+              {
+                "after_s": 1.0,
+                "value": "ColoredLights",
+                "read_ok": true,
+                "utc": "2026-09-28T12:03:15.298636+00:00"
+              }
+            ],
+            "effect_seen": true,
+            "desk_after": {
+              "utc": "2026-09-28T12:03:15.480248+00:00",
+              "idle_s": 311.515,
+              "rw_foreground": false,
+              "rw_iconic": false
+            }
+          }
+        ],
+        "rejected_any": false
+      },
+      "restore": {
+        "name": "research_restore_stop",
+        "classification": "VERIFIED_EFFECT",
+        "attempts": [
+          {
+            "attempt": 1,
+            "mutation": {
+              "intent_id": "0e17e56a-1934-4feb-a75d-924d03b68f27",
+              "source": "write_probe_qualification",
+              "kind": "stop_research",
+              "args": {
+                "body": {}
+              },
+              "tick": 294875,
+              "result": "SUCCESS",
+              "elapsed_ms": 941.4,
+              "outcome": "SUBMITTED_UNVERIFIED",
+              "api_error": null,
+              "response_data": null,
+              "utc_done": "2026-09-28T12:03:16.640127+00:00",
+              "monotonic_done": 1166547.5269892,
+              "desk_before": {
+                "utc": "2026-09-28T12:03:15.663618+00:00",
+                "idle_s": 311.703,
+                "rw_foreground": false,
+                "rw_iconic": false
+              }
+            },
+            "readbacks": [
+              {
+                "after_s": 1.0,
+                "value": "none",
+                "read_ok": true,
+                "utc": "2026-09-28T12:03:17.682315+00:00"
+              }
+            ],
+            "effect_seen": true,
+            "desk_after": {
+              "utc": "2026-09-28T12:03:17.866329+00:00",
+              "idle_s": 313.906,
+              "rw_foreground": false,
+              "rw_iconic": false
+            }
+          }
+        ],
+        "rejected_any": false
+      },
+      "classification": "VERIFIED_EFFECT",
+      "restore_verified": true
+    },
+    "draft": {
+      "probe": "draft",
+      "pawn_id": 25414,
+      "direct_readback": "NONE (no drafted field in any RIMAPI 1.10.0 GET route)",
+      "current_job": {
+        "before": "Reading",
+        "while_drafted": "Wait_Combat",
+        "after_undraft": "Ingest"
+      },
+      "draft_keys_seen": {
+        "before": [],
+        "while_drafted": [],
+        "after_undraft": []
+      },
+      "change": {
+        "name": "draft_on",
+        "classification": "SUBMITTED_UNVERIFIED",
+        "attempts": [
+          {
+            "attempt": 1,
+            "mutation": {
+              "intent_id": "0e2a9adf-291d-442b-9534-45bdee3d04a8",
+              "source": "write_probe_qualification",
+              "kind": "set_draft",
+              "args": {
+                "body": {
+                  "pawn_id": 25414,
+                  "is_drafted": true
+                }
+              },
+              "tick": 295027,
+              "result": "SUCCESS",
+              "elapsed_ms": 937.4,
+              "outcome": "SUBMITTED_UNVERIFIED",
+              "api_error": null,
+              "response_data": null,
+              "utc_done": "2026-09-28T12:03:19.170104+00:00",
+              "monotonic_done": 1166550.0570335,
+              "desk_before": {
+                "utc": "2026-09-28T12:03:18.199800+00:00",
+                "idle_s": 314.234,
+                "rw_foreground": false,
+                "rw_iconic": false
+              }
+            },
+            "readbacks": [
+              {
+                "after_s": 1.0,
+                "value": {
+                  "current_job": "Wait_Combat",
+                  "draft_keys": []
+                },
+                "read_ok": true,
+                "utc": "2026-09-28T12:03:20.285303+00:00"
+              },
+              {
+                "after_s": 3.0,
+                "value": {
+                  "current_job": "Wait_Combat",
+                  "draft_keys": []
+                },
+                "read_ok": true,
+                "utc": "2026-09-28T12:03:23.386590+00:00"
+              }
+            ],
+            "effect_seen": false,
+            "desk_after": {
+              "utc": "2026-09-28T12:03:23.574373+00:00",
+              "idle_s": 319.609,
+              "rw_foreground": false,
+              "rw_iconic": false
+            }
+          }
+        ],
+        "rejected_any": false
+      },
+      "restore": {
+        "name": "draft_off",
+        "classification": "SUBMITTED_UNVERIFIED",
+        "attempts": [
+          {
+            "attempt": 1,
+            "mutation": {
+              "intent_id": "1ae52d47-75de-4850-83c5-c18aa4cc2ddd",
+              "source": "write_probe_qualification",
+              "kind": "set_draft",
+              "args": {
+                "body": {
+                  "pawn_id": 25414,
+                  "is_drafted": false
+                }
+              },
+              "tick": 295547,
+              "result": "SUCCESS",
+              "elapsed_ms": 972.5,
+              "outcome": "SUBMITTED_UNVERIFIED",
+              "api_error": null,
+              "response_data": null,
+              "utc_done": "2026-09-28T12:03:27.858337+00:00",
+              "monotonic_done": 1166558.7455173,
+              "desk_before": {
+                "utc": "2026-09-28T12:03:26.857505+00:00",
+                "idle_s": 322.89,
+                "rw_foreground": false,
+                "rw_iconic": false
+              }
+            },
+            "readbacks": [
+              {
+                "after_s": 1.0,
+                "value": {
+                  "current_job": "Ingest",
+                  "draft_keys": []
+                },
+                "read_ok": true,
+                "utc": "2026-09-28T12:03:28.971557+00:00"
+              },
+              {
+                "after_s": 3.0,
+                "value": {
+                  "current_job": "Ingest",
+                  "draft_keys": []
+                },
+                "read_ok": true,
+                "utc": "2026-09-28T12:03:32.090141+00:00"
+              }
+            ],
+            "effect_seen": false,
+            "desk_after": {
+              "utc": "2026-09-28T12:03:32.271349+00:00",
+              "idle_s": 328.312,
+              "rw_foreground": false,
+              "rw_iconic": false
+            }
+          }
+        ],
+        "rejected_any": false
+      },
+      "classification": "SUBMITTED_UNVERIFIED",
+      "restore_verified": false,
+      "note": "INDIRECT: current_job Reading -> Wait_Combat (drafted idle job) -> Ingest after undraft; no drafted field in any GET route, so not VERIFIED_EFFECT."
+    },
+    "forbid_first_pass": {
+      "probe": "forbid",
+      "classification": "SKIPPED",
+      "reason": "no unforbidden item",
+      "note": "harness filter used non-existent category 'Item'; 0 mutations sent; rerun in WRITE_PROBE_FOLLOWUP"
+    },
+    "forbid": {
+      "probe": "forbid",
+      "thing": {
+        "thing_id": 11178,
+        "def_name": "ChunkMechanoidSlag",
+        "categories": [
+          "Chunks"
+        ],
+        "position": {
+          "x": 177,
+          "y": 0,
+          "z": 91
+        },
+        "stack_count": 1,
+        "is_forbidden": false
+      },
+      "readback_route": "GET /api/v1/map/things?map_id=0 -> [thing_id].is_forbidden",
+      "change": {
+        "name": "forbid_change",
+        "classification": "NO_EFFECT",
+        "attempts": [
+          {
+            "attempt": 1,
+            "mutation": {
+              "intent_id": "5653cbb2-04ec-4fab-8172-47478dc0494d",
+              "source": "write_probe_qualification",
+              "kind": "set_forbidden",
+              "args": {
+                "body": {
+                  "thing_ids": [
+                    11178
+                  ],
+                  "map_id": 0,
+                  "forbidden": true
+                }
+              },
+              "tick": 299863,
+              "result": "SUCCESS",
+              "elapsed_ms": 968.6,
+              "outcome": "SUBMITTED_UNVERIFIED",
+              "api_error": null,
+              "response_data": null,
+              "utc_done": "2026-09-28T12:04:39.815093+00:00",
+              "monotonic_done": 1166630.7043004,
+              "desk_before": {
+                "utc": "2026-09-28T12:04:38.815901+00:00",
+                "idle_s": 394.859,
+                "rw_foreground": false,
+                "rw_iconic": false
+              }
+            },
+            "readbacks": [
+              {
+                "after_s": 1.0,
+                "value": false,
+                "read_ok": true,
+                "utc": "2026-09-28T12:04:40.871398+00:00"
+              },
+              {
+                "after_s": 3.0,
+                "value": false,
+                "read_ok": true,
+                "utc": "2026-09-28T12:04:43.940646+00:00"
+              }
+            ],
+            "effect_seen": false,
+            "desk_after": {
+              "utc": "2026-09-28T12:04:44.129318+00:00",
+              "idle_s": 400.172,
+              "rw_foreground": false,
+              "rw_iconic": false
+            }
+          },
+          {
+            "attempt": 2,
+            "mutation": {
+              "intent_id": "2e06c96e-1d06-498b-9082-6518992decf5",
+              "source": "write_probe_qualification",
+              "kind": "set_forbidden",
+              "args": {
+                "body": {
+                  "thing_ids": [
+                    11178
+                  ],
+                  "map_id": 0,
+                  "forbidden": true
+                }
+              },
+              "tick": 300192,
+              "result": "SUCCESS",
+              "elapsed_ms": 939.6,
+              "outcome": "SUBMITTED_UNVERIFIED",
+              "api_error": null,
+              "response_data": null,
+              "utc_done": "2026-09-28T12:04:45.270499+00:00",
+              "monotonic_done": 1166636.1598618,
+              "desk_before": {
+                "utc": "2026-09-28T12:04:44.309084+00:00",
+                "idle_s": 400.343,
+                "rw_foreground": false,
+                "rw_iconic": false
+              }
+            },
+            "readbacks": [
+              {
+                "after_s": 1.0,
+                "value": false,
+                "read_ok": true,
+                "utc": "2026-09-28T12:04:46.321660+00:00"
+              },
+              {
+                "after_s": 3.0,
+                "value": false,
+                "read_ok": true,
+                "utc": "2026-09-28T12:04:49.374589+00:00"
+              }
+            ],
+            "effect_seen": false,
+            "desk_after": {
+              "utc": "2026-09-28T12:04:49.573751+00:00",
+              "idle_s": 405.609,
+              "rw_foreground": false,
+              "rw_iconic": false
+            }
+          }
+        ],
+        "rejected_any": false
+      },
+      "restore": {
+        "name": "forbid_restore",
+        "classification": "VERIFIED_EFFECT",
+        "attempts": [
+          {
+            "attempt": 1,
+            "mutation": {
+              "intent_id": "7d8510c2-c2d6-4a87-a44b-bc7385d4bdbd",
+              "source": "write_probe_qualification",
+              "kind": "set_forbidden",
+              "args": {
+                "body": {
+                  "thing_ids": [
+                    11178
+                  ],
+                  "map_id": 0,
+                  "forbidden": false
+                }
+              },
+              "tick": 300519,
+              "result": "SUCCESS",
+              "elapsed_ms": 930.4,
+              "outcome": "SUBMITTED_UNVERIFIED",
+              "api_error": null,
+              "response_data": null,
+              "utc_done": "2026-09-28T12:04:50.713131+00:00",
+              "monotonic_done": 1166641.6026463,
+              "desk_before": {
+                "utc": "2026-09-28T12:04:49.754677+00:00",
+                "idle_s": 405.797,
+                "rw_foreground": false,
+                "rw_iconic": false
+              }
+            },
+            "readbacks": [
+              {
+                "after_s": 1.0,
+                "value": false,
+                "read_ok": true,
+                "utc": "2026-09-28T12:04:51.779065+00:00"
+              }
+            ],
+            "effect_seen": true,
+            "desk_after": {
+              "utc": "2026-09-28T12:04:51.965717+00:00",
+              "idle_s": 408.0,
+              "rw_foreground": false,
+              "rw_iconic": false
+            }
+          }
+        ],
+        "rejected_any": false
+      },
+      "classification": "NO_EFFECT",
+      "restore_verified": true,
+      "note": "HTTP success on both attempts; GET /map/things is_forbidden stayed false at +1 s/+3 s. Possible RIMAPI read cache not verified; not assumed."
+    },
+    "work_type_toggle": {
+      "probe": "work_type_toggle",
+      "pawn_id": 25414,
+      "work_type": "Cleaning",
+      "original": 3,
+      "target": 0,
+      "readback_route": "GET /api/v1/colonist/detailed?id -> colonist_work_info.work_priorities[work_type].priority",
+      "change": {
+        "name": "work_toggle_off",
+        "classification": "NO_EFFECT",
+        "attempts": [
+          {
+            "attempt": 1,
+            "mutation": {
+              "intent_id": "25841a9e-459c-46de-8287-967b6c9e696a",
+              "source": "write_probe_qualification",
+              "kind": "set_work_priority",
+              "args": {
+                "body": {
+                  "id": 25414,
+                  "work": "Cleaning",
+                  "priority": 0
+                }
+              },
+              "tick": 300665,
+              "result": "SUCCESS",
+              "elapsed_ms": 933.4,
+              "outcome": "SUBMITTED_UNVERIFIED",
+              "api_error": null,
+              "response_data": null,
+              "utc_done": "2026-09-28T12:04:53.150052+00:00",
+              "monotonic_done": 1166644.0396347,
+              "desk_before": {
+                "utc": "2026-09-28T12:04:52.187241+00:00",
+                "idle_s": 408.218,
+                "rw_foreground": false,
+                "rw_iconic": false
+              }
+            },
+            "readbacks": [
+              {
+                "after_s": 1.0,
+                "value": null,
+                "read_ok": false,
+                "utc": "2026-09-28T12:04:54.184064+00:00"
+              },
+              {
+                "after_s": 3.0,
+                "value": null,
+                "read_ok": false,
+                "utc": "2026-09-28T12:04:57.219066+00:00"
+              }
+            ],
+            "effect_seen": false,
+            "desk_after": {
+              "utc": "2026-09-28T12:04:57.404795+00:00",
+              "idle_s": 413.437,
+              "rw_foreground": false,
+              "rw_iconic": false
+            }
+          },
+          {
+            "attempt": 2,
+            "mutation": {
+              "intent_id": "4e3c7853-91e1-4422-b21b-2d9de78caa4b",
+              "source": "write_probe_qualification",
+              "kind": "set_work_priority",
+              "args": {
+                "body": {
+                  "id": 25414,
+                  "work": "Cleaning",
+                  "priority": 0
+                }
+              },
+              "tick": 300989,
+              "result": "SUCCESS",
+              "elapsed_ms": 932.6,
+              "outcome": "SUBMITTED_UNVERIFIED",
+              "api_error": null,
+              "response_data": null,
+              "utc_done": "2026-09-28T12:04:58.552292+00:00",
+              "monotonic_done": 1166649.4420513,
+              "desk_before": {
+                "utc": "2026-09-28T12:04:57.584048+00:00",
+                "idle_s": 413.625,
+                "rw_foreground": false,
+                "rw_iconic": false
+              }
+            },
+            "readbacks": [
+              {
+                "after_s": 1.0,
+                "value": null,
+                "read_ok": false,
+                "utc": "2026-09-28T12:04:59.586403+00:00"
+              },
+              {
+                "after_s": 3.0,
+                "value": null,
+                "read_ok": false,
+                "utc": "2026-09-28T12:05:02.620186+00:00"
+              }
+            ],
+            "effect_seen": false,
+            "desk_after": {
+              "utc": "2026-09-28T12:05:02.812139+00:00",
+              "idle_s": 418.843,
+              "rw_foreground": false,
+              "rw_iconic": false
+            }
+          }
+        ],
+        "rejected_any": false
+      },
+      "restore": {
+        "name": "work_toggle_restore",
+        "classification": "VERIFIED_EFFECT",
+        "attempts": [
+          {
+            "attempt": 1,
+            "mutation": {
+              "intent_id": "b4a985df-4b13-4f96-b6b2-1617b0717817",
+              "source": "write_probe_qualification",
+              "kind": "set_work_priority",
+              "args": {
+                "body": {
+                  "id": 25414,
+                  "work": "Cleaning",
+                  "priority": 3
+                }
+              },
+              "tick": 301318,
+              "result": "SUCCESS",
+              "elapsed_ms": 955.7,
+              "outcome": "SUBMITTED_UNVERIFIED",
+              "api_error": null,
+              "response_data": null,
+              "utc_done": "2026-09-28T12:05:04.044302+00:00",
+              "monotonic_done": 1166654.9341939,
+              "desk_before": {
+                "utc": "2026-09-28T12:05:03.050073+00:00",
+                "idle_s": 419.093,
+                "rw_foreground": false,
+                "rw_iconic": false
+              }
+            },
+            "readbacks": [
+              {
+                "after_s": 1.0,
+                "value": 3,
+                "read_ok": true,
+                "utc": "2026-09-28T12:05:05.088411+00:00"
+              }
+            ],
+            "effect_seen": true,
+            "desk_after": {
+              "utc": "2026-09-28T12:05:05.269421+00:00",
+              "idle_s": 421.312,
+              "rw_foreground": false,
+              "rw_iconic": false
+            }
+          }
+        ],
+        "rejected_any": false
+      },
+      "classification": "NO_EFFECT",
+      "restore_verified": true,
+      "note": "INDIRECT: after priority-0 POSTs the Cleaning row was absent from work_priorities (read_ok=False) and returned as 3 after restore; baseline list had 13 of ~22 work types, suggesting RIMAPI omits priority-0 rows (INFERENCE_TO_TEST). Harness read did not separate 'row absent' from 'read failed', so not claimed as VERIFIED_EFFECT."
+    }
+  },
+  "before_snapshot": {
+    "windows": [
+      "ImmediateWindow",
+      "EditWindow_Log",
+      "ImmediateWindow"
+    ],
+    "force_pause_windows": [],
+    "game_tick": 293901,
+    "is_paused": false,
+    "program_state": "Playing",
+    "goodwill": {
+      "1": 0,
+      "2": 0,
+      "3": -80,
+      "4": -100,
+      "5": -100,
+      "6": -80,
+      "7": -100,
+      "8": 0,
+      "9": -100,
+      "10": -100,
+      "11": -100,
+      "12": -100,
+      "13": -100,
+      "14": 0
+    },
+    "relation_kind": {
+      "1": "Neutral",
+      "2": "Neutral",
+      "3": "Hostile",
+      "4": "Hostile",
+      "5": "Hostile",
+      "6": "Hostile",
+      "7": "Hostile",
+      "8": "Neutral",
+      "9": "Hostile",
+      "10": "Hostile",
+      "11": "Hostile",
+      "12": "Hostile",
+      "13": "Hostile",
+      "14": "Neutral"
+    },
+    "faction_count": 15,
+    "colonist_ids": [
+      670,
+      25414
+    ],
+    "active_quests": [],
+    "historical_quests": [],
+    "read_failures": []
+  },
+  "after_snapshot": {
+    "windows": [
+      "ImmediateWindow",
+      "EditWindow_Log",
+      "ImmediateWindow"
+    ],
+    "force_pause_windows": [],
+    "game_tick": 301453,
+    "is_paused": false,
+    "program_state": "Playing",
+    "goodwill": {
+      "1": 0,
+      "2": 0,
+      "3": -80,
+      "4": -100,
+      "5": -100,
+      "6": -80,
+      "7": -100,
+      "8": 0,
+      "9": -100,
+      "10": -100,
+      "11": -100,
+      "12": -100,
+      "13": -100,
+      "14": 0
+    },
+    "relation_kind": {
+      "1": "Neutral",
+      "2": "Neutral",
+      "3": "Hostile",
+      "4": "Hostile",
+      "5": "Hostile",
+      "6": "Hostile",
+      "7": "Hostile",
+      "8": "Neutral",
+      "9": "Hostile",
+      "10": "Hostile",
+      "11": "Hostile",
+      "12": "Hostile",
+      "13": "Hostile",
+      "14": "Neutral"
+    },
+    "faction_count": 15,
+    "colonist_ids": [
+      670,
+      25414
+    ],
+    "active_quests": [],
+    "historical_quests": [],
+    "read_failures": []
+  }
+}

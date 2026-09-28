@@ -1,0 +1,62 @@
+{
+  "ledger_rows": 25,
+  "probe_log_mutation_events": 17,
+  "probe_log_ids_missing_from_ledger": [],
+  "ledger_only_rows": [
+    {
+      "intent_id": "2ee3e6aa-1988-4f3b-888d-7d39eaac8a91",
+      "semantic": "load_game",
+      "source": "saves"
+    },
+    {
+      "intent_id": "ee0f434f-658e-4063-a475-640509720eca",
+      "semantic": "quit_game",
+      "source": "dialogthaw_harness_stop"
+    },
+    {
+      "intent_id": "31f1f420-f290-4f32-bbc2-273188629875",
+      "semantic": "load_game",
+      "source": "saves"
+    },
+    {
+      "intent_id": "b1015b78-a677-4c5c-9192-9015cb7ab9f2",
+      "semantic": "quit_game",
+      "source": "dialogthaw_harness_stop"
+    },
+    {
+      "intent_id": "546388b2-13e0-440d-a57d-84ed85424544",
+      "semantic": "load_game",
+      "source": "saves"
+    },
+    {
+      "intent_id": "d8bd7fb6-9f3d-4b36-83af-520eff237a05",
+      "semantic": "quit_game",
+      "source": "dialogthaw_harness_stop"
+    },
+    {
+      "intent_id": "a521271f-9bbc-4712-8e85-4d36991c8f0b",
+      "semantic": "load_game",
+      "source": "saves"
+    },
+    {
+      "intent_id": "f4f81904-3f91-4de4-9ae5-ae9f7b7ee51b",
+      "semantic": "quit_game",
+      "source": "dialogthaw_harness_stop"
+    }
+  ],
+  "ledger_only_expected": true,
+  "unplanned_semantics": [],
+  "generic_close_window_rows": 0,
+  "counts_by_semantic_result": {
+    "load_game|ACCEPTED_PENDING|SUBMITTED_UNVERIFIED": 4,
+    "set_speed|SUCCESS|UNCHANGED": 3,
+    "quit_game|ACCEPTED_PENDING|SUBMITTED_UNVERIFIED": 4,
+    "close_faction_info_dialog|ALREADY_SATISFIED|UNCHANGED": 1,
+    "set_work_priority|SUCCESS|SUBMITTED_UNVERIFIED": 6,
+    "set_research|SUCCESS|SUBMITTED_UNVERIFIED": 1,
+    "stop_research|SUCCESS|SUBMITTED_UNVERIFIED": 1,
+    "set_draft|SUCCESS|SUBMITTED_UNVERIFIED": 2,
+    "set_forbidden|SUCCESS|SUBMITTED_UNVERIFIED": 3
+  },
+  "matches": true
+}

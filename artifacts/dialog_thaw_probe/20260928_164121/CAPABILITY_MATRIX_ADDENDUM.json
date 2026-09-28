@@ -1,0 +1,112 @@
+{
+  "schema": "RIMPLAYER_CAPABILITY_MATRIX_ADDENDUM_V1",
+  "base_matrix": "artifacts/rimapi_build_contract/20260928_161738/CAPABILITY_MATRIX.json (unchanged)",
+  "rimapi_dll_sha256": "daa5163cddef2521de391ada07ef63b3ebe03879774230ac97cb4d14e7387304",
+  "rows": [
+    {
+      "capability": "close_faction_info_dialog",
+      "base_capability": "close_window",
+      "status": "ROUTE_PRESENT_UNVERIFIED",
+      "result": "INCONCLUSIVE",
+      "routes": [
+        "POST /api/v1/ui/window/close"
+      ],
+      "evidence": [
+        "artifacts/dialog_thaw_probe/20260928_164121/DIALOG_CLOSE_RESULT.json",
+        "artifacts/dialog_thaw_probe/20260928_164121/MUTATIONS.jsonl"
+      ],
+      "allowlist_coverage": [
+        "close_faction_info_dialog (sources lifecycle, dialog_qualification)"
+      ],
+      "notes": "Probe + allowlist only; not wired into production (separate operator GO)."
+    },
+    {
+      "capability": "ranked_work_priority",
+      "status": "ROUTE_PRESENT_UNVERIFIED",
+      "result": "NO_EFFECT",
+      "restore_verified": true,
+      "detail": {
+        "work_type": "Hauling",
+        "original": 3,
+        "target": 2
+      },
+      "notes": "Ranked 3->2 read back 3 (2 attempts). All 13 listed work types read 3 before the probe, consistent with manual priorities OFF (Phase 1C U7, no readable mode field) -> ranked value not observable.",
+      "routes": [
+        "POST /api/v1/colonist/work-priority",
+        "GET /api/v1/colonist/detailed?id"
+      ],
+      "evidence": [
+        "artifacts/dialog_thaw_probe/20260928_164121/WRITE_PROBE_RESULTS.json"
+      ]
+    },
+    {
+      "capability": "work_type_toggle",
+      "status": "ROUTE_PRESENT_UNVERIFIED",
+      "result": "NO_EFFECT",
+      "restore_verified": true,
+      "notes": "INDIRECT: after priority-0 POSTs the Cleaning row was absent from work_priorities (read_ok=False) and returned as 3 after restore; baseline list had 13 of ~22 work types, suggesting RIMAPI omits priority-0 rows (INFERENCE_TO_TEST). Harness read did not separate 'row absent' from 'read failed', so not claimed as VERIFIED_EFFECT.",
+      "routes": [
+        "POST /api/v1/colonist/work-priority",
+        "GET /api/v1/colonist/detailed?id"
+      ],
+      "evidence": [
+        "artifacts/dialog_thaw_probe/20260928_164121/WRITE_PROBE_RESULTS.json"
+      ]
+    },
+    {
+      "capability": "research",
+      "status": "VERIFIED_LIVE",
+      "result": "VERIFIED_EFFECT",
+      "restore_verified": true,
+      "detail": {
+        "original": "none",
+        "target": "ColoredLights"
+      },
+      "routes": [
+        "POST /api/v1/research/target",
+        "POST /api/v1/research/stop",
+        "GET /api/v1/research/progress"
+      ],
+      "evidence": [
+        "artifacts/dialog_thaw_probe/20260928_164121/WRITE_PROBE_RESULTS.json"
+      ]
+    },
+    {
+      "capability": "unforbid",
+      "status": "ROUTE_PRESENT_UNVERIFIED",
+      "result": "NO_EFFECT",
+      "notes": "HTTP success on both attempts; GET /map/things is_forbidden stayed false at +1 s/+3 s. Possible RIMAPI read cache not verified; not assumed.",
+      "restore_verified": true,
+      "routes": [
+        "POST /api/v1/things/set-forbidden",
+        "GET /api/v1/map/things?map_id"
+      ],
+      "evidence": [
+        "artifacts/dialog_thaw_probe/20260928_164121/WRITE_PROBE_RESULTS.json"
+      ]
+    },
+    {
+      "capability": "draft",
+      "status": "ROUTE_PRESENT_UNVERIFIED",
+      "result": "SUBMITTED_UNVERIFIED",
+      "routes": [
+        "POST /api/v1/pawn/edit/status"
+      ],
+      "evidence": [
+        "artifacts/dialog_thaw_probe/20260928_164121/WRITE_PROBE_RESULTS.json",
+        "artifacts/dialog_thaw_probe/20260928_164121/READBACKS/write_draft_full_readbacks.json"
+      ],
+      "notes": "Game accepted; no RIMAPI read route exposes drafted state, so effect cannot be verified. Indirect: current_job Reading -> Wait_Combat -> Ingest."
+    },
+    {
+      "capability": "draft_state_readback",
+      "status": "MISSING",
+      "routes": [],
+      "evidence": [
+        "Phase 1C read probe: no 'draft' field in 101 GET routes",
+        "artifacts/dialog_thaw_probe/20260928_164121/READBACKS/write_draft_full_readbacks.json"
+      ],
+      "notes": "New row. Needed to promote draft to VERIFIED_LIVE."
+    }
+  ]
+}

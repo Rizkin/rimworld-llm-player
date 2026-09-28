@@ -1,0 +1,418 @@
+{
+  "save": "dialogprobe_W",
+  "started_utc": "2026-09-28T12:04:38.263137+00:00",
+  "source": "write_probe_qualification",
+  "desk_at_start": {
+    "utc": "2026-09-28T12:04:38.512880+00:00",
+    "idle_s": 394.547,
+    "rw_foreground": false,
+    "rw_iconic": false
+  },
+  "probes": {
+    "forbid": {
+      "probe": "forbid",
+      "thing": {
+        "thing_id": 11178,
+        "def_name": "ChunkMechanoidSlag",
+        "categories": [
+          "Chunks"
+        ],
+        "position": {
+          "x": 177,
+          "y": 0,
+          "z": 91
+        },
+        "stack_count": 1,
+        "is_forbidden": false
+      },
+      "readback_route": "GET /api/v1/map/things?map_id=0 -> [thing_id].is_forbidden",
+      "change": {
+        "name": "forbid_change",
+        "classification": "NO_EFFECT",
+        "attempts": [
+          {
+            "attempt": 1,
+            "mutation": {
+              "intent_id": "5653cbb2-04ec-4fab-8172-47478dc0494d",
+              "source": "write_probe_qualification",
+              "kind": "set_forbidden",
+              "args": {
+                "body": {
+                  "thing_ids": [
+                    11178
+                  ],
+                  "map_id": 0,
+                  "forbidden": true
+                }
+              },
+              "tick": 299863,
+              "result": "SUCCESS",
+              "elapsed_ms": 968.6,
+              "outcome": "SUBMITTED_UNVERIFIED",
+              "api_error": null,
+              "response_data": null,
+              "utc_done": "2026-09-28T12:04:39.815093+00:00",
+              "monotonic_done": 1166630.7043004,
+              "desk_before": {
+                "utc": "2026-09-28T12:04:38.815901+00:00",
+                "idle_s": 394.859,
+                "rw_foreground": false,
+                "rw_iconic": false
+              }
+            },
+            "readbacks": [
+              {
+                "after_s": 1.0,
+                "value": false,
+                "read_ok": true,
+                "utc": "2026-09-28T12:04:40.871398+00:00"
+              },
+              {
+                "after_s": 3.0,
+                "value": false,
+                "read_ok": true,
+                "utc": "2026-09-28T12:04:43.940646+00:00"
+              }
+            ],
+            "effect_seen": false,
+            "desk_after": {
+              "utc": "2026-09-28T12:04:44.129318+00:00",
+              "idle_s": 400.172,
+              "rw_foreground": false,
+              "rw_iconic": false
+            }
+          },
+          {
+            "attempt": 2,
+            "mutation": {
+              "intent_id": "2e06c96e-1d06-498b-9082-6518992decf5",
+              "source": "write_probe_qualification",
+              "kind": "set_forbidden",
+              "args": {
+                "body": {
+                  "thing_ids": [
+                    11178
+                  ],
+                  "map_id": 0,
+                  "forbidden": true
+                }
+              },
+              "tick": 300192,
+              "result": "SUCCESS",
+              "elapsed_ms": 939.6,
+              "outcome": "SUBMITTED_UNVERIFIED",
+              "api_error": null,
+              "response_data": null,
+              "utc_done": "2026-09-28T12:04:45.270499+00:00",
+              "monotonic_done": 1166636.1598618,
+              "desk_before": {
+                "utc": "2026-09-28T12:04:44.309084+00:00",
+                "idle_s": 400.343,
+                "rw_foreground": false,
+                "rw_iconic": false
+              }
+            },
+            "readbacks": [
+              {
+                "after_s": 1.0,
+                "value": false,
+                "read_ok": true,
+                "utc": "2026-09-28T12:04:46.321660+00:00"
+              },
+              {
+                "after_s": 3.0,
+                "value": false,
+                "read_ok": true,
+                "utc": "2026-09-28T12:04:49.374589+00:00"
+              }
+            ],
+            "effect_seen": false,
+            "desk_after": {
+              "utc": "2026-09-28T12:04:49.573751+00:00",
+              "idle_s": 405.609,
+              "rw_foreground": false,
+              "rw_iconic": false
+            }
+          }
+        ],
+        "rejected_any": false
+      },
+      "restore": {
+        "name": "forbid_restore",
+        "classification": "VERIFIED_EFFECT",
+        "attempts": [
+          {
+            "attempt": 1,
+            "mutation": {
+              "intent_id": "7d8510c2-c2d6-4a87-a44b-bc7385d4bdbd",
+              "source": "write_probe_qualification",
+              "kind": "set_forbidden",
+              "args": {
+                "body": {
+                  "thing_ids": [
+                    11178
+                  ],
+                  "map_id": 0,
+                  "forbidden": false
+                }
+              },
+              "tick": 300519,
+              "result": "SUCCESS",
+              "elapsed_ms": 930.4,
+              "outcome": "SUBMITTED_UNVERIFIED",
+              "api_error": null,
+              "response_data": null,
+              "utc_done": "2026-09-28T12:04:50.713131+00:00",
+              "monotonic_done": 1166641.6026463,
+              "desk_before": {
+                "utc": "2026-09-28T12:04:49.754677+00:00",
+                "idle_s": 405.797,
+                "rw_foreground": false,
+                "rw_iconic": false
+              }
+            },
+            "readbacks": [
+              {
+                "after_s": 1.0,
+                "value": false,
+                "read_ok": true,
+                "utc": "2026-09-28T12:04:51.779065+00:00"
+              }
+            ],
+            "effect_seen": true,
+            "desk_after": {
+              "utc": "2026-09-28T12:04:51.965717+00:00",
+              "idle_s": 408.0,
+              "rw_foreground": false,
+              "rw_iconic": false
+            }
+          }
+        ],
+        "rejected_any": false
+      },
+      "classification": "NO_EFFECT",
+      "restore_verified": true
+    },
+    "work_type_toggle": {
+      "probe": "work_type_toggle",
+      "pawn_id": 25414,
+      "work_type": "Cleaning",
+      "original": 3,
+      "target": 0,
+      "readback_route": "GET /api/v1/colonist/detailed?id -> colonist_work_info.work_priorities[work_type].priority",
+      "change": {
+        "name": "work_toggle_off",
+        "classification": "NO_EFFECT",
+        "attempts": [
+          {
+            "attempt": 1,
+            "mutation": {
+              "intent_id": "25841a9e-459c-46de-8287-967b6c9e696a",
+              "source": "write_probe_qualification",
+              "kind": "set_work_priority",
+              "args": {
+                "body": {
+                  "id": 25414,
+                  "work": "Cleaning",
+                  "priority": 0
+                }
+              },
+              "tick": 300665,
+              "result": "SUCCESS",
+              "elapsed_ms": 933.4,
+              "outcome": "SUBMITTED_UNVERIFIED",
+              "api_error": null,
+              "response_data": null,
+              "utc_done": "2026-09-28T12:04:53.150052+00:00",
+              "monotonic_done": 1166644.0396347,
+              "desk_before": {
+                "utc": "2026-09-28T12:04:52.187241+00:00",
+                "idle_s": 408.218,
+                "rw_foreground": false,
+                "rw_iconic": false
+              }
+            },
+            "readbacks": [
+              {
+                "after_s": 1.0,
+                "value": null,
+                "read_ok": false,
+                "utc": "2026-09-28T12:04:54.184064+00:00"
+              },
+              {
+                "after_s": 3.0,
+                "value": null,
+                "read_ok": false,
+                "utc": "2026-09-28T12:04:57.219066+00:00"
+              }
+            ],
+            "effect_seen": false,
+            "desk_after": {
+              "utc": "2026-09-28T12:04:57.404795+00:00",
+              "idle_s": 413.437,
+              "rw_foreground": false,
+              "rw_iconic": false
+            }
+          },
+          {
+            "attempt": 2,
+            "mutation": {
+              "intent_id": "4e3c7853-91e1-4422-b21b-2d9de78caa4b",
+              "source": "write_probe_qualification",
+              "kind": "set_work_priority",
+              "args": {
+                "body": {
+                  "id": 25414,
+                  "work": "Cleaning",
+                  "priority": 0
+                }
+              },
+              "tick": 300989,
+              "result": "SUCCESS",
+              "elapsed_ms": 932.6,
+              "outcome": "SUBMITTED_UNVERIFIED",
+              "api_error": null,
+              "response_data": null,
+              "utc_done": "2026-09-28T12:04:58.552292+00:00",
+              "monotonic_done": 1166649.4420513,
+              "desk_before": {
+                "utc": "2026-09-28T12:04:57.584048+00:00",
+                "idle_s": 413.625,
+                "rw_foreground": false,
+                "rw_iconic": false
+              }
+            },
+            "readbacks": [
+              {
+                "after_s": 1.0,
+                "value": null,
+                "read_ok": false,
+                "utc": "2026-09-28T12:04:59.586403+00:00"
+              },
+              {
+                "after_s": 3.0,
+                "value": null,
+                "read_ok": false,
+                "utc": "2026-09-28T12:05:02.620186+00:00"
+              }
+            ],
+            "effect_seen": false,
+            "desk_after": {
+              "utc": "2026-09-28T12:05:02.812139+00:00",
+              "idle_s": 418.843,
+              "rw_foreground": false,
+              "rw_iconic": false
+            }
+          }
+        ],
+        "rejected_any": false
+      },
+      "restore": {
+        "name": "work_toggle_restore",
+        "classification": "VERIFIED_EFFECT",
+        "attempts": [
+          {
+            "attempt": 1,
+            "mutation": {
+              "intent_id": "b4a985df-4b13-4f96-b6b2-1617b0717817",
+              "source": "write_probe_qualification",
+              "kind": "set_work_priority",
+              "args": {
+                "body": {
+                  "id": 25414,
+                  "work": "Cleaning",
+                  "priority": 3
+                }
+              },
+              "tick": 301318,
+              "result": "SUCCESS",
+              "elapsed_ms": 955.7,
+              "outcome": "SUBMITTED_UNVERIFIED",
+              "api_error": null,
+              "response_data": null,
+              "utc_done": "2026-09-28T12:05:04.044302+00:00",
+              "monotonic_done": 1166654.9341939,
+              "desk_before": {
+                "utc": "2026-09-28T12:05:03.050073+00:00",
+                "idle_s": 419.093,
+                "rw_foreground": false,
+                "rw_iconic": false
+              }
+            },
+            "readbacks": [
+              {
+                "after_s": 1.0,
+                "value": 3,
+                "read_ok": true,
+                "utc": "2026-09-28T12:05:05.088411+00:00"
+              }
+            ],
+            "effect_seen": true,
+            "desk_after": {
+              "utc": "2026-09-28T12:05:05.269421+00:00",
+              "idle_s": 421.312,
+              "rw_foreground": false,
+              "rw_iconic": false
+            }
+          }
+        ],
+        "rejected_any": false
+      },
+      "classification": "NO_EFFECT",
+      "restore_verified": true
+    }
+  },
+  "after_snapshot": {
+    "windows": [
+      "ImmediateWindow",
+      "EditWindow_Log",
+      "ImmediateWindow"
+    ],
+    "force_pause_windows": [],
+    "game_tick": 301453,
+    "is_paused": false,
+    "program_state": "Playing",
+    "goodwill": {
+      "1": 0,
+      "2": 0,
+      "3": -80,
+      "4": -100,
+      "5": -100,
+      "6": -80,
+      "7": -100,
+      "8": 0,
+      "9": -100,
+      "10": -100,
+      "11": -100,
+      "12": -100,
+      "13": -100,
+      "14": 0
+    },
+    "relation_kind": {
+      "1": "Neutral",
+      "2": "Neutral",
+      "3": "Hostile",
+      "4": "Hostile",
+      "5": "Hostile",
+      "6": "Hostile",
+      "7": "Hostile",
+      "8": "Neutral",
+      "9": "Hostile",
+      "10": "Hostile",
+      "11": "Hostile",
+      "12": "Hostile",
+      "13": "Hostile",
+      "14": "Neutral"
+    },
+    "faction_count": 15,
+    "colonist_ids": [
+      670,
+      25414
+    ],
+    "active_quests": [],
+    "historical_quests": [],
+    "read_failures": []
+  },
+  "mutations_sent_by_this_script": 6,
+  "finished_utc": "2026-09-28T12:05:05.576039+00:00"
+}
