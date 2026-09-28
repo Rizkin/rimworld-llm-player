@@ -1,0 +1,258 @@
+{
+  "schema": "RIMPLAYER_V2_1_PHASE_CLOSEOUT_V1",
+  "phase": "OUTCOME_FIXES_SS_FIX_01_05",
+  "issue_ids": [
+    "B-SILENT-SUCCESS",
+    "B-WORK-PRIORITY-MODE",
+    "SS-FIX-01",
+    "SS-FIX-02",
+    "SS-FIX-03",
+    "SS-FIX-04",
+    "SS-FIX-05",
+    "LP-01",
+    "LP-03",
+    "ADR-V2_1-FOOD-THAW-01",
+    "ADR-V2_1-EQUIP-THAW-01"
+  ],
+  "baseline_sha": "07ce6877ac4c4a34e091cae7d2cb964f997bb263",
+  "result": "PASS",
+  "files_changed": [
+    "src/rimplayer/cli.py",
+    "src/rimplayer/executor.py",
+    "src/rimplayer/loop.py",
+    "src/rimplayer/models.py",
+    "src/rimplayer/mutation_outcome.py",
+    "src/rimplayer/observer.py",
+    "src/rimplayer/planner/semantic_registry.py",
+    "src/rimplayer/playbooks/crashlanded.py",
+    "src/rimplayer/production.py",
+    "src/rimplayer/reflexes.py",
+    "src/rimplayer/verification.py",
+    "src/rimplayer/work_policy.py",
+    "tests/unit/test_equip_thaw_forbiddable.py",
+    "tests/unit/test_food_thaw_guard.py",
+    "tests/unit/test_fresh_readback.py",
+    "tests/unit/test_scenario_food.py",
+    "tests/unit/test_work_priority_precheck.py",
+    "tests/unit/test_work_type_validation.py"
+  ],
+  "commits": [
+    {
+      "sha": "15f2040bea1bdfa4525bd4f03098c5644133f801",
+      "subject": "SS-FIX-01: skip inert set_work_priority writes (mode-aware precheck)"
+    },
+    {
+      "sha": "15137656859c7597c316d7394a1e0a67451e32a3",
+      "subject": "SS-FIX-02: fresh readbacks for work priority, forbid and research"
+    },
+    {
+      "sha": "42b117b82ffb9ae43a45e37e9f085e7c2c8695a4",
+      "subject": "SS-FIX-03: allow only WorkTypeDef names and priority 0-4"
+    },
+    {
+      "sha": "e413e42bf7a6a742c9b2ad9bf47912e9fed1a362",
+      "subject": "SS-FIX-01 follow-up: every colonist row is humanlike evidence"
+    },
+    {
+      "sha": "eebaa440462cf8a18611270898e013362842691c",
+      "subject": "SS-FIX-04: mode-aware food work-priority guard (ADR-V2_1-FOOD-THAW-01)"
+    },
+    {
+      "sha": "0032304aff71950ac3adebf5068dcffd60c4164b",
+      "subject": "SS-FIX-05: hunting-equip unforbids only provably forbiddable rows"
+    }
+  ],
+  "tests": {
+    "before": {
+      "pytest": "1 failed (pre-existing commander_timeout: test_qualification_harness::test_faults_offline_suite_passes), 1397 passed, 2 skipped",
+      "ruff_check_dot": "30 errors (pre-existing, scripts/hierarchy_sim)",
+      "mypy_src": "11 errors in 3 files"
+    },
+    "after": {
+      "pytest": "1 failed, 1525 passed, 2 skipped, 1 warning in 108.91s (0:01:48)",
+      "ruff_check_dot": "30 errors, per-rule statistics identical",
+      "mypy_src": "11 errors in 3 files, identical set (cli.py reversed() line shifted 1262->1270)"
+    },
+    "gate_diff": {
+      "mypy": {
+        "baseline_count": 11,
+        "final_count": 11,
+        "new": [],
+        "resolved": [],
+        "identical": true
+      },
+      "ruff_statistics": {
+        "baseline_count": 8,
+        "final_count": 8,
+        "new": [],
+        "resolved": [],
+        "identical": true
+      }
+    },
+    "new_test_files": [
+      "tests/unit/test_equip_thaw_forbiddable.py",
+      "tests/unit/test_food_thaw_guard.py",
+      "tests/unit/test_fresh_readback.py",
+      "tests/unit/test_work_priority_precheck.py",
+      "tests/unit/test_work_type_validation.py"
+    ]
+  },
+  "live_runs": {
+    "LP-01": "PASS",
+    "LP-03": "RECORDED (loud GAME_REJECTED x3)",
+    "micro_manualprio_off": "COMPLETED_BUDGET",
+    "micro_manualprio_on": "COMPLETED_BUDGET",
+    "wall_budget_s_each": 900,
+    "controller_cmd": "python -u -m rimplayer run --hybrid-ai --max-days 50"
+  },
+  "metrics_before": {
+    "source": "artifacts/gate_b_reliability/20260927_234603 run_*/ledger (trial runs only)",
+    "runs": 60,
+    "outcome_class_per_run_mean": {
+      "SUBMITTED_UNVERIFIED": 63.0,
+      "UNCHANGED": 423.7,
+      "REJECTED_PRECONDITION": 9.8,
+      "GAME_REJECTED": 6.0,
+      "VERIFIED_EFFECT": 0.0
+    },
+    "work_priority_per_run_mean": {
+      "rows": 276.6,
+      "sent": 33.6,
+      "skipped": 243.0,
+      "verified_effect": 0.0,
+      "no_effect": 0.0,
+      "submitted_unverified": 32.0,
+      "game_rejected": 1.6
+    },
+    "food_reflex_rows_per_run_mean": 127.9,
+    "food_max_rows_per_pair_max": 134,
+    "firefighter_rows_per_run_mean": 134.9,
+    "firefighter_sent_per_run_mean": 11.1,
+    "ticks_advanced_mean": 324472.1
+  },
+  "metrics_after": {
+    "manualprio_off": {
+      "outcome_class": {
+        "SUBMITTED_UNVERIFIED": 26,
+        "UNCHANGED": 484,
+        "REJECTED_PRECONDITION": 2,
+        "GAME_REJECTED": 3,
+        "VERIFIED_EFFECT": 2
+      },
+      "work_priority": {
+        "rows": 228,
+        "sent": 2,
+        "skipped": 226,
+        "verified_effect": 0,
+        "no_effect": 0
+      },
+      "food_reflex_rows": 3,
+      "food_max_rows_per_pair": 1,
+      "food_max_sends_per_pair": 1,
+      "production_unforbid_rows": 0,
+      "firefighter": {
+        "firefighter_rows": 214,
+        "firefighter_sent": 1
+      },
+      "ticks_advanced": 352251,
+      "stall_incidents": 0,
+      "log_counts": {
+        "paused_unknown": 0,
+        "blocking_dialog": 0,
+        "focus_calls": 0,
+        "stall_candidate": 0,
+        "engineering_terminal": 0,
+        "controller_crash": 0,
+        "traceback": 0
+      }
+    },
+    "manualprio_on": {
+      "outcome_class": {
+        "SUBMITTED_UNVERIFIED": 20,
+        "UNCHANGED": 471,
+        "VERIFIED_EFFECT": 9,
+        "REJECTED_PRECONDITION": 2,
+        "GAME_REJECTED": 5
+      },
+      "work_priority": {
+        "rows": 232,
+        "sent": 9,
+        "skipped": 223,
+        "verified_effect": 7,
+        "no_effect": 0
+      },
+      "food_reflex_rows": 3,
+      "food_max_rows_per_pair": 1,
+      "food_max_sends_per_pair": 1,
+      "production_unforbid_rows": 0,
+      "firefighter": {
+        "firefighter_rows": 218,
+        "firefighter_sent": 1
+      },
+      "ticks_advanced": 342512,
+      "stall_incidents": 0,
+      "log_counts": {
+        "paused_unknown": 0,
+        "blocking_dialog": 0,
+        "focus_calls": 0,
+        "stall_candidate": 0,
+        "engineering_terminal": 0,
+        "controller_crash": 0,
+        "traceback": 0
+      }
+    }
+  },
+  "new_failures": [],
+  "profile_breach": false,
+  "action_executor_bypass": 0,
+  "action_executor_bypass_method": "all harness writes via ActionExecutor (probe_lib/launch_load/stop_rw); controller is production code; ledgers show only allowlisted semantics",
+  "research_inferences_used": [
+    "early UNCHANGED food rows attributed to fail-open on unknown readback (pre-first-strategic-snapshot) - deduced from verified offline replay + ledger timing, not directly observed",
+    "M-MANUAL pre-write rank taken from the base-save record (manualprio_prep SAVE.json work_priorities_pre); no other emitter wrote 25414:Hunting before the reflex write in that run (ledger order)"
+  ],
+  "unresolved_unknowns": [
+    "useWorkPriorities still unreadable via RIMAPI (B-WORK-PRIORITY-MODE stays open; mode inferred from readback)",
+    "cold-start labelling: first fresh-readback write before any strategic snapshot is SUBMITTED_UNVERIFIED",
+    "Firefighter reflex (fire domain, LOCKED) re-emits every observation; now skipped as UNCHANGED (rows 214/218 vs Gate B mean 134.9, delivered 1/1 vs 11.1) - needs its own ADR for a back-stop",
+    "hunting-equip unforbid path not exercised live (no qualifying forbidden weapon in either run)",
+    "bill success path untestable on this save (0 work tables); corrected bill shape not allowlisted"
+  ],
+  "relock_decisions": {
+    "food": {
+      "decision": "RE-LOCK",
+      "M-SIMPLE": {
+        "food_pressure_observed": true,
+        "re_emit_loop_absent": true,
+        "max_delivered_per_pair": 1,
+        "early_unchanged_rows": 2,
+        "result": "PASS"
+      },
+      "M-MANUAL": {
+        "food_pressure_observed": true,
+        "re_emit_loop_absent": true,
+        "max_delivered_per_pair": 1,
+        "rank_2_4_to_1_reads_1": "PASS",
+        "early_unchanged_rows": 1,
+        "result": "PASS"
+      },
+      "note": "early UNCHANGED food rows (2 off, 1 on) all fired ~20 s after controller start, before the first strategic snapshot (colonists/detailed is a strategic route): the reflex saw no work-priority readback and failed open per ADR (unknown readback -> write); the executor precheck suppressed them (nothing sent) and the back-stop blocked any repeat. Deduction from the verified offline replay (same base-save readback -> 0 writes on present rows) plus ledger timing."
+    },
+    "actions_equip": {
+      "decision": "RE-LOCK",
+      "basis": "offline tests pass + LP-01 PASS (ADR-V2_1-EQUIP-THAW-01 s5)",
+      "hunting_equip_unforbid_in_micro_runs": "not exercised (0 production set_forbidden rows; weapon targets were already unforbidden; equip intents still emitted, unchanged)"
+    }
+  },
+  "kill_conditions_triggered": [],
+  "reverts": [],
+  "locked_domains_touched": {
+    "food": "ADR-V2_1-FOOD-THAW-01 s4.5 files only",
+    "actions_equip": "ADR-V2_1-EQUIP-THAW-01 s3.3 only",
+    "combat/temperature/power/dialogs/hierarchy": "none"
+  },
+  "artifact_location_note": "ADRs name artifacts/{food,equip}_thaw_evidence/<stamp>/; operator GO directed all evidence into this outcome_fixes stamp",
+  "binary_ledgers_local_only": true,
+  "next_recommended_phase": "OPERATOR_DECISION: SS-FIX-06.. (bill request shape, fire-reflex back-stop ADR) or Phase 2; not started",
+  "operator_go_required": true,
+  "finished_utc": "2026-09-28T16:20:14.612248+00:00"
+}

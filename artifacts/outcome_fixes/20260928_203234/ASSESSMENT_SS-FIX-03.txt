@@ -1,0 +1,16 @@
+ISSUE_ID=SS-FIX-03 (B-SILENT-SUCCESS; deny-by-default DefName rule)
+OBSERVED_PROBLEM=WorkPriorityRequest.work is StrictStr and priority StrictInt with no WorkTypeDef set and no 0..4 bound. Gate B: Needle emitted 62 set_work_priority intents with invented names (full_work 17, "Hold medicine reserve" 12, low_value_work, food, ...) that reached RIMAPI (GAME_REJECTED) or tripped the per-kind breaker. After SS-FIX-01 an invented name with priority 0 would even read as "absent = 0" and be labelled UNCHANGED instead of rejected.
+EVIDENCE_CLASS=VERIFIED_LEDGER (silent_success_investigation/20260928_175443/EVIDENCE/LEDGER_SCAN.json, WORK_PRIORITY_DETAIL.json); VERIFIED_XML WorkTypeDef list (D:\Games\RimWorld\Data Core/Biotech/Anomaly Defs/WorkTypeDefs: 22 defNames) matching live work_priorities rows.
+WHY_PRODUCT_CRITICAL=Unrestricted DefNames from a model violate the workspace deny-by-default rule and waste writes / breaker budget.
+SMALLEST_SOLUTION=models.WORK_TYPE_DEF_NAMES (22 VERIFIED_XML defNames, exact case) + WorkPriorityRequest validators (work in set, priority 0..4). Invalid intents fail in authorize() -> ActionResult.REJECTED / REJECTED_PRECONDITION locally, no breaker increment, clear message in the log and actions.category=AUTHORIZATION_REJECTED. Verifier precheck skips validation-failing writes so they are rejected, not labelled UNCHANGED. Needle-facing schema: "enum" of the 22 defNames on rebalance_work.emphasis, assign_backup_role.role and (legacy) set_labour_emphasis.work - schema only, no prompt or router change.
+CONFIG_ONLY_ALTERNATIVE=None.
+INTERFACE_ALTERNATIVE=Live WorkTypeDef list from GET /api/v1/defs (work_type_def_names helper exists) - rejected as the gate: defs payload is not always loaded before first writes; the static VERIFIED_XML set equals the isolated profile's DLC set (Core+Royalty+Ideology+Biotech+Anomaly; Royalty/Ideology add no WorkTypeDefs).
+LARGER_ALTERNATIVE_REJECTED=Prompt redesign / router mapping of free text to work families (not authorized).
+EXPECTED_FILES=src/rimplayer/models.py, src/rimplayer/verification.py, src/rimplayer/executor.py (category on authorization rejection), src/rimplayer/planner/semantic_registry.py, tests/unit/test_work_type_validation.py
+EXPECTED_BEHAVIOR_CHANGE=Invented work names / out-of-range priorities never reach RIMAPI. Valid intents unchanged.
+CHANGE_POLICY_IMPACT=NORMAL modules only (models, verification, executor, planner registry schema). Hierarchy/Needle behaviour: schema enum only, explicitly authorized by the GO.
+TESTS=tests/unit/test_work_type_validation.py (DTO accepts all 22 and 0..4, rejects full_work / "Hold medicine reserve" / lowercase / 5 / -1; executor records REJECTED + REJECTED_PRECONDITION + AUTHORIZATION_REJECTED without POST and without breaker increment; invalid priority-0 write is rejected not UNCHANGED; registry params carry the enum and emitters' literal work names are all in the set); ruff/mypy touched; full pytest vs baseline.
+LIVE_TEST_NEEDED=No dedicated live test (local validation); micro-runs observe zero invented-name posts.
+STOP_CONDITIONS=A legitimate emitter work name rejected; new test failure.
+KILL_CONDITION=Micro-run shows a valid work-priority intent rejected locally -> revert with new revert commit.
+IMPLEMENTATION_AUTHORIZED=true (operator "GO outcome fixes", 2026-09-28)

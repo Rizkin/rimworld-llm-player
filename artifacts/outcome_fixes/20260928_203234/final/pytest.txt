@@ -1,0 +1,85 @@
+﻿........................................................................ [  4%]
+...........................................s............................ [  9%]
+.................s...................................................... [ 14%]
+........................................................................ [ 18%]
+........................................................................ [ 23%]
+........................................................................ [ 28%]
+........................................................................ [ 32%]
+........................................................................ [ 37%]
+........................................................................ [ 42%]
+........................................................................ [ 47%]
+........................................................................ [ 51%]
+........................................................................ [ 56%]
+........................................................................ [ 61%]
+........................................................................ [ 65%]
+........................................................................ [ 70%]
+......................................F................................. [ 75%]
+........................................................................ [ 80%]
+........................................................................ [ 84%]
+........................................................................ [ 89%]
+........................................................................ [ 94%]
+........................................................................ [ 98%]
+................                                                         [100%]
+================================== FAILURES ===================================
+______________________ test_faults_offline_suite_passes _______________________
+
+tmp_path = WindowsPath('C:/Users/rizwa/AppData/Local/Temp/pytest-of-rizwa/pytest-394/test_faults_offline_suite_pass0')
+
+    @pytest.mark.asyncio
+    async def test_faults_offline_suite_passes(tmp_path: Path) -> None:
+        from rimplayer.qualification.faults import run_offline_faults
+    
+        result = await run_offline_faults(tmp_path)
+>       assert result["ok"] is True
+E       assert False is True
+
+tests\unit\test_qualification_harness.py:794: AssertionError
+---------------------------- Captured stdout call -----------------------------
+2026-09-28 21:45:00,023 ERROR rimplayer.failure component=grand_strategy category=GRAND_FALLBACK failure_id=deb72ff6-c770-4815-94d8-37ba4e6bf1f1 run=run-faul tick=0 recoverable=True fallback=baseline message=TypeError: object GrandStrategyPlan can't be used in 'await' expression
+2026-09-28 21:45:00,025 ERROR rimplayer.failure component=grand_strategy category=GRAND_FALLBACK failure_id=1d34f0f2-72bf-4c31-b216-b47128b84f3f run=run-faul tick=600000 recoverable=True fallback=previous message=ConnectionError: simulated Grand network failure
+2026-09-28 21:45:00,026 ERROR rimplayer.failure component=grand_strategy category=GRAND_FALLBACK failure_id=eab96d43-c66e-4c02-ab05-b714c793ced5 run=run-faul tick=0 recoverable=True fallback=baseline message=TimeoutError: simulated Grand timeout
+2026-09-28 21:45:00,036 INFO rimplayer.planner.commander_client Commander request model=~deepseek/deepseek-flash-latest
+2026-09-28 21:45:00,036 INFO rimplayer.planner.commander_client Commander failed: ConnectionError: simulated Commander network failure cause=None
+2026-09-28 21:45:00,037 ERROR rimplayer.failure component=commander category=CONNECTION_ERROR failure_id=5f6feb9c-238c-4f7d-a038-bcdc34ce15f7 run=- tick=- recoverable=True fallback=CONSERVATIVE_CONTINUITY message=ConnectionError: simulated Commander network failure
+2026-09-28 21:45:00,049 INFO rimplayer.planner.commander_client Commander request model=~deepseek/deepseek-flash-latest
+2026-09-28 21:45:00,049 INFO rimplayer.planner.commander_client Commander failed: TimeoutError: simulated Commander timeout cause=None
+2026-09-28 21:45:00,051 ERROR rimplayer.failure component=commander category=OUTER_ASYNC_TIMEOUT failure_id=de9e1dc7-be3b-4794-aece-09822940930a run=- tick=- recoverable=True fallback=CONSERVATIVE_CONTINUITY message=TimeoutError: simulated Commander timeout
+2026-09-28 21:45:00,061 INFO rimplayer.planner.commander_client Commander request model=~deepseek/deepseek-flash-latest
+2026-09-28 21:45:00,061 INFO rimplayer.planner.commander_client Commander failed: _HttpExc: Invalid schema: response_format json_schema additionalProperties cause=None
+2026-09-28 21:45:00,062 ERROR rimplayer.failure component=commander category=SCHEMA_REJECTED failure_id=9b81ae0a-9570-45a9-a1c4-4f9d613a0f13 run=- tick=- recoverable=True fallback=CONSERVATIVE_CONTINUITY message=_HttpExc: Invalid schema: response_format json_schema additionalProperties
+2026-09-28 21:45:00,070 INFO rimplayer.planner.commander_client Commander request model=~deepseek/deepseek-flash-latest
+2026-09-28 21:45:00,070 INFO rimplayer.planner.commander_client Commander failed: _HttpExc: Rate limit exceeded code 429 cause=None
+2026-09-28 21:45:00,071 ERROR rimplayer.failure component=commander category=RATE_LIMIT failure_id=1040f65a-cb7e-4839-9fc2-1d6290896123 run=- tick=- recoverable=True fallback=CONSERVATIVE_CONTINUITY message=_HttpExc: Rate limit exceeded code 429
+2026-09-28 21:45:02,738 INFO rimplayer.transport waiting for RIMAPI (GET /api/v1/health): All connection attempts failed
+2026-09-28 21:45:05,015 INFO rimplayer.transport waiting for RIMAPI (GET /api/v1/health): All connection attempts failed
+2026-09-28 21:45:07,548 INFO rimplayer.transport waiting for RIMAPI (GET /api/v1/health): All connection attempts failed
+2026-09-28 21:45:08,680 INFO rimplayer.ledger invalidated future controller state for timeline e99e29fb-6031-4341-a27f-b53a8dc459f0
+------------------------------ Captured log call ------------------------------
+ERROR    rimplayer.failure:failures.py:165 component=grand_strategy category=GRAND_FALLBACK failure_id=deb72ff6-c770-4815-94d8-37ba4e6bf1f1 run=run-faul tick=0 recoverable=True fallback=baseline message=TypeError: object GrandStrategyPlan can't be used in 'await' expression
+ERROR    rimplayer.failure:failures.py:165 component=grand_strategy category=GRAND_FALLBACK failure_id=1d34f0f2-72bf-4c31-b216-b47128b84f3f run=run-faul tick=600000 recoverable=True fallback=previous message=ConnectionError: simulated Grand network failure
+ERROR    rimplayer.failure:failures.py:165 component=grand_strategy category=GRAND_FALLBACK failure_id=eab96d43-c66e-4c02-ab05-b714c793ced5 run=run-faul tick=0 recoverable=True fallback=baseline message=TimeoutError: simulated Grand timeout
+INFO     rimplayer.planner.commander_client:commander_client.py:99 Commander request model=~deepseek/deepseek-flash-latest
+INFO     rimplayer.planner.commander_client:commander_client.py:155 Commander failed: ConnectionError: simulated Commander network failure cause=None
+ERROR    rimplayer.failure:failures.py:165 component=commander category=CONNECTION_ERROR failure_id=5f6feb9c-238c-4f7d-a038-bcdc34ce15f7 run=- tick=- recoverable=True fallback=CONSERVATIVE_CONTINUITY message=ConnectionError: simulated Commander network failure
+INFO     rimplayer.planner.commander_client:commander_client.py:99 Commander request model=~deepseek/deepseek-flash-latest
+INFO     rimplayer.planner.commander_client:commander_client.py:155 Commander failed: TimeoutError: simulated Commander timeout cause=None
+ERROR    rimplayer.failure:failures.py:165 component=commander category=OUTER_ASYNC_TIMEOUT failure_id=de9e1dc7-be3b-4794-aece-09822940930a run=- tick=- recoverable=True fallback=CONSERVATIVE_CONTINUITY message=TimeoutError: simulated Commander timeout
+INFO     rimplayer.planner.commander_client:commander_client.py:99 Commander request model=~deepseek/deepseek-flash-latest
+INFO     rimplayer.planner.commander_client:commander_client.py:155 Commander failed: _HttpExc: Invalid schema: response_format json_schema additionalProperties cause=None
+ERROR    rimplayer.failure:failures.py:165 component=commander category=SCHEMA_REJECTED failure_id=9b81ae0a-9570-45a9-a1c4-4f9d613a0f13 run=- tick=- recoverable=True fallback=CONSERVATIVE_CONTINUITY message=_HttpExc: Invalid schema: response_format json_schema additionalProperties
+INFO     rimplayer.planner.commander_client:commander_client.py:99 Commander request model=~deepseek/deepseek-flash-latest
+INFO     rimplayer.planner.commander_client:commander_client.py:155 Commander failed: _HttpExc: Rate limit exceeded code 429 cause=None
+ERROR    rimplayer.failure:failures.py:165 component=commander category=RATE_LIMIT failure_id=1040f65a-cb7e-4839-9fc2-1d6290896123 run=- tick=- recoverable=True fallback=CONSERVATIVE_CONTINUITY message=_HttpExc: Rate limit exceeded code 429
+INFO     rimplayer.transport:transport.py:306 waiting for RIMAPI (GET /api/v1/health): All connection attempts failed
+INFO     rimplayer.transport:transport.py:306 waiting for RIMAPI (GET /api/v1/health): All connection attempts failed
+INFO     rimplayer.transport:transport.py:306 waiting for RIMAPI (GET /api/v1/health): All connection attempts failed
+INFO     rimplayer.ledger:ledger.py:1338 invalidated future controller state for timeline e99e29fb-6031-4341-a27f-b53a8dc459f0
+============================== warnings summary ===============================
+C:\Users\rizwa\AppData\Roaming\Python\Python313\site-packages\fastapi\testclient.py:1
+  C:\Users\rizwa\AppData\Roaming\Python\Python313\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/unit/test_qualification_harness.py::test_faults_offline_suite_passes
+1 failed, 1525 passed, 2 skipped, 1 warning in 108.91s (0:01:48)

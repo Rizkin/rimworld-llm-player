@@ -1,0 +1,150 @@
+{
+  "schema": "OUTCOME_FIXES_MICRO_RUN_V1",
+  "label": "manualprio_on",
+  "base_save": "v21_base_manualprio",
+  "base_save_sha256": "6e487aef8da536aa6375a71880b2754122f09402ccc55b91dff0578da6694941",
+  "save_prefix": "ofmicro_on_",
+  "disposable_save": "ofmicro_on_A",
+  "controller_cmd": "-u -m rimplayer run --hybrid-ai --max-days 50",
+  "run_budget_s": 900.0,
+  "started_utc": "2026-09-28T15:54:50.295167+00:00",
+  "harness_focus_calls": 0,
+  "harness_rimapi_requests_during_controller": 0,
+  "global_checks_before": {
+    "utc": "2026-09-28T15:54:50.295176+00:00",
+    "tag": "manualprio_on_before",
+    "profile_unchanged": true,
+    "env_unchanged": true,
+    "src_tree_unchanged": true,
+    "git_head_unchanged": true,
+    "rimapi_dll_pinned": true,
+    "base_saves_match": true,
+    "modsconfig_exact": true
+  },
+  "stop_before": {
+    "exit_code": 0,
+    "started_utc": "2026-09-28T15:54:50.972668+00:00",
+    "pids_before": [],
+    "focus_calls": 0,
+    "result": "NOT_RUNNING"
+  },
+  "disposable_save_sha256_at_copy": "6e487aef8da536aa6375a71880b2754122f09402ccc55b91dff0578da6694941",
+  "launch_load": {
+    "exit_code": 0,
+    "wall_s": 49.9,
+    "ok": true,
+    "blocker": null,
+    "popen_pid": 72476,
+    "load_result": "ACCEPTED_PENDING",
+    "load_to_playable_s": 11.8,
+    "post_load_state": {
+      "game_tick": 361949,
+      "living_colonists": 2,
+      "paused": false,
+      "program_state": "Playing",
+      "windows": [
+        "ImmediateWindow",
+        "EditWindow_Log",
+        "ImmediateWindow"
+      ]
+    },
+    "prefs_values_after_load": {
+      "automaticPauseMode": "Never",
+      "pauseOnLoad": "False",
+      "runInBackground": "True"
+    },
+    "modsconfig_order_exact": true,
+    "rimapi_version": {
+      "rim_world_version": "1.5.4063",
+      "mod_version": "1.10.0",
+      "api_version": "v1"
+    },
+    "focus_calls": 0
+  },
+  "controller": {
+    "pid": 42160,
+    "spawn_utc": "2026-09-28T15:55:41.413383+00:00",
+    "exit_code": 1,
+    "stop_reason": "BUDGET_REACHED",
+    "wall_s": 911.8,
+    "end_utc": "2026-09-28T16:10:53.176907+00:00"
+  },
+  "window_samples": {
+    "n": 60,
+    "iconic": 49,
+    "foreground": 0
+  },
+  "engineering_closeout_outcome": null,
+  "stall_incident_files": [],
+  "progress": {
+    "present": true,
+    "dashboard_samples": 106,
+    "first_tick": 381971,
+    "last_tick": 724483,
+    "ticks_advanced": 342512,
+    "no_progress_s_at_end": 10.1
+  },
+  "log_counts": {
+    "paused_unknown": 0,
+    "blocking_dialog": 0,
+    "focus_calls": 0,
+    "stall_candidate": 0,
+    "engineering_terminal": 0,
+    "controller_crash": 0,
+    "traceback": 0
+  },
+  "stop_after": {
+    "exit_code": 0,
+    "started_utc": "2026-09-28T16:10:53.827274+00:00",
+    "pids_before": [
+      72476
+    ],
+    "focus_calls": 0,
+    "rimapi_reachable": true,
+    "tick_probe": {
+      "s1": {
+        "utc": "2026-09-28T16:10:54.351229+00:00",
+        "ok": true,
+        "tick": 729127,
+        "paused": false,
+        "program_state": "Playing"
+      },
+      "s2": {
+        "utc": "2026-09-28T16:11:00.393116+00:00",
+        "ok": true,
+        "tick": 731302,
+        "paused": false,
+        "program_state": "Playing"
+      },
+      "advancing": true
+    },
+    "quit_result": "ACCEPTED_PENDING",
+    "exited_gracefully": true,
+    "pids_after": [],
+    "result": "STOPPED",
+    "elapsed_s": 9.2,
+    "finished_utc": "2026-09-28T16:11:03.016907+00:00"
+  },
+  "classification": "COMPLETED_BUDGET",
+  "game_ticking_after_controller": true,
+  "global_checks_after": {
+    "utc": "2026-09-28T16:11:03.269416+00:00",
+    "tag": "manualprio_on_after",
+    "profile_unchanged": true,
+    "env_unchanged": true,
+    "src_tree_unchanged": true,
+    "git_head_unchanged": true,
+    "rimapi_dll_pinned": true,
+    "base_saves_match": true,
+    "modsconfig_exact": true
+  },
+  "disposable_saves_at_end": {
+    "ofmicro_on_A.rws": "0e32ec64be7cd4c5406576d1bd15fa4aa2b7d17531022b1de4069edfdc14ab80",
+    "ofmicro_on_B.rws": "e1821c42947d1753293e5ac664301c80826370e789a26a42fbfb8ec79a7e4e67",
+    "ofmicro_on_C.rws": "9400a12c3a282cd1458262d73f15d2855c2fe7b1efb0ce010939b17f0216180d",
+    "ofmicro_on_D.rws": "839d2e20a0d0b67ff4acd925156b853e85ee3cb97c26ad4c713a113c7ce4ec77"
+  },
+  "disposable_saves_deleted": true,
+  "secret_hits": 0,
+  "finished_utc": "2026-09-28T16:11:03.440440+00:00"
+}

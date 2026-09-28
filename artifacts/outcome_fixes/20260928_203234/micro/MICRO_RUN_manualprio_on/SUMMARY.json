@@ -1,0 +1,176 @@
+{
+  "actions_total": 507,
+  "outcome_class": {
+    "SUBMITTED_UNVERIFIED": 20,
+    "UNCHANGED": 471,
+    "VERIFIED_EFFECT": 9,
+    "REJECTED_PRECONDITION": 2,
+    "GAME_REJECTED": 5
+  },
+  "work_priority": {
+    "rows": 232,
+    "sent": 9,
+    "skipped": 223,
+    "verified_effect": 7,
+    "no_effect": 0,
+    "submitted_unverified": 1,
+    "game_rejected": 1,
+    "by_category": {
+      "READBACK_FRESH": 8,
+      "WORK_PRIORITY_INERT_SAME_VALUE": 220,
+      "None": 4
+    },
+    "by_source_outcome": {
+      "reflexes|SUBMITTED_UNVERIFIED": 1,
+      "reflexes|UNCHANGED": 216,
+      "reflexes|VERIFIED_EFFECT": 1,
+      "reflexes|GAME_REJECTED": 1,
+      "day0|UNCHANGED": 7,
+      "day0|VERIFIED_EFFECT": 6
+    }
+  },
+  "food": {
+    "reflex_food_rows": 3,
+    "reflex_food_unchanged_rows": 1,
+    "reflex_food_sent_rows": 2,
+    "max_rows_per_pair": 1,
+    "max_sends_per_pair": 1,
+    "pairs": {
+      "25414:Growing": {
+        "GAME_REJECTED": 1
+      },
+      "25414:Hunting": {
+        "VERIFIED_EFFECT": 1
+      },
+      "670:Growing": {
+        "UNCHANGED": 1
+      }
+    },
+    "first_send_per_pair": {
+      "25414:Hunting": {
+        "outcome_class": "VERIFIED_EFFECT",
+        "category": "READBACK_FRESH",
+        "game_tick": 364242,
+        "created_at": "2026-09-28T15:55:52.237084+00:00"
+      },
+      "25414:Growing": {
+        "outcome_class": "GAME_REJECTED",
+        "category": null,
+        "game_tick": 390912,
+        "created_at": "2026-09-28T15:57:05.892058+00:00"
+      }
+    },
+    "pressure_band_samples": {
+      "STABLE": 70,
+      "BUILD_BUFFER": 28,
+      "LOW": 8
+    },
+    "pressure_observed_band": true,
+    "food_alert_labels": [
+      "Low food"
+    ],
+    "pressure_observed": true
+  },
+  "forbid": {
+    "rows": 1,
+    "by_source_outcome": {
+      "day0|VERIFIED_EFFECT": 1
+    },
+    "by_category": {
+      "READBACK_FRESH": 1
+    },
+    "production_unforbid_rows": 0,
+    "production_unforbid_unchanged": 0,
+    "production_unforbid_targets": [],
+    "production_unforbid_body_forbidden_values": []
+  },
+  "top_repeated_intents": [
+    {
+      "key": "reflexes|set_work_priority|{\"body\": {\"id\": 25414, \"work\": \"Firefighter\", \"priority\": 1}}",
+      "count": 108
+    },
+    {
+      "key": "reflexes|set_work_priority|{\"body\": {\"id\": 670, \"work\": \"Firefighter\", \"priority\": 1}}",
+      "count": 108
+    },
+    {
+      "key": "production|tree_harvest|{\"body\": {\"map_id\": 0, \"type\": \"harvest\", \"point_a\": {\"x\": 118, \"y\": 0, \"z\": 123}, \"point_b\": {\"x\": 118, \"y\": 0, \"z\": 123}}}",
+      "count": 105
+    },
+    {
+      "key": "planner:needle|set_research|{\"query\": {\"name\": \"RecurveBow\"}}",
+      "count": 18
+    },
+    {
+      "key": "production|safe_hunt|{\"body\": {\"map_id\": 0, \"type\": \"hunt\", \"point_a\": {\"x\": 116, \"y\": 0, \"z\": 118}, \"point_b\": {\"x\": 116, \"y\": 0, \"z\": 118}}}",
+      "count": 8
+    }
+  ],
+  "max_repeat_same_intent": 108,
+  "ticks_advanced": 342512,
+  "manual_rank_evidence": {
+    "source_of_pre_rank": "artifacts\\manualprio_prep\\20260928_202324\\SAVE.json",
+    "cases": [
+      {
+        "pair": "25414:Hunting",
+        "base_save_rank": 3,
+        "first_send": {
+          "outcome_class": "VERIFIED_EFFECT",
+          "category": "READBACK_FRESH",
+          "game_tick": 364242,
+          "created_at": "2026-09-28T15:55:52.237084+00:00"
+        },
+        "rank_2_4_to_1_verified": true
+      },
+      {
+        "pair": "25414:Growing",
+        "base_save_rank": null,
+        "first_send": {
+          "outcome_class": "GAME_REJECTED",
+          "category": null,
+          "game_tick": 390912,
+          "created_at": "2026-09-28T15:57:05.892058+00:00"
+        },
+        "rank_2_4_to_1_verified": false
+      }
+    ],
+    "M_MANUAL_rank_raise_reads_1": "PASS",
+    "note": "base-save rank is the rank at save time; the first delivered reflex write for the pair is the first food write for it in this run (earlier writes by other emitters to the same pair are listed under work_priority.by_source_outcome)"
+  },
+  "run": {
+    "classification": "COMPLETED_BUDGET",
+    "controller": {
+      "pid": 42160,
+      "spawn_utc": "2026-09-28T15:55:41.413383+00:00",
+      "exit_code": 1,
+      "stop_reason": "BUDGET_REACHED",
+      "wall_s": 911.8,
+      "end_utc": "2026-09-28T16:10:53.176907+00:00"
+    },
+    "progress": {
+      "present": true,
+      "dashboard_samples": 106,
+      "first_tick": 381971,
+      "last_tick": 724483,
+      "ticks_advanced": 342512,
+      "no_progress_s_at_end": 10.1
+    },
+    "log_counts": {
+      "paused_unknown": 0,
+      "blocking_dialog": 0,
+      "focus_calls": 0,
+      "stall_candidate": 0,
+      "engineering_terminal": 0,
+      "controller_crash": 0,
+      "traceback": 0
+    },
+    "game_ticking_after_controller": true,
+    "engineering_closeout_outcome": null,
+    "stall_incident_files": [],
+    "window_samples": {
+      "n": 60,
+      "iconic": 49,
+      "foreground": 0
+    }
+  }
+}

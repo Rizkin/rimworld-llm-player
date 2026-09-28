@@ -1,0 +1,599 @@
+{
+  "utc": "2026-09-28T16:20:14.694835+00:00",
+  "files": [
+    {
+      "path": "ASSESSMENT_SS-FIX-01.txt",
+      "bytes": 5283,
+      "sha256": "a22c1cf9c6451b239dab5a8a763f78843916c9f4dac86843662ff0b9effe3826",
+      "committed": true
+    },
+    {
+      "path": "ASSESSMENT_SS-FIX-02.txt",
+      "bytes": 4829,
+      "sha256": "872e1a9d0526a45870120ed985b97ea56b3797f677ff4dcc47508df4f986307e",
+      "committed": true
+    },
+    {
+      "path": "ASSESSMENT_SS-FIX-03.txt",
+      "bytes": 3349,
+      "sha256": "fb07e3e02887f9dfd4755203dd5f90d65b69b3ab004423434e2a08fd905879d9",
+      "committed": true
+    },
+    {
+      "path": "ASSESSMENT_SS-FIX-04.txt",
+      "bytes": 4576,
+      "sha256": "d03abf7033f14199fa4a2ded35a81608c3013d87796b0c2adea2e75c80ecdf7a",
+      "committed": true
+    },
+    {
+      "path": "ASSESSMENT_SS-FIX-05.txt",
+      "bytes": 3594,
+      "sha256": "23c552509aaa07d5c84ebe3320f4ec039128814143645906065972eff97bc5e7",
+      "committed": true
+    },
+    {
+      "path": "baseline/mypy.txt",
+      "bytes": 3254,
+      "sha256": "2f6288e365e45e620c5764e00403bae472da63b8402498766be0388661535283",
+      "committed": true
+    },
+    {
+      "path": "baseline/pytest.txt",
+      "bytes": 20018,
+      "sha256": "a1eb49570df5e90ce640ae05c7882b49d8adb3addb706c65b34192765bbbd191",
+      "committed": true
+    },
+    {
+      "path": "baseline/ruff.txt",
+      "bytes": 1202,
+      "sha256": "5cd437611236dd886cb3d1c12198f2ce65f447879dabbe1013cee9017e4ced3b",
+      "committed": true
+    },
+    {
+      "path": "CAPABILITY_MATRIX_ADDENDUM.json",
+      "bytes": 3206,
+      "sha256": "6682f69bff8a0f1af2a82018c4c61a3f6a1c8a48a726b82685873fc08c211e9f",
+      "committed": true
+    },
+    {
+      "path": "CLOSEOUT.json",
+      "bytes": 9721,
+      "sha256": "8ddda3424bea01d9318c4a6409df03e8c57928f989b270ac120eebaf2386f2e8",
+      "committed": true
+    },
+    {
+      "path": "evidence/il_game_mappawns_freecolonists.txt",
+      "bytes": 4613,
+      "sha256": "7d66c596d599c4ee5a37cc5bc978ded738c6ce684a78d1df1945175c9b571af5",
+      "committed": true
+    },
+    {
+      "path": "evidence/il_game_pawn_iscolonist.txt",
+      "bytes": 3482,
+      "sha256": "6c54a14e2e28df526355e24272e6f9e40478e5caca4614f148ae0feb84018c79",
+      "committed": true
+    },
+    {
+      "path": "evidence/il_rimapi15_colonists.txt",
+      "bytes": 5329,
+      "sha256": "2c070391b86e7e8543668a02ae74e9d0a2590d882dfd3ad148a70a3b61d19b73",
+      "committed": true
+    },
+    {
+      "path": "evidence/il_rimapi15_research_progress.txt",
+      "bytes": 32293,
+      "sha256": "a0e02a8a5845cc53cd8bacfad6fcb18f163edb3844a99dcc9a5d92637c403107",
+      "committed": true
+    },
+    {
+      "path": "final/GATE_DIFF.json",
+      "bytes": 274,
+      "sha256": "586000df5f76d5f6b1af1f879ebca621cf0f11540f3db832c761adc2db77620d",
+      "committed": true
+    },
+    {
+      "path": "final/mypy.txt",
+      "bytes": 3228,
+      "sha256": "e08961cbc22c72c7a91f17131eea4adee6e63c1001701e8e8912011a452ce770",
+      "committed": true
+    },
+    {
+      "path": "final/pytest.txt",
+      "bytes": 10158,
+      "sha256": "5579051d4d811673002f7f2db20918508f65114c1452ce30857c98cdda400a1c",
+      "committed": true
+    },
+    {
+      "path": "final/ruff.txt",
+      "bytes": 44774,
+      "sha256": "ee744b410fa0bfde7d6a769062955fb240841a388e653dbbcd0f9c987d7ffc25",
+      "committed": true
+    },
+    {
+      "path": "final/ruff_statistics.txt",
+      "bytes": 1176,
+      "sha256": "00edc5960573f3ae5a1a761c9904c2813f6107f3481211124a9b124815f08611",
+      "committed": true
+    },
+    {
+      "path": "ledger/rimplayer.sqlite3",
+      "bytes": 274432,
+      "sha256": "424abd63af6ef254918ef088712d1d6baf014a45aa7852d31766b7cbe70cbf5c",
+      "committed": false
+    },
+    {
+      "path": "ledger/rimplayer.sqlite3-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "committed": false
+    },
+    {
+      "path": "ledger/rimplayer.sqlite3-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "committed": false
+    },
+    {
+      "path": "live/GUARD_AFTER_LP.json",
+      "bytes": 10653,
+      "sha256": "4ddf2ed547049461f5a42d2ddfc2b1669095f18e4a886a2385385e4e77286438",
+      "committed": true
+    },
+    {
+      "path": "live/LAUNCH_LP.json",
+      "bytes": 2487,
+      "sha256": "f5fda16d5d8e2428f0e0857bd999b229ab9246610b3892b55765cd470c7e4fca",
+      "committed": true
+    },
+    {
+      "path": "live/LEDGER_EXTRACT_LP.json",
+      "bytes": 4089,
+      "sha256": "f2556b7cc90af312d02ceddd34ae4b557a4f913f2887c400fb66370d0ced3ccf",
+      "committed": true
+    },
+    {
+      "path": "live/LP01_PRIMED_RESULTS.json",
+      "bytes": 4053,
+      "sha256": "b71aaaa8a568d9e0d6e8b5c7908b9e2ca4c6f398b86abe503d7e43f5257b5e2a",
+      "committed": true
+    },
+    {
+      "path": "live/LP_RESULTS.json",
+      "bytes": 8233,
+      "sha256": "00cd016edcfb618ddb3864c6739e7d8dd27d3e8040cad00a8052ff5b946be9ff",
+      "committed": true
+    },
+    {
+      "path": "live/PROBE_LOG.jsonl",
+      "bytes": 3812,
+      "sha256": "b5d324c11a420f926c7fe224e64fa6d3693d52270f4ab80176a30b28aa4db5e5",
+      "committed": true
+    },
+    {
+      "path": "live/READBACKS/lp01_things_after_forbid.json",
+      "bytes": 778808,
+      "sha256": "65c1279fbd0fa545f4e255b631e870b7c475256747aed864a31b8df3c3ae3453",
+      "committed": true
+    },
+    {
+      "path": "live/READBACKS/lp01_things_after_unforbid.json",
+      "bytes": 778809,
+      "sha256": "60b5cbcf87c5d4cd59812589573c18be4d9174b623e6b45aaf03cb598894079c",
+      "committed": true
+    },
+    {
+      "path": "live/READBACKS/lp01_things_before.json",
+      "bytes": 778808,
+      "sha256": "65c1279fbd0fa545f4e255b631e870b7c475256747aed864a31b8df3c3ae3453",
+      "committed": true
+    },
+    {
+      "path": "live/READBACKS/lp01primed_things_after_forbid.json",
+      "bytes": 778808,
+      "sha256": "65c1279fbd0fa545f4e255b631e870b7c475256747aed864a31b8df3c3ae3453",
+      "committed": true
+    },
+    {
+      "path": "live/READBACKS/lp01primed_things_after_unforbid.json",
+      "bytes": 778809,
+      "sha256": "60b5cbcf87c5d4cd59812589573c18be4d9174b623e6b45aaf03cb598894079c",
+      "committed": true
+    },
+    {
+      "path": "live/READBACKS/lp01primed_things_before.json",
+      "bytes": 778808,
+      "sha256": "65c1279fbd0fa545f4e255b631e870b7c475256747aed864a31b8df3c3ae3453",
+      "committed": true
+    },
+    {
+      "path": "live/STOP_LP.json",
+      "bytes": 724,
+      "sha256": "6c25e6254241bef6fbb3979d6e9e956f4d548e5799fe6ec0f4d9e438ac1bc206",
+      "committed": true
+    },
+    {
+      "path": "LIVE_CHECKS.json",
+      "bytes": 7524,
+      "sha256": "299581e52409272e3dccb85546396d0a354b2435f7cac150c8ea840ab771d895",
+      "committed": true
+    },
+    {
+      "path": "micro/FIREFIGHTER_COMPARISON.json",
+      "bytes": 320,
+      "sha256": "a99de3ef52727fa48b61e9157e99809c889149a2d8c1601c8feef1eed0252ee3",
+      "committed": true
+    },
+    {
+      "path": "micro/GLOBAL_CHECKS.jsonl",
+      "bytes": 1044,
+      "sha256": "8c1483a1b2fe5545c3b41e216679a4bd97dfee9e3b877894ee7a1564df4e6f5a",
+      "committed": true
+    },
+    {
+      "path": "micro/MICRO_METRICS.json",
+      "bytes": 11215,
+      "sha256": "e98820d315d142edf756421807f9a6265d68fd4c4de6229829dba798fb746a6d",
+      "committed": true
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_off/controller_stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "committed": true
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_off/controller_stdout.log",
+      "bytes": 40257,
+      "sha256": "d4591b638ebeff6296c10e0bea477fa9d1840b44b00016d21e550719a6acffb3",
+      "committed": true
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_off/LAUNCH_LOAD.json",
+      "bytes": 2520,
+      "sha256": "57c47bdaff0a1ad950fa0b2f115ced4238b5d8d07be2c1fe075710dc3877cba1",
+      "committed": true
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_off/launch_load.log",
+      "bytes": 1160,
+      "sha256": "80b11dc88b3885c9dccab35d574eb307566199192c098883d9a114f256129748",
+      "committed": true
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_off/ledger/intelligence.db",
+      "bytes": 1490944,
+      "sha256": "2d0743eb3643e83e0b0dd74726f10fed0ef22a8e43908c6389989bdd0f6443a4",
+      "committed": false
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_off/ledger/rimplayer.sqlite3",
+      "bytes": 806912,
+      "sha256": "3e6102a544bb84eb99845a0c814dc2ba46e9a09f8d6e6f136b9f2880b4af047b",
+      "committed": false
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_off/ledger/rimplayer.sqlite3-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "committed": false
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_off/ledger/rimplayer.sqlite3-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "committed": false
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_off/LEDGER_EXTRACT.json",
+      "bytes": 115018,
+      "sha256": "eb829aa42945dea2419d4fc0fe3de48834300be4b4aa215af7e8d86fb2827452",
+      "committed": true
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_off/rimplayer_log_slice.txt",
+      "bytes": 40257,
+      "sha256": "d4591b638ebeff6296c10e0bea477fa9d1840b44b00016d21e550719a6acffb3",
+      "committed": true
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_off/RUN_CLOSEOUT.json",
+      "bytes": 4488,
+      "sha256": "2a164f41c0ebd73c82308d82023cd62df85accae2e4b659929ed0244cce88550",
+      "committed": true
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_off/RUN_CONTEXT.json",
+      "bytes": 2031,
+      "sha256": "3d9edc71857400a4557adf3bcee51b6ade4f18b114fc7abf97fd7bb90e3d9610",
+      "committed": true
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_off/STOP_after.json",
+      "bytes": 725,
+      "sha256": "0d6b5dea9ea61ba78b5c735012df5e3503fe50e550f218de464e0f444c009bab",
+      "committed": true
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_off/stop_after.log",
+      "bytes": 103,
+      "sha256": "709bff78e86d4da10901b18caf2d978f058c2f2e4c2008885ded28c43262ad4f",
+      "committed": true
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_off/STOP_before.json",
+      "bytes": 130,
+      "sha256": "0973902330703746d54e629dc5abdc7fca3e9ea860320a52c185f90db30bb30f",
+      "committed": true
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_off/stop_before.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "committed": true
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_off/SUMMARY.json",
+      "bytes": 3759,
+      "sha256": "c504ea82bb09d82037402b479b7811fc60111d81afdd4df46c3f493173094f1b",
+      "committed": true
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_on/controller_stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "committed": true
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_on/controller_stdout.log",
+      "bytes": 40887,
+      "sha256": "07fac43f976917aefae48ce62c49bd7fa45f6fe892d577f7f7f028a4cea3adf6",
+      "committed": true
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_on/LAUNCH_LOAD.json",
+      "bytes": 2518,
+      "sha256": "bb1759dc949d8d880f93dda0bb54e042b3bd3969867867782d75a2a361092b79",
+      "committed": true
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_on/launch_load.log",
+      "bytes": 1160,
+      "sha256": "5fa1c94ae27bcf394281160239a016ca8706dcc89ce7623802745c070499b994",
+      "committed": true
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_on/ledger/intelligence.db",
+      "bytes": 1511424,
+      "sha256": "3a3df7c2fd95ee7381e56df46bc29ddb6e6045b43ffcfa0b7d8842eee5ba8ffd",
+      "committed": false
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_on/ledger/rimplayer.sqlite3",
+      "bytes": 802816,
+      "sha256": "17f959efb9809f03051511c7b2725e8637d23f5d647ab216be226dc327833bc4",
+      "committed": false
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_on/ledger/rimplayer.sqlite3-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "committed": false
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_on/ledger/rimplayer.sqlite3-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "committed": false
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_on/LEDGER_EXTRACT.json",
+      "bytes": 115357,
+      "sha256": "eeee1e4141f6b08f021158685dbfd37a2b853ace507c8d023510241327fba184",
+      "committed": true
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_on/rimplayer_log_slice.txt",
+      "bytes": 40887,
+      "sha256": "07fac43f976917aefae48ce62c49bd7fa45f6fe892d577f7f7f028a4cea3adf6",
+      "committed": true
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_on/RUN_CLOSEOUT.json",
+      "bytes": 4483,
+      "sha256": "ead6a8671693ce9036edd62b75cfd514bc3caf4eaa27b77b1ab0a736e5dc41c2",
+      "committed": true
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_on/RUN_CONTEXT.json",
+      "bytes": 2029,
+      "sha256": "9513c0d23412ecf27eb0a90c4119d4582a579d6ea349008181d9a38ac621ee74",
+      "committed": true
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_on/STOP_after.json",
+      "bytes": 725,
+      "sha256": "cc653402185644ed16411223f1de54b1e256c0023ccd1f3fb8cb169af84771f8",
+      "committed": true
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_on/stop_after.log",
+      "bytes": 103,
+      "sha256": "30054917c6e11daa820d1f5603f75738044f481575d8fc6695876af0645e06be",
+      "committed": true
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_on/STOP_before.json",
+      "bytes": 130,
+      "sha256": "b837b3e364d81b3b574deb8a4066c5e8a1a784eb6d8a6a1f775597b149c6c684",
+      "committed": true
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_on/stop_before.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "committed": true
+    },
+    {
+      "path": "micro/MICRO_RUN_manualprio_on/SUMMARY.json",
+      "bytes": 5156,
+      "sha256": "5396ea4a837b24c62042eefc7713f6cf095825c0746f7ca19c496a77bafb727f",
+      "committed": true
+    },
+    {
+      "path": "micro/runner_stdout.log",
+      "bytes": 692,
+      "sha256": "2c7e665cca40dc0459b3973fefce99ba709a65bf1b9fbca261840895bd6554f0",
+      "committed": true
+    },
+    {
+      "path": "PROFILE_HASHES_AFTER.json",
+      "bytes": 1135,
+      "sha256": "d7b73f210d2e962191c9d3d5481b1f8653109eff4a89e27de490d7424d9261ec",
+      "committed": true
+    },
+    {
+      "path": "PROFILE_HASHES_BEFORE.json",
+      "bytes": 1135,
+      "sha256": "88d88517a76b5bf718374de60cf356a5c672206ea540455c5b14d44035150e19",
+      "committed": true
+    },
+    {
+      "path": "RELOCK_DECISIONS.json",
+      "bytes": 1269,
+      "sha256": "a6d19ae94bdcd5a4eb6702738b0fdcbaf8b80c5b805b653788556a3ff9ac9448",
+      "committed": true
+    },
+    {
+      "path": "scripts/__pycache__/common.cpython-313.pyc",
+      "bytes": 13372,
+      "sha256": "ec7e089bf01c86f5c394df29e8041023d76dc2a63f3ccf3dfa06a5437255424a",
+      "committed": false
+    },
+    {
+      "path": "scripts/__pycache__/gate_diff.cpython-313.pyc",
+      "bytes": 3483,
+      "sha256": "ae836fa6d2814451f0ef4e82c89f0a147a8316894f90ffd349af656ca362e1d1",
+      "committed": false
+    },
+    {
+      "path": "scripts/__pycache__/probe_lib.cpython-313.pyc",
+      "bytes": 9572,
+      "sha256": "f45821470d47de2b50b16e6db81f2e2e1130fd93f7f91d5c69a8b143627aa0f5",
+      "committed": false
+    },
+    {
+      "path": "scripts/common.py",
+      "bytes": 6959,
+      "sha256": "cd7fbfdbee887f1513c7add64c2df16f7a01229f488208dd862344ca2ec5dd88",
+      "committed": true
+    },
+    {
+      "path": "scripts/finalize.py",
+      "bytes": 16697,
+      "sha256": "a467a60ec975690c4b46bdf5b50423f2e7510fe9334fdb053f888b2573c69c43",
+      "committed": true
+    },
+    {
+      "path": "scripts/fire_rows.py",
+      "bytes": 1638,
+      "sha256": "f18d13d91cececdadebdc5e88cc1176ebbcef2bd195d449701d8f67759cf9745",
+      "committed": true
+    },
+    {
+      "path": "scripts/food_rows.py",
+      "bytes": 1073,
+      "sha256": "1c6f1ea951be521bdcba53c406c5a086d8665197615df0d2104f8b2417397baa",
+      "committed": true
+    },
+    {
+      "path": "scripts/gate_diff.py",
+      "bytes": 1564,
+      "sha256": "76166f256bae8eb227e6601a55a274c6a95b9cf38ae0e33148568b918f947ece",
+      "committed": true
+    },
+    {
+      "path": "scripts/guard.py",
+      "bytes": 6129,
+      "sha256": "99e9c0635b20921836ed1ac570afb3c2aa1c457c3eeb96f754f3c936c3c28818",
+      "committed": true
+    },
+    {
+      "path": "scripts/idle_probe.py",
+      "bytes": 881,
+      "sha256": "cac5a50a658720ae820bed0bb16711df2e60319f3c23c66ad80a17ee31e99caf",
+      "committed": true
+    },
+    {
+      "path": "scripts/launch_load.py",
+      "bytes": 10372,
+      "sha256": "b1251f628b61579cd537aba8080edacf5558bd65a3b8ffc54785d96d096bb0c7",
+      "committed": true
+    },
+    {
+      "path": "scripts/ledger_peek.py",
+      "bytes": 788,
+      "sha256": "dc89749f7c892056d93da6b04e82c82d9d3ff0a5f0a4668cb2fffc488fc79d15",
+      "committed": true
+    },
+    {
+      "path": "scripts/lp_probe.py",
+      "bytes": 9926,
+      "sha256": "391e9a153100f45e8a299ea304e00a5f9e6c65e10ac12ea1e235b11a14b53e2b",
+      "committed": true
+    },
+    {
+      "path": "scripts/micro_metrics.py",
+      "bytes": 10820,
+      "sha256": "a2441b1f2ccfb984b366d3782fe98897a2b0859139aa1b578798001f3e287d0f",
+      "committed": true
+    },
+    {
+      "path": "scripts/micro_runner.py",
+      "bytes": 17448,
+      "sha256": "1cc5b100a9b0506c0624ab9946a3b6c842cf00e01d5767251ca2b0002a6a438d",
+      "committed": true
+    },
+    {
+      "path": "scripts/probe_lib.py",
+      "bytes": 5577,
+      "sha256": "014bc78b5669c44765550aaac4fdc6badf12e0ebe567efb51a8c2a04dfa031d4",
+      "committed": true
+    },
+    {
+      "path": "scripts/sent_rows.py",
+      "bytes": 429,
+      "sha256": "e79f445bf7bd430f95723726d9ee6e69e671f6a593da9874cbeab8453f1fb8e0",
+      "committed": true
+    },
+    {
+      "path": "scripts/stop_rw.py",
+      "bytes": 6074,
+      "sha256": "bd683764cb5b999e69c9888efd8e523f74ebcaa7d08d4be5590a0ba0fdc48ae2",
+      "committed": true
+    },
+    {
+      "path": "SECRET_SCAN.json",
+      "bytes": 144,
+      "sha256": "18d6393a996b2351771a5694c0f1a6f20acd8ae51d53521f60e0efe3bb8ed1a6",
+      "committed": true
+    },
+    {
+      "path": "work/GUARD_AFTER.json",
+      "bytes": 10783,
+      "sha256": "75da04be8c36e258dc8970a5b821e4b846c90660e4b4f78bf835dbaa68f21254",
+      "committed": true
+    },
+    {
+      "path": "work/GUARD_BEFORE.json",
+      "bytes": 9041,
+      "sha256": "62036b2a54734a1ea185b99d3a51d2f95e638d49d50d5d349fa7e075c2346c53",
+      "committed": true
+    },
+    {
+      "path": "work/STAGE_PATHS.txt",
+      "bytes": 6829,
+      "sha256": "92da5a88c9c5adff62ca924ea962c61bf37d43cf2613f1f3b5668e0a121b72f5",
+      "committed": false
+    }
+  ]
+}

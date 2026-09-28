@@ -1,0 +1,291 @@
+{
+  "schema": "OUTCOME_FIXES_LP_RESULTS_V1",
+  "save": "outcomefix_LP",
+  "source": "outcomefix_live_probe",
+  "started_utc": "2026-09-28T15:36:28.193391+00:00",
+  "game_before": {
+    "game_tick": 294351,
+    "colony_wealth": 12368.502,
+    "colonist_count": 2,
+    "storyteller": "Randy",
+    "is_paused": false,
+    "program_state": "Playing",
+    "current_view": "Map",
+    "is_settings_open": false,
+    "is_mod_settings_open": false,
+    "map_count": 1
+  },
+  "pause": {
+    "intent_id": "a6782948-aad4-429b-81af-bacb7f57dbf5",
+    "source": "outcomefix_live_probe",
+    "kind": "pause",
+    "args": {
+      "query": {
+        "speed": 0
+      }
+    },
+    "tick": 294353,
+    "result": "SUCCESS",
+    "elapsed_ms": 932.6,
+    "outcome_class": "VERIFIED_EFFECT",
+    "category": null,
+    "api_error": null,
+    "response_data": null,
+    "utc_done": "2026-09-28T15:36:29.227626+00:00"
+  },
+  "game_after_pause": {
+    "game_tick": 294382,
+    "colony_wealth": 12368.502,
+    "colonist_count": 2,
+    "storyteller": "Randy",
+    "is_paused": true,
+    "program_state": "Playing",
+    "current_view": "Map",
+    "is_settings_open": false,
+    "is_mod_settings_open": false,
+    "map_count": 1
+  },
+  "LP-01": {
+    "things_read_ok": true,
+    "forbidden_leather_candidates": [
+      20493,
+      20487,
+      20488,
+      20489,
+      20490,
+      20491,
+      20492
+    ],
+    "target": {
+      "thing_id": 20493,
+      "def_name": "Leather_Pig",
+      "label": "pigskin x14",
+      "categories": [
+        "Leathers"
+      ],
+      "position": {
+        "x": 238,
+        "y": 0,
+        "z": 95
+      },
+      "stack_count": 14,
+      "is_forbidden": true
+    },
+    "steps": [
+      {
+        "step": "unforbid",
+        "requested_forbidden": false,
+        "mutation": {
+          "intent_id": "3cb9f768-283c-440f-b8a7-a168b48f2eac",
+          "source": "outcomefix_live_probe",
+          "kind": "set_forbidden",
+          "args": {
+            "body": {
+              "thing_ids": [
+                20493
+              ],
+              "map_id": 0,
+              "forbidden": false
+            }
+          },
+          "tick": 294382,
+          "result": "SUCCESS",
+          "elapsed_ms": 999.1,
+          "outcome_class": "SUBMITTED_UNVERIFIED",
+          "category": "READBACK_FRESH",
+          "api_error": null,
+          "response_data": null,
+          "utc_done": "2026-09-28T15:36:31.377698+00:00"
+        },
+        "harness_readback_is_forbidden": false,
+        "harness_read_ok": true,
+        "harness_transition_observed": true,
+        "executor_verified_effect": false,
+        "other_things_diff_vs_previous": {
+          "changed_count": 0,
+          "changed": {},
+          "added": [],
+          "removed": []
+        }
+      },
+      {
+        "step": "forbid",
+        "requested_forbidden": true,
+        "mutation": {
+          "intent_id": "b9b8865b-734c-4b8d-823a-1eabdede4ca1",
+          "source": "outcomefix_live_probe",
+          "kind": "set_forbidden",
+          "args": {
+            "body": {
+              "thing_ids": [
+                20493
+              ],
+              "map_id": 0,
+              "forbidden": true
+            }
+          },
+          "tick": 294382,
+          "result": "SUCCESS",
+          "elapsed_ms": 1046.7,
+          "outcome_class": "VERIFIED_EFFECT",
+          "category": "READBACK_FRESH",
+          "api_error": null,
+          "response_data": null,
+          "utc_done": "2026-09-28T15:36:33.026601+00:00"
+        },
+        "harness_readback_is_forbidden": true,
+        "harness_read_ok": true,
+        "harness_transition_observed": true,
+        "executor_verified_effect": true,
+        "other_things_diff_vs_previous": {
+          "changed_count": 0,
+          "changed": {},
+          "added": [],
+          "removed": []
+        }
+      }
+    ],
+    "final_vs_initial_all_things": {
+      "changed_count": 0,
+      "changed": {},
+      "added": [],
+      "removed": []
+    },
+    "save_state_restored": true,
+    "no_other_thing_changed": true,
+    "classification": "FAIL"
+  },
+  "research_progress_shape": {
+    "route": "GET /api/v1/research/progress",
+    "ok": true,
+    "keys": [
+      "analyzed_things_completed",
+      "can_start_now",
+      "description",
+      "hidden_prerequisites",
+      "is_finished",
+      "label",
+      "name",
+      "player_has_any_appropriate_research_bench",
+      "prerequisites",
+      "progress",
+      "progress_percent",
+      "required_analyzed_thing_count",
+      "required_by_this",
+      "research_points"
+    ],
+    "name": "none",
+    "raw": {
+      "name": "none",
+      "label": "None",
+      "progress": 0,
+      "research_points": 0,
+      "description": "None",
+      "is_finished": false,
+      "can_start_now": false,
+      "player_has_any_appropriate_research_bench": false,
+      "required_analyzed_thing_count": 0,
+      "analyzed_things_completed": 0,
+      "prerequisites": [],
+      "hidden_prerequisites": [],
+      "required_by_this": [],
+      "progress_percent": 0.0
+    }
+  },
+  "LP-03": {
+    "work_tables_read_ok": true,
+    "work_tables_error": null,
+    "work_tables": [],
+    "bills_before": [],
+    "target_building_id": null,
+    "target_bill": null,
+    "load_id_source": "sentinel (no bill on map)",
+    "load_id_sent": 1,
+    "steps": [
+      {
+        "step": "bill_update",
+        "mutation": {
+          "intent_id": "12c310e7-4e3b-4054-9d31-0c962873946d",
+          "source": "outcomefix_live_probe",
+          "kind": "bill_update",
+          "args": {
+            "body": {
+              "load_id": 1,
+              "repeat_count": 1
+            }
+          },
+          "tick": 294382,
+          "result": "REJECTED",
+          "elapsed_ms": 504.7,
+          "outcome_class": "GAME_REJECTED",
+          "category": null,
+          "api_error": "Internal server error: Required parameter 'building_id' was not found or is empty.",
+          "response_data": null,
+          "utc_done": "2026-09-28T15:36:34.201297+00:00"
+        },
+        "readback": null
+      },
+      {
+        "step": "bill_suspend",
+        "mutation": {
+          "intent_id": "42b0372e-6b7e-4a91-8f83-d29999585439",
+          "source": "outcomefix_live_probe",
+          "kind": "bill_suspend",
+          "args": {
+            "body": {
+              "load_id": 1,
+              "suspended": true
+            }
+          },
+          "tick": 294382,
+          "result": "REJECTED",
+          "elapsed_ms": 486.1,
+          "outcome_class": "GAME_REJECTED",
+          "category": null,
+          "api_error": "Internal server error: Required parameter 'building_id' was not found or is empty.",
+          "response_data": null,
+          "utc_done": "2026-09-28T15:36:35.234348+00:00"
+        },
+        "readback": null
+      },
+      {
+        "step": "bill_delete",
+        "mutation": {
+          "intent_id": "e33fc320-02c4-40de-ba1b-c17d879235b2",
+          "source": "outcomefix_live_probe",
+          "kind": "bill_delete",
+          "args": {
+            "query": {
+              "load_id": 1
+            },
+            "body": {}
+          },
+          "tick": 294382,
+          "result": "REJECTED",
+          "elapsed_ms": 503.6,
+          "outcome_class": "GAME_REJECTED",
+          "category": null,
+          "api_error": "Internal server error: Required parameter 'building_id' was not found or is empty.",
+          "response_data": null,
+          "utc_done": "2026-09-28T15:36:36.267373+00:00"
+        },
+        "readback": null
+      }
+    ],
+    "classification": "RECORDED"
+  },
+  "game_end": {
+    "game_tick": 294382,
+    "colony_wealth": 12368.502,
+    "colonist_count": 2,
+    "storyteller": "Randy",
+    "is_paused": true,
+    "program_state": "Playing",
+    "current_view": "Map",
+    "is_settings_open": false,
+    "is_mod_settings_open": false,
+    "map_count": 1
+  },
+  "mutations_sent_by_this_script": 6,
+  "finished_utc": "2026-09-28T15:36:36.798611+00:00"
+}

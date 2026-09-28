@@ -1,0 +1,192 @@
+{
+  "schema": "OUTCOME_FIXES_LIVE_CHECKS_V1",
+  "profile": "isolated runtime/rimworld_data; Prefs pinned (automaticPauseMode=Never, pauseOnLoad=False, runInBackground=True); ModsConfig exact 8-mod order; RIMAPI 1.10.0 DLL pinned",
+  "writer": "ActionExecutor only (probe_lib.Session wires Observer.refresh_readback exactly like cli._runtime)",
+  "focus_calls": 0,
+  "LP-01": {
+    "save": "outcomefix_LP (byte copy of gateb_frozen_base, sha af6a572e...)",
+    "target": {
+      "thing_id": 20493,
+      "def_name": "Leather_Pig",
+      "label": "pigskin x14",
+      "categories": [
+        "Leathers"
+      ],
+      "position": {
+        "x": 238,
+        "y": 0,
+        "z": 95
+      },
+      "stack_count": 14,
+      "is_forbidden": true
+    },
+    "game_paused_during_probe": true,
+    "attempt_1": {
+      "classification_harness_strict": "FAIL",
+      "steps": [
+        {
+          "step": "unforbid",
+          "result": "SUCCESS",
+          "outcome_class": "SUBMITTED_UNVERIFIED",
+          "category": "READBACK_FRESH",
+          "api_error": null,
+          "response_data": null,
+          "harness_readback_is_forbidden": false,
+          "other_things_changed": 0
+        },
+        {
+          "step": "forbid",
+          "result": "SUCCESS",
+          "outcome_class": "VERIFIED_EFFECT",
+          "category": "READBACK_FRESH",
+          "api_error": null,
+          "response_data": null,
+          "harness_readback_is_forbidden": true,
+          "other_things_changed": 0
+        }
+      ],
+      "save_state_restored": true,
+      "no_other_thing_changed": true,
+      "explanation": "game transitions observed both ways by harness readback, but the executor labelled the unforbid SUBMITTED_UNVERIFIED: the probe observer had never run a strategic poll, so the executor before-state had no things rows (effect_before None) and classify_outcome requires effect_before False for VERIFIED_EFFECT. The forbid step had a before-state (filled by the first fresh readback) and was VERIFIED_EFFECT."
+    },
+    "attempt_2_primed": {
+      "why": "one bounded re-run with the observer primed by one strategic poll (production loop condition)",
+      "primed_things_rows": 1691,
+      "classification": "PASS",
+      "steps": [
+        {
+          "step": "unforbid",
+          "result": "SUCCESS",
+          "outcome_class": "VERIFIED_EFFECT",
+          "category": "READBACK_FRESH",
+          "api_error": null,
+          "response_data": null,
+          "harness_readback_is_forbidden": false,
+          "other_things_changed": 0
+        },
+        {
+          "step": "forbid",
+          "result": "SUCCESS",
+          "outcome_class": "VERIFIED_EFFECT",
+          "category": "READBACK_FRESH",
+          "api_error": null,
+          "response_data": null,
+          "harness_readback_is_forbidden": true,
+          "other_things_changed": 0
+        }
+      ],
+      "save_state_restored": true,
+      "no_other_thing_changed": true
+    },
+    "adr_equip_s5_criteria": {
+      "both_transitions_observed_in_readback": true,
+      "no_other_thing_changed_state": true,
+      "response_recorded_per_post": true,
+      "result": "PASS"
+    },
+    "result": "PASS",
+    "finding": "cold-start labelling: the first fresh-readback write before any strategic snapshot is labelled SUBMITTED_UNVERIFIED (conservative, never a false VERIFIED_EFFECT); seen in both micro-runs on the first Firefighter write (~20 s after controller start)"
+  },
+  "research_progress_live_shape": {
+    "route": "GET /api/v1/research/progress",
+    "keys": [
+      "analyzed_things_completed",
+      "can_start_now",
+      "description",
+      "hidden_prerequisites",
+      "is_finished",
+      "label",
+      "name",
+      "player_has_any_appropriate_research_bench",
+      "prerequisites",
+      "progress",
+      "progress_percent",
+      "required_analyzed_thing_count",
+      "required_by_this",
+      "research_points"
+    ],
+    "name_when_unset": "none",
+    "prior_live_evidence": "dialog_thaw_probe/20260928_164121 research probe: name == defName (ColoredLights)",
+    "product_path": "set_research VERIFIED_EFFECT (READBACK_FRESH) in both micro-runs (RecurveBow)"
+  },
+  "LP-03": {
+    "classification": "RECORDED (no fix)",
+    "work_tables_on_map": 0,
+    "load_id_sent": 1,
+    "load_id_source": "sentinel (no bill on map)",
+    "steps": [
+      {
+        "step": "bill_update",
+        "result": "REJECTED",
+        "outcome_class": "GAME_REJECTED",
+        "api_error": "Internal server error: Required parameter 'building_id' was not found or is empty."
+      },
+      {
+        "step": "bill_suspend",
+        "result": "REJECTED",
+        "outcome_class": "GAME_REJECTED",
+        "api_error": "Internal server error: Required parameter 'building_id' was not found or is empty."
+      },
+      {
+        "step": "bill_delete",
+        "result": "REJECTED",
+        "outcome_class": "GAME_REJECTED",
+        "api_error": "Internal server error: Required parameter 'building_id' was not found or is empty."
+      }
+    ],
+    "conclusion": "current bill DTO shape (load_id) fails loudly: RIMAPI 1.10.0 requires query building_id (and bill_id) -> GAME_REJECTED on update/suspend/remove. Confirms MUTATION_ROOT_CAUSES MISMATCH_LIKELY_LOUD as VERIFIED_LIVE. Success path not testable: 0 work tables on this save and the corrected shape is not allowlisted (fix not authorized)."
+  },
+  "mutations_sent": {
+    "lp_pass_1": 6,
+    "lp01_primed": 2
+  },
+  "guard_after": {
+    "utc": "2026-09-28T16:11:58.854306+00:00",
+    "checks": {
+      "normal_profile_unchanged": true,
+      "protected_saves_unchanged": true,
+      "base_saves_match_recorded": true,
+      "other_isolated_saves_unchanged": true,
+      "rimapi_mod_tree_unchanged": true,
+      "rimapi_dll_pinned": true,
+      "bridge_dll_unchanged": true,
+      "modsconfig_unchanged": true,
+      "modsconfig_order_exact": true,
+      "prefs_unchanged": true,
+      "env_unchanged": true,
+      "src_tree_unchanged": true,
+      "git_head_unchanged": true
+    },
+    "all_ok": true,
+    "changed_isolated_saves": [
+      "Autosave-1.rws",
+      "Autosave-2.rws",
+      "Autosave-3.rws",
+      "Autosave-4.rws",
+      "Autosave-5.rws"
+    ],
+    "new_isolated_saves": [
+      "outcomefix_LP.rws"
+    ],
+    "protected_saves": {
+      "gateb_frozen_base.rws": {
+        "before": "af6a572e51ee2120e7eff438f666fe6940e0d7abba967d85a0cb11705efc87ff",
+        "after": "af6a572e51ee2120e7eff438f666fe6940e0d7abba967d85a0cb11705efc87ff"
+      },
+      "v21_base_manualprio.rws": {
+        "before": "6e487aef8da536aa6375a71880b2754122f09402ccc55b91dff0578da6694941",
+        "after": "6e487aef8da536aa6375a71880b2754122f09402ccc55b91dff0578da6694941"
+      },
+      "rimplayer_A.rws": {
+        "before": "37f5e282bb10bbe39cde39c5514b7f61de7cecae675edc55ffd28f1806af0a4c",
+        "after": "37f5e282bb10bbe39cde39c5514b7f61de7cecae675edc55ffd28f1806af0a4c"
+      },
+      "rimplayer_B.rws": {
+        "before": "4061b2a02e02a6b01935a9f1dd4f62b34081b3bc9834cb59fef82e2ea0542190",
+        "after": "4061b2a02e02a6b01935a9f1dd4f62b34081b3bc9834cb59fef82e2ea0542190"
+      }
+    },
+    "normal_profile_sha_before": "ff3f6033af1e7d99d3981d2698cc39d5126cfd07687cb4e53bc5b795808dce3c",
+    "normal_profile_sha_after": "ff3f6033af1e7d99d3981d2698cc39d5126cfd07687cb4e53bc5b795808dce3c"
+  }
+}

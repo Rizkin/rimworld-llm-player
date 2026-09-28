@@ -1,0 +1,68 @@
+{
+  "schema": "OUTCOME_FIXES_MICRO_RUN_V1",
+  "label": "manualprio_off",
+  "base_save": "gateb_frozen_base",
+  "base_save_sha256": "af6a572e51ee2120e7eff438f666fe6940e0d7abba967d85a0cb11705efc87ff",
+  "save_prefix": "ofmicro_off_",
+  "disposable_save": "ofmicro_off_A",
+  "controller_cmd": "-u -m rimplayer run --hybrid-ai --max-days 50",
+  "run_budget_s": 900.0,
+  "started_utc": "2026-09-28T15:38:37.355774+00:00",
+  "harness_focus_calls": 0,
+  "harness_rimapi_requests_during_controller": 0,
+  "global_checks_before": {
+    "utc": "2026-09-28T15:38:37.355786+00:00",
+    "tag": "manualprio_off_before",
+    "profile_unchanged": true,
+    "env_unchanged": true,
+    "src_tree_unchanged": true,
+    "git_head_unchanged": true,
+    "rimapi_dll_pinned": true,
+    "base_saves_match": true,
+    "modsconfig_exact": true
+  },
+  "stop_before": {
+    "exit_code": 0,
+    "started_utc": "2026-09-28T15:38:38.016410+00:00",
+    "pids_before": [],
+    "focus_calls": 0,
+    "result": "NOT_RUNNING"
+  },
+  "disposable_save_sha256_at_copy": "af6a572e51ee2120e7eff438f666fe6940e0d7abba967d85a0cb11705efc87ff",
+  "launch_load": {
+    "exit_code": 0,
+    "wall_s": 49.7,
+    "ok": true,
+    "blocker": null,
+    "popen_pid": 44148,
+    "load_result": "ACCEPTED_PENDING",
+    "load_to_playable_s": 11.8,
+    "post_load_state": {
+      "game_tick": 293491,
+      "living_colonists": 2,
+      "paused": false,
+      "program_state": "Playing",
+      "windows": [
+        "ImmediateWindow",
+        "EditWindow_Log",
+        "ImmediateWindow"
+      ]
+    },
+    "prefs_values_after_load": {
+      "automaticPauseMode": "Never",
+      "pauseOnLoad": "False",
+      "runInBackground": "True"
+    },
+    "modsconfig_order_exact": true,
+    "rimapi_version": {
+      "rim_world_version": "1.5.4063",
+      "mod_version": "1.10.0",
+      "api_version": "v1"
+    },
+    "focus_calls": 0
+  },
+  "controller": {
+    "pid": 16676,
+    "spawn_utc": "2026-09-28T15:39:28.626147+00:00"
+  }
+}

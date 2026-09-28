@@ -1,0 +1,144 @@
+{
+  "schema": "OUTCOME_FIXES_LP01_PRIMED_V1",
+  "save": "outcomefix_LP",
+  "source": "outcomefix_live_probe",
+  "started_utc": "2026-09-28T15:37:18.512878+00:00",
+  "why": "first pass: executor before-state had no things snapshot (observer never strategic-polled) -> effect_before None -> SUBMITTED_UNVERIFIED on unforbid",
+  "game_before": {
+    "game_tick": 294382,
+    "colony_wealth": 12368.502,
+    "colonist_count": 2,
+    "storyteller": "Randy",
+    "is_paused": true,
+    "program_state": "Playing",
+    "current_view": "Map",
+    "is_settings_open": false,
+    "is_mod_settings_open": false,
+    "map_count": 1
+  },
+  "primed_things_rows": 1691,
+  "LP-01": {
+    "things_read_ok": true,
+    "forbidden_leather_candidates": [
+      20493,
+      20487,
+      20488,
+      20489,
+      20490,
+      20491,
+      20492
+    ],
+    "target": {
+      "thing_id": 20493,
+      "def_name": "Leather_Pig",
+      "label": "pigskin x14",
+      "categories": [
+        "Leathers"
+      ],
+      "position": {
+        "x": 238,
+        "y": 0,
+        "z": 95
+      },
+      "stack_count": 14,
+      "is_forbidden": true
+    },
+    "steps": [
+      {
+        "step": "unforbid",
+        "requested_forbidden": false,
+        "mutation": {
+          "intent_id": "ca3ccb58-b93e-471f-8598-2d8eddeed5d7",
+          "source": "outcomefix_live_probe",
+          "kind": "set_forbidden",
+          "args": {
+            "body": {
+              "thing_ids": [
+                20493
+              ],
+              "map_id": 0,
+              "forbidden": false
+            }
+          },
+          "tick": 294382,
+          "result": "SUCCESS",
+          "elapsed_ms": 1047.4,
+          "outcome_class": "VERIFIED_EFFECT",
+          "category": "READBACK_FRESH",
+          "api_error": null,
+          "response_data": null,
+          "utc_done": "2026-09-28T15:37:21.145827+00:00"
+        },
+        "harness_readback_is_forbidden": false,
+        "harness_read_ok": true,
+        "harness_transition_observed": true,
+        "executor_verified_effect": true,
+        "other_things_diff_vs_previous": {
+          "changed_count": 0,
+          "changed": {},
+          "added": [],
+          "removed": []
+        }
+      },
+      {
+        "step": "forbid",
+        "requested_forbidden": true,
+        "mutation": {
+          "intent_id": "d040f586-1ac1-4c0f-b20c-7b4805cdb618",
+          "source": "outcomefix_live_probe",
+          "kind": "set_forbidden",
+          "args": {
+            "body": {
+              "thing_ids": [
+                20493
+              ],
+              "map_id": 0,
+              "forbidden": true
+            }
+          },
+          "tick": 294382,
+          "result": "SUCCESS",
+          "elapsed_ms": 1077.7,
+          "outcome_class": "VERIFIED_EFFECT",
+          "category": "READBACK_FRESH",
+          "api_error": null,
+          "response_data": null,
+          "utc_done": "2026-09-28T15:37:22.828384+00:00"
+        },
+        "harness_readback_is_forbidden": true,
+        "harness_read_ok": true,
+        "harness_transition_observed": true,
+        "executor_verified_effect": true,
+        "other_things_diff_vs_previous": {
+          "changed_count": 0,
+          "changed": {},
+          "added": [],
+          "removed": []
+        }
+      }
+    ],
+    "final_vs_initial_all_things": {
+      "changed_count": 0,
+      "changed": {},
+      "added": [],
+      "removed": []
+    },
+    "save_state_restored": true,
+    "no_other_thing_changed": true,
+    "classification": "PASS"
+  },
+  "game_end": {
+    "game_tick": 294382,
+    "colony_wealth": 12368.502,
+    "colonist_count": 2,
+    "storyteller": "Randy",
+    "is_paused": true,
+    "program_state": "Playing",
+    "current_view": "Map",
+    "is_settings_open": false,
+    "is_mod_settings_open": false,
+    "map_count": 1
+  },
+  "mutations_sent_by_this_script": 2,
+  "finished_utc": "2026-09-28T15:37:23.432955+00:00"
+}

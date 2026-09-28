@@ -1,0 +1,16 @@
+{
+  "mypy": {
+    "baseline_count": 11,
+    "final_count": 11,
+    "new": [],
+    "resolved": [],
+    "identical": true
+  },
+  "ruff_statistics": {
+    "baseline_count": 8,
+    "final_count": 8,
+    "new": [],
+    "resolved": [],
+    "identical": true
+  }
+}

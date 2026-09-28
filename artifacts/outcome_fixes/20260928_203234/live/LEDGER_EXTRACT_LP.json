@@ -1,0 +1,118 @@
+{
+  "db_sha256": "424abd63af6ef254918ef088712d1d6baf014a45aa7852d31766b7cbe70cbf5c",
+  "actions_total": 10,
+  "rows_kept": 10,
+  "filter": "work-priority/forbid/research/pause/bill rows + every delivered row",
+  "rows": [
+    {
+      "created_at": "2026-09-28T15:36:03.530335+00:00",
+      "game_tick": 0,
+      "source": "saves",
+      "kind": "load_game",
+      "semantic": "load_game",
+      "args_json": "{\"body\": {\"file_name\": \"outcomefix_LP\", \"skip_mod_mismatch\": true}}",
+      "result": "ACCEPTED_PENDING",
+      "outcome_class": "SUBMITTED_UNVERIFIED",
+      "category": null
+    },
+    {
+      "created_at": "2026-09-28T15:36:29.224295+00:00",
+      "game_tick": 294355,
+      "source": "outcomefix_live_probe",
+      "kind": "pause",
+      "semantic": "pause",
+      "args_json": "{\"query\": {\"speed\": 0}}",
+      "result": "SUCCESS",
+      "outcome_class": "VERIFIED_EFFECT",
+      "category": null
+    },
+    {
+      "created_at": "2026-09-28T15:36:31.376014+00:00",
+      "game_tick": 294382,
+      "source": "outcomefix_live_probe",
+      "kind": "set_forbidden",
+      "semantic": "set_forbidden",
+      "args_json": "{\"body\": {\"thing_ids\": [20493], \"map_id\": 0, \"forbidden\": false}}",
+      "result": "SUCCESS",
+      "outcome_class": "SUBMITTED_UNVERIFIED",
+      "category": "READBACK_FRESH"
+    },
+    {
+      "created_at": "2026-09-28T15:36:33.022885+00:00",
+      "game_tick": 294382,
+      "source": "outcomefix_live_probe",
+      "kind": "set_forbidden",
+      "semantic": "set_forbidden",
+      "args_json": "{\"body\": {\"thing_ids\": [20493], \"map_id\": 0, \"forbidden\": true}}",
+      "result": "SUCCESS",
+      "outcome_class": "VERIFIED_EFFECT",
+      "category": "READBACK_FRESH"
+    },
+    {
+      "created_at": "2026-09-28T15:36:34.198539+00:00",
+      "game_tick": 294382,
+      "source": "outcomefix_live_probe",
+      "kind": "bill_update",
+      "semantic": "bill_update",
+      "args_json": "{\"body\": {\"load_id\": 1, \"repeat_count\": 1}}",
+      "result": "REJECTED",
+      "outcome_class": "GAME_REJECTED",
+      "category": null
+    },
+    {
+      "created_at": "2026-09-28T15:36:35.231427+00:00",
+      "game_tick": 294382,
+      "source": "outcomefix_live_probe",
+      "kind": "bill_suspend",
+      "semantic": "bill_suspend",
+      "args_json": "{\"body\": {\"load_id\": 1, \"suspended\": true}}",
+      "result": "REJECTED",
+      "outcome_class": "GAME_REJECTED",
+      "category": null
+    },
+    {
+      "created_at": "2026-09-28T15:36:36.265507+00:00",
+      "game_tick": 294382,
+      "source": "outcomefix_live_probe",
+      "kind": "bill_delete",
+      "semantic": "bill_delete",
+      "args_json": "{\"query\": {\"load_id\": 1}, \"body\": {}}",
+      "result": "REJECTED",
+      "outcome_class": "GAME_REJECTED",
+      "category": null
+    },
+    {
+      "created_at": "2026-09-28T15:37:21.140965+00:00",
+      "game_tick": 294382,
+      "source": "outcomefix_live_probe",
+      "kind": "set_forbidden",
+      "semantic": "set_forbidden",
+      "args_json": "{\"body\": {\"thing_ids\": [20493], \"map_id\": 0, \"forbidden\": false}}",
+      "result": "SUCCESS",
+      "outcome_class": "VERIFIED_EFFECT",
+      "category": "READBACK_FRESH"
+    },
+    {
+      "created_at": "2026-09-28T15:37:22.824231+00:00",
+      "game_tick": 294382,
+      "source": "outcomefix_live_probe",
+      "kind": "set_forbidden",
+      "semantic": "set_forbidden",
+      "args_json": "{\"body\": {\"thing_ids\": [20493], \"map_id\": 0, \"forbidden\": true}}",
+      "result": "SUCCESS",
+      "outcome_class": "VERIFIED_EFFECT",
+      "category": "READBACK_FRESH"
+    },
+    {
+      "created_at": "2026-09-28T15:37:50.257462+00:00",
+      "game_tick": 294382,
+      "source": "outcomefix_harness_stop",
+      "kind": "quit_game",
+      "semantic": "quit_game",
+      "args_json": "{\"body\": {}}",
+      "result": "ACCEPTED_PENDING",
+      "outcome_class": "SUBMITTED_UNVERIFIED",
+      "category": null
+    }
+  ]
+}

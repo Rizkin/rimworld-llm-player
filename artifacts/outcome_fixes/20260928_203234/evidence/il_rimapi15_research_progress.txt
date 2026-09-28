@@ -1,0 +1,491 @@
+== TYPE RIMAPI.Controllers.ResearchController
+ -- System.Threading.Tasks.Task RIMAPI.Controllers.ResearchController::GetResearchProgress(System.Net.HttpListenerContext context)  [[System.Runtime.CompilerServices.AsyncStateMachineAttribute(typeof(RIMAPI.Controllers.ResearchController+<GetResearchProgress>d__2))]] [[System.Diagnostics.DebuggerStepThroughAttribute()]] [[RIMAPI.Core.GetAttribute("/api/v1/research/progress")]]
+  IL_0000: newobj RIMAPI.Controllers.ResearchController+<GetResearchProgress>d__2::.ctor()
+  IL_0005: stloc.0 
+  IL_0006: ldloc.0 
+  IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Create()
+  IL_000C: stfld System.Runtime.CompilerServices.AsyncTaskMethodBuilder RIMAPI.Controllers.ResearchController+<GetResearchProgress>d__2::<>t__builder
+  IL_0011: ldloc.0 
+  IL_0012: ldarg.0 
+  IL_0013: stfld RIMAPI.Controllers.ResearchController RIMAPI.Controllers.ResearchController+<GetResearchProgress>d__2::<>4__this
+  IL_0018: ldloc.0 
+  IL_0019: ldarg.1 
+  IL_001A: stfld System.Net.HttpListenerContext RIMAPI.Controllers.ResearchController+<GetResearchProgress>d__2::context
+  IL_001F: ldloc.0 
+  IL_0020: ldc.i4.m1 
+  IL_0021: stfld System.Int32 RIMAPI.Controllers.ResearchController+<GetResearchProgress>d__2::<>1__state
+  IL_0026: ldloc.0 
+  IL_0027: ldflda System.Runtime.CompilerServices.AsyncTaskMethodBuilder RIMAPI.Controllers.ResearchController+<GetResearchProgress>d__2::<>t__builder
+  IL_002C: ldloca.s 0
+  IL_002E: call System.Void System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Start(RIMAPI.Controllers.ResearchController+<GetResearchProgress>d__2& stateMachine)
+  IL_0033: ldloc.0 
+  IL_0034: ldflda System.Runtime.CompilerServices.AsyncTaskMethodBuilder RIMAPI.Controllers.ResearchController+<GetResearchProgress>d__2::<>t__builder
+  IL_0039: call System.Threading.Tasks.Task System.Runtime.CompilerServices.AsyncTaskMethodBuilder::get_Task()
+  IL_003E: ret 
+ -- System.Threading.Tasks.Task RIMAPI.Controllers.ResearchController::GetResearchProjectByName(System.Net.HttpListenerContext context)  [[System.Runtime.CompilerServices.AsyncStateMachineAttribute(typeof(RIMAPI.Controllers.ResearchController+<GetResearchProjectByName>d__5))]] [[System.Diagnostics.DebuggerStepThroughAttribute()]] [[RIMAPI.Core.GetAttribute("/api/v1/research/project")]]
+  IL_0000: newobj RIMAPI.Controllers.ResearchController+<GetResearchProjectByName>d__5::.ctor()
+  IL_0005: stloc.0 
+  IL_0006: ldloc.0 
+  IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Create()
+  IL_000C: stfld System.Runtime.CompilerServices.AsyncTaskMethodBuilder RIMAPI.Controllers.ResearchController+<GetResearchProjectByName>d__5::<>t__builder
+  IL_0011: ldloc.0 
+  IL_0012: ldarg.0 
+  IL_0013: stfld RIMAPI.Controllers.ResearchController RIMAPI.Controllers.ResearchController+<GetResearchProjectByName>d__5::<>4__this
+  IL_0018: ldloc.0 
+  IL_0019: ldarg.1 
+  IL_001A: stfld System.Net.HttpListenerContext RIMAPI.Controllers.ResearchController+<GetResearchProjectByName>d__5::context
+  IL_001F: ldloc.0 
+  IL_0020: ldc.i4.m1 
+  IL_0021: stfld System.Int32 RIMAPI.Controllers.ResearchController+<GetResearchProjectByName>d__5::<>1__state
+  IL_0026: ldloc.0 
+  IL_0027: ldflda System.Runtime.CompilerServices.AsyncTaskMethodBuilder RIMAPI.Controllers.ResearchController+<GetResearchProjectByName>d__5::<>t__builder
+  IL_002C: ldloca.s 0
+  IL_002E: call System.Void System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Start(RIMAPI.Controllers.ResearchController+<GetResearchProjectByName>d__5& stateMachine)
+  IL_0033: ldloc.0 
+  IL_0034: ldflda System.Runtime.CompilerServices.AsyncTaskMethodBuilder RIMAPI.Controllers.ResearchController+<GetResearchProjectByName>d__5::<>t__builder
+  IL_0039: call System.Threading.Tasks.Task System.Runtime.CompilerServices.AsyncTaskMethodBuilder::get_Task()
+  IL_003E: ret 
+ -- System.Threading.Tasks.Task RIMAPI.Controllers.ResearchController::StopCurrentProject(System.Net.HttpListenerContext context)  [[System.Runtime.CompilerServices.AsyncStateMachineAttribute(typeof(RIMAPI.Controllers.ResearchController+<StopCurrentProject>d__8))]] [[System.Diagnostics.DebuggerStepThroughAttribute()]] [[RIMAPI.Core.PostAttribute("/api/v1/research/stop")]] [[RIMAPI.Core.EndpointMetadataAttribute("Stop the currently active research project")]]
+  IL_0000: newobj RIMAPI.Controllers.ResearchController+<StopCurrentProject>d__8::.ctor()
+  IL_0005: stloc.0 
+  IL_0006: ldloc.0 
+  IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Create()
+  IL_000C: stfld System.Runtime.CompilerServices.AsyncTaskMethodBuilder RIMAPI.Controllers.ResearchController+<StopCurrentProject>d__8::<>t__builder
+  IL_0011: ldloc.0 
+  IL_0012: ldarg.0 
+  IL_0013: stfld RIMAPI.Controllers.ResearchController RIMAPI.Controllers.ResearchController+<StopCurrentProject>d__8::<>4__this
+  IL_0018: ldloc.0 
+  IL_0019: ldarg.1 
+  IL_001A: stfld System.Net.HttpListenerContext RIMAPI.Controllers.ResearchController+<StopCurrentProject>d__8::context
+  IL_001F: ldloc.0 
+  IL_0020: ldc.i4.m1 
+  IL_0021: stfld System.Int32 RIMAPI.Controllers.ResearchController+<StopCurrentProject>d__8::<>1__state
+  IL_0026: ldloc.0 
+  IL_0027: ldflda System.Runtime.CompilerServices.AsyncTaskMethodBuilder RIMAPI.Controllers.ResearchController+<StopCurrentProject>d__8::<>t__builder
+  IL_002C: ldloca.s 0
+  IL_002E: call System.Void System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Start(RIMAPI.Controllers.ResearchController+<StopCurrentProject>d__8& stateMachine)
+  IL_0033: ldloc.0 
+  IL_0034: ldflda System.Runtime.CompilerServices.AsyncTaskMethodBuilder RIMAPI.Controllers.ResearchController+<StopCurrentProject>d__8::<>t__builder
+  IL_0039: call System.Threading.Tasks.Task System.Runtime.CompilerServices.AsyncTaskMethodBuilder::get_Task()
+  IL_003E: ret 
+== TYPE RIMAPI.Helpers.ResearchHelper
+ -- RIMAPI.Models.ResearchProjectDto RIMAPI.Helpers.ResearchHelper::GetResearchProgress()
+  IL_0000: nop 
+  IL_0001: call RimWorld.ResearchManager Verse.Find::get_ResearchManager()
+  IL_0006: stloc.0 
+  IL_0007: ldloc.0 
+  IL_0008: brtrue.s IL_000D
+  IL_000A: ldnull 
+  IL_000B: br.s IL_0014
+  IL_000D: ldloc.0 
+  IL_000E: ldnull 
+  IL_000F: call Verse.ResearchProjectDef RimWorld.ResearchManager::GetProject(RimWorld.KnowledgeCategoryDef category)
+  IL_0014: stloc.1 
+  IL_0015: ldloc.1 
+  IL_0016: ldnull 
+  IL_0017: cgt.un 
+  IL_0019: stloc.2 
+  IL_001A: ldloc.2 
+  IL_001B: brfalse.s IL_0027
+  IL_001D: nop 
+  IL_001E: ldloc.1 
+  IL_001F: call RIMAPI.Models.ResearchProjectDto RIMAPI.Helpers.ResearchHelper::ResearchProjectToDto(Verse.ResearchProjectDef project)
+  IL_0024: stloc.3 
+  IL_0025: br.s IL_002B
+  IL_0027: ldnull 
+  IL_0028: stloc.3 
+  IL_0029: br.s IL_002B
+  IL_002B: ldloc.3 
+  IL_002C: ret 
+ -- RIMAPI.Models.ResearchProjectDto RIMAPI.Helpers.ResearchHelper::ResearchProjectToDto(Verse.ResearchProjectDef project)
+  IL_0000: nop 
+  IL_0001: nop 
+  IL_0002: ldarg.0 
+  IL_0003: ldnull 
+  IL_0004: ceq 
+  IL_0006: stloc.3 
+  IL_0007: ldloc.3 
+  IL_0008: brfalse.s IL_0016
+  IL_000A: nop 
+  IL_000B: ldstr "ResearchProjectToDto received null project"
+  IL_0010: newobj System.Exception::.ctor(System.String message)
+  IL_0015: throw 
+  IL_0016: call RimWorld.ResearchManager Verse.Find::get_ResearchManager()
+  IL_001B: stloc.0 
+  IL_001C: ldloc.0 
+  IL_001D: brtrue.s IL_0026
+  IL_001F: ldc.r4 0
+  IL_0024: br.s IL_002D
+  IL_0026: ldloc.0 
+  IL_0027: ldarg.0 
+  IL_0028: call System.Single RimWorld.ResearchManager::GetProgress(Verse.ResearchProjectDef proj)
+  IL_002D: call System.Int32 UnityEngine.Mathf::RoundToInt(System.Single f)
+  IL_0032: stloc.1 
+  IL_0033: ldloc.1 
+  IL_0034: conv.r4 
+  IL_0035: ldarg.0 
+  IL_0036: callvirt System.Single Verse.ResearchProjectDef::get_CostApparent()
+  IL_003B: clt.un 
+  IL_003D: ldc.i4.0 
+  IL_003E: ceq 
+  IL_0040: stloc.2 
+  IL_0041: newobj RIMAPI.Models.ResearchProjectDto::.ctor()
+  IL_0046: dup 
+  IL_0047: ldarg.0 
+  IL_0048: ldfld System.String Verse.Def::defName
+  IL_004D: callvirt System.Void RIMAPI.Models.ResearchProjectDto::set_Name(System.String value)
+  IL_0052: nop 
+  IL_0053: dup 
+  IL_0054: ldarg.0 
+  IL_0055: ldfld System.String Verse.Def::label
+  IL_005A: callvirt System.Void RIMAPI.Models.ResearchProjectDto::set_Label(System.String value)
+  IL_005F: nop 
+  IL_0060: dup 
+  IL_0061: ldloc.1 
+  IL_0062: callvirt System.Void RIMAPI.Models.ResearchProjectDto::set_Progress(System.Int32 value)
+  IL_0067: nop 
+  IL_0068: dup 
+  IL_0069: ldarg.0 
+  IL_006A: callvirt System.Single Verse.ResearchProjectDef::get_CostApparent()
+  IL_006F: conv.i4 
+  IL_0070: callvirt System.Void RIMAPI.Models.ResearchProjectDto::set_ResearchPoints(System.Int32 value)
+  IL_0075: nop 
+  IL_0076: dup 
+  IL_0077: ldarg.0 
+  IL_0078: callvirt System.String Verse.ResearchProjectDef::get_Description()
+  IL_007D: callvirt System.Void RIMAPI.Models.ResearchProjectDto::set_Description(System.String value)
+  IL_0082: nop 
+  IL_0083: dup 
+  IL_0084: ldloc.2 
+  IL_0085: callvirt System.Void RIMAPI.Models.ResearchProjectDto::set_IsFinished(System.Boolean value)
+  IL_008A: nop 
+  IL_008B: dup 
+  IL_008C: ldarg.0 
+  IL_008D: callvirt System.Boolean Verse.ResearchProjectDef::get_CanStartNow()
+  IL_0092: callvirt System.Void RIMAPI.Models.ResearchProjectDto::set_CanStartNow(System.Boolean value)
+  IL_0097: nop 
+  IL_0098: dup 
+  IL_0099: ldarg.0 
+  IL_009A: callvirt System.Boolean Verse.ResearchProjectDef::get_PlayerHasAnyAppropriateResearchBench()
+  IL_009F: callvirt System.Void RIMAPI.Models.ResearchProjectDto::set_PlayerHasAnyAppropriateResearchBench(System.Boolean value)
+  IL_00A4: nop 
+  IL_00A5: dup 
+  IL_00A6: ldarg.0 
+  IL_00A7: callvirt System.Int32 Verse.ResearchProjectDef::get_RequiredAnalyzedThingCount()
+  IL_00AC: callvirt System.Void RIMAPI.Models.ResearchProjectDto::set_RequiredAnalyzedThingCount(System.Int32 value)
+  IL_00B1: nop 
+  IL_00B2: dup 
+  IL_00B3: ldarg.0 
+  IL_00B4: callvirt System.Int32 Verse.ResearchProjectDef::get_AnalyzedThingsCompleted()
+  IL_00B9: callvirt System.Void RIMAPI.Models.ResearchProjectDto::set_AnalyzedThingsCompleted(System.Int32 value)
+  IL_00BE: nop 
+  IL_00BF: dup 
+  IL_00C0: ldarg.0 
+  IL_00C1: ldflda RimWorld.TechLevel Verse.ResearchProjectDef::techLevel
+  IL_00C6: constrained. RimWorld.TechLevel
+  IL_00CC: callvirt System.String System.Object::ToString()
+  IL_00D1: callvirt System.Void RIMAPI.Models.ResearchProjectDto::set_TechLevel(System.String value)
+  IL_00D6: nop 
+  IL_00D7: dup 
+  IL_00D8: ldarg.0 
+  IL_00D9: ldfld System.Collections.Generic.List`1[[Verse.ResearchProjectDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] Verse.ResearchProjectDef::prerequisites
+  IL_00DE: dup 
+  IL_00DF: brtrue.s IL_00E5
+  IL_00E1: pop 
+  IL_00E2: ldnull 
+  IL_00E3: br.s IL_010E
+  IL_00E5: ldsfld System.Func`2[[Verse.ResearchProjectDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Helpers.ResearchHelper+<>c::<>9__2_0
+  IL_00EA: dup 
+  IL_00EB: brtrue.s IL_0104
+  IL_00ED: pop 
+  IL_00EE: ldsfld RIMAPI.Helpers.ResearchHelper+<>c RIMAPI.Helpers.ResearchHelper+<>c::<>9
+  IL_00F3: ldftn System.String RIMAPI.Helpers.ResearchHelper+<>c::<ResearchProjectToDto>b__2_0(Verse.ResearchProjectDef p)
+  IL_00F9: newobj System.Func`2[[Verse.ResearchProjectDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::.ctor(System.Object object, System.IntPtr method)
+  IL_00FE: dup 
+  IL_00FF: stsfld System.Func`2[[Verse.ResearchProjectDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Helpers.ResearchHelper+<>c::<>9__2_0
+  IL_0104: call System.Collections.Generic.IEnumerable`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] System.Linq.Enumerable::Select(System.Collections.Generic.IEnumerable`1[[Verse.ResearchProjectDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] source, System.Func`2[[Verse.ResearchProjectDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] selector)
+  IL_0109: call System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] System.Linq.Enumerable::ToList(System.Collections.Generic.IEnumerable`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] source)
+  IL_010E: dup 
+  IL_010F: brtrue.s IL_0117
+  IL_0111: pop 
+  IL_0112: newobj System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::.ctor()
+  IL_0117: callvirt System.Void RIMAPI.Models.ResearchProjectDto::set_Prerequisites(System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] value)
+  IL_011C: nop 
+  IL_011D: dup 
+  IL_011E: ldarg.0 
+  IL_011F: ldfld System.Collections.Generic.List`1[[Verse.ResearchProjectDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] Verse.ResearchProjectDef::hiddenPrerequisites
+  IL_0124: dup 
+  IL_0125: brtrue.s IL_012B
+  IL_0127: pop 
+  IL_0128: ldnull 
+  IL_0129: br.s IL_0154
+  IL_012B: ldsfld System.Func`2[[Verse.ResearchProjectDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Helpers.ResearchHelper+<>c::<>9__2_1
+  IL_0130: dup 
+  IL_0131: brtrue.s IL_014A
+  IL_0133: pop 
+  IL_0134: ldsfld RIMAPI.Helpers.ResearchHelper+<>c RIMAPI.Helpers.ResearchHelper+<>c::<>9
+  IL_0139: ldftn System.String RIMAPI.Helpers.ResearchHelper+<>c::<ResearchProjectToDto>b__2_1(Verse.ResearchProjectDef p)
+  IL_013F: newobj System.Func`2[[Verse.ResearchProjectDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::.ctor(System.Object object, System.IntPtr method)
+  IL_0144: dup 
+  IL_0145: stsfld System.Func`2[[Verse.ResearchProjectDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Helpers.ResearchHelper+<>c::<>9__2_1
+  IL_014A: call System.Collections.Generic.IEnumerable`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] System.Linq.Enumerable::Select(System.Collections.Generic.IEnumerable`1[[Verse.ResearchProjectDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] source, System.Func`2[[Verse.ResearchProjectDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] selector)
+  IL_014F: call System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] System.Linq.Enumerable::ToList(System.Collections.Generic.IEnumerable`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] source)
+  IL_0154: dup 
+  IL_0155: brtrue.s IL_015D
+  IL_0157: pop 
+  IL_0158: newobj System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::.ctor()
+  IL_015D: callvirt System.Void RIMAPI.Models.ResearchProjectDto::set_HiddenPrerequisites(System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] value)
+  IL_0162: nop 
+  IL_0163: dup 
+  IL_0164: ldarg.0 
+  IL_0165: ldfld System.Collections.Generic.List`1[[Verse.ResearchProjectDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] Verse.ResearchProjectDef::requiredByThis
+  IL_016A: dup 
+  IL_016B: brtrue.s IL_0171
+  IL_016D: pop 
+  IL_016E: ldnull 
+  IL_016F: br.s IL_019A
+  IL_0171: ldsfld System.Func`2[[Verse.ResearchProjectDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Helpers.ResearchHelper+<>c::<>9__2_2
+  IL_0176: dup 
+  IL_0177: brtrue.s IL_0190
+  IL_0179: pop 
+  IL_017A: ldsfld RIMAPI.Helpers.ResearchHelper+<>c RIMAPI.Helpers.ResearchHelper+<>c::<>9
+  IL_017F: ldftn System.String RIMAPI.Helpers.ResearchHelper+<>c::<ResearchProjectToDto>b__2_2(Verse.ResearchProjectDef p)
+  IL_0185: newobj System.Func`2[[Verse.ResearchProjectDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::.ctor(System.Object object, System.IntPtr method)
+  IL_018A: dup 
+  IL_018B: stsfld System.Func`2[[Verse.ResearchProjectDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Helpers.ResearchHelper+<>c::<>9__2_2
+  IL_0190: call System.Collections.Generic.IEnumerable`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] System.Linq.Enumerable::Select(System.Collections.Generic.IEnumerable`1[[Verse.ResearchProjectDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] source, System.Func`2[[Verse.ResearchProjectDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] selector)
+  IL_0195: call System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] System.Linq.Enumerable::ToList(System.Collections.Generic.IEnumerable`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] source)
+  IL_019A: dup 
+  IL_019B: brtrue.s IL_01A3
+  IL_019D: pop 
+  IL_019E: newobj System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::.ctor()
+  IL_01A3: callvirt System.Void RIMAPI.Models.ResearchProjectDto::set_RequiredByThis(System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] value)
+  IL_01A8: nop 
+  IL_01A9: dup 
+  IL_01AA: ldarg.0 
+  IL_01AB: callvirt System.Single Verse.ResearchProjectDef::get_ProgressPercent()
+  IL_01B0: callvirt System.Void RIMAPI.Models.ResearchProjectDto::set_ProgressPercent(System.Single value)
+  IL_01B5: nop 
+  IL_01B6: stloc.s 4
+  IL_01B8: leave.s IL_01CC
+  IL_01BA: stloc.s 5
+  IL_01BC: nop 
+  IL_01BD: ldloc.s 5
+  IL_01BF: callvirt System.String System.Exception::get_Message()
+  IL_01C4: call System.Void RIMAPI.Core.LogApi::Error(System.Object text)
+  IL_01C9: nop 
+  IL_01CA: rethrow 
+  IL_01CC: ldloc.s 4
+  IL_01CE: ret 
+ -- RIMAPI.Models.ResearchProjectDto RIMAPI.Helpers.ResearchHelper::GetResearchProjectByName(System.String name)
+  IL_0000: nop 
+  IL_0001: nop 
+  IL_0002: call System.Collections.Generic.IEnumerable`1[[Verse.ResearchProjectDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] Verse.DefDatabase`1[[Verse.ResearchProjectDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_AllDefs()
+  IL_0007: callvirt System.Collections.Generic.IEnumerator`1[[Verse.ResearchProjectDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] System.Collections.Generic.IEnumerable`1[[Verse.ResearchProjectDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetEnumerator()
+  IL_000C: stloc.0 
+  IL_000D: br.s IL_0032
+  IL_000F: ldloc.0 
+  IL_0010: callvirt Verse.ResearchProjectDef System.Collections.Generic.IEnumerator`1[[Verse.ResearchProjectDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Current()
+  IL_0015: stloc.1 
+  IL_0016: nop 
+  IL_0017: ldloc.1 
+  IL_0018: ldfld System.String Verse.Def::defName
+  IL_001D: ldarg.0 
+  IL_001E: call System.Boolean System.String::op_Equality(System.String a, System.String b)
+  IL_0023: stloc.2 
+  IL_0024: ldloc.2 
+  IL_0025: brfalse.s IL_0031
+  IL_0027: nop 
+  IL_0028: ldloc.1 
+  IL_0029: call RIMAPI.Models.ResearchProjectDto RIMAPI.Helpers.ResearchHelper::ResearchProjectToDto(Verse.ResearchProjectDef project)
+  IL_002E: stloc.3 
+  IL_002F: leave.s IL_004B
+  IL_0031: nop 
+  IL_0032: ldloc.0 
+  IL_0033: callvirt System.Boolean System.Collections.IEnumerator::MoveNext()
+  IL_0038: brtrue.s IL_000F
+  IL_003A: leave.s IL_0047
+  IL_003C: ldloc.0 
+  IL_003D: brfalse.s IL_0046
+  IL_003F: ldloc.0 
+  IL_0040: callvirt System.Void System.IDisposable::Dispose()
+  IL_0045: nop 
+  IL_0046: endfinally 
+  IL_0047: ldnull 
+  IL_0048: stloc.3 
+  IL_0049: br.s IL_004B
+  IL_004B: ldloc.3 
+  IL_004C: ret 
+ -- RIMAPI.Models.ResearchProjectDto RIMAPI.Helpers.ResearchHelper::StopCurrentProject()
+  IL_0000: nop 
+  IL_0001: call RimWorld.ResearchManager Verse.Find::get_ResearchManager()
+  IL_0006: ldnull 
+  IL_0007: callvirt Verse.ResearchProjectDef RimWorld.ResearchManager::GetProject(RimWorld.KnowledgeCategoryDef category)
+  IL_000C: stloc.0 
+  IL_000D: ldloc.0 
+  IL_000E: ldnull 
+  IL_000F: ceq 
+  IL_0011: stloc.2 
+  IL_0012: ldloc.2 
+  IL_0013: brfalse.s IL_0021
+  IL_0015: nop 
+  IL_0016: ldstr "No main research project is currently active."
+  IL_001B: newobj System.InvalidOperationException::.ctor(System.String message)
+  IL_0020: throw 
+  IL_0021: ldloc.0 
+  IL_0022: call RIMAPI.Models.ResearchProjectDto RIMAPI.Helpers.ResearchHelper::ResearchProjectToDto(Verse.ResearchProjectDef project)
+  IL_0027: stloc.1 
+  IL_0028: call RimWorld.ResearchManager Verse.Find::get_ResearchManager()
+  IL_002D: ldloc.0 
+  IL_002E: callvirt System.Void RimWorld.ResearchManager::StopProject(Verse.ResearchProjectDef proj)
+  IL_0033: nop 
+  IL_0034: ldloc.1 
+  IL_0035: stloc.3 
+  IL_0036: br.s IL_0038
+  IL_0038: ldloc.3 
+  IL_0039: ret 
+== TYPE RIMAPI.Models.ResearchProjectDto
+ -- System.String RIMAPI.Models.ResearchProjectDto::get_Name()  [[System.Runtime.CompilerServices.CompilerGeneratedAttribute()]]
+  IL_0000: ldarg.0 
+  IL_0001: ldfld System.String RIMAPI.Models.ResearchProjectDto::<Name>k__BackingField
+  IL_0006: ret 
+ -- System.String RIMAPI.Models.ResearchProjectDto::get_Label()  [[System.Runtime.CompilerServices.CompilerGeneratedAttribute()]]
+  IL_0000: ldarg.0 
+  IL_0001: ldfld System.String RIMAPI.Models.ResearchProjectDto::<Label>k__BackingField
+  IL_0006: ret 
+ -- System.Int32 RIMAPI.Models.ResearchProjectDto::get_Progress()  [[System.Runtime.CompilerServices.CompilerGeneratedAttribute()]]
+  IL_0000: ldarg.0 
+  IL_0001: ldfld System.Int32 RIMAPI.Models.ResearchProjectDto::<Progress>k__BackingField
+  IL_0006: ret 
+ -- System.Void RIMAPI.Models.ResearchProjectDto::set_Progress(System.Int32 value)  [[System.Runtime.CompilerServices.CompilerGeneratedAttribute()]]
+  IL_0000: ldarg.0 
+  IL_0001: ldarg.1 
+  IL_0002: stfld System.Int32 RIMAPI.Models.ResearchProjectDto::<Progress>k__BackingField
+  IL_0007: ret 
+ -- System.Int32 RIMAPI.Models.ResearchProjectDto::get_ResearchPoints()  [[System.Runtime.CompilerServices.CompilerGeneratedAttribute()]]
+  IL_0000: ldarg.0 
+  IL_0001: ldfld System.Int32 RIMAPI.Models.ResearchProjectDto::<ResearchPoints>k__BackingField
+  IL_0006: ret 
+ -- System.String RIMAPI.Models.ResearchProjectDto::get_Description()  [[System.Runtime.CompilerServices.CompilerGeneratedAttribute()]]
+  IL_0000: ldarg.0 
+  IL_0001: ldfld System.String RIMAPI.Models.ResearchProjectDto::<Description>k__BackingField
+  IL_0006: ret 
+ -- System.Boolean RIMAPI.Models.ResearchProjectDto::get_IsFinished()  [[System.Runtime.CompilerServices.CompilerGeneratedAttribute()]]
+  IL_0000: ldarg.0 
+  IL_0001: ldfld System.Boolean RIMAPI.Models.ResearchProjectDto::<IsFinished>k__BackingField
+  IL_0006: ret 
+ -- System.Boolean RIMAPI.Models.ResearchProjectDto::get_CanStartNow()  [[System.Runtime.CompilerServices.CompilerGeneratedAttribute()]]
+  IL_0000: ldarg.0 
+  IL_0001: ldfld System.Boolean RIMAPI.Models.ResearchProjectDto::<CanStartNow>k__BackingField
+  IL_0006: ret 
+ -- System.Boolean RIMAPI.Models.ResearchProjectDto::get_PlayerHasAnyAppropriateResearchBench()  [[System.Runtime.CompilerServices.CompilerGeneratedAttribute()]]
+  IL_0000: ldarg.0 
+  IL_0001: ldfld System.Boolean RIMAPI.Models.ResearchProjectDto::<PlayerHasAnyAppropriateResearchBench>k__BackingField
+  IL_0006: ret 
+ -- System.Int32 RIMAPI.Models.ResearchProjectDto::get_RequiredAnalyzedThingCount()  [[System.Runtime.CompilerServices.CompilerGeneratedAttribute()]]
+  IL_0000: ldarg.0 
+  IL_0001: ldfld System.Int32 RIMAPI.Models.ResearchProjectDto::<RequiredAnalyzedThingCount>k__BackingField
+  IL_0006: ret 
+ -- System.Int32 RIMAPI.Models.ResearchProjectDto::get_AnalyzedThingsCompleted()  [[System.Runtime.CompilerServices.CompilerGeneratedAttribute()]]
+  IL_0000: ldarg.0 
+  IL_0001: ldfld System.Int32 RIMAPI.Models.ResearchProjectDto::<AnalyzedThingsCompleted>k__BackingField
+  IL_0006: ret 
+ -- System.String RIMAPI.Models.ResearchProjectDto::get_TechLevel()  [[System.Runtime.CompilerServices.CompilerGeneratedAttribute()]]
+  IL_0000: ldarg.0 
+  IL_0001: ldfld System.String RIMAPI.Models.ResearchProjectDto::<TechLevel>k__BackingField
+  IL_0006: ret 
+ -- System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Models.ResearchProjectDto::get_Prerequisites()  [[System.Runtime.CompilerServices.CompilerGeneratedAttribute()]]
+  IL_0000: ldarg.0 
+  IL_0001: ldfld System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Models.ResearchProjectDto::<Prerequisites>k__BackingField
+  IL_0006: ret 
+ -- System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Models.ResearchProjectDto::get_HiddenPrerequisites()  [[System.Runtime.CompilerServices.CompilerGeneratedAttribute()]]
+  IL_0000: ldarg.0 
+  IL_0001: ldfld System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Models.ResearchProjectDto::<HiddenPrerequisites>k__BackingField
+  IL_0006: ret 
+ -- System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Models.ResearchProjectDto::get_RequiredByThis()  [[System.Runtime.CompilerServices.CompilerGeneratedAttribute()]]
+  IL_0000: ldarg.0 
+  IL_0001: ldfld System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Models.ResearchProjectDto::<RequiredByThis>k__BackingField
+  IL_0006: ret 
+ -- System.Single RIMAPI.Models.ResearchProjectDto::get_ProgressPercent()  [[System.Runtime.CompilerServices.CompilerGeneratedAttribute()]]
+  IL_0000: ldarg.0 
+  IL_0001: ldfld System.Single RIMAPI.Models.ResearchProjectDto::<ProgressPercent>k__BackingField
+  IL_0006: ret 
+ -- System.Void RIMAPI.Models.ResearchProjectDto::set_ProgressPercent(System.Single value)  [[System.Runtime.CompilerServices.CompilerGeneratedAttribute()]]
+  IL_0000: ldarg.0 
+  IL_0001: ldarg.1 
+  IL_0002: stfld System.Single RIMAPI.Models.ResearchProjectDto::<ProgressPercent>k__BackingField
+  IL_0007: ret 
+== TYPE RIMAPI.Services.IResearchService
+ -- RIMAPI.Core.ApiResult`1[[RIMAPI.Models.ResearchProjectDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Services.IResearchService::GetResearchProgress()
+  <no body>
+ -- RIMAPI.Core.ApiResult`1[[RIMAPI.Models.ResearchProjectDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Services.IResearchService::GetResearchProjectByName(System.String name)
+  <no body>
+ -- RIMAPI.Core.ApiResult RIMAPI.Services.IResearchService::StopCurrentProject()
+  <no body>
+== TYPE RIMAPI.Services.ResearchService
+ -- RIMAPI.Core.ApiResult`1[[RIMAPI.Models.ResearchProjectDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Services.ResearchService::GetResearchProgress()
+  IL_0000: nop 
+  IL_0001: call RIMAPI.Models.ResearchProjectDto RIMAPI.Helpers.ResearchHelper::GetResearchProgress()
+  IL_0006: stloc.0 
+  IL_0007: ldloc.0 
+  IL_0008: ldnull 
+  IL_0009: ceq 
+  IL_000B: stloc.1 
+  IL_000C: ldloc.1 
+  IL_000D: brfalse.s IL_0041
+  IL_000F: nop 
+  IL_0010: newobj RIMAPI.Models.ResearchProjectDto::.ctor()
+  IL_0015: dup 
+  IL_0016: ldstr "none"
+  IL_001B: callvirt System.Void RIMAPI.Models.ResearchProjectDto::set_Name(System.String value)
+  IL_0020: nop 
+  IL_0021: dup 
+  IL_0022: ldstr "None"
+  IL_0027: callvirt System.Void RIMAPI.Models.ResearchProjectDto::set_Label(System.String value)
+  IL_002C: nop 
+  IL_002D: dup 
+  IL_002E: ldstr "None"
+  IL_0033: callvirt System.Void RIMAPI.Models.ResearchProjectDto::set_Description(System.String value)
+  IL_0038: nop 
+  IL_0039: call RIMAPI.Core.ApiResult`1[[RIMAPI.Models.ResearchProjectDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Core.ApiResult`1[[RIMAPI.Models.ResearchProjectDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::Ok(RIMAPI.Models.ResearchProjectDto data)
+  IL_003E: stloc.2 
+  IL_003F: br.s IL_004A
+  IL_0041: ldloc.0 
+  IL_0042: call RIMAPI.Core.ApiResult`1[[RIMAPI.Models.ResearchProjectDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Core.ApiResult`1[[RIMAPI.Models.ResearchProjectDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::Ok(RIMAPI.Models.ResearchProjectDto data)
+  IL_0047: stloc.2 
+  IL_0048: br.s IL_004A
+  IL_004A: ldloc.2 
+  IL_004B: ret 
+ -- RIMAPI.Core.ApiResult`1[[RIMAPI.Models.ResearchProjectDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Services.ResearchService::GetResearchProjectByName(System.String name)
+  IL_0000: nop 
+  IL_0001: ldarg.1 
+  IL_0002: call RIMAPI.Models.ResearchProjectDto RIMAPI.Helpers.ResearchHelper::GetResearchProjectByName(System.String name)
+  IL_0007: stloc.0 
+  IL_0008: ldloc.0 
+  IL_0009: ldnull 
+  IL_000A: ceq 
+  IL_000C: stloc.1 
+  IL_000D: ldloc.1 
+  IL_000E: brfalse.s IL_0024
+  IL_0010: nop 
+  IL_0011: ldstr "Couldn't find research project with name: "
+  IL_0016: ldarg.1 
+  IL_0017: call System.String System.String::Concat(System.String str0, System.String str1)
+  IL_001C: call RIMAPI.Core.ApiResult`1[[RIMAPI.Models.ResearchProjectDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Core.ApiResult`1[[RIMAPI.Models.ResearchProjectDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::Fail(System.String error)
+  IL_0021: stloc.2 
+  IL_0022: br.s IL_002D
+  IL_0024: ldloc.0 
+  IL_0025: call RIMAPI.Core.ApiResult`1[[RIMAPI.Models.ResearchProjectDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Core.ApiResult`1[[RIMAPI.Models.ResearchProjectDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::Ok(RIMAPI.Models.ResearchProjectDto data)
+  IL_002A: stloc.2 
+  IL_002B: br.s IL_002D
+  IL_002D: ldloc.2 
+  IL_002E: ret 
+ -- RIMAPI.Core.ApiResult RIMAPI.Services.ResearchService::StopCurrentProject()
+  IL_0000: nop 
+  IL_0001: call RIMAPI.Models.ResearchProjectDto RIMAPI.Helpers.ResearchHelper::StopCurrentProject()
+  IL_0006: pop 
+  IL_0007: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Ok()
+  IL_000C: stloc.0 
+  IL_000D: br.s IL_000F
+  IL_000F: ldloc.0 
+  IL_0010: ret 

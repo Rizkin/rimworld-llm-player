@@ -1,0 +1,49 @@
+{
+  "schema": "RIMPLAYER_CAPABILITY_MATRIX_ADDENDUM_V1",
+  "base_matrix": "artifacts/rimapi_build_contract/20260928_161738/CAPABILITY_MATRIX.json (unchanged)",
+  "supersedes_rows_of": "artifacts/dialog_thaw_probe/20260928_164121/CAPABILITY_MATRIX_ADDENDUM.json (ranked_work_priority, unforbid)",
+  "rimapi_dll_sha256": "daa5163cddef2521de391ada07ef63b3ebe03879774230ac97cb4d14e7387304",
+  "rows": [
+    {
+      "capability": "ranked_work_priority",
+      "status": "VERIFIED_LIVE",
+      "scope": "manual-priorities save only (v21_base_manualprio); inert by game semantics on simple-mode saves (gateb_frozen_base)",
+      "result": "VERIFIED_EFFECT x7 (micro-run manualprio_on): reflex 25414 Hunting 3->1 read 1; day0 Patient/PatientBedRest/Doctor 1, Hauling 2, Research 4, 670 Growing 2",
+      "simple_mode": "216 writes skipped locally as UNCHANGED/WORK_PRIORITY_INERT_SIMPLE_MODE (manualprio_off); 0 NO_EFFECT delivered",
+      "routes": ["POST /api/v1/colonist/work-priority", "GET /api/v1/colonists/detailed"],
+      "evidence": ["micro/MICRO_RUN_manualprio_on/LEDGER_EXTRACT.json", "micro/MICRO_METRICS.json"],
+      "notes": "useWorkPriorities still unreadable (B-WORK-PRIORITY-MODE); mode inferred from readback"
+    },
+    {
+      "capability": "work_type_toggle",
+      "status": "ROUTE_PRESENT_UNVERIFIED",
+      "result": "NOT_EXERCISED (no 0<->n write occurred in either micro-run)",
+      "notes": "verifier now reads an absent row on a present colonist as priority 0 (SS-FIX-01 follow-up e413e42); live toggle readback not yet observed",
+      "routes": ["POST /api/v1/colonist/work-priority", "GET /api/v1/colonists/detailed"],
+      "evidence": []
+    },
+    {
+      "capability": "unforbid",
+      "status": "VERIFIED_LIVE",
+      "result": "VERIFIED_EFFECT: LP-01 Leather_Pig 20493 unforbid (is_forbidden false) then forbid (true), no other thing changed; day0 Leather unforbid VERIFIED_EFFECT in both micro-runs",
+      "routes": ["POST /api/v1/things/set-forbidden", "GET /api/v1/map/things?map_id"],
+      "evidence": ["LIVE_CHECKS.json", "live/LP01_PRIMED_RESULTS.json", "live/READBACKS/"],
+      "notes": "earlier NO_EFFECT (dialog_thaw_probe) was a non-forbiddable chunk target. Cold-start caveat: first write before any strategic snapshot is labelled SUBMITTED_UNVERIFIED"
+    },
+    {
+      "capability": "research",
+      "status": "VERIFIED_LIVE",
+      "result": "VERIFIED_EFFECT via product path (Needle set_research RecurveBow, fresh readback) in both micro-runs",
+      "routes": ["POST /api/v1/research/target", "GET /api/v1/research/progress"],
+      "evidence": ["LIVE_CHECKS.json", "micro/MICRO_RUN_manualprio_off/LEDGER_EXTRACT.json", "micro/MICRO_RUN_manualprio_on/LEDGER_EXTRACT.json"]
+    },
+    {
+      "capability": "bill_update / bill_suspend / bill_delete",
+      "status": "ROUTE_PRESENT_UNVERIFIED",
+      "result": "GAME_REJECTED x3 with current DTO (load_id): RIMAPI requires building_id",
+      "routes": ["PUT/POST/DELETE bill routes (current allowlist shapes)"],
+      "evidence": ["LIVE_CHECKS.json"],
+      "notes": "loud failure confirmed live (B-REQ-SHAPE-LATENT); success path untested"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "food": {
+    "decision": "RE-LOCK",
+    "M-SIMPLE": {
+      "food_pressure_observed": true,
+      "re_emit_loop_absent": true,
+      "max_delivered_per_pair": 1,
+      "early_unchanged_rows": 2,
+      "result": "PASS"
+    },
+    "M-MANUAL": {
+      "food_pressure_observed": true,
+      "re_emit_loop_absent": true,
+      "max_delivered_per_pair": 1,
+      "rank_2_4_to_1_reads_1": "PASS",
+      "early_unchanged_rows": 1,
+      "result": "PASS"
+    },
+    "note": "early UNCHANGED food rows (2 off, 1 on) all fired ~20 s after controller start, before the first strategic snapshot (colonists/detailed is a strategic route): the reflex saw no work-priority readback and failed open per ADR (unknown readback -> write); the executor precheck suppressed them (nothing sent) and the back-stop blocked any repeat. Deduction from the verified offline replay (same base-save readback -> 0 writes on present rows) plus ledger timing."
+  },
+  "actions_equip": {
+    "decision": "RE-LOCK",
+    "basis": "offline tests pass + LP-01 PASS (ADR-V2_1-EQUIP-THAW-01 s5)",
+    "hunting_equip_unforbid_in_micro_runs": "not exercised (0 production set_forbidden rows; weapon targets were already unforbidden; equip intents still emitted, unchanged)"
+  }
+}

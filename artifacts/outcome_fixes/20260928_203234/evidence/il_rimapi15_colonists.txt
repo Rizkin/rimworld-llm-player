@@ -1,0 +1,117 @@
+== TYPE RIMAPI.Helpers.ColonistsHelper
+ -- System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] RIMAPI.Helpers.ColonistsHelper::GetColonistsList()
+  IL_0000: nop 
+  IL_0001: call System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] RimWorld.PawnsFinder::get_AllMapsCaravansAndTravelingTransportPods_Alive_Colonists()
+  IL_0006: call System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] System.Linq.Enumerable::ToList(System.Collections.Generic.IEnumerable`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] source)
+  IL_000B: stloc.0 
+  IL_000C: br.s IL_000E
+  IL_000E: ldloc.0 
+  IL_000F: ret 
+ -- System.Collections.Generic.List`1[[RIMAPI.Models.PawnPositionDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Helpers.ColonistsHelper::GetColonistPositions()
+  IL_0000: nop 
+  IL_0001: newobj System.Collections.Generic.List`1[[RIMAPI.Models.PawnPositionDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::.ctor()
+  IL_0006: stloc.0 
+  IL_0007: nop 
+  IL_0008: call Verse.Map Verse.Find::get_CurrentMap()
+  IL_000D: stloc.1 
+  IL_000E: ldloc.1 
+  IL_000F: ldnull 
+  IL_0010: ceq 
+  IL_0012: stloc.3 
+  IL_0013: ldloc.3 
+  IL_0014: brfalse.s IL_001E
+  IL_0016: ldloc.0 
+  IL_0017: stloc.s 4
+  IL_0019: leave IL_00FE
+  IL_001E: ldloc.1 
+  IL_001F: ldfld Verse.MapPawns Verse.Map::mapPawns
+  IL_0024: dup 
+  IL_0025: brtrue.s IL_002B
+  IL_0027: pop 
+  IL_0028: ldnull 
+  IL_0029: br.s IL_0030
+  IL_002B: call System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] Verse.MapPawns::get_FreeColonists()
+  IL_0030: stloc.2 
+  IL_0031: ldloc.2 
+  IL_0032: ldnull 
+  IL_0033: ceq 
+  IL_0035: stloc.s 5
+  IL_0037: ldloc.s 5
+  IL_0039: brfalse.s IL_0043
+  IL_003B: ldloc.0 
+  IL_003C: stloc.s 4
+  IL_003E: leave IL_00FE
+  IL_0043: nop 
+  IL_0044: ldloc.2 
+  IL_0045: callvirt System.Collections.Generic.List`1+Enumerator[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetEnumerator()
+  IL_004A: stloc.s 6
+  IL_004C: br.s IL_00BF
+  IL_004E: ldloca.s 6
+  IL_0050: call Verse.Pawn System.Collections.Generic.List`1+Enumerator[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Current()
+  IL_0055: stloc.s 7
+  IL_0057: nop 
+  IL_0058: ldloc.s 7
+  IL_005A: brfalse.s IL_0068
+  IL_005C: ldloc.s 7
+  IL_005E: callvirt System.Boolean Verse.Thing::get_Spawned()
+  IL_0063: ldc.i4.0 
+  IL_0064: ceq 
+  IL_0066: br.s IL_0069
+  IL_0068: ldc.i4.1 
+  IL_0069: stloc.s 8
+  IL_006B: ldloc.s 8
+  IL_006D: brfalse.s IL_0071
+  IL_006F: br.s IL_00BF
+  IL_0071: ldloc.0 
+  IL_0072: newobj RIMAPI.Models.PawnPositionDto::.ctor()
+  IL_0077: dup 
+  IL_0078: ldloc.s 7
+  IL_007A: ldfld System.Int32 Verse.Thing::thingIDNumber
+  IL_007F: callvirt System.Void RIMAPI.Models.PawnPositionDto::set_Id(System.Int32 value)
+  IL_0084: nop 
+  IL_0085: dup 
+  IL_0086: ldloc.1 
+  IL_0087: ldfld System.Int32 Verse.Map::uniqueID
+  IL_008C: callvirt System.Void RIMAPI.Models.PawnPositionDto::set_MapId(System.Int32 value)
+  IL_0091: nop 
+  IL_0092: dup 
+  IL_0093: ldloc.s 7
+  IL_0095: callvirt Verse.IntVec3 Verse.Thing::get_Position()
+  IL_009A: ldfld System.Int32 Verse.IntVec3::x
+  IL_009F: callvirt System.Void RIMAPI.Models.PawnPositionDto::set_X(System.Int32 value)
+  IL_00A4: nop 
+  IL_00A5: dup 
+  IL_00A6: ldloc.s 7
+  IL_00A8: callvirt Verse.IntVec3 Verse.Thing::get_Position()
+  IL_00AD: ldfld System.Int32 Verse.IntVec3::z
+  IL_00B2: callvirt System.Void RIMAPI.Models.PawnPositionDto::set_Z(System.Int32 value)
+  IL_00B7: nop 
+  IL_00B8: callvirt System.Void System.Collections.Generic.List`1[[RIMAPI.Models.PawnPositionDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::Add(RIMAPI.Models.PawnPositionDto item)
+  IL_00BD: nop 
+  IL_00BE: nop 
+  IL_00BF: ldloca.s 6
+  IL_00C1: call System.Boolean System.Collections.Generic.List`1+Enumerator[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::MoveNext()
+  IL_00C6: brtrue.s IL_004E
+  IL_00C8: leave.s IL_00D9
+  IL_00CA: ldloca.s 6
+  IL_00CC: constrained. System.Collections.Generic.List`1+Enumerator[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]
+  IL_00D2: callvirt System.Void System.IDisposable::Dispose()
+  IL_00D7: nop 
+  IL_00D8: endfinally 
+  IL_00D9: nop 
+  IL_00DA: leave.s IL_00F9
+  IL_00DC: stloc.s 9
+  IL_00DE: nop 
+  IL_00DF: ldstr "Error getting colonist positions - "
+  IL_00E4: ldloc.s 9
+  IL_00E6: callvirt System.String System.Exception::get_Message()
+  IL_00EB: call System.String System.String::Concat(System.String str0, System.String str1)
+  IL_00F0: call System.Void RIMAPI.Core.LogApi::Error(System.Object text)
+  IL_00F5: nop 
+  IL_00F6: nop 
+  IL_00F7: leave.s IL_00F9
+  IL_00F9: ldloc.0 
+  IL_00FA: stloc.s 4
+  IL_00FC: br.s IL_00FE
+  IL_00FE: ldloc.s 4
+  IL_0100: ret 

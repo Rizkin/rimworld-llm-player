@@ -1,0 +1,138 @@
+{
+  "actions_total": 517,
+  "outcome_class": {
+    "SUBMITTED_UNVERIFIED": 26,
+    "UNCHANGED": 484,
+    "REJECTED_PRECONDITION": 2,
+    "GAME_REJECTED": 3,
+    "VERIFIED_EFFECT": 2
+  },
+  "work_priority": {
+    "rows": 228,
+    "sent": 2,
+    "skipped": 226,
+    "verified_effect": 0,
+    "no_effect": 0,
+    "submitted_unverified": 1,
+    "game_rejected": 1,
+    "by_category": {
+      "READBACK_FRESH": 1,
+      "WORK_PRIORITY_INERT_SIMPLE_MODE": 216,
+      "None": 11
+    },
+    "by_source_outcome": {
+      "reflexes|SUBMITTED_UNVERIFIED": 1,
+      "reflexes|UNCHANGED": 213,
+      "reflexes|GAME_REJECTED": 1,
+      "day0|UNCHANGED": 13
+    }
+  },
+  "food": {
+    "reflex_food_rows": 3,
+    "reflex_food_unchanged_rows": 2,
+    "reflex_food_sent_rows": 1,
+    "max_rows_per_pair": 1,
+    "max_sends_per_pair": 1,
+    "pairs": {
+      "25414:Growing": {
+        "GAME_REJECTED": 1
+      },
+      "25414:Hunting": {
+        "UNCHANGED": 1
+      },
+      "670:Growing": {
+        "UNCHANGED": 1
+      }
+    },
+    "first_send_per_pair": {
+      "25414:Growing": {
+        "outcome_class": "GAME_REJECTED",
+        "category": null,
+        "game_tick": 309624,
+        "created_at": "2026-09-28T15:40:17.535475+00:00"
+      }
+    },
+    "pressure_band_samples": {
+      "STABLE": 85,
+      "BUILD_BUFFER": 19
+    },
+    "pressure_observed_band": false,
+    "food_alert_labels": [
+      "Low food"
+    ],
+    "pressure_observed": true
+  },
+  "forbid": {
+    "rows": 1,
+    "by_source_outcome": {
+      "day0|VERIFIED_EFFECT": 1
+    },
+    "by_category": {
+      "READBACK_FRESH": 1
+    },
+    "production_unforbid_rows": 0,
+    "production_unforbid_unchanged": 0,
+    "production_unforbid_targets": [],
+    "production_unforbid_body_forbidden_values": []
+  },
+  "top_repeated_intents": [
+    {
+      "key": "reflexes|set_work_priority|{\"body\": {\"id\": 25414, \"work\": \"Firefighter\", \"priority\": 1}}",
+      "count": 106
+    },
+    {
+      "key": "reflexes|set_work_priority|{\"body\": {\"id\": 670, \"work\": \"Firefighter\", \"priority\": 1}}",
+      "count": 106
+    },
+    {
+      "key": "production|tree_harvest|{\"body\": {\"map_id\": 0, \"type\": \"harvest\", \"point_a\": {\"x\": 118, \"y\": 0, \"z\": 123}, \"point_b\": {\"x\": 118, \"y\": 0, \"z\": 123}}}",
+      "count": 104
+    },
+    {
+      "key": "planner:needle|set_research|{\"query\": {\"name\": \"RecurveBow\"}}",
+      "count": 16
+    },
+    {
+      "key": "production|tree_harvest|{\"body\": {\"map_id\": 0, \"type\": \"harvest\", \"point_a\": {\"x\": 115, \"y\": 0, \"z\": 126}, \"point_b\": {\"x\": 115, \"y\": 0, \"z\": 126}}}",
+      "count": 10
+    }
+  ],
+  "max_repeat_same_intent": 106,
+  "ticks_advanced": 352251,
+  "run": {
+    "classification": "COMPLETED_BUDGET",
+    "controller": {
+      "pid": 16676,
+      "spawn_utc": "2026-09-28T15:39:28.626147+00:00",
+      "exit_code": 1,
+      "stop_reason": "BUDGET_REACHED",
+      "wall_s": 911.5,
+      "end_utc": "2026-09-28T15:54:40.123870+00:00"
+    },
+    "progress": {
+      "present": true,
+      "dashboard_samples": 104,
+      "first_tick": 307744,
+      "last_tick": 659995,
+      "ticks_advanced": 352251,
+      "no_progress_s_at_end": 2.3
+    },
+    "log_counts": {
+      "paused_unknown": 0,
+      "blocking_dialog": 0,
+      "focus_calls": 0,
+      "stall_candidate": 0,
+      "engineering_terminal": 0,
+      "controller_crash": 0,
+      "traceback": 0
+    },
+    "game_ticking_after_controller": true,
+    "engineering_closeout_outcome": null,
+    "stall_incident_files": [],
+    "window_samples": {
+      "n": 60,
+      "iconic": 0,
+      "foreground": 0
+    }
+  }
+}

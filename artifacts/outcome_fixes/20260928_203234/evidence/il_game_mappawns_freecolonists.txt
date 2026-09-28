@@ -1,0 +1,69 @@
+== TYPE Verse.MapPawns
+ -- System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] Verse.MapPawns::get_FreeColonists()
+  IL_0000: ldarg.0 
+  IL_0001: call RimWorld.Faction RimWorld.Faction::get_OfPlayer()
+  IL_0006: call System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] Verse.MapPawns::FreeHumanlikesOfFaction(RimWorld.Faction faction)
+  IL_000B: ret 
+ -- System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] Verse.MapPawns::get_FreeColonistsSpawned()
+  IL_0000: ldarg.0 
+  IL_0001: call RimWorld.Faction RimWorld.Faction::get_OfPlayer()
+  IL_0006: call System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] Verse.MapPawns::FreeHumanlikesSpawnedOfFaction(RimWorld.Faction faction)
+  IL_000B: ret 
+ -- System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] Verse.MapPawns::FreeHumanlikesOfFaction(RimWorld.Faction faction)
+  IL_0000: ldarg.0 
+  IL_0001: ldfld Verse.MapPawns+FactionDictionary Verse.MapPawns::freeHumanlikesOfFactionResult
+  IL_0006: ldarg.1 
+  IL_0007: callvirt System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] Verse.MapPawns+FactionDictionary::GetPawnList(RimWorld.Faction faction)
+  IL_000C: stloc.0 
+  IL_000D: ldloc.0 
+  IL_000E: callvirt System.Void System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::Clear()
+  IL_0013: ldarg.0 
+  IL_0014: call System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] Verse.MapPawns::get_AllPawns()
+  IL_0019: stloc.1 
+  IL_001A: ldc.i4.0 
+  IL_001B: stloc.2 
+  IL_001C: br.s IL_0082
+  IL_001E: call System.Boolean Verse.ModsConfig::get_AnomalyActive()
+  IL_0023: brfalse.s IL_0033
+  IL_0025: ldloc.1 
+  IL_0026: ldloc.2 
+  IL_0027: callvirt Verse.Pawn System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Item(System.Int32 index)
+  IL_002C: callvirt System.Boolean Verse.Pawn::get_IsMutant()
+  IL_0031: brtrue.s IL_007E
+  IL_0033: ldloc.1 
+  IL_0034: ldloc.2 
+  IL_0035: callvirt Verse.Pawn System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Item(System.Int32 index)
+  IL_003A: callvirt RimWorld.Faction Verse.Thing::get_Faction()
+  IL_003F: ldarg.1 
+  IL_0040: bne.un.s IL_007E
+  IL_0042: ldloc.1 
+  IL_0043: ldloc.2 
+  IL_0044: callvirt Verse.Pawn System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Item(System.Int32 index)
+  IL_0049: callvirt RimWorld.Faction Verse.Pawn::get_HostFaction()
+  IL_004E: brfalse.s IL_005E
+  IL_0050: ldloc.1 
+  IL_0051: ldloc.2 
+  IL_0052: callvirt Verse.Pawn System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Item(System.Int32 index)
+  IL_0057: callvirt System.Boolean Verse.Pawn::get_IsSlave()
+  IL_005C: brfalse.s IL_007E
+  IL_005E: ldloc.1 
+  IL_005F: ldloc.2 
+  IL_0060: callvirt Verse.Pawn System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Item(System.Int32 index)
+  IL_0065: callvirt Verse.RaceProperties Verse.Pawn::get_RaceProps()
+  IL_006A: callvirt System.Boolean Verse.RaceProperties::get_Humanlike()
+  IL_006F: brfalse.s IL_007E
+  IL_0071: ldloc.0 
+  IL_0072: ldloc.1 
+  IL_0073: ldloc.2 
+  IL_0074: callvirt Verse.Pawn System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Item(System.Int32 index)
+  IL_0079: callvirt System.Void System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::Add(Verse.Pawn item)
+  IL_007E: ldloc.2 
+  IL_007F: ldc.i4.1 
+  IL_0080: add 
+  IL_0081: stloc.2 
+  IL_0082: ldloc.2 
+  IL_0083: ldloc.1 
+  IL_0084: callvirt System.Int32 System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Count()
+  IL_0089: blt.s IL_001E
+  IL_008B: ldloc.0 
+  IL_008C: ret 

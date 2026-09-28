@@ -1,0 +1,56 @@
+== TYPE RimWorld.PawnsFinder
+ -- System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] RimWorld.PawnsFinder::get_AllMapsCaravansAndTravelingTransportPods_Alive_Colonists()
+  IL_0000: ldsfld System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] RimWorld.PawnsFinder::allMapsCaravansAndTravelingTransportPods_Alive_Colonists_Result
+  IL_0005: callvirt System.Void System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::Clear()
+  IL_000A: call System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] RimWorld.PawnsFinder::get_AllMapsCaravansAndTravelingTransportPods_Alive()
+  IL_000F: stloc.0 
+  IL_0010: ldc.i4.0 
+  IL_0011: stloc.1 
+  IL_0012: br.s IL_0037
+  IL_0014: ldloc.0 
+  IL_0015: ldloc.1 
+  IL_0016: callvirt Verse.Pawn System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Item(System.Int32 index)
+  IL_001B: callvirt System.Boolean Verse.Pawn::get_IsColonist()
+  IL_0020: brfalse.s IL_0033
+  IL_0022: ldsfld System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] RimWorld.PawnsFinder::allMapsCaravansAndTravelingTransportPods_Alive_Colonists_Result
+  IL_0027: ldloc.0 
+  IL_0028: ldloc.1 
+  IL_0029: callvirt Verse.Pawn System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Item(System.Int32 index)
+  IL_002E: callvirt System.Void System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::Add(Verse.Pawn item)
+  IL_0033: ldloc.1 
+  IL_0034: ldc.i4.1 
+  IL_0035: add 
+  IL_0036: stloc.1 
+  IL_0037: ldloc.1 
+  IL_0038: ldloc.0 
+  IL_0039: callvirt System.Int32 System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Count()
+  IL_003E: blt.s IL_0014
+  IL_0040: ldsfld System.Collections.Generic.List`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] RimWorld.PawnsFinder::allMapsCaravansAndTravelingTransportPods_Alive_Colonists_Result
+  IL_0045: ret 
+== TYPE Verse.Pawn
+ -- System.Boolean Verse.Pawn::get_IsColonist()
+  IL_0000: ldarg.0 
+  IL_0001: call RimWorld.Faction Verse.Thing::get_Faction()
+  IL_0006: brfalse.s IL_0041
+  IL_0008: ldarg.0 
+  IL_0009: call RimWorld.Faction Verse.Thing::get_Faction()
+  IL_000E: callvirt System.Boolean RimWorld.Faction::get_IsPlayer()
+  IL_0013: brfalse.s IL_0041
+  IL_0015: ldarg.0 
+  IL_0016: call Verse.RaceProperties Verse.Pawn::get_RaceProps()
+  IL_001B: callvirt System.Boolean Verse.RaceProperties::get_Humanlike()
+  IL_0020: brfalse.s IL_0041
+  IL_0022: ldarg.0 
+  IL_0023: call System.Boolean Verse.Pawn::get_IsSlave()
+  IL_0028: brfalse.s IL_0037
+  IL_002A: ldarg.0 
+  IL_002B: ldfld RimWorld.Pawn_GuestTracker Verse.Pawn::guest
+  IL_0030: callvirt System.Boolean RimWorld.Pawn_GuestTracker::get_SlaveIsSecure()
+  IL_0035: brfalse.s IL_0041
+  IL_0037: ldarg.0 
+  IL_0038: call System.Boolean Verse.Pawn::get_IsMutant()
+  IL_003D: ldc.i4.0 
+  IL_003E: ceq 
+  IL_0040: ret 
+  IL_0041: ldc.i4.0 
+  IL_0042: ret 

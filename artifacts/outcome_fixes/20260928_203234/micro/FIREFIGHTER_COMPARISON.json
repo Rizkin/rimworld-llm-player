@@ -1,0 +1,14 @@
+{
+  "gate_b_runs": 60,
+  "gate_b_firefighter_rows_mean": 134.9,
+  "gate_b_firefighter_rows_max": 200,
+  "gate_b_firefighter_sent_mean": 11.1,
+  "manualprio_off": {
+    "firefighter_rows": 214,
+    "firefighter_sent": 1
+  },
+  "manualprio_on": {
+    "firefighter_rows": 218,
+    "firefighter_sent": 1
+  }
+}
