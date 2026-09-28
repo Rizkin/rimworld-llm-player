@@ -205,6 +205,13 @@ MAP_ID_QUERY_ROUTES = frozenset({
     "/api/v1/map/things",
 })
 
+# Targeted post-write readbacks (subset of STRATEGIC_ROUTES), tried in order.
+READBACK_ROUTES: dict[str, tuple[str, ...]] = {
+    "set_work_priority": ("/api/v2/colonists/detailed", "/api/v1/colonists/detailed"),
+    "set_forbidden": ("/api/v1/map/things",),
+    "set_research": ("/api/v1/research/progress",),
+}
+
 
 class Observer:
     def __init__(
@@ -650,6 +657,64 @@ class Observer:
         self._apply_save_config()
         return self.stamp(rimworld_pid())
 
+    def _apply_detailed(self, normalized: list[dict[str, Any]]) -> None:
+        self._detailed_pawns = normalized
+        self.state.pawns = merge_pawn_rows(self._fast_pawns, normalized)
+
+    def _apply_things(self, things: list[Any]) -> None:
+        self.state.things = [row for row in things if isinstance(row, dict)]
+        # Live Fire rows are omitted from GET /map/things (verified). Keep any
+        # previously seeded fires (scenario list-fires overlay) so fire_emergency
+        # and effect checks still work; replace when things actually include Fire.
+        fire_from_things = [
+            row
+            for row in self.state.things
+            if str(row.get("def_name") or row.get("defName") or "").lower() == "fire"
+        ]
+        if fire_from_things:
+            self.state.fires = fire_from_things
+
+    def _apply_readback(self, route: str, data: object) -> bool:
+        if route.endswith("/colonists/detailed"):
+            normalized = flatten_colonist_rows(data)
+            if not normalized:
+                return False
+            self._apply_detailed(normalized)
+            return True
+        if route == "/api/v1/map/things":
+            if not isinstance(data, list):
+                return False
+            self._apply_things(data)
+            return True
+        if route == "/api/v1/research/progress":
+            if not isinstance(data, dict):
+                return False
+            research = dict(self.state.research) if isinstance(self.state.research, dict) else {}
+            research["progress"] = data
+            self.state.research = research
+            return True
+        return False
+
+    async def refresh_readback(
+        self, semantic: str | None, *, lifecycle: bool = False
+    ) -> ColonyState | None:
+        """Re-read only the strategic route that proves ``semantic``; None when unavailable."""
+        routes = READBACK_ROUTES.get(semantic or "")
+        if not routes or (self.paused and not lifecycle):
+            return None
+        for route in routes:
+            result = await self.transport.request(
+                "GET",
+                route,
+                query=self._map_query(route, None),
+                lifecycle=lifecycle,
+            )
+            envelope = result.envelope
+            data = envelope.data if envelope is not None and envelope.success else None
+            if self._apply_readback(route, data):
+                return self.state.model_copy(deep=True)
+        return None
+
     async def poll_strategic(self, force: bool = False, *, lifecycle: bool = False) -> ColonyState:
         now_wall = time.monotonic()
         enough_ticks = (
@@ -676,8 +741,7 @@ class Observer:
         detailed = raw.get("/api/v2/colonists/detailed") or raw.get("/api/v1/colonists/detailed")
         normalized = flatten_colonist_rows(detailed)
         if normalized:
-            self._detailed_pawns = normalized
-            self.state.pawns = merge_pawn_rows(self._fast_pawns, normalized)
+            self._apply_detailed(normalized)
         resources = raw.get("/api/v1/resources/summary") or {}
         stored = raw.get("/api/v1/resources/stored")
         if isinstance(resources, dict):
@@ -686,18 +750,7 @@ class Observer:
                 self.state.resources["stored"] = stored
         things = raw.get("/api/v1/map/things")
         if isinstance(things, list):
-            self.state.things = [row for row in things if isinstance(row, dict)]
-            # Live Fire rows are omitted from GET /map/things (verified). Keep any
-            # previously seeded fires (scenario list-fires overlay) so fire_emergency
-            # and effect checks still work; replace when things actually include Fire.
-            fire_from_things = [
-                row
-                for row in self.state.things
-                if str(row.get("def_name") or row.get("defName") or "").lower() == "fire"
-            ]
-            if fire_from_things:
-                self.state.fires = fire_from_things
-            # else: leave self.state.fires unchanged (may be scenario-seeded)
+            self._apply_things(things)
         self._apply_buildings(raw.get("/api/v1/map/buildings"))
         self._apply_zones(raw.get("/api/v1/map/zones"))
         farms = raw.get("/api/v1/map/farm/summary") or {}

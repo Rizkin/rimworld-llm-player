@@ -26,6 +26,9 @@ STATE_READBACK_KINDS = frozenset(
     }
 )
 COMPLETION_READBACK_KINDS = frozenset({"goto", "medical_tend", "equip"})
+# The observer caches these fields for up to a strategic interval, so after-state proof must
+# come from a fresh targeted re-read, never the cached ColonyState.
+FRESH_READBACK_SEMANTICS = frozenset({"set_work_priority", "set_forbidden", "set_research"})
 
 
 def zone_matches_name(zone: dict[str, Any], name: object) -> bool:
@@ -229,6 +232,17 @@ class Verifier:
         """
         kind = intent.kind
         try:
+            if kind == "set_work_priority":
+                args = self._args(intent)
+                current = work_priority_readback(state.pawn(int(args["id"])), str(args["work"]))
+                if current is None:
+                    return None
+                mode = infer_work_priority_mode(state.living())
+                return work_priority_already_effective(current, int(args["priority"]), mode)
+            if kind == "set_forbidden":
+                return self._forbidden_readback(intent, state)
+            if kind == "set_research":
+                return self._research_readback(intent, state)
             if kind == "set_draft":
                 flag = pawn_draft_flag(state.pawn(int(self._args(intent)["pawn_id"])))
                 return None if flag is None else flag == bool(self._args(intent)["is_drafted"])
@@ -251,6 +265,49 @@ class Verifier:
         except (KeyError, TypeError, ValueError):
             return None
         return None
+
+    def _forbidden_readback(self, intent: ActionIntent, state: ColonyState) -> bool | None:
+        """All requested rows read back as requested -> True; none -> False; mixed/missing -> None."""
+        args = self._args(intent)
+        wanted = args.get("forbidden")
+        raw_ids = args.get("thing_ids")
+        if not isinstance(wanted, bool) or not isinstance(raw_ids, list) or not raw_ids:
+            return None
+        ids = {int(value) for value in raw_ids}
+        flags: dict[int, bool] = {}
+        for row in state.things or []:
+            if not isinstance(row, dict):
+                continue
+            raw = row.get("thing_id") if row.get("thing_id") is not None else row.get("id")
+            if raw is None or isinstance(raw, bool):
+                continue
+            try:
+                thing_id = int(raw)
+            except (TypeError, ValueError):
+                continue
+            flag = row.get("is_forbidden")
+            if thing_id in ids and isinstance(flag, bool):
+                flags[thing_id] = flag
+        if len(flags) < len(ids):
+            return None
+        matches = [flag is wanted for flag in flags.values()]
+        if all(matches):
+            return True
+        if not any(matches):
+            return False
+        return None
+
+    def _research_readback(self, intent: ActionIntent, state: ColonyState) -> bool | None:
+        """GET /research/progress returns ResearchProjectDto; name is the defName or "none"."""
+        wanted = self._args(intent).get("name")
+        research = state.research if isinstance(state.research, dict) else {}
+        progress = research.get("progress")
+        if not isinstance(wanted, str) or not isinstance(progress, dict):
+            return None
+        current = progress.get("name")
+        if not isinstance(current, str) or not current.strip():
+            return None
+        return current.strip().lower() == wanted.strip().lower()
 
     def _power_flag_visible(self, intent: ActionIntent, state: ColonyState) -> bool:
         args = self._args(intent)

@@ -14,11 +14,16 @@ from rimplayer.mutation_outcome import MutationOutcome, classify_outcome
 from rimplayer.pause_coordinator import PauseCoordinator, PauseLease
 from rimplayer.state import ColonyState
 from rimplayer.transport import Transport
-from rimplayer.verification import Verifier
+from rimplayer.verification import FRESH_READBACK_SEMANTICS, Verifier
 
 log = get_logger(__name__)
 
 ObserveFn = Callable[..., Awaitable[ColonyState]]
+ReadbackFn = Callable[[ActionIntent], Awaitable[ColonyState | None]]
+
+READBACK_TIMEOUT_S = 5.0
+READBACK_MAX_READS = 2
+READBACK_RETRY_DELAY_S = 0.5
 
 
 def _benign_api_refusal(message: str) -> bool:
@@ -86,6 +91,7 @@ class ActionExecutor:
         verifier: Verifier,
         observe: ObserveFn,
         context: ExecutorContext | None = None,
+        readback: ReadbackFn | None = None,
     ) -> None:
         self.transport = transport
         self.ledger = ledger
@@ -93,6 +99,8 @@ class ActionExecutor:
         self.verifier = verifier
         self.observe = observe
         self.context = context or ExecutorContext()
+        self.readback = readback
+        self.readback_retry_delay_s = READBACK_RETRY_DELAY_S
         self._write_lock = asyncio.Lock()
         self.last_api_error: str | None = None
         self.last_response_data: object | None = None
@@ -204,15 +212,27 @@ class ActionExecutor:
         skip_after = is_lifecycle and intent.semantic in {"save_game", "quit_game"}
         if transport_result.envelope is not None:
             self.last_response_data = transport_result.envelope.data
+        fresh_readback = intent.semantic in FRESH_READBACK_SEMANTICS
+        fresh_effect: bool | None = None
+        readback_category: str | None = None
+        if fresh_readback and transport_result.category in {
+            TransportCategory.TRANSPORT_SUCCESS,
+            TransportCategory.PARTIAL_ACCEPTANCE,
+        }:
+            fresh_effect, readback_category = await self._fresh_effect(intent)
 
         def outcome_for(result: ActionResult, after: ColonyState | None = None) -> MutationOutcome:
+            if fresh_readback:
+                effect_after = fresh_effect
+            elif after is None or skip_after:
+                effect_after = None
+            else:
+                effect_after = self.verifier.effect_observed(intent, after)
             return classify_outcome(
                 result=result,
                 transport=transport_result,
                 effect_before=effect_before,
-                effect_after=(
-                    None if after is None or skip_after else self.verifier.effect_observed(intent, after)
-                ),
+                effect_after=effect_after,
                 immediate=intent.action_class == ActionClass.IMMEDIATE,
             )
 
@@ -266,8 +286,37 @@ class ActionExecutor:
                     if intent.action_class != ActionClass.IMMEDIATE
                     else ActionResult.SUCCESS
                 )
-        self._finish(intent, classified, now_tick, after, outcome_for(classified, after))
+        self._finish(
+            intent,
+            classified,
+            now_tick,
+            after,
+            outcome_for(classified, after),
+            category=readback_category,
+        )
         return classified
+
+    async def _fresh_effect(self, intent: ActionIntent) -> tuple[bool | None, str]:
+        """Bounded targeted re-read: at most READBACK_MAX_READS reads, each READBACK_TIMEOUT_S."""
+        if self.readback is None:
+            return None, "READBACK_UNAVAILABLE"
+        effect: bool | None = None
+        for attempt in range(READBACK_MAX_READS):
+            if attempt:
+                await asyncio.sleep(self.readback_retry_delay_s)
+            try:
+                state = await asyncio.wait_for(self.readback(intent), timeout=READBACK_TIMEOUT_S)
+            except TimeoutError:
+                return effect, "READBACK_TIMEOUT"
+            except Exception as exc:  # noqa: BLE001 - readback must never break the write path
+                log.warning("readback failed for %s: %s", intent.intent_id, exc)
+                return effect, "READBACK_FAILED"
+            if state is None:
+                return effect, "READBACK_UNAVAILABLE"
+            effect = self.verifier.effect_observed(intent, state)
+            if effect is not False:
+                break
+        return effect, "READBACK_FRESH"
 
     def _finish(
         self,
@@ -276,6 +325,8 @@ class ActionExecutor:
         now_tick: int,
         after: ColonyState,
         outcome: MutationOutcome,
+        *,
+        category: str | None = None,
     ) -> None:
         if result in {ActionResult.SUCCESS, ActionResult.ACCEPTED_PENDING, ActionResult.ALREADY_SATISFIED}:
             self.arbiter.mark_submitted(intent, now_tick)
@@ -293,7 +344,7 @@ class ActionExecutor:
                 created_game_tick=now_tick,
                 deadline_game_tick=self.verifier.pending_deadline(intent, now_tick),
             )
-        self._persist(intent, result, now_tick, outcome)
+        self._persist(intent, result, now_tick, outcome, category=category)
 
     def _persist(
         self,

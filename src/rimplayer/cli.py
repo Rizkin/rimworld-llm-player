@@ -294,7 +294,10 @@ def _runtime(
         await observer.poll_construction(lifecycle=lifecycle)
         return observer.state
 
-    executor = ActionExecutor(transport, ledger, arbiter, verifier, observe)
+    async def readback(item: ActionIntent) -> ColonyState | None:
+        return await observer.refresh_readback(item.semantic)
+
+    executor = ActionExecutor(transport, ledger, arbiter, verifier, observe, readback=readback)
     launcher = Launcher(settings)
     saves = SaveManager(ledger, settings)
     lifecycle = Lifecycle(transport, observer, executor, launcher, saves, settings)
@@ -726,7 +729,12 @@ async def _live_write_probe(
     bootstrap_executor = ActionExecutor(
         transport, ledger, arbiter, verifier, observe_cached, context
     )
-    executor = ActionExecutor(transport, ledger, arbiter, verifier, observe, context)
+    async def readback(item: ActionIntent) -> ColonyState | None:
+        return await observer.refresh_readback(item.semantic)
+
+    executor = ActionExecutor(
+        transport, ledger, arbiter, verifier, observe, context, readback=readback
+    )
     launcher = Launcher(settings)
     session = launcher.create_session(SessionProvenance.BOT_DISPOSABLE_TEST)
     print(f"session_provenance={session.provenance.value}")

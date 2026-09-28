@@ -48,6 +48,7 @@ from rimplayer.logging import get_logger
 from rimplayer.map_analyst import MapAnalyst
 from rimplayer.medical import medical_intents
 from rimplayer.models import PRIORITY_RANK, ActionClass, ActionResult, CombatPhase, Priority
+from rimplayer.mutation_outcome import MutationOutcome
 from rimplayer.observer import Observer
 from rimplayer.pause_coordinator import (
     PauseCoordinator,
@@ -1260,7 +1261,7 @@ class GameLoop:
                         ActionResult.SUCCESS,
                         ActionResult.ACCEPTED_PENDING,
                         ActionResult.ALREADY_SATISFIED,
-                    }
+                    } and getattr(self.executor, "last_outcome", None) != MutationOutcome.NO_EFFECT
                     finding = self._action_spam.note(
                         semantic=item.semantic or item.kind,
                         target=getattr(item, "target_pawn_ids", None) or item.args,

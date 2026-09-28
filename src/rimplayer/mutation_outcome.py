@@ -79,10 +79,13 @@ READBACK_SPECS: dict[str, ReadbackSpec] = {
     "bill_update": _IMMEDIATE_NONE,
     "stockpile_delete": _IMMEDIATE_NONE,
     "stockpile_update": _IMMEDIATE_NONE,
-    "set_forbidden": _IMMEDIATE_NONE,
-    "set_research": _IMMEDIATE_NONE,
+    "set_forbidden": _spec("map.things[thing_id].is_forbidden (fresh)", IMMEDIATE_TIMEOUT_TICKS),
+    "set_research": _spec("research.progress.name (fresh)", IMMEDIATE_TIMEOUT_TICKS),
     "stop_research": _IMMEDIATE_NONE,
-    "set_work_priority": _IMMEDIATE_NONE,
+    "set_work_priority": _spec(
+        "colonists.detailed work_priorities row, absent=0, mode-aware (fresh)",
+        IMMEDIATE_TIMEOUT_TICKS,
+    ),
     "close_window": _IMMEDIATE_NONE,
     "close_faction_info_dialog": _spec(
         "ui.windows[Dialog_NodeTreeWithFactionInfo] absent", IMMEDIATE_TIMEOUT_TICKS
