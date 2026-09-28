@@ -1,0 +1,87 @@
+{
+  "schema": "RIMPLAYER_SILENT_SUCCESS_SAVE_SETTINGS_SCAN_V1",
+  "save": "D:\\Rim_worldplayer\\runtime\\rimworld_data\\Saves\\gateb_frozen_base.rws",
+  "play_settings": {
+    "showLearningHelper": "True",
+    "showZones": "True",
+    "showColonistBar": "True",
+    "autoHomeArea": "True",
+    "lockNorthUp": "True",
+    "usePlanetDayNightSystem": "True",
+    "showExpandingIcons": "True",
+    "showWorldFeatures": "True"
+  },
+  "use_work_priorities_element_present": false,
+  "use_work_priorities_value": null,
+  "pawns": {
+    "25414": {
+      "id_string": "Human25414",
+      "stored_priority_vals": [
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "0",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ],
+      "distinct_stored_values": [
+        "0",
+        "3"
+      ],
+      "count_positive": 13,
+      "drafted": null
+    },
+    "670": {
+      "id_string": "Human670",
+      "stored_priority_vals": [
+        "1",
+        "1",
+        "0",
+        "1",
+        "3",
+        "3",
+        "3",
+        "2",
+        "1",
+        "0",
+        "1",
+        "4",
+        "0",
+        "3",
+        "3",
+        "3",
+        "3",
+        "2",
+        "3",
+        "0",
+        "0",
+        "0"
+      ],
+      "distinct_stored_values": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "count_positive": 16,
+      "drafted": null
+    }
+  }
+}

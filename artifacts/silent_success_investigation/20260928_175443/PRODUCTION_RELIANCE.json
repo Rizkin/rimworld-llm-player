@@ -1,0 +1,107 @@
+{
+  "schema": "RIMPLAYER_SILENT_SUCCESS_PRODUCTION_RELIANCE_V1",
+  "stamp": "20260928_175443",
+  "sources": {
+    "gate_b": "artifacts/gate_b_reliability/20260927_234603/run_01..run_61/ledger/rimplayer.sqlite3 (61 ledgers, sqlite mode=ro)",
+    "gate_b_baseline_state": "runtime/rimworld_data/Saves/gateb_frozen_base.rws (sha256 af6a572e51ee2120e7eff438f666fe6940e0d7abba967d85a0cb11705efc87ff; every Gate B run loads it)",
+    "baseline_readback": "artifacts/dialog_thaw_probe/20260928_164121/READBACKS/write_draft_full_readbacks.json (same save sha)",
+    "phase_0_5": "artifacts/v2_measure_first/20260927_204327/ACTION_CLASS_COUNTS.json",
+    "scripts": ["scripts/ledger_scan.py", "scripts/forbid_save_scan.py", "scripts/delivered_repeat_scan.py", "scripts/wp_detail.py", "scripts/save_settings_scan.py"]
+  },
+  "gate_b_totals": {
+    "intents": 30149,
+    "note_vs_gate_b_closeout": "Gate B closeout figure 30088 = 30149 minus 61 load_game rows",
+    "outcome_class": {"UNCHANGED": 25421, "SUBMITTED_UNVERIFIED": 3781, "REJECTED_PRECONDITION": 588, "GAME_REJECTED": 358, "VERIFIED_EFFECT": 1},
+    "delivered_to_rimapi_and_accepted": 3782,
+    "delivered_harness_lifecycle": {"save_game": 587, "load_game": 61, "quit_game": 62, "total": 710},
+    "delivered_gameplay": 3072,
+    "failures_by_category": {"PENDING_ACTIONS_PAST_HORIZON": 185, "ACTION_NO_EFFECT_LOOP": 13},
+    "action_no_effect_loop_semantics": "goto and medical_tend only (combat/medical completion loops); none on set_work_priority / set_forbidden / set_draft because the watchdog needs had_effect=False and these are never verified"
+  },
+  "per_semantic": {
+    "set_work_priority": {
+      "intents": 16596,
+      "share_of_all_intents": 0.5505,
+      "sources": {"Reflex": 15651, "lifecycle_playbook(day0)": 780, "Needle": 141, "medical_module": 24},
+      "outcome_class": {"UNCHANGED": 14514, "SUBMITTED_UNVERIFIED": 1923, "GAME_REJECTED": 94, "REJECTED_PRECONDITION": 65},
+      "unchanged_meaning": "arbiter idempotency (same key within 60000 ticks), not a game-state check",
+      "by_work": {"Firefighter": 8096, "Hunting": 7425, "Growing": 310, "Patient": 132, "Cooking": 129, "Hauling": 126, "PatientBedRest": 120, "Doctor": 72, "Research": 60, "Mining": 60, "Cleaning": 4, "non_worktype_names_from_needle": 62},
+      "by_priority": {"1": 16170, "2": 306, "4": 120},
+      "delivered_replay": {
+        "delivered": 1923,
+        "effective_enable": 0,
+        "effective_disable": 0,
+        "inert_rank_onto_enabled_type": 1918,
+        "unknown_pawn_30543_joined_in_run": 5,
+        "inert_by_source": {"Reflex": 1105, "day0": 780, "Needle": 17, "medical": 16},
+        "inert_by_work": {"Firefighter": 660, "Hunting": 496, "Growing": 129, "Patient": 127, "Hauling": 125, "PatientBedRest": 120, "Doctor": 69, "Cooking": 69, "Research": 60, "Mining": 60, "Cleaning": 3},
+        "inert_by_source_work": {"Reflex|Firefighter": 540, "Reflex|Hunting": 496, "Reflex|Growing": 69, "day0|Firefighter": 120, "day0|Patient": 120, "day0|PatientBedRest": 120, "day0|Hauling": 120, "day0|Doctor": 60, "day0|Research": 60, "day0|Growing": 60, "day0|Cooking": 60, "day0|Mining": 60, "Needle|Cooking": 9, "Needle|Hauling": 5, "Needle|Cleaning": 3, "medical|Doctor": 9, "medical|Patient": 7},
+        "identical_payload_repeats_in_run": 946,
+        "evidence_tag": "VERIFIED_BINARY+VERIFIED_SAVE+VERIFIED_LEDGER"
+      },
+      "rejected": {"GAME_REJECTED": 94, "REJECTED_PRECONDITION": 65, "needle_non_worktype_names": 62, "incapable_types_example": {"Cooking": 36, "Growing": 10}},
+      "phase_0_5_corroboration": {"set_work_priority": 15070, "all_attributed": 20644, "share": 0.73, "by_source": {"reflexes": 14324, "day0": 305, "planner:needle": 279, "medical": 162}}
+    },
+    "set_forbidden": {
+      "intents": 72,
+      "sources": {"day0": 60, "production": 12},
+      "outcome_class": {"SUBMITTED_UNVERIFIED": 68, "UNCHANGED": 3, "GAME_REJECTED": 1},
+      "delivered_requests": 68,
+      "all_unforbid": true,
+      "thing_submissions": 431,
+      "first_per_run_thing_submissions": 430,
+      "first_per_run_on_things_forbidden_in_save": 420,
+      "first_per_run_unknown_state": 10,
+      "repeat_thing_submissions": 1,
+      "targets": {"Leather_Pig (day0)": 7, "Gun_BoltActionRifle": 1, "Gun_Revolver": 1, "spawned_in_run": 4},
+      "verdict": "EFFECTIVE (>=97.7% of thing submissions verified forbidden+forbiddable at run start)",
+      "evidence_tag": "VERIFIED_SAVE+VERIFIED_BINARY+VERIFIED_LEDGER"
+    },
+    "set_draft": {
+      "intents": 211,
+      "sources": {"combat": 171, "medical": 26, "Reflex": 14},
+      "outcome_class": {"SUBMITTED_UNVERIFIED": 171, "UNCHANGED": 38, "REJECTED_PRECONDITION": 2},
+      "delivered": 171,
+      "by_value": {"true": 98, "false": 73},
+      "replay_value_changing": 171,
+      "replay_same_value": 0,
+      "verdict": "EFFECTIVE_BY_REPLAY (readback impossible)",
+      "evidence_tag": "VERIFIED_BINARY+VERIFIED_SAVE; INFERENCE_TO_TEST: no game-initiated undraft between posts"
+    },
+    "set_research": {
+      "intents": 749,
+      "sources": {"Needle": 749},
+      "outcome_class": {"UNCHANGED": 533, "SUBMITTED_UNVERIFIED": 216},
+      "delivered": 216,
+      "payloads": {"RecurveBow": 216},
+      "first_per_run_effective": 60,
+      "identical_repeats_inert": 156,
+      "evidence_tag": "VERIFIED_BINARY+VERIFIED_SAVE+VERIFIED_LEDGER"
+    },
+    "not_assessed_delivered": {
+      "note": "Jobs/designations with their own acceptance semantics; outside the silent-success scope",
+      "safe_hunt": 274, "tree_harvest": 123, "equip_generic_job": 218, "goto": 68, "bed_rest": 11, "total": 694
+    },
+    "latent_request_shape_bugs_usage": {"stockpile_update": 0, "growing_zone_create": 0, "bill_update": 0, "bill_suspend": 0, "bill_delete": 0, "phase_0_5_growing_zone_create_day0": 16}
+  },
+  "no_op_share": {
+    "known_inert_delivered": {"set_work_priority": 1918, "set_research_repeats": 156, "set_forbidden_repeat_requests": 0, "set_draft_same_value": 0, "total": 2074},
+    "share_of_gameplay_delivered": 0.6751,
+    "share_of_all_delivered": 0.5484,
+    "work_priority_share_of_gameplay_delivered": 0.6243,
+    "silent_success_class_only": {"note": "writes Gate B logged as SUCCESS/SUBMITTED_UNVERIFIED that changed nothing behaviourally", "set_work_priority": 1918, "set_research": 156, "total": 2074},
+    "intent_level": {"set_work_priority_intents": 16596, "share_of_all_intents": 0.5505, "useful_fraction": 0.0, "comment": "Every set_work_priority intent in Gate B was either inert when delivered, suppressed by idempotency, or rejected"},
+    "sources_emitting_inert_writes": {"Reflex": 1105, "day0_playbook": 780, "Needle": 173, "medical": 16}
+  },
+  "dependent_product_behaviours": [
+    {"behaviour": "Fire reflex (Firefighter=1 on fire_emergency)", "module": "reflexes.py", "locked": false, "effect_in_simple_mode": "none; Firefighter already enabled for both pawns (rank inert in simple mode)", "inert_delivered": 540, "intents": "~8000 (Firefighter intents 8096 incl. 120 day0)"},
+    {"behaviour": "Food reflex / production food chain (Cooking+Hauling -> Hunting -> Growing = 1)", "module": "reflexes.py + production.py", "locked": "food", "effect_in_simple_mode": "none for enabled types; incapable types rejected; guard ==1 never satisfied -> perpetual re-emit", "inert_delivered": 565, "inert_delivered_by_work": {"Hunting": 496, "Growing": 69}},
+    {"behaviour": "Temperature safety work intents", "module": "reflexes.temperature_safety_intents", "locked": "temperature", "effect_in_simple_mode": "rank writes inert (6 Gate B intents, none delivered)"},
+    {"behaviour": "Day-0 work policy (DAY0_PRIORITIES / SAFE_FLOOR)", "module": "playbooks/crashlanded.py + work_policy.py", "locked": false, "effect_in_simple_mode": "none: 780/780 delivered writes inert; targets derive only from already-enabled rows, so capable-but-disabled types (e.g. Construction for 25414) are never enabled", "inert_delivered": 780},
+    {"behaviour": "Medical Doctor/Patient priority", "module": "medical.py", "locked": false, "inert_delivered": 16},
+    {"behaviour": "Needle capability_router work families", "module": "planner/capability_router.py", "locked": "hierarchy", "inert_delivered": 17, "rejected_invalid_names": 62},
+    {"behaviour": "Hunting-weapon unforbid before equip", "module": "production._hunting_equip_intents", "locked": "actions_equip", "effect": "effective"},
+    {"behaviour": "Day-0 unforbid starting resources", "module": "playbooks/crashlanded.py", "locked": false, "effect": "effective (Leather_Pig forbidden in save)"},
+    {"behaviour": "Combat / medical / stand-down drafting", "module": "combat.py, medical.py, reflexes.py", "locked": "combat", "effect": "effective by replay; unverifiable"}
+  ]
+}

@@ -1,0 +1,199 @@
+== TYPE RimWorld.Pawn_DraftController
+ -- System.Void RimWorld.Pawn_DraftController::ExposeData()
+  IL_0000: ldarg.0 
+  IL_0001: ldflda System.Boolean RimWorld.Pawn_DraftController::draftedInt
+  IL_0006: ldstr "drafted"
+  IL_000B: ldc.i4.0 
+  IL_000C: ldc.i4.0 
+  IL_000D: call System.Void Verse.Scribe_Values::Look(System.Boolean& value, System.String label, System.Boolean defaultValue, System.Boolean forceSave)
+  IL_0012: ldarg.0 
+  IL_0013: ldflda System.Boolean RimWorld.Pawn_DraftController::fireAtWillInt
+  IL_0018: ldstr "fireAtWill"
+  IL_001D: ldc.i4.1 
+  IL_001E: ldc.i4.0 
+  IL_001F: call System.Void Verse.Scribe_Values::Look(System.Boolean& value, System.String label, System.Boolean defaultValue, System.Boolean forceSave)
+  IL_0024: ldarg.0 
+  IL_0025: ldflda RimWorld.AutoUndrafter RimWorld.Pawn_DraftController::autoUndrafter
+  IL_002A: ldstr "autoUndrafter"
+  IL_002F: ldc.i4.1 
+  IL_0030: newarr System.Object
+  IL_0035: dup 
+  IL_0036: ldc.i4.0 
+  IL_0037: ldarg.0 
+  IL_0038: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_003D: stelem.ref 
+  IL_003E: call System.Void Verse.Scribe_Deep::Look(RimWorld.AutoUndrafter& target, System.String label, System.Object[] ctorArgs)
+  IL_0043: ret 
+== TYPE RimWorld.PlaySettings
+ -- System.Void RimWorld.PlaySettings::ExposeData()
+  IL_0000: ldarg.0 
+  IL_0001: ldflda System.Boolean RimWorld.PlaySettings::showLearningHelper
+  IL_0006: ldstr "showLearningHelper"
+  IL_000B: ldc.i4.0 
+  IL_000C: ldc.i4.0 
+  IL_000D: call System.Void Verse.Scribe_Values::Look(System.Boolean& value, System.String label, System.Boolean defaultValue, System.Boolean forceSave)
+  IL_0012: ldarg.0 
+  IL_0013: ldflda System.Boolean RimWorld.PlaySettings::showZones
+  IL_0018: ldstr "showZones"
+  IL_001D: ldc.i4.0 
+  IL_001E: ldc.i4.0 
+  IL_001F: call System.Void Verse.Scribe_Values::Look(System.Boolean& value, System.String label, System.Boolean defaultValue, System.Boolean forceSave)
+  IL_0024: ldarg.0 
+  IL_0025: ldflda System.Boolean RimWorld.PlaySettings::showBeauty
+  IL_002A: ldstr "showBeauty"
+  IL_002F: ldc.i4.0 
+  IL_0030: ldc.i4.0 
+  IL_0031: call System.Void Verse.Scribe_Values::Look(System.Boolean& value, System.String label, System.Boolean defaultValue, System.Boolean forceSave)
+  IL_0036: ldarg.0 
+  IL_0037: ldflda System.Boolean RimWorld.PlaySettings::showRoomStats
+  IL_003C: ldstr "showRoomStats"
+  IL_0041: ldc.i4.0 
+  IL_0042: ldc.i4.0 
+  IL_0043: call System.Void Verse.Scribe_Values::Look(System.Boolean& value, System.String label, System.Boolean defaultValue, System.Boolean forceSave)
+  IL_0048: ldarg.0 
+  IL_0049: ldflda System.Boolean RimWorld.PlaySettings::showColonistBar
+  IL_004E: ldstr "showColonistBar"
+  IL_0053: ldc.i4.0 
+  IL_0054: ldc.i4.0 
+  IL_0055: call System.Void Verse.Scribe_Values::Look(System.Boolean& value, System.String label, System.Boolean defaultValue, System.Boolean forceSave)
+  IL_005A: ldarg.0 
+  IL_005B: ldflda System.Boolean RimWorld.PlaySettings::showRoofOverlay
+  IL_0060: ldstr "showRoofOverlay"
+  IL_0065: ldc.i4.0 
+  IL_0066: ldc.i4.0 
+  IL_0067: call System.Void Verse.Scribe_Values::Look(System.Boolean& value, System.String label, System.Boolean defaultValue, System.Boolean forceSave)
+  IL_006C: ldarg.0 
+  IL_006D: ldflda System.Boolean RimWorld.PlaySettings::showFertilityOverlay
+  IL_0072: ldstr "showFertilityOverlay"
+  IL_0077: ldc.i4.0 
+  IL_0078: ldc.i4.0 
+  IL_0079: call System.Void Verse.Scribe_Values::Look(System.Boolean& value, System.String label, System.Boolean defaultValue, System.Boolean forceSave)
+  IL_007E: ldarg.0 
+  IL_007F: ldflda System.Boolean RimWorld.PlaySettings::showTerrainAffordanceOverlay
+  IL_0084: ldstr "showTerrainAffordanceOverlay"
+  IL_0089: ldc.i4.0 
+  IL_008A: ldc.i4.0 
+  IL_008B: call System.Void Verse.Scribe_Values::Look(System.Boolean& value, System.String label, System.Boolean defaultValue, System.Boolean forceSave)
+  IL_0090: ldarg.0 
+  IL_0091: ldflda System.Boolean RimWorld.PlaySettings::showPollutionOverlay
+  IL_0096: ldstr "showPollutionOverlay"
+  IL_009B: ldc.i4.0 
+  IL_009C: ldc.i4.0 
+  IL_009D: call System.Void Verse.Scribe_Values::Look(System.Boolean& value, System.String label, System.Boolean defaultValue, System.Boolean forceSave)
+  IL_00A2: ldarg.0 
+  IL_00A3: ldflda System.Boolean RimWorld.PlaySettings::autoHomeArea
+  IL_00A8: ldstr "autoHomeArea"
+  IL_00AD: ldc.i4.0 
+  IL_00AE: ldc.i4.0 
+  IL_00AF: call System.Void Verse.Scribe_Values::Look(System.Boolean& value, System.String label, System.Boolean defaultValue, System.Boolean forceSave)
+  IL_00B4: ldarg.0 
+  IL_00B5: ldflda System.Boolean RimWorld.PlaySettings::autoRebuild
+  IL_00BA: ldstr "autoRebuild"
+  IL_00BF: ldc.i4.0 
+  IL_00C0: ldc.i4.0 
+  IL_00C1: call System.Void Verse.Scribe_Values::Look(System.Boolean& value, System.String label, System.Boolean defaultValue, System.Boolean forceSave)
+  IL_00C6: ldarg.0 
+  IL_00C7: ldflda System.Boolean RimWorld.PlaySettings::lockNorthUp
+  IL_00CC: ldstr "lockNorthUp"
+  IL_00D1: ldc.i4.0 
+  IL_00D2: ldc.i4.0 
+  IL_00D3: call System.Void Verse.Scribe_Values::Look(System.Boolean& value, System.String label, System.Boolean defaultValue, System.Boolean forceSave)
+  IL_00D8: ldarg.0 
+  IL_00D9: ldflda System.Boolean RimWorld.PlaySettings::usePlanetDayNightSystem
+  IL_00DE: ldstr "usePlanetDayNightSystem"
+  IL_00E3: ldc.i4.0 
+  IL_00E4: ldc.i4.0 
+  IL_00E5: call System.Void Verse.Scribe_Values::Look(System.Boolean& value, System.String label, System.Boolean defaultValue, System.Boolean forceSave)
+  IL_00EA: ldarg.0 
+  IL_00EB: ldflda System.Boolean RimWorld.PlaySettings::showExpandingIcons
+  IL_00F0: ldstr "showExpandingIcons"
+  IL_00F5: ldc.i4.0 
+  IL_00F6: ldc.i4.0 
+  IL_00F7: call System.Void Verse.Scribe_Values::Look(System.Boolean& value, System.String label, System.Boolean defaultValue, System.Boolean forceSave)
+  IL_00FC: ldarg.0 
+  IL_00FD: ldflda System.Boolean RimWorld.PlaySettings::showWorldFeatures
+  IL_0102: ldstr "showWorldFeatures"
+  IL_0107: ldc.i4.0 
+  IL_0108: ldc.i4.0 
+  IL_0109: call System.Void Verse.Scribe_Values::Look(System.Boolean& value, System.String label, System.Boolean defaultValue, System.Boolean forceSave)
+  IL_010E: ldarg.0 
+  IL_010F: ldflda System.Boolean RimWorld.PlaySettings::showTemperatureOverlay
+  IL_0114: ldstr "showTemperatureOverlay"
+  IL_0119: ldc.i4.0 
+  IL_011A: ldc.i4.0 
+  IL_011B: call System.Void Verse.Scribe_Values::Look(System.Boolean& value, System.String label, System.Boolean defaultValue, System.Boolean forceSave)
+  IL_0120: ldarg.0 
+  IL_0121: ldflda System.Boolean RimWorld.PlaySettings::useWorkPriorities
+  IL_0126: ldstr "useWorkPriorities"
+  IL_012B: ldc.i4.0 
+  IL_012C: ldc.i4.0 
+  IL_012D: call System.Void Verse.Scribe_Values::Look(System.Boolean& value, System.String label, System.Boolean defaultValue, System.Boolean forceSave)
+  IL_0132: ldarg.0 
+  IL_0133: ldflda RimWorld.MedicalCareCategory RimWorld.PlaySettings::defaultCareForColonist
+  IL_0138: ldstr "defaultCareForColonist"
+  IL_013D: ldc.i4.4 
+  IL_013E: ldc.i4.0 
+  IL_013F: call System.Void Verse.Scribe_Values::Look(RimWorld.MedicalCareCategory& value, System.String label, RimWorld.MedicalCareCategory defaultValue, System.Boolean forceSave)
+  IL_0144: ldarg.0 
+  IL_0145: ldflda RimWorld.MedicalCareCategory RimWorld.PlaySettings::defaultCareForTamedAnimal
+  IL_014A: ldstr "defaultCareForTamedAnimal"
+  IL_014F: ldc.i4.2 
+  IL_0150: ldc.i4.0 
+  IL_0151: call System.Void Verse.Scribe_Values::Look(RimWorld.MedicalCareCategory& value, System.String label, RimWorld.MedicalCareCategory defaultValue, System.Boolean forceSave)
+  IL_0156: ldarg.0 
+  IL_0157: ldflda RimWorld.MedicalCareCategory RimWorld.PlaySettings::defaultCareForPrisoner
+  IL_015C: ldstr "defaultCareForPrisoner"
+  IL_0161: ldc.i4.2 
+  IL_0162: ldc.i4.0 
+  IL_0163: call System.Void Verse.Scribe_Values::Look(RimWorld.MedicalCareCategory& value, System.String label, RimWorld.MedicalCareCategory defaultValue, System.Boolean forceSave)
+  IL_0168: ldarg.0 
+  IL_0169: ldflda RimWorld.MedicalCareCategory RimWorld.PlaySettings::defaultCareForSlave
+  IL_016E: ldstr "defaultCareForSlave"
+  IL_0173: ldc.i4.2 
+  IL_0174: ldc.i4.0 
+  IL_0175: call System.Void Verse.Scribe_Values::Look(RimWorld.MedicalCareCategory& value, System.String label, RimWorld.MedicalCareCategory defaultValue, System.Boolean forceSave)
+  IL_017A: ldarg.0 
+  IL_017B: ldflda RimWorld.MedicalCareCategory RimWorld.PlaySettings::defaultCareForNeutralFaction
+  IL_0180: ldstr "defaultCareForNeutralFaction"
+  IL_0185: ldc.i4.2 
+  IL_0186: ldc.i4.0 
+  IL_0187: call System.Void Verse.Scribe_Values::Look(RimWorld.MedicalCareCategory& value, System.String label, RimWorld.MedicalCareCategory defaultValue, System.Boolean forceSave)
+  IL_018C: ldarg.0 
+  IL_018D: ldflda RimWorld.MedicalCareCategory RimWorld.PlaySettings::defaultCareForWildlife
+  IL_0192: ldstr "defaultCareForWildlife"
+  IL_0197: ldc.i4.2 
+  IL_0198: ldc.i4.0 
+  IL_0199: call System.Void Verse.Scribe_Values::Look(RimWorld.MedicalCareCategory& value, System.String label, RimWorld.MedicalCareCategory defaultValue, System.Boolean forceSave)
+  IL_019E: ldarg.0 
+  IL_019F: ldflda RimWorld.MedicalCareCategory RimWorld.PlaySettings::defaultCareForHostileFaction
+  IL_01A4: ldstr "defaultCareForHumanlikeEnemies"
+  IL_01A9: ldc.i4.2 
+  IL_01AA: ldc.i4.0 
+  IL_01AB: call System.Void Verse.Scribe_Values::Look(RimWorld.MedicalCareCategory& value, System.String label, RimWorld.MedicalCareCategory defaultValue, System.Boolean forceSave)
+  IL_01B0: ldarg.0 
+  IL_01B1: ldflda RimWorld.MedicalCareCategory RimWorld.PlaySettings::defaultCareForFriendlyFaction
+  IL_01B6: ldstr "defaultCareForFriendlyFaction"
+  IL_01BB: ldc.i4.2 
+  IL_01BC: ldc.i4.0 
+  IL_01BD: call System.Void Verse.Scribe_Values::Look(RimWorld.MedicalCareCategory& value, System.String label, RimWorld.MedicalCareCategory defaultValue, System.Boolean forceSave)
+  IL_01C2: ldarg.0 
+  IL_01C3: ldflda RimWorld.MedicalCareCategory RimWorld.PlaySettings::defaultCareForNoFaction
+  IL_01C8: ldstr "defaultCareForNoFaction"
+  IL_01CD: ldc.i4.2 
+  IL_01CE: ldc.i4.0 
+  IL_01CF: call System.Void Verse.Scribe_Values::Look(RimWorld.MedicalCareCategory& value, System.String label, RimWorld.MedicalCareCategory defaultValue, System.Boolean forceSave)
+  IL_01D4: ldarg.0 
+  IL_01D5: ldflda RimWorld.MedicalCareCategory RimWorld.PlaySettings::defaultCareForEntities
+  IL_01DA: ldstr "defaultCareForEntities"
+  IL_01DF: ldc.i4.1 
+  IL_01E0: ldc.i4.0 
+  IL_01E1: call System.Void Verse.Scribe_Values::Look(RimWorld.MedicalCareCategory& value, System.String label, RimWorld.MedicalCareCategory defaultValue, System.Boolean forceSave)
+  IL_01E6: ldarg.0 
+  IL_01E7: ldflda RimWorld.MedicalCareCategory RimWorld.PlaySettings::defaultCareForGhouls
+  IL_01EC: ldstr "defaultCareForGhouls"
+  IL_01F1: ldc.i4.1 
+  IL_01F2: ldc.i4.0 
+  IL_01F3: call System.Void Verse.Scribe_Values::Look(RimWorld.MedicalCareCategory& value, System.String label, RimWorld.MedicalCareCategory defaultValue, System.Boolean forceSave)
+  IL_01F8: ldarg.0 
+  IL_01F9: call System.Void Verse.BackCompatibility::PostExposeData(System.Object obj)
+  IL_01FE: ret 

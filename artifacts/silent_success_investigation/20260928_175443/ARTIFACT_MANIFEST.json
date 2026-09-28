@@ -1,0 +1,160 @@
+{
+  "schema": "RIMPLAYER_ARTIFACT_MANIFEST_V1",
+  "stamp": "20260928_175443",
+  "task": "SILENT-SUCCESS-INVESTIGATION-01",
+  "baseline_sha": "15ff8012c2ef8f80e9ad0a50bc24a39c59b77e8a",
+  "generated_utc": "2026-09-28T12:41:28.236599+00:00",
+  "read_only": true,
+  "rimworld_launches": 0,
+  "rimapi_calls": 0,
+  "llm_calls": 0,
+  "secret_scan": "CLEAN (rg: provider keys, bearer tokens, api_key/password/secret assignments, private keys, user-profile paths)",
+  "file_count": 29,
+  "files": [
+    {
+      "path": "CLOSEOUT.json",
+      "bytes": 2706,
+      "sha256": "a2973d8c5839e85f653d255ec24062ffe7e2ed859dad26ddc081104c94408856"
+    },
+    {
+      "path": "EVIDENCE/DELIVERED_REPEAT_SCAN.json",
+      "bytes": 2258,
+      "sha256": "2c725e15d2ecd3eeb5e10acde65cc59eb53e28f0b16cef1e09387f45a73db52c"
+    },
+    {
+      "path": "EVIDENCE/DTO_SHAPE_SCAN.json",
+      "bytes": 30451,
+      "sha256": "781f33731dea85052d7018d7d9b298aa4bb7adc183e778dd7aba575811bef361"
+    },
+    {
+      "path": "EVIDENCE/FORBID_SAVE_SCAN.json",
+      "bytes": 1021,
+      "sha256": "ae35e0aed7ec79b64a4b617e4bd4589656e81fb318e031a4991f593c94ad5506"
+    },
+    {
+      "path": "EVIDENCE/il_game_draftcontroller.txt",
+      "bytes": 14474,
+      "sha256": "6248578f607a17d45563859d67340f2d910aaf77ce09408df3423a1e3f765515"
+    },
+    {
+      "path": "EVIDENCE/il_game_forbid.txt",
+      "bytes": 13168,
+      "sha256": "1bd50c6fe4e90ddbd21e0a50cd4e4f395837eb2a75cd73f35952d1b5e3668a50"
+    },
+    {
+      "path": "EVIDENCE/il_game_pawn_worksettings.txt",
+      "bytes": 28391,
+      "sha256": "f2fe7b5495ddb8882f0609d4ba842e8513f5af0700442f7ccaaf5351c54971d7"
+    },
+    {
+      "path": "EVIDENCE/il_game_research_manager.txt",
+      "bytes": 5793,
+      "sha256": "eab94b6dc9130b99a3a7ab3dafe270ba2e24212235d0cb06275714cdf411909a"
+    },
+    {
+      "path": "EVIDENCE/il_game_scribe_defaults.txt",
+      "bytes": 11148,
+      "sha256": "0f1e12b8153aed8ab4b189bd4899e5ca1bb8b2cec8c75d9a7ecb6717e4e5bb7a"
+    },
+    {
+      "path": "EVIDENCE/il_rimapi_misc_extracts.txt",
+      "bytes": 17952,
+      "sha256": "a5d95e6b34e3ad4ccc27579841fd352adf9753393b5540ac3c69209ce55b9cf8"
+    },
+    {
+      "path": "EVIDENCE/il_rimapi_pawneditservice_status.txt",
+      "bytes": 3558,
+      "sha256": "719109a4ec6385ae8f294de7eb20f3167b7455c3e57b346fee9c44977b111e0d"
+    },
+    {
+      "path": "EVIDENCE/il_rimapi_pawnhelper_getworkpriorities.txt",
+      "bytes": 6286,
+      "sha256": "27bc8e6a21e3d7c340a82d40f60adf151f9334cd56e2d856592b1f7594af28f2"
+    },
+    {
+      "path": "EVIDENCE/il_rimapi_research_target.txt",
+      "bytes": 8493,
+      "sha256": "11bb820313fe4d6ef634f9f530bff4fa6dfbc6a9bb407a860e952e441fe4fcf5"
+    },
+    {
+      "path": "EVIDENCE/il_rimapi_researchhelper_settarget.txt",
+      "bytes": 2557,
+      "sha256": "039beac9dc26121ab29b8e99444a0bf879aa60730117a19aaed6b51fa0890bac"
+    },
+    {
+      "path": "EVIDENCE/il_rimapi_services_forbid_workpriority.txt",
+      "bytes": 21537,
+      "sha256": "ad713c8bcf08ab388889f5c41ad2e1f7ff26a3ce5ede61a45bce04510fc72782"
+    },
+    {
+      "path": "EVIDENCE/LEDGER_SCAN.json",
+      "bytes": 19980,
+      "sha256": "190ace7ca21fb51d3f3801783b738705a8104810c479c716829ed5273798a082"
+    },
+    {
+      "path": "EVIDENCE/SAVE_SETTINGS_SCAN.json",
+      "bytes": 1648,
+      "sha256": "996ac5677f7c90f0e26d8934c8dd54afaa2235a6f5f5ca833a5361bed58c20be"
+    },
+    {
+      "path": "EVIDENCE/WORK_PRIORITY_DETAIL.json",
+      "bytes": 3541,
+      "sha256": "a4fae89462b2455220e73716d84bcd6489729d171adf9e2bb87a52924fe0ee35"
+    },
+    {
+      "path": "MUTATION_ROOT_CAUSES.json",
+      "bytes": 16619,
+      "sha256": "f6ec84c1193e4f8994515f83be52c45c9303f6b3675411ad44a011a0a295c638"
+    },
+    {
+      "path": "PRODUCTION_RELIANCE.json",
+      "bytes": 8881,
+      "sha256": "df04ec8b0b08bd09dca2663d05934848a5e6d184557db8e173e8215cc5c65e96"
+    },
+    {
+      "path": "PROPOSED_FIXES.json",
+      "bytes": 10053,
+      "sha256": "c3dae13a76b440610e6340c2959788c1dfac80d3a7f91d826e0757912d3e8021"
+    },
+    {
+      "path": "scripts/delivered_repeat_scan.py",
+      "bytes": 2330,
+      "sha256": "b9fd8f09e01ee7dec4ee553f2a3823bb2b7607f96977bfdbd4e0f5847a9d2531"
+    },
+    {
+      "path": "scripts/dto_scan.py",
+      "bytes": 7340,
+      "sha256": "be52cfac44002771c7d36146d886a70cbabb339e0d2c48246ef48366773a77d3"
+    },
+    {
+      "path": "scripts/forbid_save_scan.py",
+      "bytes": 3488,
+      "sha256": "2041223fdf3bffc75ad353abaaefa357ad9e8b2425e1c54e5da14fa93f0957e1"
+    },
+    {
+      "path": "scripts/ildump.ps1",
+      "bytes": 9633,
+      "sha256": "5be5a1515ae867ae7abee66154a4db592b9f0eecb662e3897eb894c6cee4f387"
+    },
+    {
+      "path": "scripts/ledger_scan.py",
+      "bytes": 11581,
+      "sha256": "52c1d6a967d381eea151f132089607d9120084552f596c82be405a427ab22038"
+    },
+    {
+      "path": "scripts/save_settings_scan.py",
+      "bytes": 2026,
+      "sha256": "b0c1f4191fb9acbe4c84892996dca99fa9936250c27888a62cc3fb1f13004c4f"
+    },
+    {
+      "path": "scripts/wp_detail.py",
+      "bytes": 2469,
+      "sha256": "eab3128814093b710abb27d940692681a77687fde81c47f5b9396b1835976286"
+    },
+    {
+      "path": "SILENT_SUCCESS_REPORT.md",
+      "bytes": 10828,
+      "sha256": "d264fb371bc11111a6d9b43d0d4604f1055841374e40a5b96957539f99a524fb"
+    }
+  ]
+}

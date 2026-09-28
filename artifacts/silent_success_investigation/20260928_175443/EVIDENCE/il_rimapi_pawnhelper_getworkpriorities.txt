@@ -1,0 +1,110 @@
+== TYPE RIMAPI.Helpers.PawnHelper
+ -- System.Collections.Generic.List`1[[RIMAPI.Models.WorkPriorityDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Helpers.PawnHelper::GetWorkPriorities(Verse.Pawn pawn)
+  IL_0000: nop 
+  IL_0001: newobj System.Collections.Generic.List`1[[RIMAPI.Models.WorkPriorityDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::.ctor()
+  IL_0006: stloc.0 
+  IL_0007: nop 
+  IL_0008: ldarg.0 
+  IL_0009: ldfld RimWorld.Pawn_WorkSettings Verse.Pawn::workSettings
+  IL_000E: ldnull 
+  IL_000F: ceq 
+  IL_0011: stloc.1 
+  IL_0012: ldloc.1 
+  IL_0013: brfalse.s IL_001C
+  IL_0015: ldloc.0 
+  IL_0016: stloc.2 
+  IL_0017: leave IL_00FA
+  IL_001C: nop 
+  IL_001D: call System.Collections.Generic.IEnumerable`1[[Verse.WorkTypeDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] Verse.DefDatabase`1[[Verse.WorkTypeDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_AllDefs()
+  IL_0022: callvirt System.Collections.Generic.IEnumerator`1[[Verse.WorkTypeDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] System.Collections.Generic.IEnumerable`1[[Verse.WorkTypeDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetEnumerator()
+  IL_0027: stloc.3 
+  IL_0028: br.s IL_008F
+  IL_002A: ldloc.3 
+  IL_002B: callvirt Verse.WorkTypeDef System.Collections.Generic.IEnumerator`1[[Verse.WorkTypeDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Current()
+  IL_0030: stloc.s 4
+  IL_0032: nop 
+  IL_0033: ldloc.s 4
+  IL_0035: ldnull 
+  IL_0036: ceq 
+  IL_0038: stloc.s 6
+  IL_003A: ldloc.s 6
+  IL_003C: brfalse.s IL_0040
+  IL_003E: br.s IL_008F
+  IL_0040: ldarg.0 
+  IL_0041: ldfld RimWorld.Pawn_WorkSettings Verse.Pawn::workSettings
+  IL_0046: ldloc.s 4
+  IL_0048: callvirt System.Int32 RimWorld.Pawn_WorkSettings::GetPriority(Verse.WorkTypeDef w)
+  IL_004D: stloc.s 5
+  IL_004F: ldloc.s 5
+  IL_0051: ldc.i4.0 
+  IL_0052: cgt 
+  IL_0054: stloc.s 7
+  IL_0056: ldloc.s 7
+  IL_0058: brfalse.s IL_008E
+  IL_005A: nop 
+  IL_005B: ldloc.0 
+  IL_005C: newobj RIMAPI.Models.WorkPriorityDto::.ctor()
+  IL_0061: dup 
+  IL_0062: ldloc.s 4
+  IL_0064: ldfld System.String Verse.Def::defName
+  IL_0069: callvirt System.Void RIMAPI.Models.WorkPriorityDto::set_WorkType(System.String value)
+  IL_006E: nop 
+  IL_006F: dup 
+  IL_0070: ldloc.s 5
+  IL_0072: callvirt System.Void RIMAPI.Models.WorkPriorityDto::set_Priority(System.Int32 value)
+  IL_0077: nop 
+  IL_0078: dup 
+  IL_0079: ldarg.0 
+  IL_007A: ldloc.s 4
+  IL_007C: callvirt System.Boolean Verse.Pawn::WorkTypeIsDisabled(Verse.WorkTypeDef w)
+  IL_0081: callvirt System.Void RIMAPI.Models.WorkPriorityDto::set_IsTotallyDisabled(System.Boolean value)
+  IL_0086: nop 
+  IL_0087: callvirt System.Void System.Collections.Generic.List`1[[RIMAPI.Models.WorkPriorityDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::Add(RIMAPI.Models.WorkPriorityDto item)
+  IL_008C: nop 
+  IL_008D: nop 
+  IL_008E: nop 
+  IL_008F: ldloc.3 
+  IL_0090: callvirt System.Boolean System.Collections.IEnumerator::MoveNext()
+  IL_0095: brtrue.s IL_002A
+  IL_0097: leave.s IL_00A4
+  IL_0099: ldloc.3 
+  IL_009A: brfalse.s IL_00A3
+  IL_009C: ldloc.3 
+  IL_009D: callvirt System.Void System.IDisposable::Dispose()
+  IL_00A2: nop 
+  IL_00A3: endfinally 
+  IL_00A4: ldloc.0 
+  IL_00A5: ldsfld System.Func`2[[RIMAPI.Models.WorkPriorityDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Helpers.PawnHelper+<>c::<>9__12_0
+  IL_00AA: dup 
+  IL_00AB: brtrue.s IL_00C4
+  IL_00AD: pop 
+  IL_00AE: ldsfld RIMAPI.Helpers.PawnHelper+<>c RIMAPI.Helpers.PawnHelper+<>c::<>9
+  IL_00B3: ldftn System.Int32 RIMAPI.Helpers.PawnHelper+<>c::<GetWorkPriorities>b__12_0(RIMAPI.Models.WorkPriorityDto p)
+  IL_00B9: newobj System.Func`2[[RIMAPI.Models.WorkPriorityDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::.ctor(System.Object object, System.IntPtr method)
+  IL_00BE: dup 
+  IL_00BF: stsfld System.Func`2[[RIMAPI.Models.WorkPriorityDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Helpers.PawnHelper+<>c::<>9__12_0
+  IL_00C4: call System.Linq.IOrderedEnumerable`1[[RIMAPI.Models.WorkPriorityDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] System.Linq.Enumerable::OrderBy(System.Collections.Generic.IEnumerable`1[[RIMAPI.Models.WorkPriorityDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] source, System.Func`2[[RIMAPI.Models.WorkPriorityDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] keySelector)
+  IL_00C9: call System.Collections.Generic.List`1[[RIMAPI.Models.WorkPriorityDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] System.Linq.Enumerable::ToList(System.Collections.Generic.IEnumerable`1[[RIMAPI.Models.WorkPriorityDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] source)
+  IL_00CE: stloc.2 
+  IL_00CF: leave.s IL_00FA
+  IL_00D1: stloc.s 8
+  IL_00D3: nop 
+  IL_00D4: ldstr "Error getting work priorities for pawn {0} - {1}"
+  IL_00D9: ldarg.0 
+  IL_00DA: ldfld System.Int32 Verse.Thing::thingIDNumber
+  IL_00DF: box System.Int32
+  IL_00E4: ldloc.s 8
+  IL_00E6: callvirt System.String System.Exception::get_Message()
+  IL_00EB: call System.String System.String::Format(System.String format, System.Object arg0, System.Object arg1)
+  IL_00F0: call System.Void RIMAPI.Core.LogApi::Error(System.Object text)
+  IL_00F5: nop 
+  IL_00F6: ldloc.0 
+  IL_00F7: stloc.2 
+  IL_00F8: leave.s IL_00FA
+  IL_00FA: ldloc.2 
+  IL_00FB: ret 
+== TYPE RIMAPI.Helpers.PawnHelper+<>c
+ -- System.Int32 RIMAPI.Helpers.PawnHelper+<>c::<GetWorkPriorities>b__12_0(RIMAPI.Models.WorkPriorityDto p)
+  IL_0000: ldarg.1 
+  IL_0001: callvirt System.Int32 RIMAPI.Models.WorkPriorityDto::get_Priority()
+  IL_0006: ret 

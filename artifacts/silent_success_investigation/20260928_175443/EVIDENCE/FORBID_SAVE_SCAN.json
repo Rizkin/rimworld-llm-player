@@ -1,0 +1,40 @@
+{
+  "schema": "RIMPLAYER_SILENT_SUCCESS_FORBID_SAVE_SCAN_V1",
+  "save": "D:\\Rim_worldplayer\\runtime\\rimworld_data\\Saves\\gateb_frozen_base.rws",
+  "delivered_thing_submissions": 431,
+  "distinct_things": 13,
+  "first_submission_per_run_total": 430,
+  "all": {
+    "distinct_things": 13,
+    "missing_from_save": 4,
+    "forbidden_in_save": 7,
+    "not_forbidden_in_save": 2,
+    "defs": {
+      "Leather_Pig": 7,
+      "Gun_BoltActionRifle": 1,
+      "Gun_Revolver": 1
+    }
+  },
+  "by_source": {
+    "day0": {
+      "distinct_things": 9,
+      "missing_from_save": 2,
+      "forbidden_in_save": 7,
+      "not_forbidden_in_save": 0,
+      "defs": {
+        "Leather_Pig": 7
+      }
+    },
+    "production": {
+      "distinct_things": 5,
+      "missing_from_save": 3,
+      "forbidden_in_save": 0,
+      "not_forbidden_in_save": 2,
+      "defs": {
+        "Gun_BoltActionRifle": 1,
+        "Gun_Revolver": 1
+      }
+    }
+  },
+  "effective_first_unforbid_per_run_estimate": 420
+}

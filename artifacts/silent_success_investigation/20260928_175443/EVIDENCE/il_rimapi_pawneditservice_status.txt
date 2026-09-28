@@ -1,0 +1,81 @@
+== TYPE RIMAPI.Services.IPawnEditService
+ -- RIMAPI.Core.ApiResult RIMAPI.Services.IPawnEditService::UpdateStatus(RIMAPI.Models.PawnStatusRequest request)
+  <no body>
+== TYPE RIMAPI.Services.PawnEditService
+ -- RIMAPI.Core.ApiResult RIMAPI.Services.PawnEditService::UpdateStatus(RIMAPI.Models.PawnStatusRequest request)
+  IL_0000: nop 
+  IL_0001: nop 
+  IL_0002: ldarg.0 
+  IL_0003: ldarg.1 
+  IL_0004: callvirt System.Int32 RIMAPI.Models.PawnStatusRequest::get_PawnId()
+  IL_0009: call Verse.Pawn RIMAPI.Services.PawnEditService::GetPawn(System.Int32 id)
+  IL_000E: stloc.0 
+  IL_000F: ldarg.1 
+  IL_0010: callvirt System.Boolean RIMAPI.Models.PawnStatusRequest::get_Kill()
+  IL_0015: brfalse.s IL_0022
+  IL_0017: ldloc.0 
+  IL_0018: callvirt System.Boolean Verse.Pawn::get_Dead()
+  IL_001D: ldc.i4.0 
+  IL_001E: ceq 
+  IL_0020: br.s IL_0023
+  IL_0022: ldc.i4.0 
+  IL_0023: stloc.1 
+  IL_0024: ldloc.1 
+  IL_0025: brfalse.s IL_0038
+  IL_0027: ldloc.0 
+  IL_0028: ldloca.s 2
+  IL_002A: initobj System.Nullable`1[[Verse.DamageInfo, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]
+  IL_0030: ldloc.2 
+  IL_0031: ldnull 
+  IL_0032: callvirt System.Void Verse.Thing::Kill(System.Nullable`1[[Verse.DamageInfo, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] dinfo, Verse.Hediff exactCulprit)
+  IL_0037: nop 
+  IL_0038: ldarg.1 
+  IL_0039: callvirt System.Boolean RIMAPI.Models.PawnStatusRequest::get_Resurrect()
+  IL_003E: brfalse.s IL_0048
+  IL_0040: ldloc.0 
+  IL_0041: callvirt System.Boolean Verse.Pawn::get_Dead()
+  IL_0046: br.s IL_0049
+  IL_0048: ldc.i4.0 
+  IL_0049: stloc.3 
+  IL_004A: ldloc.3 
+  IL_004B: brfalse.s IL_0055
+  IL_004D: ldloc.0 
+  IL_004E: ldnull 
+  IL_004F: call System.Boolean RimWorld.ResurrectionUtility::TryResurrect(Verse.Pawn pawn, RimWorld.ResurrectionParams parms)
+  IL_0054: pop 
+  IL_0055: ldloc.0 
+  IL_0056: ldfld RimWorld.Pawn_DraftController Verse.Pawn::drafter
+  IL_005B: brfalse.s IL_006E
+  IL_005D: ldarg.1 
+  IL_005E: callvirt System.Nullable`1[[System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Models.PawnStatusRequest::get_IsDrafted()
+  IL_0063: stloc.s 5
+  IL_0065: ldloca.s 5
+  IL_0067: call System.Boolean System.Nullable`1[[System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::get_HasValue()
+  IL_006C: br.s IL_006F
+  IL_006E: ldc.i4.0 
+  IL_006F: stloc.s 4
+  IL_0071: ldloc.s 4
+  IL_0073: brfalse.s IL_0092
+  IL_0075: nop 
+  IL_0076: ldloc.0 
+  IL_0077: ldfld RimWorld.Pawn_DraftController Verse.Pawn::drafter
+  IL_007C: ldarg.1 
+  IL_007D: callvirt System.Nullable`1[[System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Models.PawnStatusRequest::get_IsDrafted()
+  IL_0082: stloc.s 5
+  IL_0084: ldloca.s 5
+  IL_0086: call System.Boolean System.Nullable`1[[System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::get_Value()
+  IL_008B: callvirt System.Void RimWorld.Pawn_DraftController::set_Drafted(System.Boolean value)
+  IL_0090: nop 
+  IL_0091: nop 
+  IL_0092: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Ok()
+  IL_0097: stloc.s 6
+  IL_0099: leave.s IL_00AE
+  IL_009B: stloc.s 7
+  IL_009D: nop 
+  IL_009E: ldloc.s 7
+  IL_00A0: callvirt System.String System.Exception::get_Message()
+  IL_00A5: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Fail(System.String error)
+  IL_00AA: stloc.s 6
+  IL_00AC: leave.s IL_00AE
+  IL_00AE: ldloc.s 6
+  IL_00B0: ret 

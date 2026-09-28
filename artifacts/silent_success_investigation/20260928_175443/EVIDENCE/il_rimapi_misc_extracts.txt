@@ -1,0 +1,128 @@
+﻿### JSON serializer settings (HttpListenerRequestExtensions cctor)
+L7398: IL_0006: newobj RIMAPI.Core.SnakeCaseContractResolver::.ctor()
+L7403: IL_0013: callvirt System.Void Newtonsoft.Json.JsonSerializerSettings::set_MissingMemberHandling(Newtonsoft.Json.MissingMemberHandling value)
+L7407: IL_001B: callvirt System.Void Newtonsoft.Json.JsonSerializerSettings::set_NullValueHandling(Newtonsoft.Json.NullValueHandling value)
+L42629: IL_0010: callvirt System.Void Newtonsoft.Json.JsonSerializerSettings::set_NullValueHandling(Newtonsoft.Json.NullValueHandling value)
+L48630: IL_0006: newobj RIMAPI.Core.SnakeCaseContractResolver::.ctor()
+L48635: IL_0013: callvirt System.Void Newtonsoft.Json.JsonSerializerSettings::set_NullValueHandling(Newtonsoft.Json.NullValueHandling value)
+L52653: -- RIMAPI.Core.SnakeCaseContractResolver::.ctor()
+L53037: IL_002D: callvirt System.Void Newtonsoft.Json.JsonSerializerSettings::set_NullValueHandling(Newtonsoft.Json.NullValueHandling value)
+
+### Snake-case resolver
+L47614: IL_00E9: call System.String RIMAPI.Core.QueryFilter::ConvertToSnakeCase(System.String input)
+L47713: IL_0023: call System.String RIMAPI.Core.QueryFilter::ConvertToSnakeCase(System.String input)
+L47923: -- System.String RIMAPI.Core.QueryFilter::ConvertToSnakeCase(System.String input)
+L52574: -- System.String RIMAPI.Core.SnakeCaseContractResolver::ResolvePropertyName(System.String propertyName)
+L52578: IL_0003: call System.String RIMAPI.Core.SnakeCaseContractResolver::ConvertToSnakeCase(System.String input)
+L52583: -- System.String RIMAPI.Core.SnakeCaseContractResolver::ConvertToSnakeCase(System.String input)
+L94003: -- System.String RIMAPI.Services.GameDataService::ToSnakeCase(System.String input)
+L95048: IL_001B: call System.String RIMAPI.Services.GameDataService::ToSnakeCase(System.String input)
+
+### Cache-aware routes
+L15304: IL_01FD: callvirt System.Threading.Tasks.Task RIMAPI.Core.ICachingService::CacheAwareResponseAsync(System.Net.HttpListenerContext context, System.String cacheKey, System.Func`1[[System.Threading.Tasks.Task`1[[RIMAPI.Core.ApiResult`1[[RIMAPI.Models.DefsDto, RIMAPI]], RIMAPI]], mscorlib]] dataFactory, System.Nullable`1[[System.TimeSpan, mscorlib]] expiration, RIMAPI.Core.CachePriority priority, RIMAPI.Core.CacheExpirationType expirationType, System.Nullable`1[[System.Int32, mscorlib]] gameTicksExpiration)
+L15401: IL_0054: callvirt System.Threading.Tasks.Task RIMAPI.Core.ICachingService::CacheAwareResponseAsync(System.Net.HttpListenerContext context, System.String cacheKey, System.Func`1[[System.Threading.Tasks.Task`1[[RIMAPI.Core.ApiResult`1[[RIMAPI.Models.GameSettingsDto, RIMAPI]], RIMAPI]], mscorlib]] dataFactory, System.Nullable`1[[System.TimeSpan, mscorlib]] expiration, RIMAPI.Core.CachePriority priority, RIMAPI.Core.CacheExpirationType expirationType, System.Nullable`1[[System.Int32, mscorlib]] gameTicksExpiration)
+L15811: IL_0054: callvirt System.Threading.Tasks.Task RIMAPI.Core.ICachingService::CacheAwareResponseAsync(System.Net.HttpListenerContext context, System.String cacheKey, System.Func`1[[System.Threading.Tasks.Task`1[[RIMAPI.Core.ApiResult`1[[System.Collections.Generic.List`1[[RIMAPI.Models.ModInfoDto, RIMAPI]], mscorlib]], RIMAPI]], mscorlib]] dataFactory, System.Nullable`1[[System.TimeSpan, mscorlib]] expiration, RIMAPI.Core.CachePriority priority, RIMAPI.Core.CacheExpirationType expirationType, System.Nullable`1[[System.Int32, mscorlib]] gameTicksExpiration)
+L15991: IL_0054: callvirt System.Threading.Tasks.Task RIMAPI.Core.ICachingService::CacheAwareResponseAsync(System.Net.HttpListenerContext context, System.String cacheKey, System.Func`1[[System.Threading.Tasks.Task`1[[RIMAPI.Core.ApiResult`1[[RIMAPI.Models.VersionDto, RIMAPI]], RIMAPI]], mscorlib]] dataFactory, System.Nullable`1[[System.TimeSpan, mscorlib]] expiration, RIMAPI.Core.CachePriority priority, RIMAPI.Core.CacheExpirationType expirationType, System.Nullable`1[[System.Int32, mscorlib]] gameTicksExpiration)
+L18162: IL_008E: callvirt System.Threading.Tasks.Task RIMAPI.Core.ICachingService::CacheAwareResponseAsync(System.Net.HttpListenerContext context, System.String cacheKey, System.Func`1[[System.Threading.Tasks.Task`1[[RIMAPI.Core.ApiResult`1[[RIMAPI.Models.CaravanPathDto, RIMAPI]], RIMAPI]], mscorlib]] dataFactory, System.Nullable`1[[System.TimeSpan, mscorlib]] expiration, RIMAPI.Core.CachePriority priority, RIMAPI.Core.CacheExpirationType expirationType, System.Nullable`1[[System.Int32, mscorlib]] gameTicksExpiration)
+L18259: IL_0054: callvirt System.Threading.Tasks.Task RIMAPI.Core.ICachingService::CacheAwareResponseAsync(System.Net.HttpListenerContext context, System.String cacheKey, System.Func`1[[System.Threading.Tasks.Task`1[[RIMAPI.Core.ApiResult`1[[System.Collections.Generic.List`1[[RIMAPI.Models.CaravanDto, RIMAPI]], mscorlib]], RIMAPI]], mscorlib]] dataFactory, System.Nullable`1[[System.TimeSpan, mscorlib]] expiration, RIMAPI.Core.CachePriority priority, RIMAPI.Core.CacheExpirationType expirationType, System.Nullable`1[[System.Int32, mscorlib]] gameTicksExpiration)
+L18350: IL_0054: callvirt System.Threading.Tasks.Task RIMAPI.Core.ICachingService::CacheAwareResponseAsync(System.Net.HttpListenerContext context, System.String cacheKey, System.Func`1[[System.Threading.Tasks.Task`1[[RIMAPI.Core.ApiResult`1[[System.Collections.Generic.List`1[[RIMAPI.Models.SettlementDto, RIMAPI]], mscorlib]], RIMAPI]], mscorlib]] dataFactory, System.Nullable`1[[System.TimeSpan, mscorlib]] expiration, RIMAPI.Core.CachePriority priority, RIMAPI.Core.CacheExpirationType expirationType, System.Nullable`1[[System.Int32, mscorlib]] gameTicksExpiration)
+L18441: IL_0054: callvirt System.Threading.Tasks.Task RIMAPI.Core.ICachingService::CacheAwareResponseAsync(System.Net.HttpListenerContext context, System.String cacheKey, System.Func`1[[System.Threading.Tasks.Task`1[[RIMAPI.Core.ApiResult`1[[System.Collections.Generic.List`1[[RIMAPI.Models.SettlementDto, RIMAPI]], mscorlib]], RIMAPI]], mscorlib]] dataFactory, System.Nullable`1[[System.TimeSpan, mscorlib]] expiration, RIMAPI.Core.CachePriority priority, RIMAPI.Core.CacheExpirationType expirationType, System.Nullable`1[[System.Int32, mscorlib]] gameTicksExpiration)
+L18532: IL_0054: callvirt System.Threading.Tasks.Task RIMAPI.Core.ICachingService::CacheAwareResponseAsync(System.Net.HttpListenerContext context, System.String cacheKey, System.Func`1[[System.Threading.Tasks.Task`1[[RIMAPI.Core.ApiResult`1[[System.Collections.Generic.List`1[[RIMAPI.Models.SiteDto, RIMAPI]], mscorlib]], RIMAPI]], mscorlib]] dataFactory, System.Nullable`1[[System.TimeSpan, mscorlib]] expiration, RIMAPI.Core.CachePriority priority, RIMAPI.Core.CacheExpirationType expirationType, System.Nullable`1[[System.Int32, mscorlib]] gameTicksExpiration)
+L18643: IL_00A3: callvirt System.Threading.Tasks.Task RIMAPI.Core.ICachingService::CacheAwareResponseAsync(System.Net.HttpListenerContext context, System.String cacheKey, System.Func`1[[System.Threading.Tasks.Task`1[[RIMAPI.Core.ApiResult`1[[RIMAPI.Models.TileDto, RIMAPI]], RIMAPI]], mscorlib]] dataFactory, System.Nullable`1[[System.TimeSpan, mscorlib]] expiration, RIMAPI.Core.CachePriority priority, RIMAPI.Core.CacheExpirationType expirationType, System.Nullable`1[[System.Int32, mscorlib]] gameTicksExpiration)
+L18760: IL_00A3: callvirt System.Threading.Tasks.Task RIMAPI.Core.ICachingService::CacheAwareResponseAsync(System.Net.HttpListenerContext context, System.String cacheKey, System.Func`1[[System.Threading.Tasks.Task`1[[RIMAPI.Core.ApiResult`1[[RIMAPI.Models.CoordinatesDto, RIMAPI]], RIMAPI]], mscorlib]] dataFactory, System.Nullable`1[[System.TimeSpan, mscorlib]] expiration, RIMAPI.Core.CachePriority priority, RIMAPI.Core.CacheExpirationType expirationType, System.Nullable`1[[System.Int32, mscorlib]] gameTicksExpiration)
+L18877: IL_00A3: callvirt System.Threading.Tasks.Task RIMAPI.Core.ICachingService::CacheAwareResponseAsync(System.Net.HttpListenerContext context, System.String cacheKey, System.Func`1[[System.Threading.Tasks.Task`1[[RIMAPI.Core.ApiResult`1[[RIMAPI.Models.TileDetailsDto, RIMAPI]], RIMAPI]], mscorlib]] dataFactory, System.Nullable`1[[System.TimeSpan, mscorlib]] expiration, RIMAPI.Core.CachePriority priority, RIMAPI.Core.CacheExpirationType expirationType, System.Nullable`1[[System.Int32, mscorlib]] gameTicksExpiration)
+L18979: IL_0065: callvirt System.Threading.Tasks.Task RIMAPI.Core.ICachingService::CacheAwareResponseAsync(System.Net.HttpListenerContext context, System.String cacheKey, System.Func`1[[System.Threading.Tasks.Task`1[[RIMAPI.Core.ApiResult`1[[System.Collections.Generic.List`1[[RIMAPI.Models.TileDto, RIMAPI]], mscorlib]], RIMAPI]], mscorlib]] dataFactory, System.Nullable`1[[System.TimeSpan, mscorlib]] expiration, RIMAPI.Core.CachePriority priority, RIMAPI.Core.CacheExpirationType expirationType, System.Nullable`1[[System.Int32, mscorlib]] gameTicksExpiration)
+L19164: IL_017E: callvirt System.Threading.Tasks.Task RIMAPI.Core.ICachingService::CacheAwareResponseAsync(System.Net.HttpListenerContext context, System.String cacheKey, System.Func`1[[System.Threading.Tasks.Task`1[[RIMAPI.Core.ApiResult`1[[System.Collections.Generic.List`1[[RIMAPI.Models.TileDto, RIMAPI]], mscorlib]], RIMAPI]], mscorlib]] dataFactory, System.Nullable`1[[System.TimeSpan, mscorlib]] expiration, RIMAPI.Core.CachePriority priority, RIMAPI.Core.CacheExpirationType expirationType, System.Nullable`1[[System.Int32, mscorlib]] gameTicksExpiration)
+
+### Bill route parameters
+L9845: IL_0016: ldstr "building_id"
+L9947: IL_0021: ldstr "building_id"
+L10100: IL_0019: ldstr "building_id"
+L10106: IL_002F: ldstr "bill_id"
+L10205: IL_0019: ldstr "building_id"
+L10312: IL_0019: ldstr "building_id"
+L10318: IL_002F: ldstr "bill_id"
+L10417: IL_0016: ldstr "building_id"
+L10616: IL_0021: ldstr "building_id"
+L10622: IL_0037: ldstr "bill_id"
+L10783: IL_0021: ldstr "building_id"
+L10789: IL_0037: ldstr "bill_id"
+L10950: IL_0021: ldstr "building_id"
+L10956: IL_0037: ldstr "bill_id"
+
+### Bill route attributes
+L9685: -- System.Threading.Tasks.Task RIMAPI.Controllers.BillController::UpdateBill(System.Net.HttpListenerContext context)  [[System.Runtime.CompilerServices.AsyncStateMachineAttribute(typeof(RIMAPI.Controllers.BillController+<UpdateBill>d__6))]] [[System.Diagnostics.DebuggerStepThroughAttribute()]] [[RIMAPI.Core.PutAttribute("/api/v1/buildings/bill/update")]] [[RIMAPI.Core.EndpointMetadataAttribute("Update a bill on a work table")]]
+L9708: -- System.Threading.Tasks.Task RIMAPI.Controllers.BillController::DeleteBill(System.Net.HttpListenerContext context)  [[System.Runtime.CompilerServices.AsyncStateMachineAttribute(typeof(RIMAPI.Controllers.BillController+<DeleteBill>d__7))]] [[System.Diagnostics.DebuggerStepThroughAttribute()]] [[RIMAPI.Core.DeleteAttribute("/api/v1/buildings/bill/remove")]] [[RIMAPI.Core.EndpointMetadataAttribute("Delete a bill from a work table")]]
+L9754: -- System.Threading.Tasks.Task RIMAPI.Controllers.BillController::SuspendBill(System.Net.HttpListenerContext context)  [[System.Runtime.CompilerServices.AsyncStateMachineAttribute(typeof(RIMAPI.Controllers.BillController+<SuspendBill>d__9))]] [[System.Diagnostics.DebuggerStepThroughAttribute()]] [[RIMAPI.Core.PutAttribute("/api/v1/buildings/bill/suspend")]] [[RIMAPI.Core.EndpointMetadataAttribute("Suspend or resume a bill on a work table")]]
+
+### ThingDto IsForbidden
+L68720: IL_0138: call System.Boolean RimWorld.ForbidUtility::IsForbidden(Verse.Thing t, RimWorld.Faction faction)
+L85384: IL_00E1: call System.Boolean RimWorld.ForbidUtility::IsForbidden(Verse.Thing t, RimWorld.Faction faction)
+L98094: IL_005E: call System.Boolean RimWorld.ForbidUtility::IsForbidden(Verse.Thing t, RimWorld.Faction faction)
+
+### SetForbidden warnOnFail
+L104150: IL_011B: call System.Void RimWorld.ForbidUtility::SetForbidden(Verse.Thing t, System.Boolean value, System.Boolean warnOnFail)
+
+### EnableCaching setting
+L39484: IL_00A0: ldfld System.Boolean RIMAPI.RIMAPI_Settings::EnableCaching
+L88214: IL_029D: ldfld System.Boolean RIMAPI.RIMAPI_Settings::EnableCaching
+L88217: IL_02A5: ldstr "RIMAPI.EnableCaching"
+L88228: IL_02CE: stfld System.Boolean RIMAPI.RIMAPI_Settings::EnableCaching
+L88401: IL_006D: ldflda System.Boolean RIMAPI.RIMAPI_Settings::EnableCaching
+L88402: IL_0072: ldstr "enableCaching"
+L88454: IL_003C: stfld System.Boolean RIMAPI.RIMAPI_Settings::EnableCaching
+L106676: IL_01BA: ldfld System.Boolean RIMAPI.RIMAPI_Settings::EnableCaching
+
+### Stockpile update DTO fields
+L63617: IL_02AE: callvirt System.Collections.Generic.List`1[[System.String, mscorlib]] RIMAPI.Models.CreateStockpileRequestDto::get_AllowedItemCategories()
+L63620: IL_02B6: callvirt System.Collections.Generic.List`1[[System.String, mscorlib]] RIMAPI.Models.CreateStockpileRequestDto::get_AllowedItemCategories()
+L63713: IL_0397: callvirt System.Collections.Generic.List`1[[System.String, mscorlib]] RIMAPI.Models.CreateStockpileRequestDto::get_AllowedItemCategories()
+L64599: IL_0434: callvirt System.Collections.Generic.List`1[[System.String, mscorlib]] RIMAPI.Models.UpdateStockpileRequestDto::get_AddItemCategories()
+L64602: IL_043C: callvirt System.Collections.Generic.List`1[[System.String, mscorlib]] RIMAPI.Models.UpdateStockpileRequestDto::get_AddItemCategories()
+L64614: IL_0458: callvirt System.Collections.Generic.List`1[[System.String, mscorlib]] RIMAPI.Models.UpdateStockpileRequestDto::get_AddItemCategories()
+L74303: -- System.Collections.Generic.List`1[[System.String, mscorlib]] RIMAPI.Models.CreateStockpileRequestDto::get_AllowedItemCategories()  [[System.Runtime.CompilerServices.CompilerGeneratedAttribute()]]
+L74305: IL_0001: ldfld System.Collections.Generic.List`1[[System.String, mscorlib]] RIMAPI.Models.CreateStockpileRequestDto::<AllowedItemCategories>k__BackingField
+L74307: -- System.Void RIMAPI.Models.CreateStockpileRequestDto::set_AllowedItemCategories(System.Collections.Generic.List`1[[System.String, mscorlib]] value)  [[System.Runtime.CompilerServices.CompilerGeneratedAttribute()]]
+L74310: IL_0002: stfld System.Collections.Generic.List`1[[System.String, mscorlib]] RIMAPI.Models.CreateStockpileRequestDto::<AllowedItemCategories>k__BackingField
+L86918: -- System.Collections.Generic.List`1[[System.String, mscorlib]] RIMAPI.Models.UpdateStockpileRequestDto::get_AddItemCategories()  [[System.Runtime.CompilerServices.CompilerGeneratedAttribute()]]
+L86920: IL_0001: ldfld System.Collections.Generic.List`1[[System.String, mscorlib]] RIMAPI.Models.UpdateStockpileRequestDto::<AddItemCategories>k__BackingField
+L86922: -- System.Void RIMAPI.Models.UpdateStockpileRequestDto::set_AddItemCategories(System.Collections.Generic.List`1[[System.String, mscorlib]] value)  [[System.Runtime.CompilerServices.CompilerGeneratedAttribute()]]
+L86925: IL_0002: stfld System.Collections.Generic.List`1[[System.String, mscorlib]] RIMAPI.Models.UpdateStockpileRequestDto::<AddItemCategories>k__BackingField
+
+### Growing zone DTO
+L74207: -- System.Int32 RIMAPI.Models.CreateGrowingZoneRequestDto::get_MapId()  [[System.Runtime.CompilerServices.CompilerGeneratedAttribute()]]
+L74211: -- System.Void RIMAPI.Models.CreateGrowingZoneRequestDto::set_MapId(System.Int32 value)  [[System.Runtime.CompilerServices.CompilerGeneratedAttribute()]]
+L74216: -- System.String RIMAPI.Models.CreateGrowingZoneRequestDto::get_PlantDef()  [[System.Runtime.CompilerServices.CompilerGeneratedAttribute()]]
+L74220: -- System.Void RIMAPI.Models.CreateGrowingZoneRequestDto::set_PlantDef(System.String value)  [[System.Runtime.CompilerServices.CompilerGeneratedAttribute()]]
+L74225: -- RIMAPI.Models.PositionDto RIMAPI.Models.CreateGrowingZoneRequestDto::get_PointA()  [[System.Runtime.CompilerServices.CompilerGeneratedAttribute()]]
+L74229: -- System.Void RIMAPI.Models.CreateGrowingZoneRequestDto::set_PointA(RIMAPI.Models.PositionDto value)  [[System.Runtime.CompilerServices.CompilerGeneratedAttribute()]]
+L74234: -- RIMAPI.Models.PositionDto RIMAPI.Models.CreateGrowingZoneRequestDto::get_PointB()  [[System.Runtime.CompilerServices.CompilerGeneratedAttribute()]]
+L74238: -- System.Void RIMAPI.Models.CreateGrowingZoneRequestDto::set_PointB(RIMAPI.Models.PositionDto value)  [[System.Runtime.CompilerServices.CompilerGeneratedAttribute()]]
+L97527: IL_0002: callvirt System.Int32 RIMAPI.Models.CreateGrowingZoneRequestDto::get_MapId()
+L97539: IL_001E: callvirt System.Int32 RIMAPI.Models.CreateGrowingZoneRequestDto::get_MapId()
+L97546: IL_003A: callvirt RIMAPI.Models.PositionDto RIMAPI.Models.CreateGrowingZoneRequestDto::get_PointA()
+L97549: IL_0045: callvirt RIMAPI.Models.PositionDto RIMAPI.Models.CreateGrowingZoneRequestDto::get_PointB()
+L97554: IL_0056: callvirt RIMAPI.Models.PositionDto RIMAPI.Models.CreateGrowingZoneRequestDto::get_PointA()
+L97557: IL_0061: callvirt RIMAPI.Models.PositionDto RIMAPI.Models.CreateGrowingZoneRequestDto::get_PointB()
+
+### Colonist controller cache-aware calls (method header + cacheKey literal + gameTicks)
+HDR: -- System.Void RIMAPI.Controllers.PawnController+<GetColonistPositions>d__4::MoveNext()
+L26218: IL_0020: ldstr "/api/v1/colonists/positions"
+L26223: IL_0036: ldc.i4 1800
+L26229: IL_004A: ldc.i4.2
+L26230: IL_004B: ldc.i4.3
+HDR: -- System.Void RIMAPI.Controllers.PawnController+<GetColonists>d__3::MoveNext()
+L26310: IL_0020: ldstr "/api/v1/colonists"
+L26315: IL_0036: ldc.i4 1800
+L26321: IL_004A: ldc.i4.1
+L26322: IL_004B: ldc.i4.3
+HDR: -- System.Void RIMAPI.Controllers.PawnController+<GetColonistsDetailed>d__8::MoveNext()
+L26402: IL_0020: ldstr "/api/v2/colonists/detailed"
+L26407: IL_0036: ldc.i4 1800
+L26413: IL_004A: ldc.i4.1
+L26414: IL_004B: ldc.i4.3
+HDR: -- System.Void RIMAPI.Controllers.PawnController+<GetColonistsDetailedV1>d__6::MoveNext()
+L26494: IL_0020: ldstr "/api/v1/colonists/detailed"
+L26499: IL_0036: ldc.i4 1800
+L26505: IL_004A: ldc.i4.1
+L26506: IL_004B: ldc.i4.3

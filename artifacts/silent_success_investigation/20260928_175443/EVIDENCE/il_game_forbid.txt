@@ -1,0 +1,280 @@
+== TYPE RimWorld.CompForbiddable
+ -- System.Boolean RimWorld.CompForbiddable::get_Forbidden()
+  IL_0000: ldarg.0 
+  IL_0001: ldfld System.Boolean RimWorld.CompForbiddable::forbiddenInt
+  IL_0006: ret 
+ -- System.Void RimWorld.CompForbiddable::set_Forbidden(System.Boolean value)
+  IL_0000: ldarg.1 
+  IL_0001: ldarg.0 
+  IL_0002: ldfld System.Boolean RimWorld.CompForbiddable::forbiddenInt
+  IL_0007: bne.un.s IL_000A
+  IL_0009: ret 
+  IL_000A: ldarg.0 
+  IL_000B: ldarg.1 
+  IL_000C: stfld System.Boolean RimWorld.CompForbiddable::forbiddenInt
+  IL_0011: ldarg.0 
+  IL_0012: ldfld Verse.ThingWithComps Verse.ThingComp::parent
+  IL_0017: callvirt System.Boolean Verse.Thing::get_Spawned()
+  IL_001C: brfalse IL_00B9
+  IL_0021: ldarg.0 
+  IL_0022: ldfld System.Boolean RimWorld.CompForbiddable::forbiddenInt
+  IL_0027: brfalse.s IL_0061
+  IL_0029: ldarg.0 
+  IL_002A: ldfld Verse.ThingWithComps Verse.ThingComp::parent
+  IL_002F: callvirt Verse.Map Verse.Thing::get_Map()
+  IL_0034: ldfld RimWorld.ListerHaulables Verse.Map::listerHaulables
+  IL_0039: ldarg.0 
+  IL_003A: ldfld Verse.ThingWithComps Verse.ThingComp::parent
+  IL_003F: callvirt System.Void RimWorld.ListerHaulables::Notify_Forbidden(Verse.Thing t)
+  IL_0044: ldarg.0 
+  IL_0045: ldfld Verse.ThingWithComps Verse.ThingComp::parent
+  IL_004A: callvirt Verse.Map Verse.Thing::get_Map()
+  IL_004F: ldfld RimWorld.ListerMergeables Verse.Map::listerMergeables
+  IL_0054: ldarg.0 
+  IL_0055: ldfld Verse.ThingWithComps Verse.ThingComp::parent
+  IL_005A: callvirt System.Void RimWorld.ListerMergeables::Notify_Forbidden(Verse.Thing t)
+  IL_005F: br.s IL_0097
+  IL_0061: ldarg.0 
+  IL_0062: ldfld Verse.ThingWithComps Verse.ThingComp::parent
+  IL_0067: callvirt Verse.Map Verse.Thing::get_Map()
+  IL_006C: ldfld RimWorld.ListerHaulables Verse.Map::listerHaulables
+  IL_0071: ldarg.0 
+  IL_0072: ldfld Verse.ThingWithComps Verse.ThingComp::parent
+  IL_0077: callvirt System.Void RimWorld.ListerHaulables::Notify_Unforbidden(Verse.Thing t)
+  IL_007C: ldarg.0 
+  IL_007D: ldfld Verse.ThingWithComps Verse.ThingComp::parent
+  IL_0082: callvirt Verse.Map Verse.Thing::get_Map()
+  IL_0087: ldfld RimWorld.ListerMergeables Verse.Map::listerMergeables
+  IL_008C: ldarg.0 
+  IL_008D: ldfld Verse.ThingWithComps Verse.ThingComp::parent
+  IL_0092: callvirt System.Void RimWorld.ListerMergeables::Notify_Unforbidden(Verse.Thing t)
+  IL_0097: ldarg.0 
+  IL_0098: ldfld Verse.ThingWithComps Verse.ThingComp::parent
+  IL_009D: isinst RimWorld.Building_Door
+  IL_00A2: brfalse.s IL_00B9
+  IL_00A4: ldarg.0 
+  IL_00A5: ldfld Verse.ThingWithComps Verse.ThingComp::parent
+  IL_00AA: callvirt Verse.Map Verse.Thing::get_Map()
+  IL_00AF: ldfld Verse.Reachability Verse.Map::reachability
+  IL_00B4: callvirt System.Void Verse.Reachability::ClearCache()
+  IL_00B9: ldarg.0 
+  IL_00BA: call System.Void RimWorld.CompForbiddable::UpdateOverlayHandle()
+  IL_00BF: ret 
+== TYPE RimWorld.ForbidUtility
+ -- System.Void RimWorld.ForbidUtility::SetForbidden(Verse.Thing t, System.Boolean value, System.Boolean warnOnFail)  [[System.Runtime.CompilerServices.ExtensionAttribute()]]
+  IL_0000: ldarg.0 
+  IL_0001: brtrue.s IL_0011
+  IL_0003: ldarg.2 
+  IL_0004: brfalse.s IL_0010
+  IL_0006: ldstr "Tried to SetForbidden on null Thing."
+  IL_000B: call System.Void Verse.Log::Error(System.String text)
+  IL_0010: ret 
+  IL_0011: ldarg.0 
+  IL_0012: isinst Verse.ThingWithComps
+  IL_0017: stloc.0 
+  IL_0018: ldloc.0 
+  IL_0019: brtrue.s IL_002F
+  IL_001B: ldarg.2 
+  IL_001C: brfalse.s IL_002E
+  IL_001E: ldstr "Tried to SetForbidden on non-ThingWithComps Thing "
+  IL_0023: ldarg.0 
+  IL_0024: call System.String System.String::Concat(System.Object arg0, System.Object arg1)
+  IL_0029: call System.Void Verse.Log::Error(System.String text)
+  IL_002E: ret 
+  IL_002F: ldloc.0 
+  IL_0030: callvirt RimWorld.CompForbiddable Verse.ThingWithComps::GetComp()
+  IL_0035: stloc.1 
+  IL_0036: ldloc.1 
+  IL_0037: brtrue.s IL_004D
+  IL_0039: ldarg.2 
+  IL_003A: brfalse.s IL_004C
+  IL_003C: ldstr "Tried to SetForbidden on non-Forbiddable Thing "
+  IL_0041: ldarg.0 
+  IL_0042: call System.String System.String::Concat(System.Object arg0, System.Object arg1)
+  IL_0047: call System.Void Verse.Log::Error(System.String text)
+  IL_004C: ret 
+  IL_004D: ldloc.1 
+  IL_004E: ldarg.1 
+  IL_004F: callvirt System.Void RimWorld.CompForbiddable::set_Forbidden(System.Boolean value)
+  IL_0054: ret 
+ -- System.Boolean RimWorld.ForbidUtility::IsForbidden(Verse.Thing t, Verse.Pawn pawn)  [[System.Runtime.CompilerServices.ExtensionAttribute()]]
+  IL_0000: ldarg.1 
+  IL_0001: ldc.i4.0 
+  IL_0002: ldc.i4.0 
+  IL_0003: call System.Boolean RimWorld.ForbidUtility::CaresAboutForbidden(Verse.Pawn pawn, System.Boolean cellTarget, System.Boolean bypassDraftedCheck)
+  IL_0008: brtrue.s IL_000C
+  IL_000A: ldc.i4.0 
+  IL_000B: ret 
+  IL_000C: ldarg.0 
+  IL_000D: callvirt System.Boolean Verse.Thing::get_Spawned()
+  IL_0012: brtrue.s IL_001D
+  IL_0014: ldarg.0 
+  IL_0015: callvirt Verse.Thing Verse.Thing::get_SpawnedParentOrMe()
+  IL_001A: ldarg.1 
+  IL_001B: beq.s IL_002D
+  IL_001D: ldarg.0 
+  IL_001E: callvirt Verse.IntVec3 Verse.Thing::get_PositionHeld()
+  IL_0023: ldarg.1 
+  IL_0024: call System.Boolean RimWorld.ForbidUtility::IsForbidden(Verse.IntVec3 c, Verse.Pawn pawn)
+  IL_0029: brfalse.s IL_002D
+  IL_002B: ldc.i4.1 
+  IL_002C: ret 
+  IL_002D: ldarg.0 
+  IL_002E: ldarg.1 
+  IL_002F: callvirt RimWorld.Faction Verse.Thing::get_Faction()
+  IL_0034: call System.Boolean RimWorld.ForbidUtility::IsForbidden(Verse.Thing t, RimWorld.Faction faction)
+  IL_0039: brtrue.s IL_0049
+  IL_003B: ldarg.0 
+  IL_003C: ldarg.1 
+  IL_003D: callvirt RimWorld.Faction Verse.Pawn::get_HostFaction()
+  IL_0042: call System.Boolean RimWorld.ForbidUtility::IsForbidden(Verse.Thing t, RimWorld.Faction faction)
+  IL_0047: brfalse.s IL_004B
+  IL_0049: ldc.i4.1 
+  IL_004A: ret 
+  IL_004B: ldarg.1 
+  IL_004C: call Verse.AI.Group.Lord Verse.AI.Group.LordUtility::GetLord(Verse.Pawn p)
+  IL_0051: stloc.0 
+  IL_0052: ldloc.0 
+  IL_0053: brfalse.s IL_0065
+  IL_0055: ldloc.0 
+  IL_0056: ldfld System.Collections.Generic.List`1[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] Verse.AI.Group.Lord::extraForbiddenThings
+  IL_005B: ldarg.0 
+  IL_005C: callvirt System.Boolean System.Collections.Generic.List`1[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::Contains(Verse.Thing item)
+  IL_0061: brfalse.s IL_0065
+  IL_0063: ldc.i4.1 
+  IL_0064: ret 
+  IL_0065: ldarg.1 
+  IL_0066: callvirt Verse.Map Verse.Thing::get_MapHeld()
+  IL_006B: ldfld Verse.AI.Group.LordManager Verse.Map::lordManager
+  IL_0070: ldfld System.Collections.Generic.List`1[[Verse.AI.Group.Lord, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] Verse.AI.Group.LordManager::lords
+  IL_0075: callvirt System.Collections.Generic.List`1+Enumerator[[Verse.AI.Group.Lord, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] System.Collections.Generic.List`1[[Verse.AI.Group.Lord, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetEnumerator()
+  IL_007A: stloc.1 
+  IL_007B: br IL_0126
+  IL_0080: ldloca.s 1
+  IL_0082: call Verse.AI.Group.Lord System.Collections.Generic.List`1+Enumerator[[Verse.AI.Group.Lord, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Current()
+  IL_0087: stloc.2 
+  IL_0088: ldloc.2 
+  IL_0089: callvirt Verse.AI.Group.LordToil Verse.AI.Group.Lord::get_CurLordToil()
+  IL_008E: isinst RimWorld.LordToil_Ritual
+  IL_0093: dup 
+  IL_0094: stloc.3 
+  IL_0095: brfalse.s IL_00B6
+  IL_0097: ldloc.3 
+  IL_0098: callvirt System.Collections.Generic.List`1[[Verse.LocalTargetInfo, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] RimWorld.LordToil_Ritual::get_ReservedThings()
+  IL_009D: ldarg.0 
+  IL_009E: call Verse.LocalTargetInfo Verse.LocalTargetInfo::op_Implicit(Verse.Thing t)
+  IL_00A3: callvirt System.Boolean System.Collections.Generic.List`1[[Verse.LocalTargetInfo, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::Contains(Verse.LocalTargetInfo item)
+  IL_00A8: brfalse.s IL_00B6
+  IL_00AA: ldloc.2 
+  IL_00AB: ldloc.0 
+  IL_00AC: beq.s IL_00B6
+  IL_00AE: ldc.i4.1 
+  IL_00AF: stloc.s 6
+  IL_00B1: leave IL_0144
+  IL_00B6: ldloc.2 
+  IL_00B7: callvirt Verse.AI.Group.LordToil Verse.AI.Group.Lord::get_CurLordToil()
+  IL_00BC: isinst Verse.AI.Group.LordToil_PsychicRitual
+  IL_00C1: dup 
+  IL_00C2: stloc.s 4
+  IL_00C4: brfalse.s IL_0126
+  IL_00C6: ldloc.s 4
+  IL_00C8: callvirt Verse.AI.Group.PsychicRitualLordToilData Verse.AI.Group.LordToil_PsychicRitual::get_RitualData()
+  IL_00CD: ldfld Verse.AI.Group.PsychicRitual Verse.AI.Group.PsychicRitualLordToilData::psychicRitual
+  IL_00D2: ldfld RimWorld.PsychicRitualDef Verse.AI.Group.PsychicRitual::def
+  IL_00D7: isinst RimWorld.PsychicRitualDef_InvocationCircle
+  IL_00DC: dup 
+  IL_00DD: stloc.s 5
+  IL_00DF: brfalse.s IL_0126
+  IL_00E1: ldloc.s 5
+  IL_00E3: callvirt RimWorld.PsychicRitualRoleDef RimWorld.PsychicRitualDef_InvocationCircle::get_TargetRole()
+  IL_00E8: brfalse.s IL_0126
+  IL_00EA: ldloc.s 4
+  IL_00EC: callvirt Verse.AI.Group.PsychicRitualLordToilData Verse.AI.Group.LordToil_PsychicRitual::get_RitualData()
+  IL_00F1: ldfld Verse.AI.Group.PsychicRitual Verse.AI.Group.PsychicRitualLordToilData::psychicRitual
+  IL_00F6: ldfld Verse.AI.Group.PsychicRitualRoleAssignments Verse.AI.Group.PsychicRitual::assignments
+  IL_00FB: ldloc.s 5
+  IL_00FD: callvirt RimWorld.PsychicRitualRoleDef RimWorld.PsychicRitualDef_InvocationCircle::get_TargetRole()
+  IL_0102: callvirt Verse.Pawn Verse.AI.Group.PsychicRitualRoleAssignments::FirstAssignedPawn(RimWorld.PsychicRitualRoleDef role)
+  IL_0107: ldarg.0 
+  IL_0108: bne.un.s IL_0126
+  IL_010A: ldloc.s 4
+  IL_010C: callvirt Verse.AI.Group.PsychicRitualLordToilData Verse.AI.Group.LordToil_PsychicRitual::get_RitualData()
+  IL_0111: callvirt Verse.AI.Group.PsychicRitualToil Verse.AI.Group.PsychicRitualLordToilData::get_CurPsychicRitualToil()
+  IL_0116: isinst Verse.AI.Group.PsychicRitualToil_TargetCleanup
+  IL_011B: brtrue.s IL_0126
+  IL_011D: ldloc.2 
+  IL_011E: ldloc.0 
+  IL_011F: beq.s IL_0126
+  IL_0121: ldc.i4.1 
+  IL_0122: stloc.s 6
+  IL_0124: leave.s IL_0144
+  IL_0126: ldloca.s 1
+  IL_0128: call System.Boolean System.Collections.Generic.List`1+Enumerator[[Verse.AI.Group.Lord, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::MoveNext()
+  IL_012D: brtrue IL_0080
+  IL_0132: leave.s IL_0142
+  IL_0134: ldloca.s 1
+  IL_0136: constrained. System.Collections.Generic.List`1+Enumerator[[Verse.AI.Group.Lord, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]
+  IL_013C: callvirt System.Void System.IDisposable::Dispose()
+  IL_0141: endfinally 
+  IL_0142: ldc.i4.0 
+  IL_0143: ret 
+  IL_0144: ldloc.s 6
+  IL_0146: ret 
+ -- System.Boolean RimWorld.ForbidUtility::IsForbidden(Verse.IntVec3 c, Verse.Pawn pawn)  [[System.Runtime.CompilerServices.ExtensionAttribute()]]
+  IL_0000: ldarg.1 
+  IL_0001: ldc.i4.1 
+  IL_0002: ldc.i4.0 
+  IL_0003: call System.Boolean RimWorld.ForbidUtility::CaresAboutForbidden(Verse.Pawn pawn, System.Boolean cellTarget, System.Boolean bypassDraftedCheck)
+  IL_0008: brtrue.s IL_000C
+  IL_000A: ldc.i4.0 
+  IL_000B: ret 
+  IL_000C: ldarg.0 
+  IL_000D: ldarg.1 
+  IL_000E: call System.Boolean RimWorld.ForbidUtility::InAllowedArea(Verse.IntVec3 c, Verse.Pawn forPawn)
+  IL_0013: brtrue.s IL_0017
+  IL_0015: ldc.i4.1 
+  IL_0016: ret 
+  IL_0017: ldarg.1 
+  IL_0018: ldfld Verse.AI.Pawn_MindState Verse.Pawn::mindState
+  IL_001D: ldfld System.Single Verse.AI.Pawn_MindState::maxDistToSquadFlag
+  IL_0022: ldc.r4 0
+  IL_0027: ble.un.s IL_0045
+  IL_0029: ldarga.s 0
+  IL_002B: ldarg.1 
+  IL_002C: call Verse.IntVec3 RimWorld.PawnUtility::DutyLocation(Verse.Pawn pawn)
+  IL_0031: ldarg.1 
+  IL_0032: ldfld Verse.AI.Pawn_MindState Verse.Pawn::mindState
+  IL_0037: ldfld System.Single Verse.AI.Pawn_MindState::maxDistToSquadFlag
+  IL_003C: call System.Boolean Verse.IntVec3::InHorDistOf(Verse.IntVec3 otherLoc, System.Single maxDist)
+  IL_0041: brtrue.s IL_0045
+  IL_0043: ldc.i4.1 
+  IL_0044: ret 
+  IL_0045: ldc.i4.0 
+  IL_0046: ret 
+ -- System.Boolean RimWorld.ForbidUtility::IsForbidden(Verse.Thing t, RimWorld.Faction faction)  [[System.Runtime.CompilerServices.ExtensionAttribute()]]
+  IL_0000: ldarg.1 
+  IL_0001: brtrue.s IL_0005
+  IL_0003: ldc.i4.0 
+  IL_0004: ret 
+  IL_0005: ldarg.1 
+  IL_0006: call RimWorld.Faction RimWorld.Faction::get_OfPlayer()
+  IL_000B: beq.s IL_000F
+  IL_000D: ldc.i4.0 
+  IL_000E: ret 
+  IL_000F: ldarg.0 
+  IL_0010: isinst Verse.ThingWithComps
+  IL_0015: stloc.0 
+  IL_0016: ldloc.0 
+  IL_0017: brtrue.s IL_001B
+  IL_0019: ldc.i4.0 
+  IL_001A: ret 
+  IL_001B: ldloc.0 
+  IL_001C: callvirt RimWorld.CompForbiddable Verse.ThingWithComps::GetComp()
+  IL_0021: stloc.1 
+  IL_0022: ldloc.1 
+  IL_0023: brtrue.s IL_0027
+  IL_0025: ldc.i4.0 
+  IL_0026: ret 
+  IL_0027: ldloc.1 
+  IL_0028: callvirt System.Boolean RimWorld.CompForbiddable::get_Forbidden()
+  IL_002D: ret 

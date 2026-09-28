@@ -1,0 +1,210 @@
+{
+  "schema": "RIMPLAYER_SILENT_SUCCESS_ROOT_CAUSES_V1",
+  "stamp": "20260928_175443",
+  "baseline_sha": "15ff8012c2ef8f80e9ad0a50bc24a39c59b77e8a",
+  "rimapi": {"mod_version": "1.10.0", "rimworld": "1.5.4063", "dll": "D:/Games/RimWorld/Mods/RIMAPI/1.5/Assemblies/RIMAPI.dll", "dll_sha256": "daa5163cddef2521de391ada07ef63b3ebe03879774230ac97cb4d14e7387304"},
+  "evidence_tags": {
+    "VERIFIED_BINARY": "Read from RIMAPI.dll / Assembly-CSharp.dll IL (EVIDENCE/il_*.txt); no execution",
+    "VERIFIED_SAVE": "Read from gateb_frozen_base.rws XML (sha256 af6a572e...; identical to dialogprobe_W.rws, the write-probe save)",
+    "VERIFIED_XML": "Read from game Def XML",
+    "VERIFIED_DOCS": "RIMAPI bundled docs Mods/RIMAPI/docs/_api_macroses/controllers/*.yml",
+    "VERIFIED_LIVE_PRIOR": "Existing live artifact (dialog_thaw_probe/20260928_164121) reinterpreted; no new live call",
+    "VERIFIED_LEDGER": "Gate B run ledgers read with sqlite mode=ro",
+    "INFERENCE_TO_TEST": "Not proven; needs a live micro-probe or more evidence"
+  },
+  "systemic": [
+    {
+      "id": "SYS-JSON-IGNORE",
+      "finding": "RIMAPI deserializes bodies with SnakeCaseContractResolver + MissingMemberHandling=Ignore + NullValueHandling=Ignore. Any misnamed body key is dropped silently and the handler runs with defaults; HTTP 2xx is returned.",
+      "classification": "RIMAPI_BUG",
+      "evidence_tag": "VERIFIED_BINARY",
+      "evidence": ["EVIDENCE/il_rimapi_misc_extracts.txt (### JSON serializer settings)", "EVIDENCE/DTO_SHAPE_SCAN.json"]
+    },
+    {
+      "id": "SYS-VERIFIER-2XX-SUCCESS",
+      "finding": "Verifier._immediate_satisfied returns True on any 2xx for set_work_priority / set_forbidden / set_research, so ActionResult.SUCCESS is recorded for inert writes; mutation_outcome.READBACK_SPECS marks set_work_priority and set_forbidden _IMMEDIATE_NONE and set_draft readback 'pawn.draft_flag' is never present, so all three are permanently SUBMITTED_UNVERIFIED.",
+      "classification": "READBACK_BUG",
+      "evidence_tag": "VERIFIED_LEDGER",
+      "evidence": ["src/rimplayer/verification.py", "src/rimplayer/mutation_outcome.py", "EVIDENCE/LEDGER_SCAN.json (outcome_class_all: VERIFIED_EFFECT=1 of 30149)"]
+    }
+  ],
+  "mutations": [
+    {
+      "semantic": "set_work_priority (ranked value 1/2/4 onto an already-enabled work type)",
+      "route": "POST /api/v1/colonist/work-priority",
+      "probe_observation": "NO_EFFECT (3 -> write 2 -> reads 3)",
+      "request_shape": {"ours": "{id, work, priority}", "rimapi": "{id, work, priority} (WorkPriorityRequest; docs 1-4 or 0)", "verdict": "MATCH", "evidence_tag": "VERIFIED_DOCS+VERIFIED_BINARY"},
+      "game_semantics": {
+        "verified": [
+          "ColonistService.SetColonistWorkPriority -> Pawn_WorkSettings.SetPriority stores the raw value in the DefMap regardless of mode (VERIFIED_BINARY)",
+          "Pawn_WorkSettings.GetPriority returns 3 for any stored value > 0 when the pawn is humanlike and Find.PlaySettings.useWorkPriorities is false (VERIFIED_BINARY)",
+          "CacheWorkGiversInOrder / WorkIsActive use GetPriority, so stored ranks do not change job selection in simple mode (VERIFIED_BINARY)",
+          "PlaySettings.ExposeData scribes useWorkPriorities with default false; the Gate B base save has no useWorkPriorities element -> false (VERIFIED_BINARY+VERIFIED_SAVE)",
+          "Pawn 670 has stored ranks 1/2/4 in the save yet every RIMAPI row reads 3 -> masking confirmed on this exact save (VERIFIED_SAVE+VERIFIED_LIVE_PRIOR)",
+          "No RIMAPI 1.10.0 route reads or writes PlaySettings.useWorkPriorities (VERIFIED_BINARY: no reference in full IL)"
+        ],
+        "inferred": ["Stored ranks become live if an operator ever enables manual priorities in the UI (latent state drift; INFERENCE_TO_TEST)"]
+      },
+      "readback": {"verdict": "CORRECT_BUT_LOSSY", "detail": "PawnHelper.GetWorkPriorities reports GetPriority (effective value), not the stored rank; it is a faithful view of behaviour, but the stored rank is unobservable.", "evidence_tag": "VERIFIED_BINARY"},
+      "root_cause": "GAME_SEMANTICS_EXPECTED",
+      "evidence_tag": "VERIFIED_BINARY+VERIFIED_SAVE",
+      "production_impact": "All 1918 delivered Gate B work-priority writes with known pawns are behaviourally inert (0 enable, 0 disable). See PRODUCTION_RELIANCE.json.",
+      "locked_domains_touched": ["food (reflex food chain + production.food_priority_works_for_pawn)", "temperature (temperature_safety work intents)", "hierarchy (Needle capability_router work families)"],
+      "live_probe_needed": false
+    },
+    {
+      "semantic": "set_work_priority (toggle 0 <-> positive)",
+      "route": "POST /api/v1/colonist/work-priority",
+      "probe_observation": "AMBIGUOUS (Cleaning 3 -> 0: row vanished; -> 3: row back)",
+      "request_shape": {"verdict": "MATCH", "evidence_tag": "VERIFIED_DOCS+VERIFIED_BINARY"},
+      "game_semantics": {
+        "verified": [
+          "SetPriority(w, 0) stores 0 and calls Notify_WorkTypeDisabled; positive values re-enable (VERIFIED_BINARY)",
+          "RIMAPI rejects priority != 0 when WorkTypeIsDisabled (incapable) and rejects priority outside 0..9 (VERIFIED_BINARY)"
+        ],
+        "inferred": []
+      },
+      "readback": {"verdict": "HARNESS_MISREAD", "detail": "PawnHelper.GetWorkPriorities only emits rows with GetPriority > 0, so an absent row means 0. The probe observed exactly the expected disappearance/reappearance; the write worked.", "evidence_tag": "VERIFIED_BINARY+VERIFIED_LIVE_PRIOR"},
+      "root_cause": "READBACK_BUG",
+      "root_cause_scope": "probe harness + controller verifier (absent row not interpreted as 0); RIMAPI behaviour is by design",
+      "evidence_tag": "VERIFIED_BINARY+VERIFIED_LIVE_PRIOR",
+      "production_impact": "0 Gate B writes were effective toggles: production derives targets only from rows already present, so it never enables an absent type that is capable. Incapable types are also absent (no is_totally_disabled row), so reflexes post to them and get GAME_REJECTED (94 rows).",
+      "locked_domains_touched": ["food", "temperature"],
+      "live_probe_needed": false
+    },
+    {
+      "semantic": "set_forbidden (forbid/unforbid)",
+      "route": "POST /api/v1/things/set-forbidden",
+      "probe_observation": "NO_EFFECT on forbid of ChunkMechanoidSlag; restore false->false trivially 'verified'",
+      "request_shape": {"ours": "{thing_ids, map_id, forbidden}", "rimapi": "{thing_ids, map_id, forbidden}", "verdict": "MATCH", "evidence_tag": "VERIFIED_DOCS+VERIFIED_BINARY"},
+      "game_semantics": {
+        "verified": [
+          "ThingsService.SetForbidden calls ForbidUtility.SetForbidden(t, value, warnOnFail:false); returns Ok (Partial only for ids not found) (VERIFIED_BINARY)",
+          "ForbidUtility.SetForbidden returns silently when the thing is not ThingWithComps or has no CompForbiddable (VERIFIED_BINARY)",
+          "ChunkMechanoidSlag -> ChunkSlagSteel -> ChunkBase uses thingClass Thing with no comps: forbidding any chunk is a guaranteed no-op (VERIFIED_XML)",
+          "Gate B unforbid targets: 7 Leather_Pig stacks forbidden in the base save + 2 guns + 4 spawned in-run; 420/430 first-per-run thing submissions hit things forbidden in the save (VERIFIED_SAVE+VERIFIED_LEDGER)"
+        ],
+        "inferred": ["The 10 remaining first submissions (2 guns not forbidden at save time, 4 in-run spawns) were forbidden when sent, because production only unforbids rows reading is_forbidden=true (INFERENCE_TO_TEST)"]
+      },
+      "readback": {"verdict": "CORRECT", "detail": "ThingDto.IsForbidden = ForbidUtility.IsForbidden(t, Faction.OfPlayer) reads CompForbiddable directly. The verifier just does not use it (_IMMEDIATE_NONE).", "evidence_tag": "VERIFIED_BINARY"},
+      "root_cause": "GAME_SEMANTICS_EXPECTED",
+      "contributing": "RIMAPI_BUG: Ok returned for non-forbiddable targets (warnOnFail=false, no comp check)",
+      "evidence_tag": "VERIFIED_BINARY+VERIFIED_XML",
+      "production_impact": "Production use is effective; the probe target was invalid. 68 delivered requests, 1 repeat thing submission.",
+      "locked_domains_touched": ["actions_equip (production._hunting_equip_intents unforbids weapons before equip)"],
+      "live_probe_needed": true,
+      "live_probe": "Forbid then unforbid one forbiddable resource stack (e.g. Leather_Pig) and read /api/v1/things is_forbidden after each; 2 POSTs."
+    },
+    {
+      "semantic": "set_draft",
+      "route": "POST /api/v1/pawn/edit/status",
+      "probe_observation": "SUBMITTED_UNVERIFIED (no drafted field in any readback)",
+      "request_shape": {"ours": "{pawn_id, is_drafted}", "rimapi": "PawnStatusRequest {pawn_id, is_drafted}", "verdict": "MATCH", "evidence_tag": "VERIFIED_DOCS+VERIFIED_BINARY"},
+      "game_semantics": {
+        "verified": [
+          "PawnEditService.UpdateStatus sets pawn.drafter.Drafted = is_drafted when drafter != null and IsDrafted.HasValue (VERIFIED_BINARY)",
+          "Pawn_DraftController.set_Drafted returns early only when value is unchanged; otherwise changes draftedInt and clears jobs (VERIFIED_BINARY)",
+          "Both colonists undrafted in the base save (drafted scribed default false, element absent) (VERIFIED_BINARY+VERIFIED_SAVE)"
+        ],
+        "inferred": ["Controller draft belief (combat._known_drafted) can diverge when the game undrafts on its own (downed, mental break) (INFERENCE_TO_TEST)"]
+      },
+      "readback": {"verdict": "MISSING", "detail": "No RIMAPI 1.10.0 DTO exposes drafted state; state.pawn_draft_flag always None. Already listed as MISSING row draft_state_readback.", "evidence_tag": "VERIFIED_BINARY"},
+      "root_cause": "RIMAPI_BUG",
+      "root_cause_detail": "Interface gap (no drafted readback). Write path is effective.",
+      "evidence_tag": "VERIFIED_BINARY+VERIFIED_SAVE",
+      "production_impact": "171 delivered; replay from the base save: 171 value-changing, 0 same-value (assumes no game-initiated undraft).",
+      "locked_domains_touched": ["combat (140)", "medical (17)", "reflexes stand-down (14)"],
+      "live_probe_needed": false,
+      "optional_probe": "Proxy readback via current job def (Wait_Combat / Wait_Drafted) while drafted - INFERENCE_TO_TEST before any verifier change."
+    },
+    {
+      "semantic": "set_research",
+      "route": "POST /api/v1/research/target?name=",
+      "probe_observation": "VERIFIED_LIVE (prior)",
+      "request_shape": {"verdict": "MATCH", "evidence_tag": "VERIFIED_BINARY"},
+      "game_semantics": {
+        "verified": [
+          "ResearchHelper.SetResearchTarget throws (loud 4xx/5xx) for unknown / finished / not-startable projects; else ResearchManager.SetCurrentProject (plain assignment) (VERIFIED_BINARY)",
+          "Base save has no currentProj and RecurveBow progress 0 (VERIFIED_SAVE)"
+        ],
+        "inferred": []
+      },
+      "readback": {"verdict": "AVAILABLE_UNUSED", "detail": "Verifier treats 2xx as SUCCESS; current project readable via research summary."},
+      "root_cause": "GAME_SEMANTICS_EXPECTED",
+      "root_cause_detail": "Not a silent-success bug. 60 first posts effective; 156 identical same-run repeats (all RecurveBow, Needle) are idempotent no-ops.",
+      "evidence_tag": "VERIFIED_BINARY+VERIFIED_SAVE+VERIFIED_LEDGER",
+      "locked_domains_touched": ["hierarchy (Needle planner)"],
+      "live_probe_needed": false
+    },
+    {
+      "semantic": "stockpile_update (filters)",
+      "route": "POST /api/v1/map/zone/stockpile/update",
+      "request_shape": {"ours": "allowed_item_categories, allowed_item_defs", "rimapi": "add_item_categories / add_item_defs / remove_item_categories / remove_item_defs", "verdict": "MISMATCH_SILENT_DROP", "evidence_tag": "VERIFIED_BINARY"},
+      "root_cause": "REQUEST_SHAPE_BUG",
+      "evidence_tag": "VERIFIED_BINARY",
+      "production_impact": "0 Gate B uses; 0 Phase 0.5 uses. Latent: filter change silently no-op, name/priority apply.",
+      "locked_domains_touched": [],
+      "live_probe_needed": false
+    },
+    {
+      "semantic": "growing_zone_create (name)",
+      "route": "POST /api/v1/map/zone/growing",
+      "request_shape": {"ours": "name + map_id/plant_def/point_a/point_b", "rimapi": "CreateGrowingZoneRequestDto {map_id, plant_def, point_a, point_b}", "verdict": "MISMATCH_SILENT_DROP (name)", "evidence_tag": "VERIFIED_BINARY"},
+      "root_cause": "REQUEST_SHAPE_BUG",
+      "evidence_tag": "VERIFIED_BINARY",
+      "production_impact": "0 Gate B uses; 16 Phase 0.5 day0 uses. Zone gets default label; verifier falls back to any Zone_Growing -> possible false ALREADY_SATISFIED.",
+      "locked_domains_touched": ["food (growing zone for crops)"],
+      "live_probe_needed": false
+    },
+    {
+      "semantic": "bill_update / bill_suspend / bill_delete",
+      "route": "PUT /api/v1/buildings/bill/update, PUT /api/v1/buildings/bill/suspend, DELETE /api/v1/buildings/bill/remove",
+      "request_shape": {"ours": "load_id (body or query)", "rimapi": "building_id + bill_id via RequestParser query params; bill/update also reads allowed_materials (ours allowed_ingredient_defs)", "verdict": "MISMATCH_LIKELY_LOUD", "evidence_tag": "VERIFIED_BINARY"},
+      "root_cause": "REQUEST_SHAPE_BUG",
+      "evidence_tag": "VERIFIED_BINARY",
+      "production_impact": "0 Gate B uses. Predicted failure 'Building 0 not found or is not a work table' (INFERENCE_TO_TEST).",
+      "locked_domains_touched": ["production/bills (B-C10 known gap)"],
+      "live_probe_needed": false
+    },
+    {
+      "semantic": "equip_generic_job",
+      "route": "POST /api/v1/jobs/make/equip",
+      "request_shape": {"verdict": "EXTRA_FIELD_BENIGN (query map_id unread)", "evidence_tag": "VERIFIED_BINARY"},
+      "root_cause": "NONE",
+      "evidence_tag": "VERIFIED_BINARY",
+      "locked_domains_touched": ["actions_equip"],
+      "live_probe_needed": false
+    }
+  ],
+  "controller_side_amplifiers": [
+    {
+      "id": "AMP-FOOD-GUARD",
+      "finding": "production.food_priority_works_for_pawn skips a work only when _work_priority_value(...) == 1. In simple mode every present row reads 3, so the guard never fires and the food reflex re-emits Hunting/Cooking/Growing=1 on every tick while food pressure persists; only the arbiter 60000-tick idempotency key throttles it.",
+      "classification": "READBACK_BUG",
+      "evidence_tag": "VERIFIED_LEDGER+VERIFIED_BINARY",
+      "evidence": ["src/rimplayer/production.py food_priority_works_for_pawn", "src/rimplayer/arbiter.py DEFAULT_IDEMPOTENCY_TTL_TICKS", "EVIDENCE/LEDGER_SCAN.json"],
+      "locked_domains_touched": ["food"]
+    },
+    {
+      "id": "AMP-WORK-NAME-ALLOWLIST",
+      "finding": "WorkPriorityRequest.work is StrictStr and priority StrictInt with no WorkTypeDef enum or 0..4 bound. Needle emitted 62 intents with non-WorkTypeDef names (full_work, low_value_work, 'Hold medicine reserve', food, ...); all rejected (GAME_REJECTED or local breaker). Violates deny-by-default DefName rule.",
+      "classification": "REQUEST_SHAPE_BUG",
+      "evidence_tag": "VERIFIED_LEDGER",
+      "evidence": ["src/rimplayer/models.py WorkPriorityRequest", "EVIDENCE/WORK_PRIORITY_DETAIL.json"],
+      "locked_domains_touched": ["hierarchy (Needle source)"]
+    },
+    {
+      "id": "AMP-INCAPABLE-INVISIBLE",
+      "finding": "work_type_blocked cannot see incapable work types because RIMAPI omits them (priority 0, no is_totally_disabled row). Reflexes post Cooking/Growing to a pawn that cannot do them -> GAME_REJECTED (Cooking 36, Growing 10, others).",
+      "classification": "READBACK_BUG",
+      "evidence_tag": "VERIFIED_LEDGER+VERIFIED_BINARY",
+      "inference": "Exact RIMAPI rejection text not stored in ledger (INFERENCE_TO_TEST that it is the WorkTypeIsDisabled branch)",
+      "locked_domains_touched": ["food"]
+    }
+  ],
+  "rimapi_cache_note": {
+    "finding": "/api/v1/colonists, /api/v1/colonists/detailed, /api/v2/colonists/detailed, /api/v1/colonists/positions are CacheAwareResponseAsync with gameTicksExpiration=1800; RIMAPI_Settings.EnableCaching defaults false and the isolated profile has enableCaching=False. Not a cause in Gate B; would mask effects if caching is ever enabled.",
+    "evidence_tag": "VERIFIED_BINARY",
+    "evidence": ["EVIDENCE/il_rimapi_misc_extracts.txt (### Colonist controller cache-aware calls, ### EnableCaching setting)", "runtime/rimworld_data/Config/Mod_RIMAPI_RIMAPI_Mod.xml"]
+  }
+}

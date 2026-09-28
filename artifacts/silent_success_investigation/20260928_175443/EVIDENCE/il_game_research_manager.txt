@@ -1,0 +1,86 @@
+== TYPE RimWorld.ResearchManager
+ -- System.Void RimWorld.ResearchManager::SetCurrentProject(Verse.ResearchProjectDef proj)
+  IL_0000: ldarg.1 
+  IL_0001: ldfld System.Single Verse.ResearchProjectDef::baseCost
+  IL_0006: ldc.r4 0
+  IL_000B: ble.un.s IL_0014
+  IL_000D: ldarg.0 
+  IL_000E: ldarg.1 
+  IL_000F: stfld Verse.ResearchProjectDef RimWorld.ResearchManager::currentProj
+  IL_0014: call System.Boolean Verse.ModsConfig::get_AnomalyActive()
+  IL_0019: brfalse.s IL_007F
+  IL_001B: ldarg.1 
+  IL_001C: ldfld RimWorld.KnowledgeCategoryDef Verse.ResearchProjectDef::knowledgeCategory
+  IL_0021: brfalse.s IL_007F
+  IL_0023: ldarg.0 
+  IL_0024: call System.Collections.Generic.List`1[[RimWorld.ResearchManager+KnowledgeCategoryProject, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] RimWorld.ResearchManager::get_CurrentAnomalyKnowledgeProjects()
+  IL_0029: callvirt System.Collections.Generic.List`1+Enumerator[[RimWorld.ResearchManager+KnowledgeCategoryProject, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] System.Collections.Generic.List`1[[RimWorld.ResearchManager+KnowledgeCategoryProject, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetEnumerator()
+  IL_002E: stloc.0 
+  IL_002F: br.s IL_0066
+  IL_0031: ldloca.s 0
+  IL_0033: call RimWorld.ResearchManager+KnowledgeCategoryProject System.Collections.Generic.List`1+Enumerator[[RimWorld.ResearchManager+KnowledgeCategoryProject, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Current()
+  IL_0038: stloc.1 
+  IL_0039: ldloc.1 
+  IL_003A: ldfld RimWorld.KnowledgeCategoryDef RimWorld.ResearchManager+KnowledgeCategoryProject::category
+  IL_003F: ldarg.1 
+  IL_0040: ldfld RimWorld.KnowledgeCategoryDef Verse.ResearchProjectDef::knowledgeCategory
+  IL_0045: bne.un.s IL_0066
+  IL_0047: ldsfld RimWorld.ConceptDef RimWorld.ConceptDefOf::AnomalyResearch
+  IL_004C: ldc.i4.6 
+  IL_004D: call System.Void RimWorld.PlayerKnowledgeDatabase::KnowledgeDemonstrated(RimWorld.ConceptDef conc, RimWorld.KnowledgeAmount know)
+  IL_0052: ldsfld RimWorld.ConceptDef RimWorld.ConceptDefOf::StudyingEntities
+  IL_0057: ldc.i4.6 
+  IL_0058: call System.Void RimWorld.PlayerKnowledgeDatabase::KnowledgeDemonstrated(RimWorld.ConceptDef conc, RimWorld.KnowledgeAmount know)
+  IL_005D: ldloc.1 
+  IL_005E: ldarg.1 
+  IL_005F: stfld Verse.ResearchProjectDef RimWorld.ResearchManager+KnowledgeCategoryProject::project
+  IL_0064: leave.s IL_007F
+  IL_0066: ldloca.s 0
+  IL_0068: call System.Boolean System.Collections.Generic.List`1+Enumerator[[RimWorld.ResearchManager+KnowledgeCategoryProject, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::MoveNext()
+  IL_006D: brtrue.s IL_0031
+  IL_006F: leave.s IL_007F
+  IL_0071: ldloca.s 0
+  IL_0073: constrained. System.Collections.Generic.List`1+Enumerator[[RimWorld.ResearchManager+KnowledgeCategoryProject, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]
+  IL_0079: callvirt System.Void System.IDisposable::Dispose()
+  IL_007E: endfinally 
+  IL_007F: ret 
+ -- System.Void RimWorld.ResearchManager::StopProject(Verse.ResearchProjectDef proj)
+  IL_0000: ldarg.0 
+  IL_0001: ldfld Verse.ResearchProjectDef RimWorld.ResearchManager::currentProj
+  IL_0006: ldarg.1 
+  IL_0007: bne.un.s IL_0011
+  IL_0009: ldarg.0 
+  IL_000A: ldnull 
+  IL_000B: stfld Verse.ResearchProjectDef RimWorld.ResearchManager::currentProj
+  IL_0010: ret 
+  IL_0011: call System.Boolean Verse.ModsConfig::get_AnomalyActive()
+  IL_0016: brfalse.s IL_0066
+  IL_0018: ldarg.1 
+  IL_0019: ldfld RimWorld.KnowledgeCategoryDef Verse.ResearchProjectDef::knowledgeCategory
+  IL_001E: brfalse.s IL_0066
+  IL_0020: ldarg.0 
+  IL_0021: call System.Collections.Generic.List`1[[RimWorld.ResearchManager+KnowledgeCategoryProject, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] RimWorld.ResearchManager::get_CurrentAnomalyKnowledgeProjects()
+  IL_0026: callvirt System.Collections.Generic.List`1+Enumerator[[RimWorld.ResearchManager+KnowledgeCategoryProject, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] System.Collections.Generic.List`1[[RimWorld.ResearchManager+KnowledgeCategoryProject, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetEnumerator()
+  IL_002B: stloc.0 
+  IL_002C: br.s IL_004D
+  IL_002E: ldloca.s 0
+  IL_0030: call RimWorld.ResearchManager+KnowledgeCategoryProject System.Collections.Generic.List`1+Enumerator[[RimWorld.ResearchManager+KnowledgeCategoryProject, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Current()
+  IL_0035: stloc.1 
+  IL_0036: ldloc.1 
+  IL_0037: ldfld RimWorld.KnowledgeCategoryDef RimWorld.ResearchManager+KnowledgeCategoryProject::category
+  IL_003C: ldarg.1 
+  IL_003D: ldfld RimWorld.KnowledgeCategoryDef Verse.ResearchProjectDef::knowledgeCategory
+  IL_0042: bne.un.s IL_004D
+  IL_0044: ldloc.1 
+  IL_0045: ldnull 
+  IL_0046: stfld Verse.ResearchProjectDef RimWorld.ResearchManager+KnowledgeCategoryProject::project
+  IL_004B: leave.s IL_0066
+  IL_004D: ldloca.s 0
+  IL_004F: call System.Boolean System.Collections.Generic.List`1+Enumerator[[RimWorld.ResearchManager+KnowledgeCategoryProject, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::MoveNext()
+  IL_0054: brtrue.s IL_002E
+  IL_0056: leave.s IL_0066
+  IL_0058: ldloca.s 0
+  IL_005A: constrained. System.Collections.Generic.List`1+Enumerator[[RimWorld.ResearchManager+KnowledgeCategoryProject, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]
+  IL_0060: callvirt System.Void System.IDisposable::Dispose()
+  IL_0065: endfinally 
+  IL_0066: ret 

@@ -1,0 +1,58 @@
+{
+  "schema": "RIMPLAYER_V2_1_PHASE_CLOSEOUT_V1",
+  "phase": "SILENT-SUCCESS-INVESTIGATION-01 (read-only)",
+  "issue_ids": ["B-SILENT-SUCCESS", "B-NEXT-PHASE-GO"],
+  "baseline_sha": "15ff8012c2ef8f80e9ad0a50bc24a39c59b77e8a",
+  "result": "PASS",
+  "result_meaning": "Investigation complete; root causes classified; fixes proposed only (none implemented)",
+  "files_changed": [
+    "PROJECT_STATE.md",
+    "artifacts/silent_success_investigation/20260928_175443/**"
+  ],
+  "commits": ["docs: record silent-success mutation investigation (SHA reported in console summary)"],
+  "tests": {
+    "check_project_state": "PASS required before commit",
+    "ruff_mypy_pytest": "NOT_RUN (no src/tests/config changes)"
+  },
+  "live_runs": {
+    "rimworld_launches": 0,
+    "rimapi_calls": 0,
+    "llm_calls": 0
+  },
+  "metrics_before": {
+    "gate_b_intents": 30149,
+    "gate_b_delivered": 3782,
+    "gate_b_delivered_gameplay": 3072,
+    "gate_b_verified_effect": 1,
+    "set_work_priority_intents": 16596,
+    "set_work_priority_delivered": 1923
+  },
+  "metrics_after": {
+    "set_work_priority_delivered_inert": 1918,
+    "set_work_priority_delivered_effective": 0,
+    "set_research_delivered_inert_repeats": 156,
+    "known_inert_share_of_gameplay_delivered": 0.6751,
+    "known_inert_share_of_all_delivered": 0.5484,
+    "set_forbidden_first_submissions_on_forbidden_items": "420/430",
+    "set_draft_value_changing_by_replay": "171/171"
+  },
+  "new_failures": [],
+  "profile_breach": false,
+  "action_executor_bypass": 0,
+  "research_inferences_used": [
+    "INFERENCE_TO_TEST: no game-initiated undraft between Gate B draft posts",
+    "INFERENCE_TO_TEST: 10 unforbid first-submissions on items not forbidden in the save were forbidden when sent",
+    "INFERENCE_TO_TEST: Cooking/Growing GAME_REJECTED rows are the RIMAPI WorkTypeIsDisabled branch",
+    "INFERENCE_TO_TEST: bill_update/suspend/remove fail loudly with the current body",
+    "INFERENCE_TO_TEST: stored ranks (pawn 670: 1/2/4) become live if manual priorities are enabled"
+  ],
+  "unresolved_unknowns": [
+    "RIMAPI readback exposing incapable (totally disabled) work types for absent rows (LP-02)",
+    "Forbid/unforbid is_forbidden readback on a forbiddable item not yet exercised live (LP-01)",
+    "Drafted state readback: MISSING in RIMAPI 1.10.0 (interface gap)",
+    "PlaySettings.useWorkPriorities: no RIMAPI read/write route (interface gap)"
+  ],
+  "kill_conditions_triggered": [],
+  "next_recommended_phase": "Operator decision: GO SS-FIX-01..03 (verifier/allowlist; no locked module edits) + LP-01, or fold into Phase 2 typed commitments",
+  "operator_go_required": true
+}

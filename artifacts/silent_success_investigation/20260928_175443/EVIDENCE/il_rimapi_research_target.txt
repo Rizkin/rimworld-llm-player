@@ -1,0 +1,135 @@
+== TYPE RIMAPI.Controllers.ResearchController+<SetResearchTarget>d__7
+ -- System.Void RIMAPI.Controllers.ResearchController+<SetResearchTarget>d__7::MoveNext()
+  IL_0000: ldarg.0 
+  IL_0001: ldfld System.Int32 RIMAPI.Controllers.ResearchController+<SetResearchTarget>d__7::<>1__state
+  IL_0006: stloc.0 
+  IL_0007: ldloc.0 
+  IL_0008: brfalse.s IL_000C
+  IL_000A: br.s IL_0011
+  IL_000C: br IL_00A6
+  IL_0011: nop 
+  IL_0012: ldarg.0 
+  IL_0013: ldarg.0 
+  IL_0014: ldfld System.Net.HttpListenerContext RIMAPI.Controllers.ResearchController+<SetResearchTarget>d__7::context
+  IL_0019: ldstr "name"
+  IL_001E: ldc.i4.1 
+  IL_001F: call System.String RIMAPI.Http.RequestParser::GetStringParameter(System.Net.HttpListenerContext context, System.String parameterName, System.Boolean required)
+  IL_0024: stfld System.String RIMAPI.Controllers.ResearchController+<SetResearchTarget>d__7::<name>5__1
+  IL_0029: ldarg.0 
+  IL_002A: ldarg.0 
+  IL_002B: ldfld System.Net.HttpListenerContext RIMAPI.Controllers.ResearchController+<SetResearchTarget>d__7::context
+  IL_0030: ldstr "force"
+  IL_0035: ldc.i4.0 
+  IL_0036: call System.Boolean RIMAPI.Http.RequestParser::GetBooleanParameter(System.Net.HttpListenerContext context, System.String parameterName, System.Boolean defaultValue)
+  IL_003B: stfld System.Boolean RIMAPI.Controllers.ResearchController+<SetResearchTarget>d__7::<force>5__2
+  IL_0040: ldarg.0 
+  IL_0041: ldarg.0 
+  IL_0042: ldfld RIMAPI.Controllers.ResearchController RIMAPI.Controllers.ResearchController+<SetResearchTarget>d__7::<>4__this
+  IL_0047: ldfld RIMAPI.Services.IResearchService RIMAPI.Controllers.ResearchController::_researchService
+  IL_004C: ldarg.0 
+  IL_004D: ldfld System.String RIMAPI.Controllers.ResearchController+<SetResearchTarget>d__7::<name>5__1
+  IL_0052: ldarg.0 
+  IL_0053: ldfld System.Boolean RIMAPI.Controllers.ResearchController+<SetResearchTarget>d__7::<force>5__2
+  IL_0058: callvirt RIMAPI.Core.ApiResult`1[[RIMAPI.Models.ResearchProjectDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Services.IResearchService::SetResearchTarget(System.String projectDefName, System.Boolean force)
+  IL_005D: stfld RIMAPI.Core.ApiResult`1[[RIMAPI.Models.ResearchProjectDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Controllers.ResearchController+<SetResearchTarget>d__7::<result>5__3
+  IL_0062: ldarg.0 
+  IL_0063: ldfld System.Net.HttpListenerContext RIMAPI.Controllers.ResearchController+<SetResearchTarget>d__7::context
+  IL_0068: ldarg.0 
+  IL_0069: ldfld RIMAPI.Core.ApiResult`1[[RIMAPI.Models.ResearchProjectDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Controllers.ResearchController+<SetResearchTarget>d__7::<result>5__3
+  IL_006E: call System.Threading.Tasks.Task RIMAPI.Core.ResponseBuilderExtensions::SendJsonResponse(System.Net.HttpListenerContext context, RIMAPI.Core.ApiResult`1[[RIMAPI.Models.ResearchProjectDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] result)
+  IL_0073: callvirt System.Runtime.CompilerServices.TaskAwaiter System.Threading.Tasks.Task::GetAwaiter()
+  IL_0078: stloc.1 
+  IL_0079: ldloca.s 1
+  IL_007B: call System.Boolean System.Runtime.CompilerServices.TaskAwaiter::get_IsCompleted()
+  IL_0080: brtrue.s IL_00C2
+  IL_0082: ldarg.0 
+  IL_0083: ldc.i4.0 
+  IL_0084: dup 
+  IL_0085: stloc.0 
+  IL_0086: stfld System.Int32 RIMAPI.Controllers.ResearchController+<SetResearchTarget>d__7::<>1__state
+  IL_008B: ldarg.0 
+  IL_008C: ldloc.1 
+  IL_008D: stfld System.Runtime.CompilerServices.TaskAwaiter RIMAPI.Controllers.ResearchController+<SetResearchTarget>d__7::<>u__1
+  IL_0092: ldarg.0 
+  IL_0093: stloc.2 
+  IL_0094: ldarg.0 
+  IL_0095: ldflda System.Runtime.CompilerServices.AsyncTaskMethodBuilder RIMAPI.Controllers.ResearchController+<SetResearchTarget>d__7::<>t__builder
+  IL_009A: ldloca.s 1
+  IL_009C: ldloca.s 2
+  IL_009E: call System.Void System.Runtime.CompilerServices.AsyncTaskMethodBuilder::AwaitUnsafeOnCompleted(System.Runtime.CompilerServices.TaskAwaiter& awaiter, RIMAPI.Controllers.ResearchController+<SetResearchTarget>d__7& stateMachine)
+  IL_00A3: nop 
+  IL_00A4: leave.s IL_0114
+  IL_00A6: ldarg.0 
+  IL_00A7: ldfld System.Runtime.CompilerServices.TaskAwaiter RIMAPI.Controllers.ResearchController+<SetResearchTarget>d__7::<>u__1
+  IL_00AC: stloc.1 
+  IL_00AD: ldarg.0 
+  IL_00AE: ldflda System.Runtime.CompilerServices.TaskAwaiter RIMAPI.Controllers.ResearchController+<SetResearchTarget>d__7::<>u__1
+  IL_00B3: initobj System.Runtime.CompilerServices.TaskAwaiter
+  IL_00B9: ldarg.0 
+  IL_00BA: ldc.i4.m1 
+  IL_00BB: dup 
+  IL_00BC: stloc.0 
+  IL_00BD: stfld System.Int32 RIMAPI.Controllers.ResearchController+<SetResearchTarget>d__7::<>1__state
+  IL_00C2: ldloca.s 1
+  IL_00C4: call System.Void System.Runtime.CompilerServices.TaskAwaiter::GetResult()
+  IL_00C9: nop 
+  IL_00CA: leave.s IL_00F2
+  IL_00CC: stloc.3 
+  IL_00CD: ldarg.0 
+  IL_00CE: ldc.i4.s -2
+  IL_00D0: stfld System.Int32 RIMAPI.Controllers.ResearchController+<SetResearchTarget>d__7::<>1__state
+  IL_00D5: ldarg.0 
+  IL_00D6: ldnull 
+  IL_00D7: stfld System.String RIMAPI.Controllers.ResearchController+<SetResearchTarget>d__7::<name>5__1
+  IL_00DC: ldarg.0 
+  IL_00DD: ldnull 
+  IL_00DE: stfld RIMAPI.Core.ApiResult`1[[RIMAPI.Models.ResearchProjectDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Controllers.ResearchController+<SetResearchTarget>d__7::<result>5__3
+  IL_00E3: ldarg.0 
+  IL_00E4: ldflda System.Runtime.CompilerServices.AsyncTaskMethodBuilder RIMAPI.Controllers.ResearchController+<SetResearchTarget>d__7::<>t__builder
+  IL_00E9: ldloc.3 
+  IL_00EA: call System.Void System.Runtime.CompilerServices.AsyncTaskMethodBuilder::SetException(System.Exception exception)
+  IL_00EF: nop 
+  IL_00F0: leave.s IL_0114
+  IL_00F2: ldarg.0 
+  IL_00F3: ldc.i4.s -2
+  IL_00F5: stfld System.Int32 RIMAPI.Controllers.ResearchController+<SetResearchTarget>d__7::<>1__state
+  IL_00FA: ldarg.0 
+  IL_00FB: ldnull 
+  IL_00FC: stfld System.String RIMAPI.Controllers.ResearchController+<SetResearchTarget>d__7::<name>5__1
+  IL_0101: ldarg.0 
+  IL_0102: ldnull 
+  IL_0103: stfld RIMAPI.Core.ApiResult`1[[RIMAPI.Models.ResearchProjectDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Controllers.ResearchController+<SetResearchTarget>d__7::<result>5__3
+  IL_0108: ldarg.0 
+  IL_0109: ldflda System.Runtime.CompilerServices.AsyncTaskMethodBuilder RIMAPI.Controllers.ResearchController+<SetResearchTarget>d__7::<>t__builder
+  IL_010E: call System.Void System.Runtime.CompilerServices.AsyncTaskMethodBuilder::SetResult()
+  IL_0113: nop 
+  IL_0114: ret 
+== TYPE RIMAPI.Services.IResearchService
+ -- RIMAPI.Core.ApiResult`1[[RIMAPI.Models.ResearchProjectDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Services.IResearchService::SetResearchTarget(System.String projectDefName, System.Boolean force)
+  <no body>
+== TYPE RIMAPI.Services.ResearchService
+ -- RIMAPI.Core.ApiResult`1[[RIMAPI.Models.ResearchProjectDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Services.ResearchService::SetResearchTarget(System.String projectDefName, System.Boolean force)
+  IL_0000: nop 
+  IL_0001: ldarg.1 
+  IL_0002: ldarg.2 
+  IL_0003: call RIMAPI.Models.ResearchProjectDto RIMAPI.Helpers.ResearchHelper::SetResearchTarget(System.String projectDefName, System.Boolean force)
+  IL_0008: stloc.0 
+  IL_0009: ldloc.0 
+  IL_000A: ldnull 
+  IL_000B: ceq 
+  IL_000D: stloc.1 
+  IL_000E: ldloc.1 
+  IL_000F: brfalse.s IL_0025
+  IL_0011: nop 
+  IL_0012: ldstr "Research project not found: "
+  IL_0017: ldarg.1 
+  IL_0018: call System.String System.String::Concat(System.String str0, System.String str1)
+  IL_001D: call RIMAPI.Core.ApiResult`1[[RIMAPI.Models.ResearchProjectDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Core.ApiResult`1[[RIMAPI.Models.ResearchProjectDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::Fail(System.String error)
+  IL_0022: stloc.2 
+  IL_0023: br.s IL_002E
+  IL_0025: ldloc.0 
+  IL_0026: call RIMAPI.Core.ApiResult`1[[RIMAPI.Models.ResearchProjectDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Core.ApiResult`1[[RIMAPI.Models.ResearchProjectDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::Ok(RIMAPI.Models.ResearchProjectDto data)
+  IL_002B: stloc.2 
+  IL_002C: br.s IL_002E
+  IL_002E: ldloc.2 
+  IL_002F: ret 

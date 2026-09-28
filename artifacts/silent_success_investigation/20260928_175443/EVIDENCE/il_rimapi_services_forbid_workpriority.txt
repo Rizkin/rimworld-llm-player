@@ -1,0 +1,413 @@
+== TYPE RIMAPI.Services.ColonistService
+ -- RIMAPI.Core.ApiResult RIMAPI.Services.ColonistService::SetColonistsWorkPriority(RIMAPI.Models.ColonistsWorkPrioritiesRequestDto body)
+  IL_0000: nop 
+  IL_0001: nop 
+  IL_0002: ldarg.1 
+  IL_0003: brtrue.s IL_0008
+  IL_0005: ldnull 
+  IL_0006: br.s IL_000E
+  IL_0008: ldarg.1 
+  IL_0009: call System.Collections.Generic.List`1[[RIMAPI.Models.WorkPriorityRequestDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Models.ColonistsWorkPrioritiesRequestDto::get_Priorities()
+  IL_000E: ldnull 
+  IL_000F: ceq 
+  IL_0011: stloc.1 
+  IL_0012: ldloc.1 
+  IL_0013: brfalse.s IL_0026
+  IL_0015: nop 
+  IL_0016: ldstr "Invalid payload: 'priorities' array is missing or null."
+  IL_001B: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Fail(System.String error)
+  IL_0020: stloc.2 
+  IL_0021: leave IL_010D
+  IL_0026: ldarg.1 
+  IL_0027: callvirt System.Collections.Generic.List`1[[RIMAPI.Models.WorkPriorityRequestDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Models.ColonistsWorkPrioritiesRequestDto::get_Priorities()
+  IL_002C: callvirt System.Int32 System.Collections.Generic.List`1[[RIMAPI.Models.WorkPriorityRequestDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::get_Count()
+  IL_0031: ldc.i4.0 
+  IL_0032: ceq 
+  IL_0034: stloc.3 
+  IL_0035: ldloc.3 
+  IL_0036: brfalse.s IL_0044
+  IL_0038: nop 
+  IL_0039: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Ok()
+  IL_003E: stloc.2 
+  IL_003F: leave IL_010D
+  IL_0044: newobj System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::.ctor()
+  IL_0049: stloc.0 
+  IL_004A: nop 
+  IL_004B: ldarg.1 
+  IL_004C: callvirt System.Collections.Generic.List`1[[RIMAPI.Models.WorkPriorityRequestDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Models.ColonistsWorkPrioritiesRequestDto::get_Priorities()
+  IL_0051: callvirt System.Collections.Generic.List`1+Enumerator[[RIMAPI.Models.WorkPriorityRequestDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] System.Collections.Generic.List`1[[RIMAPI.Models.WorkPriorityRequestDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::GetEnumerator()
+  IL_0056: stloc.s 4
+  IL_0058: br.s IL_008F
+  IL_005A: ldloca.s 4
+  IL_005C: call RIMAPI.Models.WorkPriorityRequestDto System.Collections.Generic.List`1+Enumerator[[RIMAPI.Models.WorkPriorityRequestDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::get_Current()
+  IL_0061: stloc.s 5
+  IL_0063: nop 
+  IL_0064: ldarg.0 
+  IL_0065: ldloc.s 5
+  IL_0067: call RIMAPI.Core.ApiResult RIMAPI.Services.ColonistService::SetColonistWorkPriority(RIMAPI.Models.WorkPriorityRequestDto body)
+  IL_006C: stloc.s 6
+  IL_006E: ldloc.s 6
+  IL_0070: callvirt System.Boolean RIMAPI.Core.ApiResult::get_Success()
+  IL_0075: ldc.i4.0 
+  IL_0076: ceq 
+  IL_0078: stloc.s 7
+  IL_007A: ldloc.s 7
+  IL_007C: brfalse.s IL_008E
+  IL_007E: nop 
+  IL_007F: ldloc.0 
+  IL_0080: ldloc.s 6
+  IL_0082: callvirt System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Core.ApiResult::get_Errors()
+  IL_0087: callvirt System.Void System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::AddRange(System.Collections.Generic.IEnumerable`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] collection)
+  IL_008C: nop 
+  IL_008D: nop 
+  IL_008E: nop 
+  IL_008F: ldloca.s 4
+  IL_0091: call System.Boolean System.Collections.Generic.List`1+Enumerator[[RIMAPI.Models.WorkPriorityRequestDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::MoveNext()
+  IL_0096: brtrue.s IL_005A
+  IL_0098: leave.s IL_00A9
+  IL_009A: ldloca.s 4
+  IL_009C: constrained. System.Collections.Generic.List`1+Enumerator[[RIMAPI.Models.WorkPriorityRequestDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]
+  IL_00A2: callvirt System.Void System.IDisposable::Dispose()
+  IL_00A7: nop 
+  IL_00A8: endfinally 
+  IL_00A9: ldloc.0 
+  IL_00AA: callvirt System.Int32 System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::get_Count()
+  IL_00AF: ldc.i4.0 
+  IL_00B0: cgt 
+  IL_00B2: stloc.s 8
+  IL_00B4: ldloc.s 8
+  IL_00B6: brfalse.s IL_00F3
+  IL_00B8: nop 
+  IL_00B9: ldstr "; "
+  IL_00BE: ldloc.0 
+  IL_00BF: call System.String System.String::Join(System.String separator, System.Collections.Generic.IEnumerable`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] values)
+  IL_00C4: stloc.s 9
+  IL_00C6: ldloc.0 
+  IL_00C7: callvirt System.Int32 System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::get_Count()
+  IL_00CC: ldarg.1 
+  IL_00CD: callvirt System.Collections.Generic.List`1[[RIMAPI.Models.WorkPriorityRequestDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Models.ColonistsWorkPrioritiesRequestDto::get_Priorities()
+  IL_00D2: callvirt System.Int32 System.Collections.Generic.List`1[[RIMAPI.Models.WorkPriorityRequestDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::get_Count()
+  IL_00D7: ceq 
+  IL_00D9: stloc.s 10
+  IL_00DB: ldloc.s 10
+  IL_00DD: brfalse.s IL_00EA
+  IL_00DF: nop 
+  IL_00E0: ldloc.s 9
+  IL_00E2: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Fail(System.String error)
+  IL_00E7: stloc.2 
+  IL_00E8: leave.s IL_010D
+  IL_00EA: ldloc.0 
+  IL_00EB: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Partial(System.Collections.Generic.IEnumerable`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] warnings)
+  IL_00F0: stloc.2 
+  IL_00F1: leave.s IL_010D
+  IL_00F3: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Ok()
+  IL_00F8: stloc.2 
+  IL_00F9: leave.s IL_010D
+  IL_00FB: stloc.s 11
+  IL_00FD: nop 
+  IL_00FE: ldloc.s 11
+  IL_0100: callvirt System.String System.Exception::get_Message()
+  IL_0105: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Fail(System.String error)
+  IL_010A: stloc.2 
+  IL_010B: leave.s IL_010D
+  IL_010D: ldloc.2 
+  IL_010E: ret 
+ -- RIMAPI.Core.ApiResult RIMAPI.Services.ColonistService::SetColonistWorkPriority(RIMAPI.Models.WorkPriorityRequestDto body)
+  IL_0000: nop 
+  IL_0001: nop 
+  IL_0002: ldarg.1 
+  IL_0003: callvirt System.Int32 RIMAPI.Models.WorkPriorityRequestDto::get_Id()
+  IL_0008: call Verse.Pawn RIMAPI.Helpers.PawnHelper::FindPawnById(System.Int32 id)
+  IL_000D: stloc.0 
+  IL_000E: ldloc.0 
+  IL_000F: ldnull 
+  IL_0010: ceq 
+  IL_0012: stloc.2 
+  IL_0013: ldloc.2 
+  IL_0014: brfalse.s IL_0037
+  IL_0016: nop 
+  IL_0017: ldstr "Could not find pawn with ID {0}"
+  IL_001C: ldarg.1 
+  IL_001D: callvirt System.Int32 RIMAPI.Models.WorkPriorityRequestDto::get_Id()
+  IL_0022: box System.Int32
+  IL_0027: call System.String System.String::Format(System.String format, System.Object arg0)
+  IL_002C: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Fail(System.String error)
+  IL_0031: stloc.3 
+  IL_0032: leave IL_014C
+  IL_0037: ldarg.1 
+  IL_0038: callvirt System.String RIMAPI.Models.WorkPriorityRequestDto::get_Work()
+  IL_003D: call Verse.WorkTypeDef Verse.DefDatabase`1[[Verse.WorkTypeDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetNamedSilentFail(System.String defName)
+  IL_0042: stloc.1 
+  IL_0043: ldloc.1 
+  IL_0044: ldnull 
+  IL_0045: ceq 
+  IL_0047: stloc.s 4
+  IL_0049: ldloc.s 4
+  IL_004B: brfalse.s IL_0069
+  IL_004D: nop 
+  IL_004E: ldstr "Could not find WorkTypeDef with defName "
+  IL_0053: ldarg.1 
+  IL_0054: callvirt System.String RIMAPI.Models.WorkPriorityRequestDto::get_Work()
+  IL_0059: call System.String System.String::Concat(System.String str0, System.String str1)
+  IL_005E: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Fail(System.String error)
+  IL_0063: stloc.3 
+  IL_0064: leave IL_014C
+  IL_0069: ldloc.0 
+  IL_006A: ldfld RimWorld.Pawn_WorkSettings Verse.Pawn::workSettings
+  IL_006F: brfalse.s IL_0081
+  IL_0071: ldloc.0 
+  IL_0072: ldfld RimWorld.Pawn_WorkSettings Verse.Pawn::workSettings
+  IL_0077: callvirt System.Boolean RimWorld.Pawn_WorkSettings::get_EverWork()
+  IL_007C: ldc.i4.0 
+  IL_007D: ceq 
+  IL_007F: br.s IL_0082
+  IL_0081: ldc.i4.1 
+  IL_0082: stloc.s 5
+  IL_0084: ldloc.s 5
+  IL_0086: brfalse.s IL_00A9
+  IL_0088: nop 
+  IL_0089: ldstr "Pawn "
+  IL_008E: ldloc.0 
+  IL_008F: callvirt System.String Verse.Entity::get_LabelShort()
+  IL_0094: ldstr " does not have work settings initialized"
+  IL_0099: call System.String System.String::Concat(System.String str0, System.String str1, System.String str2)
+  IL_009E: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Fail(System.String error)
+  IL_00A3: stloc.3 
+  IL_00A4: leave IL_014C
+  IL_00A9: ldarg.1 
+  IL_00AA: callvirt System.Int32 RIMAPI.Models.WorkPriorityRequestDto::get_Priority()
+  IL_00AF: brfalse.s IL_00BA
+  IL_00B1: ldloc.0 
+  IL_00B2: ldloc.1 
+  IL_00B3: callvirt System.Boolean Verse.Pawn::WorkTypeIsDisabled(Verse.WorkTypeDef w)
+  IL_00B8: br.s IL_00BB
+  IL_00BA: ldc.i4.0 
+  IL_00BB: stloc.s 6
+  IL_00BD: ldloc.s 6
+  IL_00BF: brfalse.s IL_00E5
+  IL_00C1: nop 
+  IL_00C2: ldstr "Cannot set priority for disabled work type "
+  IL_00C7: ldloc.1 
+  IL_00C8: ldfld System.String Verse.Def::defName
+  IL_00CD: ldstr " on pawn "
+  IL_00D2: ldloc.0 
+  IL_00D3: callvirt System.String Verse.Entity::get_LabelShort()
+  IL_00D8: call System.String System.String::Concat(System.String str0, System.String str1, System.String str2, System.String str3)
+  IL_00DD: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Fail(System.String error)
+  IL_00E2: stloc.3 
+  IL_00E3: leave.s IL_014C
+  IL_00E5: ldarg.1 
+  IL_00E6: callvirt System.Int32 RIMAPI.Models.WorkPriorityRequestDto::get_Priority()
+  IL_00EB: ldc.i4.0 
+  IL_00EC: blt.s IL_00FA
+  IL_00EE: ldarg.1 
+  IL_00EF: callvirt System.Int32 RIMAPI.Models.WorkPriorityRequestDto::get_Priority()
+  IL_00F4: ldc.i4.s 9
+  IL_00F6: cgt 
+  IL_00F8: br.s IL_00FB
+  IL_00FA: ldc.i4.1 
+  IL_00FB: stloc.s 7
+  IL_00FD: ldloc.s 7
+  IL_00FF: brfalse.s IL_011F
+  IL_0101: nop 
+  IL_0102: ldstr "Invalid priority {0}. Must be between 0 and 4"
+  IL_0107: ldarg.1 
+  IL_0108: callvirt System.Int32 RIMAPI.Models.WorkPriorityRequestDto::get_Priority()
+  IL_010D: box System.Int32
+  IL_0112: call System.String System.String::Format(System.String format, System.Object arg0)
+  IL_0117: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Fail(System.String error)
+  IL_011C: stloc.3 
+  IL_011D: leave.s IL_014C
+  IL_011F: ldloc.0 
+  IL_0120: ldfld RimWorld.Pawn_WorkSettings Verse.Pawn::workSettings
+  IL_0125: ldloc.1 
+  IL_0126: ldarg.1 
+  IL_0127: callvirt System.Int32 RIMAPI.Models.WorkPriorityRequestDto::get_Priority()
+  IL_012C: callvirt System.Void RimWorld.Pawn_WorkSettings::SetPriority(Verse.WorkTypeDef w, System.Int32 priority)
+  IL_0131: nop 
+  IL_0132: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Ok()
+  IL_0137: stloc.3 
+  IL_0138: leave.s IL_014C
+  IL_013A: stloc.s 8
+  IL_013C: nop 
+  IL_013D: ldloc.s 8
+  IL_013F: callvirt System.String System.Exception::get_Message()
+  IL_0144: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Fail(System.String error)
+  IL_0149: stloc.3 
+  IL_014A: leave.s IL_014C
+  IL_014C: ldloc.3 
+  IL_014D: ret 
+== TYPE RIMAPI.Services.ThingsService
+ -- RIMAPI.Core.ApiResult RIMAPI.Services.ThingsService::SetForbidden(RIMAPI.Models.SetForbiddenRequestDto request)
+  IL_0000: newobj RIMAPI.Services.ThingsService+<>c__DisplayClass2_0::.ctor()
+  IL_0005: stloc.0 
+  IL_0006: ldloc.0 
+  IL_0007: ldarg.1 
+  IL_0008: stfld RIMAPI.Models.SetForbiddenRequestDto RIMAPI.Services.ThingsService+<>c__DisplayClass2_0::request
+  IL_000D: nop 
+  IL_000E: nop 
+  IL_000F: ldloc.0 
+  IL_0010: ldfld RIMAPI.Models.SetForbiddenRequestDto RIMAPI.Services.ThingsService+<>c__DisplayClass2_0::request
+  IL_0015: callvirt System.Collections.Generic.List`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Models.SetForbiddenRequestDto::get_ThingIds()
+  IL_001A: brfalse.s IL_0031
+  IL_001C: ldloc.0 
+  IL_001D: ldfld RIMAPI.Models.SetForbiddenRequestDto RIMAPI.Services.ThingsService+<>c__DisplayClass2_0::request
+  IL_0022: callvirt System.Collections.Generic.List`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Models.SetForbiddenRequestDto::get_ThingIds()
+  IL_0027: callvirt System.Int32 System.Collections.Generic.List`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::get_Count()
+  IL_002C: ldc.i4.0 
+  IL_002D: ceq 
+  IL_002F: br.s IL_0032
+  IL_0031: ldc.i4.1 
+  IL_0032: stloc.s 4
+  IL_0034: ldloc.s 4
+  IL_0036: brfalse.s IL_0049
+  IL_0038: ldstr "thing_ids list is required and must not be empty"
+  IL_003D: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Fail(System.String error)
+  IL_0042: stloc.s 5
+  IL_0044: leave IL_01B6
+  IL_0049: call System.Collections.Generic.List`1[[Verse.Map, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] Verse.Find::get_Maps()
+  IL_004E: ldloc.0 
+  IL_004F: ldftn System.Boolean RIMAPI.Services.ThingsService+<>c__DisplayClass2_0::<SetForbidden>b__0(Verse.Map m)
+  IL_0055: newobj System.Predicate`1[[Verse.Map, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::.ctor(System.Object object, System.IntPtr method)
+  IL_005A: call Verse.Map Verse.GenCollection::FirstOrDefault(System.Collections.Generic.List`1[[Verse.Map, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] list, System.Predicate`1[[Verse.Map, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] predicate)
+  IL_005F: stloc.1 
+  IL_0060: ldloc.1 
+  IL_0061: ldnull 
+  IL_0062: ceq 
+  IL_0064: stloc.s 6
+  IL_0066: ldloc.s 6
+  IL_0068: brfalse.s IL_0090
+  IL_006A: ldstr "Map {0} not found"
+  IL_006F: ldloc.0 
+  IL_0070: ldfld RIMAPI.Models.SetForbiddenRequestDto RIMAPI.Services.ThingsService+<>c__DisplayClass2_0::request
+  IL_0075: callvirt System.Int32 RIMAPI.Models.SetForbiddenRequestDto::get_MapId()
+  IL_007A: box System.Int32
+  IL_007F: call System.String System.String::Format(System.String format, System.Object arg0)
+  IL_0084: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Fail(System.String error)
+  IL_0089: stloc.s 5
+  IL_008B: leave IL_01B6
+  IL_0090: newobj System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::.ctor()
+  IL_0095: stloc.2 
+  IL_0096: ldc.i4.0 
+  IL_0097: stloc.3 
+  IL_0098: nop 
+  IL_0099: ldloc.0 
+  IL_009A: ldfld RIMAPI.Models.SetForbiddenRequestDto RIMAPI.Services.ThingsService+<>c__DisplayClass2_0::request
+  IL_009F: callvirt System.Collections.Generic.List`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Models.SetForbiddenRequestDto::get_ThingIds()
+  IL_00A4: callvirt System.Collections.Generic.List`1+Enumerator[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] System.Collections.Generic.List`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::GetEnumerator()
+  IL_00A9: stloc.s 7
+  IL_00AB: br.s IL_0126
+  IL_00AD: newobj RIMAPI.Services.ThingsService+<>c__DisplayClass2_1::.ctor()
+  IL_00B2: stloc.s 8
+  IL_00B4: ldloc.s 8
+  IL_00B6: ldloca.s 7
+  IL_00B8: call System.Int32 System.Collections.Generic.List`1+Enumerator[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::get_Current()
+  IL_00BD: stfld System.Int32 RIMAPI.Services.ThingsService+<>c__DisplayClass2_1::thingId
+  IL_00C2: nop 
+  IL_00C3: ldloc.1 
+  IL_00C4: ldfld Verse.ListerThings Verse.Map::listerThings
+  IL_00C9: callvirt System.Collections.Generic.List`1[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] Verse.ListerThings::get_AllThings()
+  IL_00CE: ldloc.s 8
+  IL_00D0: ldftn System.Boolean RIMAPI.Services.ThingsService+<>c__DisplayClass2_1::<SetForbidden>b__1(Verse.Thing t)
+  IL_00D6: newobj System.Predicate`1[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::.ctor(System.Object object, System.IntPtr method)
+  IL_00DB: call Verse.Thing Verse.GenCollection::FirstOrDefault(System.Collections.Generic.List`1[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] list, System.Predicate`1[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] predicate)
+  IL_00E0: stloc.s 9
+  IL_00E2: ldloc.s 9
+  IL_00E4: ldnull 
+  IL_00E5: ceq 
+  IL_00E7: stloc.s 10
+  IL_00E9: ldloc.s 10
+  IL_00EB: brfalse.s IL_010D
+  IL_00ED: nop 
+  IL_00EE: ldloc.2 
+  IL_00EF: ldstr "Thing {0} not found"
+  IL_00F4: ldloc.s 8
+  IL_00F6: ldfld System.Int32 RIMAPI.Services.ThingsService+<>c__DisplayClass2_1::thingId
+  IL_00FB: box System.Int32
+  IL_0100: call System.String System.String::Format(System.String format, System.Object arg0)
+  IL_0105: callvirt System.Void System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::Add(System.String item)
+  IL_010A: nop 
+  IL_010B: br.s IL_0126
+  IL_010D: ldloc.s 9
+  IL_010F: ldloc.0 
+  IL_0110: ldfld RIMAPI.Models.SetForbiddenRequestDto RIMAPI.Services.ThingsService+<>c__DisplayClass2_0::request
+  IL_0115: callvirt System.Boolean RIMAPI.Models.SetForbiddenRequestDto::get_Forbidden()
+  IL_011A: ldc.i4.0 
+  IL_011B: call System.Void RimWorld.ForbidUtility::SetForbidden(Verse.Thing t, System.Boolean value, System.Boolean warnOnFail)
+  IL_0120: nop 
+  IL_0121: ldloc.3 
+  IL_0122: ldc.i4.1 
+  IL_0123: add 
+  IL_0124: stloc.3 
+  IL_0125: nop 
+  IL_0126: ldloca.s 7
+  IL_0128: call System.Boolean System.Collections.Generic.List`1+Enumerator[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::MoveNext()
+  IL_012D: brtrue IL_00AD
+  IL_0132: leave.s IL_0143
+  IL_0134: ldloca.s 7
+  IL_0136: constrained. System.Collections.Generic.List`1+Enumerator[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]
+  IL_013C: callvirt System.Void System.IDisposable::Dispose()
+  IL_0141: nop 
+  IL_0142: endfinally 
+  IL_0143: ldloc.2 
+  IL_0144: callvirt System.Int32 System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::get_Count()
+  IL_0149: ldc.i4.0 
+  IL_014A: ble.s IL_0152
+  IL_014C: ldloc.3 
+  IL_014D: ldc.i4.0 
+  IL_014E: ceq 
+  IL_0150: br.s IL_0153
+  IL_0152: ldc.i4.0 
+  IL_0153: stloc.s 11
+  IL_0155: ldloc.s 11
+  IL_0157: brfalse.s IL_0177
+  IL_0159: ldstr "No things were updated: "
+  IL_015E: ldstr ", "
+  IL_0163: ldloc.2 
+  IL_0164: call System.String System.String::Join(System.String separator, System.Collections.Generic.IEnumerable`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] values)
+  IL_0169: call System.String System.String::Concat(System.String str0, System.String str1)
+  IL_016E: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Fail(System.String error)
+  IL_0173: stloc.s 5
+  IL_0175: leave.s IL_01B6
+  IL_0177: ldloc.2 
+  IL_0178: callvirt System.Int32 System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::get_Count()
+  IL_017D: ldc.i4.0 
+  IL_017E: cgt 
+  IL_0180: stloc.s 12
+  IL_0182: ldloc.s 12
+  IL_0184: brfalse.s IL_0190
+  IL_0186: ldloc.2 
+  IL_0187: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Partial(System.Collections.Generic.IEnumerable`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] warnings)
+  IL_018C: stloc.s 5
+  IL_018E: leave.s IL_01B6
+  IL_0190: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Ok()
+  IL_0195: stloc.s 5
+  IL_0197: leave.s IL_01B6
+  IL_0199: stloc.s 13
+  IL_019B: nop 
+  IL_019C: ldstr "Failed to set forbidden: "
+  IL_01A1: ldloc.s 13
+  IL_01A3: callvirt System.String System.Exception::get_Message()
+  IL_01A8: call System.String System.String::Concat(System.String str0, System.String str1)
+  IL_01AD: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Fail(System.String error)
+  IL_01B2: stloc.s 5
+  IL_01B4: leave.s IL_01B6
+  IL_01B6: ldloc.s 5
+  IL_01B8: ret 
+== TYPE RIMAPI.Services.ThingsService+<>c__DisplayClass2_0
+ -- System.Boolean RIMAPI.Services.ThingsService+<>c__DisplayClass2_0::<SetForbidden>b__0(Verse.Map m)
+  IL_0000: ldarg.1 
+  IL_0001: ldfld System.Int32 Verse.Map::uniqueID
+  IL_0006: ldarg.0 
+  IL_0007: ldfld RIMAPI.Models.SetForbiddenRequestDto RIMAPI.Services.ThingsService+<>c__DisplayClass2_0::request
+  IL_000C: callvirt System.Int32 RIMAPI.Models.SetForbiddenRequestDto::get_MapId()
+  IL_0011: ceq 
+  IL_0013: ret 
+== TYPE RIMAPI.Services.ThingsService+<>c__DisplayClass2_1
+ -- System.Boolean RIMAPI.Services.ThingsService+<>c__DisplayClass2_1::<SetForbidden>b__1(Verse.Thing t)
+  IL_0000: ldarg.1 
+  IL_0001: ldfld System.Int32 Verse.Thing::thingIDNumber
+  IL_0006: ldarg.0 
+  IL_0007: ldfld System.Int32 RIMAPI.Services.ThingsService+<>c__DisplayClass2_1::thingId
+  IL_000C: ceq 
+  IL_000E: ret 

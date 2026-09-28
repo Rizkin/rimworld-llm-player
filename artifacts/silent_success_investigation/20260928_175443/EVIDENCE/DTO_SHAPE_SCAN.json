@@ -1,0 +1,1137 @@
+{
+  "schema": "RIMPLAYER_DTO_SHAPE_SCAN_V1",
+  "rows": [
+    {
+      "method": "DELETE",
+      "route": "/api/v1/buildings/bill/remove",
+      "semantics": [
+        "bill_delete"
+      ],
+      "handler": "RIMAPI.Controllers.BillController+<DeleteBill>d__7::MoveNext",
+      "service_calls": [
+        "RIMAPI.Services.IBillService::DeleteBill"
+      ],
+      "body": [
+        {
+          "our_model": "EmptyJsonBody",
+          "our_fields": [],
+          "rimapi_dto": [],
+          "rimapi_wire_fields": [],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": {
+        "our_model": "BillRemoveQuery",
+        "our_fields": [
+          "load_id"
+        ],
+        "handler_string_literals": [
+          "bill_id",
+          "building_id"
+        ],
+        "fields_not_seen_as_literal": [
+          "load_id"
+        ]
+      },
+      "verdict": "MISMATCH_CANDIDATE"
+    },
+    {
+      "method": "DELETE",
+      "route": "/api/v1/map/zone/stockpile/delete",
+      "semantics": [
+        "stockpile_delete"
+      ],
+      "handler": "RIMAPI.Controllers.MapController+<DeleteStockpile>d__33::MoveNext",
+      "service_calls": [
+        "RIMAPI.Services.IMapService::DeleteStockpile"
+      ],
+      "body": [
+        {
+          "our_model": "EmptyJsonBody",
+          "our_fields": [],
+          "rimapi_dto": [],
+          "rimapi_wire_fields": [],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": {
+        "our_model": "StockpileDeleteQuery",
+        "our_fields": [
+          "zone_id"
+        ],
+        "handler_string_literals": [
+          "zone_id"
+        ],
+        "fields_not_seen_as_literal": []
+      },
+      "verdict": "MATCH"
+    },
+    {
+      "method": "POST",
+      "route": "/api/extensions/rimplayer-bridge/naming/faction",
+      "semantics": [
+        "name_faction"
+      ],
+      "handler": null,
+      "service_calls": [],
+      "body": [
+        {
+          "our_model": "NameFactionRequest",
+          "our_fields": [
+            "name"
+          ],
+          "rimapi_dto": [],
+          "rimapi_wire_fields": [],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": null,
+      "verdict": "HANDLER_NOT_IN_RIMAPI_DLL (extension route or unmatched)"
+    },
+    {
+      "method": "POST",
+      "route": "/api/extensions/rimplayer-bridge/naming/faction-and-settlement",
+      "semantics": [
+        "name_faction_and_settlement"
+      ],
+      "handler": null,
+      "service_calls": [],
+      "body": [
+        {
+          "our_model": "NameFactionAndSettlementRequest",
+          "our_fields": [
+            "faction_name",
+            "settlement_id",
+            "settlement_name",
+            "tile_id"
+          ],
+          "rimapi_dto": [],
+          "rimapi_wire_fields": [],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": null,
+      "verdict": "HANDLER_NOT_IN_RIMAPI_DLL (extension route or unmatched)"
+    },
+    {
+      "method": "POST",
+      "route": "/api/extensions/rimplayer-bridge/naming/settlement",
+      "semantics": [
+        "name_settlement"
+      ],
+      "handler": null,
+      "service_calls": [],
+      "body": [
+        {
+          "our_model": "NameSettlementRequest",
+          "our_fields": [
+            "name",
+            "settlement_id",
+            "tile_id"
+          ],
+          "rimapi_dto": [],
+          "rimapi_wire_fields": [],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": null,
+      "verdict": "HANDLER_NOT_IN_RIMAPI_DLL (extension route or unmatched)"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/builder/blueprint",
+      "semantics": [
+        "blueprint_place"
+      ],
+      "handler": "RIMAPI.Controllers.BuilderController+<PlaceBlueprints>d__4::MoveNext",
+      "service_calls": [
+        "RIMAPI.Services.IBuilderService::PlaceBlueprints"
+      ],
+      "body": [
+        {
+          "our_model": "BlueprintPlaceRequest",
+          "our_fields": [
+            "blueprint",
+            "map_id",
+            "position"
+          ],
+          "rimapi_dto": [
+            "RIMAPI.Models.PasteAreaRequestDto"
+          ],
+          "rimapi_wire_fields": [
+            "blueprint",
+            "clear_obstacles",
+            "map_id",
+            "position"
+          ],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": null,
+      "verdict": "MATCH"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/builder/check-zone",
+      "semantics": [
+        "zone_validate"
+      ],
+      "handler": "RIMAPI.Controllers.BuilderController+<CheckZone>d__5::MoveNext",
+      "service_calls": [
+        "RIMAPI.Services.IBuilderService::CheckZone"
+      ],
+      "body": [
+        {
+          "our_model": "ZoneCheckRequest",
+          "our_fields": [
+            "map_id",
+            "point_a",
+            "point_b"
+          ],
+          "rimapi_dto": [
+            "RIMAPI.Models.CheckZoneRequestDto"
+          ],
+          "rimapi_wire_fields": [
+            "map_id",
+            "point_a",
+            "point_b"
+          ],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": null,
+      "verdict": "MATCH"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/buildings/bills/add",
+      "semantics": [
+        "bill_add"
+      ],
+      "handler": "RIMAPI.Controllers.BillController+<CreateBill>d__3::MoveNext",
+      "service_calls": [
+        "RIMAPI.Services.IBillService::CreateBill"
+      ],
+      "body": [
+        {
+          "our_model": "BillAddRequest",
+          "our_fields": [
+            "recipe_def_name",
+            "repeat_count",
+            "repeat_mode",
+            "suspended"
+          ],
+          "rimapi_dto": [
+            "RIMAPI.Models.CreateBillRequest"
+          ],
+          "rimapi_wire_fields": [
+            "allowed_materials",
+            "allowed_skill_range",
+            "hp_range",
+            "include_equipped",
+            "include_tainted",
+            "ingredient_search_radius",
+            "limit_to_allowed_stuff",
+            "pause_when_satisfied",
+            "pawn_restriction_id",
+            "player_custom_name",
+            "quality_range",
+            "recipe_def_name",
+            "repeat_count",
+            "repeat_mode",
+            "store_mode",
+            "suspended",
+            "target_count",
+            "unpause_when_you_have"
+          ],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": {
+        "our_model": "BillAddQuery",
+        "our_fields": [
+          "building_id"
+        ],
+        "handler_string_literals": [
+          "building_id"
+        ],
+        "fields_not_seen_as_literal": []
+      },
+      "verdict": "MATCH"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/cache/clear",
+      "semantics": [
+        "cache_clear"
+      ],
+      "handler": "RIMAPI.Controllers.ServerCacheController+<ClearCache>d__5::MoveNext",
+      "service_calls": [],
+      "body": [
+        {
+          "our_model": "EmptyJsonBody",
+          "our_fields": [],
+          "rimapi_dto": [],
+          "rimapi_wire_fields": [],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": null,
+      "verdict": "MATCH"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/cache/disable",
+      "semantics": [
+        "cache_disable"
+      ],
+      "handler": "RIMAPI.Controllers.ServerCacheController+<DisableCache>d__3::MoveNext",
+      "service_calls": [],
+      "body": [
+        {
+          "our_model": "EmptyJsonBody",
+          "our_fields": [],
+          "rimapi_dto": [],
+          "rimapi_wire_fields": [],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": null,
+      "verdict": "MATCH"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/cache/enable",
+      "semantics": [
+        "cache_enable"
+      ],
+      "handler": "RIMAPI.Controllers.ServerCacheController+<EnableCache>d__2::MoveNext",
+      "service_calls": [],
+      "body": [
+        {
+          "our_model": "EmptyJsonBody",
+          "our_fields": [],
+          "rimapi_dto": [],
+          "rimapi_wire_fields": [],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": null,
+      "verdict": "MATCH"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/colonist/work-priority",
+      "semantics": [
+        "set_work_priority"
+      ],
+      "handler": "RIMAPI.Controllers.PawnController+<SetColonistWorkPriority>d__19::MoveNext",
+      "service_calls": [
+        "RIMAPI.Services.IColonistService::SetColonistWorkPriority"
+      ],
+      "body": [
+        {
+          "our_model": "WorkPriorityRequest",
+          "our_fields": [
+            "id",
+            "priority",
+            "work"
+          ],
+          "rimapi_dto": [
+            "RIMAPI.Models.WorkPriorityRequestDto"
+          ],
+          "rimapi_wire_fields": [
+            "id",
+            "priority",
+            "work"
+          ],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": null,
+      "verdict": "MATCH"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/game/load",
+      "semantics": [
+        "load_game"
+      ],
+      "handler": "RIMAPI.Controllers.GameController+<GameLoad>d__22::MoveNext",
+      "service_calls": [
+        "RIMAPI.Services.IGameStateService::GameLoad"
+      ],
+      "body": [
+        {
+          "our_model": "GameLoadRequest",
+          "our_fields": [
+            "check_version",
+            "file_name",
+            "skip_mod_mismatch"
+          ],
+          "rimapi_dto": [
+            "RIMAPI.Models.GameLoadRequestDto"
+          ],
+          "rimapi_wire_fields": [
+            "check_version",
+            "file_name",
+            "skip_mod_mismatch"
+          ],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": null,
+      "verdict": "MATCH"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/game/main-menu",
+      "semantics": [
+        "main_menu"
+      ],
+      "handler": "RIMAPI.Controllers.GameController+<GoToMainMenu>d__23::MoveNext",
+      "service_calls": [
+        "RIMAPI.Services.IGameStateService::GoToMainMenu"
+      ],
+      "body": [
+        {
+          "our_model": "EmptyJsonBody",
+          "our_fields": [],
+          "rimapi_dto": [],
+          "rimapi_wire_fields": [],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": null,
+      "verdict": "MATCH"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/game/quit",
+      "semantics": [
+        "quit_game"
+      ],
+      "handler": "RIMAPI.Controllers.GameController+<QuitGame>d__24::MoveNext",
+      "service_calls": [
+        "RIMAPI.Services.IGameStateService::QuitGame"
+      ],
+      "body": [
+        {
+          "our_model": "EmptyJsonBody",
+          "our_fields": [],
+          "rimapi_dto": [],
+          "rimapi_wire_fields": [],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": null,
+      "verdict": "MATCH"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/game/save",
+      "semantics": [
+        "save_game"
+      ],
+      "handler": "RIMAPI.Controllers.GameController+<GameSave>d__21::MoveNext",
+      "service_calls": [
+        "RIMAPI.Services.IGameStateService::GameSave"
+      ],
+      "body": [
+        {
+          "our_model": "GameSaveRequest",
+          "our_fields": [
+            "file_name"
+          ],
+          "rimapi_dto": [
+            "RIMAPI.Models.GameSaveRequestDto"
+          ],
+          "rimapi_wire_fields": [
+            "file_name"
+          ],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": null,
+      "verdict": "MATCH"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/game/settings/toggle/run-in-background",
+      "semantics": [
+        "run_in_background"
+      ],
+      "handler": "RIMAPI.Controllers.GameController+<ToggleRunInBackground>d__28::MoveNext",
+      "service_calls": [
+        "RIMAPI.Services.IGameStateService::ToggleRunInBackground"
+      ],
+      "body": [
+        {
+          "our_model": "RootModel[<class 'bool'>]",
+          "our_fields": [],
+          "rimapi_dto": [],
+          "rimapi_wire_fields": [],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": null,
+      "verdict": "MATCH"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/game/speed",
+      "semantics": [
+        "pause",
+        "set_speed"
+      ],
+      "handler": "RIMAPI.Controllers.GameController+<SetGameSpeed>d__20::MoveNext",
+      "service_calls": [
+        "RIMAPI.Services.IGameStateService::SetGameSpeed"
+      ],
+      "body": [
+        {
+          "our_model": "EmptyJsonBody",
+          "our_fields": [],
+          "rimapi_dto": [],
+          "rimapi_wire_fields": [],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": {
+        "our_model": "GameSpeedQuery",
+        "our_fields": [
+          "speed"
+        ],
+        "handler_string_literals": [
+          "speed"
+        ],
+        "fields_not_seen_as_literal": []
+      },
+      "verdict": "MATCH"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/game/start",
+      "semantics": [
+        "start_game"
+      ],
+      "handler": "RIMAPI.Controllers.GameController+<GameStart>d__26::MoveNext",
+      "service_calls": [
+        "RIMAPI.Services.IGameStateService::GameStart"
+      ],
+      "body": [
+        {
+          "our_model": "GameStartRequest",
+          "our_fields": [
+            "difficulty_name",
+            "landmark_density",
+            "map_size",
+            "overall_population",
+            "overall_rainfall",
+            "overall_temperature",
+            "permadeath",
+            "planet_coverage",
+            "starting_season",
+            "starting_tile",
+            "storyteller_name",
+            "world_seed"
+          ],
+          "rimapi_dto": [
+            "RIMAPI.Models.NewGameStartRequestDto"
+          ],
+          "rimapi_wire_fields": [
+            "difficulty_name",
+            "landmark_density",
+            "map_size",
+            "overall_population",
+            "overall_rainfall",
+            "overall_temperature",
+            "permadeath",
+            "planet_coverage",
+            "starting_season",
+            "starting_tile",
+            "storyteller_name",
+            "world_seed"
+          ],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": null,
+      "verdict": "MATCH"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/jobs/make/equip",
+      "semantics": [
+        "equip_specialized"
+      ],
+      "handler": "RIMAPI.Controllers.PawnController+<MakeJobEquip>d__21::MoveNext",
+      "service_calls": [
+        "RIMAPI.Services.IColonistService::MakeJobEquip"
+      ],
+      "body": [
+        {
+          "our_model": "EmptyJsonBody",
+          "our_fields": [],
+          "rimapi_dto": [],
+          "rimapi_wire_fields": [],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": {
+        "our_model": "EquipJobQuery",
+        "our_fields": [
+          "item_id",
+          "map_id",
+          "pawn_id"
+        ],
+        "handler_string_literals": [
+          "item_id",
+          "pawn_id"
+        ],
+        "fields_not_seen_as_literal": [
+          "map_id"
+        ]
+      },
+      "verdict": "MISMATCH_CANDIDATE"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/map/building/power",
+      "semantics": [
+        "toggle_building_power"
+      ],
+      "handler": "RIMAPI.Controllers.MapController+<SetBuildingPower>d__23::MoveNext",
+      "service_calls": [
+        "RIMAPI.Services.IBuildingService::SetBuildingPower"
+      ],
+      "body": [
+        {
+          "our_model": "EmptyJsonBody",
+          "our_fields": [],
+          "rimapi_dto": [],
+          "rimapi_wire_fields": [],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": {
+        "our_model": "BuildingPowerQuery",
+        "our_fields": [
+          "buildingId",
+          "powerOn"
+        ],
+        "handler_string_literals": [
+          "buildingId",
+          "powerOn"
+        ],
+        "fields_not_seen_as_literal": []
+      },
+      "verdict": "MATCH"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/map/zone/growing",
+      "semantics": [
+        "growing_zone_create"
+      ],
+      "handler": "RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::MoveNext",
+      "service_calls": [
+        "RIMAPI.Services.IMapService::CreateGrowingZone"
+      ],
+      "body": [
+        {
+          "our_model": "GrowingZoneCreateRequest",
+          "our_fields": [
+            "map_id",
+            "name",
+            "plant_def",
+            "point_a",
+            "point_b"
+          ],
+          "rimapi_dto": [
+            "RIMAPI.Models.CreateGrowingZoneRequestDto"
+          ],
+          "rimapi_wire_fields": [
+            "map_id",
+            "plant_def",
+            "point_a",
+            "point_b"
+          ],
+          "silently_dropped_fields": [
+            "name"
+          ]
+        }
+      ],
+      "query": null,
+      "verdict": "MISMATCH_CANDIDATE"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/map/zone/stockpile",
+      "semantics": [
+        "stockpile_create"
+      ],
+      "handler": "RIMAPI.Controllers.MapController+<CreateStockpile>d__32::MoveNext",
+      "service_calls": [
+        "RIMAPI.Services.IMapService::CreateStockpile"
+      ],
+      "body": [
+        {
+          "our_model": "StockpileCreateRequest",
+          "our_fields": [
+            "allowed_item_categories",
+            "allowed_item_defs",
+            "map_id",
+            "name",
+            "point_a",
+            "point_b",
+            "priority"
+          ],
+          "rimapi_dto": [
+            "RIMAPI.Models.CreateStockpileRequestDto"
+          ],
+          "rimapi_wire_fields": [
+            "allowed_item_categories",
+            "allowed_item_defs",
+            "map_id",
+            "max_hit_points_percent",
+            "max_quality",
+            "min_hit_points_percent",
+            "min_quality",
+            "name",
+            "point_a",
+            "point_b",
+            "priority"
+          ],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": null,
+      "verdict": "MATCH"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/map/zone/stockpile/update",
+      "semantics": [
+        "stockpile_update"
+      ],
+      "handler": "RIMAPI.Controllers.MapController+<UpdateStockpile>d__34::MoveNext",
+      "service_calls": [
+        "RIMAPI.Services.IMapService::UpdateStockpile"
+      ],
+      "body": [
+        {
+          "our_model": "StockpileUpdateRequest",
+          "our_fields": [
+            "allowed_item_categories",
+            "allowed_item_defs",
+            "name",
+            "priority",
+            "zone_id"
+          ],
+          "rimapi_dto": [
+            "RIMAPI.Models.UpdateStockpileRequestDto"
+          ],
+          "rimapi_wire_fields": [
+            "add_item_categories",
+            "add_item_defs",
+            "max_hit_points_percent",
+            "max_quality",
+            "min_hit_points_percent",
+            "min_quality",
+            "name",
+            "priority",
+            "remove_item_categories",
+            "remove_item_defs",
+            "zone_id"
+          ],
+          "silently_dropped_fields": [
+            "allowed_item_categories",
+            "allowed_item_defs"
+          ]
+        }
+      ],
+      "query": null,
+      "verdict": "MISMATCH_CANDIDATE"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/order/designate/area",
+      "semantics": [
+        "designate_area",
+        "safe_hunt",
+        "tree_harvest"
+      ],
+      "handler": "RIMAPI.Controllers.OrderController+<DesignateArea>d__2::MoveNext",
+      "service_calls": [
+        "RIMAPI.Services.IOrderService::DesignateArea"
+      ],
+      "body": [
+        {
+          "our_model": "DesignateAreaRequest",
+          "our_fields": [
+            "map_id",
+            "point_a",
+            "point_b",
+            "type"
+          ],
+          "rimapi_dto": [
+            "RIMAPI.Models.DesignateRequestDto"
+          ],
+          "rimapi_wire_fields": [
+            "map_id",
+            "point_a",
+            "point_b",
+            "type"
+          ],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": null,
+      "verdict": "MATCH"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/pawn/edit/status",
+      "semantics": [
+        "set_draft"
+      ],
+      "handler": "RIMAPI.Controllers.PawnEditController+<EditStatus>d__9::MoveNext",
+      "service_calls": [
+        "RIMAPI.Services.IPawnEditService::UpdateStatus"
+      ],
+      "body": [
+        {
+          "our_model": "DraftStatusRequest",
+          "our_fields": [
+            "is_drafted",
+            "pawn_id"
+          ],
+          "rimapi_dto": [
+            "RIMAPI.Models.PawnStatusRequest"
+          ],
+          "rimapi_wire_fields": [
+            "is_drafted",
+            "kill",
+            "pawn_id",
+            "resurrect"
+          ],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": null,
+      "verdict": "MATCH"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/pawn/job",
+      "semantics": [
+        "attack",
+        "direct_pawn_job",
+        "equip_generic_job",
+        "goto",
+        "seek_temperature_safety"
+      ],
+      "handler": "RIMAPI.Controllers.PawnJobController+<AssignJob>d__2::MoveNext",
+      "service_calls": [
+        "RIMAPI.Services.IPawnJobService::AssignJob"
+      ],
+      "body": [
+        {
+          "our_model": "PawnJobRequest",
+          "our_fields": [
+            "job_def",
+            "pawn_id",
+            "target_position",
+            "target_thing_id"
+          ],
+          "rimapi_dto": [
+            "RIMAPI.Models.PawnJobRequestDto"
+          ],
+          "rimapi_wire_fields": [
+            "job_def",
+            "pawn_id",
+            "target_position",
+            "target_thing_id"
+          ],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": null,
+      "verdict": "MATCH"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/pawn/medical/bed-rest",
+      "semantics": [
+        "bed_rest"
+      ],
+      "handler": "RIMAPI.Controllers.PawnJobController+<AssignBedRest>d__4::MoveNext",
+      "service_calls": [
+        "RIMAPI.Services.IPawnJobService::AssignBedRest"
+      ],
+      "body": [
+        {
+          "our_model": "BedRestRequest",
+          "our_fields": [
+            "bed_building_id",
+            "patient_pawn_id"
+          ],
+          "rimapi_dto": [
+            "RIMAPI.Models.MedicalBedRestRequestDto"
+          ],
+          "rimapi_wire_fields": [
+            "bed_building_id",
+            "patient_pawn_id"
+          ],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": null,
+      "verdict": "MATCH"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/pawn/medical/tend",
+      "semantics": [
+        "medical_tend"
+      ],
+      "handler": "RIMAPI.Controllers.PawnJobController+<AssignTendJob>d__3::MoveNext",
+      "service_calls": [
+        "RIMAPI.Services.IPawnJobService::AssignTendJob"
+      ],
+      "body": [
+        {
+          "our_model": "MedicalTendRequest",
+          "our_fields": [
+            "doctor_pawn_id",
+            "patient_pawn_id"
+          ],
+          "rimapi_dto": [
+            "RIMAPI.Models.MedicalTendRequestDto"
+          ],
+          "rimapi_wire_fields": [
+            "doctor_pawn_id",
+            "patient_pawn_id"
+          ],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": null,
+      "verdict": "MATCH"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/research/stop",
+      "semantics": [
+        "stop_research"
+      ],
+      "handler": "RIMAPI.Controllers.ResearchController+<StopCurrentProject>d__8::MoveNext",
+      "service_calls": [
+        "RIMAPI.Services.IResearchService::StopCurrentProject"
+      ],
+      "body": [
+        {
+          "our_model": "EmptyJsonBody",
+          "our_fields": [],
+          "rimapi_dto": [],
+          "rimapi_wire_fields": [],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": null,
+      "verdict": "MATCH"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/research/target",
+      "semantics": [
+        "set_research"
+      ],
+      "handler": "RIMAPI.Controllers.ResearchController+<SetResearchTarget>d__7::MoveNext",
+      "service_calls": [
+        "RIMAPI.Services.IResearchService::SetResearchTarget"
+      ],
+      "body": [
+        {
+          "our_model": "EmptyJsonBody",
+          "our_fields": [],
+          "rimapi_dto": [],
+          "rimapi_wire_fields": [],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": {
+        "our_model": "ResearchTargetQuery",
+        "our_fields": [
+          "name"
+        ],
+        "handler_string_literals": [
+          "force",
+          "name"
+        ],
+        "fields_not_seen_as_literal": []
+      },
+      "verdict": "MATCH"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/things/set-forbidden",
+      "semantics": [
+        "set_forbidden"
+      ],
+      "handler": "RIMAPI.Controllers.ThingController+<SetForbidden>d__9::MoveNext",
+      "service_calls": [
+        "RIMAPI.Services.IThingsService::SetForbidden"
+      ],
+      "body": [
+        {
+          "our_model": "ForbiddenToggleRequest",
+          "our_fields": [
+            "forbidden",
+            "map_id",
+            "thing_ids"
+          ],
+          "rimapi_dto": [
+            "RIMAPI.Models.SetForbiddenRequestDto"
+          ],
+          "rimapi_wire_fields": [
+            "forbidden",
+            "map_id",
+            "thing_ids"
+          ],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": null,
+      "verdict": "MATCH"
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/ui/window/close",
+      "semantics": [
+        "close_faction_info_dialog",
+        "close_window"
+      ],
+      "handler": "RIMAPI.BaseControllers.UIController+<CloseWindows>d__7::MoveNext",
+      "service_calls": [
+        "RIMAPI.Services.IWindowService::CloseWindows"
+      ],
+      "body": [
+        {
+          "our_model": "FactionInfoDialogCloseRequest",
+          "our_fields": [
+            "force_pause_only",
+            "window_types"
+          ],
+          "rimapi_dto": [
+            "RIMAPI.Models.WindowCloseRequestDto"
+          ],
+          "rimapi_wire_fields": [
+            "force_pause_only",
+            "window_types"
+          ],
+          "silently_dropped_fields": []
+        },
+        {
+          "our_model": "WindowCloseRequest",
+          "our_fields": [
+            "force_pause_only",
+            "window_types"
+          ],
+          "rimapi_dto": [
+            "RIMAPI.Models.WindowCloseRequestDto"
+          ],
+          "rimapi_wire_fields": [
+            "force_pause_only",
+            "window_types"
+          ],
+          "silently_dropped_fields": []
+        }
+      ],
+      "query": null,
+      "verdict": "MATCH"
+    },
+    {
+      "method": "PUT",
+      "route": "/api/v1/buildings/bill/suspend",
+      "semantics": [
+        "bill_suspend"
+      ],
+      "handler": "RIMAPI.Controllers.BillController+<SuspendBill>d__9::MoveNext",
+      "service_calls": [
+        "RIMAPI.Services.IBillService::SuspendBill"
+      ],
+      "body": [
+        {
+          "our_model": "BillSuspendRequest",
+          "our_fields": [
+            "load_id",
+            "suspended"
+          ],
+          "rimapi_dto": [
+            "RIMAPI.Models.BillSuspendRequest"
+          ],
+          "rimapi_wire_fields": [
+            "suspended"
+          ],
+          "silently_dropped_fields": [
+            "load_id"
+          ]
+        }
+      ],
+      "query": null,
+      "verdict": "MISMATCH_CANDIDATE"
+    },
+    {
+      "method": "PUT",
+      "route": "/api/v1/buildings/bill/update",
+      "semantics": [
+        "bill_update"
+      ],
+      "handler": "RIMAPI.Controllers.BillController+<UpdateBill>d__6::MoveNext",
+      "service_calls": [
+        "RIMAPI.Services.IBillService::UpdateBill"
+      ],
+      "body": [
+        {
+          "our_model": "BillUpdateRequest",
+          "our_fields": [
+            "allowed_ingredient_defs",
+            "load_id",
+            "repeat_count",
+            "repeat_mode"
+          ],
+          "rimapi_dto": [
+            "RIMAPI.Models.UpdateBillRequest"
+          ],
+          "rimapi_wire_fields": [
+            "allowed_materials",
+            "allowed_skill_range",
+            "hp_range",
+            "include_equipped",
+            "include_tainted",
+            "ingredient_search_radius",
+            "limit_to_allowed_stuff",
+            "pause_when_satisfied",
+            "pawn_restriction_id",
+            "player_custom_name",
+            "quality_range",
+            "repeat_count",
+            "repeat_mode",
+            "store_mode",
+            "suspended",
+            "target_count",
+            "unpause_when_you_have"
+          ],
+          "silently_dropped_fields": [
+            "allowed_ingredient_defs",
+            "load_id"
+          ]
+        }
+      ],
+      "query": null,
+      "verdict": "MISMATCH_CANDIDATE"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "schema": "RIMPLAYER_SILENT_SUCCESS_PROPOSED_FIXES_V1",
+  "stamp": "20260928_175443",
+  "status": "PROPOSALS_ONLY",
+  "operator_go_required": true,
+  "ranking_basis": "impact on truthful outcome labels and wasted mutations, divided by change size; locked-domain edits ranked lower because they need thaw + re-evidence",
+  "fixes": [
+    {
+      "rank": 1,
+      "id": "SS-FIX-01",
+      "title": "Binary work-priority precheck in the verifier (ALREADY_SATISFIED when target > 0 and row present)",
+      "files": ["src/rimplayer/verification.py (_already_satisfied for set_work_priority)"],
+      "change": "In simple mode (all present rows == 3, useWorkPriorities unreadable) treat priority > 0 onto a present row as ALREADY_SATISFIED (no POST) and priority 0 onto an absent row likewise. Only 0<->positive transitions are posted.",
+      "impact": "Removes 1918/1923 inert Gate B POSTs (62% of gameplay mutations) centrally, without editing LOCKED emitters.",
+      "cost": "S",
+      "root_causes": ["set_work_priority ranked GAME_SEMANTICS_EXPECTED"],
+      "locked_domains": {"edits_locked_module": false, "changes_outcomes_of_locked_emitters": ["food", "temperature", "hierarchy"], "note": "Executor-side; emitter code untouched. Operator should confirm whether outcome-label changes for food/temperature intents need re-evidence under the lock rule."},
+      "live_probe_needed": false,
+      "tests": "unit: rank onto present row -> ALREADY_SATISFIED, 0 onto absent -> ALREADY_SATISFIED, positive onto absent -> POST"
+    },
+    {
+      "rank": 2,
+      "id": "SS-FIX-02",
+      "title": "Truthful outcome labels: readbacks for work toggle and forbid; stop 2xx => SUCCESS for inert-capable writes",
+      "files": ["src/rimplayer/verification.py (_immediate_satisfied)", "src/rimplayer/mutation_outcome.py (READBACK_SPECS)"],
+      "change": "set_work_priority: VERIFIED_EFFECT when row presence flips as expected (absent == 0); NO_EFFECT otherwise. set_forbidden: read is_forbidden for each thing id from the things route after POST. set_research: compare current project. Keep set_draft SUBMITTED_UNVERIFIED (interface gap).",
+      "impact": "Converts 2,207 SUBMITTED_UNVERIFIED rows (1923 work priority + 68 forbid + 216 research) per Gate-B-sized campaign into VERIFIED_EFFECT / NO_EFFECT; enables ACTION_NO_EFFECT_LOOP to fire on genuinely inert writes.",
+      "cost": "M",
+      "root_causes": ["SYS-VERIFIER-2XX-SUCCESS", "work toggle READBACK_BUG"],
+      "locked_domains": {"edits_locked_module": false, "changes_outcomes_of_locked_emitters": ["food", "temperature", "actions_equip", "hierarchy"]},
+      "live_probe_needed": true,
+      "live_probe": "LP-01 (forbid/unforbid readback on a forbiddable stack)"
+    },
+    {
+      "rank": 3,
+      "id": "SS-FIX-03",
+      "title": "Deny-by-default WorkPriorityRequest: WorkTypeDef enum + priority 0..4",
+      "files": ["src/rimplayer/models.py (WorkPriorityRequest)", "src/rimplayer/authorization.py"],
+      "change": "work: Literal of the 22 vanilla+DLC WorkTypeDefs seen live; priority: conint(ge=0, le=4).",
+      "impact": "62 Needle intents with invented names (full_work, 'Hold medicine reserve', ...) fail locally instead of reaching RIMAPI and tripping breakers.",
+      "cost": "XS",
+      "root_causes": ["AMP-WORK-NAME-ALLOWLIST"],
+      "locked_domains": {"edits_locked_module": false, "note": "Needle is under hierarchy lock; this change is in the authorization allowlist, not in Needle."},
+      "live_probe_needed": false
+    },
+    {
+      "rank": 4,
+      "id": "SS-FIX-04",
+      "title": "Food guard: treat 'row present' as satisfied instead of 'value == 1'",
+      "files": ["src/rimplayer/production.py (food_priority_works_for_pawn.allowed)"],
+      "change": "Skip a work when its row is present (> 0) in simple mode; post only to absent capable types.",
+      "impact": "Stops perpetual re-emission (Gate B: ~14,500 idempotency-suppressed + 565 delivered inert food-reflex writes).",
+      "cost": "XS",
+      "root_causes": ["AMP-FOOD-GUARD"],
+      "locked_domains": {"edits_locked_module": true, "domains": ["food"], "requires": "explicit food thaw + re-evidence"},
+      "live_probe_needed": false,
+      "note": "SS-FIX-01 already removes the POSTs; this only removes intent churn."
+    },
+    {
+      "rank": 5,
+      "id": "SS-FIX-05",
+      "title": "Forbid only forbiddable things",
+      "files": ["src/rimplayer/playbooks/crashlanded.py", "src/rimplayer/production.py (_hunting_equip_intents)"],
+      "change": "Emit set_forbidden only for things whose readback carries is_forbidden (items with CompForbiddable); never chunks/buildings without the comp. Pair with SS-FIX-02 readback.",
+      "impact": "Prevents the probe-class silent no-op (Gate B production targets were already valid; defensive).",
+      "cost": "S",
+      "root_causes": ["set_forbidden GAME_SEMANTICS_EXPECTED + RIMAPI silent Ok"],
+      "locked_domains": {"edits_locked_module": true, "domains": ["actions_equip (production hunting-equip path only)"], "day0_path_locked": false},
+      "live_probe_needed": true,
+      "live_probe": "LP-01"
+    },
+    {
+      "rank": 6,
+      "id": "SS-FIX-06",
+      "title": "Fix silent-drop request shapes (stockpile_update filters, growing_zone name)",
+      "files": ["src/rimplayer/models.py (StockpileUpdateRequest, growing zone DTO)", "src/rimplayer/verification.py (growing_zone_create match)"],
+      "change": "StockpileUpdateRequest: add_item_categories / add_item_defs / remove_item_categories / remove_item_defs. Growing zone: drop name from the wire DTO; verify by cells/plant_def instead of 'any Zone_Growing'.",
+      "impact": "Latent (0 Gate B uses; 16 Phase 0.5 day0 growing zones). Removes a false ALREADY_SATISFIED risk.",
+      "cost": "S",
+      "root_causes": ["stockpile_update REQUEST_SHAPE_BUG", "growing_zone_create REQUEST_SHAPE_BUG"],
+      "locked_domains": {"edits_locked_module": false, "note": "growing zone feeds food production; verifier change is outside food module"},
+      "live_probe_needed": false
+    },
+    {
+      "rank": 7,
+      "id": "SS-FIX-07",
+      "title": "Guard against RIMAPI response caching",
+      "files": ["isolated-profile launch preflight (module to be chosen at GO)"],
+      "change": "Preflight asserts isolated Mod_RIMAPI config enableCaching=False; or verify mutations via uncached singular /api/v1/colonist/detailed.",
+      "impact": "Prevents a future 1800-tick stale-readback class of false NO_EFFECT.",
+      "cost": "XS",
+      "root_causes": ["rimapi_cache_note"],
+      "locked_domains": {"edits_locked_module": false},
+      "live_probe_needed": false
+    },
+    {
+      "rank": 8,
+      "id": "SS-FIX-08",
+      "title": "Day-0 work policy: enable capable-but-disabled types instead of ranking enabled ones",
+      "files": ["src/rimplayer/work_policy.py", "src/rimplayer/playbooks/crashlanded.py"],
+      "change": "Replace DAY0_PRIORITIES ranks with an enable-set; derive capability from a source that exposes incapable work types (skills totally_disabled or equivalent).",
+      "impact": "Day-0 policy currently has 0 behavioural effect (780/780 inert). Enabling e.g. Construction/Mining for a capable pawn is the only lever that works in simple mode.",
+      "cost": "M",
+      "root_causes": ["set_work_priority ranked GAME_SEMANTICS_EXPECTED", "AMP-INCAPABLE-INVISIBLE"],
+      "locked_domains": {"edits_locked_module": false},
+      "live_probe_needed": true,
+      "live_probe": "LP-02 (find a readback field that exposes incapable work types)"
+    },
+    {
+      "rank": 9,
+      "id": "SS-FIX-09",
+      "title": "Bill routes: send building_id + bill_id as query params; allowed_materials",
+      "files": ["src/rimplayer/models.py (bill DTOs)", "src/rimplayer/authorization.py"],
+      "change": "Match RIMAPI RequestParser.GetIntParameter(building_id / bill_id) and bill/update allowed_materials.",
+      "impact": "Latent (0 Gate B uses); predicted loud failure today.",
+      "cost": "S",
+      "root_causes": ["bill_* REQUEST_SHAPE_BUG"],
+      "locked_domains": {"edits_locked_module": false, "known_gap": "B-C10"},
+      "live_probe_needed": true,
+      "live_probe": "LP-03"
+    },
+    {
+      "rank": 10,
+      "id": "SS-FIX-10",
+      "title": "Record interface gaps: drafted readback, useWorkPriorities read/write",
+      "files": ["capability matrix addendum / PROJECT_STATE known gaps (docs only)"],
+      "change": "MISSING rows: draft_state_readback (already present), work_priority_mode_read, work_priority_mode_write. Optional RimPlayerBridge companion read route later (separate GO).",
+      "impact": "Documentation truth; unblocks later decision on manual priorities.",
+      "cost": "XS",
+      "root_causes": ["set_draft RIMAPI_BUG", "set_work_priority ranked GAME_SEMANTICS_EXPECTED"],
+      "locked_domains": {"edits_locked_module": false, "draft_consumers_locked": ["combat"]},
+      "live_probe_needed": false
+    }
+  ],
+  "live_probes": [
+    {"id": "LP-01", "purpose": "Confirm forbid/unforbid effect + is_forbidden readback on a forbiddable item", "posts": 2, "target": "Leather_Pig stack (forbidden in gateb_frozen_base)", "priority": "MEDIUM"},
+    {"id": "LP-02", "purpose": "Locate a RIMAPI readback that exposes incapable (totally disabled) work types for pawns whose rows are absent", "posts": 0, "priority": "MEDIUM"},
+    {"id": "LP-03", "purpose": "Confirm bill_update/suspend/remove failure mode with current body and success with building_id/bill_id query", "posts": 2, "priority": "LOW"},
+    {"id": "LP-04", "purpose": "Optional: validate current-job proxy (Wait_Combat/Wait_Drafted) for draft verification", "posts": 2, "priority": "LOW", "locked": "combat"}
+  ],
+  "not_needed": ["Ranked work priority probe: masking proven by binary + save (stored 1/2/4 read as 3)", "Work toggle probe: prior live readback already shows the row vanish at 0 and return at 3"]
+}

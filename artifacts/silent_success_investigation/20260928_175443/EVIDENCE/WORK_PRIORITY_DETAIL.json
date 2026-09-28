@@ -1,0 +1,154 @@
+{
+  "invalid_work_name_intents": 62,
+  "invalid_by_source_work_result": [
+    {
+      "source": "planner:needle",
+      "work": "full_work",
+      "result": "REJECTED",
+      "outcome_class": "GAME_REJECTED",
+      "n": 9
+    },
+    {
+      "source": "planner:needle",
+      "work": "low_value_work",
+      "result": "REJECTED",
+      "outcome_class": "GAME_REJECTED",
+      "n": 8
+    },
+    {
+      "source": "planner:needle",
+      "work": "full_work",
+      "result": "CIRCUIT_OPEN",
+      "outcome_class": "REJECTED_PRECONDITION",
+      "n": 8
+    },
+    {
+      "source": "planner:needle",
+      "work": "Hold medicine reserve",
+      "result": "CIRCUIT_OPEN",
+      "outcome_class": "REJECTED_PRECONDITION",
+      "n": 7
+    },
+    {
+      "source": "planner:needle",
+      "work": "food",
+      "result": "REJECTED",
+      "outcome_class": "GAME_REJECTED",
+      "n": 6
+    },
+    {
+      "source": "planner:needle",
+      "work": "Hold medicine reserve",
+      "result": "REJECTED",
+      "outcome_class": "GAME_REJECTED",
+      "n": 5
+    },
+    {
+      "source": "planner:needle",
+      "work": "survival",
+      "result": "REJECTED",
+      "outcome_class": "GAME_REJECTED",
+      "n": 2
+    },
+    {
+      "source": "planner:needle",
+      "work": "food_gathering",
+      "result": "REJECTED",
+      "outcome_class": "GAME_REJECTED",
+      "n": 2
+    },
+    {
+      "source": "planner:needle",
+      "work": "hold_current_plan",
+      "result": "REJECTED",
+      "outcome_class": "GAME_REJECTED",
+      "n": 2
+    },
+    {
+      "source": "planner:needle",
+      "work": "zero",
+      "result": "REJECTED",
+      "outcome_class": "GAME_REJECTED",
+      "n": 2
+    },
+    {
+      "source": "planner:needle",
+      "work": "medical",
+      "result": "REJECTED",
+      "outcome_class": "GAME_REJECTED",
+      "n": 2
+    },
+    {
+      "source": "planner:needle",
+      "work": "rebalance_work",
+      "result": "DEFERRED",
+      "outcome_class": "REJECTED_PRECONDITION",
+      "n": 2
+    },
+    {
+      "source": "planner:needle",
+      "work": "rebalance_work",
+      "result": "REJECTED",
+      "outcome_class": "GAME_REJECTED",
+      "n": 2
+    },
+    {
+      "source": "planner:needle",
+      "work": "medical",
+      "result": "DEFERRED",
+      "outcome_class": "REJECTED_PRECONDITION",
+      "n": 1
+    },
+    {
+      "source": "planner:needle",
+      "work": "Food",
+      "result": "REJECTED",
+      "outcome_class": "GAME_REJECTED",
+      "n": 1
+    },
+    {
+      "source": "planner:needle",
+      "work": "Medical",
+      "result": "REJECTED",
+      "outcome_class": "GAME_REJECTED",
+      "n": 1
+    },
+    {
+      "source": "planner:needle",
+      "work": "Hold medicine reserve, rebalance_work",
+      "result": "CIRCUIT_OPEN",
+      "outcome_class": "REJECTED_PRECONDITION",
+      "n": 1
+    },
+    {
+      "source": "planner:needle",
+      "work": "empty",
+      "result": "CIRCUIT_OPEN",
+      "outcome_class": "REJECTED_PRECONDITION",
+      "n": 1
+    }
+  ],
+  "invalid_by_source": {
+    "planner:needle": 62
+  },
+  "delivered_unknown_pawn": [
+    {
+      "source": "reflexes",
+      "pawn_id": 30543,
+      "work": "Firefighter",
+      "n": 2
+    },
+    {
+      "source": "reflexes",
+      "pawn_id": 30543,
+      "work": "Hunting",
+      "n": 2
+    },
+    {
+      "source": "reflexes",
+      "pawn_id": 30543,
+      "work": "Growing",
+      "n": 1
+    }
+  ]
+}

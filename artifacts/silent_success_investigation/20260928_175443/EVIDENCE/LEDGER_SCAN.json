@@ -1,0 +1,843 @@
+{
+  "schema": "RIMPLAYER_SILENT_SUCCESS_LEDGER_SCAN_V1",
+  "gate_b_dir": "D:\\Rim_worldplayer\\artifacts\\gate_b_reliability\\20260927_234603",
+  "ledgers": 61,
+  "total_actions": 30149,
+  "outcome_class_all": {
+    "UNCHANGED": 25421,
+    "SUBMITTED_UNVERIFIED": 3781,
+    "REJECTED_PRECONDITION": 588,
+    "GAME_REJECTED": 358,
+    "VERIFIED_EFFECT": 1
+  },
+  "failures_by_category": {
+    "PENDING_ACTIONS_PAST_HORIZON": 185,
+    "ACTION_NO_EFFECT_LOOP": 13
+  },
+  "action_no_effect_loop_rows": 13,
+  "action_no_effect_loop_samples": [
+    {
+      "run": "run_10",
+      "message": "repeated action with no verified effect",
+      "diagnostic": "{\"fingerprint\": \"eb01ca3540fc579830ff5777\", \"semantic\": \"goto\", \"target\": [25414], \"desired_state\": {\"pawn_id\": 25414, \"job_def\": \"Goto\", \"target_position\": {\"x\": 35, \"y\": 0, \"z\": -1}}, \"recent_same_count\": 5, \"limit\": 5}"
+    },
+    {
+      "run": "run_11",
+      "message": "repeated action with no verified effect",
+      "diagnostic": "{\"fingerprint\": \"f57dafa3b377717ea725f5d9\", \"semantic\": \"medical_tend\", \"target\": [25414], \"desired_state\": {\"patient_pawn_id\": 25414, \"doctor_pawn_id\": 25414}, \"recent_same_count\": 5, \"limit\": 5}"
+    },
+    {
+      "run": "run_16",
+      "message": "repeated action with no verified effect",
+      "diagnostic": "{\"fingerprint\": \"cd442f15fa1f5098f42268f0\", \"semantic\": \"goto\", \"target\": [25414], \"desired_state\": {\"pawn_id\": 25414, \"job_def\": \"Goto\", \"target_position\": {\"x\": -1, \"y\": 0, \"z\": 123}}, \"recent_same_count\": 5, \"limit\": 5}"
+    },
+    {
+      "run": "run_17",
+      "message": "repeated action with no verified effect",
+      "diagnostic": "{\"fingerprint\": \"f57dafa3b377717ea725f5d9\", \"semantic\": \"medical_tend\", \"target\": [25414], \"desired_state\": {\"patient_pawn_id\": 25414, \"doctor_pawn_id\": 25414}, \"recent_same_count\": 5, \"limit\": 5}"
+    },
+    {
+      "run": "run_26",
+      "message": "repeated action with no verified effect",
+      "diagnostic": "{\"fingerprint\": \"260afc53953a84211f633b2d\", \"semantic\": \"goto\", \"target\": [670], \"desired_state\": {\"pawn_id\": 670, \"job_def\": \"Goto\", \"target_position\": {\"x\": 113, \"y\": 0, \"z\": 110}}, \"recent_same_count\": 5, \"limit\": 5}"
+    }
+  ],
+  "baseline_active_work_types": {
+    "25414": [
+      "BasicWorker",
+      "Childcare",
+      "Cleaning",
+      "DarkStudy",
+      "Doctor",
+      "Firefighter",
+      "Handling",
+      "Hauling",
+      "Hunting",
+      "Patient",
+      "PatientBedRest",
+      "Research",
+      "Warden"
+    ],
+    "670": [
+      "Art",
+      "BasicWorker",
+      "Cleaning",
+      "Cooking",
+      "Crafting",
+      "Firefighter",
+      "Growing",
+      "Handling",
+      "Hauling",
+      "Hunting",
+      "Mining",
+      "Patient",
+      "PatientBedRest",
+      "Smithing",
+      "Tailoring",
+      "Warden"
+    ]
+  },
+  "per_semantic": {
+    "set_work_priority": {
+      "count": 16596,
+      "share_of_all_actions": 0.5505,
+      "sources": {
+        "Reflex": 15651,
+        "lifecycle_playbook": 780,
+        "Needle": 141,
+        "medical_module": 24
+      },
+      "outcome_class": {
+        "UNCHANGED": 14514,
+        "SUBMITTED_UNVERIFIED": 1923,
+        "GAME_REJECTED": 94,
+        "REJECTED_PRECONDITION": 65
+      },
+      "result": {
+        "ALREADY_SATISFIED": 14514,
+        "SUCCESS": 1923,
+        "REJECTED": 94,
+        "DEFERRED": 34,
+        "CIRCUIT_OPEN": 31
+      },
+      "consecutive_identical_args_repeats": 305
+    },
+    "safe_hunt": {
+      "count": 5236,
+      "share_of_all_actions": 0.1737,
+      "sources": {
+        "production_module": 5236
+      },
+      "outcome_class": {
+        "UNCHANGED": 4956,
+        "SUBMITTED_UNVERIFIED": 274,
+        "REJECTED_PRECONDITION": 6
+      },
+      "result": {
+        "ALREADY_SATISFIED": 4956,
+        "ACCEPTED_PENDING": 274,
+        "DEFERRED_PAUSED_UNKNOWN": 6
+      },
+      "consecutive_identical_args_repeats": 1919
+    },
+    "tree_harvest": {
+      "count": 5075,
+      "share_of_all_actions": 0.1683,
+      "sources": {
+        "production_module": 5075
+      },
+      "outcome_class": {
+        "UNCHANGED": 4946,
+        "SUBMITTED_UNVERIFIED": 123,
+        "REJECTED_PRECONDITION": 6
+      },
+      "result": {
+        "ALREADY_SATISFIED": 4946,
+        "ACCEPTED_PENDING": 123,
+        "DEFERRED_PAUSED_UNKNOWN": 6
+      },
+      "consecutive_identical_args_repeats": 3987
+    },
+    "set_research": {
+      "count": 749,
+      "share_of_all_actions": 0.0248,
+      "sources": {
+        "Needle": 749
+      },
+      "outcome_class": {
+        "UNCHANGED": 533,
+        "SUBMITTED_UNVERIFIED": 216
+      },
+      "result": {
+        "ALREADY_SATISFIED": 533,
+        "SUCCESS": 216
+      },
+      "consecutive_identical_args_repeats": 689
+    },
+    "save_game": {
+      "count": 587,
+      "share_of_all_actions": 0.0195,
+      "sources": {
+        "harness_lifecycle": 587
+      },
+      "outcome_class": {
+        "SUBMITTED_UNVERIFIED": 587
+      },
+      "result": {
+        "ACCEPTED_PENDING": 587
+      },
+      "consecutive_identical_args_repeats": 0
+    },
+    "goto": {
+      "count": 585,
+      "share_of_all_actions": 0.0194,
+      "sources": {
+        "combat_module": 585
+      },
+      "outcome_class": {
+        "REJECTED_PRECONDITION": 280,
+        "UNCHANGED": 200,
+        "SUBMITTED_UNVERIFIED": 67,
+        "GAME_REJECTED": 37,
+        "VERIFIED_EFFECT": 1
+      },
+      "result": {
+        "CIRCUIT_OPEN": 280,
+        "ALREADY_SATISFIED": 200,
+        "ACCEPTED_PENDING": 68,
+        "REJECTED": 37
+      },
+      "consecutive_identical_args_repeats": 426
+    },
+    "equip_generic_job": {
+      "count": 453,
+      "share_of_all_actions": 0.015,
+      "sources": {
+        "lifecycle_playbook": 240,
+        "production_module": 176,
+        "combat_module": 37
+      },
+      "outcome_class": {
+        "SUBMITTED_UNVERIFIED": 218,
+        "GAME_REJECTED": 197,
+        "UNCHANGED": 19,
+        "REJECTED_PRECONDITION": 19
+      },
+      "result": {
+        "ACCEPTED_PENDING": 218,
+        "REJECTED": 197,
+        "ALREADY_SATISFIED": 19,
+        "DEFERRED": 19
+      },
+      "consecutive_identical_args_repeats": 32
+    },
+    "set_draft": {
+      "count": 211,
+      "share_of_all_actions": 0.007,
+      "sources": {
+        "combat_module": 171,
+        "medical_module": 26,
+        "Reflex": 14
+      },
+      "outcome_class": {
+        "SUBMITTED_UNVERIFIED": 171,
+        "UNCHANGED": 38,
+        "REJECTED_PRECONDITION": 2
+      },
+      "result": {
+        "SUCCESS": 171,
+        "ALREADY_SATISFIED": 38,
+        "DEFERRED": 2
+      },
+      "consecutive_identical_args_repeats": 37
+    },
+    "set_speed": {
+      "count": 170,
+      "share_of_all_actions": 0.0056,
+      "sources": {
+        "lifecycle_epoch": 110,
+        "other": 60
+      },
+      "outcome_class": {
+        "UNCHANGED": 170
+      },
+      "result": {
+        "SUCCESS": 170
+      },
+      "consecutive_identical_args_repeats": 110
+    },
+    "medical_tend": {
+      "count": 158,
+      "share_of_all_actions": 0.0052,
+      "sources": {
+        "medical_module": 158
+      },
+      "outcome_class": {
+        "REJECTED_PRECONDITION": 90,
+        "UNCHANGED": 41,
+        "GAME_REJECTED": 27
+      },
+      "result": {
+        "CIRCUIT_OPEN": 89,
+        "SUCCESS": 36,
+        "REJECTED": 27,
+        "ALREADY_SATISFIED": 5,
+        "DEFERRED": 1
+      },
+      "consecutive_identical_args_repeats": 144
+    },
+    "pause": {
+      "count": 116,
+      "share_of_all_actions": 0.0038,
+      "sources": {
+        "lifecycle_epoch": 116
+      },
+      "outcome_class": {
+        "REJECTED_PRECONDITION": 116
+      },
+      "result": {
+        "REJECTED": 116
+      },
+      "consecutive_identical_args_repeats": 56
+    },
+    "set_forbidden": {
+      "count": 72,
+      "share_of_all_actions": 0.0024,
+      "sources": {
+        "lifecycle_playbook": 60,
+        "production_module": 12
+      },
+      "outcome_class": {
+        "SUBMITTED_UNVERIFIED": 68,
+        "UNCHANGED": 3,
+        "GAME_REJECTED": 1
+      },
+      "result": {
+        "SUCCESS": 68,
+        "ALREADY_SATISFIED": 3,
+        "REJECTED": 1
+      },
+      "consecutive_identical_args_repeats": 3
+    },
+    "quit_game": {
+      "count": 62,
+      "share_of_all_actions": 0.0021,
+      "sources": {
+        "harness_lifecycle": 62
+      },
+      "outcome_class": {
+        "SUBMITTED_UNVERIFIED": 62
+      },
+      "result": {
+        "ACCEPTED_PENDING": 62
+      },
+      "consecutive_identical_args_repeats": 2
+    },
+    "load_game": {
+      "count": 61,
+      "share_of_all_actions": 0.002,
+      "sources": {
+        "harness_lifecycle": 61
+      },
+      "outcome_class": {
+        "SUBMITTED_UNVERIFIED": 61
+      },
+      "result": {
+        "ACCEPTED_PENDING": 61
+      },
+      "consecutive_identical_args_repeats": 0
+    },
+    "bed_rest": {
+      "count": 12,
+      "share_of_all_actions": 0.0004,
+      "sources": {
+        "medical_module": 12
+      },
+      "outcome_class": {
+        "SUBMITTED_UNVERIFIED": 11,
+        "GAME_REJECTED": 1
+      },
+      "result": {
+        "ACCEPTED_PENDING": 11,
+        "REJECTED": 1
+      },
+      "consecutive_identical_args_repeats": 4
+    },
+    "seek_temperature_safety": {
+      "count": 6,
+      "share_of_all_actions": 0.0002,
+      "sources": {
+        "Reflex": 6
+      },
+      "outcome_class": {
+        "REJECTED_PRECONDITION": 4,
+        "UNCHANGED": 1,
+        "GAME_REJECTED": 1
+      },
+      "result": {
+        "CIRCUIT_OPEN": 4,
+        "ACCEPTED_PENDING": 1,
+        "REJECTED": 1
+      },
+      "consecutive_identical_args_repeats": 3
+    }
+  },
+  "work_priority_replay": {
+    "delivered": 1923,
+    "rejected_or_not_sent": 14673,
+    "effective_enable": 0,
+    "effective_disable": 0,
+    "inert_rank_on_active": 1918,
+    "inert_zero_on_inactive": 0,
+    "unknown_pawn": 5,
+    "by_priority": {
+      "1": 16170,
+      "2": 306,
+      "4": 120
+    },
+    "by_work": {
+      "Firefighter": 8096,
+      "Hunting": 7425,
+      "Growing": 310,
+      "Patient": 132,
+      "Cooking": 129,
+      "Hauling": 126,
+      "PatientBedRest": 120,
+      "Doctor": 72,
+      "Research": 60,
+      "Mining": 60,
+      "full_work": 17,
+      "Hold medicine reserve": 12,
+      "low_value_work": 8,
+      "food": 6,
+      "Cleaning": 4,
+      "rebalance_work": 4,
+      "medical": 3,
+      "survival": 2,
+      "food_gathering": 2,
+      "hold_current_plan": 2,
+      "zero": 2,
+      "Food": 1,
+      "Medical": 1,
+      "Hold medicine reserve, rebalance_work": 1,
+      "empty": 1
+    },
+    "inert_by_source": {
+      "Reflex": 1105,
+      "lifecycle_playbook": 780,
+      "Needle": 17,
+      "medical_module": 16
+    },
+    "effective_by_source": {},
+    "inert_by_work": {
+      "Firefighter": 660,
+      "Hunting": 496,
+      "Growing": 129,
+      "Patient": 127,
+      "Hauling": 125,
+      "PatientBedRest": 120,
+      "Doctor": 69,
+      "Cooking": 69,
+      "Research": 60,
+      "Mining": 60,
+      "Cleaning": 3
+    },
+    "inert_by_source_work": {
+      "Reflex|Firefighter": 540,
+      "Reflex|Hunting": 496,
+      "lifecycle_playbook|Firefighter": 120,
+      "lifecycle_playbook|Patient": 120,
+      "lifecycle_playbook|PatientBedRest": 120,
+      "lifecycle_playbook|Hauling": 120,
+      "Reflex|Growing": 69,
+      "lifecycle_playbook|Doctor": 60,
+      "lifecycle_playbook|Research": 60,
+      "lifecycle_playbook|Growing": 60,
+      "lifecycle_playbook|Cooking": 60,
+      "lifecycle_playbook|Mining": 60,
+      "Needle|Cooking": 9,
+      "medical_module|Doctor": 9,
+      "medical_module|Patient": 7,
+      "Needle|Hauling": 5,
+      "Needle|Cleaning": 3
+    },
+    "effective_by_work": {},
+    "rejected_by_work": {
+      "Firefighter": 7434,
+      "Hunting": 6927,
+      "Growing": 180,
+      "Cooking": 60,
+      "full_work": 17,
+      "Hold medicine reserve": 12,
+      "low_value_work": 8,
+      "food": 6,
+      "Patient": 5,
+      "rebalance_work": 4,
+      "medical": 3,
+      "Doctor": 3,
+      "survival": 2,
+      "food_gathering": 2,
+      "hold_current_plan": 2,
+      "zero": 2,
+      "Cleaning": 1,
+      "Hauling": 1,
+      "Food": 1,
+      "Medical": 1,
+      "Hold medicine reserve, rebalance_work": 1,
+      "empty": 1
+    },
+    "result_by_work": {
+      "Firefighter": {
+        "ALREADY_SATISFIED/UNCHANGED": 7428,
+        "SUCCESS/SUBMITTED_UNVERIFIED": 662,
+        "DEFERRED/REJECTED_PRECONDITION": 4,
+        "REJECTED/GAME_REJECTED": 2
+      },
+      "Hunting": {
+        "ALREADY_SATISFIED/UNCHANGED": 6913,
+        "SUCCESS/SUBMITTED_UNVERIFIED": 498,
+        "DEFERRED/REJECTED_PRECONDITION": 10,
+        "CIRCUIT_OPEN/REJECTED_PRECONDITION": 4
+      },
+      "Growing": {
+        "ALREADY_SATISFIED/UNCHANGED": 165,
+        "SUCCESS/SUBMITTED_UNVERIFIED": 130,
+        "REJECTED/GAME_REJECTED": 10,
+        "DEFERRED/REJECTED_PRECONDITION": 5
+      },
+      "Patient": {
+        "SUCCESS/SUBMITTED_UNVERIFIED": 127,
+        "ALREADY_SATISFIED/UNCHANGED": 4,
+        "REJECTED/GAME_REJECTED": 1
+      },
+      "PatientBedRest": {
+        "SUCCESS/SUBMITTED_UNVERIFIED": 120
+      },
+      "Doctor": {
+        "SUCCESS/SUBMITTED_UNVERIFIED": 69,
+        "REJECTED/GAME_REJECTED": 3
+      },
+      "Hauling": {
+        "SUCCESS/SUBMITTED_UNVERIFIED": 125,
+        "DEFERRED/REJECTED_PRECONDITION": 1
+      },
+      "Research": {
+        "SUCCESS/SUBMITTED_UNVERIFIED": 60
+      },
+      "Cooking": {
+        "SUCCESS/SUBMITTED_UNVERIFIED": 69,
+        "REJECTED/GAME_REJECTED": 36,
+        "CIRCUIT_OPEN/REJECTED_PRECONDITION": 10,
+        "DEFERRED/REJECTED_PRECONDITION": 10,
+        "ALREADY_SATISFIED/UNCHANGED": 4
+      },
+      "Mining": {
+        "SUCCESS/SUBMITTED_UNVERIFIED": 60
+      },
+      "food": {
+        "REJECTED/GAME_REJECTED": 6
+      },
+      "Cleaning": {
+        "SUCCESS/SUBMITTED_UNVERIFIED": 3,
+        "DEFERRED/REJECTED_PRECONDITION": 1
+      },
+      "survival": {
+        "REJECTED/GAME_REJECTED": 2
+      },
+      "food_gathering": {
+        "REJECTED/GAME_REJECTED": 2
+      },
+      "low_value_work": {
+        "REJECTED/GAME_REJECTED": 8
+      },
+      "hold_current_plan": {
+        "REJECTED/GAME_REJECTED": 2
+      },
+      "zero": {
+        "REJECTED/GAME_REJECTED": 2
+      },
+      "full_work": {
+        "REJECTED/GAME_REJECTED": 9,
+        "CIRCUIT_OPEN/REJECTED_PRECONDITION": 8
+      },
+      "Hold medicine reserve": {
+        "CIRCUIT_OPEN/REJECTED_PRECONDITION": 7,
+        "REJECTED/GAME_REJECTED": 5
+      },
+      "medical": {
+        "REJECTED/GAME_REJECTED": 2,
+        "DEFERRED/REJECTED_PRECONDITION": 1
+      },
+      "Food": {
+        "REJECTED/GAME_REJECTED": 1
+      },
+      "Medical": {
+        "REJECTED/GAME_REJECTED": 1
+      },
+      "rebalance_work": {
+        "DEFERRED/REJECTED_PRECONDITION": 2,
+        "REJECTED/GAME_REJECTED": 2
+      },
+      "Hold medicine reserve, rebalance_work": {
+        "CIRCUIT_OPEN/REJECTED_PRECONDITION": 1
+      },
+      "empty": {
+        "CIRCUIT_OPEN/REJECTED_PRECONDITION": 1
+      }
+    }
+  },
+  "draft_replay": {
+    "delivered": 171,
+    "effective": 171,
+    "inert_same_value": 0,
+    "by_value": {
+      "True": 98,
+      "False": 73
+    },
+    "by_source": {
+      "combat_module": 140,
+      "medical_module": 17,
+      "Reflex": 14
+    },
+    "inert_by_source": {}
+  },
+  "forbid_replay": {
+    "delivered": 68,
+    "thing_submissions": 431,
+    "repeat_same_thing_value": 1,
+    "first_seen_thing_value": 430,
+    "by_value": {
+      "False": 68
+    },
+    "by_source": {
+      "lifecycle_playbook": 60,
+      "production_module": 8
+    }
+  },
+  "runs": [
+    {
+      "run": "run_01",
+      "actions": 616
+    },
+    {
+      "run": "run_02",
+      "actions": 636
+    },
+    {
+      "run": "run_03",
+      "actions": 593
+    },
+    {
+      "run": "run_04",
+      "actions": 205
+    },
+    {
+      "run": "run_05",
+      "actions": 107
+    },
+    {
+      "run": "run_06",
+      "actions": 452
+    },
+    {
+      "run": "run_07",
+      "actions": 611
+    },
+    {
+      "run": "run_08",
+      "actions": 689
+    },
+    {
+      "run": "run_09",
+      "actions": 639
+    },
+    {
+      "run": "run_10",
+      "actions": 384
+    },
+    {
+      "run": "run_11",
+      "actions": 255
+    },
+    {
+      "run": "run_12",
+      "actions": 615
+    },
+    {
+      "run": "run_13",
+      "actions": 601
+    },
+    {
+      "run": "run_14",
+      "actions": 268
+    },
+    {
+      "run": "run_15",
+      "actions": 598
+    },
+    {
+      "run": "run_16",
+      "actions": 310
+    },
+    {
+      "run": "run_17",
+      "actions": 264
+    },
+    {
+      "run": "run_18",
+      "actions": 582
+    },
+    {
+      "run": "run_19",
+      "actions": 559
+    },
+    {
+      "run": "run_20",
+      "actions": 435
+    },
+    {
+      "run": "run_21",
+      "actions": 604
+    },
+    {
+      "run": "run_22",
+      "actions": 413
+    },
+    {
+      "run": "run_23",
+      "actions": 254
+    },
+    {
+      "run": "run_24",
+      "actions": 578
+    },
+    {
+      "run": "run_25",
+      "actions": 634
+    },
+    {
+      "run": "run_26",
+      "actions": 613
+    },
+    {
+      "run": "run_27",
+      "actions": 430
+    },
+    {
+      "run": "run_28",
+      "actions": 626
+    },
+    {
+      "run": "run_29",
+      "actions": 627
+    },
+    {
+      "run": "run_30",
+      "actions": 530
+    },
+    {
+      "run": "run_31",
+      "actions": 542
+    },
+    {
+      "run": "run_32",
+      "actions": 646
+    },
+    {
+      "run": "run_33",
+      "actions": 539
+    },
+    {
+      "run": "run_34",
+      "actions": 645
+    },
+    {
+      "run": "run_35",
+      "actions": 616
+    },
+    {
+      "run": "run_36",
+      "actions": 209
+    },
+    {
+      "run": "run_37",
+      "actions": 411
+    },
+    {
+      "run": "run_38",
+      "actions": 552
+    },
+    {
+      "run": "run_39",
+      "actions": 244
+    },
+    {
+      "run": "run_40",
+      "actions": 656
+    },
+    {
+      "run": "run_41",
+      "actions": 405
+    },
+    {
+      "run": "run_42",
+      "actions": 496
+    },
+    {
+      "run": "run_43",
+      "actions": 294
+    },
+    {
+      "run": "run_44",
+      "actions": 278
+    },
+    {
+      "run": "run_45",
+      "actions": 558
+    },
+    {
+      "run": "run_46",
+      "actions": 294
+    },
+    {
+      "run": "run_47",
+      "actions": 567
+    },
+    {
+      "run": "run_48",
+      "actions": 272
+    },
+    {
+      "run": "run_49",
+      "actions": 1
+    },
+    {
+      "run": "run_50",
+      "actions": 572
+    },
+    {
+      "run": "run_51",
+      "actions": 613
+    },
+    {
+      "run": "run_52",
+      "actions": 657
+    },
+    {
+      "run": "run_53",
+      "actions": 564
+    },
+    {
+      "run": "run_54",
+      "actions": 620
+    },
+    {
+      "run": "run_55",
+      "actions": 584
+    },
+    {
+      "run": "run_56",
+      "actions": 535
+    },
+    {
+      "run": "run_57",
+      "actions": 674
+    },
+    {
+      "run": "run_58",
+      "actions": 606
+    },
+    {
+      "run": "run_59",
+      "actions": 606
+    },
+    {
+      "run": "run_60",
+      "actions": 609
+    },
+    {
+      "run": "run_61",
+      "actions": 556
+    }
+  ]
+}

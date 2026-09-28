@@ -1,0 +1,59 @@
+== TYPE RIMAPI.Helpers.ResearchHelper
+ -- RIMAPI.Models.ResearchProjectDto RIMAPI.Helpers.ResearchHelper::SetResearchTarget(System.String projectDefName, System.Boolean force)
+  IL_0000: nop 
+  IL_0001: ldarg.0 
+  IL_0002: call Verse.ResearchProjectDef Verse.DefDatabase`1[[Verse.ResearchProjectDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetNamedSilentFail(System.String defName)
+  IL_0007: stloc.0 
+  IL_0008: ldloc.0 
+  IL_0009: ldnull 
+  IL_000A: ceq 
+  IL_000C: stloc.1 
+  IL_000D: ldloc.1 
+  IL_000E: brfalse.s IL_0027
+  IL_0010: nop 
+  IL_0011: ldstr "Research project '"
+  IL_0016: ldarg.0 
+  IL_0017: ldstr "' not found."
+  IL_001C: call System.String System.String::Concat(System.String str0, System.String str1, System.String str2)
+  IL_0021: newobj System.ArgumentException::.ctor(System.String message)
+  IL_0026: throw 
+  IL_0027: ldloc.0 
+  IL_0028: callvirt System.Boolean Verse.ResearchProjectDef::get_IsFinished()
+  IL_002D: stloc.2 
+  IL_002E: ldloc.2 
+  IL_002F: brfalse.s IL_0048
+  IL_0031: nop 
+  IL_0032: ldstr "Research project '"
+  IL_0037: ldarg.0 
+  IL_0038: ldstr "' is already finished."
+  IL_003D: call System.String System.String::Concat(System.String str0, System.String str1, System.String str2)
+  IL_0042: newobj System.InvalidOperationException::.ctor(System.String message)
+  IL_0047: throw 
+  IL_0048: ldloc.0 
+  IL_0049: callvirt System.Boolean Verse.ResearchProjectDef::get_CanStartNow()
+  IL_004E: brtrue.s IL_0056
+  IL_0050: ldarg.1 
+  IL_0051: ldc.i4.0 
+  IL_0052: ceq 
+  IL_0054: br.s IL_0057
+  IL_0056: ldc.i4.0 
+  IL_0057: stloc.3 
+  IL_0058: ldloc.3 
+  IL_0059: brfalse.s IL_0072
+  IL_005B: nop 
+  IL_005C: ldstr "Research project '"
+  IL_0061: ldarg.0 
+  IL_0062: ldstr "' is not currently available for research. Prerequisites or required research benches may be missing. Use force=true to bypass."
+  IL_0067: call System.String System.String::Concat(System.String str0, System.String str1, System.String str2)
+  IL_006C: newobj System.InvalidOperationException::.ctor(System.String message)
+  IL_0071: throw 
+  IL_0072: call RimWorld.ResearchManager Verse.Find::get_ResearchManager()
+  IL_0077: ldloc.0 
+  IL_0078: callvirt System.Void RimWorld.ResearchManager::SetCurrentProject(Verse.ResearchProjectDef proj)
+  IL_007D: nop 
+  IL_007E: ldloc.0 
+  IL_007F: call RIMAPI.Models.ResearchProjectDto RIMAPI.Helpers.ResearchHelper::ResearchProjectToDto(Verse.ResearchProjectDef project)
+  IL_0084: stloc.s 4
+  IL_0086: br.s IL_0088
+  IL_0088: ldloc.s 4
+  IL_008A: ret 

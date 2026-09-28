@@ -1,0 +1,262 @@
+== TYPE RimWorld.Pawn_DraftController
+ -- System.Boolean RimWorld.Pawn_DraftController::get_Drafted()
+  IL_0000: ldarg.0 
+  IL_0001: ldfld System.Boolean RimWorld.Pawn_DraftController::draftedInt
+  IL_0006: ret 
+ -- System.Void RimWorld.Pawn_DraftController::set_Drafted(System.Boolean value)
+  IL_0000: ldarg.1 
+  IL_0001: ldarg.0 
+  IL_0002: ldfld System.Boolean RimWorld.Pawn_DraftController::draftedInt
+  IL_0007: bne.un.s IL_000A
+  IL_0009: ret 
+  IL_000A: ldarg.0 
+  IL_000B: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_0010: ldfld Verse.AI.Pawn_MindState Verse.Pawn::mindState
+  IL_0015: ldfld Verse.PriorityWork Verse.AI.Pawn_MindState::priorityWork
+  IL_001A: callvirt System.Void Verse.PriorityWork::ClearPrioritizedWorkAndJobQueue()
+  IL_001F: ldarg.0 
+  IL_0020: ldc.i4.1 
+  IL_0021: stfld System.Boolean RimWorld.Pawn_DraftController::fireAtWillInt
+  IL_0026: ldarg.0 
+  IL_0027: ldarg.1 
+  IL_0028: stfld System.Boolean RimWorld.Pawn_DraftController::draftedInt
+  IL_002D: ldarg.1 
+  IL_002E: brtrue.s IL_0058
+  IL_0030: ldarg.0 
+  IL_0031: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_0036: callvirt System.Boolean Verse.Thing::get_Spawned()
+  IL_003B: brfalse.s IL_0058
+  IL_003D: ldarg.0 
+  IL_003E: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_0043: callvirt Verse.Map Verse.Thing::get_Map()
+  IL_0048: ldfld Verse.PawnDestinationReservationManager Verse.Map::pawnDestinationReservationManager
+  IL_004D: ldarg.0 
+  IL_004E: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_0053: callvirt System.Void Verse.PawnDestinationReservationManager::ReleaseAllClaimedBy(Verse.Pawn p)
+  IL_0058: ldarg.0 
+  IL_0059: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_005E: ldfld Verse.AI.Pawn_JobTracker Verse.Pawn::jobs
+  IL_0063: ldc.i4.1 
+  IL_0064: callvirt System.Void Verse.AI.Pawn_JobTracker::ClearQueuedJobs(System.Boolean canReturnToPool)
+  IL_0069: ldarg.0 
+  IL_006A: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_006F: ldfld Verse.AI.Pawn_JobTracker Verse.Pawn::jobs
+  IL_0074: ldfld Verse.AI.Job Verse.AI.Pawn_JobTracker::curJob
+  IL_0079: brfalse IL_0204
+  IL_007E: ldarg.0 
+  IL_007F: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_0084: ldfld Verse.AI.Pawn_JobTracker Verse.Pawn::jobs
+  IL_0089: callvirt System.Boolean Verse.AI.Pawn_JobTracker::IsCurrentJobPlayerInterruptible()
+  IL_008E: brfalse IL_0204
+  IL_0093: ldarg.0 
+  IL_0094: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_0099: ldfld Verse.AI.Pawn_JobTracker Verse.Pawn::jobs
+  IL_009E: ldfld Verse.AI.JobDriver Verse.AI.Pawn_JobTracker::curDriver
+  IL_00A3: isinst RimWorld.JobDriver_Ingest
+  IL_00A8: dup 
+  IL_00A9: stloc.0 
+  IL_00AA: brfalse.s IL_00DB
+  IL_00AC: ldloc.0 
+  IL_00AD: callvirt System.Boolean RimWorld.JobDriver_Ingest::get_EatingFromInventory()
+  IL_00B2: brfalse.s IL_00DB
+  IL_00B4: ldarg.0 
+  IL_00B5: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_00BA: ldfld Verse.Pawn_InventoryTracker Verse.Pawn::inventory
+  IL_00BF: ldfld Verse.ThingOwner`1[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] Verse.Pawn_InventoryTracker::innerContainer
+  IL_00C4: ldarg.0 
+  IL_00C5: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_00CA: ldfld Verse.Pawn_CarryTracker Verse.Pawn::carryTracker
+  IL_00CF: ldfld Verse.ThingOwner`1[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] Verse.Pawn_CarryTracker::innerContainer
+  IL_00D4: ldc.i4.1 
+  IL_00D5: ldc.i4.0 
+  IL_00D6: callvirt System.Void Verse.ThingOwner`1[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::TryAddRangeOrTransfer(System.Collections.Generic.IEnumerable`1[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] things, System.Boolean canMergeWithExistingStacks, System.Boolean destroyLeftover)
+  IL_00DB: ldarg.1 
+  IL_00DC: brtrue IL_019B
+  IL_00E1: ldarg.0 
+  IL_00E2: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_00E7: ldfld Verse.Pawn_CarryTracker Verse.Pawn::carryTracker
+  IL_00EC: callvirt Verse.Thing Verse.Pawn_CarryTracker::get_CarriedThing()
+  IL_00F1: isinst Verse.Pawn
+  IL_00F6: dup 
+  IL_00F7: stloc.1 
+  IL_00F8: brfalse.s IL_0142
+  IL_00FA: ldloc.1 
+  IL_00FB: ldloca.s 2
+  IL_00FD: call System.Boolean RimWorld.ChildcareUtility::CanSuckle(Verse.Pawn baby, System.Nullable`1[[RimWorld.ChildcareUtility+BreastfeedFailReason, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]& reason)
+  IL_0102: brfalse.s IL_0142
+  IL_0104: ldarg.0 
+  IL_0105: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_010A: ldloc.1 
+  IL_010B: call Verse.AI.Job RimWorld.ChildcareUtility::MakeBringBabyToSafetyJob(Verse.Pawn hauler, Verse.Pawn baby)
+  IL_0110: stloc.3 
+  IL_0111: ldarg.0 
+  IL_0112: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_0117: ldfld Verse.AI.Pawn_JobTracker Verse.Pawn::jobs
+  IL_011C: ldloc.3 
+  IL_011D: ldc.i4.s 16
+  IL_011F: ldnull 
+  IL_0120: ldc.i4.0 
+  IL_0121: ldc.i4.1 
+  IL_0122: ldnull 
+  IL_0123: ldloca.s 4
+  IL_0125: initobj System.Nullable`1[[Verse.AI.JobTag, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]
+  IL_012B: ldloc.s 4
+  IL_012D: ldc.i4.0 
+  IL_012E: ldc.i4.0 
+  IL_012F: ldc.i4.1 
+  IL_0130: newobj System.Nullable`1[[System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::.ctor(System.Boolean value)
+  IL_0135: ldc.i4.0 
+  IL_0136: ldc.i4.1 
+  IL_0137: ldc.i4.0 
+  IL_0138: callvirt System.Void Verse.AI.Pawn_JobTracker::StartJob(Verse.AI.Job newJob, Verse.AI.JobCondition lastJobEndCondition, Verse.AI.ThinkNode jobGiver, System.Boolean resumeCurJobAfterwards, System.Boolean cancelBusyStances, Verse.ThinkTreeDef thinkTree, System.Nullable`1[[Verse.AI.JobTag, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] tag, System.Boolean fromQueue, System.Boolean canReturnCurJobToPool, System.Nullable`1[[System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] keepCarryingThingOverride, System.Boolean continueSleeping, System.Boolean addToJobsThisTick, System.Boolean preToilReservationsCanFail)
+  IL_013D: br IL_0204
+  IL_0142: ldarg.0 
+  IL_0143: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_0148: call System.Boolean RimWorld.PawnUtility::IsCarrying(Verse.Pawn pawn)
+  IL_014D: brfalse.s IL_0185
+  IL_014F: ldarg.0 
+  IL_0150: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_0155: ldfld Verse.Pawn_CarryTracker Verse.Pawn::carryTracker
+  IL_015A: ldarg.0 
+  IL_015B: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_0160: callvirt Verse.IntVec3 Verse.Thing::get_Position()
+  IL_0165: ldc.i4.1 
+  IL_0166: ldloca.s 5
+  IL_0168: ldnull 
+  IL_0169: callvirt System.Boolean Verse.Pawn_CarryTracker::TryDropCarriedThing(Verse.IntVec3 dropLoc, Verse.ThingPlaceMode mode, Verse.Thing& resultingThing, System.Action`2[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] placedAction)
+  IL_016E: pop 
+  IL_016F: ldarg.0 
+  IL_0170: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_0175: ldfld Verse.AI.Pawn_JobTracker Verse.Pawn::jobs
+  IL_017A: ldc.i4.s 16
+  IL_017C: ldc.i4.1 
+  IL_017D: ldc.i4.1 
+  IL_017E: callvirt System.Void Verse.AI.Pawn_JobTracker::EndCurrentJob(Verse.AI.JobCondition condition, System.Boolean startNewJob, System.Boolean canReturnToPool)
+  IL_0183: br.s IL_0204
+  IL_0185: ldarg.0 
+  IL_0186: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_018B: ldfld Verse.AI.Pawn_JobTracker Verse.Pawn::jobs
+  IL_0190: ldc.i4.s 16
+  IL_0192: ldc.i4.1 
+  IL_0193: ldc.i4.1 
+  IL_0194: callvirt System.Void Verse.AI.Pawn_JobTracker::EndCurrentJob(Verse.AI.JobCondition condition, System.Boolean startNewJob, System.Boolean canReturnToPool)
+  IL_0199: br.s IL_0204
+  IL_019B: ldarg.0 
+  IL_019C: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_01A1: ldfld Verse.Pawn_CarryTracker Verse.Pawn::carryTracker
+  IL_01A6: callvirt Verse.Thing Verse.Pawn_CarryTracker::get_CarriedThing()
+  IL_01AB: isinst Verse.Pawn
+  IL_01B0: dup 
+  IL_01B1: stloc.s 6
+  IL_01B3: brfalse.s IL_01F0
+  IL_01B5: ldloc.s 6
+  IL_01B7: ldloca.s 2
+  IL_01B9: call System.Boolean RimWorld.ChildcareUtility::CanSuckle(Verse.Pawn baby, System.Nullable`1[[RimWorld.ChildcareUtility+BreastfeedFailReason, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]& reason)
+  IL_01BE: brfalse.s IL_01F0
+  IL_01C0: ldstr "MessageDraftedPawnCarryingBaby"
+  IL_01C5: ldarg.0 
+  IL_01C6: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_01CB: call Verse.NamedArgument Verse.NamedArgument::op_Implicit(Verse.Thing value)
+  IL_01D0: call Verse.TaggedString Verse.TranslatorFormattedStringExtensions::Translate(System.String key, Verse.NamedArgument arg1)
+  IL_01D5: call System.String Verse.TaggedString::op_Implicit(Verse.TaggedString taggedString)
+  IL_01DA: ldarg.0 
+  IL_01DB: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_01E0: call Verse.LookTargets Verse.LookTargets::op_Implicit(Verse.Thing t)
+  IL_01E5: ldsfld Verse.MessageTypeDef RimWorld.MessageTypeDefOf::NeutralEvent
+  IL_01EA: ldc.i4.1 
+  IL_01EB: call System.Void Verse.Messages::Message(System.String text, Verse.LookTargets lookTargets, Verse.MessageTypeDef def, System.Boolean historical)
+  IL_01F0: ldarg.0 
+  IL_01F1: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_01F6: ldfld Verse.AI.Pawn_JobTracker Verse.Pawn::jobs
+  IL_01FB: ldc.i4.s 16
+  IL_01FD: ldc.i4.1 
+  IL_01FE: ldc.i4.1 
+  IL_01FF: callvirt System.Void Verse.AI.Pawn_JobTracker::EndCurrentJob(Verse.AI.JobCondition condition, System.Boolean startNewJob, System.Boolean canReturnToPool)
+  IL_0204: ldarg.0 
+  IL_0205: ldfld System.Boolean RimWorld.Pawn_DraftController::draftedInt
+  IL_020A: brfalse IL_0290
+  IL_020F: ldarg.0 
+  IL_0210: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_0215: call Verse.AI.Group.Lord Verse.AI.Group.LordUtility::GetLord(Verse.Pawn p)
+  IL_021A: stloc.s 7
+  IL_021C: ldloc.s 7
+  IL_021E: brfalse.s IL_0246
+  IL_0220: ldloc.s 7
+  IL_0222: callvirt Verse.AI.Group.LordJob Verse.AI.Group.Lord::get_LordJob()
+  IL_0227: isinst RimWorld.LordJob_VoluntarilyJoinable
+  IL_022C: brfalse.s IL_0246
+  IL_022E: ldloc.s 7
+  IL_0230: ldarg.0 
+  IL_0231: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_0236: ldc.i4.8 
+  IL_0237: ldloca.s 8
+  IL_0239: initobj System.Nullable`1[[Verse.DamageInfo, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]
+  IL_023F: ldloc.s 8
+  IL_0241: callvirt System.Void Verse.AI.Group.Lord::Notify_PawnLost(Verse.Pawn pawn, Verse.AI.Group.PawnLostCondition cond, System.Nullable`1[[Verse.DamageInfo, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] dinfo)
+  IL_0246: ldarg.0 
+  IL_0247: ldfld RimWorld.AutoUndrafter RimWorld.Pawn_DraftController::autoUndrafter
+  IL_024C: callvirt System.Void RimWorld.AutoUndrafter::Notify_Drafted()
+  IL_0251: ldarg.0 
+  IL_0252: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_0257: ldfld Verse.AI.Pawn_JobTracker Verse.Pawn::jobs
+  IL_025C: dup 
+  IL_025D: brtrue.s IL_0262
+  IL_025F: pop 
+  IL_0260: br.s IL_0268
+  IL_0262: ldc.i4.1 
+  IL_0263: call System.Void Verse.AI.Pawn_JobTracker::SetFormingCaravanTick(System.Boolean clear)
+  IL_0268: ldarg.0 
+  IL_0269: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_026E: ldfld Verse.Pawn_InventoryTracker Verse.Pawn::inventory
+  IL_0273: callvirt System.Void Verse.Pawn_InventoryTracker::DropAllPackingCaravanThings()
+  IL_0278: ldarg.0 
+  IL_0279: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_027E: call RimWorld.CompCanBeDormant Verse.ThingCompUtility::TryGetComp(Verse.Thing thing)
+  IL_0283: dup 
+  IL_0284: brtrue.s IL_0289
+  IL_0286: pop 
+  IL_0287: br.s IL_02D2
+  IL_0289: call System.Void RimWorld.CompCanBeDormant::WakeUp()
+  IL_028E: br.s IL_02D2
+  IL_0290: ldarg.0 
+  IL_0291: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_0296: ldfld RimWorld.Pawn_PlayerSettings Verse.Pawn::playerSettings
+  IL_029B: brfalse.s IL_02AE
+  IL_029D: ldarg.0 
+  IL_029E: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_02A3: ldfld RimWorld.Pawn_PlayerSettings Verse.Pawn::playerSettings
+  IL_02A8: ldc.i4.0 
+  IL_02A9: stfld System.Boolean RimWorld.Pawn_PlayerSettings::animalsReleased
+  IL_02AE: ldarg.0 
+  IL_02AF: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_02B4: call System.Boolean RimWorld.Planet.CaravanFormingUtility::IsFormingCaravan(Verse.Pawn p)
+  IL_02B9: brfalse.s IL_02D2
+  IL_02BB: ldarg.0 
+  IL_02BC: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_02C1: ldfld Verse.AI.Pawn_JobTracker Verse.Pawn::jobs
+  IL_02C6: dup 
+  IL_02C7: brtrue.s IL_02CC
+  IL_02C9: pop 
+  IL_02CA: br.s IL_02D2
+  IL_02CC: ldc.i4.0 
+  IL_02CD: call System.Void Verse.AI.Pawn_JobTracker::SetFormingCaravanTick(System.Boolean clear)
+  IL_02D2: ldarg.0 
+  IL_02D3: ldfld Verse.Pawn RimWorld.Pawn_DraftController::pawn
+  IL_02D8: call System.Collections.Generic.IEnumerable`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] RimWorld.PawnUtility::SpawnedMasteredPawns(Verse.Pawn master)
+  IL_02DD: callvirt System.Collections.Generic.IEnumerator`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] System.Collections.Generic.IEnumerable`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetEnumerator()
+  IL_02E2: stloc.s 9
+  IL_02E4: br.s IL_02F7
+  IL_02E6: ldloc.s 9
+  IL_02E8: callvirt Verse.Pawn System.Collections.Generic.IEnumerator`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Current()
+  IL_02ED: ldfld Verse.AI.Pawn_JobTracker Verse.Pawn::jobs
+  IL_02F2: callvirt System.Void Verse.AI.Pawn_JobTracker::Notify_MasterDraftedOrUndrafted()
+  IL_02F7: ldloc.s 9
+  IL_02F9: callvirt System.Boolean System.Collections.IEnumerator::MoveNext()
+  IL_02FE: brtrue.s IL_02E6
+  IL_0300: leave.s IL_030E
+  IL_0302: ldloc.s 9
+  IL_0304: brfalse.s IL_030D
+  IL_0306: ldloc.s 9
+  IL_0308: callvirt System.Void System.IDisposable::Dispose()
+  IL_030D: endfinally 
+  IL_030E: ret 

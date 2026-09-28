@@ -1,0 +1,101 @@
+{
+  "schema": "RIMPLAYER_SILENT_SUCCESS_DELIVERED_REPEAT_SCAN_V1",
+  "delivered_total": 3782,
+  "per_semantic": {
+    "set_work_priority": {
+      "delivered": 1923,
+      "identical_payload_repeat_in_run": 946,
+      "sources": {
+        "reflexes": 1110,
+        "day0": 780,
+        "planner:needle": 17,
+        "medical": 16
+      }
+    },
+    "save_game": {
+      "delivered": 587,
+      "identical_payload_repeat_in_run": 353,
+      "sources": {
+        "saves": 587
+      }
+    },
+    "safe_hunt": {
+      "delivered": 274,
+      "identical_payload_repeat_in_run": 0,
+      "sources": {
+        "production": 274
+      }
+    },
+    "equip_generic_job": {
+      "delivered": 218,
+      "identical_payload_repeat_in_run": 27,
+      "sources": {
+        "production": 146,
+        "day0": 41,
+        "combat": 31
+      }
+    },
+    "set_research": {
+      "delivered": 216,
+      "identical_payload_repeat_in_run": 156,
+      "sources": {
+        "planner:needle": 216
+      }
+    },
+    "set_draft": {
+      "delivered": 171,
+      "identical_payload_repeat_in_run": 61,
+      "sources": {
+        "combat": 140,
+        "medical": 17,
+        "reflexes": 14
+      }
+    },
+    "tree_harvest": {
+      "delivered": 123,
+      "identical_payload_repeat_in_run": 0,
+      "sources": {
+        "production": 123
+      }
+    },
+    "set_forbidden": {
+      "delivered": 68,
+      "identical_payload_repeat_in_run": 0,
+      "sources": {
+        "day0": 60,
+        "production": 8
+      }
+    },
+    "goto": {
+      "delivered": 68,
+      "identical_payload_repeat_in_run": 1,
+      "sources": {
+        "combat": 68
+      }
+    },
+    "quit_game": {
+      "delivered": 62,
+      "identical_payload_repeat_in_run": 2,
+      "sources": {
+        "gateb_harness_stop": 62
+      }
+    },
+    "load_game": {
+      "delivered": 61,
+      "identical_payload_repeat_in_run": 0,
+      "sources": {
+        "saves": 61
+      }
+    },
+    "bed_rest": {
+      "delivered": 11,
+      "identical_payload_repeat_in_run": 3,
+      "sources": {
+        "medical": 11
+      }
+    }
+  },
+  "set_research_payloads": {
+    "{\"query\": {\"name\": \"RecurveBow\"}}": 216
+  }
+}
