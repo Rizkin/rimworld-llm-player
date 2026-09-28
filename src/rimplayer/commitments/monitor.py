@@ -51,13 +51,19 @@ class CommitmentMonitor:
     def _check(self, commitment: Commitment, state: ColonyState, now: int, report: MonitorPass) -> None:
         result = evaluate(commitment.completion_predicate_id, dict(commitment.completion_args), state)
         evidence: dict[str, StrictValue | None] = {"outcome": result.outcome.value, **result.observed}
+        if now > int(state.game_tick):
+            evidence["observed_tick"] = int(state.game_tick)
         if result.detail:
             evidence["detail"] = result.detail[:120]
         current = commitment
         if result.outcome == PredicateOutcome.SATISFIED:
             self._move(current, CommitmentStatus.DONE, CommitmentEventKind.DONE, now, report, evidence)
             return
-        if current.due_tick is not None and now >= current.due_tick:
+        # Evaluated ahead of the cached data (heartbeat tick): data observed before the due tick cannot
+        # prove failure, so expiry waits for an evaluation on data from at/after the due tick.
+        if current.due_tick is not None and now >= current.due_tick and int(state.game_tick) >= min(
+            current.due_tick, now
+        ):
             self._move(
                 current,
                 CommitmentStatus.EXPIRED,

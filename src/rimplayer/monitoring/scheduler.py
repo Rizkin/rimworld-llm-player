@@ -1,7 +1,10 @@
 """MonitoringScheduler: evaluates each obligation once per cadence slot from cached observer data.
 
-Freshness comes from the tick at which the Observer last fetched the source (fast poll = current
-tick, strategic poll = ``Observer.last_strategic_tick``). Zero RIMAPI requests are made here.
+The evaluation tick may run ahead of the cached data (SSE heartbeat tick while polls are blocked).
+Freshness comes from the tick at which the Observer last fetched the source (fast poll =
+``state.game_tick``, strategic poll = ``Observer.last_strategic_tick``). A slot whose evaluation was
+not FRESH is re-evaluated once newer source data arrives in the same slot. Zero RIMAPI requests are
+made here.
 """
 
 from __future__ import annotations
@@ -65,16 +68,19 @@ def source_tick(
     *,
     strategic_tick: int | None,
     commitments_available: bool,
+    now_tick: int | None = None,
 ) -> int | None:
+    """``now_tick`` is the evaluation tick; ledger-backed sources are always current at that tick."""
     kind, key = SOURCE_ROUTES[obligation.source_query]
-    now = int(state.game_tick)
     if kind == "fast":
-        return now if state.raw_fast.get(key) is not None else None
+        return int(state.game_tick) if state.raw_fast.get(key) is not None else None
     if kind == "strategic":
         if strategic_tick is None or state.raw_strategic.get(key) is None:
             return None
         return strategic_tick
-    return now if commitments_available else None
+    if not commitments_available:
+        return None
+    return int(state.game_tick) if now_tick is None else max(int(now_tick), int(state.game_tick))
 
 
 class MonitoringScheduler:
@@ -91,12 +97,51 @@ class MonitoringScheduler:
         )
         self.last_slot: dict[str, int] = {}
         self.first_slot: dict[str, int] = {}
+        # At most one same-slot refresh per obligation, so a source that never recovers cannot churn.
+        self.refreshed_slot: dict[str, int] = {}
         self.latest: dict[str, Evaluation] = {}
 
-    def due(self, tick: int) -> bool:
-        return any(
-            tick // ob.cadence_game_ticks > self.last_slot.get(ob.obligation_id, -1) for ob, _ in self.obligations
+    def due(
+        self,
+        tick: int,
+        *,
+        state: ColonyState | None = None,
+        strategic_tick: int | None = None,
+        commitments_available: bool = False,
+    ) -> bool:
+        """A new slot is open, or (given ``state``) a non-FRESH slot can be refreshed from newer data."""
+        for ob, _ in self.obligations:
+            slot = tick // ob.cadence_game_ticks
+            last = self.last_slot.get(ob.obligation_id, -1)
+            if slot > last:
+                return True
+            if state is not None and slot == last and self._refreshable(
+                ob, state, strategic_tick, commitments_available, tick
+            ):
+                return True
+        return False
+
+    def _refreshable(
+        self,
+        obligation: MonitoringObligation,
+        state: ColonyState,
+        strategic_tick: int | None,
+        commitments_available: bool,
+        now: int,
+    ) -> bool:
+        latest = self.latest.get(obligation.obligation_id)
+        if latest is None or latest.status == "FRESH":
+            return False
+        if self.refreshed_slot.get(obligation.obligation_id) == latest.slot:
+            return False
+        src = source_tick(
+            obligation,
+            state,
+            strategic_tick=strategic_tick,
+            commitments_available=commitments_available,
+            now_tick=now,
         )
+        return src is not None and src > (latest.source_tick if latest.source_tick is not None else -1)
 
     def run(
         self,
@@ -104,17 +149,24 @@ class MonitoringScheduler:
         *,
         strategic_tick: int | None,
         commitments: list[Any] | None = None,
+        now_tick: int | None = None,
     ) -> SchedulerPass:
-        now = int(state.game_tick)
+        now = int(state.game_tick) if now_tick is None else max(int(now_tick), int(state.game_tick))
         report = SchedulerPass(tick=now)
         ctx = MonitorContext(state, commitments)
+        available = commitments is not None
         for obligation, rule in self.obligations:
             slot = now // obligation.cadence_game_ticks
-            if slot <= self.last_slot.get(obligation.obligation_id, -1):
+            last = self.last_slot.get(obligation.obligation_id, -1)
+            if slot < last:
                 continue
+            if slot == last:
+                if not self._refreshable(obligation, state, strategic_tick, available, now):
+                    continue
+                self.refreshed_slot[obligation.obligation_id] = slot
             self.last_slot[obligation.obligation_id] = slot
             self.first_slot.setdefault(obligation.obligation_id, slot)
-            evaluation = self._evaluate(obligation, rule, ctx, now, slot, strategic_tick, commitments is not None)
+            evaluation = self._evaluate(obligation, rule, ctx, now, slot, strategic_tick, available)
             self.latest[obligation.obligation_id] = evaluation
             report.evaluations.append(evaluation)
         return report
@@ -130,7 +182,11 @@ class MonitoringScheduler:
         commitments_available: bool,
     ) -> Evaluation:
         src = source_tick(
-            obligation, ctx.state, strategic_tick=strategic_tick, commitments_available=commitments_available
+            obligation,
+            ctx.state,
+            strategic_tick=strategic_tick,
+            commitments_available=commitments_available,
+            now_tick=now,
         )
         reading = rule(ctx) if src is not None else None
 

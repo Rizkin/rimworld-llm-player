@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import time
 from collections.abc import Callable
 from pathlib import Path
@@ -239,6 +240,10 @@ class Observer:
         self.wakeup_callback: Callable[[str], None] | None = None
         # Receives every game tick this observer reads; must not perform I/O.
         self.tick_callback: Callable[[int], object] | None = None
+        # Called after each full fast poll with the cached state, and with the tick carried by each SSE
+        # heartbeat. Consumers read cached data only: no RIMAPI request, no mutation.
+        self.fast_poll_callback: Callable[[ColonyState], object] | None = None
+        self.heartbeat_tick_callback: Callable[[int], object] | None = None
         self.paused = False
         self._config_save_path: Path | None = None
         self._fast_pawns: list[dict[str, Any]] = []
@@ -331,6 +336,7 @@ class Observer:
                         self._sse_wakeup.set()
                         if self.wakeup_callback:
                             self.wakeup_callback(event.event)
+                        self._on_sse_event(event.event, event.data)
             except asyncio.CancelledError:
                 self._sse_connected = False
                 raise
@@ -343,6 +349,30 @@ class Observer:
                     operation="sse_loop",
                 )
                 await asyncio.sleep(2.0)
+
+    def _on_sse_event(self, name: str, data: str) -> None:
+        """RIMAPI ``heartbeat`` data is ``{"timestamp", "tick"}`` (live capture, ~3 s interval)."""
+        if name != "heartbeat" or self.heartbeat_tick_callback is None:
+            return
+        try:
+            payload = json.loads(data)
+            tick = int(payload["tick"]) if isinstance(payload, dict) else 0
+        except (ValueError, TypeError, KeyError):
+            return
+        if tick <= 0:
+            return
+        try:
+            self.heartbeat_tick_callback(tick)
+        except Exception:
+            log.warning("heartbeat tick callback failed", exc_info=True)
+
+    def _notify_fast_poll(self, state: ColonyState) -> None:
+        if self.fast_poll_callback is None:
+            return
+        try:
+            self.fast_poll_callback(state)
+        except Exception:
+            log.warning("fast poll callback failed", exc_info=True)
 
     def consume_wakeup(self) -> bool:
         if self._sse_wakeup.is_set():
@@ -451,7 +481,10 @@ class Observer:
         if raw.get("/api/v1/game/state") is not None:
             self.state.lifecycle_phase = LifecyclePhase.MAP_LOADED
         self.state.derived = compute_derived(self.state)
-        return self.stamp(rimworld_pid())
+        stamped = self.stamp(rimworld_pid())
+        if routes is None:
+            self._notify_fast_poll(stamped)
+        return stamped
 
     async def wait_until_playable(
         self,

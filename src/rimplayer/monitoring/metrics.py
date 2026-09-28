@@ -24,25 +24,34 @@ def monitoring_metrics(
 ) -> dict[str, Any]:
     """MonitoringCoverageRate = distinct evaluated slots / expected slots, per obligation from first slot to now.
 
+    MonitoringFreshSlotRate = distinct slots with at least one FRESH evaluation / expected slots.
+
     CriticalSignalStaleRate = STALE|UNAVAILABLE evaluations / evaluations of CRITICAL-if-stale obligations.
     CriticalSignalSurfacedRate = critical signals surfaced / critical signals available, over consumer calls.
     """
     specs = {ob.obligation_id: ob for ob in (obligations or [ob for ob, _ in OBLIGATIONS])}
     slots: dict[str, set[int]] = {}
+    fresh_slots: dict[str, set[int]] = {}
     for row in evaluations:
         slots.setdefault(str(row["obligation_id"]), set()).add(int(row["slot"]))
+        if row["status"] == "FRESH":
+            fresh_slots.setdefault(str(row["obligation_id"]), set()).add(int(row["slot"]))
 
     per_obligation: dict[str, dict[str, Any]] = {}
     evaluated_total = 0
     expected_total = 0
+    fresh_total = 0
     for oid, seen in sorted(slots.items()):
         spec = specs.get(oid)
         if spec is None:
             continue
-        expected = now_tick // spec.cadence_game_ticks - min(seen) + 1
-        evaluated = len({s for s in seen if s <= now_tick // spec.cadence_game_ticks})
+        last_slot = now_tick // spec.cadence_game_ticks
+        expected = last_slot - min(seen) + 1
+        evaluated = len({s for s in seen if s <= last_slot})
+        fresh = len({s for s in fresh_slots.get(oid, set()) if s <= last_slot})
         evaluated_total += evaluated
         expected_total += max(expected, evaluated)
+        fresh_total += fresh
         statuses: dict[str, int] = {}
         for row in evaluations:
             if row["obligation_id"] == oid:
@@ -51,6 +60,7 @@ def monitoring_metrics(
             "evaluated_slots": evaluated,
             "expected_slots": max(expected, evaluated),
             "coverage": _rate(evaluated, max(expected, evaluated)),
+            "fresh_slots": fresh,
             "statuses": dict(sorted(statuses.items())),
         }
 
@@ -75,6 +85,7 @@ def monitoring_metrics(
         "now_tick": now_tick,
         "evaluations": len(evaluations),
         "monitoring_coverage_rate": _rate(evaluated_total, expected_total),
+        "monitoring_fresh_slot_rate": _rate(fresh_total, expected_total),
         "critical_signal_stale_rate": _rate(len(critical_unhealthy), len(critical_evals)),
         "critical_signal_surfaced_rate": _rate(surfaced, available),
         "available_not_surfaced_count": available - surfaced,

@@ -141,9 +141,11 @@ class CommitmentRuntime:
             log.warning("commitment materialization failed", exc_info=True)
             return None
 
-    def on_tick(self, state: ColonyState) -> MonitorPass | None:
-        tick = int(state.game_tick)
-        if tick <= 0 or not self.monitor.due(tick):
+    def on_tick(self, state: ColonyState, *, now_tick: int | None = None) -> MonitorPass | None:
+        """``now_tick`` (SSE heartbeat) keeps the cadence while polls are blocked; data stays ``state``."""
+        base = int(state.game_tick)
+        tick = base if now_tick is None else max(int(now_tick), base)
+        if base <= 0 or not self.monitor.due(tick):
             return None
         try:
             report = self.monitor.run(state, tick)

@@ -88,6 +88,8 @@ log = get_logger(__name__)
 
 # Well inside CANDIDATE_SCHEDULING_TOLERANCE_SECONDS (3s).
 DETECTOR_TIMER_PERIOD_SECONDS = 1.0
+# An SSE heartbeat tick further than one game day ahead of the cached state is ignored (save reload).
+HEARTBEAT_MAX_LEAD_TICKS = 60000
 
 
 def collect_deterministic_intents(
@@ -818,6 +820,9 @@ class GameLoop:
         heartbeat = asyncio.create_task(self._heartbeat_loop(dialogs, epochs, grand, council))
         heartbeat.add_done_callback(self._on_heartbeat_done)
         self.observer.tick_callback = self._progress_detector.note_tick
+        if self._commitments is not None or self._monitoring is not None:
+            self.observer.fast_poll_callback = self._phase2_on_fast_poll
+            self.observer.heartbeat_tick_callback = self._phase2_on_heartbeat
         detector_timer = asyncio.create_task(self._detector_timer_loop())
         self.observer.bind_run(ledger=self.ledger, run_id=self.run_id, timeline_id=timeline)
         from rimplayer.dashboard.broadcaster import broadcaster
@@ -965,15 +970,6 @@ class GameLoop:
                         state = await self.observer.poll_fast()
                 await self.observer.poll_strategic()
                 state = self.observer.state
-                if self._commitments is not None:
-                    self._commitments.on_tick(state)
-                if self._monitoring is not None:
-                    self._monitoring.on_tick(
-                        state,
-                        strategic_tick=self.observer.last_strategic_tick,
-                        commitments=None if self._commitments is None else self._commitments.ledger.all(),
-                        request_counts=dict(getattr(self.observer.transport, "route_counts", {}) or {}),
-                    )
                 if self._intel is not None:
                     try:
                         intel_result = self._intel.on_strategic_poll(
@@ -1447,6 +1443,8 @@ class GameLoop:
             heartbeat.cancel()
             detector_timer.cancel()
             self.observer.tick_callback = None
+            self.observer.fast_poll_callback = None
+            self.observer.heartbeat_tick_callback = None
             with contextlib.suppress(asyncio.CancelledError):
                 await heartbeat
             with contextlib.suppress(asyncio.CancelledError):
@@ -1504,6 +1502,30 @@ class GameLoop:
             self._write_epoch_artifact(payload, settings)
         write_run_report(self.run_id, payload, settings)
         return payload
+
+    def _phase2_on_fast_poll(self, state: ColonyState) -> None:
+        self._phase2_pass(state, now_tick=None)
+
+    def _phase2_on_heartbeat(self, tick: int) -> None:
+        state = self.observer.state
+        base = int(state.game_tick)
+        if base <= 0 or tick <= base or tick - base > HEARTBEAT_MAX_LEAD_TICKS:
+            return
+        self._phase2_pass(state, now_tick=tick)
+
+    def _phase2_pass(self, state: ColonyState, *, now_tick: int | None) -> None:
+        """Commitment monitor + monitoring scheduler on cached observer data; never issues a request."""
+        if self._commitments is not None:
+            self._commitments.on_tick(state, now_tick=now_tick)
+        if self._monitoring is not None:
+            loader = None if self._commitments is None else self._commitments.ledger.all
+            self._monitoring.on_tick(
+                state,
+                strategic_tick=self.observer.last_strategic_tick,
+                commitments_loader=loader,
+                request_counts=dict(getattr(self.observer.transport, "route_counts", {}) or {}),
+                now_tick=now_tick,
+            )
 
     def _on_heartbeat_done(self, task: asyncio.Task[None]) -> None:
         if task.cancelled():

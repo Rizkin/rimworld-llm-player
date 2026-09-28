@@ -39,12 +39,27 @@ class MonitoringRuntime:
         strategic_tick: int | None,
         commitments: list[Any] | None = None,
         request_counts: dict[str, int] | None = None,
+        now_tick: int | None = None,
+        commitments_loader: Callable[[], list[Any]] | None = None,
     ) -> SchedulerPass | None:
-        tick = int(state.game_tick)
-        if tick <= 0 or not self.scheduler.due(tick):
+        """``now_tick`` (e.g. the SSE heartbeat tick) may run ahead of ``state``; the loader runs only when due."""
+        base = int(state.game_tick)
+        tick = base if now_tick is None else max(int(now_tick), base)
+        if base <= 0:
+            return None
+        available = commitments is not None or commitments_loader is not None
+        if not self.scheduler.due(
+            tick, state=state, strategic_tick=strategic_tick, commitments_available=available
+        ):
             return None
         try:
-            report = self.scheduler.run(state, strategic_tick=strategic_tick, commitments=commitments)
+            if commitments is None and commitments_loader is not None:
+                commitments = commitments_loader()
+            report = self.scheduler.run(
+                state, strategic_tick=strategic_tick, commitments=commitments, now_tick=tick
+            )
+            if not report.evaluations:
+                return None
             self.ledger.insert_monitoring_evaluations([ev.row(self.run_id) for ev in report.evaluations])
             if request_counts is not None:
                 self.ledger.record_request_counters(
