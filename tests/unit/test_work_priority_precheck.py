@@ -44,9 +44,9 @@ SIMPLE = WorkPriorityMode.SIMPLE_EQUIVALENT
 MANUAL = WorkPriorityMode.MANUAL_OBSERVED
 
 
-def _pawn(pawn_id: int, rows: dict[str, int] | None, *, humanlike: bool = True) -> dict[str, Any]:
+def _pawn(pawn_id: int, rows: dict[str, int] | None, *, skills: bool = True) -> dict[str, Any]:
     pawn: dict[str, Any] = {"id": pawn_id, "name": f"p{pawn_id}"}
-    if humanlike:
+    if skills:
         pawn["skills"] = {"Shooting": 5}
     if rows is not None:
         pawn["work_info"] = {
@@ -131,10 +131,14 @@ def test_readback_accepts_v1_colonist_work_info_shape() -> None:
     assert infer_work_priority_mode([pawn]) == MANUAL
 
 
-def test_mode_is_manual_only_when_a_humanlike_row_reads_other_than_three() -> None:
+def test_mode_is_manual_only_when_a_colonist_row_reads_other_than_three() -> None:
     assert infer_work_priority_mode([_pawn(1, {"Hunting": 3, "Cooking": 3})]) == SIMPLE
     assert infer_work_priority_mode([_pawn(1, {"Hunting": 3}), _pawn(2, {"Mining": 4})]) == MANUAL
-    assert infer_work_priority_mode([_pawn(1, {"Hunting": 1}, humanlike=False)]) == SIMPLE
+    # Colonist routes only list Pawn.IsColonist (humanlike) pawns; no skills readback needed.
+    assert infer_work_priority_mode([_pawn(1, {"Hunting": 1}, skills=False)]) == MANUAL
+    anonymous = _pawn(1, {"Hunting": 1})
+    del anonymous["id"]
+    assert infer_work_priority_mode([anonymous]) == SIMPLE
     assert infer_work_priority_mode([_pawn(1, None)]) == SIMPLE
     assert infer_work_priority_mode([]) == SIMPLE
 

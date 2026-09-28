@@ -197,23 +197,15 @@ def work_priority_readback(pawn: dict[str, Any] | None, work: str) -> int | None
     return max(0, values.get(work.strip().lower(), 0))
 
 
-def _humanlike_readback(pawn: dict[str, Any]) -> bool:
-    """Only humanlike pawns have a skill tracker, so a skills readback proves humanlike."""
-    info = _pawn_payload(pawn)
-    skills = info.get("skills")
-    if isinstance(skills, (dict, list)) and skills:
-        return True
-    for key in ("work_info", "colonist_work_info"):
-        work = info.get(key)
-        if isinstance(work, dict) and isinstance(work.get("skills"), list) and work["skills"]:
-            return True
-    return False
-
-
 def infer_work_priority_mode(pawns: Iterable[dict[str, Any]]) -> WorkPriorityMode:
-    """MANUAL_OBSERVED only when a present row of a humanlike colonist reads other than 3."""
+    """MANUAL_OBSERVED only when a present row of a colonist reads other than 3.
+
+    Pawn rows come from RIMAPI colonist routes, which list only Pawn.IsColonist pawns
+    (Faction.IsPlayer and RaceProps.Humanlike, VERIFIED_BINARY), so each identified row is a
+    humanlike colonist. Rows without a pawn id are not evidence.
+    """
     for pawn in pawns:
-        if not isinstance(pawn, dict) or not _humanlike_readback(pawn):
+        if not isinstance(pawn, dict) or not (pawn.get("id") or pawn.get("pawn_id")):
             continue
         values = pawn_work_priority_map(pawn) or {}
         if any(value > 0 and value != SIMPLE_MODE_PRIORITY for value in values.values()):
