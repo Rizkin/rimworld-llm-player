@@ -1,0 +1,136 @@
+{
+  "schema": "RIMPLAYER_V2_1_RIMAPI_BUILD_IDENTITY_V1",
+  "utc": "2026-09-28T11:02:12.800743+00:00",
+  "rimapi": {
+    "about": {
+      "path": "D:\\Games\\RimWorld\\Mods\\RIMAPI\\About\\About.xml",
+      "sha256": "8411bf79dc04abe38213db0cf2194c1c772bdca8a38b59dddcf09617e51c9dde",
+      "name": "RIMAPI",
+      "packageId": "RedEyeDev.RIMAPI",
+      "author": "RedEyeDev",
+      "modVersion": "1.10.0",
+      "url": "https://ilyachichkov.github.io/RIMAPI/index.html",
+      "supportedVersions": [
+        "1.5",
+        "1.6"
+      ]
+    },
+    "manifest_sha256": "ba42e041ca985e064478667acbfb2e733b6283592dd9e1442a1fbd1b755af073",
+    "assemblies_sha256": {
+      "1.5/Assemblies/RIMAPI.dll": "daa5163cddef2521de391ada07ef63b3ebe03879774230ac97cb4d14e7387304",
+      "1.6/Assemblies/RIMAPI.dll": "73e659e8c3387aa775cf13ef79975397c1418349b3573aa12e2156c16b045b60",
+      "1.5/Assemblies/Newtonsoft.Json.dll": "c5d74a8f595ebddabc1f1b97c2d4bf2cff6fd27f64726d0444416bb426ad2eca",
+      "1.6/Assemblies/Newtonsoft.Json.dll": "c5d74a8f595ebddabc1f1b97c2d4bf2cff6fd27f64726d0444416bb426ad2eca",
+      "Libraries/Newtonsoft.Json.dll": "c5d74a8f595ebddabc1f1b97c2d4bf2cff6fd27f64726d0444416bb426ad2eca",
+      "1.5/Assemblies/RIMAPI.pdb": "405675ffa422d7ef580bb62502ec5ceb415bfcdc17ff251faa9cc80f7998e675"
+    },
+    "loaded_assembly_for_rimworld_1_5": "1.5/Assemblies/RIMAPI.dll",
+    "loaded_assembly_basis": "RimWorld 1.5 loads the version-matching 1.5/ folder; confirmed post-launch from Player.log when present (see LIVE_IDENTITY)",
+    "mod_tree_file_count": 99,
+    "mod_tree_sha256": "4f16fb3993f48b26e5ed8082cd919032af11fd1e5f19b76c4b302d808184b052"
+  },
+  "rimapi_live_version": {
+    "rim_world_version": "1.5.4063",
+    "mod_version": "1.10.0",
+    "api_version": "v1"
+  },
+  "live_mods_list_order": [
+    "brrainz.harmony",
+    "ludeon.rimworld",
+    "ludeon.rimworld.royalty",
+    "ludeon.rimworld.ideology",
+    "ludeon.rimworld.biotech",
+    "ludeon.rimworld.anomaly",
+    "redeyedev.rimapi",
+    "rimplayer.bridge"
+  ],
+  "rimworld": {
+    "version_txt": "1.5.4063 rev1071",
+    "exe_sha256": "5dc887feb501a22bc1694c5d76846765b7f4ffb25141f7c148b21dd552e48399",
+    "assembly_csharp_sha256": "697ef81f271ebac39cf3e9a3d7169fb7820251541302339cf50e3b8601550251"
+  },
+  "companion_mods_present": {
+    "harmony": {
+      "about": {
+        "path": "D:\\Games\\RimWorld\\Mods\\HarmonyMod\\About\\About.xml",
+        "sha256": "280984ac4a391c12288d670b7f37dcebbe8d0bd9fa2f576fc3b2424fed911a0a",
+        "name": "Harmony",
+        "packageId": "brrainz.harmony",
+        "author": "Andreas Pardeike",
+        "modVersion": "2.4.2.0",
+        "url": "https://github.com/pardeike/HarmonyRimWorld",
+        "supportedVersions": [
+          "1.2",
+          "1.3",
+          "1.4",
+          "1.5",
+          "1.6"
+        ]
+      },
+      "tree_sha256": "ac630aa402660fe6bf2d7c51bcd2cb3ad67f2c21844b2dba3a6d2d292f381db9"
+    },
+    "rimplayer_bridge": {
+      "about": {
+        "path": "D:\\Games\\RimWorld\\Mods\\RimPlayerBridge\\About\\About.xml",
+        "sha256": "ba40ac7e13e07dd20e87210e27c5772148bcb13255c37c158c4e2530e37a14ea",
+        "name": "RimPlayerBridge",
+        "packageId": "rimplayer.bridge",
+        "author": "RimPlayer",
+        "modVersion": null,
+        "url": null,
+        "supportedVersions": [
+          "1.5"
+        ]
+      },
+      "dll_sha256": "f03872e625122ca01ec4c0ae095e59e5eba0a0f1544f43cf834abfbdd52b82ef",
+      "note": "pre-existing RimPlayerBridge mod (naming/test extension routes); read-only hash, not modified in Phase 1C"
+    }
+  },
+  "isolated_modsconfig": {
+    "path": "D:\\Rim_worldplayer\\runtime\\rimworld_data\\Config\\ModsConfig.xml",
+    "order": [
+      "brrainz.harmony",
+      "ludeon.rimworld",
+      "ludeon.rimworld.royalty",
+      "ludeon.rimworld.ideology",
+      "ludeon.rimworld.biotech",
+      "ludeon.rimworld.anomaly",
+      "redeyedev.rimapi",
+      "rimplayer.bridge"
+    ],
+    "order_exact": true,
+    "sha256": "1fa8095b0a13bac17b9cb83b2e4365a98bbaf2bfe41bb3aeb23b4fe174639b87"
+  },
+  "isolated_prefs": {
+    "path": "D:\\Rim_worldplayer\\runtime\\rimworld_data\\Config\\Prefs.xml",
+    "sha256": "22c567786e11f534766bc430d95e05c2da5d8948dc490f537543ee70e2e28b93",
+    "values": {
+      "automaticPauseMode": "Never",
+      "pauseOnLoad": "False",
+      "runInBackground": "True"
+    }
+  },
+  "code": {
+    "git_head": "5b4a185db49da1c84913730729a207f75602b2d1",
+    "src_tree_hash": "3009826d62ac68a763c6612496fea63e2b74f0d3b02aaaf193f2b543085e038c"
+  },
+  "gate_b_freeze_comparison": {
+    "freeze_file": "D:\\Rim_worldplayer\\artifacts\\gate_b_reliability\\20260927_234603\\FREEZE.json",
+    "checks": {
+      "rimapi_1_5_dll": true,
+      "rimapi_1_6_dll": true,
+      "mod_version": true,
+      "rimworld_version": true,
+      "modsconfig_order": true,
+      "modsconfig_sha256": true,
+      "prefs_values": true,
+      "prefs_sha256": true,
+      "src_tree_hash": true
+    },
+    "build_identity_matches": true,
+    "all_match": true
+  },
+  "live_matches_on_disk": true,
+  "mod_tree_unchanged_after_probe": true,
+  "endpoint_catalog_matches_gate_b": true
+}

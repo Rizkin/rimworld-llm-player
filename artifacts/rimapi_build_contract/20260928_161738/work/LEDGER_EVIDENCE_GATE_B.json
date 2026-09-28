@@ -1,0 +1,149 @@
+{
+  "schema": "rimplayer/phase1c/ledger_evidence/1",
+  "utc": "2026-09-28T10:48:16.839328+00:00",
+  "source": "D:\\Rim_worldplayer\\artifacts\\gate_b_reliability\\20260927_234603",
+  "build_link": "Gate B FREEZE.json rimapi.dll_sha256 == pinned RIMAPI_DLL.sha256 (same build)",
+  "ledgers_read": 61,
+  "actions_columns": [
+    "intent_id",
+    "run_id",
+    "timeline_id",
+    "game_tick",
+    "map_id",
+    "world_seed",
+    "starting_tile",
+    "source",
+    "kind",
+    "semantic",
+    "priority",
+    "args_json",
+    "result",
+    "category",
+    "created_at",
+    "outcome_class"
+  ],
+  "by_semantic": {
+    "bed_rest": {
+      "outcome_class=SUBMITTED_UNVERIFIED": 11,
+      "status=ACCEPTED_PENDING": 11,
+      "outcome_class=GAME_REJECTED": 1,
+      "status=REJECTED": 1
+    },
+    "equip_generic_job": {
+      "outcome_class=SUBMITTED_UNVERIFIED": 218,
+      "status=ACCEPTED_PENDING": 218,
+      "outcome_class=GAME_REJECTED": 197,
+      "status=REJECTED": 197,
+      "outcome_class=UNCHANGED": 19,
+      "status=ALREADY_SATISFIED": 19,
+      "outcome_class=REJECTED_PRECONDITION": 19,
+      "status=DEFERRED": 19
+    },
+    "goto": {
+      "outcome_class=SUBMITTED_UNVERIFIED": 67,
+      "status=ACCEPTED_PENDING": 68,
+      "outcome_class=UNCHANGED": 200,
+      "status=ALREADY_SATISFIED": 200,
+      "outcome_class=GAME_REJECTED": 37,
+      "status=REJECTED": 37,
+      "outcome_class=REJECTED_PRECONDITION": 280,
+      "status=CIRCUIT_OPEN": 280,
+      "outcome_class=VERIFIED_EFFECT": 1
+    },
+    "load_game": {
+      "outcome_class=SUBMITTED_UNVERIFIED": 61,
+      "status=ACCEPTED_PENDING": 61
+    },
+    "medical_tend": {
+      "outcome_class=UNCHANGED": 41,
+      "status=SUCCESS": 36,
+      "outcome_class=GAME_REJECTED": 27,
+      "status=REJECTED": 27,
+      "outcome_class=REJECTED_PRECONDITION": 90,
+      "status=CIRCUIT_OPEN": 89,
+      "status=DEFERRED": 1,
+      "status=ALREADY_SATISFIED": 5
+    },
+    "pause": {
+      "outcome_class=REJECTED_PRECONDITION": 116,
+      "status=REJECTED": 116
+    },
+    "quit_game": {
+      "outcome_class=SUBMITTED_UNVERIFIED": 62,
+      "status=ACCEPTED_PENDING": 62
+    },
+    "safe_hunt": {
+      "outcome_class=SUBMITTED_UNVERIFIED": 274,
+      "status=ACCEPTED_PENDING": 274,
+      "outcome_class=UNCHANGED": 4956,
+      "status=ALREADY_SATISFIED": 4956,
+      "outcome_class=REJECTED_PRECONDITION": 6,
+      "status=DEFERRED_PAUSED_UNKNOWN": 6
+    },
+    "save_game": {
+      "outcome_class=SUBMITTED_UNVERIFIED": 587,
+      "status=ACCEPTED_PENDING": 587
+    },
+    "seek_temperature_safety": {
+      "outcome_class=UNCHANGED": 1,
+      "status=ACCEPTED_PENDING": 1,
+      "outcome_class=GAME_REJECTED": 1,
+      "status=REJECTED": 1,
+      "outcome_class=REJECTED_PRECONDITION": 4,
+      "status=CIRCUIT_OPEN": 4
+    },
+    "set_draft": {
+      "outcome_class=SUBMITTED_UNVERIFIED": 171,
+      "status=SUCCESS": 171,
+      "outcome_class=UNCHANGED": 38,
+      "status=ALREADY_SATISFIED": 38,
+      "outcome_class=REJECTED_PRECONDITION": 2,
+      "status=DEFERRED": 2
+    },
+    "set_forbidden": {
+      "outcome_class=SUBMITTED_UNVERIFIED": 68,
+      "status=SUCCESS": 68,
+      "outcome_class=UNCHANGED": 3,
+      "status=ALREADY_SATISFIED": 3,
+      "outcome_class=GAME_REJECTED": 1,
+      "status=REJECTED": 1
+    },
+    "set_research": {
+      "outcome_class=SUBMITTED_UNVERIFIED": 216,
+      "status=SUCCESS": 216,
+      "outcome_class=UNCHANGED": 533,
+      "status=ALREADY_SATISFIED": 533
+    },
+    "set_speed": {
+      "outcome_class=UNCHANGED": 170,
+      "status=SUCCESS": 170
+    },
+    "set_work_priority": {
+      "outcome_class=SUBMITTED_UNVERIFIED": 1923,
+      "status=SUCCESS": 1923,
+      "outcome_class=UNCHANGED": 14514,
+      "status=ALREADY_SATISFIED": 14514,
+      "outcome_class=GAME_REJECTED": 94,
+      "status=REJECTED": 94,
+      "outcome_class=REJECTED_PRECONDITION": 65,
+      "status=CIRCUIT_OPEN": 31,
+      "status=DEFERRED": 34
+    },
+    "tree_harvest": {
+      "outcome_class=SUBMITTED_UNVERIFIED": 123,
+      "status=ACCEPTED_PENDING": 123,
+      "outcome_class=UNCHANGED": 4946,
+      "status=ALREADY_SATISFIED": 4946,
+      "outcome_class=REJECTED_PRECONDITION": 6,
+      "status=DEFERRED_PAUSED_UNKNOWN": 6
+    }
+  },
+  "routes_by_semantic": {},
+  "verified_effect_examples": {
+    "goto": [
+      {
+        "run": "run_23"
+      }
+    ]
+  }
+}

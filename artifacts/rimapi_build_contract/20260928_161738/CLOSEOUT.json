@@ -1,0 +1,127 @@
+{
+  "schema": "RIMPLAYER_V2_1_PHASE_CLOSEOUT_V1",
+  "phase": "PHASE_1C_RIMAPI_BUILD_CONTRACT",
+  "task_id": "V2_1-RIMAPI-BUILD-CONTRACT-01",
+  "issue_ids": [
+    "RP2-018"
+  ],
+  "baseline_sha": "5b4a185db49da1c84913730729a207f75602b2d1",
+  "result": "PASS",
+  "files_changed": [
+    "PROJECT_STATE.md",
+    "artifacts/rimapi_build_contract/20260928_161738/ (new, force-added)"
+  ],
+  "commits": [],
+  "commits_note": "single docs commit 'docs: pin RIMAPI 1.10.0 build contract and capability matrix' contains this file; its SHA is reported in the console summary (a file cannot contain its own commit SHA)",
+  "tests": {
+    "ruff": "30 errors (pre-existing baseline, unchanged)",
+    "mypy": "11 errors in 3 files (pre-existing baseline, unchanged)",
+    "pytest": "1 failed / 1354 passed / 2 skipped (pre-existing test_faults_offline_suite_passes / commander_timeout; identical to Phase 1B baseline)",
+    "check_project_state": "PASS",
+    "src_changes": 0
+  },
+  "live_runs": {
+    "count": 1,
+    "session": "isolated -savedatafolder runtime/rimworld_data, BOT_DISPOSABLE_TEST",
+    "save": "phase1c_contract_A (byte copy of gateb_frozen_base, sha256 af6a572e...87ff)",
+    "load_to_playable_s": 12.1,
+    "post_load_state": {
+      "game_tick": 293469,
+      "living_colonists": 2,
+      "paused": false,
+      "program_state": "Playing",
+      "windows": [
+        "ImmediateWindow",
+        "EditWindow_Log",
+        "ImmediateWindow"
+      ]
+    },
+    "probe_requests": 144,
+    "probe_non_get_requests": 0,
+    "sse_window_s": 300.0,
+    "sse_event_type_counts": {
+      "connected": 1,
+      "gameState": 1,
+      "heartbeat": 100,
+      "colonist_ate": 1,
+      "message_received": 1
+    },
+    "action_executor_mutations": [
+      "load_game",
+      "quit_game"
+    ],
+    "stop": {
+      "result": "STOPPED",
+      "exited_gracefully": true,
+      "elapsed_s": 9.3
+    }
+  },
+  "metrics_before": {
+    "gate_b_endpoint_response_data_sha256": "9f527ab151bca55ff234ac06bea30e26d138ed87df4c752a2443a31e28ab7973",
+    "gate_b_endpoint_count": 191,
+    "normal_profile_protected_set_sha256": "ff3f6033af1e7d99d3981d2698cc39d5126cfd07687cb4e53bc5b795808dce3c"
+  },
+  "metrics_after": {
+    "endpoint_response_data_sha256": "9f527ab151bca55ff234ac06bea30e26d138ed87df4c752a2443a31e28ab7973",
+    "endpoint_catalog_matches_gate_b": true,
+    "endpoint_count": 191,
+    "counts_by_class": {
+      "MUTATION": 47,
+      "UNKNOWN": 3,
+      "DEV_ADMIN": 40,
+      "READ": 101
+    },
+    "allowlisted_in_catalog": 32,
+    "forbidden_in_catalog": 33,
+    "capability_counts_by_status": {
+      "VERIFIED_LIVE": 12,
+      "MISSING": 6,
+      "READ_ONLY": 2,
+      "ROUTE_PRESENT_UNVERIFIED": 19,
+      "UNSAFE_DEV_ONLY": 1
+    },
+    "build_identity_matches_gate_b": true,
+    "rimapi_dll_sha256": "daa5163cddef2521de391ada07ef63b3ebe03879774230ac97cb4d14e7387304",
+    "normal_profile_protected_set_sha256": "ff3f6033af1e7d99d3981d2698cc39d5126cfd07687cb4e53bc5b795808dce3c",
+    "guard_checks": {
+      "normal_profile_unchanged": true,
+      "frozen_base_save_unchanged": true,
+      "pre_existing_isolated_saves_unchanged_except_disposable": true,
+      "rimapi_mod_tree_unchanged": true,
+      "bridge_dll_unchanged": true,
+      "modsconfig_unchanged": true,
+      "prefs_unchanged": true,
+      "src_tree_unchanged": true,
+      "git_head_unchanged": true
+    }
+  },
+  "new_failures": [],
+  "profile_breach": false,
+  "action_executor_bypass": 0,
+  "research_inferences_used": [
+    "STATIC_BINARY: SSE event names letter_received/dialog_option_selected/... from RIMAPI.dll strings (not verified live)",
+    "INFERENCE_TO_TEST: game speed level from tick delta per wall second (~60 ticks/s observed at speed 1)",
+    "INFERENCE_TO_TEST: pause cause from is_paused + force_pause windows + pinned Prefs"
+  ],
+  "unresolved_unknowns": [
+    "U1_letter_received_live",
+    "U2_close_window_nodetree_semantics",
+    "U3_camera_screenshot_side_effects",
+    "U4_check_zone_side_effects",
+    "U5_docs_export",
+    "U6_run49_zero_colonists",
+    "U7_manual_priorities_mode",
+    "U8_dialog_option_selected_scope",
+    "U9_development_mode_true"
+  ],
+  "kill_conditions_triggered": [],
+  "secret_scan": {
+    "secret_values_checked": 1,
+    "pattern_checks": 2,
+    "hits": []
+  },
+  "interface_gap_result": "Only native dialog title/body/options + option choice MISSING (critical). Default NO_BRIDGE; no companion mod started. See INTERFACE_GAP_REPORT.json.",
+  "next_recommended_phase": "OPERATOR_DECISION: PHASE_2_TYPED_COMMITMENTS_MONITORING (dialogs stay hold/closeout) OR INTERFACE_GAP_DIALOG_WORK (dialogs-domain thaw ADR + separate GO for companion read route)",
+  "operator_go_required": true,
+  "utc": "2026-09-28T11:06:30.529999+00:00"
+}

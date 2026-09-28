@@ -1,0 +1,318 @@
+{
+  "schema": "RIMPLAYER_V2_1_SSE_EVENT_TYPES_V1",
+  "route": "GET /api/v1/events",
+  "http_status": 200,
+  "content_type": "text/event-stream",
+  "window_s": 300.0,
+  "started_utc": "2026-09-28T10:52:52.794960+00:00",
+  "finished_utc": "2026-09-28T10:57:53.213520+00:00",
+  "n_events": 104,
+  "observed_live": {
+    "connected": 1,
+    "gameState": 1,
+    "heartbeat": 100,
+    "colonist_ate": 1,
+    "message_received": 1
+  },
+  "first_sample_by_type": {
+    "connected": {
+      "message": "SSE connection established",
+      "timestamp": "2026-09-28T10:52:52.8156181Z",
+      "registeredEvents": [
+        "connected",
+        "gameState",
+        "gameUpdate",
+        "heartbeat",
+        "error"
+      ]
+    },
+    "gameState": {
+      "GameTick": 297449,
+      "ColonyWealth": 12368.502,
+      "ColonistCount": 2,
+      "Storyteller": "Randy",
+      "IsPaused": false,
+      "ProgramState": "Playing",
+      "CurrentView": "Map",
+      "IsSettingsOpen": false,
+      "IsModSettingsOpen": false,
+      "MapCount": 1
+    },
+    "heartbeat": {
+      "timestamp": "2026-09-28T10:52:52.9308847Z",
+      "tick": 297456
+    },
+    "colonist_ate": {
+      "colonist": {
+        "name": "Winnie",
+        "hungerBefore": 0.255998462,
+        "hungerAfter": 1.0
+      },
+      "food": {
+        "defName": "MealSurvivalPack",
+        "label": "packaged survival meal",
+        "nutrition": 0.9,
+        "foodType": "Meal"
+      },
+      "ticks": 299420
+    },
+    "message_received": {
+      "message": {
+        "text": "Pilar is no longer incapable of walking.",
+        "def": "PositiveEvent",
+        "historical": true
+      },
+      "targets": {
+        "primaryLabel": "Pilar",
+        "primaryDefName": "LabradorRetriever",
+        "primaryPos": "(105, 0, 110)",
+        "primaryMapId": 0
+      },
+      "ticks": 303785
+    }
+  },
+  "advertised_registered_events": [
+    "connected",
+    "gameState",
+    "gameUpdate",
+    "heartbeat",
+    "error"
+  ],
+  "static_binary_only_not_observed": [
+    "letter_received",
+    "dialog_option_selected",
+    "date_changed",
+    "fog_updated",
+    "game_loaded",
+    "game_saved",
+    "game_state",
+    "log_message",
+    "new_game_created"
+  ],
+  "static_binary_note": "Names from RIMAPI.dll strings (daa5163c...); STATIC_BINARY evidence, not verified live. letter_received requires a letter to fire inside a window.",
+  "heartbeat_interval_s": 3.0,
+  "state_polls": [
+    {
+      "t_rel_s": 0.09,
+      "tick": 297450,
+      "is_paused": false,
+      "colonist_count": 2,
+      "windows": [
+        "ImmediateWindow",
+        "EditWindow_Log",
+        "ImmediateWindow"
+      ]
+    },
+    {
+      "t_rel_s": 15.18,
+      "tick": 298355,
+      "is_paused": false,
+      "colonist_count": 2,
+      "windows": [
+        "ImmediateWindow",
+        "EditWindow_Log",
+        "ImmediateWindow"
+      ]
+    },
+    {
+      "t_rel_s": 30.27,
+      "tick": 299260,
+      "is_paused": false,
+      "colonist_count": 2,
+      "windows": [
+        "ImmediateWindow",
+        "EditWindow_Log",
+        "ImmediateWindow"
+      ]
+    },
+    {
+      "t_rel_s": 45.34,
+      "tick": 300164,
+      "is_paused": false,
+      "colonist_count": 2,
+      "windows": [
+        "ImmediateWindow",
+        "EditWindow_Log",
+        "ImmediateWindow"
+      ]
+    },
+    {
+      "t_rel_s": 60.43,
+      "tick": 301069,
+      "is_paused": false,
+      "colonist_count": 2,
+      "windows": [
+        "ImmediateWindow",
+        "EditWindow_Log",
+        "ImmediateWindow"
+      ]
+    },
+    {
+      "t_rel_s": 75.52,
+      "tick": 301974,
+      "is_paused": false,
+      "colonist_count": 2,
+      "windows": [
+        "ImmediateWindow",
+        "EditWindow_Log",
+        "ImmediateWindow"
+      ]
+    },
+    {
+      "t_rel_s": 90.61,
+      "tick": 302880,
+      "is_paused": false,
+      "colonist_count": 2,
+      "windows": [
+        "ImmediateWindow",
+        "EditWindow_Log",
+        "ImmediateWindow"
+      ]
+    },
+    {
+      "t_rel_s": 105.68,
+      "tick": 303785,
+      "is_paused": false,
+      "colonist_count": 2,
+      "windows": [
+        "ImmediateWindow",
+        "EditWindow_Log",
+        "ImmediateWindow",
+        "ImmediateWindow"
+      ]
+    },
+    {
+      "t_rel_s": 120.77,
+      "tick": 304689,
+      "is_paused": false,
+      "colonist_count": 2,
+      "windows": [
+        "ImmediateWindow",
+        "EditWindow_Log",
+        "ImmediateWindow"
+      ]
+    },
+    {
+      "t_rel_s": 135.86,
+      "tick": 305594,
+      "is_paused": false,
+      "colonist_count": 2,
+      "windows": [
+        "ImmediateWindow",
+        "EditWindow_Log",
+        "ImmediateWindow"
+      ]
+    },
+    {
+      "t_rel_s": 150.95,
+      "tick": 306498,
+      "is_paused": false,
+      "colonist_count": 2,
+      "windows": [
+        "ImmediateWindow",
+        "EditWindow_Log",
+        "ImmediateWindow"
+      ]
+    },
+    {
+      "t_rel_s": 166.04,
+      "tick": 307404,
+      "is_paused": false,
+      "colonist_count": 2,
+      "windows": [
+        "ImmediateWindow",
+        "EditWindow_Log",
+        "ImmediateWindow"
+      ]
+    },
+    {
+      "t_rel_s": 181.13,
+      "tick": 308309,
+      "is_paused": false,
+      "colonist_count": 2,
+      "windows": [
+        "ImmediateWindow",
+        "EditWindow_Log",
+        "ImmediateWindow"
+      ]
+    },
+    {
+      "t_rel_s": 196.22,
+      "tick": 309214,
+      "is_paused": false,
+      "colonist_count": 2,
+      "windows": [
+        "ImmediateWindow",
+        "EditWindow_Log",
+        "ImmediateWindow"
+      ]
+    },
+    {
+      "t_rel_s": 211.31,
+      "tick": 310119,
+      "is_paused": false,
+      "colonist_count": 2,
+      "windows": [
+        "ImmediateWindow",
+        "EditWindow_Log",
+        "ImmediateWindow"
+      ]
+    },
+    {
+      "t_rel_s": 226.39,
+      "tick": 311024,
+      "is_paused": false,
+      "colonist_count": 2,
+      "windows": [
+        "ImmediateWindow",
+        "EditWindow_Log",
+        "ImmediateWindow"
+      ]
+    },
+    {
+      "t_rel_s": 241.48,
+      "tick": 311929,
+      "is_paused": false,
+      "colonist_count": 2,
+      "windows": [
+        "ImmediateWindow",
+        "EditWindow_Log",
+        "ImmediateWindow"
+      ]
+    },
+    {
+      "t_rel_s": 256.57,
+      "tick": 312834,
+      "is_paused": false,
+      "colonist_count": 2,
+      "windows": [
+        "ImmediateWindow",
+        "EditWindow_Log",
+        "ImmediateWindow"
+      ]
+    },
+    {
+      "t_rel_s": 271.66,
+      "tick": 313739,
+      "is_paused": false,
+      "colonist_count": 2,
+      "windows": [
+        "ImmediateWindow",
+        "EditWindow_Log",
+        "ImmediateWindow"
+      ]
+    },
+    {
+      "t_rel_s": 286.75,
+      "tick": 314644,
+      "is_paused": false,
+      "colonist_count": 2,
+      "windows": [
+        "ImmediateWindow",
+        "EditWindow_Log",
+        "ImmediateWindow"
+      ]
+    }
+  ],
+  "dialog_or_letter_windows_seen": 0
+}

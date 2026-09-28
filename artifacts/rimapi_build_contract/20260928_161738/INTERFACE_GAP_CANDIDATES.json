@@ -1,0 +1,97 @@
+{
+  "schema": "RIMPLAYER_V2_1_INTERFACE_GAP_CANDIDATES_V1",
+  "utc": "2026-09-28T11:02:12.808469+00:00",
+  "default": "NO_BRIDGE",
+  "candidates": [
+    {
+      "capability": "dialog_title_body_options",
+      "critical": true,
+      "q1_other_rimapi_route": "NO: /ui/windows exposes window_type + force_pause only; /ui/dialog creates dialogs, does not read them.",
+      "q2_isolated_config": "NO: no Prefs/config exposes dialog content.",
+      "q3_deterministic_inference": "PARTIAL: window_type (e.g. Dialog_NodeTreeWithFactionInfo) + force_pause + preceding message/letter SSE identify the dialog class, not its options.",
+      "q4_os_readonly_observation": "YES (read-only): OS window capture already records options (run_14 00_DETECTED.png); text extraction would need OCR -> fragile.",
+      "q5_companion_mod_worthy": "YES if the operator wants the controller to answer dialogs: reading Window.* text/options is a few lines in a Harmony-free companion read route.",
+      "verdict": "INTERFACE_GAP"
+    },
+    {
+      "capability": "dialog_option_choose",
+      "critical": true,
+      "q1_other_rimapi_route": "NO: no choose route; /ui/window/close closes by type (semantics for NodeTree untested, U2).",
+      "q2_isolated_config": "NO.",
+      "q3_deterministic_inference": "NO: choosing cannot be inferred.",
+      "q4_os_readonly_observation": "NO: OS input injection would violate the no-focus/no-input posture.",
+      "q5_companion_mod_worthy": "YES, but only after the dialogs-domain thaw ADR; otherwise keep BLOCKING_DIALOG hold + closeout.",
+      "verdict": "INTERFACE_GAP (locked behind dialogs thaw ADR)"
+    },
+    {
+      "capability": "pause_cause",
+      "critical": true,
+      "q1_other_rimapi_route": "NO: no pause-owner field anywhere.",
+      "q2_isolated_config": "PARTIAL: Prefs pinned (automaticPauseMode=Never, pauseOnLoad=False, runInBackground=True) removes M1/M2 mechanisms.",
+      "q3_deterministic_inference": "YES (mostly): with Prefs pinned, is_paused=true + force_pause window => dialog pause; is_paused=true + no force_pause window => unowned (log + resume via set_speed, verified).",
+      "q4_os_readonly_observation": "Not needed.",
+      "q5_companion_mod_worthy": "NO for now: inference + pinned Prefs covers Gate B observations.",
+      "verdict": "NO_BRIDGE (deterministic inference)"
+    },
+    {
+      "capability": "letters_readback",
+      "critical": true,
+      "q1_other_rimapi_route": "PARTIAL: SSE letter_received (static evidence, route verified live, event not yet observed).",
+      "q2_isolated_config": "NO.",
+      "q3_deterministic_inference": "PARTIAL: message_received + /ui/alerts + /incidents history + creatures summary cover threat detection.",
+      "q4_os_readonly_observation": "YES: OS capture.",
+      "q5_companion_mod_worthy": "NO unless U1 shows letter_received does not fire.",
+      "verdict": "NO_BRIDGE pending U1 (passive SSE verification)"
+    },
+    {
+      "capability": "game_speed_readback",
+      "critical": false,
+      "q1_other_rimapi_route": "NO.",
+      "q2_isolated_config": "NO.",
+      "q3_deterministic_inference": "YES: tick delta per wall second across polls (observed ~60 ticks/s at speed 1).",
+      "q4_os_readonly_observation": "Not needed.",
+      "q5_companion_mod_worthy": "NO.",
+      "verdict": "NO_BRIDGE (deterministic inference)"
+    },
+    {
+      "capability": "screenshot_offscreen",
+      "critical": false,
+      "q1_other_rimapi_route": "UNKNOWN: POST /camera/screenshot not probed (U3); /native is DEV_ADMIN.",
+      "q2_isolated_config": "NO.",
+      "q3_deterministic_inference": "n/a",
+      "q4_os_readonly_observation": "YES: OS PrintWindow-style capture works minimized/unfocused (Gate B incidents).",
+      "q5_companion_mod_worthy": "NO.",
+      "verdict": "NO_BRIDGE (OS read-only capture)"
+    },
+    {
+      "capability": "manual_priorities_mode",
+      "critical": false,
+      "q1_other_rimapi_route": "NO.",
+      "q2_isolated_config": "NO: not in Prefs; it is a per-save game setting.",
+      "q3_deterministic_inference": "PARTIAL: set ranked priorities and read back work_priorities values; mode itself unreadable.",
+      "q4_os_readonly_observation": "PARTIAL: Work tab screenshot would need opening the tab (UI mutation).",
+      "q5_companion_mod_worthy": "MAYBE later (tiny read+toggle route) if ranked priorities matter for Phase 2 play quality.",
+      "verdict": "DEFER (not blocking)"
+    },
+    {
+      "capability": "bed_ownership",
+      "critical": false,
+      "q1_other_rimapi_route": "NO: only medical bed-rest.",
+      "q2_isolated_config": "NO.",
+      "q3_deterministic_inference": "NO.",
+      "q4_os_readonly_observation": "NO.",
+      "q5_companion_mod_worthy": "LOW priority.",
+      "verdict": "DEFER (not blocking)"
+    },
+    {
+      "capability": "policy_assignment",
+      "critical": false,
+      "q1_other_rimapi_route": "NO: policies readable only.",
+      "q2_isolated_config": "NO.",
+      "q3_deterministic_inference": "n/a",
+      "q4_os_readonly_observation": "NO.",
+      "q5_companion_mod_worthy": "LOW priority.",
+      "verdict": "DEFER (not blocking)"
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "schema": "RIMPLAYER_V2_1_ARTIFACT_MANIFEST_V1",
+  "stamp": "20260928_161738",
+  "utc": "2026-09-28T11:06:30.532435+00:00",
+  "files": [
+    {
+      "path": "CAPABILITY_MATRIX.json",
+      "bytes": 27015,
+      "sha256": "899bd205326afda54c8bdcbf8cacf3ee36b5a02f825933ae34351d4137197450"
+    },
+    {
+      "path": "CLOSEOUT.json",
+      "bytes": 4877,
+      "sha256": "b57a1236fea02d39ffae1b75d76ec01d071a95227e3ebfecb0f3f47098a75665"
+    },
+    {
+      "path": "INTERFACE_GAP_CANDIDATES.json",
+      "bytes": 5245,
+      "sha256": "3d529c7d8c0955aede6e5c4fc77d0a45ae1d58f63fd3972b96b118d524550cd4"
+    },
+    {
+      "path": "INTERFACE_GAP_REPORT.json",
+      "bytes": 1828,
+      "sha256": "2bb19d8224b2fa2da25b0addbe407e96c82d21259600af5db6a5ee549a2093e2"
+    },
+    {
+      "path": "ledger/phase1c_ledger.sqlite3",
+      "bytes": 274432,
+      "sha256": "61f7ec2920470e53ae55d75eb80421980f7415b9cff8fc6a7ac9f19689015350"
+    },
+    {
+      "path": "ledger/phase1c_ledger.sqlite3-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "ledger/phase1c_ledger.sqlite3-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "NORMALIZED_ENDPOINTS.json",
+      "bytes": 163236,
+      "sha256": "656d06ad08713cc48f7132331add7bfcc633c3010f4594afa87565e1e1ae5283"
+    },
+    {
+      "path": "PROBE_LOG.jsonl",
+      "bytes": 45137,
+      "sha256": "9af0cf9b3104dc0b71c1f9bb9a5988cb265a2ad5ad5d2b590459196039cc39f6"
+    },
+    {
+      "path": "PROFILE_HASHES_AFTER.json",
+      "bytes": 1135,
+      "sha256": "fcad020ffa6d836519022df610c91483c64664d3d07f8271b9203d2a8d2abb7d"
+    },
+    {
+      "path": "PROFILE_HASHES_BEFORE.json",
+      "bytes": 1135,
+      "sha256": "c0f24bb29530d35f0bfd0797f5bd1a0761c0f50926e4a02dff3a2cf5f9beaf2b"
+    },
+    {
+      "path": "RAW_ENDPOINTS.json",
+      "bytes": 38174,
+      "sha256": "1e0ff756a502bbb413f8b3c070556d74636972f002501a271c0c1ea539e6e32d"
+    },
+    {
+      "path": "RIMAPI_BUILD_IDENTITY.json",
+      "bytes": 5274,
+      "sha256": "db11c7599cc8188f45f4b05bdc0c2b1b83d208aff8e8305253ddfe698469923a"
+    },
+    {
+      "path": "RIMAPI_DLL.sha256",
+      "bytes": 678,
+      "sha256": "08f39cfd55324f0dc9426efe7d90c593c54e98a89e8218ca1193bf7eaf2c9bf4"
+    },
+    {
+      "path": "scripts/build_contract.py",
+      "bytes": 40752,
+      "sha256": "aaf7f05c4fe939c4331cbe4babc21affc979eccd31c80f12c05e2cae2251d605"
+    },
+    {
+      "path": "scripts/common.py",
+      "bytes": 7138,
+      "sha256": "d6aabc74fe1941b6fd2fdff8d7b3cc6e4dfdade386a9246b48dde50880ab67b0"
+    },
+    {
+      "path": "scripts/finalize.py",
+      "bytes": 6466,
+      "sha256": "4ea0e217f6d21a12f3f3fdc392c5fae3ded6b809bbf07098fafc7c8a24718c73"
+    },
+    {
+      "path": "scripts/guard.py",
+      "bytes": 5160,
+      "sha256": "07aa4b199cf710bd2b57d82b968449fba641d0a3c6f544da4cdbf491ac22e8db"
+    },
+    {
+      "path": "scripts/identity.py",
+      "bytes": 5272,
+      "sha256": "48db26a7b1f5c12765af458f20c58fe1046d8c7b772e54c2e0db9ba4d85643fd"
+    },
+    {
+      "path": "scripts/launch_load.py",
+      "bytes": 10146,
+      "sha256": "f6b0128a81b397b84baacc4e818519a7b5895d34936e2cb258ca1cc900f7600a"
+    },
+    {
+      "path": "scripts/ledger_evidence.py",
+      "bytes": 3282,
+      "sha256": "60dc149332b98299a93eb1c7da97f352c359fd6880e6e9f76f2e4aeeb9c1521c"
+    },
+    {
+      "path": "scripts/ledger_summary.py",
+      "bytes": 1044,
+      "sha256": "a4809b57f442083e2f45957b410b4abb7f4469bd6d3a18dead4417728de3ccf6"
+    },
+    {
+      "path": "scripts/probe.py",
+      "bytes": 21674,
+      "sha256": "a5df3a09ed72b948bf2b99ae6062c45887ef394573e144050747f91f949599a9"
+    },
+    {
+      "path": "scripts/stop_rw.py",
+      "bytes": 5858,
+      "sha256": "0f68c2bdfb1aae8d6f37306443dc24322ac65db18223ff97d019899f59b3e653"
+    },
+    {
+      "path": "SSE_EVENT_TYPES.json",
+      "bytes": 7176,
+      "sha256": "4bd8677b4fd062a3d3922cdbbdb426de9f2e814b398e7241e11b86ef1c0718dc"
+    },
+    {
+      "path": "UNKNOWN_CAPABILITIES.json",
+      "bytes": 2814,
+      "sha256": "28035b02c5144105b549a14f25b8a38d4010c39f43f05e88bfb3f6ead20d5668"
+    },
+    {
+      "path": "work/GUARD_AFTER.json",
+      "bytes": 20486,
+      "sha256": "7122cdb867d818fbce02d4dc818f803c0600593b48bbe30e24eb7d1c7e158b03"
+    },
+    {
+      "path": "work/GUARD_BEFORE.json",
+      "bytes": 20019,
+      "sha256": "929152808315abdd01bb07f7749b40bd4e357af20d773774f23c7673950699c0"
+    },
+    {
+      "path": "work/IDENTITY_PRELAUNCH.json",
+      "bytes": 17325,
+      "sha256": "9f1c4583578e298ecd8ae0b671610d7157899a930d1dbdb0738216cabeef575f"
+    },
+    {
+      "path": "work/LAUNCH_LOAD.json",
+      "bytes": 2505,
+      "sha256": "42a32914ce774734acdf9e5e8b9b4f08fcee4a5fcf5da0c69ca183a1e7d3c38b"
+    },
+    {
+      "path": "work/launch_load.log",
+      "bytes": 2322,
+      "sha256": "7d347a7569d262a68452ae805d416f416352fb07f338566cd1944cdbf157c14a"
+    },
+    {
+      "path": "work/LEDGER_EVIDENCE_GATE_B.json",
+      "bytes": 4508,
+      "sha256": "459cb12ae1d1ee49d005b32dcd1dd4b6dade86d48400baed4b9e47abe057c5d4"
+    },
+    {
+      "path": "work/LEDGER_PHASE1C.json",
+      "bytes": 1394,
+      "sha256": "3963d7b6571c592ac7e4ab83166236b8b85fbfe65047198f5ef895e0430c5069"
+    },
+    {
+      "path": "work/PROBE_RESULTS.json",
+      "bytes": 208657,
+      "sha256": "0459ca35de11e090c96f1bbe8a4eb6e1982b2df61094713015d6511ab6408cb7"
+    },
+    {
+      "path": "work/probe_stdout.log",
+      "bytes": 1398,
+      "sha256": "b746363847d568d03ef3e16e93ec4d78d500571cc1af6b0720bc2c5a9eeafdbc"
+    },
+    {
+      "path": "work/SSE_EVENTS.jsonl",
+      "bytes": 17445,
+      "sha256": "b31a162b0e6c0420a57b1a3382e3a61e4d5ee5ec514a30962756f558c223be0e"
+    },
+    {
+      "path": "work/STOP.json",
+      "bytes": 725,
+      "sha256": "a75e2bd0865de353fa930290a3831d64d31e412e829226bec36241313d99eb8e"
+    },
+    {
+      "path": "work/stop.log",
+      "bytes": 208,
+      "sha256": "f8c7fcce30f9a9720106ca07aa6cdde3467be73439b758f6f5055e71c9e747fb"
+    },
+    {
+      "path": "work/TESTS.json",
+      "bytes": 340,
+      "sha256": "3336c2df70b8bae131d639f20a3f5291a308cf17540c37a3d1b5835bbeb8e58e"
+    }
+  ]
+}

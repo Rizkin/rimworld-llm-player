@@ -1,0 +1,5461 @@
+{
+  "schema": "RIMPLAYER_V2_1_NORMALIZED_ENDPOINTS_V1",
+  "utc": "2026-09-28T11:02:12.802866+00:00",
+  "source": "RAW_ENDPOINTS.json (live, this phase)",
+  "response_data_sha256": "9f527ab151bca55ff234ac06bea30e26d138ed87df4c752a2443a31e28ab7973",
+  "count": 191,
+  "counts_by_class": {
+    "MUTATION": 47,
+    "UNKNOWN": 3,
+    "DEV_ADMIN": 40,
+    "READ": 101
+  },
+  "counts_by_method": {
+    "POST": 79,
+    "GET": 105,
+    "DELETE": 4,
+    "PUT": 3
+  },
+  "allowlisted_in_catalog": 32,
+  "allowlisted_outside_rimapi_catalog": [
+    "POST /api/extensions/rimplayer-bridge/naming/faction",
+    "POST /api/extensions/rimplayer-bridge/naming/faction-and-settlement",
+    "POST /api/extensions/rimplayer-bridge/naming/settlement"
+  ],
+  "forbidden_in_catalog": 33,
+  "mutation_not_allowlisted": [
+    "DELETE /api/v1/buildings/bills/remove",
+    "POST /api/v1/camera/change/position",
+    "POST /api/v1/camera/change/zoom",
+    "POST /api/v1/camera/follow/pawn",
+    "POST /api/v1/camera/stream/setup",
+    "POST /api/v1/camera/stream/start",
+    "POST /api/v1/camera/stream/stop",
+    "POST /api/v1/client/learning/mark-learned",
+    "POST /api/v1/colonist/time-assignment",
+    "POST /api/v1/colonists/work-priority",
+    "POST /api/v1/deselect",
+    "POST /api/v1/game/select-area",
+    "POST /api/v1/game/send/letter",
+    "POST /api/v1/open-tab",
+    "POST /api/v1/select",
+    "POST /api/v1/ui/announce",
+    "POST /api/v1/ui/dialog",
+    "POST /api/v1/ui/message",
+    "PUT /api/v1/buildings/bill/reorder"
+  ],
+  "dev_admin_allowlisted": [
+    "POST /api/v1/cache/clear",
+    "POST /api/v1/cache/disable",
+    "POST /api/v1/cache/enable"
+  ],
+  "class_legend": {
+    "READ": "GET query/detail/image, no documented side effect",
+    "MUTATION": "changes game/UI/session state",
+    "DEV_ADMIN": "god-mode, dev tools, server/mod config, or host file side effects",
+    "UNKNOWN": "side effects unclear from method+path+bundled docs; not probed"
+  },
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/api/v1/camera/change/zoom",
+      "category": "CameraController",
+      "description": "Change game camera zoom",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "CAMERA_UI"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/camera/change/position",
+      "category": "CameraController",
+      "description": "Change game camera position",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "CAMERA_UI"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/camera/follow/pawn",
+      "category": "CameraController",
+      "description": "Jump/follow the camera to a pawn by id (cinematic capture).",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "CAMERA_UI"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/camera/screenshot",
+      "category": "CameraController",
+      "description": "Capture a screenshot of the game view. Supports resizing and format changes.",
+      "is_deprecated": false,
+      "class": "UNKNOWN",
+      "classification_basis": "POST; description says capture + resize/format; side effects (camera/UI state) not documented; not probed",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/camera/screenshot/native",
+      "category": "CameraController",
+      "description": "Moves the camera and saves a high-quality screenshot directly to the host machine's hard drive.",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "writes a file to an arbitrary host path and moves the camera (bundled docs)",
+      "risk_tags": [
+        "ADMIN"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/camera/stream/start",
+      "category": "CameraController",
+      "description": "Start game camera stream",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "HOST_SIDE_EFFECT",
+        "NETWORK_LISTENER"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/camera/stream/stop",
+      "category": "CameraController",
+      "description": "Stop game camera stream",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "HOST_SIDE_EFFECT"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/camera/stream/setup",
+      "category": "CameraController",
+      "description": "Set game camera stream configuration",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "HOST_SIDE_EFFECT",
+        "NETWORK_LISTENER"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/camera/stream/status",
+      "category": "CameraController",
+      "description": "Get game camera stream status",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 231,
+            "top_level_shape": [
+              "is_streaming",
+              "config"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ui/alerts",
+      "category": "UIController",
+      "description": "Retrieve a list of all currently active right-hand screen alerts (e.g., 'Need Defenses', 'Major Break Risk').",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 2360,
+            "top_level_shape": [
+              "list_len",
+              "item"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ui/message",
+      "category": "UIController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "UI_INJECTION"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ui/dialog",
+      "category": "UIController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "UI_INJECTION"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ui/windows",
+      "category": "UIController",
+      "description": "List currently open windows and whether each force-pauses the game.",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 255,
+            "top_level_shape": [
+              "list_len",
+              "item"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ui/window/close",
+      "category": "UIController",
+      "description": "Close open windows by type name, or (default) every force-pause window \u2014 used to auto-dismiss the colony-name and debug-log popups during unattended runs.",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "UI_WINDOW"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "close_window"
+      ],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/cache/enable",
+      "category": "ServerCacheController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "server cache configuration (diagnostic)",
+      "risk_tags": [
+        "ADMIN"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "cache_enable"
+      ],
+      "allowlist_diagnostic_only": true,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/cache/disable",
+      "category": "ServerCacheController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "server cache configuration (diagnostic)",
+      "risk_tags": [
+        "ADMIN"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "cache_disable"
+      ],
+      "allowlist_diagnostic_only": true,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cache/status",
+      "category": "ServerCacheController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": true,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 367,
+            "top_level_shape": [
+              "enabled",
+              "statistics"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/cache/clear",
+      "category": "ServerCacheController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "server cache configuration (diagnostic)",
+      "risk_tags": [
+        "ADMIN"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "cache_clear"
+      ],
+      "allowlist_diagnostic_only": true,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/lords/create",
+      "category": "LordController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "creates AI lord jobs (god-mode)",
+      "risk_tags": [
+        "GOD_MODE"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/item/image",
+      "category": "ImageController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "name": "ComponentIndustrial"
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 5471,
+            "top_level_shape": [
+              "result",
+              "image_base64"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/terrain/image",
+      "category": "ImageController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "name": "Soil"
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 2866567,
+            "top_level_shape": [
+              "result",
+              "image_base64"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/item/change/image",
+      "category": "ImageController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "texture/image override",
+      "risk_tags": [
+        "ADMIN"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/client/learning/defs",
+      "category": "LearningController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 1503,
+            "top_level_shape": [
+              "list_len",
+              "item"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/client/learning/all",
+      "category": "LearningController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 30176,
+            "top_level_shape": [
+              "list_len",
+              "item"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/client/learning/active",
+      "category": "LearningController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 2728,
+            "top_level_shape": [
+              "list_len",
+              "item"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/client/learning/concept",
+      "category": "LearningController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "def_name": "Drafting"
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 522,
+            "top_level_shape": [
+              "def_name",
+              "label",
+              "help_text",
+              "knowledge_progress",
+              "is_completed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/client/learning/mark-learned",
+      "category": "LearningController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "TUTOR_STATE"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ui/announce",
+      "category": "OverlayController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "UI_INJECTION"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/buildings/bills",
+      "category": "BillController",
+      "description": "List all bills on a work table",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 404,
+            "success": false,
+            "errors": [
+              "Internal server error: Required parameter 'building_id' was not found or is empty."
+            ],
+            "bytes": 170,
+            "top_level_shape": "null"
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/buildings/bills/add",
+      "category": "BillController",
+      "description": "Create a new bill on a work table",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "GAMEPLAY"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "bill_add"
+      ],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/buildings/bills/remove",
+      "category": "BillController",
+      "description": "Clear all bills from a work table",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "DELETE changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "GAMEPLAY"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/buildings/bill",
+      "category": "BillController",
+      "description": "Get a specific bill on a work table",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 404,
+            "success": false,
+            "errors": [
+              "Internal server error: Required parameter 'building_id' was not found or is empty."
+            ],
+            "bytes": 169,
+            "top_level_shape": "null"
+          }
+        ]
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/buildings/bill/update",
+      "category": "BillController",
+      "description": "Update a bill on a work table",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "PUT changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "GAMEPLAY"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "bill_update"
+      ],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/buildings/bill/remove",
+      "category": "BillController",
+      "description": "Delete a bill from a work table",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "DELETE changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "GAMEPLAY"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "bill_delete"
+      ],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/buildings/bill/reorder",
+      "category": "BillController",
+      "description": "Reorder a bill on a work table",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "PUT changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "GAMEPLAY"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/buildings/bill/suspend",
+      "category": "BillController",
+      "description": "Suspend or resume a bill on a work table",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "PUT changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "GAMEPLAY"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "bill_suspend"
+      ],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/buildings/recipes",
+      "category": "BillController",
+      "description": "Get available recipes for a work table",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 404,
+            "success": false,
+            "errors": [
+              "Internal server error: Required parameter 'building_id' was not found or is empty."
+            ],
+            "bytes": 170,
+            "top_level_shape": "null"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/work-tables",
+      "category": "BillController",
+      "description": "Get all work tables on a map",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "map_id": 0
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 95,
+            "top_level_shape": [
+              "list_len",
+              "item"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/builder/copy",
+      "category": "BuilderController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "map copy (god-mode construction)",
+      "risk_tags": [
+        "GOD_MODE"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/builder/paste",
+      "category": "BuilderController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "map paste / instant construction (god-mode)",
+      "risk_tags": [
+        "GOD_MODE"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/builder/blueprint",
+      "category": "BuilderController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "GAMEPLAY"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "blueprint_place"
+      ],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/builder/check-zone",
+      "category": "BuilderController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "UNKNOWN",
+      "classification_basis": "POST validation route; bundled docs do not state it is side-effect free; not probed (allowlisted as zone_validate)",
+      "risk_tags": [],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "zone_validate"
+      ],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/quests",
+      "category": "GameEventsController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "map_id": 0
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 136,
+            "top_level_shape": [
+              "active_quests",
+              "historical_quests"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/incidents",
+      "category": "GameEventsController",
+      "description": "Get map incidents",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "map_id": 0
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 789,
+            "top_level_shape": [
+              "incidents"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/lords",
+      "category": "GameEventsController",
+      "description": "Get lords on map (AI raid managing objects)",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "map_id": 0
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 455,
+            "top_level_shape": [
+              "list_len",
+              "item"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/incident/trigger",
+      "category": "GameEventsController",
+      "description": "Trigger game incident",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "incident spawning (god-mode)",
+      "risk_tags": [
+        "GOD_MODE"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/incidents/top",
+      "category": "GameEventsController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "limit": 5
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 95,
+            "top_level_shape": [
+              "list_len",
+              "item"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/incident/chance",
+      "category": "GameEventsController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "incident_def_name": "RaidEnemy"
+            },
+            "http_status": 500,
+            "success": false,
+            "errors": [
+              "Error calculating chance: Object reference not set to an instance of an object"
+            ],
+            "bytes": 166,
+            "top_level_shape": "null"
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/order/designate/area",
+      "category": "OrderController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "GAMEPLAY"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "designate_area",
+        "safe_hunt",
+        "tree_harvest"
+      ],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/research/progress",
+      "category": "ResearchController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 423,
+            "top_level_shape": [
+              "name",
+              "label",
+              "progress",
+              "research_points",
+              "description",
+              "is_finished",
+              "can_start_now",
+              "player_has_any_appropriate_research_bench",
+              "required_analyzed_thing_count",
+              "analyzed_things_completed",
+              "prerequisites",
+              "hidden_prerequisites",
+              "required_by_this",
+              "progress_percent"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/research/finished",
+      "category": "ResearchController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 231,
+            "top_level_shape": [
+              "finished_projects"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/research/tree",
+      "category": "ResearchController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 77763,
+            "top_level_shape": [
+              "projects"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/research/project",
+      "category": "ResearchController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "name": "Microelectronics"
+            },
+            "http_status": 500,
+            "success": false,
+            "errors": [
+              "Couldn't find research project with name: Microelectronics"
+            ],
+            "bytes": 146,
+            "top_level_shape": "null"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/research/summary",
+      "category": "ResearchController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 5878,
+            "top_level_shape": [
+              "finished_projects_count",
+              "total_projects_count",
+              "available_projects_count",
+              "by_tech_level",
+              "by_tab"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/research/target",
+      "category": "ResearchController",
+      "description": "Set the current research project by defName",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "GAMEPLAY"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "set_research"
+      ],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/research/stop",
+      "category": "ResearchController",
+      "description": "Stop the currently active research project",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "GAMEPLAY"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "stop_research"
+      ],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/traders/defs",
+      "category": "TradeController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 19905,
+            "top_level_shape": [
+              "list_len",
+              "item"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/colonists",
+      "category": "PawnController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 374,
+            "top_level_shape": [
+              "list_len",
+              "item"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/colonists/positions",
+      "category": "PawnController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 172,
+            "top_level_shape": [
+              "list_len",
+              "item"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/colonist",
+      "category": "PawnController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "id": 25414
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 228,
+            "top_level_shape": [
+              "id",
+              "name",
+              "gender",
+              "age",
+              "health",
+              "mood",
+              "hunger",
+              "position"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/colonists/detailed",
+      "category": "PawnController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 17111,
+            "top_level_shape": [
+              "list_len",
+              "item"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/colonist/detailed",
+      "category": "PawnController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "id": 25414
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 6516,
+            "top_level_shape": [
+              "colonist",
+              "body_size",
+              "sleep",
+              "comfort",
+              "beauty",
+              "joy",
+              "energy",
+              "drugs_desire",
+              "surrounding_beauty",
+              "fresh_air",
+              "colonist_work_info",
+              "policies_info",
+              "colonist_medical_info",
+              "social_info"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/colonists/detailed",
+      "category": "PawnController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 17087,
+            "top_level_shape": [
+              "list_len",
+              "item"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/colonist/detailed",
+      "category": "PawnController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "id": 25414
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 6507,
+            "top_level_shape": [
+              "pawn",
+              "detailes"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/colonist/opinion-about",
+      "category": "PawnController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "id": 25414,
+              "other_id": 670
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 129,
+            "top_level_shape": [
+              "opinion",
+              "opinion_about_me"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/colonist/inventory",
+      "category": "PawnController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "id": 25414
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 2525,
+            "top_level_shape": [
+              "items",
+              "apparels",
+              "equipment"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/colonist/body/image",
+      "category": "PawnController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "id": 25414
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 95,
+            "top_level_shape": []
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/pawn/portrait/image",
+      "category": "PawnController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "pawn_id": 25414,
+              "width": 64,
+              "height": 64,
+              "direction": "South"
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 5343,
+            "top_level_shape": [
+              "result",
+              "image_base64"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/trait-def",
+      "category": "PawnController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "name": "Ascetic"
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 726,
+            "top_level_shape": [
+              "def_name",
+              "label",
+              "description",
+              "degree_datas",
+              "conflicting_traits",
+              "disabled_work_types",
+              "disabled_work_tags"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/time-assignments",
+      "category": "PawnController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 182,
+            "top_level_shape": [
+              "list_len",
+              "item"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/colonist/time-assignment",
+      "category": "PawnController",
+      "description": "Schedule pawn assignment during provided hour",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "GAMEPLAY"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/outfits",
+      "category": "PawnController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 7314,
+            "top_level_shape": [
+              "list_len",
+              "item"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/work-list",
+      "category": "PawnController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 352,
+            "top_level_shape": [
+              "work"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/colonist/work-priority",
+      "category": "PawnController",
+      "description": "Set pawn work priorities",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "GAMEPLAY"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "set_work_priority"
+      ],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/colonists/work-priority",
+      "category": "PawnController",
+      "description": "Set multiple work priorities to several pawns",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "GAMEPLAY"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/make/equip",
+      "category": "PawnController",
+      "description": "Set multiple work priorities to several pawns",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "GAMEPLAY"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "equip_specialized"
+      ],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawn/edit/basic",
+      "category": "PawnEditController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "PawnEditController direct pawn editing (god-mode)",
+      "risk_tags": [
+        "GOD_MODE"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawn/edit/health",
+      "category": "PawnEditController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "PawnEditController direct pawn editing (god-mode)",
+      "risk_tags": [
+        "GOD_MODE"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawn/edit/needs",
+      "category": "PawnEditController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "PawnEditController direct pawn editing (god-mode)",
+      "risk_tags": [
+        "GOD_MODE"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawn/edit/skills",
+      "category": "PawnEditController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "PawnEditController direct pawn editing (god-mode)",
+      "risk_tags": [
+        "GOD_MODE"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawn/edit/traits",
+      "category": "PawnEditController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "PawnEditController direct pawn editing (god-mode)",
+      "risk_tags": [
+        "GOD_MODE"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawn/edit/inventory",
+      "category": "PawnEditController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "PawnEditController direct pawn editing (god-mode)",
+      "risk_tags": [
+        "GOD_MODE"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawn/edit/apparel",
+      "category": "PawnEditController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "PawnEditController direct pawn editing (god-mode)",
+      "risk_tags": [
+        "GOD_MODE"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawn/edit/status",
+      "category": "PawnEditController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "GAMEPLAY",
+        "GOD_MODE_FIELDS_IN_DTO"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "set_draft"
+      ],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawn/edit/position",
+      "category": "PawnEditController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "PawnEditController direct pawn editing (god-mode)",
+      "risk_tags": [
+        "GOD_MODE"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawn/edit/faction",
+      "category": "PawnEditController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "PawnEditController direct pawn editing (god-mode)",
+      "risk_tags": [
+        "GOD_MODE"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/pawns/details",
+      "category": "PawnInfoController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 404,
+            "success": false,
+            "errors": [
+              "Internal server error: Required parameter 'id' was not found or is empty."
+            ],
+            "bytes": 161,
+            "top_level_shape": "null"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/pawns/inventory",
+      "category": "PawnInfoController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 404,
+            "success": false,
+            "errors": [
+              "Internal server error: Required parameter 'id' was not found or is empty."
+            ],
+            "bytes": 161,
+            "top_level_shape": "null"
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawn/job",
+      "category": "PawnJobController",
+      "description": "Assign a job to a pawn by JobDef name, with optional target",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "GAMEPLAY"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "attack",
+        "direct_pawn_job",
+        "equip_generic_job",
+        "goto",
+        "seek_temperature_safety"
+      ],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawn/medical/tend",
+      "category": "PawnJobController",
+      "description": "Assign a doctor to tend a patient",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "GAMEPLAY"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "medical_tend"
+      ],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawn/medical/bed-rest",
+      "category": "PawnJobController",
+      "description": "Assign a pawn to bed rest, optionally specifying a bed",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "GAMEPLAY"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "bed_rest"
+      ],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/game/defs/interactions",
+      "category": "PawnSocialController",
+      "description": "Retrieves a list of all valid InteractionDef names in the game.",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 3782,
+            "top_level_shape": [
+              "list_len",
+              "item"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/pawns/interactions",
+      "category": "PawnSocialController",
+      "description": "Gets the real-time interaction readiness of a specific pawn.",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "pawn_id": 25414
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 185,
+            "top_level_shape": [
+              "can_interact",
+              "cooldown_ticks",
+              "cooldown_days",
+              "last_interaction_ticks"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/pawns/interactions/log",
+      "category": "PawnSocialController",
+      "description": "Retrieves the recent interaction history for a specific pawn.",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "pawn_id": 25414,
+              "limit": 5
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 439,
+            "top_level_shape": [
+              "pawn_id",
+              "interactions",
+              "count"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/pawns/relations",
+      "category": "PawnSocialController",
+      "description": "Retrieves all established familial and romantic relationships for this pawn.",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "pawn_id": 25414
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 943,
+            "top_level_shape": [
+              "pawn_id",
+              "relations"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/pawns/opinions",
+      "category": "PawnSocialController",
+      "description": "Retrieves a list of this pawn's numerical opinion toward every other colonist on the map.",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "pawn_id": 25414
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 94,
+            "top_level_shape": [
+              "list_len",
+              "item"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawns/interactions/force",
+      "category": "PawnSocialController",
+      "description": "Forces a specific social interaction to occur immediately between two pawns.",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "forced social interaction (god-mode)",
+      "risk_tags": [
+        "GOD_MODE"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawns/relations/add",
+      "category": "PawnSocialController",
+      "description": "Instantly creates a permanent social bond between two pawns.",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "instant permanent relation (god-mode)",
+      "risk_tags": [
+        "GOD_MODE"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/pawns/relations/remove",
+      "category": "PawnSocialController",
+      "description": "Severs a specific social bond between two pawns.",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "relation removal (god-mode)",
+      "risk_tags": [
+        "GOD_MODE"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/pawn/spawn",
+      "category": "PawnSpawnController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "pawn spawning (god-mode)",
+      "risk_tags": [
+        "GOD_MODE"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/dev/console",
+      "category": "DevToolsController",
+      "description": "Send message to the debug console",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "DevToolsController route",
+      "risk_tags": [
+        "ADMIN"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/dev/materials-atlas",
+      "category": "DevToolsController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "DevToolsController route",
+      "risk_tags": [
+        "ADMIN"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "DEV_ADMIN (DevToolsController); not probed"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/dev/materials-atlas/clear",
+      "category": "DevToolsController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "DevToolsController route",
+      "risk_tags": [
+        "ADMIN"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/dev/stuff/color",
+      "category": "DevToolsController",
+      "description": "Change stuff color",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "DevToolsController route",
+      "risk_tags": [
+        "ADMIN"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/dev/endpoints",
+      "category": "DevToolsController",
+      "description": "Get list of all registered endpoints",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "DevToolsController route",
+      "risk_tags": [
+        "ADMIN"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "http_status": 200,
+            "note": "called exactly once (operator-authorized); RAW_ENDPOINTS.json"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/version",
+      "category": "GameController",
+      "description": "Get versions of: game, mod, API",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "http_status": 200,
+            "note": "step 1 live identity"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/game/state",
+      "category": "GameController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 313,
+            "top_level_shape": [
+              "game_tick",
+              "colony_wealth",
+              "colonist_count",
+              "storyteller",
+              "is_paused",
+              "program_state",
+              "current_view",
+              "is_settings_open",
+              "is_mod_settings_open",
+              "map_count"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/mods/configure",
+      "category": "GameController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "arbitrary mod configuration",
+      "risk_tags": [
+        "ADMIN"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mods/list",
+      "category": "GameController",
+      "description": "Get list of active mods or single mod info if package_id/uid is provided",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "http_status": 200,
+            "note": "step 1 live identity"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mods/info",
+      "category": "GameController",
+      "description": "Get single mod info by package_id or uid",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "package_id": "RedEyeDev.RIMAPI"
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 423,
+            "top_level_shape": [
+              "name",
+              "package_id",
+              "load_order",
+              "author",
+              "description",
+              "url",
+              "version",
+              "supported_versions",
+              "root_dir"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mods/preview",
+      "category": "GameController",
+      "description": "Get mod preview image as base64",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "package_id": "RedEyeDev.RIMAPI"
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 85707,
+            "top_level_shape": "str"
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/game/select-area",
+      "category": "GameController",
+      "description": "Select an area on the map",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "UI_SELECTION"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/select",
+      "category": "GameController",
+      "description": "Select game object",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "UI_SELECTION"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/deselect",
+      "category": "GameController",
+      "description": "Clear game selection",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "UI_SELECTION"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/open-tab",
+      "category": "GameController",
+      "description": "Open interface tab",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "UI_SELECTION"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/def/all",
+      "category": "GameController",
+      "description": "Get all game definitions with optional filtering",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 3271792,
+            "top_level_shape": [
+              "things_defs",
+              "incidents_defs",
+              "conditions_defs",
+              "pawn_kind_defs",
+              "trait_defs",
+              "research_defs",
+              "hediff_defs",
+              "skill_defs",
+              "work_type_defs",
+              "need_defs",
+              "stat_defs",
+              "world_object_defs",
+              "biome_defs",
+              "terrain_defs",
+              "recipe_defs",
+              "body_defs",
+              "body_part_defs",
+              "faction_defs",
+              "sound_defs",
+              "designation_category_defs",
+              "joy_kind_defs",
+              "meme_defs",
+              "precept_defs",
+              "ability_defs",
+              "gene_defs",
+              "weather_defs",
+              "room_role_defs",
+              "room_stat_defs",
+              "mental_state_defs",
+              "drug_policy_defs",
+              "plant_defs",
+              "animal_defs",
+              "storyteller_defs",
+              "difficulty_defs",
+              "job_defs"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/game/send/letter",
+      "category": "GameController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "UI_INJECTION"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/game/speed",
+      "category": "GameController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "SESSION_TIME"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "pause",
+        "set_speed"
+      ],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/game/save",
+      "category": "GameController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "SESSION_LIFECYCLE",
+        "HOST_FILE_WRITE"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "save_game"
+      ],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/game/load",
+      "category": "GameController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "SESSION_LIFECYCLE"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "load_game"
+      ],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/game/main-menu",
+      "category": "GameController",
+      "description": "Return to the main menu from an active game",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "SESSION_LIFECYCLE"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "main_menu"
+      ],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/game/quit",
+      "category": "GameController",
+      "description": "Completely close and exit the RimWorld application",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "SESSION_LIFECYCLE"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "quit_game"
+      ],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/game/start/devquick",
+      "category": "GameController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "dev quick-start",
+      "risk_tags": [
+        "ADMIN"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/game/start",
+      "category": "GameController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "SESSION_LIFECYCLE"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "start_game"
+      ],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/game/settings",
+      "category": "GameController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 813,
+            "top_level_shape": [
+              "language",
+              "run_in_background",
+              "development_mode",
+              "log_verbose",
+              "temperature_mode",
+              "autosave_interval",
+              "resolution",
+              "fullscreen",
+              "user_interface_scale",
+              "custom_cursor_enabled",
+              "hats_only_on_map",
+              "plant_wind_sway",
+              "max_number_of_player_settlements",
+              "volume_master",
+              "volume_game",
+              "volume_music",
+              "volume_ambient",
+              "pause_on_load",
+              "pause_on_urgent_letter",
+              "automatic_pause_on_letter",
+              "edge_screen_scroll",
+              "map_drag_sensitivity",
+              "zoom_to_mouse",
+              "show_realtime_clock",
+              "resource_readout_categorized",
+              "show_animal_names",
+              "reset_mods_config_on_crash",
+              "texture_compression"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/game/settings/toggle/run-in-background",
+      "category": "GameController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "GAME_SETTINGS"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "run_in_background"
+      ],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/game/settings/run-in-background",
+      "category": "GameController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 97,
+            "top_level_shape": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/resources/summary",
+      "category": "ThingController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "map_id": 0
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 387,
+            "top_level_shape": [
+              "total_items",
+              "total_market_value",
+              "last_updated",
+              "categories",
+              "critical_resources"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/resources/stored",
+      "category": "ThingController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "map_id": 0
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 2006,
+            "top_level_shape": [
+              "resources_raw",
+              "plants"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/resources/storages/summary",
+      "category": "ThingController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "map_id": 0
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 171,
+            "top_level_shape": [
+              "total_stockpiles",
+              "total_cells",
+              "used_cells",
+              "utilization_percent"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/item/spawn",
+      "category": "ThingController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "item spawning (god-mode)",
+      "risk_tags": [
+        "GOD_MODE"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/item/recipes",
+      "category": "ThingController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "def_name": "MealSimple"
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 1648,
+            "top_level_shape": [
+              "item_def_name",
+              "item_label",
+              "recipes"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/item/sources",
+      "category": "ThingController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "def_name": "Steel"
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 369,
+            "top_level_shape": [
+              "def_name",
+              "label",
+              "thing_categories",
+              "can_craft",
+              "can_trade",
+              "can_harvest",
+              "can_mine",
+              "can_butcher",
+              "crafting_recipes",
+              "harvested_from",
+              "mined_from",
+              "trade_tags"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/things/set-forbidden",
+      "category": "ThingController",
+      "description": "Set forbidden status on one or more things",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "GAMEPLAY"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "set_forbidden"
+      ],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/factions",
+      "category": "FactionController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 1854,
+            "top_level_shape": [
+              "list_len",
+              "item"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/faction/player",
+      "category": "FactionController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 233,
+            "top_level_shape": [
+              "load_id",
+              "def_name",
+              "name",
+              "is_player",
+              "leader_title",
+              "leader_id"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/faction",
+      "category": "FactionController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "id": 0
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 212,
+            "top_level_shape": [
+              "load_id",
+              "def_name",
+              "name",
+              "is_player",
+              "leader_title",
+              "leader_id"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/faction/relation-with",
+      "category": "FactionController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "id": 0,
+              "other_id": 0
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 135,
+            "top_level_shape": [
+              "goodwill",
+              "relation_kind"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/faction/relations",
+      "category": "FactionController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "id": 0
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 778,
+            "top_level_shape": [
+              "id",
+              "relations"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/faction/def",
+      "category": "FactionController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "name": "OutlanderCivil"
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 530,
+            "top_level_shape": [
+              "def_name",
+              "pawn_singular",
+              "pawns_plural",
+              "leader_title",
+              "category_tag",
+              "hostile_to_factionless_humanlikes",
+              "starting_count_at_world_creation",
+              "permanent_enemy",
+              "natural_enemy",
+              "classic_ideo",
+              "hidden_ideo",
+              "can_siege",
+              "can_stage_attacks",
+              "can_use_avoid_grid",
+              "can_psychic_ritual_siege",
+              "earliest_raid_days"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/faction/change/goodwill",
+      "category": "FactionController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "goodwill editing (god-mode)",
+      "risk_tags": [
+        "GOD_MODE"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/faction/goodwill",
+      "category": "FactionController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "goodwill editing (god-mode)",
+      "risk_tags": [
+        "GOD_MODE"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/faction/icon",
+      "category": "FactionController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "id": 0
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 2128,
+            "top_level_shape": [
+              "image",
+              "color"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/world/caravans",
+      "category": "GlobalMapController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 94,
+            "top_level_shape": [
+              "list_len",
+              "item"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/world/caravan/path",
+      "category": "GlobalMapController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "caravan_id": 0
+            },
+            "http_status": 404,
+            "success": false,
+            "errors": [
+              "Internal server error: Required parameter 'id' was not found or is empty."
+            ],
+            "bytes": 161,
+            "top_level_shape": "null"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/world/settlements",
+      "category": "GlobalMapController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 12276,
+            "top_level_shape": [
+              "list_len",
+              "item"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/world/player/settlements",
+      "category": "GlobalMapController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 289,
+            "top_level_shape": [
+              "list_len",
+              "item"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/world/sites",
+      "category": "GlobalMapController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 95,
+            "top_level_shape": [
+              "list_len",
+              "item"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/world/tile",
+      "category": "GlobalMapController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "id": 61450
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 264,
+            "top_level_shape": [
+              "id",
+              "biome",
+              "elevation",
+              "temperature",
+              "rainfall",
+              "hilliness",
+              "lat",
+              "lon",
+              "is_polluted",
+              "pollution"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/world/tile/coordinates",
+      "category": "GlobalMapController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "id": 61450
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 127,
+            "top_level_shape": [
+              "lat",
+              "lon"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/world/tile/details",
+      "category": "GlobalMapController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "id": 61450
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 430,
+            "top_level_shape": [
+              "time_zone",
+              "forageability",
+              "growing_period",
+              "movement_difficulty",
+              "stone_types",
+              "id",
+              "biome",
+              "elevation",
+              "temperature",
+              "rainfall",
+              "hilliness",
+              "lat",
+              "lon",
+              "is_polluted",
+              "pollution"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/world/grid",
+      "category": "GlobalMapController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 21385857,
+            "top_level_shape": [
+              "list_len",
+              "item"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/world/grid/area",
+      "category": "GlobalMapController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "tile_id": 61450,
+              "radius": 2
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 95,
+            "top_level_shape": [
+              "list_len",
+              "item"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/maps",
+      "category": "MapController",
+      "description": "Get all generated maps list the in game session",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 243,
+            "top_level_shape": [
+              "list_len",
+              "item"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/things",
+      "category": "MapController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "map_id": 0
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 476237,
+            "top_level_shape": [
+              "list_len",
+              "item"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/things-at",
+      "category": "MapController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "map_id": 0,
+              "x": 120,
+              "z": 120
+            },
+            "http_status": 500,
+            "success": false,
+            "errors": [
+              "Request body is null"
+            ],
+            "bytes": 108,
+            "top_level_shape": "null"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/things/radius",
+      "category": "MapController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "map_id": 0,
+              "x": 120,
+              "z": 120,
+              "radius": 5
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 95,
+            "top_level_shape": [
+              "list_len",
+              "item"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/plants",
+      "category": "MapController",
+      "description": "Get all plants (trees, bushes, crops) on the map",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "map_id": 0
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 1949241,
+            "top_level_shape": [
+              "list_len",
+              "item"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/weather",
+      "category": "MapController",
+      "description": "Get weather on the map",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "map_id": 0
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 135,
+            "top_level_shape": [
+              "weather",
+              "temperature"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/power/info",
+      "category": "MapController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "map_id": 0
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 320,
+            "top_level_shape": [
+              "produce_power_buildings",
+              "consume_power_buildings",
+              "store_power_buildings",
+              "current_power",
+              "total_possible_power",
+              "currently_stored_power",
+              "total_power_storage",
+              "total_consumption",
+              "consumption_power_on"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/ore",
+      "category": "MapController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "map_id": 0
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 29107,
+            "top_level_shape": [
+              "map_width",
+              "ores"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/animals",
+      "category": "MapController",
+      "description": "Get animals on the map",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "map_id": 0
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 1711,
+            "top_level_shape": [
+              "list_len",
+              "item"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/creatures/summary",
+      "category": "MapController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "map_id": 0
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 213,
+            "top_level_shape": [
+              "colonists_count",
+              "prisoners_count",
+              "enemies_count",
+              "animals_count",
+              "insectoids_count",
+              "mechanoids_count"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/farm/summary",
+      "category": "MapController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "map_id": 0
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 521,
+            "top_level_shape": [
+              "total_growing_zones",
+              "total_plants",
+              "total_expected_yield",
+              "total_infected_plants",
+              "growth_progress_average",
+              "crop_types"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/zone/growing",
+      "category": "MapController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "map_id": 0
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 459,
+            "top_level_shape": [
+              "zone",
+              "plant_def_name",
+              "plant_count",
+              "def_expected_yield",
+              "expected_yield",
+              "infected_count",
+              "growth_progress",
+              "is_sowing",
+              "soil_type",
+              "fertility",
+              "has_dying",
+              "has_dying_from_pollution",
+              "has_dying_from_no_pollution"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/map/zone/growing",
+      "category": "MapController",
+      "description": "Create a new growing zone with the specified plant and cells",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "GAMEPLAY"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "growing_zone_create"
+      ],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/zones",
+      "category": "MapController",
+      "description": "Get zones on the map",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "map_id": 0
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 874,
+            "top_level_shape": [
+              "zones",
+              "areas"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/rooms",
+      "category": "MapController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "map_id": 0
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 2466,
+            "top_level_shape": [
+              "rooms"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/terrain",
+      "category": "MapController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "map_id": 0
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 17885,
+            "top_level_shape": [
+              "width",
+              "height",
+              "palette",
+              "grid",
+              "floor_palette",
+              "floor_grid"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/fog-grid",
+      "category": "MapController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "map_id": 0
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 2412,
+            "top_level_shape": [
+              "map_id",
+              "width",
+              "height",
+              "fog_data"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/buildings",
+      "category": "MapController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "map_id": 0
+            },
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 3951,
+            "top_level_shape": [
+              "list_len",
+              "item"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/building/info",
+      "category": "MapController",
+      "description": "Get building info",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "id": 20103
+            },
+            "http_status": 404,
+            "success": false,
+            "errors": [
+              "Internal server error: Required parameter 'map_id' was not found or is empty."
+            ],
+            "bytes": 165,
+            "top_level_shape": "null"
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/map/building/power",
+      "category": "MapController",
+      "description": "Toggle power on/off for a flickable building",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "GAMEPLAY"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "toggle_building_power"
+      ],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/map/weather/change",
+      "category": "MapController",
+      "description": "Set weather on the map",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "weather modification (god-mode)",
+      "risk_tags": [
+        "GOD_MODE"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/map/destroy/corpses",
+      "category": "MapController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "arbitrary destroy (god-mode)",
+      "risk_tags": [
+        "GOD_MODE"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/map/destroy/forbidden",
+      "category": "MapController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "arbitrary destroy (god-mode)",
+      "risk_tags": [
+        "GOD_MODE"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/map/destroy/rect",
+      "category": "MapController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "arbitrary destroy (god-mode)",
+      "risk_tags": [
+        "GOD_MODE"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/map/repair/positions",
+      "category": "MapController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "arbitrary repair (god-mode)",
+      "risk_tags": [
+        "GOD_MODE"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/map/repair/rect",
+      "category": "MapController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "arbitrary repair (god-mode)",
+      "risk_tags": [
+        "GOD_MODE"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/map/droppod",
+      "category": "MapController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "drop pod spawning (god-mode)",
+      "risk_tags": [
+        "GOD_MODE"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": true,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/map/pawns",
+      "category": "MapController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "mapId": 0
+            },
+            "http_status": 404,
+            "success": false,
+            "errors": [
+              "Internal server error: Required parameter 'map_id' was not found or is empty."
+            ],
+            "bytes": 165,
+            "top_level_shape": "null"
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/map/zone/stockpile",
+      "category": "MapController",
+      "description": "Create a new stockpile zone on the map",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "GAMEPLAY"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "stockpile_create"
+      ],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/map/zone/stockpile/delete",
+      "category": "MapController",
+      "description": "Delete a stockpile zone by zone ID",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "DELETE changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "GAMEPLAY"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "stockpile_delete"
+      ],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/map/zone/stockpile/update",
+      "category": "MapController",
+      "description": "Update stockpile zone parameters by zone ID",
+      "is_deprecated": false,
+      "class": "MUTATION",
+      "classification_basis": "POST changes game/UI/session state (method + path + bundled docs)",
+      "risk_tags": [
+        "GAMEPLAY"
+      ],
+      "allowlisted": true,
+      "allowlist_semantics": [
+        "stockpile_update"
+      ],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "non-GET: no write probes in Phase 1C"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/datetime",
+      "category": "MapController",
+      "description": "Get in-game date and time",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 131,
+            "top_level_shape": [
+              "datetime"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/datetime/tile",
+      "category": "MapController",
+      "description": "Get in-game date and time in global map tile",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {
+              "tile": 61450
+            },
+            "http_status": 404,
+            "success": false,
+            "errors": [
+              "Internal server error: Required parameter 'tile_id' was not found or is empty."
+            ],
+            "bytes": 166,
+            "top_level_shape": "null"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/core/docs/export",
+      "category": "DocumentationController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "DEV_ADMIN",
+      "classification_basis": "documented side effect: writes a docs file into the RIMAPI mod folder",
+      "risk_tags": [
+        "ADMIN"
+      ],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "documented side effect: writes docs file into the RIMAPI mod folder"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/docs",
+      "category": "DocumentationController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": null,
+            "errors": null,
+            "bytes": 269444,
+            "top_level_shape": "null"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/docs/extensions/{extensionId}",
+      "category": "DocumentationController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "path template; extension ids not documented"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/docs/health",
+      "category": "DocumentationController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "READ",
+      "classification_basis": "GET on a query/list/detail/image route; bundled docs describe no side effect",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "query": {},
+            "http_status": 200,
+            "success": true,
+            "errors": [],
+            "bytes": 224,
+            "top_level_shape": [
+              "status",
+              "generated_at",
+              "total_endpoints",
+              "total_extensions",
+              "sections"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/docs/export",
+      "category": "DocumentationController",
+      "description": "",
+      "is_deprecated": false,
+      "class": "UNKNOWN",
+      "classification_basis": "export semantics ambiguous (possible file write); not probed",
+      "risk_tags": [],
+      "allowlisted": false,
+      "allowlist_semantics": [],
+      "allowlist_diagnostic_only": false,
+      "forbidden_by_authorization": false,
+      "diagnostic_get_route": false,
+      "probe": {
+        "probed": false,
+        "reason": "export semantics ambiguous in bundled docs (possible file write); not probed"
+      }
+    }
+  ],
+  "manual_routes": [
+    {
+      "method": "GET",
+      "path": "/api/v1/events",
+      "category": "MANUAL_ROUTE (not in /dev/endpoints)",
+      "description": "Server-Sent Events stream",
+      "class": "READ",
+      "classification_basis": "live: 200 text/event-stream; DLL strings 'MANUAL ROUTES' / 'Handling /api/v1/events'",
+      "risk_tags": [],
+      "allowlisted": false,
+      "probe": {
+        "probed": true,
+        "calls": [
+          {
+            "http_status": 200,
+            "window_s": 300.0
+          }
+        ]
+      }
+    }
+  ]
+}

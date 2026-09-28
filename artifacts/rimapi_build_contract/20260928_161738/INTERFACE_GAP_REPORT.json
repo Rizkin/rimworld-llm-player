@@ -1,0 +1,29 @@
+{
+  "schema": "RIMPLAYER_V2_1_INTERFACE_GAP_REPORT_V1",
+  "utc": "2026-09-28T11:02:12.809143+00:00",
+  "phase": "PHASE_1C_RIMAPI_BUILD_CONTRACT",
+  "rimapi_dll_sha256": "daa5163cddef2521de391ada07ef63b3ebe03879774230ac97cb4d14e7387304",
+  "critical_missing": [
+    "dialog_title_body_options",
+    "dialog_option_choose"
+  ],
+  "critical_resolved_without_bridge": {
+    "pause_cause": "deterministic inference + pinned Prefs",
+    "letters_readback": "SSE letter_received route present (verify passively, U1) + message/alert/incident reads"
+  },
+  "non_critical_missing": [
+    "game_speed_readback (inferable)",
+    "manual_priorities_mode",
+    "bed_ownership",
+    "policy_assignment"
+  ],
+  "gate_b_link": "4/60 Gate B terminals were Dialog_NodeTreeWithFactionInfo (runs 14/23/35/36): RIMAPI can detect (type + force_pause) but cannot read options or choose.",
+  "recommendation": "NO_BRIDGE by default. The only true interface gap is native dialog content + option choice. Keep the current BLOCKING_DIALOG hold + structured closeout. If the operator wants the controller to resolve dialogs, that needs (1) the dialogs-domain thaw ADR and (2) a separate GO for a minimal read-only companion route for Window title/text/options, with choice as a later, separately authorized step.",
+  "companion_mod_started": false,
+  "operator_decisions": [
+    "Phase 2 (typed commitments + monitoring) on current RIMAPI contract, dialogs stay HOLD/closeout",
+    "OR interface-gap work: dialogs-domain thaw ADR + companion read route for dialog options (separate GO)",
+    "Authorize passive-only SSE verification of letter_received / dialog_option_selected (no injection) - optional",
+    "Authorize write probes for promotion to VERIFIED_EFFECT (work priority, research, forbidden, draft) - optional"
+  ]
+}

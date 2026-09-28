@@ -1,0 +1,717 @@
+{
+  "schema": "RIMPLAYER_V2_1_CAPABILITY_MATRIX_V1",
+  "utc": "2026-09-28T11:02:12.806929+00:00",
+  "rimapi_dll_sha256": "daa5163cddef2521de391ada07ef63b3ebe03879774230ac97cb4d14e7387304",
+  "status_legend": {
+    "VERIFIED_LIVE": "read: route returned the expected shape live in Phase 1C; mutation: prior live ActionExecutor ledger/readback evidence of verified effect on this pinned build",
+    "ROUTE_PRESENT_UNVERIFIED": "route exists in live catalog; no verified effect on this build",
+    "READ_ONLY": "observable live, but no route to act",
+    "MISSING": "no route/field in the live catalog or live shapes",
+    "UNKNOWN": "cannot be determined without guessing",
+    "UNSAFE_DEV_ONLY": "route exists but is injection/dev/god-mode; must stay unallowlisted"
+  },
+  "counts_by_status": {
+    "VERIFIED_LIVE": 12,
+    "MISSING": 6,
+    "READ_ONLY": 2,
+    "ROUTE_PRESENT_UNVERIFIED": 19,
+    "UNSAFE_DEV_ONLY": 1
+  },
+  "rows": [
+    {
+      "capability": "pause_state",
+      "question": "Is the game paused (readback)?",
+      "status": "VERIFIED_LIVE",
+      "routes": [
+        "GET /api/v1/game/state (is_paused)",
+        "SSE gameState.IsPaused"
+      ],
+      "evidence": [
+        "PROBE_LOG.jsonl /api/v1/game/state 200",
+        "SSE_EVENT_TYPES.json gameState sample"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": "read-only (observer)",
+      "critical_for_gate_b": false,
+      "notes": "Live fields beyond bundled docs: program_state, current_view, is_settings_open, is_mod_settings_open, map_count."
+    },
+    {
+      "capability": "pause_cause",
+      "question": "Why is the game paused (authoritative cause)?",
+      "status": "MISSING",
+      "routes": [],
+      "evidence": [
+        "No pause-cause/pause-owner field in /game/state, SSE gameState, /ui/windows or /game/settings (live shapes)",
+        "artifacts/v2_pause_prefs_qual/20260927_210137/PAUSE_CAUSE_ASSESSMENT.json: M1 pauseOnLoad, M2 letter auto-pause, M3 force_pause dialog all produce is_paused=true with no owner"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": "n/a",
+      "critical_for_gate_b": true,
+      "notes": "Partial deterministic inference only: is_paused + /ui/windows force_pause + pinned Prefs (Never/False/True) + letter/message SSE."
+    },
+    {
+      "capability": "open_windows_stack",
+      "question": "Which windows/dialogs are open?",
+      "status": "READ_ONLY",
+      "routes": [
+        "GET /api/v1/ui/windows"
+      ],
+      "evidence": [
+        "Live shape: list of {window_type, force_pause} only",
+        "artifacts/gate_b_reliability/20260927_234603/run_14 INCIDENT.json window_types incl. Dialog_NodeTreeWithFactionInfo"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": "read-only (observer)",
+      "critical_for_gate_b": true,
+      "notes": "Type names + force_pause readable; nothing else."
+    },
+    {
+      "capability": "dialog_title_body_options",
+      "question": "Can dialog title/body/options be read?",
+      "status": "MISSING",
+      "routes": [],
+      "evidence": [
+        "/api/v1/ui/windows live shape has no title/text/options fields",
+        "artifacts/gate_b_reliability/20260927_234603 logs: BLOCKING_DIALOG detected category=UNKNOWN title=\"\"",
+        "artifacts/gate_b_reliability/20260927_234603/run_14 00_DETECTED.png: options (Accept/Reject/Postpone) visible only via OS capture"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": "n/a",
+      "critical_for_gate_b": true,
+      "notes": "Static DLL strings show DialogOptionDto / WindowDialogRequestDto used for RIMAPI-created dialogs (/ui/dialog) and the SSE dialog_option_selected payload, not for reading native dialogs (STATIC_BINARY, not verified)."
+    },
+    {
+      "capability": "dialog_option_choose",
+      "question": "Can a native dialog option be chosen?",
+      "status": "MISSING",
+      "routes": [],
+      "evidence": [
+        "No choose/select-option route among the 191 live endpoints (NORMALIZED_ENDPOINTS.json)"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": "n/a",
+      "critical_for_gate_b": true,
+      "notes": "Acting on dialogs additionally requires the dialogs-domain thaw ADR (locked)."
+    },
+    {
+      "capability": "close_window",
+      "question": "Can a window be closed by type?",
+      "status": "ROUTE_PRESENT_UNVERIFIED",
+      "routes": [
+        "POST /api/v1/ui/window/close"
+      ],
+      "evidence": [
+        "Allowlisted close_window; 0 ledger rows in Gate B; effect on Dialog_NodeTreeWithFactionInfo (which option, if any, is taken) never tested"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": [
+        "close_window"
+      ],
+      "critical_for_gate_b": false,
+      "notes": "Closing is not choosing; outcome semantics for NodeTree dialogs undocumented - must not be assumed."
+    },
+    {
+      "capability": "letters_readback",
+      "question": "Can letters be read (GET)?",
+      "status": "MISSING",
+      "routes": [],
+      "evidence": [
+        "No letters GET among 191 endpoints"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": "n/a",
+      "critical_for_gate_b": true,
+      "notes": "See letter_stream."
+    },
+    {
+      "capability": "letter_stream",
+      "question": "Are new letters pushed (SSE letter_received)?",
+      "status": "ROUTE_PRESENT_UNVERIFIED",
+      "routes": [
+        "GET /api/v1/events (SSE)"
+      ],
+      "evidence": [
+        "SSE route VERIFIED_LIVE (200 text/event-stream, 300 s)",
+        "letter_received not observed live (no letter fired in the window)",
+        "Static DLL: AllLettersPatch -> letter_received {letter, targets, ticks} (STATIC_BINARY)"
+      ],
+      "evidence_tag": "FIRST_PASS",
+      "allowlist_coverage": "read-only (observer)",
+      "critical_for_gate_b": true,
+      "notes": "Not advertised in the SSE 'connected' registeredEvents list; that list is incomplete (colonist_ate/message_received arrived without being listed)."
+    },
+    {
+      "capability": "message_stream",
+      "question": "Are game messages pushed?",
+      "status": "VERIFIED_LIVE",
+      "routes": [
+        "GET /api/v1/events (message_received)"
+      ],
+      "evidence": [
+        "SSE_EVENT_TYPES.json message_received sample {message{text,def,historical},targets,ticks}"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": "read-only (observer)",
+      "critical_for_gate_b": false,
+      "notes": ""
+    },
+    {
+      "capability": "threat_event_readback",
+      "question": "Threat/incident/alert state readable?",
+      "status": "VERIFIED_LIVE",
+      "routes": [
+        "GET /api/v1/incidents?map_id",
+        "GET /api/v1/ui/alerts",
+        "GET /api/v1/map/creatures/summary",
+        "GET /api/v1/lords?map_id",
+        "GET /api/v1/quests?map_id"
+      ],
+      "evidence": [
+        "PROBE_LOG.jsonl all 200 with typed shapes"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": "read-only (observer)",
+      "critical_for_gate_b": false,
+      "notes": "/api/v1/incidents requires map_id; /incidents/top returned []; /incident/chance 500 NullReference (known)."
+    },
+    {
+      "capability": "sse_event_types",
+      "question": "Which SSE event types exist?",
+      "status": "VERIFIED_LIVE",
+      "routes": [
+        "GET /api/v1/events"
+      ],
+      "evidence": [
+        "observed live: ['colonist_ate', 'connected', 'gameState', 'heartbeat', 'message_received']",
+        "advertised registeredEvents: connected, gameState, gameUpdate, heartbeat, error"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": "read-only (observer)",
+      "critical_for_gate_b": false,
+      "notes": "See SSE_EVENT_TYPES.json for static-only names."
+    },
+    {
+      "capability": "game_speed_readback",
+      "question": "Current speed level readable?",
+      "status": "MISSING",
+      "routes": [],
+      "evidence": [
+        "No speed field in /game/state or SSE gameState (live shapes)"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": "n/a",
+      "critical_for_gate_b": false,
+      "notes": "Deterministic inference available: tick delta between polls (60.0 ticks/s observed ~= speed 1 at 60 TPS nominal)."
+    },
+    {
+      "capability": "set_speed_unpause",
+      "question": "Can the controller set speed / unpause?",
+      "status": "VERIFIED_LIVE",
+      "routes": [
+        "POST /api/v1/game/speed"
+      ],
+      "evidence": [
+        "artifacts/v2_pause_prefs_qual/20260927_210137/E1_AUTOPAUSE.json: set_speed 3 via ActionExecutor cleared a native auto-pause (is_paused readback false) on the pinned DLL",
+        "artifacts/v2_pause_prefs_qual/20260927_210137/PAUSE_CAUSE_ASSESSMENT.json M3: set_speed 3 does NOT clear a force_pause dialog (3/3)",
+        "artifacts/gate_b_reliability/20260927_234603 ledger: set_speed UNCHANGED 170"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": [
+        "set_speed",
+        "pause"
+      ],
+      "critical_for_gate_b": false,
+      "notes": "Verified for unpause only; level readback impossible (see game_speed_readback)."
+    },
+    {
+      "capability": "pause_via_speed",
+      "question": "Can the controller pause?",
+      "status": "ROUTE_PRESENT_UNVERIFIED",
+      "routes": [
+        "POST /api/v1/game/speed (speed 0)"
+      ],
+      "evidence": [
+        "artifacts/gate_b_reliability/20260927_234603 ledger: pause REJECTED_PRECONDITION 116, no verified effect"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": [
+        "pause"
+      ],
+      "critical_for_gate_b": false,
+      "notes": ""
+    },
+    {
+      "capability": "screenshot_offscreen",
+      "question": "Non-focus / off-screen screenshot?",
+      "status": "ROUTE_PRESENT_UNVERIFIED",
+      "routes": [
+        "POST /api/v1/camera/screenshot (UNKNOWN class, not probed)",
+        "POST /api/v1/camera/screenshot/native (DEV_ADMIN: host file write)",
+        "POST /api/v1/camera/stream/* (network listener)"
+      ],
+      "evidence": [
+        "Not probed (non-GET)",
+        "artifacts/gate_b_reliability/20260927_234603/run_14 00_DETECTED.png: OS window capture works without focus (RIMPLAYER_OBSERVED, outside RIMAPI)"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": "not allowlisted",
+      "critical_for_gate_b": false,
+      "notes": "OS read-only capture already used by stall_incident; no RIMAPI screenshot route is authorized."
+    },
+    {
+      "capability": "work_priority_readback",
+      "question": "Per-pawn work priorities readable?",
+      "status": "VERIFIED_LIVE",
+      "routes": [
+        "GET /api/v1/colonist/detailed?id",
+        "GET /api/v1/colonists/detailed"
+      ],
+      "evidence": [
+        "colonist_work_info.work_priorities: list of {work_type, priority, is_totally_disabled} (13 items on this save)"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": "read-only (observer)",
+      "critical_for_gate_b": false,
+      "notes": ""
+    },
+    {
+      "capability": "work_type_toggle",
+      "question": "Turn a work type on/off?",
+      "status": "ROUTE_PRESENT_UNVERIFIED",
+      "routes": [
+        "POST /api/v1/colonist/work-priority (priority 0 = off)",
+        "POST /api/v1/colonists/work-priority"
+      ],
+      "evidence": [
+        "artifacts/gate_b_reliability/20260927_234603 ledger: set_work_priority SUBMITTED_UNVERIFIED 1923 / UNCHANGED 14514 / GAME_REJECTED 94; no READBACK_SPEC"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": [
+        "set_work_priority (single-pawn route only)"
+      ],
+      "critical_for_gate_b": false,
+      "notes": "Readback now known live (work_priorities) -> promotion path to VERIFIED_EFFECT."
+    },
+    {
+      "capability": "ranked_work_priority",
+      "question": "Set ranked priority 1-4?",
+      "status": "ROUTE_PRESENT_UNVERIFIED",
+      "routes": [
+        "POST /api/v1/colonist/work-priority"
+      ],
+      "evidence": [
+        "same ledger evidence as work_type_toggle"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": [
+        "set_work_priority"
+      ],
+      "critical_for_gate_b": false,
+      "notes": ""
+    },
+    {
+      "capability": "manual_priorities_mode",
+      "question": "Read/set manual priorities mode (useWorkPriorities)?",
+      "status": "MISSING",
+      "routes": [],
+      "evidence": [
+        "No field in /game/settings, /colonist/detailed or any live shape; no route"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": "n/a",
+      "critical_for_gate_b": false,
+      "notes": "Inference only: ranked values >1 in work_priorities readback do not prove the mode is on."
+    },
+    {
+      "capability": "bills",
+      "question": "Read/add/update/suspend/delete bills?",
+      "status": "ROUTE_PRESENT_UNVERIFIED",
+      "routes": [
+        "GET /api/v1/buildings/bills?building_id",
+        "POST /api/v1/buildings/bills/add",
+        "PUT /api/v1/buildings/bill/update",
+        "PUT /api/v1/buildings/bill/suspend",
+        "DELETE /api/v1/buildings/bill/remove",
+        "PUT /api/v1/buildings/bill/reorder",
+        "DELETE /api/v1/buildings/bills/remove"
+      ],
+      "evidence": [
+        "Bill GETs need building_id; save has 0 work tables so read not exercised (404 param missing)",
+        "artifacts/gate_b_reliability/20260927_234603 ledger: no bill rows"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": [
+        "bill_add",
+        "bill_update",
+        "bill_suspend",
+        "bill_delete"
+      ],
+      "critical_for_gate_b": false,
+      "notes": "reorder and remove-all not allowlisted."
+    },
+    {
+      "capability": "research",
+      "question": "Set/stop research; read progress?",
+      "status": "ROUTE_PRESENT_UNVERIFIED",
+      "routes": [
+        "POST /api/v1/research/target",
+        "POST /api/v1/research/stop",
+        "GET /api/v1/research/progress"
+      ],
+      "evidence": [
+        "artifacts/gate_b_reliability/20260927_234603 ledger: set_research SUBMITTED_UNVERIFIED 216 / UNCHANGED 533",
+        "GET /research/progress VERIFIED_LIVE (current project 'none' on this save)"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": [
+        "set_research",
+        "stop_research"
+      ],
+      "critical_for_gate_b": false,
+      "notes": "Readback exists live -> promotion path."
+    },
+    {
+      "capability": "unforbid",
+      "question": "Set forbidden/unforbidden?",
+      "status": "ROUTE_PRESENT_UNVERIFIED",
+      "routes": [
+        "POST /api/v1/things/set-forbidden"
+      ],
+      "evidence": [
+        "artifacts/gate_b_reliability/20260927_234603 ledger: set_forbidden SUBMITTED_UNVERIFIED 68",
+        "GET /api/v1/map/things exposes is_forbidden (VERIFIED_LIVE read)"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": [
+        "set_forbidden"
+      ],
+      "critical_for_gate_b": false,
+      "notes": "No READBACK_SPEC yet; is_forbidden readback available."
+    },
+    {
+      "capability": "zones_stockpiles",
+      "question": "Create/update/delete stockpiles, growing zones; read zones?",
+      "status": "ROUTE_PRESENT_UNVERIFIED",
+      "routes": [
+        "POST /api/v1/map/zone/stockpile",
+        "POST /api/v1/map/zone/stockpile/update",
+        "DELETE /api/v1/map/zone/stockpile/delete",
+        "POST /api/v1/map/zone/growing",
+        "GET /api/v1/map/zones?map_id",
+        "GET /api/v1/map/zone/growing?map_id"
+      ],
+      "evidence": [
+        "GET /map/zones VERIFIED_LIVE (stockpile_A, Growing zone 1 present)",
+        "artifacts/gate_b_reliability/20260927_234603 ledger: no zone mutation rows"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": [
+        "stockpile_create",
+        "stockpile_update",
+        "stockpile_delete",
+        "growing_zone_create"
+      ],
+      "critical_for_gate_b": false,
+      "notes": ""
+    },
+    {
+      "capability": "draft",
+      "question": "Draft/undraft?",
+      "status": "ROUTE_PRESENT_UNVERIFIED",
+      "routes": [
+        "POST /api/v1/pawn/edit/status"
+      ],
+      "evidence": [
+        "artifacts/gate_b_reliability/20260927_234603 ledger: set_draft SUBMITTED_UNVERIFIED 171 / UNCHANGED 38"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": [
+        "set_draft"
+      ],
+      "critical_for_gate_b": false,
+      "notes": "DTO also carries kill/resurrect/health fields -> FORBIDDEN_STATUS_FIELDS guard."
+    },
+    {
+      "capability": "move",
+      "question": "Move a pawn to a cell?",
+      "status": "VERIFIED_LIVE",
+      "routes": [
+        "POST /api/v1/pawn/job (JobDef Goto)"
+      ],
+      "evidence": [
+        "artifacts/gate_b_reliability/20260927_234603/run_23 ledger: goto VERIFIED_EFFECT 1 (of 585 goto rows)"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": [
+        "goto"
+      ],
+      "critical_for_gate_b": false,
+      "notes": ""
+    },
+    {
+      "capability": "generic_job_order",
+      "question": "Arbitrary job order?",
+      "status": "ROUTE_PRESENT_UNVERIFIED",
+      "routes": [
+        "POST /api/v1/pawn/job"
+      ],
+      "evidence": [
+        "artifacts/gate_b_reliability/20260927_234603 ledger: equip_generic_job SUBMITTED_UNVERIFIED 218 / GAME_REJECTED 197"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": [
+        "direct_pawn_job/goto/attack/equip_generic_job (JobDef in {Goto, Equip, AttackMelee, AttackStatic, Wait_Combat})"
+      ],
+      "critical_for_gate_b": false,
+      "notes": "Only single-target JobDefs; arbitrary JobDefs deliberately not allowlisted."
+    },
+    {
+      "capability": "policies",
+      "question": "Read/assign outfit/food/drug/medical policies & schedules?",
+      "status": "READ_ONLY",
+      "routes": [
+        "GET /api/v1/outfits",
+        "GET /api/v1/time-assignments",
+        "GET /api/v1/colonist/detailed (policies_info, medical_policy_id)",
+        "POST /api/v1/colonist/time-assignment"
+      ],
+      "evidence": [
+        "Reads VERIFIED_LIVE",
+        "No outfit/food/drug/medical policy assignment route; time-assignment POST present but not allowlisted"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": "reads only; time-assignment not allowlisted",
+      "critical_for_gate_b": false,
+      "notes": ""
+    },
+    {
+      "capability": "beds",
+      "question": "Assign bed ownership / bed rest?",
+      "status": "ROUTE_PRESENT_UNVERIFIED",
+      "routes": [
+        "POST /api/v1/pawn/medical/bed-rest"
+      ],
+      "evidence": [
+        "artifacts/gate_b_reliability/20260927_234603 ledger: bed_rest SUBMITTED_UNVERIFIED 11",
+        "No bed-ownership assignment route"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": [
+        "bed_rest"
+      ],
+      "critical_for_gate_b": false,
+      "notes": "Bed ownership: MISSING."
+    },
+    {
+      "capability": "camera",
+      "question": "Move/zoom/follow camera?",
+      "status": "ROUTE_PRESENT_UNVERIFIED",
+      "routes": [
+        "POST /api/v1/camera/change/zoom",
+        "POST /api/v1/camera/change/position",
+        "POST /api/v1/camera/follow/pawn"
+      ],
+      "evidence": [
+        "Not probed (non-GET)"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": "not allowlisted",
+      "critical_for_gate_b": false,
+      "notes": ""
+    },
+    {
+      "capability": "save",
+      "question": "Save game?",
+      "status": "VERIFIED_LIVE",
+      "routes": [
+        "POST /api/v1/game/save"
+      ],
+      "evidence": [
+        "artifacts/gate_b_prep/20260927_233624/SAVE_BASE.json + verify/VERIFY_LOAD.json: save_game via ActionExecutor, file sha recorded, reload verified"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": [
+        "save_game"
+      ],
+      "critical_for_gate_b": false,
+      "notes": "Ledger outcome_class SUBMITTED_UNVERIFIED (Gate B 587); effect verified by harness file-sha + reload readback."
+    },
+    {
+      "capability": "load",
+      "question": "Load game?",
+      "status": "VERIFIED_LIVE",
+      "routes": [
+        "POST /api/v1/game/load"
+      ],
+      "evidence": [
+        "work/LAUNCH_LOAD.json (this phase): load_game via ActionExecutor -> Playing, tick 293469, 12.1 s",
+        "artifacts/gate_b_reliability/20260927_234603 run_*/LAUNCH_LOAD.json 60/61"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": [
+        "load_game"
+      ],
+      "critical_for_gate_b": false,
+      "notes": "Ledger outcome_class is SUBMITTED_UNVERIFIED (no READBACK_SPEC for load_game); effect verified by harness readback (map Playing, save sha pinned)."
+    },
+    {
+      "capability": "quit",
+      "question": "Quit game gracefully?",
+      "status": "VERIFIED_LIVE",
+      "routes": [
+        "POST /api/v1/game/quit"
+      ],
+      "evidence": [
+        "work/STOP.json (this phase): quit_game via ActionExecutor, exited_gracefully=True",
+        "work/LEDGER_PHASE1C.json: exactly 2 actions (load_game, quit_game)"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": [
+        "quit_game"
+      ],
+      "critical_for_gate_b": false,
+      "notes": "Ledger outcome_class SUBMITTED_UNVERIFIED; effect verified by harness (process exited without terminate fallback)."
+    },
+    {
+      "capability": "colonist_count_readback",
+      "question": "Colonist count readback consistent? (run_49)",
+      "status": "VERIFIED_LIVE",
+      "routes": [
+        "GET /api/v1/game/state colonist_count",
+        "GET /api/v1/colonists",
+        "GET /api/v1/map/creatures/summary",
+        "SSE gameState.ColonistCount"
+      ],
+      "evidence": [
+        "All four agree = 2 on this save across 21 polls",
+        "artifacts/gate_b_reliability/20260927_234603/run_49/RUN_CLOSEOUT.json: living_colonists=0 on Playing map for 301 s (derived from pawn list, not /game/state)"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": "read-only (observer)",
+      "critical_for_gate_b": false,
+      "notes": "run_49 anomaly not reproduced; root cause UNKNOWN (see UNKNOWN_CAPABILITIES.json)."
+    },
+    {
+      "capability": "power_toggle",
+      "question": "Toggle building power?",
+      "status": "ROUTE_PRESENT_UNVERIFIED",
+      "routes": [
+        "POST /api/v1/map/building/power"
+      ],
+      "evidence": [
+        "No Gate B rows; historical pre-pin evidence only (not linked to this DLL hash)"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": [
+        "toggle_building_power"
+      ],
+      "critical_for_gate_b": false,
+      "notes": ""
+    },
+    {
+      "capability": "designations",
+      "question": "Designate harvest/hunt/mine/deconstruct?",
+      "status": "ROUTE_PRESENT_UNVERIFIED",
+      "routes": [
+        "POST /api/v1/order/designate/area"
+      ],
+      "evidence": [
+        "artifacts/gate_b_reliability/20260927_234603 ledger: tree_harvest/safe_hunt SUBMITTED_UNVERIFIED 123/274, mostly UNCHANGED"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": [
+        "designate_area",
+        "tree_harvest",
+        "safe_hunt"
+      ],
+      "critical_for_gate_b": false,
+      "notes": ""
+    },
+    {
+      "capability": "medical_tend",
+      "question": "Order tending?",
+      "status": "ROUTE_PRESENT_UNVERIFIED",
+      "routes": [
+        "POST /api/v1/pawn/medical/tend"
+      ],
+      "evidence": [
+        "artifacts/gate_b_reliability/20260927_234603 ledger: medical_tend UNCHANGED 41 / GAME_REJECTED 27, no verified effect"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": [
+        "medical_tend"
+      ],
+      "critical_for_gate_b": false,
+      "notes": ""
+    },
+    {
+      "capability": "blueprint",
+      "question": "Place blueprints?",
+      "status": "ROUTE_PRESENT_UNVERIFIED",
+      "routes": [
+        "POST /api/v1/builder/blueprint"
+      ],
+      "evidence": [
+        "artifacts/gate_b_reliability/20260927_234603 ledger: no rows"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": [
+        "blueprint_place"
+      ],
+      "critical_for_gate_b": false,
+      "notes": ""
+    },
+    {
+      "capability": "naming_dialog",
+      "question": "Answer the faction/settlement naming dialog?",
+      "status": "ROUTE_PRESENT_UNVERIFIED",
+      "routes": [
+        "POST /api/extensions/rimplayer-bridge/naming/* (RimPlayerBridge, not in RIMAPI's 191)"
+      ],
+      "evidence": [
+        "Bridge DLL hash unchanged; not exercised this phase"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": [
+        "name_faction",
+        "name_settlement",
+        "name_faction_and_settlement"
+      ],
+      "critical_for_gate_b": false,
+      "notes": "Pre-existing bridge extension, outside RIMAPI catalog."
+    },
+    {
+      "capability": "ui_injection",
+      "question": "Inject letters/dialogs/messages?",
+      "status": "UNSAFE_DEV_ONLY",
+      "routes": [
+        "POST /api/v1/game/send/letter",
+        "POST /api/v1/ui/dialog",
+        "POST /api/v1/ui/message",
+        "POST /api/v1/ui/announce"
+      ],
+      "evidence": [
+        "Route semantics: creates UI content; never needed by the player"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": "not allowlisted",
+      "critical_for_gate_b": false,
+      "notes": "Must stay unallowlisted; not a substitute for reading native dialogs."
+    },
+    {
+      "capability": "dev_mode_state",
+      "question": "Is dev mode on in the isolated profile?",
+      "status": "VERIFIED_LIVE",
+      "routes": [
+        "GET /api/v1/game/settings"
+      ],
+      "evidence": [
+        "development_mode=true (live); EditWindow_Log open after load"
+      ],
+      "evidence_tag": "VERIFIED_PRIMARY",
+      "allowlist_coverage": "read-only (observer)",
+      "critical_for_gate_b": false,
+      "notes": "Observation only; Phase 1C did not change settings."
+    }
+  ]
+}

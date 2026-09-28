@@ -1,7 +1,7 @@
 # RIMPLAYER PROJECT STATE
 
 Last updated: 2026-09-28
-Repository commit: bea0a06 (`main`; V2.1 Gate B frozen-batch baseline; last code commit `5eb1ed3`)
+Repository commit: 5b4a185 + Phase 1C docs commit (`main`; V2.1 Phase 1C RIMAPI build contract; last code commit `5eb1ed3`; Gate B frozen batch ran on `bea0a06`)
 State schema version: 2.0 (STATUS-CONTRACT-01)
 Status schema version: 1.0
 Machine artifact: `artifacts/status/STATUS_CONTRACT_01.json`
@@ -76,10 +76,10 @@ Plan: `RIMPLAYER-V2_1-MEASURE-FIRST-RELIABILITY-01` (measure-first reliability p
 
 ```text
 PROJECT_POSTURE=PAUSED_BY_OPERATOR
-LAST_COMPLETED_PHASE=GATE_B_RELIABILITY (V2_1-GATE-B-RELIABILITY-01/20260927_234603; RESULT=PASS on the predeclared zero-failure rule)
-NEXT_ENGINEERING_PHASE=PHASE_1C_RIMAPI_BUILD_CONTRACT_INTERFACE_GAP_GATE (pending explicit operator GO)
+LAST_COMPLETED_PHASE=PHASE_1C_RIMAPI_BUILD_CONTRACT (V2_1-RIMAPI-BUILD-CONTRACT-01/20260928_161738; RESULT=PASS; RP2-018)
+NEXT_ENGINEERING_PHASE=OPERATOR_DECISION (Phase 2 typed commitments + monitoring on the current contract, OR interface-gap / dialog work behind a dialogs-domain thaw ADR)
 NO_AUTORUN=true
-IMPLEMENTATION_AUTHORIZED=false   (Phase 1C and every later phase; each needs its own explicit operator GO)
+IMPLEMENTATION_AUTHORIZED=false   (every later phase needs its own explicit operator GO)
 PHASE_0=docs-only truth refresh of PROJECT_STATE.md + README.md
 ```
 
@@ -92,6 +92,7 @@ Phase progress (each ran on its own operator GO):
 | 1A — Prefs / pause / background experiments (isolated only) | COMPLETE: `pauseOnLoad` pause reproduced 3/3+3/3; `automaticPauseMode=MajorThreat` autopause INCONCLUSIVE (1 event vs 0); native force-pause naming dialog 2/2 runs, not cleared by `set_speed` | `artifacts/v2_pause_prefs_qual/20260927_210137/` |
 | 1B — control-plane close | COMPLETE: 7/7 issues IMPLEMENTED offline (commits `0506cb3` `bb3e8f5` `34e5233` `7e5dfec` `ce228f9` `d8c7bd4` `5eb1ed3`); live proof deferred to Gate B | `artifacts/v2_control_plane_close/20260927_220123/CLOSEOUT.json` |
 | Gate B — reliability micro-campaign | PASS (narrow claim): 61 attempts / 60 trials, frozen `bea0a06`, 15-min wall budget each; 56 `COMPLETED_BUDGET`, 4 `BLOCKING_DIALOG_TERMINAL` (predeclared non-qualifying), 1 `START_FAILURE` (not a trial); **0 qualifying engineering stalls** → 0/60, exact two-sided 95% Clopper–Pearson [0, 5.96%] (one-sided 95% upper 4.87%); freeze intact; 0 profile breach / bypass / crash / post-terminal controller mutation. Open: 4/60 dialog terminals (6.7%), strong recovery not exercised, hold-path terminal slip up to +2.64s past T0+180 | `artifacts/gate_b_reliability/20260927_234603/GATE_B_CLOSEOUT.json` |
+| 1C — RIMAPI build contract + Interface Gap Gate (RP2-018) | PASS: build pinned (RIMAPI 1.10.0, loaded `1.5/Assemblies/RIMAPI.dll` sha256 `daa5163c…7304`, RimWorld 1.5.4063, exact 8-mod order) = Gate B freeze; one live `GET /dev/endpoints` returned 191 routes, response-data sha `9f527ab1…` identical to Gate B; 101 READ / 47 MUTATION / 40 DEV_ADMIN / 3 UNKNOWN; 98 read micro-probes + 300s SSE, 0 non-GET probes; 2 ActionExecutor mutations only (load_game, quit_game); capability matrix 12 VERIFIED_LIVE / 19 ROUTE_PRESENT_UNVERIFIED / 2 READ_ONLY / 6 MISSING / 1 UNSAFE_DEV_ONLY; only true interface gap = native dialog content + option choice; default `NO_BRIDGE`, no companion mod started | `artifacts/rimapi_build_contract/20260928_161738/CLOSEOUT.json` |
 
 Canonical resumption order (do not skip earlier failed gates):
 
@@ -112,13 +113,15 @@ Canonical resumption order (do not skip earlier failed gates):
 15. Gate E — 15-day
 16. Gate F — 50-day
 
-**Next:** Phase 1C — RIMAPI build contract + Interface Gap Gate, on explicit operator GO (Gate B dialog terminals are its top input: open modal/dialog stack is a listed bridge trigger). **Not next:** Steward, typed commitments, digest / scene graph, Council ablations, memory, and any 2d/5d/15d/50d run, soak, or Gate 9B. Global stops still apply (normal-profile hash change, ActionExecutor bypass, unplanned mutation route, RIMAPI build differs from pinned identity, secret in tracked artifact, locked domain modified without ADR, new test failure, unexplained git drift).
+**Next:** operator decision after Phase 1C — either Phase 2 (typed commitments + MonitoringScheduler) on the current RIMAPI contract with dialogs kept on `BLOCKING_DIALOG` hold/closeout, or interface-gap work (dialogs-domain thaw ADR, then a separately authorized minimal companion read route for native dialog title/text/options; option choice later). Each needs its own GO. **Not next:** Steward, typed commitments, digest / scene graph, Council ablations, memory, and any 2d/5d/15d/50d run, soak, or Gate 9B. Global stops still apply (normal-profile hash change, ActionExecutor bypass, unplanned mutation route, RIMAPI build differs from pinned identity, secret in tracked artifact, locked domain modified without ADR, new test failure, unexplained git drift).
 
 ## 1. EXECUTIVE HANDOFF
 
 RimPlayer is a Windows Python controller that plays live RimWorld 1.5.4063 through RIMAPI. Deterministic systems own lifecycle, survival, combat, medical, and recovery; AI proposes strategy only. **Current effective runtime** (Council on): Observer → GameLoop with parallel P0/P1 Reflex → ActionIntent, and Guardian Council → FiveDayDirective → Needle → ActionIntent; sole mutator **ActionExecutor**. Reflex is a parallel safety path into intents, **not** upstream of Council. LangGraph ends at `list[ActionIntent]`. Legacy Grand → Commander path remains in code only when `settings.council_enabled=false`.
 
-**Project posture (2026-09-28):** `PROJECT_POSTURE=PAUSED_BY_OPERATOR` · V2.1 Phases 0, 0.5, 1A, 1B and Gate B complete · `NEXT_ENGINEERING_PHASE=PHASE_1C_RIMAPI_BUILD_CONTRACT_INTERFACE_GAP_GATE` (pending GO) · `NO_AUTORUN=true` · later phases `IMPLEMENTATION_AUTHORIZED=false`. Canonical branch `main` @ `bea0a06` (= `origin/main`; code tip `5eb1ed3`); rollback tag `pre-refactor-20260927` → `52177ce`. See **V2.1 POSTURE (PARKED) AND RESUMPTION ORDER** above.
+**Project posture (2026-09-28):** `PROJECT_POSTURE=PAUSED_BY_OPERATOR` · V2.1 Phases 0, 0.5, 1A, 1B, Gate B and 1C complete · `NEXT_ENGINEERING_PHASE=OPERATOR_DECISION` (Phase 2 vs interface-gap/dialog work) · `NO_AUTORUN=true` · later phases `IMPLEMENTATION_AUTHORIZED=false`. Canonical branch `main` @ Phase 1C docs commit on top of `5b4a185` (local, not pushed; code tip `5eb1ed3`); rollback tag `pre-refactor-20260927` → `52177ce`. See **V2.1 POSTURE (PARKED) AND RESUMPTION ORDER** above.
+
+**Phase 1C RIMAPI build contract (2026-09-28, `V2_1-RIMAPI-BUILD-CONTRACT-01/20260928_161738`, RP2-018):** build identity re-pinned and equal to the Gate B freeze (RIMAPI 1.10.0 `RedEyeDev.RIMAPI`; RimWorld 1.5 loads `1.5/Assemblies/RIMAPI.dll` sha256 `daa5163cddef2521de391ada07ef63b3ebe03879774230ac97cb4d14e7387304`; RimWorld 1.5.4063 rev1071; isolated ModsConfig exact 8-mod order sha `1fa8095b…`; Prefs sha `22c56778…`). Live: isolated launch, disposable copy of `gateb_frozen_base` loaded via ActionExecutor (Playing in 12.1s), `GET /api/v1/dev/endpoints` called once → 191 routes, response-data sha `9f527ab1…` identical to Gate B dump. Classified 101 READ / 47 MUTATION / 40 DEV_ADMIN / 3 UNKNOWN (+ manual SSE route `GET /api/v1/events`); 32 catalog routes allowlisted (+3 bridge naming routes outside RIMAPI), 33 in `FORBIDDEN_ROUTES`, no forbidden route classed MUTATION. 98 GET micro-probes + 300s SSE window (one client, 0.5s cadence, 0 non-GET, 0 retries). SSE live event types: `connected`, `gameState`, `heartbeat` (~3s), `colonist_ate`, `message_received`; `letter_received` / `dialog_option_selected` present only as DLL strings (no letter fired). Capability matrix (40 rows): 12 `VERIFIED_LIVE` (pause state, threat/alert/incident reads, message stream, SSE, work-priority readback, set_speed unpause [Phase 1A], goto [Gate B run_23], save, load, quit, colonist count, dev-mode read), 19 `ROUTE_PRESENT_UNVERIFIED` (draft, work priority on/off + ranked, bills, research, unforbid, zones/stockpiles, power, designations, tend, blueprint, bed rest, close_window, letter stream, camera, screenshot, generic job, naming bridge, pause), 2 `READ_ONLY` (open windows stack = `window_type` + `force_pause` only; policies), 6 `MISSING` (pause cause, dialog title/body/options, dialog option choose, letters GET, speed level readback, manual priorities mode), 1 `UNSAFE_DEV_ONLY` (UI/letter injection). Interface gap: only native dialog content + option choice is a true gap (Gate B `Dialog_NodeTreeWithFactionInfo`); pause cause and speed level are covered by deterministic inference (pinned Prefs + `force_pause` + tick-rate), letters by SSE (pending passive verification). Recommendation `NO_BRIDGE` by default; no companion mod started. Guards: normal-profile protected set `ff3f6033…` unchanged, base saves unchanged, RIMAPI mod tree unchanged, RimWorld quit gracefully (9.3s), 0 ActionExecutor bypass. `development_mode=true` observed in isolated settings (not changed).
 
 **Phase 1B control-plane close (2026-09-27, offline only):** isolated Prefs pinned `automaticPauseMode=Never` / `pauseOnLoad=False` / `runInBackground=True` at every disposable launch (normal profile refused); `PauseCoordinator` single controller-pause lease → `ExecutorContext.pause_owner`; paused + blocking window classified `BLOCKING_DIALOG` (no mutation, no restart; dialogs stay LOCKED); `SimulationStalledError` → one structured engineering closeout (no "controller crash"); DESIGNATION/JOB/LONG_RUNNING intents deferred `DEFERRED_PAUSED_UNKNOWN` under unowned pause; additive `actions.outcome_class` truth label (VERIFIED_EFFECT only with state readback); no window foregrounding when RiB pinned; detector candidate from a 1s memory-only timer (`CANDIDATE_BOUND_VIOLATED` separate from `TOTAL_DEADLINE_BOUND_VIOLATED`); 70s strong-recovery reserve soft cycles cannot consume. **All live claims are pending Gate B** — nothing here is `PROVEN`.
 
@@ -507,17 +510,17 @@ Non-product (relocated MINIMAL-CORE-02): smokes / latency runners / planner-eval
 | Semantic / vector RAG | NOT_PRODUCT | DISABLED | OFFLINE | rag_vector_enabled=False | LOCKED | ARCHIVE_CANDIDATE; stay off |
 | Dashboard backend / HTTP / WS | PROVEN | ENABLED | BOTH | P50-04; WEBUI-AVAILABILITY-01 `20260924T160334Z` | NORMAL | SQLite projection truth; start via `python -m rimplayer dashboard` |
 | Dashboard browser MCP truth | KNOWN_GAP | N/A | LIVE | LIVE_BROWSER_REPORT (no MCP) | NORMAL | Impact=no IDE MCP; workaround=HTTP/WS accepted |
-| Blocking Dialog Manager | KNOWN_GAP | ENABLED | OFFLINE | `07_dialogs` reused | LOCKED | Impact=unknown pause stall; workaround=fail-closed offline. Phase 1B added read-only `BLOCKING_DIALOG` stall classification only; no dismissal/automation change. Gate B: 4/60 trials terminalized on an unhandled `Dialog_NodeTreeWithFactionInfo` (empty title/body via RIMAPI) |
+| Blocking Dialog Manager | KNOWN_GAP | ENABLED | OFFLINE | `07_dialogs` reused | LOCKED | Impact=unknown pause stall; workaround=fail-closed offline. Phase 1B added read-only `BLOCKING_DIALOG` stall classification only; no dismissal/automation change. Gate B: 4/60 trials terminalized on an unhandled `Dialog_NodeTreeWithFactionInfo` (empty title/body via RIMAPI). Phase 1C: RIMAPI 1.10.0 exposes only `window_type` + `force_pause`; dialog title/body/options and option choice `MISSING` (interface gap; needs dialogs thaw ADR + separate GO) |
 | Alerts (pipeline + home rail) | PROVEN | ENABLED | OFFLINE | ERROR_LOG §19; SeverityRail | NORMAL | Optional /alerts page separate gap |
 | Meal bill capability | KNOWN_GAP | ENABLED | NONE | archived C-10 | NORMAL | Impact=bill_add target gap; workaround=hide Needle tools |
 | Research selection safety | KNOWN_GAP | ENABLED | NONE | archived R-3 | NORMAL | Impact=free-form DefName; deferred validate |
-| Observer SSE | DEPLOYED_UNPROVEN | ENABLED | OFFLINE | wired; often off in smokes | NORMAL | Unbounded reconnect (R-2) |
+| Observer SSE | DEPLOYED_UNPROVEN | ENABLED | OFFLINE | wired; often off in smokes; route live-probed Phase 1C `rimapi_build_contract/20260928_161738` | NORMAL | Unbounded reconnect (R-2). Phase 1C (harness client, not the Observer): `GET /api/v1/events` 200 `text/event-stream` for 300s; live types `connected`/`gameState`/`heartbeat`/`colonist_ate`/`message_received`; `letter_received` not yet observed |
 | Pre50 qualifier | NOT_PRODUCT | N/A | BOTH | PRE50_READINESS_REPORT | NORMAL | Validation/readiness only |
 | Gate 9B | NOT_PRODUCT | N/A | LIVE | Series-4 overnight `20260925_224826` | NORMAL | `GATE9B_ENGINEERING_BLOCKED`; not a product survival claim; separate operator decision |
 | Soak runner | NOT_PRODUCT | N/A | NONE | SOAK50_PROPOSAL | NORMAL | Awaiting GO; PRE50_READY≠Gate9B GO |
 | Benchmarks / smokes / strategy_eval | NOT_PRODUCT | N/A | OFFLINE | ACTIVE_VALIDATION | NORMAL | Not product runtime |
 | Latency tooling | NOT_PRODUCT | N/A | NONE | Needle hist.; OpenRouter incomplete | NORMAL | Optional benches |
-| Capability discovery | NOT_PRODUCT | N/A | OFFLINE | `capabilities` CLI | NORMAL | Support/diagnostic |
+| Capability discovery | NOT_PRODUCT | N/A | BOTH | `capabilities` CLI; Phase 1C `rimapi_build_contract/20260928_161738` | NORMAL | Support/diagnostic. Pinned contract: `NORMALIZED_ENDPOINTS.json` (191 routes classified) + `CAPABILITY_MATRIX.json` (40 rows) |
 
 ### OpenRouter (separated axes — not one global status)
 
@@ -547,9 +550,9 @@ One blocker table only. Campaign soak has **no** engineering blocker for `PRE50_
 | ID | STATUS | COMPONENT | IMPACT | USER_ACTION | ENGINEERING_ACTION | WORKAROUND | EVIDENCE |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | B-STALL-180-OVERRUN | DEPLOYED_UNPROVEN | lifecycle recovery budget (RP2-003) | Nested-timeout defect repaired (global T0 deadline fires). Soft-cycle starvation fix deployed offline in Phase 1B (`5eb1ed3`): 70s strong-recovery reserve + 2s terminalization reserve inside T0+180, escalate to strong when a 26s soft cycle no longer fits; hold incidents never escalate. Reserve sized from 2 live incidents (`INFERENCE_TO_TEST`). 180s ceiling **not PROVEN**. Gate B: strong restart/load NOT_EXERCISED in 60 trials (only dialog holds, `restart_attempted=false`); hold-path terminal finished +0.21/+2.08/+2.64s after T0+180 in runs 23/35/36 (soft `QUEUE_VERSION_PROBE` cycles ran to 3.4s remaining; 2s terminalization reserve not honored on hold path) | Operator review of Gate B hold-path slip; GO for any controlled no-progress qualification | Controlled no-progress → strong restart/load verifies tick advance inside T0+180 (not in Gate B design); hold-path terminalization reserve (no patch without GO) | None — clean engineering terminal within ~3s of deadline | `lifecycle.py` `_await_deadline_stage` (`52177ce`) + reserve (`5eb1ed3`); `tests/unit/test_recovery_reserve.py`; live pre-fix `overnight_50d_debug_campaign_01/20260927_155205` (terminal at `START_WAIT_PLAYABLE`, 173.0s production T0); `artifacts/v2_control_plane_close/20260927_220123/ASSESSMENT_1B-7_RP2-003.txt` |
-| B-GATE9B-STALL | DEPLOYED_UNPROVEN | simulation stall / recovery | 7/12 Series-4 ENGINEERING_SIMULATION_STALLED. Phase 1A: `pauseOnLoad` pause reproduced; MajorThreat autopause INCONCLUSIVE; native force-pause naming dialog not cleared by `set_speed`. Phase 1B mitigations deployed offline: isolated Prefs pinned Never/False/True, `PauseCoordinator` owner, `BLOCKING_DIALOG` hold (no restart), paused action gating, structured terminal. Gate B (15-min micro-runs): 0/60 qualifying stalls (CP95 [0, 5.96%]) but 4/60 dialog terminals; recovery `NOT_PROVEN` (not exercised); multi-day horizon untested | GO Phase 1C (see `B-PHASE1C-GO`) | Dialog terminals via `B-DIALOG-TERMINAL`; recovery via `B-STALL-180-OVERRUN` | None | Overnight `20260925_224826`; natural incident `overnight_50d_debug_campaign_01/20260927_155205`; Phase 0.5 `v2_measure_first/20260927_204327`; Phase 1A `v2_pause_prefs_qual/20260927_210137`; Phase 1B `v2_control_plane_close/20260927_220123/CLOSEOUT.json`; Gate B `gate_b_reliability/20260927_234603/GATE_B_CLOSEOUT.json` |
-| B-DIALOG-TERMINAL | BLOCKED_ENGINEERING | blocking dialog (dialogs `LOCKED`) | Gate B: 4/60 trials (6.7%, CP95 [1.8%, 16.2%]) ended `UNHANDLED_DIALOG` within 15 min on `Dialog_NodeTreeWithFactionInfo` (runs 14/23/35/36, ticks 411999/432999/573999/406999; RIMAPI title/body empty). Predeclared non-qualifying for the Gate B claim, but at this rate a multi-day run almost surely terminalizes. RP2-019 kill condition ("BLOCKING_DIALOG yields more terminals than restart path") cannot be judged without a restart-path counterfactual | Operator: decide dialog strategy at Phase 1C GO (dialogs domain LOCKED; ADR required) | Phase 1C: capability row for open modal/dialog stack + option choice (`MISSING`/`UNKNOWN` today; listed bridge trigger), then ownership ADR before any dialog mutation | None — clean `UNHANDLED_DIALOG` terminal | `gate_b_reliability/20260927_234603/run_{14,23,35,36}/RUN_CLOSEOUT.json` + `stall_incidents/` |
-| B-PHASE1C-GO | USER_ACTION_REQUIRED | V2.1 Phase 1C RIMAPI build contract / Interface Gap Gate | Gate B passed its narrow claim; next phase not authorized | Explicit operator **GO Phase 1C** | On GO: RP2-018 pin RIMAPI build + capability table (`VERIFIED_LIVE` … `UNSAFE_DEV_ONLY`) + interface-gap decisions; default `NO_BRIDGE` | None — wait | `artifacts/gate_b_reliability/20260927_234603/GATE_B_CLOSEOUT.json` (`next_recommended_phase=RIMAPI_BUILD_CONTRACT_INTERFACE_GAP_GATE`, `operator_go_required=true`) |
+| B-GATE9B-STALL | DEPLOYED_UNPROVEN | simulation stall / recovery | 7/12 Series-4 ENGINEERING_SIMULATION_STALLED. Phase 1A: `pauseOnLoad` pause reproduced; MajorThreat autopause INCONCLUSIVE; native force-pause naming dialog not cleared by `set_speed`. Phase 1B mitigations deployed offline: isolated Prefs pinned Never/False/True, `PauseCoordinator` owner, `BLOCKING_DIALOG` hold (no restart), paused action gating, structured terminal. Gate B (15-min micro-runs): 0/60 qualifying stalls (CP95 [0, 5.96%]) but 4/60 dialog terminals; recovery `NOT_PROVEN` (not exercised); multi-day horizon untested | Next-phase GO (see `B-NEXT-PHASE-GO`) | Dialog terminals via `B-DIALOG-TERMINAL`; recovery via `B-STALL-180-OVERRUN` | None | Overnight `20260925_224826`; natural incident `overnight_50d_debug_campaign_01/20260927_155205`; Phase 0.5 `v2_measure_first/20260927_204327`; Phase 1A `v2_pause_prefs_qual/20260927_210137`; Phase 1B `v2_control_plane_close/20260927_220123/CLOSEOUT.json`; Gate B `gate_b_reliability/20260927_234603/GATE_B_CLOSEOUT.json` |
+| B-DIALOG-TERMINAL | BLOCKED_ENGINEERING | blocking dialog (dialogs `LOCKED`) | Gate B: 4/60 trials (6.7%, CP95 [1.8%, 16.2%]) ended `UNHANDLED_DIALOG` within 15 min on `Dialog_NodeTreeWithFactionInfo` (runs 14/23/35/36, ticks 411999/432999/573999/406999; RIMAPI title/body empty). Predeclared non-qualifying for the Gate B claim, but at this rate a multi-day run almost surely terminalizes. RP2-019 kill condition ("BLOCKING_DIALOG yields more terminals than restart path") cannot be judged without a restart-path counterfactual. Phase 1C: RIMAPI 1.10.0 can detect the dialog (`window_type` + `force_pause`) but cannot read title/body/options or choose an option (`MISSING`; no route among 191); `POST /ui/window/close` semantics on NodeTree dialogs untested | Operator: choose dialog strategy — keep hold/closeout (Phase 2 path) or authorize dialogs-domain thaw ADR + companion read route (interface-gap path) | Only after GO: dialogs thaw ADR, then minimal companion route for native dialog title/text/options (read first; choice separately authorized) | None — clean `UNHANDLED_DIALOG` terminal | `gate_b_reliability/20260927_234603/run_{14,23,35,36}/RUN_CLOSEOUT.json` + `stall_incidents/`; `rimapi_build_contract/20260928_161738/INTERFACE_GAP_REPORT.json` |
+| B-NEXT-PHASE-GO | USER_ACTION_REQUIRED | V2.1 next phase after Phase 1C | Phase 1C complete; no later phase authorized | Explicit operator GO for **Phase 2** (typed commitments + MonitoringScheduler on current contract) **or** interface-gap/dialog work (dialogs thaw ADR + companion read route) | On GO: execute only the chosen phase; optional separately authorized write probes to promote `ROUTE_PRESENT_UNVERIFIED` rows (work priority, research, forbidden, draft) and passive SSE check of `letter_received` | None — wait | `artifacts/rimapi_build_contract/20260928_161738/CLOSEOUT.json` (`operator_go_required=true`) |
 | B-OPENROUTER-T2 | DEPLOYED_UNPROVEN | OpenRouter sample / OPENROUTER-CLOSE-01 | Formal fixture strategic-quality sample still optional/unrun | Optional: approve ≤$5 CLOSE-01 fixture budget | Optional CLOSE-01 fixtures on production clients | Live QUAL/CONFIRM provider calls already used real models | `artifacts/openrouter/current_model_validation.json` (stale blank-key claim); live confirm artifact supersedes key blocker |
 | B-SOAK-GO | USER_ACTION_REQUIRED | soak50 | Cannot start 50-day colony | Explicit soak GO after review | On GO: fingerprint + ModsConfig revalidate → immutable `soak50_lock` → dashboard → ONE run | None — wait | `artifacts/soak50/READY_FOR_SOAK50.md`; PRE50_READY=true |
 | B-PHASE5-LIVE | USER_ACTION_REQUIRED | RIMAPI live re-verify | Optional Phase 5 live short still blocked | Start RIMAPI + isolated save; re-run diagnose / intelligence-runtime | None until reachable | Rely on prior P50-01 LIVE_PASS | `artifacts/diagnostic/20260924T055715Z/`; ACTIVE_CORE_01_REPORT |
@@ -599,6 +602,7 @@ Compact deduped rows (food/temp/power collapsed once). Historical narrative: `ar
 | REG-SIM-STALLED | regressions / classify | `ENGINEERING_SIMULATION_STALLED` gained `simulation_stalled` regression scenario + classify signal (Phase 1B `bb3e8f5`); 3 of 4 pre-existing pytest failures pass with tests unmodified | `tests/unit/test_regressions.py`; `tests/unit/test_engineering_terminal.py` |
 | B-DETECTOR-CANDIDATE | progress detector (RP2-002) | Was 66.1s candidate (pre-fix `DETECTOR_CONTRACT=FAIL`) → Phase 1B `d8c7bd4` due-time candidate; Gate B live 4/4 natural incidents at 60.1–61.0s after last progress, over-due 116–1019ms vs 3000ms tolerance, `CANDIDATE_BOUND_VIOLATED=false` (natural `BLOCKING_DIALOG` incidents, not a controlled injection; moved from §5 2026-09-28) | `artifacts/gate_b_reliability/20260927_234603/run_{14,23,35,36}/stall_incidents/*/INCIDENT.json` |
 | B-GATE-B-GO | V2.1 Gate B | Operator GO given; frozen batch completed 2026-09-28, RESULT=PASS on the predeclared zero-failure rule (moved from §5 2026-09-28) | `artifacts/gate_b_reliability/20260927_234603/GATE_B_CLOSEOUT.json` |
+| B-PHASE1C-GO | V2.1 Phase 1C (RP2-018) | Operator GO given; RIMAPI 1.10.0 build pinned (= Gate B freeze), live catalog identical to Gate B dump, capability matrix + interface-gap decision recorded, RESULT=PASS (moved from §5 2026-09-28) | `artifacts/rimapi_build_contract/20260928_161738/CLOSEOUT.json` |
 
 ## 8. STRUCTURED FAILURE STATUS
 
@@ -743,8 +747,8 @@ Full table: `archive/pre_pod/2026-09-24/MANIFEST.md`.
 - Cause of the unattributed window minimize in `20260927_155205` (no agent window calls).
 - Whether strong recovery can complete inside T0+180 after soft cycles (deadline now fires in code; recovery-budget starvation RP2-003 `INFERENCE_TO_TEST`; Phase 1B reserve deployed offline, Gate B must measure).
 - Whether pinned isolated Prefs (`automaticPauseMode=Never`) survive RimWorld runtime and remove natural `paused_unknown`; whether the RIMAPI queue drains with RimWorld unfocused across relaunch (Phase 1B stopped foregrounding under RiB=True).
-- RIMAPI 1.10.0 interface gaps: no game speed field (speed>0 verified only via `is_paused`), no letters GET, no per-mutation effect echo.
-- Gate B (2026-09-28) answered: pinned Prefs survive launch/play; RIMAPI drains while minimized with no foregrounding. Still unknown: whether strong recovery completes inside T0+180 (not exercised); cause of 5 transient unowned pauses at ticks ≡53079 mod 60000; why run 49 reported `living_colonists=0` on a Playing map for 301s; source of window iconic/foreground states (harness and controller issued 0 window calls); why runs 04/05 advanced only 108k/35k ticks vs ~327k median (game advancing, not a stall).
+- RIMAPI 1.10.0 interface gaps (pinned in Phase 1C `rimapi_build_contract/20260928_161738/CAPABILITY_MATRIX.json`): no game speed field (inferable from tick rate), no pause-cause field, no letters GET (SSE `letter_received` present in DLL, not yet observed live), no native dialog title/body/options or option-choose route, no manual-priorities-mode field, no per-mutation effect echo. Open unknowns U1–U9 in `UNKNOWN_CAPABILITIES.json` (e.g. `/ui/window/close` effect on NodeTree dialogs, `POST /camera/screenshot` side effects, why isolated `development_mode=true`).
+- Gate B (2026-09-28) answered: pinned Prefs survive launch/play; RIMAPI drains while minimized with no foregrounding. Still unknown: whether strong recovery completes inside T0+180 (not exercised); cause of 5 transient unowned pauses at ticks ≡53079 mod 60000; why run 49 reported `living_colonists=0` on a Playing map for 301s (Phase 1C: not reproduced; `/game/state`, `/colonists`, creatures summary and SSE `gameState` all agreed on the same save); source of window iconic/foreground states (harness and controller issued 0 window calls); why runs 04/05 advanced only 108k/35k ticks vs ~327k median (game advancing, not a stall).
 - Whether `Dialog_NodeTreeWithFactionInfo` terminals (4/60 in Gate B) are recoverable by the restart path (RP2-019 kill-condition counterfactual).
 - True multi-day hierarchy soak (PRE50 reused frozen smoke + tip hooks).
 - IDE browser MCP dashboard verification.
@@ -802,6 +806,7 @@ Accepted limitations for proposal: OpenRouter Tier-2 NOT_RUN; no browser MCP; co
 | Stall closeout lint | `OFFLINE_PROOF.json` | touched-module ruff/mypy/pytest | OFFLINE | Focused suites for stall modules | Full-repo ruff/mypy/pytest clean |
 | V2.1 Phase 1B control-plane close | `artifacts/v2_control_plane_close/20260927_220123/CLOSEOUT.json` | 7/7 IMPLEMENTED; pytest 1F/1354P/2S; ruff 30 / mypy 11 unchanged | OFFLINE | Pause policy pin + lease, BLOCKING_DIALOG hold, structured terminal, paused gating, outcome labels, no-focus under RiB, due-time detector candidate, strong-recovery reserve — all by unit test with fake clocks/transports | Any live behavior; candidate ≤63s live; in-budget strong recovery; prefs honored by RimWorld |
 | V2.1 Gate B reliability | `artifacts/gate_b_reliability/20260927_234603/GATE_B_CLOSEOUT.json` | PASS (narrow): 0/60 qualifying stalls, CP95 [0, 5.96%]; 56 budget / 4 dialog terminal / 1 start failure | LIVE | Prefs pin held; dialog hold + one closeout; candidate ≤63s (4/4 natural); paused gating (12 deferrals, 0 gated POSTs); minimized-window drain with 0 focus calls; `outcome_class` 100% populated; freeze + profile + bypass invariants | Strong recovery inside T0+180 (not exercised); hold-path terminal ≤T0+180 (3/4 slipped ≤2.64s); dialog handling (4/60 terminals); multi-day reliability; universal ≤5% claim |
+| V2.1 Phase 1C RIMAPI build contract | `artifacts/rimapi_build_contract/20260928_161738/CLOSEOUT.json` | PASS: build = Gate B freeze; live catalog 191 routes, data sha identical to Gate B; 101 READ / 47 MUTATION / 40 DEV_ADMIN / 3 UNKNOWN; matrix 12 VERIFIED_LIVE / 19 ROUTE_PRESENT_UNVERIFIED / 2 READ_ONLY / 6 MISSING / 1 UNSAFE_DEV_ONLY | LIVE (read-only probes) | Pinned DLL identity; catalog stability across Gate B → 1C; read-route shapes; SSE route + 5 live event types; dialog content/choice absent from RIMAPI; only load/quit mutations, via ActionExecutor | Any unverified mutation effect; `letter_received` live; `/ui/window/close` on NodeTree dialogs; screenshot route behavior |
 | Detector test tautology | `test_progress_detector.py` @ `5eb1ed3` | no `or True` / `or False` expression found | OFFLINE | Post-grace candidate timing pinned by exact due-time assertions in `test_detector_candidate_timing.py` | Live detector timing |
 | OpenRouter transcript | `…/openrouter_transcript_live_close_01/20260926_192932/` | `FULL_PRODUCT_TRANSCRIPT=PASS` | LIVE | 1 real call: request at provider boundary + raw response pre-parse + parsed product result; secret scan clean | Transcript on minimize/detector stamps (`NOT_YET`); strategic quality |
 | Council runtime | Series-4 + `loop.py` | ENABLED under Council | LIVE+CODE | Grand/Commander managers absent when `council_enabled` | Grand/Commander effective on Council runs |
@@ -865,12 +870,13 @@ Dialog live microcheck; combat positioning; browser MCP; meal bills; research De
 
 ## 18. EXACT NEXT STEPS
 
-1. **STOP for operator.** `PROJECT_POSTURE=PAUSED_BY_OPERATOR`; V2.1 Phases 0, 0.5, 1A, 1B and Gate B complete. No implementation, Cycle 3, Gate 9B, or soak auto-start.
+1. **STOP for operator.** `PROJECT_POSTURE=PAUSED_BY_OPERATOR`; V2.1 Phases 0, 0.5, 1A, 1B, Gate B and 1C complete. No implementation, Cycle 3, Gate 9B, or soak auto-start.
 2. Gate B result (2026-09-28, `artifacts/gate_b_reliability/20260927_234603/`): zero-failure claim PASS (0/60 qualifying stalls, CP95 [0, 5.96%]). Of the seven required live proofs: PROVEN — Prefs pin survives launch/play; dialog held as `BLOCKING_DIALOG` with one `UNHANDLED_DIALOG` closeout; candidate ≤63s (natural incidents); zero gated POSTs while `paused_unknown`; minimized RimWorld drains RIMAPI with no foregrounding; `outcome_class` on every action. NOT_EXERCISED — strong restart/load recovery inside T0+180. Open for operator review: 4/60 dialog terminals (`B-DIALOG-TERMINAL`), hold-path terminal slip ≤2.64s past T0+180 (`B-STALL-180-OVERRUN`), runner-aggregate gaps (missed finish-time deadline slip, log-grep counts `stall_candidate=0` / `paused_unknown=0` contradict 4 candidates / 12 deferrals, `ACTION_NO_EFFECT_LOOP` rows in runs 41/43/52 not aggregated).
-3. Next engineering phase only on explicit **`GO Phase 1C`** (`B-PHASE1C-GO`): RIMAPI build contract (RP2-018) + Interface Gap Gate; include open modal/dialog stack and dialog choice as capability rows (Gate B dialog terminals). Default outcome `NO_BRIDGE`; any bridge needs a separate GO.
-4. Deferred from Phase 1B (not authorized without GO): NO_EFFECT relabel on overdue pending reconcile; state-aware early escalation for stable `paused_unknown`; `commander_timeout` offline fault (hierarchy LOCKED); OPERATOR pause lease producer. `PROPOSED_FIX_0x` files under `20260927_155205/ANALYSIS/` remain proposals.
-5. Soak remains independent: explicit soak **GO** only → fingerprint + ModsConfig → `soak50_lock` → ONE 50-day colony. Soak GO ≠ Gate 9B GO. V2.1 places 50-day runs last (Gate F).
-6. Combat remains `CHANGE_POLICY=LOCKED`.
+3. Phase 1C result (2026-09-28, `artifacts/rimapi_build_contract/20260928_161738/`): RIMAPI 1.10.0 build pinned (= Gate B freeze), live catalog identical to Gate B, capability matrix + interface-gap report written. Only true gap: native dialog title/body/options + option choice. Recommendation `NO_BRIDGE` by default; no companion mod started.
+4. **Operator decision (`B-NEXT-PHASE-GO`):** (a) GO Phase 2 — typed commitments + MonitoringScheduler on the current RIMAPI contract, dialogs stay `BLOCKING_DIALOG` hold/closeout; or (b) GO interface-gap/dialog work — dialogs-domain thaw ADR first, then a separately authorized minimal companion read route for dialog title/text/options (choice later). Optional, separately authorized: write probes to promote `ROUTE_PRESENT_UNVERIFIED` rows (work priority, research, forbidden, draft — readbacks now known live); passive SSE window to observe `letter_received` without injection.
+5. Deferred from Phase 1B (not authorized without GO): NO_EFFECT relabel on overdue pending reconcile; state-aware early escalation for stable `paused_unknown`; `commander_timeout` offline fault (hierarchy LOCKED); OPERATOR pause lease producer. `PROPOSED_FIX_0x` files under `20260927_155205/ANALYSIS/` remain proposals.
+6. Soak remains independent: explicit soak **GO** only → fingerprint + ModsConfig → `soak50_lock` → ONE 50-day colony. Soak GO ≠ Gate 9B GO. V2.1 places 50-day runs last (Gate F).
+7. Combat remains `CHANGE_POLICY=LOCKED`.
 
 ## 19. PROTECTED INVARIANTS
 
@@ -891,10 +897,10 @@ Dialog live microcheck; combat positioning; browser MCP; meal bills; research De
 ```text
 POSTURE:
   PROJECT_POSTURE=PAUSED_BY_OPERATOR
-  LAST_COMPLETED_PHASE=GATE_B_RELIABILITY (artifacts/gate_b_reliability/20260927_234603/GATE_B_CLOSEOUT.json; RESULT=PASS narrow)
-  NEXT_ENGINEERING_PHASE=PHASE_1C_RIMAPI_BUILD_CONTRACT_INTERFACE_GAP_GATE (pending explicit "GO Phase 1C")
+  LAST_COMPLETED_PHASE=PHASE_1C_RIMAPI_BUILD_CONTRACT (artifacts/rimapi_build_contract/20260928_161738/CLOSEOUT.json; RESULT=PASS)
+  NEXT_ENGINEERING_PHASE=OPERATOR_DECISION (Phase 2 typed commitments + monitoring  vs  interface-gap/dialog work)
   NO_AUTORUN=true
-  IMPLEMENTATION_AUTHORIZED=false (Phase 1C+ each need explicit GO; do not chain phases)
+  IMPLEMENTATION_AUTHORIZED=false (every later phase needs explicit GO; do not chain phases)
   Plan: RIMPLAYER-V2_1-MEASURE-FIRST-RELIABILITY-01; order in "V2.1 POSTURE (PARKED) AND RESUMPTION ORDER".
 
 PHASE 1B (V2_1-CONTROL-PLANE-CLOSE-01, offline only, no RimWorld launch):
@@ -917,8 +923,20 @@ GATE B (V2_1-GATE-B-RELIABILITY-01/20260927_234603, frozen bea0a06, 2026-09-27/2
   NOT_EXERCISED: strong recovery inside T0+180. Hold-path terminal slipped +0.21/+2.08/+2.64s past T0+180 (runs 23/35/36).
   Dialog terminals 4/60 (6.7%, CP95 [1.8%, 16.2%]) -> B-DIALOG-TERMINAL; Phase 1C input.
 
+PHASE 1C (V2_1-RIMAPI-BUILD-CONTRACT-01/20260928_161738, RP2-018, 2026-09-28):
+  Build pinned = Gate B freeze: RIMAPI 1.10.0 (RedEyeDev.RIMAPI), loaded 1.5/Assemblies/RIMAPI.dll
+    sha256 daa5163cddef2521de391ada07ef63b3ebe03879774230ac97cb4d14e7387304; RimWorld 1.5.4063; exact 8-mod order.
+  Live GET /api/v1/dev/endpoints once: 191 routes, data sha 9f527ab1... == Gate B dump.
+  Classes: 101 READ / 47 MUTATION / 40 DEV_ADMIN / 3 UNKNOWN (+ manual SSE GET /api/v1/events).
+  98 GET probes + 300s SSE; 0 non-GET probes; mutations = load_game + quit_game via ActionExecutor only.
+  SSE live types: connected, gameState, heartbeat(~3s), colonist_ate, message_received (letter_received DLL-only).
+  Matrix: 12 VERIFIED_LIVE / 19 ROUTE_PRESENT_UNVERIFIED / 2 READ_ONLY / 6 MISSING / 1 UNSAFE_DEV_ONLY.
+  MISSING: pause cause, dialog title/body/options, dialog option choose, letters GET, speed level, manual priorities mode.
+  Interface gap: only native dialog content + choice; pause cause + speed via deterministic inference; NO_BRIDGE default;
+    no companion mod started. Normal profile ff3f6033... unchanged; base saves + RIMAPI tree unchanged; graceful quit.
+
 CURRENT STATUS:
-  Canonical branch main @ bea0a06 (= origin/main; code tip 5eb1ed3); rollback tag pre-refactor-20260927 -> 52177cee9d4ae999a90c3412b5a94a73c6e9b228.
+  Canonical branch main @ Phase 1C docs commit on 5b4a185 (local, ahead of origin; code tip 5eb1ed3); rollback tag pre-refactor-20260927 -> 52177cee9d4ae999a90c3412b5a94a73c6e9b228.
   refactor/active-core-01 @ 83053d1 is historical (ancestor of main).
   Runtime architecture: Observer→GameLoop; P0/P1 Reflex∥Council→Directive→Needle→ActionIntent→ActionExecutor.
   Grand/Commander RUNTIME=DISABLED when council_enabled; legacy only if council_enabled=false.
@@ -939,15 +957,17 @@ CURRENT STATUS:
   CHANGE_POLICY=LOCKED: combat, food, temp, power, equip, dialogs, hierarchy, vector RAG off.
 
 ACTIVE BLOCKERS:
-  B-PHASE1C-GO USER_ACTION_REQUIRED — operator "GO Phase 1C" (RIMAPI build contract / Interface Gap Gate).
-  B-DIALOG-TERMINAL BLOCKED_ENGINEERING — 4/60 Gate B trials ended UNHANDLED_DIALOG; dialogs LOCKED; Phase 1C + ADR.
+  B-NEXT-PHASE-GO USER_ACTION_REQUIRED — operator GO: Phase 2 (typed commitments + monitoring) OR interface-gap/dialog work.
+  B-DIALOG-TERMINAL BLOCKED_ENGINEERING — 4/60 Gate B trials ended UNHANDLED_DIALOG; RIMAPI cannot read/choose dialog
+    options (Phase 1C MISSING); dialogs LOCKED; thaw ADR + separate GO before any companion route.
   B-STALL-180-OVERRUN DEPLOYED_UNPROVEN — strong recovery not exercised in Gate B; hold-path terminal slip <=2.64s.
   B-GATE9B-STALL DEPLOYED_UNPROVEN — 0/60 qualifying stalls at 15-min horizon; multi-day untested.
   B-SOAK-GO USER_ACTION_REQUIRED — independent soak track.
-  (B-HIERARCHY-STAMP, B-DETECTOR-CANDIDATE, B-GATE-B-GO closed; see §7 resolved register.)
+  (B-HIERARCHY-STAMP, B-DETECTOR-CANDIDATE, B-GATE-B-GO, B-PHASE1C-GO closed; see §7 resolved register.)
 
 NEXT COMMAND/TASK:
-  Wait for operator "GO Phase 1C". Do not implement. Do not launch RimWorld. Do not start soak / Gate 9B / Cycle 3.
+  Wait for operator decision (B-NEXT-PHASE-GO). Do not implement. Do not launch RimWorld. Do not start soak / Gate 9B / Cycle 3.
+  Do not start a companion mod/bridge or dialog automation without dialogs thaw ADR + explicit GO.
   Read PROJECT_STATE.md V2.1 POSTURE, §§1, 3, 5, 17–17D, 18, 20.
 
 DO NOT:

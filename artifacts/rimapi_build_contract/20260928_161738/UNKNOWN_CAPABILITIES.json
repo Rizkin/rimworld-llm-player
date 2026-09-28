@@ -1,0 +1,60 @@
+{
+  "schema": "RIMPLAYER_V2_1_UNKNOWN_CAPABILITIES_V1",
+  "utc": "2026-09-28T11:02:12.807809+00:00",
+  "unknowns": [
+    {
+      "id": "U1_letter_received_live",
+      "question": "Does SSE letter_received fire on this build and what is the exact payload?",
+      "why_unknown": "No letter fired during the 300 s window; static strings only.",
+      "resolve_by": "longer passive SSE window during natural play (no injection)"
+    },
+    {
+      "id": "U2_close_window_nodetree_semantics",
+      "question": "What does POST /ui/window/close do to Dialog_NodeTreeWithFactionInfo (default option? none? side effects)?",
+      "why_unknown": "Never exercised; bundled docs describe closing by type only.",
+      "resolve_by": "separately authorized write probe under dialogs-domain thaw ADR"
+    },
+    {
+      "id": "U3_camera_screenshot_side_effects",
+      "question": "Is POST /camera/screenshot free of camera/UI side effects and does it work unfocused/minimized?",
+      "why_unknown": "Non-GET, not probed.",
+      "resolve_by": "separately authorized write probe"
+    },
+    {
+      "id": "U4_check_zone_side_effects",
+      "question": "Is POST /builder/check-zone side-effect free?",
+      "why_unknown": "Not documented; not probed.",
+      "resolve_by": "bundled source/docs review or authorized probe"
+    },
+    {
+      "id": "U5_docs_export",
+      "question": "Does GET /api/v1/docs/export write files?",
+      "why_unknown": "Ambiguous; not probed.",
+      "resolve_by": "bundled docs/source review"
+    },
+    {
+      "id": "U6_run49_zero_colonists",
+      "question": "Why did run_49 report living_colonists=0 on a Playing map for 301 s?",
+      "why_unknown": "Not reproduced (all four count sources agreed = 2 this phase); run_49 derived count came from the pawn list.",
+      "resolve_by": "log both /game/state colonist_count and pawn-list count at load in future runs"
+    },
+    {
+      "id": "U7_manual_priorities_mode",
+      "question": "Is manual work-priority mode on in the save?",
+      "why_unknown": "No readable field.",
+      "resolve_by": "interface-gap decision (see INTERFACE_GAP_CANDIDATES.json)"
+    },
+    {
+      "id": "U8_dialog_option_selected_scope",
+      "question": "Does dialog_option_selected fire for native NodeTree dialogs chosen by the user?",
+      "why_unknown": "Static strings only; not observed.",
+      "resolve_by": "passive SSE during a natural dialog"
+    },
+    {
+      "id": "U9_development_mode_true",
+      "question": "Why is development_mode=true in the isolated profile, and does it matter?",
+      "why_unknown": "Observed live; Prefs pin covers pause/background keys only.",
+      "resolve_by": "operator review of isolated Prefs devMode key (no change made in Phase 1C)"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "ledger": "ledger\\phase1c_ledger.sqlite3",
+  "tables": [
+    "runs",
+    "timelines",
+    "actions",
+    "pending_actions",
+    "planner_decisions",
+    "capability_probes",
+    "save_checkpoints",
+    "failures",
+    "alerts",
+    "alert_events",
+    "strategic_memory",
+    "dashboard_snapshots",
+    "controller_heartbeats",
+    "dashboard_metric_samples",
+    "strategic_epochs",
+    "strategic_objectives",
+    "strategy_review_requests",
+    "grand_strategy_cycles",
+    "grand_strategy_objectives",
+    "grand_strategy_reviews",
+    "grand_strategy_requests",
+    "blocking_dialog_events",
+    "blocking_dialog_attempts",
+    "blocking_dialog_resolutions",
+    "blocking_dialog_names",
+    "controller_config_requests",
+    "run_controller_config",
+    "knowledge_retrievals",
+    "rag_retrievals",
+    "council_cycles"
+  ],
+  "actions": [
+    {
+      "semantic": "load_game",
+      "kind": "load_game",
+      "result": "ACCEPTED_PENDING",
+      "outcome_class": "SUBMITTED_UNVERIFIED",
+      "game_tick": 0,
+      "created_at": "2026-09-28T10:51:34.616543+00:00"
+    },
+    {
+      "semantic": "quit_game",
+      "kind": "quit_game",
+      "result": "ACCEPTED_PENDING",
+      "outcome_class": "SUBMITTED_UNVERIFIED",
+      "game_tick": 316412,
+      "created_at": "2026-09-28T10:58:09.391172+00:00"
+    }
+  ],
+  "n_actions": 2
+}
