@@ -1,0 +1,419 @@
+{
+  "run_id": "68786ce5-5c69-44c7-ae7c-77226fec2332",
+  "commitments": [],
+  "commitment_events": [],
+  "monitoring_surfacing_tail": [
+    {
+      "id": 28,
+      "run_id": "68786ce5-5c69-44c7-ae7c-77226fec2332",
+      "tick": 770261,
+      "consumer": "needle",
+      "created_at": "2026-09-28T17:14:07.162615+00:00",
+      "available": [
+        "CRITICAL fire_alert"
+      ],
+      "surfaced": [
+        "CRITICAL fire_alert"
+      ]
+    },
+    {
+      "id": 29,
+      "run_id": "68786ce5-5c69-44c7-ae7c-77226fec2332",
+      "tick": 784383,
+      "consumer": "needle",
+      "created_at": "2026-09-28T17:14:47.351177+00:00",
+      "available": [
+        "CRITICAL fire_alert"
+      ],
+      "surfaced": [
+        "CRITICAL fire_alert"
+      ]
+    },
+    {
+      "id": 30,
+      "run_id": "68786ce5-5c69-44c7-ae7c-77226fec2332",
+      "tick": 799833,
+      "consumer": "needle",
+      "created_at": "2026-09-28T17:16:16.447209+00:00",
+      "available": [
+        "CRITICAL fire_alert"
+      ],
+      "surfaced": [
+        "CRITICAL fire_alert"
+      ]
+    },
+    {
+      "id": 31,
+      "run_id": "68786ce5-5c69-44c7-ae7c-77226fec2332",
+      "tick": 813861,
+      "consumer": "needle",
+      "created_at": "2026-09-28T17:16:55.434790+00:00",
+      "available": [
+        "CRITICAL fire_alert"
+      ],
+      "surfaced": [
+        "CRITICAL fire_alert"
+      ]
+    },
+    {
+      "id": 32,
+      "run_id": "68786ce5-5c69-44c7-ae7c-77226fec2332",
+      "tick": 831481,
+      "consumer": "needle",
+      "created_at": "2026-09-28T17:17:30.671152+00:00",
+      "available": [
+        "CRITICAL fire_alert"
+      ],
+      "surfaced": [
+        "CRITICAL fire_alert"
+      ]
+    },
+    {
+      "id": 33,
+      "run_id": "68786ce5-5c69-44c7-ae7c-77226fec2332",
+      "tick": 843322,
+      "consumer": "needle",
+      "created_at": "2026-09-28T17:17:53.817682+00:00",
+      "available": [
+        "CRITICAL fire_alert"
+      ],
+      "surfaced": [
+        "CRITICAL fire_alert"
+      ]
+    },
+    {
+      "id": 34,
+      "run_id": "68786ce5-5c69-44c7-ae7c-77226fec2332",
+      "tick": 858564,
+      "consumer": "needle",
+      "created_at": "2026-09-28T17:18:36.099406+00:00",
+      "available": [
+        "CRITICAL fire_alert"
+      ],
+      "surfaced": [
+        "CRITICAL fire_alert"
+      ]
+    },
+    {
+      "id": 35,
+      "run_id": "68786ce5-5c69-44c7-ae7c-77226fec2332",
+      "tick": 874537,
+      "consumer": "needle",
+      "created_at": "2026-09-28T17:19:20.834390+00:00",
+      "available": [
+        "CRITICAL fire_alert"
+      ],
+      "surfaced": [
+        "CRITICAL fire_alert"
+      ]
+    },
+    {
+      "id": 36,
+      "run_id": "68786ce5-5c69-44c7-ae7c-77226fec2332",
+      "tick": 888904,
+      "consumer": "needle",
+      "created_at": "2026-09-28T17:19:58.207067+00:00",
+      "available": [
+        "CRITICAL fire_alert"
+      ],
+      "surfaced": [
+        "CRITICAL fire_alert"
+      ]
+    },
+    {
+      "id": 37,
+      "run_id": "68786ce5-5c69-44c7-ae7c-77226fec2332",
+      "tick": 903488,
+      "consumer": "needle",
+      "created_at": "2026-09-28T17:20:28.975757+00:00",
+      "available": [
+        "CRITICAL fire_alert"
+      ],
+      "surfaced": [
+        "CRITICAL fire_alert"
+      ]
+    },
+    {
+      "id": 38,
+      "run_id": "68786ce5-5c69-44c7-ae7c-77226fec2332",
+      "tick": 919626,
+      "consumer": "needle",
+      "created_at": "2026-09-28T17:21:13.850791+00:00",
+      "available": [
+        "CRITICAL fire_alert"
+      ],
+      "surfaced": [
+        "CRITICAL fire_alert"
+      ]
+    },
+    {
+      "id": 39,
+      "run_id": "68786ce5-5c69-44c7-ae7c-77226fec2332",
+      "tick": 935717,
+      "consumer": "needle",
+      "created_at": "2026-09-28T17:21:41.969819+00:00",
+      "available": [
+        "CRITICAL fire_alert"
+      ],
+      "surfaced": [
+        "CRITICAL fire_alert"
+      ]
+    },
+    {
+      "id": 40,
+      "run_id": "68786ce5-5c69-44c7-ae7c-77226fec2332",
+      "tick": 948844,
+      "consumer": "needle",
+      "created_at": "2026-09-28T17:22:07.485312+00:00",
+      "available": [
+        "CRITICAL fire_alert"
+      ],
+      "surfaced": [
+        "CRITICAL fire_alert"
+      ]
+    },
+    {
+      "id": 41,
+      "run_id": "68786ce5-5c69-44c7-ae7c-77226fec2332",
+      "tick": 963269,
+      "consumer": "needle",
+      "created_at": "2026-09-28T17:22:47.720819+00:00",
+      "available": [
+        "CRITICAL fire_alert"
+      ],
+      "surfaced": [
+        "CRITICAL fire_alert"
+      ]
+    },
+    {
+      "id": 42,
+      "run_id": "68786ce5-5c69-44c7-ae7c-77226fec2332",
+      "tick": 966616,
+      "consumer": "council",
+      "created_at": "2026-09-28T17:22:57.949504+00:00",
+      "available": [
+        "CRITICAL fire_alert"
+      ],
+      "surfaced": [
+        "CRITICAL fire_alert"
+      ]
+    },
+    {
+      "id": 43,
+      "run_id": "68786ce5-5c69-44c7-ae7c-77226fec2332",
+      "tick": 984201,
+      "consumer": "needle",
+      "created_at": "2026-09-28T17:23:46.755357+00:00",
+      "available": [
+        "CRITICAL fire_alert"
+      ],
+      "surfaced": [
+        "CRITICAL fire_alert"
+      ]
+    },
+    {
+      "id": 44,
+      "run_id": "68786ce5-5c69-44c7-ae7c-77226fec2332",
+      "tick": 995130,
+      "consumer": "needle",
+      "created_at": "2026-09-28T17:24:15.381816+00:00",
+      "available": [
+        "CRITICAL fire_alert"
+      ],
+      "surfaced": [
+        "CRITICAL fire_alert"
+      ]
+    },
+    {
+      "id": 45,
+      "run_id": "68786ce5-5c69-44c7-ae7c-77226fec2332",
+      "tick": 1013785,
+      "consumer": "needle",
+      "created_at": "2026-09-28T17:24:45.603933+00:00",
+      "available": [
+        "CRITICAL fire_alert"
+      ],
+      "surfaced": [
+        "CRITICAL fire_alert"
+      ]
+    },
+    {
+      "id": 46,
+      "run_id": "68786ce5-5c69-44c7-ae7c-77226fec2332",
+      "tick": 1023737,
+      "consumer": "needle",
+      "created_at": "2026-09-28T17:25:13.578484+00:00",
+      "available": [
+        "CRITICAL fire_alert"
+      ],
+      "surfaced": [
+        "CRITICAL fire_alert"
+      ]
+    },
+    {
+      "id": 47,
+      "run_id": "68786ce5-5c69-44c7-ae7c-77226fec2332",
+      "tick": 1039690,
+      "consumer": "needle",
+      "created_at": "2026-09-28T17:25:57.189170+00:00",
+      "available": [
+        "CRITICAL fire_alert"
+      ],
+      "surfaced": [
+        "CRITICAL fire_alert"
+      ]
+    }
+  ],
+  "request_counters_first_last": [
+    {
+      "id": 1,
+      "run_id": "68786ce5-5c69-44c7-ae7c-77226fec2332",
+      "tick": 379761,
+      "wall_time": 1790614651.4307165,
+      "total": 181,
+      "created_at": "2026-09-28T16:57:31.430776+00:00",
+      "by_route": {
+        "/api/v1/colonist/work-priority": 2,
+        "/api/v1/colonists": 16,
+        "/api/v1/colonists/detailed": 1,
+        "/api/v1/colonists/positions": 16,
+        "/api/v1/datetime": 16,
+        "/api/v1/def/all": 1,
+        "/api/v1/game/speed": 2,
+        "/api/v1/game/state": 18,
+        "/api/v1/map/animals": 1,
+        "/api/v1/map/buildings": 12,
+        "/api/v1/map/creatures/summary": 16,
+        "/api/v1/map/farm/summary": 1,
+        "/api/v1/map/ore": 1,
+        "/api/v1/map/power/info": 1,
+        "/api/v1/map/rooms": 1,
+        "/api/v1/map/terrain": 1,
+        "/api/v1/map/things": 1,
+        "/api/v1/map/weather": 16,
+        "/api/v1/map/work-tables": 1,
+        "/api/v1/map/zones": 12,
+        "/api/v1/maps": 3,
+        "/api/v1/research/progress": 1,
+        "/api/v1/research/summary": 1,
+        "/api/v1/research/tree": 1,
+        "/api/v1/resources/stored": 1,
+        "/api/v1/resources/summary": 1,
+        "/api/v1/ui/alerts": 16,
+        "/api/v1/ui/windows": 16,
+        "/api/v1/version": 2,
+        "/api/v2/colonists/detailed": 3
+      }
+    },
+    {
+      "id": 169,
+      "run_id": "68786ce5-5c69-44c7-ae7c-77226fec2332",
+      "tick": 1046025,
+      "wall_time": 1790616378.3118267,
+      "total": 12707,
+      "created_at": "2026-09-28T17:26:18.311874+00:00",
+      "by_route": {
+        "/api/v1/colonist/work-priority": 16,
+        "/api/v1/colonists": 1217,
+        "/api/v1/colonists/detailed": 63,
+        "/api/v1/colonists/positions": 1217,
+        "/api/v1/datetime": 1217,
+        "/api/v1/def/all": 1,
+        "/api/v1/game/save": 20,
+        "/api/v1/game/speed": 4,
+        "/api/v1/game/state": 1219,
+        "/api/v1/map/animals": 63,
+        "/api/v1/map/buildings": 1029,
+        "/api/v1/map/creatures/summary": 1217,
+        "/api/v1/map/farm/summary": 63,
+        "/api/v1/map/ore": 1,
+        "/api/v1/map/power/info": 63,
+        "/api/v1/map/rooms": 63,
+        "/api/v1/map/terrain": 1,
+        "/api/v1/map/things": 64,
+        "/api/v1/map/weather": 1217,
+        "/api/v1/map/work-tables": 63,
+        "/api/v1/map/zones": 1029,
+        "/api/v1/maps": 3,
+        "/api/v1/order/designate/area": 7,
+        "/api/v1/pawn/job": 7,
+        "/api/v1/research/progress": 71,
+        "/api/v1/research/summary": 63,
+        "/api/v1/research/target": 8,
+        "/api/v1/research/tree": 63,
+        "/api/v1/resources/stored": 63,
+        "/api/v1/resources/summary": 63,
+        "/api/v1/things/set-forbidden": 1,
+        "/api/v1/ui/alerts": 1217,
+        "/api/v1/ui/windows": 1217,
+        "/api/v1/version": 2,
+        "/api/v2/colonists/detailed": 75
+      }
+    }
+  ],
+  "council": {
+    "cycles": 3,
+    "provider_calls": 3,
+    "tokens": {
+      "input": 10859,
+      "output": 11049,
+      "total": 21908
+    },
+    "spend": {
+      "reported_spend": 0.001762,
+      "estimated_spend": 0.0,
+      "tracked_spend": 0.001762,
+      "calls": 3,
+      "methods": {
+        "provider_reported": 3
+      }
+    },
+    "per_cycle": [
+      {
+        "cycle_id": "c0",
+        "game_tick": 364887,
+        "install_source": "PROVIDER",
+        "provider_success": true,
+        "outcome": "ok",
+        "reused_persisted_response": false,
+        "reported_cost_usd": 0.00050215,
+        "total_tokens": 6555,
+        "proposal_commitments": [],
+        "commitment_objective_ids": [],
+        "commitment_rejections": 0,
+        "request_has_candidates": true,
+        "request_has_signals": true
+      },
+      {
+        "cycle_id": "c1",
+        "game_tick": 665311,
+        "install_source": "EXTEND_PREVIOUS",
+        "provider_success": true,
+        "outcome": "JSONDecodeError: Unterminated string starting at: line 2 column 18 (char 19)",
+        "reused_persisted_response": false,
+        "reported_cost_usd": 0.00064568,
+        "total_tokens": 7876,
+        "proposal_commitments": null,
+        "commitment_objective_ids": null,
+        "commitment_rejections": null,
+        "request_has_candidates": true,
+        "request_has_signals": true
+      },
+      {
+        "cycle_id": "c2",
+        "game_tick": 966901,
+        "install_source": "PROVIDER",
+        "provider_success": true,
+        "outcome": "ok",
+        "reused_persisted_response": false,
+        "reported_cost_usd": 0.00061431,
+        "total_tokens": 7477,
+        "proposal_commitments": [],
+        "commitment_objective_ids": [],
+        "commitment_rejections": 0,
+        "request_has_candidates": true,
+        "request_has_signals": true
+      }
+    ]
+  }
+}

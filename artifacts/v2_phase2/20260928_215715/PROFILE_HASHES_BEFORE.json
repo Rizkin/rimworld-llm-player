@@ -1,0 +1,20 @@
+{
+  "utc": "2026-09-28T16:55:34.445605+00:00",
+  "path": "C:\\Users\\rizwa\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios",
+  "exists": true,
+  "protected_set": {
+    "Config/Prefs.xml": "797572b9e7ef1db0dfcd276689a24fe177010a003bef614676241a52ec016940",
+    "Config/ModsConfig.xml": "56bd904c027b0f7729b32b535ca1c8a6af85f1034147f4693bdcb6ef29c672d1",
+    "Config/KeyPrefs.xml": "50c26d123613edba3ad5ac10f483a356d56d8add5b3fe949fbcda9b73cf6bdf2",
+    "Config/Knowledge.xml": "940b7200902ecd396e03fb8e29ba926c5be9914ef690d7cd78e1e3ca37d0e30e",
+    "Config/LastPlayedVersion.txt": "dca0de2d04af5cf8a535686c1d4372ec9393840ec5e4d56ea184e64020e31fbb",
+    "Saves/Autosave-1.rws": "2f2b1ec2384e6576ae816b7f42857ebd60034acac50f2e762375ccd44680652f",
+    "Saves/New Arrivals1.rws": "6ff2641874b7d4b519a71251341dc7f5a77cdb04470f3ed3c7f981751bb31de0",
+    "Saves/rimplayer_A.rws": "72f96150c9eff294b138cc06a91a35cfa68720861a50fd9553c4a1a0b7410c77"
+  },
+  "protected_set_sha256": "ff3f6033af1e7d99d3981d2698cc39d5126cfd07687cb4e53bc5b795808dce3c",
+  "excluded": [
+    "Player.log",
+    "Player-prev.log"
+  ]
+}

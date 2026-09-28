@@ -1,0 +1,98 @@
+{
+  "schema": "V2_PHASE2_LIVE_VALIDATION_V1",
+  "task": "V2_1-TYPED-COMMITMENTS-MONITORING-01",
+  "adr": "docs/adr/ADR-V2_1-HIERARCHY-THAW-01.md",
+  "code_head": "4509a98",
+  "run": {
+    "label": "MICRO_RUN_phase2_on",
+    "base_save": "v21_base_manualprio",
+    "base_save_sha256": "6e487aef8da536aa6375a71880b2754122f09402ccc55b91dff0578da6694941",
+    "disposable_save": "p2micro_A (deleted after run)",
+    "controller_cmd": "python -u -m rimplayer run --hybrid-ai --max-days 50",
+    "controller_env_flags": {"COUNCIL_ENABLED": "true", "COMMITMENTS_ENABLED": "true", "MONITORING_ENABLED": "true"},
+    "env_file_unchanged": true,
+    "per_run_ledger": "micro/MICRO_RUN_phase2_on/ledger/rimplayer.sqlite3 (local only, not committed)",
+    "save_prefix": "p2micro_",
+    "classification": "COMPLETED_BUDGET",
+    "controller_wall_s": 1809.9,
+    "ticks_advanced": 667728,
+    "game_days_advanced": 11.13,
+    "dashboard_samples": 196,
+    "actions": 950,
+    "harness_focus_calls": 0,
+    "controller_log_focus_calls": 0,
+    "window_samples": {"n": 119, "iconic": 69, "foreground": 4},
+    "window_note": "4/119 samples saw the RimWorld window in the foreground (control micro-run: 0/60). Harness and controller made 0 focus calls; no dialog, pause or intervention event was logged. Cause not established.",
+    "rimworld_stopped_after": true
+  },
+  "cost": {
+    "cap_usd": 2.0,
+    "council_provider_calls": 3,
+    "tokens": {"input": 10859, "output": 11049, "total": 21908},
+    "provider_reported_spend_usd": 0.001762,
+    "cap_triggered": false,
+    "note": "Hybrid cloud-planner spend is not in council_cycles; controller logs show no cloud planner call errors. Council spend is the tracked provider spend."
+  },
+  "criteria": {
+    "typed_proposals_emitted": {
+      "result": "FAIL",
+      "evidence": "3/3 Council requests carried commitment_candidates (1, 2 and 4 candidates) and monitoring_signals; c0 and c2 parsed with commitments=[] (c2 omitted the key); c1 truncated at the 4096-token output cap (JSONDecodeError, install EXTEND_PREVIOUS). 0 non-empty CommitmentProposal lists."
+    },
+    "commitments_materialized": {"result": "FAIL", "evidence": "0 commitments, 0 commitment events (nothing to materialize)"},
+    "monitor_transitions_with_evidence": {"result": "NOT_EXERCISED", "evidence": "0 open commitments, so 0 monitor transitions"},
+    "no_silent_drops": {"result": "PASS_VACUOUS", "evidence": "silent_drop_count=0 with 0 commitments"},
+    "obligations_on_schedule": {
+      "result": "FAIL",
+      "evidence": "MonitoringCoverageRate 0.6455. 2500-tick obligations 0.6306 each (169 of 268 slots); 15000-tick obligations 1.0. Every obligation evaluated (never_evaluated=[]). Cause: the monitoring hook sits after poll_strategic in the planning section, which the loop reached 169 times (~every 3950 ticks at ~22k ticks/min), while fast polls ran 1201 times."
+    },
+    "rimapi_rate_within_10pct_of_gate_b": {
+      "result": "FAIL_AS_DECLARED_NOT_ATTRIBUTED",
+      "evidence": "Proxy dashboard_samples/min 6.498 vs Gate B completed-run mean 5.623 (+15.6%); actions/min 31.49 vs 34.11 (-7.7%). Same-save flags-OFF control (outcome_fixes manualprio_on, 900 s): dashboard_samples/min 6.975 -> Phase 2 run -6.8%, actions/min -5.6%. Exact counters (new request_counters table): 12526 requests in 28.78 min = 435.2/min; per-route fast polls 1201 each. Monitoring and commitments make 0 RIMAPI requests (static import/token scan + architecture guard). The +15.6% is attributed to the base save, not Phase 2."
+    },
+    "no_engineering_stall": {"result": "PASS", "evidence": "COMPLETED_BUDGET, no_progress_s_at_end 3.9, 0 stall incidents, game ticking after controller"},
+    "no_new_no_effect_loops": {"result": "PASS", "evidence": "0 NO_EFFECT action keys with >=3 repeats (control: 0). New semantics vs control (goto, growing_zone_create, set_draft) come from combat/Needle, all allowlisted; Phase 2 emits no intents"},
+    "global_stops_clean": {"result": "PASS", "evidence": "GUARD_AFTER all_ok: normal profile, protected saves, base saves, Prefs, ModsConfig order, RIMAPI DLL pin, bridge DLL, .env, src tree and git HEAD unchanged; secret hits 0"}
+  },
+  "monitoring": {
+    "evaluations": 1442,
+    "monitoring_coverage_rate": 0.6455,
+    "critical_signal_stale_rate": 0.0,
+    "critical_signal_surfaced_rate": 1.0,
+    "available_not_surfaced_count": 0,
+    "surfacing_by_consumer": {
+      "needle": {"calls": 44, "available": 47, "surfaced": 47},
+      "council": {"calls": 3, "available": 2, "surfaced": 2}
+    },
+    "stale_evaluations": {"food.days": 6, "population.downed": 6},
+    "signals_seen": ["CRITICAL fire_alert (persistent; from existing DerivedMetrics.fire_emergency, same source as the Firefighter reflex re-emission)", "STALE food.days age=4.3h", "STALE population.downed age=4.3h"],
+    "failures_logged": 0
+  },
+  "commitments": {
+    "cer_6h": null,
+    "cer_1d": null,
+    "blocked_count": 0,
+    "expired_count": 0,
+    "silent_drop_count": 0,
+    "supersession_with_reason_rate": null,
+    "failures_logged": 0
+  },
+  "council_regression_finding": {
+    "summary": "One of 3 Phase 2 Council calls hit the 4096 output-token cap (4094 tokens) and returned truncated JSON.",
+    "flag_off_baseline": "Gate B 110 provider calls: 0 JSONDecodeError, output tokens mean 2803 / max 3935; outcome_fixes 4 calls: max 4010",
+    "phase2": "3 calls: output mean 3683, max 4094; input mean 3620 vs 3241 (+~380 tokens from the addendum, candidates and signals)",
+    "attribution": "plausibly Phase 2 (longer prompt and schema push reasoning+JSON over COUNCIL_MAX_OUTPUT_TOKENS); n=3, not conclusive"
+  },
+  "kill_conditions": {
+    "cost_over_2_usd": false,
+    "free_form_model_predicate_needed": false,
+    "monitoring_materially_increases_rimapi_load": false,
+    "queue_instability": false,
+    "engineering_stall": false,
+    "new_no_effect_loop": false,
+    "profile_breach": false,
+    "action_executor_bypass": false,
+    "triggered": []
+  },
+  "verdict": "FAIL (section 7 criteria: typed proposals, materialization and obligation schedule not met; nothing to re-evidence for monitor transitions)",
+  "flags_after": {"committed_default": "OFF", "enabled_anywhere_persistent": false}
+}

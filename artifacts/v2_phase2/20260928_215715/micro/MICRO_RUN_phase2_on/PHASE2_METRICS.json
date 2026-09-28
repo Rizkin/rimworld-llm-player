@@ -1,0 +1,173 @@
+{
+  "run_id": "68786ce5-5c69-44c7-ae7c-77226fec2332",
+  "now_tick": 1046025,
+  "commitments": {
+    "now_tick": 1046025,
+    "commitments": 0,
+    "cer_6h": null,
+    "cer_6h_eligible": 0,
+    "cer_6h_done": 0,
+    "cer_1d": null,
+    "cer_1d_eligible": 0,
+    "cer_1d_done": 0,
+    "by_status": {},
+    "events_by_kind": {},
+    "blocked_count": 0,
+    "blocked_open_count": 0,
+    "expired_count": 0,
+    "done_count": 0,
+    "cancelled_count": 0,
+    "superseded_count": 0,
+    "supersession_with_reason_rate": null,
+    "rejected_count": 0,
+    "rejected_by_reason": {},
+    "silent_drop_audit": {
+      "missing_materialized_event": [],
+      "terminal_without_event": [],
+      "open_unwatched": []
+    },
+    "silent_drop_count": 0
+  },
+  "monitoring": {
+    "now_tick": 1046025,
+    "evaluations": 1442,
+    "monitoring_coverage_rate": 0.6455,
+    "critical_signal_stale_rate": 0.0,
+    "critical_signal_surfaced_rate": 1.0,
+    "available_not_surfaced_count": 0,
+    "surfacing_by_consumer": {
+      "council": {
+        "calls": 3,
+        "available": 2,
+        "surfaced": 2
+      },
+      "needle": {
+        "calls": 44,
+        "available": 47,
+        "surfaced": 47
+      }
+    },
+    "per_obligation": {
+      "alerts.lethal_needs": {
+        "evaluated_slots": 169,
+        "expected_slots": 268,
+        "coverage": 0.6306,
+        "statuses": {
+          "FRESH": 169
+        }
+      },
+      "commitments.open": {
+        "evaluated_slots": 169,
+        "expected_slots": 268,
+        "coverage": 0.6306,
+        "statuses": {
+          "FRESH": 169
+        }
+      },
+      "fire.alert": {
+        "evaluated_slots": 169,
+        "expected_slots": 268,
+        "coverage": 0.6306,
+        "statuses": {
+          "FRESH": 169
+        }
+      },
+      "food.days": {
+        "evaluated_slots": 169,
+        "expected_slots": 268,
+        "coverage": 0.6306,
+        "statuses": {
+          "FRESH": 163,
+          "STALE": 6
+        }
+      },
+      "hostiles.presence": {
+        "evaluated_slots": 169,
+        "expected_slots": 268,
+        "coverage": 0.6306,
+        "statuses": {
+          "FRESH": 169
+        }
+      },
+      "medicine.stock": {
+        "evaluated_slots": 45,
+        "expected_slots": 45,
+        "coverage": 1.0,
+        "statuses": {
+          "FRESH": 45
+        }
+      },
+      "population.downed": {
+        "evaluated_slots": 169,
+        "expected_slots": 268,
+        "coverage": 0.6306,
+        "statuses": {
+          "FRESH": 163,
+          "STALE": 6
+        }
+      },
+      "population.living": {
+        "evaluated_slots": 169,
+        "expected_slots": 268,
+        "coverage": 0.6306,
+        "statuses": {
+          "FRESH": 169
+        }
+      },
+      "research.current": {
+        "evaluated_slots": 45,
+        "expected_slots": 45,
+        "coverage": 1.0,
+        "statuses": {
+          "FRESH": 45
+        }
+      },
+      "temperature.outdoor": {
+        "evaluated_slots": 169,
+        "expected_slots": 268,
+        "coverage": 0.6306,
+        "statuses": {
+          "FRESH": 169
+        }
+      }
+    },
+    "never_evaluated": []
+  },
+  "requests": {
+    "samples": 169,
+    "wall_minutes": 28.78,
+    "requests": 12526,
+    "requests_per_min": 435.21
+  },
+  "derived": {
+    "typed_proposals_total": 0,
+    "cycles_with_candidates_in_request": 3,
+    "cycles_with_signals_in_request": 3,
+    "materialized_commitments": 0,
+    "monitor_transitions": 0,
+    "monitor_transitions_with_evidence": 0,
+    "monitor_transitions_by_kind": {},
+    "needle_surfacing_calls": 44,
+    "council_surfacing_calls": 3,
+    "request_route_delta_top": {
+      "/api/v1/colonists": 1201,
+      "/api/v1/colonists/positions": 1201,
+      "/api/v1/datetime": 1201,
+      "/api/v1/game/state": 1201,
+      "/api/v1/map/creatures/summary": 1201,
+      "/api/v1/map/weather": 1201,
+      "/api/v1/ui/alerts": 1201,
+      "/api/v1/ui/windows": 1201,
+      "/api/v1/map/buildings": 1017,
+      "/api/v1/map/zones": 1017,
+      "/api/v2/colonists/detailed": 72,
+      "/api/v1/research/progress": 70,
+      "/api/v1/map/things": 63,
+      "/api/v1/colonists/detailed": 62,
+      "/api/v1/map/animals": 62
+    },
+    "no_effect_loops": {},
+    "no_effect_loops_baseline_outcome_fixes_on": {},
+    "new_no_effect_loop_semantics": []
+  }
+}

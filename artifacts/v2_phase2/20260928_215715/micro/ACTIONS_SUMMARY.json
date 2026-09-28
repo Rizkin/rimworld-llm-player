@@ -1,0 +1,77 @@
+{
+  "phase2_on": {
+    "actions": 950,
+    "by_semantic": {
+      "equip_generic_job": 9,
+      "goto": 1,
+      "growing_zone_create": 1,
+      "load_game": 1,
+      "pause": 3,
+      "quit_game": 1,
+      "safe_hunt": 315,
+      "save_game": 20,
+      "set_draft": 1,
+      "set_forbidden": 1,
+      "set_research": 24,
+      "set_speed": 4,
+      "set_work_priority": 366,
+      "tree_harvest": 203
+    },
+    "by_source": {
+      "combat": 2,
+      "day0": 18,
+      "demo": 1,
+      "epoch": 6,
+      "outcomefix_harness_stop": 1,
+      "planner:needle": 38,
+      "production": 523,
+      "reflexes": 340,
+      "saves": 21
+    },
+    "outcome_class": {
+      "GAME_REJECTED": 7,
+      "REJECTED_PRECONDITION": 4,
+      "SUBMITTED_UNVERIFIED": 38,
+      "UNCHANGED": 888,
+      "VERIFIED_EFFECT": 13
+    }
+  },
+  "outcome_fixes_manualprio_on": {
+    "actions": 507,
+    "by_semantic": {
+      "equip_generic_job": 6,
+      "load_game": 1,
+      "pause": 2,
+      "quit_game": 1,
+      "safe_hunt": 127,
+      "save_game": 11,
+      "set_forbidden": 1,
+      "set_research": 18,
+      "set_speed": 3,
+      "set_work_priority": 232,
+      "tree_harvest": 105
+    },
+    "by_source": {
+      "day0": 18,
+      "demo": 1,
+      "epoch": 4,
+      "outcomefix_harness_stop": 1,
+      "planner:needle": 18,
+      "production": 234,
+      "reflexes": 219,
+      "saves": 12
+    },
+    "outcome_class": {
+      "GAME_REJECTED": 5,
+      "REJECTED_PRECONDITION": 2,
+      "SUBMITTED_UNVERIFIED": 20,
+      "UNCHANGED": 471,
+      "VERIFIED_EFFECT": 9
+    }
+  },
+  "semantics_new_vs_control": [
+    "goto",
+    "growing_zone_create",
+    "set_draft"
+  ]
+}

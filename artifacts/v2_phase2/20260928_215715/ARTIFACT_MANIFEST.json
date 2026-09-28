@@ -1,0 +1,264 @@
+{
+  "stamp": "20260928_215715",
+  "phase": "V2_1-TYPED-COMMITMENTS-MONITORING-01",
+  "file_count": 50,
+  "files": [
+    {
+      "path": "assessments/ITEM1_OBJECTIVE_CANDIDATES.md",
+      "bytes": 2698,
+      "sha256": "f648cc2d1a5cf9526092a8c8cee3b5b9f6f913bb9f83ea435791e6a5c740dd73"
+    },
+    {
+      "path": "assessments/ITEM2_COUNCIL_COMMITMENT_PROPOSAL.md",
+      "bytes": 3239,
+      "sha256": "dc4da5f0573e70ae75f04042fdd38f059dcf6f7140dba61bfc8320cc2d922997"
+    },
+    {
+      "path": "assessments/ITEM3_MATERIALIZER_LEDGER_MONITOR.md",
+      "bytes": 3765,
+      "sha256": "27a2fe84719e171f83f24e57d9a072377d12462755152c6ac9e8644279a95f9c"
+    },
+    {
+      "path": "assessments/ITEM4_NEEDLE_COMMITMENT_INPUT.md",
+      "bytes": 2350,
+      "sha256": "6317fe62212f908b84513caa91bb537b34fc25ce1dba1eb4a4661dbb7d59130d"
+    },
+    {
+      "path": "assessments/ITEM5_MONITORING_SCHEDULER.md",
+      "bytes": 3298,
+      "sha256": "022c4793f2fd0695c4ca29c2b366e499633f9d0f848cdef00f238132bd830186"
+    },
+    {
+      "path": "assessments/ITEM6_METRICS.md",
+      "bytes": 1887,
+      "sha256": "379250b7a65e2843244b410f5d771c139225dae9b3d147d55acb2ace57c4c02e"
+    },
+    {
+      "path": "assessments/ITEM7_FLAGS_DEFAULT_OFF.md",
+      "bytes": 1276,
+      "sha256": "b782f0876c37af24935015e69e4abb0ce43dde5a337e88eb57f771429680f872"
+    },
+    {
+      "path": "baseline/mypy_baseline.txt",
+      "bytes": 1616,
+      "sha256": "8adad0f6e5495327db25f287c606b1fb7aac16922b7b2872eb663e6762cb3d1e"
+    },
+    {
+      "path": "baseline/pytest_baseline.txt",
+      "bytes": 10158,
+      "sha256": "224ac1c7fefe3471aec8693b4e45d545a80a4bd4487cd86aac8a0fa02387b1ed"
+    },
+    {
+      "path": "baseline/ruff_baseline.txt",
+      "bytes": 590,
+      "sha256": "e5f78c4c39ed43da966aa4edab3b8f07ea85327f4a6b4716771fa8ab938c9c99"
+    },
+    {
+      "path": "CLOSEOUT.json",
+      "bytes": 12682,
+      "sha256": "6b272657a7dc08be9cfdff13909631180c67d5a36a6c8697f29b9eaced938910"
+    },
+    {
+      "path": "LIVE_VALIDATION.json",
+      "bytes": 6336,
+      "sha256": "fb4a09a34815da7df31f447c6ef51002db6fea06149f3b236e592f811bb05eda"
+    },
+    {
+      "path": "micro/ACTIONS_SUMMARY.json",
+      "bytes": 1729,
+      "sha256": "3c80aef364159198761837e8f7b086ae2bd078a9a26e265c2a33be354333d59d"
+    },
+    {
+      "path": "micro/GLOBAL_CHECKS.jsonl",
+      "bytes": 513,
+      "sha256": "252e8370f1f415ba58bb6819e3a68f0fc49e60b1817cbc5827d3281c45df24c5"
+    },
+    {
+      "path": "micro/MICRO_RUN_phase2_on/controller_stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "micro/MICRO_RUN_phase2_on/controller_stdout.log",
+      "bytes": 76384,
+      "sha256": "61126dc74cfd78e61712ace5443962895f76fe6faa0bb2748e5311774da96946"
+    },
+    {
+      "path": "micro/MICRO_RUN_phase2_on/LAUNCH_LOAD.json",
+      "bytes": 2507,
+      "sha256": "8b1c19a4f6cee5b27a471b0dbe258d194a2027557914fadc13728f7c7eb3ca2c"
+    },
+    {
+      "path": "micro/MICRO_RUN_phase2_on/launch_load.log",
+      "bytes": 1160,
+      "sha256": "b956a6d2017819d796c8bfe8ebd4aad9efca593f606bdca3bb46870c7a032dc9"
+    },
+    {
+      "path": "micro/MICRO_RUN_phase2_on/LEDGER_EXTRACT.json",
+      "bytes": 11533,
+      "sha256": "396c4c5bccef7d919f171aa9a9924ebf57da0a69f47d1335987c37a8e444a239"
+    },
+    {
+      "path": "micro/MICRO_RUN_phase2_on/PHASE2_METRICS.json",
+      "bytes": 4466,
+      "sha256": "9b6a75868bf9a7536b465cb3ae7f474bf1c7f68aeaf25e3a17b61f8308e37f90"
+    },
+    {
+      "path": "micro/MICRO_RUN_phase2_on/rimplayer_log_slice.txt",
+      "bytes": 76384,
+      "sha256": "61126dc74cfd78e61712ace5443962895f76fe6faa0bb2748e5311774da96946"
+    },
+    {
+      "path": "micro/MICRO_RUN_phase2_on/RUN_CLOSEOUT.json",
+      "bytes": 5200,
+      "sha256": "2922fed5e03c406946002d0f77c3d36cc6802e6bd840c98919959e6c4598fecc"
+    },
+    {
+      "path": "micro/MICRO_RUN_phase2_on/RUN_CONTEXT.json",
+      "bytes": 2331,
+      "sha256": "fdd341885071dca64fa7a2f1832a65dbaf84954baaa64d11168c5ec16c32d1d3"
+    },
+    {
+      "path": "micro/MICRO_RUN_phase2_on/STOP_after.json",
+      "bytes": 728,
+      "sha256": "f0b24c20b23672df5667e1af8f4cc4ac26b06c8c127de0cc212694cd37df5122"
+    },
+    {
+      "path": "micro/MICRO_RUN_phase2_on/stop_after.log",
+      "bytes": 104,
+      "sha256": "158f5d355367a3537c09bf6ce0ebd3ffe47816279def4fa87baf67a735ea420d"
+    },
+    {
+      "path": "micro/MICRO_RUN_phase2_on/STOP_before.json",
+      "bytes": 130,
+      "sha256": "7f6c6adf036b855d505ee7268d35a533ffff86fa33fd4e04de18842114b71819"
+    },
+    {
+      "path": "micro/MICRO_RUN_phase2_on/stop_before.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "MONITORING_OBLIGATIONS.json",
+      "bytes": 3659,
+      "sha256": "35268f864227e2fbfe2ddde97fdc30e39747f8ed4e868636816c8efa5b9da805"
+    },
+    {
+      "path": "PREDICATE_REGISTRY.json",
+      "bytes": 3721,
+      "sha256": "97afeb8e9c5c5d5158c9d041128b0548b04f49db6e05155560c4c9ec68446260"
+    },
+    {
+      "path": "PROFILE_HASHES_AFTER.json",
+      "bytes": 1135,
+      "sha256": "2cde7b42751e5ab59cc05fc799f394c87a39964aefc3063688464b6a18d71589"
+    },
+    {
+      "path": "PROFILE_HASHES_BEFORE.json",
+      "bytes": 1135,
+      "sha256": "7489ea69fa8e0f21370bf5027684d7f7f2942c0175c6303d62dd2fb69455c771"
+    },
+    {
+      "path": "RATE_COMPARISON.json",
+      "bytes": 14824,
+      "sha256": "527476c886010aa13a0ae079d49972bb7672c5e2f6f5c1deffe5927a5dc53df5"
+    },
+    {
+      "path": "scripts/actions_summary.py",
+      "bytes": 1717,
+      "sha256": "f769256ceb84ec3138c5f54ddf7d50c48f010f5c8cf55c4110e397353edac9d4"
+    },
+    {
+      "path": "scripts/common.py",
+      "bytes": 6911,
+      "sha256": "59d1a542bba03b4e6f33c5b30e0afc2f1b2edbd0a1e36a664b558268528aef7c"
+    },
+    {
+      "path": "scripts/council_baseline.py",
+      "bytes": 2905,
+      "sha256": "efe29b838adf819e26362224687aad29d7887e3cb8aacc84bb1a7b83bd9c164a"
+    },
+    {
+      "path": "scripts/council_peek.py",
+      "bytes": 1631,
+      "sha256": "b80ceab8c3bb18e535d8c2ab2ee5e7622b4d5fadd58ed41b48a7217e26475047"
+    },
+    {
+      "path": "scripts/finalize.py",
+      "bytes": 2919,
+      "sha256": "5b7fb4528dd0e7ef3f4c219d40a2c0bc3d44a20537200e383d8da86db88607b9"
+    },
+    {
+      "path": "scripts/guard.py",
+      "bytes": 6129,
+      "sha256": "99e9c0635b20921836ed1ac570afb3c2aa1c457c3eeb96f754f3c936c3c28818"
+    },
+    {
+      "path": "scripts/harvest.py",
+      "bytes": 7942,
+      "sha256": "928aaff0d565f4b03da3a75f26994789e66dbe521b0c09f48cd013f69daab62f"
+    },
+    {
+      "path": "scripts/launch_load.py",
+      "bytes": 10372,
+      "sha256": "b873b8383ddd6fdd4ae598a4fdba8779c3c787d9bd8faf698a4bf89e087b645a"
+    },
+    {
+      "path": "scripts/micro_runner.py",
+      "bytes": 19058,
+      "sha256": "e1a54528e80b00953231b0ed539cd67dc783a423926441256fec6e72eb59e04a"
+    },
+    {
+      "path": "scripts/rate_baseline.py",
+      "bytes": 3790,
+      "sha256": "779039b4725323ab36e0398e7c009dfc5f2cb68758f75856cdbb024edd9f4191"
+    },
+    {
+      "path": "scripts/stop_rw.py",
+      "bytes": 6074,
+      "sha256": "bd683764cb5b999e69c9888efd8e523f74ebcaa7d08d4be5590a0ba0fdc48ae2"
+    },
+    {
+      "path": "SECRET_SCAN.json",
+      "bytes": 344,
+      "sha256": "cc600ec0abcea1b9d8588977ae8474f894239dde29f10cf259305dad8e0faa08"
+    },
+    {
+      "path": "work/COUNCIL_BASELINE.json",
+      "bytes": 808,
+      "sha256": "3b97d586f6650cf23942446e3d1a48b7b66e0fc483eddc464e2eea3fcb1462e9"
+    },
+    {
+      "path": "work/GUARD_AFTER.json",
+      "bytes": 10656,
+      "sha256": "15462a8df347d4adf7522a24678d0114737caeaafb6465c88fb347235df6bf47"
+    },
+    {
+      "path": "work/GUARD_BEFORE.json",
+      "bytes": 8787,
+      "sha256": "0c8c6532e2dd02660f94b4f70c0d45c426d121e1a099777d28b41a13c1f5f94d"
+    },
+    {
+      "path": "work/mypy_after.txt",
+      "bytes": 1616,
+      "sha256": "b0c9f17e29345f0f3bdabe11b295d0d11aeea7ce3fbd0ee34dfd667f02d44ff5"
+    },
+    {
+      "path": "work/RATE_BASELINE.json",
+      "bytes": 14376,
+      "sha256": "c636ccc57f50d0ba98991f3ead39af6efc9b518386f12c6b54f9728e535f01ba"
+    },
+    {
+      "path": "work/ruff_after.txt",
+      "bytes": 590,
+      "sha256": "e5f78c4c39ed43da966aa4edab3b8f07ea85327f4a6b4716771fa8ab938c9c99"
+    }
+  ],
+  "local_only_binary_ledgers": [
+    "micro/MICRO_RUN_phase2_on/ledger/intelligence.db",
+    "micro/MICRO_RUN_phase2_on/ledger/rimplayer.sqlite3",
+    "micro/MICRO_RUN_phase2_on/ledger/rimplayer.sqlite3-shm",
+    "micro/MICRO_RUN_phase2_on/ledger/rimplayer.sqlite3-wal"
+  ],
+  "utc": "2026-09-28T17:31:46.316707+00:00"
+}

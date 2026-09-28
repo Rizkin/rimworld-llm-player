@@ -1,0 +1,95 @@
+{
+  "implemented": [
+    {
+      "predicate_id": "food.days_at_least",
+      "domain": "FOOD",
+      "description": "accessible food_days >= min_days",
+      "args": {
+        "min_days": "float"
+      },
+      "readback": "GET /api/v1/map/things (+ resources/summary fallback) -> DerivedMetrics.food_days",
+      "evidence": "VERIFIED_LIVE readable (dashboard food_days varies 6.19->1.41 in outcome_fixes micro-run)"
+    },
+    {
+      "predicate_id": "food.meals_at_least",
+      "domain": "FOOD",
+      "description": "non-forbidden Meal* units >= min_meals",
+      "args": {
+        "min_meals": "int"
+      },
+      "readback": "GET /api/v1/map/things def_name/stack_count/is_forbidden",
+      "evidence": "VERIFIED_LIVE readable (dashboard meal_count varies in outcome_fixes micro-run)"
+    },
+    {
+      "predicate_id": "logistics.no_forbidden_food",
+      "domain": "LOGISTICS",
+      "description": "no forbidden food stacks on the map",
+      "args": {},
+      "readback": "GET /api/v1/map/things is_forbidden on Food* rows",
+      "evidence": "VERIFIED_LIVE (LP-01 unforbid readback, CAPABILITY_MATRIX_ADDENDUM)"
+    },
+    {
+      "predicate_id": "medical.medicine_at_least",
+      "domain": "MEDICAL",
+      "description": "medicine units >= min_units",
+      "args": {
+        "min_units": "float"
+      },
+      "readback": "GET /api/v1/resources/summary critical_resources.medicine_total",
+      "evidence": "VERIFIED_LIVE readable (dashboard medicine=7.0 across micro-run samples)"
+    },
+    {
+      "predicate_id": "population.none_downed",
+      "domain": "POPULATION",
+      "description": "no living colonist is downed",
+      "args": {},
+      "readback": "GET /api/v2/colonists/detailed colonist_medical_info.is_downed",
+      "evidence": "field present in live detailed rows (dialog_thaw_probe readbacks); true case unobserved"
+    },
+    {
+      "predicate_id": "workforce.work_type_covered",
+      "domain": "WORKFORCE",
+      "description": "at least min_pawns colonists have priority > 0 for work",
+      "args": {
+        "work": "str",
+        "min_pawns": "int"
+      },
+      "readback": "GET /api/v2/colonists/detailed colonist_work_info.work_priorities",
+      "evidence": "VERIFIED_LIVE (work_priority_readback / ranked_work_priority, CAPABILITY_MATRIX + addendum)"
+    },
+    {
+      "predicate_id": "research.any_target_active",
+      "domain": "RESEARCH",
+      "description": "a research project is selected",
+      "args": {},
+      "readback": "GET /api/v1/research/progress name (defName or 'none')",
+      "evidence": "VERIFIED_LIVE (set_research readback, CAPABILITY_MATRIX_ADDENDUM)"
+    }
+  ],
+  "blocked_missing_readback": [
+    {
+      "predicate_id": "research.project_completed",
+      "reason": "research/progress progress fraction stayed 0.0 across the outcome_fixes micro-run; completion readback not proven"
+    },
+    {
+      "predicate_id": "construction.critical_complete",
+      "reason": "buildings rows expose no verified blueprint/unfinished field on RIMAPI 1.10.0"
+    },
+    {
+      "predicate_id": "shelter.beds_cover_colonists",
+      "reason": "bed ownership / capacity not sampled or verified live"
+    },
+    {
+      "predicate_id": "power.margin_non_negative",
+      "reason": "power_margin read 0.0 in all 106 micro-run samples; telemetry unusable"
+    },
+    {
+      "predicate_id": "medical.no_bleeding",
+      "reason": "hediff bleed field shape unobserved in live detailed rows (hediffs empty)"
+    },
+    {
+      "predicate_id": "population.living_at_least",
+      "reason": "readable, but no deterministic gap-closing objective exists"
+    }
+  ]
+}

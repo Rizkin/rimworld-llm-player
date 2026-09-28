@@ -1,0 +1,36 @@
+{
+  "gate_b": {
+    "provider_calls": 110,
+    "outcomes": {
+      "ok": 104,
+      "CompilerError": 1,
+      "RateLimitError": 3,
+      "APIConnectionError": 2
+    },
+    "parse_failure_rate": 0.0545,
+    "input_tokens_mean": 3240.9,
+    "output_tokens_mean": 2802.6,
+    "output_tokens_max": 3935
+  },
+  "outcome_fixes_micro": {
+    "provider_calls": 4,
+    "outcomes": {
+      "ok": 4
+    },
+    "parse_failure_rate": 0.0,
+    "input_tokens_mean": 3282.2,
+    "output_tokens_mean": 3072.5,
+    "output_tokens_max": 4010
+  },
+  "phase2_run": {
+    "provider_calls": 2,
+    "outcomes": {
+      "ok": 1,
+      "JSONDecodeError": 1
+    },
+    "parse_failure_rate": 0.5,
+    "input_tokens_mean": 3641.0,
+    "output_tokens_mean": 3574.5,
+    "output_tokens_max": 4094
+  }
+}

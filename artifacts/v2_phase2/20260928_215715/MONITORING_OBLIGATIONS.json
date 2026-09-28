@@ -1,0 +1,127 @@
+{
+  "obligations": [
+    {
+      "obligation_id": "food.days",
+      "domain": "FOOD",
+      "cadence_game_ticks": 2500,
+      "max_staleness_ticks": 9000,
+      "event_triggers": [
+        "starvation_alert"
+      ],
+      "severity_if_stale": "HIGH",
+      "source_query": "strategic.things",
+      "digest_field": "food_days"
+    },
+    {
+      "obligation_id": "medicine.stock",
+      "domain": "MEDICAL",
+      "cadence_game_ticks": 15000,
+      "max_staleness_ticks": 15000,
+      "event_triggers": [],
+      "severity_if_stale": "LOW",
+      "source_query": "strategic.resources",
+      "digest_field": "medicine"
+    },
+    {
+      "obligation_id": "temperature.outdoor",
+      "domain": "TEMPERATURE",
+      "cadence_game_ticks": 2500,
+      "max_staleness_ticks": 2500,
+      "event_triggers": [],
+      "severity_if_stale": "HIGH",
+      "source_query": "fast.weather",
+      "digest_field": "outdoor_temp"
+    },
+    {
+      "obligation_id": "hostiles.presence",
+      "domain": "HOSTILES",
+      "cadence_game_ticks": 2500,
+      "max_staleness_ticks": 2500,
+      "event_triggers": [
+        "threat_alert",
+        "fresh_wound"
+      ],
+      "severity_if_stale": "CRITICAL",
+      "source_query": "fast.creatures",
+      "digest_field": "hostile_count"
+    },
+    {
+      "obligation_id": "fire.alert",
+      "domain": "FIRE",
+      "cadence_game_ticks": 2500,
+      "max_staleness_ticks": 2500,
+      "event_triggers": [
+        "fire_alert"
+      ],
+      "severity_if_stale": "CRITICAL",
+      "source_query": "fast.alerts",
+      "digest_field": "fire"
+    },
+    {
+      "obligation_id": "population.downed",
+      "domain": "POPULATION",
+      "cadence_game_ticks": 2500,
+      "max_staleness_ticks": 9000,
+      "event_triggers": [],
+      "severity_if_stale": "HIGH",
+      "source_query": "strategic.colonists_detailed",
+      "digest_field": "downed"
+    },
+    {
+      "obligation_id": "population.living",
+      "domain": "POPULATION",
+      "cadence_game_ticks": 2500,
+      "max_staleness_ticks": 2500,
+      "event_triggers": [],
+      "severity_if_stale": "HIGH",
+      "source_query": "fast.colonists",
+      "digest_field": "living"
+    },
+    {
+      "obligation_id": "research.current",
+      "domain": "RESEARCH",
+      "cadence_game_ticks": 15000,
+      "max_staleness_ticks": 15000,
+      "event_triggers": [],
+      "severity_if_stale": "LOW",
+      "source_query": "strategic.research_progress",
+      "digest_field": "project"
+    },
+    {
+      "obligation_id": "commitments.open",
+      "domain": "COMMITMENTS",
+      "cadence_game_ticks": 2500,
+      "max_staleness_ticks": 5000,
+      "event_triggers": [],
+      "severity_if_stale": "MEDIUM",
+      "source_query": "ledger.commitments",
+      "digest_field": "open"
+    },
+    {
+      "obligation_id": "alerts.lethal_needs",
+      "domain": "ALERTS",
+      "cadence_game_ticks": 2500,
+      "max_staleness_ticks": 2500,
+      "event_triggers": [
+        "lethal_needs_alert"
+      ],
+      "severity_if_stale": "HIGH",
+      "source_query": "fast.alerts",
+      "digest_field": "lethal_needs_pawns"
+    }
+  ],
+  "excluded": [
+    {
+      "obligation_id": "power.margin",
+      "reason": "power_margin read 0.0 in all 106 outcome_fixes micro-run samples; telemetry unusable"
+    },
+    {
+      "obligation_id": "construction.backlog",
+      "reason": "blueprint/unfinished fields unverified on RIMAPI 1.10.0"
+    },
+    {
+      "obligation_id": "letters",
+      "reason": "letter capability not proven on the pinned build"
+    }
+  ]
+}

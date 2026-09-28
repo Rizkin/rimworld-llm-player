@@ -1,0 +1,10 @@
+﻿[1m9[0m	[1;31mF841[0m	[ ] unused-variable
+[1m8[0m	[1;31mB007[0m	[ ] unused-loop-control-variable
+[1m5[0m	[1;31mE501[0m	[ ] line-too-long
+[1m3[0m	[1;31mF401[0m	[[36m*[0m] unused-import
+[1m2[0m	[1;31mF541[0m	[[36m*[0m] f-string-missing-placeholders
+[1m1[0m	[1;31mE741[0m	[ ] ambiguous-variable-name
+[1m1[0m	[1;31mF601[0m	[ ] multi-value-repeated-key-literal
+[1m1[0m	[1;31mB905[0m	[ ] zip-without-explicit-strict
+Found 30 errors.
+[[36m*[0m] 5 fixable with the `--fix` option (14 hidden fixes can be enabled with the `--unsafe-fixes` option).

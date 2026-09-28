@@ -1,0 +1,300 @@
+{
+  "schema": "RIMPLAYER_V2_1_PHASE_CLOSEOUT_V1",
+  "phase": "V2_1-TYPED-COMMITMENTS-MONITORING-01",
+  "issue_ids": [
+    "V2_1-TYPED-COMMITMENTS-MONITORING-01",
+    "ADR-V2_1-HIERARCHY-THAW-01",
+    "P2-ITEM1-CANDIDATES-PREDICATES",
+    "P2-ITEM2-COUNCIL-COMMITMENT-PROPOSAL",
+    "P2-ITEM3-MATERIALIZER-LEDGER-MONITOR",
+    "P2-ITEM4-NEEDLE-COMMITMENTS",
+    "P2-ITEM5-MONITORING-SCHEDULER",
+    "P2-ITEM6-METRICS",
+    "P2-ITEM7-FLAGS-DEFAULT-OFF"
+  ],
+  "baseline_sha": "f10b20c",
+  "result": "PARTIAL",
+  "result_detail": "offline items 1-7 PASS (tests/ruff/mypy gates met); section 7 live re-evidence FAIL: 0 typed proposals, 0 commitments materialized, obligation coverage 0.6455, rate proxy +15.6% vs Gate B (-6.8% vs same-save control). Flags stay default OFF; hierarchy re-locked per ADR s8 condition 2.",
+  "files_changed": [
+    ".env.example",
+    "docs/adr/ADR-V2_1-HIERARCHY-THAW-01.md",
+    "scripts/phase2_metrics.py",
+    "src/rimplayer/commitments/__init__.py",
+    "src/rimplayer/commitments/candidates.py",
+    "src/rimplayer/commitments/domain.py",
+    "src/rimplayer/commitments/ledger.py",
+    "src/rimplayer/commitments/metrics.py",
+    "src/rimplayer/commitments/models.py",
+    "src/rimplayer/commitments/monitor.py",
+    "src/rimplayer/commitments/predicates.py",
+    "src/rimplayer/commitments/runtime.py",
+    "src/rimplayer/commitments/store.py",
+    "src/rimplayer/config.py",
+    "src/rimplayer/council/client.py",
+    "src/rimplayer/council/manager.py",
+    "src/rimplayer/council/models.py",
+    "src/rimplayer/ledger.py",
+    "src/rimplayer/loop.py",
+    "src/rimplayer/monitoring/__init__.py",
+    "src/rimplayer/monitoring/metrics.py",
+    "src/rimplayer/monitoring/obligations.py",
+    "src/rimplayer/monitoring/runtime.py",
+    "src/rimplayer/monitoring/scheduler.py",
+    "src/rimplayer/observer.py",
+    "src/rimplayer/planner/state.py",
+    "src/rimplayer/strategy/needle_context.py",
+    "tests/unit/test_architecture_guards.py",
+    "tests/unit/test_commitments_candidates.py",
+    "tests/unit/test_commitments_ledger.py",
+    "tests/unit/test_council_commitment_proposal.py",
+    "tests/unit/test_monitoring_scheduler.py",
+    "tests/unit/test_needle_commitment_input.py",
+    "tests/unit/test_phase2_flags_default_off.py",
+    "tests/unit/test_phase2_metrics.py"
+  ],
+  "commits": [
+    {
+      "item": "ADR",
+      "sha": "5ada116ed5b2562867b6272841371a4839c3fbf5",
+      "subject": "docs: scoped hierarchy thaw ADR for Phase 2 typed commitments and monitoring"
+    },
+    {
+      "item": "1",
+      "sha": "a98410cde50ae106f6ea8a0622aac12e0d814d78",
+      "subject": "feat(commitments): deterministic objective candidates and fixed completion-predicate registry"
+    },
+    {
+      "item": "2",
+      "sha": "a33223ceda28adc2ee5f73bb6f1634e54eb12d4b",
+      "subject": "feat(council): typed CommitmentProposal output behind commitments_enabled flag"
+    },
+    {
+      "item": "3",
+      "sha": "3e41e822e7606bf9e184518f5d832ef3a2330e77",
+      "subject": "feat(commitments): idempotent materializer, audited commitment ledger and predicate monitor"
+    },
+    {
+      "item": "4",
+      "sha": "7d30db8cad659bf0b5ac142602ceb2ed7fcca2e2",
+      "subject": "feat(needle): bounded active-commitment and signal lines in the Needle context"
+    },
+    {
+      "item": "5",
+      "sha": "556ed412153d15477813374ef0d5377e6c648571",
+      "subject": "feat(monitoring): flagged MonitoringScheduler over cached observer data with signal surfacing"
+    },
+    {
+      "item": "6",
+      "sha": "6ed23985dff848139af5c354430660477558361c",
+      "subject": "feat(metrics): CER, silent-drop, supersession and monitoring coverage/surfacing metrics from the ledger"
+    },
+    {
+      "item": "7",
+      "sha": "4509a984dee6d1efee7878b5a10ce479b505ecaf",
+      "subject": "test(flags): Phase 2 commitments/monitoring flags default OFF with flag-guard checks"
+    }
+  ],
+  "tests": {
+    "before": {
+      "pytest": "1 failed (pre-existing: test_qualification_harness::test_faults_offline_suite_passes), 1525 passed, 2 skipped",
+      "ruff_check_dot": "30 errors (pre-existing, scripts/hierarchy_sim)",
+      "mypy_src": "11 errors in 3 files (benchmark_runner.py, cli.py, dashboard/projection.py), 320 source files"
+    },
+    "after": {
+      "pytest": "1 failed (same pre-existing test), 1607 passed, 2 skipped",
+      "ruff_check_dot": "30 errors, per-rule statistics identical",
+      "mypy_src": "11 errors in 3 files, identical set, 335 source files"
+    },
+    "gate_diff": {
+      "pytest": {
+        "baseline": "1F/1525P/2S",
+        "final": "1F/1607P/2S",
+        "new_failures": [],
+        "new_passing": 82
+      },
+      "mypy": {
+        "baseline_count": 11,
+        "final_count": 11,
+        "new": [],
+        "resolved": [],
+        "identical": true
+      },
+      "ruff_statistics": {
+        "baseline_count": 30,
+        "final_count": 30,
+        "new": [],
+        "resolved": [],
+        "identical": true
+      }
+    },
+    "new_test_files": [
+      "tests/unit/test_commitments_candidates.py",
+      "tests/unit/test_commitments_ledger.py",
+      "tests/unit/test_council_commitment_proposal.py",
+      "tests/unit/test_monitoring_scheduler.py",
+      "tests/unit/test_needle_commitment_input.py",
+      "tests/unit/test_phase2_flags_default_off.py",
+      "tests/unit/test_phase2_metrics.py"
+    ]
+  },
+  "live_runs": {
+    "micro_phase2_on": "COMPLETED_BUDGET",
+    "wall_budget_s": 1800,
+    "controller_wall_s": 1809.9,
+    "controller_cmd": "python -u -m rimplayer run --hybrid-ai --max-days 50",
+    "flags": "COUNCIL_ENABLED/COMMITMENTS_ENABLED/MONITORING_ENABLED=true in the controller process env only",
+    "base_save": "v21_base_manualprio (disposable copy p2micro_A, deleted)",
+    "section7_verdict": "FAIL",
+    "detail": "LIVE_VALIDATION.json"
+  },
+  "metrics_before": {
+    "gate_b_rate_proxy": {
+      "source": "work/RATE_BASELINE.json (Gate B completed runs, n=56)",
+      "dashboard_samples_per_min": 5.623,
+      "actions_per_min": 34.11
+    },
+    "same_save_control": {
+      "source": "artifacts/outcome_fixes/20260928_203234 MICRO_RUN_manualprio_on (flags OFF, 900 s)",
+      "dashboard_samples_per_min": 6.975,
+      "actions_per_min": 33.36
+    },
+    "council_flag_off": {
+      "source": "work/COUNCIL_BASELINE.json",
+      "gate_b_calls": 110,
+      "gate_b_json_decode_errors": 0,
+      "gate_b_output_tokens_max": 3935,
+      "outcome_fixes_output_tokens_max": 4010
+    }
+  },
+  "metrics_after": {
+    "commitments": {
+      "typed_proposals": 0,
+      "materialized": 0,
+      "monitor_transitions": 0,
+      "cer_6h": null,
+      "cer_1d": null,
+      "blocked_count": 0,
+      "expired_count": 0,
+      "silent_drop_count": 0,
+      "supersession_with_reason_rate": null
+    },
+    "monitoring": {
+      "evaluations": 1442,
+      "monitoring_coverage_rate": 0.6455,
+      "coverage_2500_tick_obligations": 0.6306,
+      "coverage_15000_tick_obligations": 1.0,
+      "critical_signal_surfaced_rate": 1.0,
+      "critical_signal_stale_rate": 0.0,
+      "available_not_surfaced_count": 0
+    },
+    "council": {
+      "cycles": 3,
+      "provider_calls": 3,
+      "tokens_in": 10859,
+      "tokens_out": 11049,
+      "tokens_total": 21908,
+      "spend_usd": 0.001762,
+      "json_decode_errors": 1,
+      "candidates_in_request": 3,
+      "signals_in_request": 3
+    },
+    "rimapi": {
+      "requests_total": 12526,
+      "requests_per_min": 435.2,
+      "dashboard_samples_per_min": 6.498,
+      "actions_per_min": 31.49,
+      "vs_gate_b_proxy_pct": 15.6,
+      "vs_same_save_control_proxy_pct": -6.8
+    },
+    "run": {
+      "ticks_advanced": 667728,
+      "actions": 950,
+      "stall_incidents": 0,
+      "no_effect_loops": 0,
+      "log_counts": {
+        "paused_unknown": 0,
+        "blocking_dialog": 0,
+        "focus_calls": 0,
+        "stall_candidate": 0,
+        "engineering_terminal": 0,
+        "controller_crash": 0,
+        "traceback": 0,
+        "commitment_failures": 0,
+        "monitoring_failures": 0
+      }
+    }
+  },
+  "new_failures": [
+    "LIVE: Council returned 0 typed commitments over 3 cycles despite candidates in every request (2 parsed with commitments=[], 1 truncated)",
+    "LIVE: 1/3 Council outputs hit COUNCIL_MAX_OUTPUT_TOKENS=4096 (JSONDecodeError, EXTEND_PREVIOUS installed); 0/110 in Gate B flag-OFF baseline",
+    "LIVE: 2500-tick monitoring obligations covered 63% of slots; the hook runs on the planning cadence (~3950 ticks at live speed), not the fast-poll cadence"
+  ],
+  "profile_breach": false,
+  "action_executor_bypass": 0,
+  "action_executor_bypass_method": "commitments/monitoring packages banned from transport/executor/observer imports (test_architecture_guards + test_monitoring_scheduler static scan); Phase 2 emits no ActionIntent; harness writes via ActionExecutor (launch_load/stop_rw); run ledger shows only allowlisted semantics",
+  "research_inferences_used": [
+    "rate-proxy excess vs Gate B attributed to the base save (v21_base_manualprio) - same-save flags-OFF control is 6.8% higher than the Phase 2 run, and monitoring makes 0 RIMAPI requests by static proof; not a controlled A/B",
+    "Council truncation attributed plausibly to Phase 2 prompt growth (+~380 input tokens, output mean 3683 vs 2803) - n=3, not conclusive",
+    "4/119 foreground window samples not attributed (0 focus calls in harness and controller logs)"
+  ],
+  "unresolved_unknowns": [
+    "whether the Council model will emit commitments at all with the current addendum wording (0/2 parsed responses did)",
+    "whether raising COUNCIL_MAX_OUTPUT_TOKENS or trimming the addendum removes the truncation (Council call policy is outside the ADR s4.4 change set)",
+    "monitor transition, CER, blocked/expired and supersession paths are proven offline only",
+    "moving the monitoring hook to the fast-poll cadence would need a loop change plus re-evidence",
+    "6 predicates blocked on missing live readback (see PREDICATE_REGISTRY.json)"
+  ],
+  "relock_decisions": {
+    "hierarchy": {
+      "decision": "RE-LOCK",
+      "adr": "ADR-V2_1-HIERARCHY-THAW-01",
+      "condition": "s8 condition 2 (section 7 criteria failed)",
+      "flags": "commitments_enabled=False, monitoring_enabled=False (committed defaults; never enabled in .env)",
+      "failed_criteria": [
+        "typed_proposals_emitted",
+        "commitments_materialized",
+        "obligations_on_schedule",
+        "rimapi_rate_within_10pct_of_gate_b (as declared; not attributed to Phase 2)"
+      ],
+      "not_exercised": [
+        "monitor_transitions_with_evidence"
+      ],
+      "passed_criteria": [
+        "no_silent_drops (vacuous)",
+        "no_engineering_stall",
+        "no_new_no_effect_loops",
+        "global_stops_clean"
+      ],
+      "code_deleted": false
+    },
+    "flagged_for_operator": {
+      "monitoring_signal_surfacing": "monitoring signals were injected into the Council packet (monitoring_signals) and Needle context (signal lines) behind monitoring_enabled; permitted by ADR s4.4 but beyond the four core thaw items, flagged per GO",
+      "outside_s4_4_non_hierarchy": [
+        ".env.example (flag doc lines)",
+        "scripts/phase2_metrics.py (offline report script)",
+        "tests/unit/test_architecture_guards.py (added commitments/monitoring to banned-import packages)"
+      ]
+    }
+  },
+  "kill_conditions_triggered": [],
+  "kill_conditions_checked": {
+    "cost_over_2_usd": false,
+    "free_form_model_predicate_needed": false,
+    "monitoring_materially_increases_rimapi_load": false,
+    "queue_instability": false,
+    "engineering_stall": false,
+    "new_no_effect_loop": false,
+    "profile_breach": false,
+    "action_executor_bypass": false
+  },
+  "reverts": [],
+  "locked_domains_touched": {
+    "hierarchy": "ADR-V2_1-HIERARCHY-THAW-01 s4.4 files only (flag-gated, additive)",
+    "combat/food/temperature/power/actions_equip/dialogs": "none"
+  },
+  "artifact_location_note": "all Phase 2 evidence in artifacts/v2_phase2/20260928_215715/; stamp scripts adapted from artifacts/outcome_fixes/20260928_203234/scripts",
+  "binary_ledgers_local_only": true,
+  "next_recommended_phase": "Phase 3A ownership ADRs (pending operator GO); Phase 2 follow-ups (Council addendum/output budget, monitoring hook cadence) need their own GO",
+  "operator_go_required": true,
+  "finished_utc": "2026-09-28T17:31:46.255685+00:00"
+}
