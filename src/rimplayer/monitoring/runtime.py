@@ -81,6 +81,8 @@ class MonitoringRuntime:
                 context = CouncilCommitmentContext(monitoring_signals=signals) if signals else None
             else:
                 context = base.model_copy(update={"monitoring_signals": signals})
+            if context is not None:
+                context = context.bounded()
             self.record_council_surfacing(tick, None if context is None else context.monitoring_signals)
             return context
 

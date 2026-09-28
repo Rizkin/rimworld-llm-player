@@ -534,6 +534,14 @@ class ObjectivePlanEntry(CouncilModel):
 MAX_COMMITMENT_PROPOSALS = 8
 MAX_DUE_GAME_HOURS = 240.0
 MAX_REVIEW_GAME_HOURS = 120.0
+# Phase 2 packet sections sent to the Council (commitments_enabled only).
+MAX_PACKET_COMMITMENT_CANDIDATES = 6
+MAX_PACKET_ACTIVE_COMMITMENTS = 4
+MAX_PACKET_SIGNALS = 4
+MAX_PACKET_SUMMARY_CHARS = 60
+MAX_PACKET_SIGNAL_CHARS = 48
+PHASE2_PACKET_BYTE_BUDGET = 2048
+COMMITMENTS_REQUIRED = "COMMITMENTS_REQUIRED"
 
 
 class CommitmentProposal(CouncilModel):
@@ -594,6 +602,32 @@ class CouncilCommitmentContext(CouncilModel):
     @property
     def allows_commitments(self) -> bool:
         return self.commitment_candidates is not None
+
+    def packet_bytes(self) -> int:
+        """Compact JSON size of the Phase 2 sections as they appear in the Council packet."""
+        return len(self.model_dump_json(exclude_none=True).encode("utf-8"))
+
+    def bounded(self, budget: int = PHASE2_PACKET_BYTE_BUDGET) -> CouncilCommitmentContext:
+        """Apply the packet caps, then drop trailing rows (signals, active, candidates) until under budget."""
+        candidates = None if self.commitment_candidates is None else list(
+            self.commitment_candidates[:MAX_PACKET_COMMITMENT_CANDIDATES]
+        )
+        active = None if self.active_commitments is None else list(
+            self.active_commitments[:MAX_PACKET_ACTIVE_COMMITMENTS]
+        )
+        signals = None if self.monitoring_signals is None else [
+            str(item)[:MAX_PACKET_SIGNAL_CHARS] for item in self.monitoring_signals[:MAX_PACKET_SIGNALS]
+        ]
+        context = CouncilCommitmentContext(
+            commitment_candidates=candidates, active_commitments=active, monitoring_signals=signals
+        )
+        for field in ("monitoring_signals", "active_commitments", "commitment_candidates"):
+            while context.packet_bytes() > budget:
+                rows = getattr(context, field)
+                if not rows:
+                    break
+                context = context.model_copy(update={field: rows[:-1]})
+        return context
 
 
 class CouncilDirectiveProposal(CouncilModel):

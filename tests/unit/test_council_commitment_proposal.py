@@ -225,7 +225,12 @@ async def test_request_directive_flag_on_returns_typed_commitments() -> None:
         settings,
         completer=completer,
         response_store=MemoryCouncilStore(),
-        commitment_context=CouncilCommitmentContext(commitment_candidates=[], active_commitments=[]),
+        commitment_context=CouncilCommitmentContext(
+            commitment_candidates=[
+                {"objective_id": "food.days_at_least:3", "domain": "FOOD", "summary": "s", "horizon_h": [6, 72]}
+            ],
+            active_commitments=[],
+        ),
         **fx,
     )
     if directive is None:

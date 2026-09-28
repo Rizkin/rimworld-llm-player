@@ -6,6 +6,7 @@ import hashlib
 import json
 import time
 import uuid
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -15,6 +16,7 @@ from rimplayer.cloud.failures import failure_details
 from rimplayer.config import Settings
 from rimplayer.council.compiler import CompilerError, compile_directive
 from rimplayer.council.models import (
+    COMMITMENTS_REQUIRED,
     MAX_COMMITMENT_PROPOSALS,
     ArbiterDecision,
     CommitmentProposal,
@@ -145,15 +147,19 @@ Do not include chain-of-thought.
 """
 
 COUNCIL_COMMITMENT_ADDENDUM = """
-Optional field commitments: array of 0 to 5 objects, each with objective_id, domain,
-priority_order (1..16), phase (IMMEDIATE|NEAR|WINDOW|DISCRETIONARY), due_in_game_hours (a number
-inside that candidate's allowed_horizon_hours, or null), review_in_game_hours (0.5..120),
-strategic_reason (one short sentence), and optionally supersedes_objective_id (an objective_id from
-active_commitments) with supersession_reason. objective_id and domain MUST be copied from the packet
-commitment_candidates list; never invent ids, predicates, targets or numbers outside the bounds.
-Commitments in active_commitments stay in force unless you supersede them explicitly with a reason.
-monitoring_signals are deterministic colony alerts; weigh them when choosing commitments.
-Use [] when no candidate deserves a commitment.
+In addition to the fields above, return the field commitments. It is REQUIRED whenever the packet
+commitment_candidates list is non-empty: select 1 to 3 candidates, most urgent first. Never omit it and
+never return [] while commitment_candidates is non-empty; return [] only when that list is empty.
+A commitment creates no work and no action: it names a measurable outcome the controller already
+tracks and verifies deterministically. Each object has exactly:
+objective_id and domain (copied exactly from one commitment_candidates entry), priority_order (1..16),
+phase (IMMEDIATE|NEAR|WINDOW|DISCRETIONARY), due_in_game_hours (a number inside that candidate's
+horizon_h [min, max], or null), review_in_game_hours (0.5..120), strategic_reason (one short sentence).
+Optionally add supersedes_objective_id (an active_commitments objective_id) with supersession_reason.
+Never invent ids, predicates, targets or numbers outside the bounds. active_commitments stay in force
+unless you supersede them explicitly. monitoring_signals are deterministic colony alerts: they raise
+urgency and are never a reason to skip commitments.
+Keep reasoning brief: decide once; do not draft or re-check the JSON inside your reasoning.
 """
 
 
@@ -231,7 +237,7 @@ def build_council_packet(
     synthesis: CouncilSynthesisPacket,
     commitment_context: CouncilCommitmentContext | None = None,
 ) -> CouncilPacket:
-    context = commitment_context or CouncilCommitmentContext()
+    context = (commitment_context or CouncilCommitmentContext()).bounded()
     summaries = [
         {
             "guardian_id": report.guardian_id.value,
@@ -294,7 +300,15 @@ def council_request_body(*, model: str, packet: CouncilPacket) -> dict[str, Any]
     return body
 
 
-def parse_proposal(content: str, *, allow_commitments: bool = False) -> CouncilDirectiveProposal:
+def parse_proposal(
+    content: str,
+    *,
+    allow_commitments: bool = False,
+    commitment_candidates: Sequence[Mapping[str, Any]] | None = None,
+) -> CouncilDirectiveProposal:
+    """``commitment_candidates`` (the packet rows) enables the selection constraint: ids, domains and
+    horizons are checked against the rows, and a reply without any valid commitment while rows exist
+    records a ``COMMITMENTS_REQUIRED`` rejection. The directive itself is never invalidated by this."""
     payload = json.loads(content)
     if not isinstance(payload, dict):
         raise ValueError("council response was not an object")
@@ -310,9 +324,64 @@ def parse_proposal(content: str, *, allow_commitments: bool = False) -> CouncilD
     raw = payload.pop("commitments", None)
     proposal = CouncilDirectiveProposal.model_validate(payload)
     accepted, rejected = _parse_commitments(raw)
+    if commitment_candidates is not None:
+        accepted, rejected = _check_selection(accepted, rejected, raw, commitment_candidates)
     proposal.commitments = accepted
     proposal._commitment_rejections = rejected
     return proposal
+
+
+def _candidate_horizon(row: Mapping[str, Any]) -> tuple[float, float] | None:
+    bounds = row.get("horizon_h", row.get("allowed_horizon_hours"))
+    if not isinstance(bounds, (list, tuple)) or len(bounds) != 2:
+        return None
+    try:
+        return float(bounds[0]), float(bounds[1])
+    except (TypeError, ValueError):
+        return None
+
+
+def _check_selection(
+    accepted: list[CommitmentProposal],
+    rejected: list[CommitmentProposalRejection],
+    raw: object,
+    candidates: Sequence[Mapping[str, Any]],
+) -> tuple[list[CommitmentProposal], list[CommitmentProposalRejection]]:
+    rows = {str(row.get("objective_id")): row for row in candidates if isinstance(row, Mapping)}
+    raw_items = raw if isinstance(raw, list) else []
+    kept: list[CommitmentProposal] = []
+    rejected = list(rejected)
+    for item in accepted:
+        index = next(
+            (i for i, r in enumerate(raw_items) if isinstance(r, dict) and r.get("objective_id") == item.objective_id),
+            0,
+        )
+        row = rows.get(item.objective_id)
+        error: str | None = None
+        if row is None:
+            error = "UNKNOWN_OBJECTIVE: objective_id not in commitment_candidates"
+        elif str(row.get("domain")) != item.domain.value:
+            error = f"DOMAIN_MISMATCH: {item.domain.value} != {row.get('domain')}"
+        else:
+            bounds = _candidate_horizon(row)
+            due = item.due_in_game_hours
+            if bounds is not None and due is not None and not bounds[0] <= due <= bounds[1]:
+                error = f"DUE_OUT_OF_BOUNDS: {due:g}h not in [{bounds[0]:g}, {bounds[1]:g}]"
+        if error is None:
+            kept.append(item)
+        else:
+            rejected.append(CommitmentProposalRejection(index=index, objective_id=item.objective_id, error=error))
+    if rows and not kept:
+        rejected.append(
+            CommitmentProposalRejection(
+                index=len(raw_items),
+                error=(
+                    f"{COMMITMENTS_REQUIRED}: 0 valid commitments with {len(rows)} eligible candidates "
+                    f"({'key missing' if raw is None else f'{len(raw_items)} proposed'})"
+                ),
+            )
+        )
+    return kept, rejected
 
 
 def _parse_commitments(
@@ -349,8 +418,11 @@ def parse_and_compile_directive(
     reports: list[GuardianReport],
     candidates: list[ObjectiveCandidate],
     allow_commitments: bool = False,
+    commitment_candidates: Sequence[Mapping[str, Any]] | None = None,
 ) -> tuple[CouncilDirectiveProposal, FiveDayDirective, DirectiveCompileResult]:
-    proposal = parse_proposal(content, allow_commitments=allow_commitments)
+    proposal = parse_proposal(
+        content, allow_commitments=allow_commitments, commitment_candidates=commitment_candidates
+    )
     compiled = compile_directive(
         proposal,
         snapshot=snapshot,
@@ -508,6 +580,11 @@ async def request_council_directive(
 ]:
     """Exactly one paid call attempt (or reuse persisted raw). No retry on failure."""
     allow_commitments = commitment_context is not None and commitment_context.allows_commitments
+    selection_rows = (
+        commitment_context.bounded().commitment_candidates
+        if commitment_context is not None and allow_commitments
+        else None
+    )
     try:
         model = assert_council_model(settings)
     except CouncilModelGateError as exc:
@@ -532,6 +609,7 @@ async def request_council_directive(
                     reports=reports,
                     candidates=pruned_candidates,
                     allow_commitments=allow_commitments,
+                    commitment_candidates=selection_rows,
                 )
             except (json.JSONDecodeError, ValueError, DirectiveValidationError, CompilerError) as exc:
                 _persist_compile_audit(
@@ -758,6 +836,7 @@ async def request_council_directive(
             reports=reports,
             candidates=pruned_candidates,
             allow_commitments=allow_commitments,
+            commitment_candidates=selection_rows,
         )
     except (json.JSONDecodeError, ValueError, DirectiveValidationError, CompilerError) as exc:
         _persist_compile_audit(
@@ -806,6 +885,10 @@ async def request_council_directive(
     if allow_commitments:
         product["commitment_objective_ids"] = [c.objective_id for c in proposal.commitments]
         product["commitment_rejections"] = len(proposal.commitment_rejections)
+        product["commitment_candidates"] = len(selection_rows or [])
+        product["commitments_required_missing"] = any(
+            r.error.startswith(COMMITMENTS_REQUIRED) for r in proposal.commitment_rejections
+        )
     parsed_ok = {
         "schema_valid": True,
         "semantic_valid": True,

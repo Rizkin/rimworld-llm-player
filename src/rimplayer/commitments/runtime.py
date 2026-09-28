@@ -8,17 +8,27 @@ from typing import Any
 from rimplayer.commitments.candidates import generate_candidates
 from rimplayer.commitments.domain import GAME_TICKS_PER_HOUR
 from rimplayer.commitments.ledger import CommitmentLedger, MaterializeResult
-from rimplayer.commitments.models import CandidateSet, Commitment
+from rimplayer.commitments.models import CandidateExclusion, CandidateSet, Commitment
 from rimplayer.commitments.monitor import CommitmentMonitor, MonitorPass
 from rimplayer.commitments.store import CommitmentStore
-from rimplayer.council.models import CouncilCommitmentContext, InstallSource
+from rimplayer.council.models import (
+    MAX_PACKET_ACTIVE_COMMITMENTS,
+    MAX_PACKET_COMMITMENT_CANDIDATES,
+    MAX_PACKET_SUMMARY_CHARS,
+    CouncilCommitmentContext,
+    InstallSource,
+)
 from rimplayer.logging import get_logger
 from rimplayer.state import ColonyState
 
 log = get_logger(__name__)
 
-MAX_ACTIVE_IN_PACKET = 8
+MAX_ACTIVE_IN_PACKET = MAX_PACKET_ACTIVE_COMMITMENTS
 MAX_NEEDLE_COMMITMENTS = 4
+
+
+def _hours(value: float) -> int | float:
+    return int(value) if float(value).is_integer() else round(float(value), 1)
 
 
 def candidate_packet_row(candidate: Any) -> dict[str, Any]:
@@ -26,9 +36,8 @@ def candidate_packet_row(candidate: Any) -> dict[str, Any]:
     return {
         "objective_id": candidate.objective_id,
         "domain": candidate.domain.value,
-        "summary": candidate.summary,
-        "allowed_horizon_hours": [low, high],
-        "source_guardian": candidate.source_guardian,
+        "summary": str(candidate.summary)[:MAX_PACKET_SUMMARY_CHARS],
+        "horizon_h": [_hours(low), _hours(high)],
     }
 
 
@@ -38,11 +47,20 @@ def active_packet_row(commitment: Commitment, now_tick: int) -> dict[str, Any]:
         remaining = round(max(commitment.due_tick - now_tick, 0) / GAME_TICKS_PER_HOUR, 1)
     return {
         "objective_id": commitment.objective_id,
-        "domain": commitment.domain.value,
         "status": commitment.status.value,
         "priority_order": commitment.priority_order,
         "due_in_game_hours": remaining,
     }
+
+
+def packet_candidate_set(candidates: CandidateSet) -> CandidateSet:
+    """The candidates actually offered to the Council (packet cap); the rest are recorded exclusions."""
+    kept = candidates.candidates[:MAX_PACKET_COMMITMENT_CANDIDATES]
+    dropped = [
+        CandidateExclusion(rule=row.objective_id, reason="NOT_APPLICABLE", detail="council packet cap")
+        for row in candidates.candidates[MAX_PACKET_COMMITMENT_CANDIDATES:]
+    ]
+    return CandidateSet(tick=candidates.tick, candidates=kept, exclusions=[*candidates.exclusions, *dropped])
 
 
 def open_by_priority(rows: list[Commitment]) -> list[Commitment]:
@@ -72,7 +90,7 @@ class CommitmentRuntime:
     def context_factory(self, state: ColonyState) -> Callable[[list[str]], CouncilCommitmentContext | None]:
         def build(guardians: list[str]) -> CouncilCommitmentContext | None:
             try:
-                candidates = generate_candidates(state, active_guardians=guardians)
+                candidates = packet_candidate_set(generate_candidates(state, active_guardians=guardians))
                 self.last_candidates = candidates
                 now = int(state.game_tick)
                 active = open_by_priority(self.ledger.all())[:MAX_ACTIVE_IN_PACKET]
