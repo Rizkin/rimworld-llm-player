@@ -57,6 +57,7 @@ ARM_FLAGS = {
     S.ARM_ON: {"steward_unforbid_enabled": "true", "steward_bills_enabled": "true"},
 }
 LOCK_WAIT_S = 45 * 60.0
+TPS_RETRY_SETTLE_S = 30.0
 RUN_OVERHEAD_S = 12 * 60.0
 SECRETISH = ("key", "token", "secret", "password")
 LLM_SOURCES = ("needle", "commander", "planner", "council", "grand")
@@ -69,6 +70,15 @@ class StewardNight(RN.Night):
 
     def capture_worktable_save(self, step_id: int, step_dir: Path, prefix: str) -> dict[str, Any] | None:
         return None
+
+    def tps(self, step_dir: Path, env: dict[str, str], tag: str, window_s: float, recheck: bool) -> dict[str, Any]:
+        """Pre-run gate: one bounded re-measure after a settle, so a single post-load hitch is not 'starved'."""
+        first = super().tps(step_dir, env, tag, window_s, recheck)
+        if tag != "pre" or first.get("decision") == "PASS":
+            return first
+        time.sleep(TPS_RETRY_SETTLE_S)
+        second = super().tps(step_dir, env, f"{tag}_retry", window_s, recheck)
+        return {**second, "first_attempt": first}
 
     def env_for(self, step_dir: Path, prefix: str, flags: dict[str, str] | None = None) -> dict[str, str]:
         env = super().env_for(step_dir, prefix, flags)
