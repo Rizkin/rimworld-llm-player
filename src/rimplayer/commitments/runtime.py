@@ -10,8 +10,15 @@ from rimplayer.commitments.candidates import actionable_only, generate_candidate
 from rimplayer.commitments.domain import GAME_TICKS_PER_HOUR
 from rimplayer.commitments.ledger import CommitmentLedger, MaterializeResult
 from rimplayer.commitments.linkage import CommitmentLinker, LinkStore, ProposalVerdict, Target
-from rimplayer.commitments.models import CandidateExclusion, CandidateSet, Commitment
-from rimplayer.commitments.monitor import CommitmentMonitor, MonitorPass
+from rimplayer.commitments.models import (
+    CandidateExclusion,
+    CandidateSet,
+    Commitment,
+    CommitmentEventKind,
+    CommitmentStatus,
+    StrictValue,
+)
+from rimplayer.commitments.monitor import CommitmentMonitor, MonitorPass, PathCheck
 from rimplayer.commitments.store import CommitmentStore
 from rimplayer.council.models import (
     MAX_PACKET_ACTIVE_COMMITMENTS,
@@ -70,6 +77,13 @@ def path_block(commitment: Commitment, state: ColonyState) -> str | None:
     return actionability(commitment.completion_predicate_id, commitment.completion_args, state).reason
 
 
+def _combined_path_check(extra: PathCheck) -> PathCheck:
+    def check(commitment: Commitment, state: ColonyState) -> str | None:
+        return path_block(commitment, state) or extra(commitment, state)
+
+    return check
+
+
 def open_by_priority(rows: list[Commitment]) -> list[Commitment]:
     return sorted(
         (row for row in rows if row.is_open),
@@ -86,10 +100,15 @@ class CommitmentRuntime:
         signals_provider: Callable[[], list[str]] | None = None,
         actions_enabled: bool = False,
         link_store: LinkStore | None = None,
+        capability_check: PathCheck | None = None,
     ) -> None:
         self.ledger = CommitmentLedger(store, run_id)
         self.actions_enabled = actions_enabled
-        self.monitor = CommitmentMonitor(self.ledger, path_check=path_block if actions_enabled else None)
+        # ADR-V2_1-HIERARCHY-THAW-06: set only when needle_commitment_schema_enabled is effective.
+        check: PathCheck | None = None
+        if actions_enabled:
+            check = path_block if capability_check is None else _combined_path_check(capability_check)
+        self.monitor = CommitmentMonitor(self.ledger, path_check=check)
         self.linker = CommitmentLinker(self.ledger, store=link_store) if actions_enabled else None
         self.signals_provider = signals_provider
         self.last_candidates: CandidateSet | None = None
@@ -221,6 +240,30 @@ class CommitmentRuntime:
         except Exception:
             self.errors += 1
             log.warning("commitment outcome bookkeeping failed", exc_info=True)
+
+    def block_for_capability(
+        self, commitment_id: str, reason: str, tick: int, evidence: dict[str, StrictValue | None]
+    ) -> Commitment | None:
+        """THAW-06 §2.3: existing BLOCKED transition; nothing when already blocked for the same reason."""
+        try:
+            row = next((r for r in self.ledger.all() if r.commitment_id == commitment_id), None)
+            if row is None or not row.is_open:
+                return None
+            if row.status == CommitmentStatus.BLOCKED and row.block_reason == reason:
+                return None
+            return self.ledger.transition(
+                row,
+                CommitmentStatus.BLOCKED,
+                CommitmentEventKind.BLOCKED,
+                tick=tick,
+                reason=reason,
+                evidence=evidence,
+                block_reason=reason,
+            )
+        except Exception:
+            self.errors += 1
+            log.warning("commitment capability block failed", exc_info=True)
+            return None
 
     def needle_lines(self, now_tick: int, limit: int = MAX_NEEDLE_COMMITMENTS) -> list[str]:
         lines: list[str] = []
