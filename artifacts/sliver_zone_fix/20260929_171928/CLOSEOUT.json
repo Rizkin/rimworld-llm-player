@@ -1,0 +1,53 @@
+{
+  "schema": "SLIVER_ZONE_FIX_CLOSEOUT_V1",
+  "task": "ADR-V2_1-FOOD-THAW-02 OQ-1 sliver-zone fix",
+  "baseline_head": "e94a281",
+  "adr": "docs/adr/ADR-V2_1-FOOD-THAW-02.md section 12",
+  "flag": {"name": "food_thaw_02_enabled", "default": false, "default_flipped": false, "gated": true},
+  "root_cause": {
+    "file": "src/rimplayer/map_analyst.py",
+    "lines_at_head": "106-107 (analyze builds farm candidates from terrain only), 136-183 (_farm_candidate returns valid=True without any zone check)",
+    "why": "candidate validity never reads state.zones; the flag-OFF verifier 'any growing zone' precheck and production._has_growing_zone masked it until FOOD-THAW-02 section 3.3 removed the mask with the flag ON"
+  },
+  "rimapi_facts": {
+    "zone_dto": "Id, CellsCount, Label, BaseLabel, Type; no cell list (VERIFIED_BINARY)",
+    "cell_occupancy_readable": false,
+    "stockpile_create": "CellRect.FromLimits + AddCell for every rectangle cell; StockpileResponseDto {Success, ZoneId, Name, CellsCount, Priority, Message} (VERIFIED_BINARY); wire key zone_id unobserved",
+    "check_zone": "CheckZoneResultDto {CanBuild, Issues{Terrain, Ores, Buildings, Zones[{X,Z,DefName,Label,ZoneType}]}} types only; service body unreadable, side effects unknown",
+    "evidence": "EVIDENCE/il_rimapi_zone_methods.txt (RIMAPI.dll sha256 daa5163cddef2521de391ada07ef63b3ebe03879774230ac97cb4d14e7387304)"
+  },
+  "rule": {
+    "free_lower_bound": "(area - cells inside own zone footprints) - min(that, cells of zones with unknown footprint)",
+    "admissible": "free_lower_bound >= max(36, ceil(0.90 * area))",
+    "min_free_cells": 36,
+    "min_free_percent": 90,
+    "refusal_category": "GROWING_ZONE_FREE_AREA_BELOW_MIN"
+  },
+  "live": {
+    "verdict": "PASS",
+    "ticks_per_s": 360.0,
+    "ticks_per_s_at_stop": 360.0,
+    "lock": "acquired without waiting, released after graceful quit",
+    "summary": "LIVE_SUMMARY.json",
+    "probe": "sliver_probe.json",
+    "zones_before": [[0, 64, "Zone_Growing"], [1, 36, "Zone_Stockpile"]],
+    "farm_candidates_valid": 0,
+    "router_growing_intent": false,
+    "recorded_sliver_rect": "REJECTED / GROWING_ZONE_FREE_AREA_BELOW_MIN / REJECTED_PRECONDITION, no POST",
+    "mutations_sent": 0,
+    "new_zones": 0,
+    "not_exercised": "an admitted rectangle creating a full zone after the fix"
+  },
+  "tests_added": 21,
+  "gates": {
+    "ruff": "0 -> 0",
+    "mypy": "11 -> 11",
+    "pytest": "0F/2030P/2S -> 0F/2051P/2S",
+    "check_project_state": "PASS"
+  },
+  "remaining_for_default_on": [
+    "separate GO",
+    "recommended: LP-04 fresh-map day-0 with the flag ON (stockpile zone_id wire key)",
+    "recommended: decision on restart behaviour (footprints are process memory; pre-existing zones block new farms)"
+  ]
+}

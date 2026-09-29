@@ -1,0 +1,93 @@
+{
+  "schema": "SLIVER_ZONE_FIX_LIVE_V1",
+  "task": "sliver_zone_fix_OQ1",
+  "started_utc": "2026-09-29T11:57:56.953268+00:00",
+  "git_head": "e94a281a60016511ab533e9cf98cad7ce2bcbacf",
+  "steps": [
+    {
+      "step": "launch_load",
+      "exit": 0,
+      "elapsed_s": 55.4,
+      "tail": "2026-09-29 17:28:00,378 INFO rimplayer.launcher isolated savedatafolder=D:\\Rim_worldplayer\\runtime\\rimworld_data provenance=BOT_DISPOSABLE_TEST\n2026-09-29 17:28:00,568 INFO rimplayer.launcher launching ['D:\\\\Games\\\\RimWorld\\\\RimWorldWin64.exe', '-savedatafolder=D:\\\\Rim_worldplayer\\\\runtime\\\\rimworld_data']\n2026-09-29 17:28:31,788 INFO rimplayer.observer waiting for playable map maps_empty=true\n2026-09-29 17:28:43,558 INFO rimplayer.observer waiting for playable map maps_empty=true\n2026-09-29 17:28:45,623 INFO rimplayer.observer waiting for playable map program_state=MapInitializing map_id=0 backoff=8.0\n2026-09-29 17:28:53,922 INFO rimplayer.observer map playable program_state=Playing tick=361913 map_id=0\n2026-09-29 17:28:54,592 INFO rimplayer.launcher isolated savedatafolder=D:\\Rim_worldplayer\\runtime\\rimworld_data provenance=BOT_DISPOSABLE_TEST\n{\"ok\": true, \"popen_pid\": 14280, \"load_result\": \"ACCEPTED_PENDING\", \"load_to_playable_s\": 12.0, \"post_load_state\": {\"game_tick\": 361928, \"living_colonists\": 2, \"paused\": false, \"program_state\": \"Playing\", \"windows\": [\"ImmediateWindow\", \"EditWindow_Log\", \"ImmediateWindow\"]}, \"elapsed_s\": 54.6}\n"
+    },
+    {
+      "step": "tps_probe",
+      "exit": 0,
+      "elapsed_s": 66.1,
+      "tail": "{\"decision\": \"PASS\", \"tps\": 360.0, \"window_s\": 60.45, \"set_speed_result\": \"SUCCESS\"}\n"
+    },
+    {
+      "step": "sliver_probe",
+      "exit": 0,
+      "elapsed_s": 4.7,
+      "tail": "2026-09-29 17:30:05,508 WARNING rimplayer.executor refused intent eab633cc-95e3-4d06-b8b9-ee54cb41c52f before send: GROWING_ZONE_FREE_AREA_BELOW_MIN\n{\"result\": \"SEQUENCE_DONE\", \"checks\": {\"flag_on\": true, \"zones_read_ok\": true, \"valid_farm_candidates_admissible\": true, \"recorded_farm_A_not_valid\": true, \"B_refused_locally\": true, \"B_no_post\": true, \"no_sliver_zone\": true, \"new_zone_meets_rect_minimum\": true, \"new_zones_only_from_router\": true}}\n"
+    },
+    {
+      "step": "stop_rw",
+      "exit": 0,
+      "elapsed_s": 14.1,
+      "tail": "{\"result\": \"STOPPED\", \"quit_result\": \"ACCEPTED_PENDING\", \"exited_gracefully\": true, \"elapsed_s\": 13.4}\n"
+    }
+  ],
+  "lock_polls": [],
+  "lock_waited_s": 0.0,
+  "preflight": {
+    "rimworld_running": false,
+    "modsconfig_order": [
+      "brrainz.harmony",
+      "ludeon.rimworld",
+      "ludeon.rimworld.royalty",
+      "ludeon.rimworld.ideology",
+      "ludeon.rimworld.biotech",
+      "ludeon.rimworld.anomaly",
+      "redeyedev.rimapi",
+      "rimplayer.bridge"
+    ],
+    "modsconfig_exact": true,
+    "prefs": {
+      "automaticPauseMode": "Never",
+      "pauseOnLoad": "False",
+      "runInBackground": "True"
+    },
+    "prefs_exact": true,
+    "rimapi_dll_sha_ok": true,
+    "base_save_sha_ok": true,
+    "normal_profile_before": "ff3f6033af1e7d99d3981d2698cc39d5126cfd07687cb4e53bc5b795808dce3c",
+    "cpu_busy_pct": 20.1,
+    "memory": {
+      "available": true,
+      "memory_load_pct": 85,
+      "total_gb": 15.8,
+      "free_gb": 2.3
+    }
+  },
+  "disposable_save": {
+    "stem": "night_sliver_20260929_171928",
+    "sha256": "6e487aef8da536aa6375a71880b2754122f09402ccc55b91dff0578da6694941"
+  },
+  "launch_monotonic_budget_s": 600.0,
+  "elapsed_after_lock_s": 140.3,
+  "rimworld_running_at_end": false,
+  "lock_released": true,
+  "normal_profile_after": "ff3f6033af1e7d99d3981d2698cc39d5126cfd07687cb4e53bc5b795808dce3c",
+  "base_save_sha_after_ok": true,
+  "modsconfig_exact_after": true,
+  "prefs_exact_after": true,
+  "disposable_save_deleted": true,
+  "tps": 360.0,
+  "tps_decision": "PASS",
+  "tps_at_stop": 360.0,
+  "probe_checks": {
+    "flag_on": true,
+    "zones_read_ok": true,
+    "valid_farm_candidates_admissible": true,
+    "recorded_farm_A_not_valid": true,
+    "B_refused_locally": true,
+    "B_no_post": true,
+    "no_sliver_zone": true,
+    "new_zone_meets_rect_minimum": true,
+    "new_zones_only_from_router": true
+  },
+  "verdict": "PASS",
+  "finished_utc": "2026-09-29T12:00:20.743090+00:00"
+}

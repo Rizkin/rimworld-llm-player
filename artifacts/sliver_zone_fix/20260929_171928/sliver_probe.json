@@ -1,0 +1,137 @@
+{
+  "schema": "SLIVER_ZONE_FIX_PROBE_V1",
+  "started_utc": "2026-09-29T12:00:01.748211+00:00",
+  "source": "sliver_zone_fix_live",
+  "focus_calls": 0,
+  "mutations_sent": [],
+  "steps": {
+    "A_expand_crops": {
+      "router_growing_intent": false
+    },
+    "B_recorded_sliver_rect": {
+      "intent_id": "eab633cc-95e3-4d06-b8b9-ee54cb41c52f",
+      "idempotency_key": "sliver-fix:recorded-farm_A",
+      "args": {
+        "body": {
+          "map_id": 0,
+          "point_a": {
+            "x": 125,
+            "y": 0,
+            "z": 122
+          },
+          "point_b": {
+            "x": 132,
+            "y": 0,
+            "z": 129
+          },
+          "plant_def": "Plant_Rice"
+        }
+      },
+      "result": "REJECTED",
+      "outcome_class": "REJECTED_PRECONDITION",
+      "category": "GROWING_ZONE_FREE_AREA_BELOW_MIN",
+      "api_error": null,
+      "response_data": null,
+      "post_sent": false
+    }
+  },
+  "food_thaw_02_enabled": true,
+  "zones_before": {
+    "ok": true,
+    "rows": [
+      {
+        "id": 0,
+        "cells_count": 64,
+        "label": "Growing zone 1",
+        "base_label": "Growing zone",
+        "type": "Zone_Growing"
+      },
+      {
+        "id": 1,
+        "cells_count": 36,
+        "label": "stockpile_A",
+        "base_label": "Stockpile zone",
+        "type": "Zone_Stockpile"
+      }
+    ]
+  },
+  "occupancy_before": {
+    "known_footprints": [],
+    "unplaced_cells": 100
+  },
+  "farm_candidates": [
+    {
+      "name": "farm_A",
+      "valid": false,
+      "cells": 64,
+      "rect": [
+        124,
+        124,
+        131,
+        131
+      ],
+      "reasons": [
+        "farm rect; terrain grid unavailable",
+        "zone overlap: free-cell lower bound 0 < 58"
+      ],
+      "admissible": {
+        "ok": false,
+        "free_lower_bound": 0,
+        "required": 58
+      }
+    },
+    {
+      "name": "farm_B",
+      "valid": false,
+      "cells": 64,
+      "rect": [
+        100,
+        124,
+        107,
+        131
+      ],
+      "reasons": [
+        "farm rect; terrain grid unavailable",
+        "zone overlap: free-cell lower bound 0 < 58"
+      ],
+      "admissible": {
+        "ok": false,
+        "free_lower_bound": 0,
+        "required": 58
+      }
+    }
+  ],
+  "zones_after": {
+    "ok": true,
+    "rows": [
+      {
+        "id": 0,
+        "cells_count": 64,
+        "label": "Growing zone 1",
+        "base_label": "Growing zone",
+        "type": "Zone_Growing"
+      },
+      {
+        "id": 1,
+        "cells_count": 36,
+        "label": "stockpile_A",
+        "base_label": "Stockpile zone",
+        "type": "Zone_Stockpile"
+      }
+    ]
+  },
+  "new_zones": [],
+  "checks": {
+    "flag_on": true,
+    "zones_read_ok": true,
+    "valid_farm_candidates_admissible": true,
+    "recorded_farm_A_not_valid": true,
+    "B_refused_locally": true,
+    "B_no_post": true,
+    "no_sliver_zone": true,
+    "new_zone_meets_rect_minimum": true,
+    "new_zones_only_from_router": true
+  },
+  "result": "SEQUENCE_DONE",
+  "finished_utc": "2026-09-29T12:00:05.537176+00:00"
+}

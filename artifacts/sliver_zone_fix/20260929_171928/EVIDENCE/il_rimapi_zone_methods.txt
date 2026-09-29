@@ -1,0 +1,2596 @@
+﻿# RIMAPI IL dump, DLL sha256 daa5163cddef2521de391ada07ef63b3ebe03879774230ac97cb4d14e7387304
+
+=== RIMAPI.Services.BuilderService::CheckZone(CheckZoneRequestDto) -> ApiResult`1
+<body unreadable: Exception calling "GetMethodBody" with "0" argument(s): "Method 'System.Collections.Generic.HashSet`1<T>.System.Collections.Generic.ICollection<T>.Add(!0)' is security transparent, but is a member of a security critical type.">
+
+=== RIMAPI.Services.IBuilderService::CheckZone(CheckZoneRequestDto) -> ApiResult`1
+<no body>
+
+=== RIMAPI.Services.IMapService::GetMapZones(Int32) -> ApiResult`1
+<no body>
+
+=== RIMAPI.Services.IMapService::CreateGrowingZone(CreateGrowingZoneRequestDto) -> ApiResult`1
+<no body>
+
+=== RIMAPI.Services.IMapService::CreateStockpile(CreateStockpileRequestDto) -> ApiResult`1
+<no body>
+
+=== RIMAPI.Services.IMapService::DeleteStockpile(Int32) -> ApiResult
+<no body>
+
+=== RIMAPI.Services.IMapService::UpdateStockpile(UpdateStockpileRequestDto) -> ApiResult`1
+<no body>
+
+=== RIMAPI.Services.MapService::CreateGrowingZone(CreateGrowingZoneRequestDto) -> ApiResult`1
+IL_0000: nop 
+IL_0001: ldarg.1 
+IL_0002: callvirt RIMAPI.Models.CreateGrowingZoneRequestDto::get_MapId
+IL_0007: call RIMAPI.Helpers.MapHelper::GetMapByID
+IL_000C: stloc.0 
+IL_000D: ldloc.0 
+IL_000E: ldnull 
+IL_000F: ceq 
+IL_0011: stloc.s 8
+IL_0013: ldloc.s 8
+IL_0015: brfalse.s IL_0039
+IL_0017: nop 
+IL_0018: ldstr "Map not found: {0}"
+IL_001D: ldarg.1 
+IL_001E: callvirt RIMAPI.Models.CreateGrowingZoneRequestDto::get_MapId
+IL_0023: box System.Int32
+IL_0028: call System.String::Format
+IL_002D: call RIMAPI.Core.ApiResult`1[[RIMAPI.Models.GrowingZoneDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::Fail
+IL_0032: stloc.s 9
+IL_0034: br IL_013E
+IL_0039: ldarg.1 
+IL_003A: callvirt RIMAPI.Models.CreateGrowingZoneRequestDto::get_PointA
+IL_003F: callvirt RIMAPI.Models.PositionDto::get_X
+IL_0044: ldarg.1 
+IL_0045: callvirt RIMAPI.Models.CreateGrowingZoneRequestDto::get_PointB
+IL_004A: callvirt RIMAPI.Models.PositionDto::get_X
+IL_004F: call System.Math::Min
+IL_0054: stloc.1 
+IL_0055: ldarg.1 
+IL_0056: callvirt RIMAPI.Models.CreateGrowingZoneRequestDto::get_PointA
+IL_005B: callvirt RIMAPI.Models.PositionDto::get_X
+IL_0060: ldarg.1 
+IL_0061: callvirt RIMAPI.Models.CreateGrowingZoneRequestDto::get_PointB
+IL_0066: callvirt RIMAPI.Models.PositionDto::get_X
+IL_006B: call System.Math::Max
+IL_0070: stloc.2 
+IL_0071: ldarg.1 
+IL_0072: callvirt RIMAPI.Models.CreateGrowingZoneRequestDto::get_PointA
+IL_0077: callvirt RIMAPI.Models.PositionDto::get_Z
+IL_007C: ldarg.1 
+IL_007D: callvirt RIMAPI.Models.CreateGrowingZoneRequestDto::get_PointB
+IL_0082: callvirt RIMAPI.Models.PositionDto::get_Z
+IL_0087: call System.Math::Min
+IL_008C: stloc.3 
+IL_008D: ldarg.1 
+IL_008E: callvirt RIMAPI.Models.CreateGrowingZoneRequestDto::get_PointA
+IL_0093: callvirt RIMAPI.Models.PositionDto::get_Z
+IL_0098: ldarg.1 
+IL_0099: callvirt RIMAPI.Models.CreateGrowingZoneRequestDto::get_PointB
+IL_009E: callvirt RIMAPI.Models.PositionDto::get_Z
+IL_00A3: call System.Math::Max
+IL_00A8: stloc.s 4
+IL_00AA: newobj System.Collections.Generic.List`1[[Verse.IntVec3, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::.ctor
+IL_00AF: stloc.s 5
+IL_00B1: ldloc.1 
+IL_00B2: stloc.s 10
+IL_00B4: br.s IL_00E8
+IL_00B6: ldloc.3 
+IL_00B7: stloc.s 11
+IL_00B9: br.s IL_00D3
+IL_00BB: ldloc.s 5
+IL_00BD: ldloc.s 10
+IL_00BF: ldc.i4.0 
+IL_00C0: ldloc.s 11
+IL_00C2: newobj Verse.IntVec3::.ctor
+IL_00C7: callvirt System.Collections.Generic.List`1[[Verse.IntVec3, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::Add
+IL_00CC: nop 
+IL_00CD: ldloc.s 11
+IL_00CF: ldc.i4.1 
+IL_00D0: add 
+IL_00D1: stloc.s 11
+IL_00D3: ldloc.s 11
+IL_00D5: ldloc.s 4
+IL_00D7: cgt 
+IL_00D9: ldc.i4.0 
+IL_00DA: ceq 
+IL_00DC: stloc.s 12
+IL_00DE: ldloc.s 12
+IL_00E0: brtrue.s IL_00BB
+IL_00E2: ldloc.s 10
+IL_00E4: ldc.i4.1 
+IL_00E5: add 
+IL_00E6: stloc.s 10
+IL_00E8: ldloc.s 10
+IL_00EA: ldloc.2 
+IL_00EB: cgt 
+IL_00ED: ldc.i4.0 
+IL_00EE: ceq 
+IL_00F0: stloc.s 13
+IL_00F2: ldloc.s 13
+IL_00F4: brtrue.s IL_00B6
+IL_00F6: ldloc.0 
+IL_00F7: ldarg.1 
+IL_00F8: callvirt RIMAPI.Models.CreateGrowingZoneRequestDto::get_PlantDef
+IL_00FD: ldloc.s 5
+IL_00FF: ldloca.s 7
+IL_0101: call RIMAPI.Helpers.FarmHelper::CreateGrowingZone
+IL_0106: stloc.s 6
+IL_0108: ldloc.s 6
+IL_010A: ldnull 
+IL_010B: ceq 
+IL_010D: stloc.s 14
+IL_010F: ldloc.s 14
+IL_0111: brfalse.s IL_0133
+IL_0113: nop 
+IL_0114: ldloc.s 7
+IL_0116: dup 
+IL_0117: brtrue.s IL_012A
+IL_0119: pop 
+IL_011A: ldstr "Invalid plant definition: "
+IL_011F: ldarg.1 
+IL_0120: callvirt RIMAPI.Models.CreateGrowingZoneRequestDto::get_PlantDef
+IL_0125: call System.String::Concat
+IL_012A: call RIMAPI.Core.ApiResult`1[[RIMAPI.Models.GrowingZoneDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::Fail
+IL_012F: stloc.s 9
+IL_0131: br.s IL_013E
+IL_0133: ldloc.s 6
+IL_0135: call RIMAPI.Core.ApiResult`1[[RIMAPI.Models.GrowingZoneDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::Ok
+IL_013A: stloc.s 9
+IL_013C: br.s IL_013E
+IL_013E: ldloc.s 9
+IL_0140: ret 
+
+=== RIMAPI.Services.MapService::GetMapZones(Int32) -> ApiResult`1
+IL_0000: nop 
+IL_0001: newobj RIMAPI.Models.MapZonesDto::.ctor
+IL_0006: stloc.0 
+IL_0007: ldloc.0 
+IL_0008: ldarg.1 
+IL_0009: call RIMAPI.Helpers.MapHelper::GetMapZones
+IL_000E: callvirt RIMAPI.Models.MapZonesDto::set_Zones
+IL_0013: nop 
+IL_0014: ldloc.0 
+IL_0015: ldarg.1 
+IL_0016: call RIMAPI.Helpers.MapHelper::GetMapAreas
+IL_001B: callvirt RIMAPI.Models.MapZonesDto::set_Areas
+IL_0020: nop 
+IL_0021: ldloc.0 
+IL_0022: call RIMAPI.Core.ApiResult`1[[RIMAPI.Models.MapZonesDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::Ok
+IL_0027: stloc.1 
+IL_0028: br.s IL_002A
+IL_002A: ldloc.1 
+IL_002B: ret 
+
+=== RIMAPI.Services.MapService::CreateStockpile(CreateStockpileRequestDto) -> ApiResult`1
+IL_0000: nop 
+IL_0001: nop 
+IL_0002: ldarg.1 
+IL_0003: ldnull 
+IL_0004: ceq 
+IL_0006: stloc.1 
+IL_0007: ldloc.1 
+IL_0008: brfalse.s IL_0018
+IL_000A: nop 
+IL_000B: ldstr "Request cannot be null."
+IL_0010: call RIMAPI.Core.ApiResult`1[[RIMAPI.Models.StockpileResponseDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::Fail
+IL_0015: stloc.2 
+IL_0016: leave.s IL_0070
+IL_0018: ldarg.1 
+IL_0019: call RIMAPI.Helpers.MapHelper::CreateStockpile
+IL_001E: stloc.0 
+IL_001F: ldloc.0 
+IL_0020: callvirt RIMAPI.Models.StockpileResponseDto::get_Success
+IL_0025: stloc.3 
+IL_0026: ldloc.3 
+IL_0027: brfalse.s IL_0033
+IL_0029: nop 
+IL_002A: ldloc.0 
+IL_002B: call RIMAPI.Core.ApiResult`1[[RIMAPI.Models.StockpileResponseDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::Ok
+IL_0030: stloc.2 
+IL_0031: leave.s IL_0070
+IL_0033: nop 
+IL_0034: ldloc.0 
+IL_0035: callvirt RIMAPI.Models.StockpileResponseDto::get_Message
+IL_003A: call RIMAPI.Core.ApiResult`1[[RIMAPI.Models.StockpileResponseDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::Fail
+IL_003F: stloc.2 
+IL_0040: leave.s IL_0070
+IL_0042: stloc.s 4
+IL_0044: nop 
+IL_0045: ldstr "Error creating stockpile: {0}"
+IL_004A: ldloc.s 4
+IL_004C: call System.String::Format
+IL_0051: call RIMAPI.Core.LogApi::Error
+IL_0056: nop 
+IL_0057: ldstr "Failed to create stockpile: "
+IL_005C: ldloc.s 4
+IL_005E: callvirt System.Exception::get_Message
+IL_0063: call System.String::Concat
+IL_0068: call RIMAPI.Core.ApiResult`1[[RIMAPI.Models.StockpileResponseDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::Fail
+IL_006D: stloc.2 
+IL_006E: leave.s IL_0070
+IL_0070: ldloc.2 
+IL_0071: ret 
+
+=== RIMAPI.Services.MapService::DeleteStockpile(Int32) -> ApiResult
+IL_0000: ldarg.1 
+IL_0001: call RIMAPI.Helpers.MapHelper::DeleteStockpile
+IL_0006: ret 
+
+=== RIMAPI.Services.MapService::UpdateStockpile(UpdateStockpileRequestDto) -> ApiResult`1
+IL_0000: ldarg.1 
+IL_0001: call RIMAPI.Helpers.MapHelper::UpdateStockpile
+IL_0006: ret 
+
+=== TYPE RIMAPI.Models.CheckZoneRequestDto
+  prop Int32 MapId
+  prop PositionDto PointA
+  prop PositionDto PointB
+
+=== TYPE RIMAPI.Models.CheckZoneResultDto
+  prop Boolean CanBuild
+  prop CheckZoneIssuesDto Issues
+
+=== TYPE RIMAPI.Models.CheckZoneIssuesDto
+  prop List`1 Terrain
+  prop List`1 Ores
+  prop List`1 Buildings
+  prop List`1 Zones
+
+=== TYPE RIMAPI.Models.CheckZoneIssueDto
+  prop Int32 X
+  prop Int32 Z
+  prop String DefName
+  prop String Label
+  prop String ZoneType
+
+=== RIMAPI.Models.StoragesSummaryDto::get_TotalStockpiles() -> Int32
+IL_0000: ldarg.0 
+IL_0001: ldfld RIMAPI.Models.StoragesSummaryDto::<TotalStockpiles>k__BackingField
+IL_0006: ret 
+
+=== RIMAPI.Models.StoragesSummaryDto::set_TotalStockpiles(Int32) -> Void
+IL_0000: ldarg.0 
+IL_0001: ldarg.1 
+IL_0002: stfld RIMAPI.Models.StoragesSummaryDto::<TotalStockpiles>k__BackingField
+IL_0007: ret 
+
+=== TYPE RIMAPI.Models.ZoneDto
+  prop Int32 Id
+  prop Int32 CellsCount
+  prop String Label
+  prop String BaseLabel
+  prop String Type
+
+=== TYPE RIMAPI.Models.CreateStockpileRequestDto
+  prop Int32 MapId
+  prop PositionDto PointA
+  prop PositionDto PointB
+  prop String Name
+  prop Nullable`1 Priority
+  prop List`1 AllowedItemDefs
+  prop List`1 AllowedItemCategories
+  prop Nullable`1 MinHitPointsPercent
+  prop Nullable`1 MaxHitPointsPercent
+  prop String MinQuality
+  prop String MaxQuality
+
+=== RIMAPI.Helpers.FarmHelper::CreateGrowingZone(Map,String,List`1,String&) -> GrowingZoneDto
+IL_0000: nop 
+IL_0001: ldarg.3 
+IL_0002: ldnull 
+IL_0003: stind.ref 
+IL_0004: ldarg.1 
+IL_0005: call RIMAPI.Helpers.FarmHelper::ResolvePlantDef
+IL_000A: stloc.0 
+IL_000B: ldloc.0 
+IL_000C: brfalse.s IL_0019
+IL_000E: ldloc.0 
+IL_000F: ldfld Verse.ThingDef::plant
+IL_0014: ldnull 
+IL_0015: ceq 
+IL_0017: br.s IL_001A
+IL_0019: ldc.i4.1 
+IL_001A: stloc.s 5
+IL_001C: ldloc.s 5
+IL_001E: brfalse.s IL_0036
+IL_0020: nop 
+IL_0021: ldarg.3 
+IL_0022: ldstr "Invalid plant definition: "
+IL_0027: ldarg.1 
+IL_0028: call System.String::Concat
+IL_002D: stind.ref 
+IL_002E: ldnull 
+IL_002F: stloc.s 6
+IL_0031: br IL_015F
+IL_0036: ldarg.0 
+IL_0037: ldfld Verse.Map::zoneManager
+IL_003C: newobj RimWorld.Zone_Growing::.ctor
+IL_0041: stloc.1 
+IL_0042: ldarg.0 
+IL_0043: ldfld Verse.Map::zoneManager
+IL_0048: ldloc.1 
+IL_0049: callvirt Verse.ZoneManager::RegisterZone
+IL_004E: nop 
+IL_004F: ldarg.2 
+IL_0050: callvirt System.Collections.Generic.List`1[[Verse.IntVec3, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Count
+IL_0055: stloc.2 
+IL_0056: ldc.i4.0 
+IL_0057: stloc.3 
+IL_0058: ldc.i4.0 
+IL_0059: stloc.s 4
+IL_005B: nop 
+IL_005C: ldarg.2 
+IL_005D: callvirt System.Collections.Generic.List`1[[Verse.IntVec3, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetEnumerator
+IL_0062: stloc.s 7
+IL_0064: br.s IL_00B1
+IL_0066: ldloca.s 7
+IL_0068: call System.Collections.Generic.List`1+Enumerator[[Verse.IntVec3, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Current
+IL_006D: stloc.s 8
+IL_006F: nop 
+IL_0070: ldloc.s 8
+IL_0072: ldarg.0 
+IL_0073: call Verse.GenGrid::InBounds
+IL_0078: ldc.i4.0 
+IL_0079: ceq 
+IL_007B: stloc.s 9
+IL_007D: ldloc.s 9
+IL_007F: brfalse.s IL_0088
+IL_0081: nop 
+IL_0082: ldloc.3 
+IL_0083: ldc.i4.1 
+IL_0084: add 
+IL_0085: stloc.3 
+IL_0086: br.s IL_00B1
+IL_0088: ldarg.0 
+IL_0089: ldfld Verse.Map::zoneManager
+IL_008E: ldloc.s 8
+IL_0090: callvirt Verse.ZoneManager::ZoneAt
+IL_0095: ldnull 
+IL_0096: cgt.un 
+IL_0098: stloc.s 10
+IL_009A: ldloc.s 10
+IL_009C: brfalse.s IL_00A7
+IL_009E: nop 
+IL_009F: ldloc.s 4
+IL_00A1: ldc.i4.1 
+IL_00A2: add 
+IL_00A3: stloc.s 4
+IL_00A5: br.s IL_00B1
+IL_00A7: ldloc.1 
+IL_00A8: ldloc.s 8
+IL_00AA: callvirt Verse.Zone::AddCell
+IL_00AF: nop 
+IL_00B0: nop 
+IL_00B1: ldloca.s 7
+IL_00B3: call System.Collections.Generic.List`1+Enumerator[[Verse.IntVec3, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::MoveNext
+IL_00B8: brtrue.s IL_0066
+IL_00BA: leave.s IL_00CB
+IL_00BC: ldloca.s 7
+IL_00BE: constrained. System.Collections.Generic.List`1+Enumerator[[Verse.IntVec3, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]
+IL_00C4: callvirt System.IDisposable::Dispose
+IL_00C9: nop 
+IL_00CA: endfinally 
+IL_00CB: ldloc.1 
+IL_00CC: callvirt Verse.Zone::get_CellCount
+IL_00D1: ldc.i4.0 
+IL_00D2: ceq 
+IL_00D4: stloc.s 11
+IL_00D6: ldloc.s 11
+IL_00D8: brfalse.s IL_0147
+IL_00DA: nop 
+IL_00DB: ldloc.1 
+IL_00DC: callvirt Verse.Zone::Delete
+IL_00E1: nop 
+IL_00E2: ldarg.3 
+IL_00E3: ldc.i4.6 
+IL_00E4: newarr System.String
+IL_00E9: dup 
+IL_00EA: ldc.i4.0 
+IL_00EB: ldstr "No free cells in the requested {0}-cell rectangle "
+IL_00F0: ldloc.2 
+IL_00F1: box System.Int32
+IL_00F6: call System.String::Format
+IL_00FB: stelem.ref 
+IL_00FC: dup 
+IL_00FD: ldc.i4.1 
+IL_00FE: ldstr "({0} already belong to another zone, "
+IL_0103: ldloc.s 4
+IL_0105: box System.Int32
+IL_010A: call System.String::Format
+IL_010F: stelem.ref 
+IL_0110: dup 
+IL_0111: ldc.i4.2 
+IL_0112: ldstr "{0} out of bounds). "
+IL_0117: ldloc.3 
+IL_0118: box System.Int32
+IL_011D: call System.String::Format
+IL_0122: stelem.ref 
+IL_0123: dup 
+IL_0124: ldc.i4.3 
+IL_0125: ldstr "The area likely overlaps an existing zone — a zone for '"
+IL_012A: stelem.ref 
+IL_012B: dup 
+IL_012C: ldc.i4.4 
+IL_012D: ldloc.0 
+IL_012E: ldfld Verse.Def::defName
+IL_0133: stelem.ref 
+IL_0134: dup 
+IL_0135: ldc.i4.5 
+IL_0136: ldstr "' may already exist here."
+IL_013B: stelem.ref 
+IL_013C: call System.String::Concat
+IL_0141: stind.ref 
+IL_0142: ldnull 
+IL_0143: stloc.s 6
+IL_0145: br.s IL_015F
+IL_0147: ldloc.1 
+IL_0148: ldloc.0 
+IL_0149: callvirt RimWorld.Zone_Growing::SetPlantDefToGrow
+IL_014E: nop 
+IL_014F: ldarg.0 
+IL_0150: ldloc.1 
+IL_0151: ldfld Verse.Zone::ID
+IL_0156: call RIMAPI.Helpers.FarmHelper::GetGrowingZoneById
+IL_015B: stloc.s 6
+IL_015D: br.s IL_015F
+IL_015F: ldloc.s 6
+IL_0161: ret 
+
+=== RIMAPI.Helpers.MapHelper::GetMapZones(Int32) -> List`1
+IL_0000: nop 
+IL_0001: newobj System.Collections.Generic.List`1[[RIMAPI.Models.ZoneDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::.ctor
+IL_0006: stloc.0 
+IL_0007: nop 
+IL_0008: ldarg.0 
+IL_0009: call RIMAPI.Helpers.MapHelper::GetMapByID
+IL_000E: stloc.1 
+IL_000F: ldloc.1 
+IL_0010: ldnull 
+IL_0011: ceq 
+IL_0013: stloc.2 
+IL_0014: ldloc.2 
+IL_0015: brfalse.s IL_0023
+IL_0017: nop 
+IL_0018: ldstr "Map with this id wasn't found"
+IL_001D: newobj System.Exception::.ctor
+IL_0022: throw 
+IL_0023: nop 
+IL_0024: ldloc.1 
+IL_0025: ldfld Verse.Map::zoneManager
+IL_002A: callvirt Verse.ZoneManager::get_AllZones
+IL_002F: callvirt System.Collections.Generic.List`1[[Verse.Zone, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetEnumerator
+IL_0034: stloc.3 
+IL_0035: br.s IL_0099
+IL_0037: ldloca.s 3
+IL_0039: call System.Collections.Generic.List`1+Enumerator[[Verse.Zone, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Current
+IL_003E: stloc.s 4
+IL_0040: nop 
+IL_0041: ldloc.0 
+IL_0042: newobj RIMAPI.Models.ZoneDto::.ctor
+IL_0047: dup 
+IL_0048: ldloc.s 4
+IL_004A: ldfld Verse.Zone::ID
+IL_004F: callvirt RIMAPI.Models.ZoneDto::set_Id
+IL_0054: nop 
+IL_0055: dup 
+IL_0056: ldloc.s 4
+IL_0058: callvirt Verse.Zone::get_CellCount
+IL_005D: callvirt RIMAPI.Models.ZoneDto::set_CellsCount
+IL_0062: nop 
+IL_0063: dup 
+IL_0064: ldloc.s 4
+IL_0066: ldfld Verse.Zone::label
+IL_006B: callvirt RIMAPI.Models.ZoneDto::set_Label
+IL_0070: nop 
+IL_0071: dup 
+IL_0072: ldloc.s 4
+IL_0074: callvirt Verse.Zone::get_BaseLabel
+IL_0079: callvirt RIMAPI.Models.ZoneDto::set_BaseLabel
+IL_007E: nop 
+IL_007F: dup 
+IL_0080: ldloc.s 4
+IL_0082: callvirt System.Object::GetType
+IL_0087: callvirt System.Reflection.MemberInfo::get_Name
+IL_008C: callvirt RIMAPI.Models.ZoneDto::set_Type
+IL_0091: nop 
+IL_0092: callvirt System.Collections.Generic.List`1[[RIMAPI.Models.ZoneDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::Add
+IL_0097: nop 
+IL_0098: nop 
+IL_0099: ldloca.s 3
+IL_009B: call System.Collections.Generic.List`1+Enumerator[[Verse.Zone, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::MoveNext
+IL_00A0: brtrue.s IL_0037
+IL_00A2: leave.s IL_00B3
+IL_00A4: ldloca.s 3
+IL_00A6: constrained. System.Collections.Generic.List`1+Enumerator[[Verse.Zone, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]
+IL_00AC: callvirt System.IDisposable::Dispose
+IL_00B1: nop 
+IL_00B2: endfinally 
+IL_00B3: ldloc.0 
+IL_00B4: stloc.s 5
+IL_00B6: leave.s IL_00BC
+IL_00B8: pop 
+IL_00B9: nop 
+IL_00BA: rethrow 
+IL_00BC: ldloc.s 5
+IL_00BE: ret 
+
+=== RIMAPI.Helpers.MapHelper::CreateStockpile(CreateStockpileRequestDto) -> StockpileResponseDto
+IL_0000: nop 
+IL_0001: newobj RIMAPI.Helpers.MapHelper+<>c__DisplayClass17_0::.ctor
+IL_0006: stloc.0 
+IL_0007: nop 
+IL_0008: ldloc.0 
+IL_0009: ldarg.0 
+IL_000A: callvirt RIMAPI.Models.CreateStockpileRequestDto::get_MapId
+IL_000F: call RIMAPI.Helpers.MapHelper::GetMapByID
+IL_0014: stfld RIMAPI.Helpers.MapHelper+<>c__DisplayClass17_0::map
+IL_0019: ldloc.0 
+IL_001A: ldfld RIMAPI.Helpers.MapHelper+<>c__DisplayClass17_0::map
+IL_001F: ldnull 
+IL_0020: ceq 
+IL_0022: stloc.s 17
+IL_0024: ldloc.s 17
+IL_0026: brfalse.s IL_0059
+IL_0028: nop 
+IL_0029: newobj RIMAPI.Models.StockpileResponseDto::.ctor
+IL_002E: dup 
+IL_002F: ldc.i4.0 
+IL_0030: callvirt RIMAPI.Models.StockpileResponseDto::set_Success
+IL_0035: nop 
+IL_0036: dup 
+IL_0037: ldstr "Map with ID {0} not found."
+IL_003C: ldarg.0 
+IL_003D: callvirt RIMAPI.Models.CreateStockpileRequestDto::get_MapId
+IL_0042: box System.Int32
+IL_0047: call System.String::Format
+IL_004C: callvirt RIMAPI.Models.StockpileResponseDto::set_Message
+IL_0051: nop 
+IL_0052: stloc.s 18
+IL_0054: leave IL_0705
+IL_0059: ldarg.0 
+IL_005A: callvirt RIMAPI.Models.CreateStockpileRequestDto::get_PointA
+IL_005F: brfalse.s IL_006C
+IL_0061: ldarg.0 
+IL_0062: callvirt RIMAPI.Models.CreateStockpileRequestDto::get_PointB
+IL_0067: ldnull 
+IL_0068: ceq 
+IL_006A: br.s IL_006D
+IL_006C: ldc.i4.1 
+IL_006D: stloc.s 19
+IL_006F: ldloc.s 19
+IL_0071: brfalse.s IL_0094
+IL_0073: nop 
+IL_0074: newobj RIMAPI.Models.StockpileResponseDto::.ctor
+IL_0079: dup 
+IL_007A: ldc.i4.0 
+IL_007B: callvirt RIMAPI.Models.StockpileResponseDto::set_Success
+IL_0080: nop 
+IL_0081: dup 
+IL_0082: ldstr "PointA and PointB cannot be null."
+IL_0087: callvirt RIMAPI.Models.StockpileResponseDto::set_Message
+IL_008C: nop 
+IL_008D: stloc.s 18
+IL_008F: leave IL_0705
+IL_0094: ldloca.s 1
+IL_0096: ldarg.0 
+IL_0097: callvirt RIMAPI.Models.CreateStockpileRequestDto::get_PointA
+IL_009C: callvirt RIMAPI.Models.PositionDto::get_X
+IL_00A1: ldarg.0 
+IL_00A2: callvirt RIMAPI.Models.CreateStockpileRequestDto::get_PointA
+IL_00A7: callvirt RIMAPI.Models.PositionDto::get_Y
+IL_00AC: ldarg.0 
+IL_00AD: callvirt RIMAPI.Models.CreateStockpileRequestDto::get_PointA
+IL_00B2: callvirt RIMAPI.Models.PositionDto::get_Z
+IL_00B7: call Verse.IntVec3::.ctor
+IL_00BC: ldloca.s 2
+IL_00BE: ldarg.0 
+IL_00BF: callvirt RIMAPI.Models.CreateStockpileRequestDto::get_PointB
+IL_00C4: callvirt RIMAPI.Models.PositionDto::get_X
+IL_00C9: ldarg.0 
+IL_00CA: callvirt RIMAPI.Models.CreateStockpileRequestDto::get_PointB
+IL_00CF: callvirt RIMAPI.Models.PositionDto::get_Y
+IL_00D4: ldarg.0 
+IL_00D5: callvirt RIMAPI.Models.CreateStockpileRequestDto::get_PointB
+IL_00DA: callvirt RIMAPI.Models.PositionDto::get_Z
+IL_00DF: call Verse.IntVec3::.ctor
+IL_00E4: ldloc.1 
+IL_00E5: ldfld Verse.IntVec3::x
+IL_00EA: ldloc.2 
+IL_00EB: ldfld Verse.IntVec3::x
+IL_00F0: call UnityEngine.Mathf::Min
+IL_00F5: stloc.3 
+IL_00F6: ldloc.1 
+IL_00F7: ldfld Verse.IntVec3::x
+IL_00FC: ldloc.2 
+IL_00FD: ldfld Verse.IntVec3::x
+IL_0102: call UnityEngine.Mathf::Max
+IL_0107: stloc.s 4
+IL_0109: ldloc.1 
+IL_010A: ldfld Verse.IntVec3::z
+IL_010F: ldloc.2 
+IL_0110: ldfld Verse.IntVec3::z
+IL_0115: call UnityEngine.Mathf::Min
+IL_011A: stloc.s 5
+IL_011C: ldloc.1 
+IL_011D: ldfld Verse.IntVec3::z
+IL_0122: ldloc.2 
+IL_0123: ldfld Verse.IntVec3::z
+IL_0128: call UnityEngine.Mathf::Max
+IL_012D: stloc.s 6
+IL_012F: ldloc.3 
+IL_0130: ldloc.s 4
+IL_0132: bgt.s IL_013C
+IL_0134: ldloc.s 5
+IL_0136: ldloc.s 6
+IL_0138: cgt 
+IL_013A: br.s IL_013D
+IL_013C: ldc.i4.1 
+IL_013D: stloc.s 20
+IL_013F: ldloc.s 20
+IL_0141: brfalse.s IL_0164
+IL_0143: nop 
+IL_0144: newobj RIMAPI.Models.StockpileResponseDto::.ctor
+IL_0149: dup 
+IL_014A: ldc.i4.0 
+IL_014B: callvirt RIMAPI.Models.StockpileResponseDto::set_Success
+IL_0150: nop 
+IL_0151: dup 
+IL_0152: ldstr "Invalid rectangle: PointA and PointB form an invalid area."
+IL_0157: callvirt RIMAPI.Models.StockpileResponseDto::set_Message
+IL_015C: nop 
+IL_015D: stloc.s 18
+IL_015F: leave IL_0705
+IL_0164: ldloca.s 7
+IL_0166: ldloc.3 
+IL_0167: ldc.i4.0 
+IL_0168: ldloc.s 5
+IL_016A: call Verse.IntVec3::.ctor
+IL_016F: ldloca.s 8
+IL_0171: ldloc.s 4
+IL_0173: ldc.i4.0 
+IL_0174: ldloc.s 6
+IL_0176: call Verse.IntVec3::.ctor
+IL_017B: ldloc.s 7
+IL_017D: ldloc.s 8
+IL_017F: call Verse.CellRect::FromLimits
+IL_0184: stloc.s 9
+IL_0186: ldloc.s 9
+IL_0188: box Verse.CellRect
+IL_018D: ldloc.0 
+IL_018E: ldftn RIMAPI.Helpers.MapHelper+<>c__DisplayClass17_0::<CreateStockpile>b__0
+IL_0194: newobj System.Func`2[[Verse.IntVec3, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null],[System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::.ctor
+IL_0199: call System.Linq.Enumerable::All
+IL_019E: ldc.i4.0 
+IL_019F: ceq 
+IL_01A1: stloc.s 21
+IL_01A3: ldloc.s 21
+IL_01A5: brfalse.s IL_01C8
+IL_01A7: nop 
+IL_01A8: newobj RIMAPI.Models.StockpileResponseDto::.ctor
+IL_01AD: dup 
+IL_01AE: ldc.i4.0 
+IL_01AF: callvirt RIMAPI.Models.StockpileResponseDto::set_Success
+IL_01B4: nop 
+IL_01B5: dup 
+IL_01B6: ldstr "Some cells in the specified rectangle are out of map bounds."
+IL_01BB: callvirt RIMAPI.Models.StockpileResponseDto::set_Message
+IL_01C0: nop 
+IL_01C1: stloc.s 18
+IL_01C3: leave IL_0705
+IL_01C8: ldloca.s 9
+IL_01CA: call Verse.CellRect::get_Area
+IL_01CF: ldc.i4.0 
+IL_01D0: ceq 
+IL_01D2: stloc.s 22
+IL_01D4: ldloc.s 22
+IL_01D6: brfalse.s IL_01F9
+IL_01D8: nop 
+IL_01D9: newobj RIMAPI.Models.StockpileResponseDto::.ctor
+IL_01DE: dup 
+IL_01DF: ldc.i4.0 
+IL_01E0: callvirt RIMAPI.Models.StockpileResponseDto::set_Success
+IL_01E5: nop 
+IL_01E6: dup 
+IL_01E7: ldstr "No valid cells found in the specified rectangle."
+IL_01EC: callvirt RIMAPI.Models.StockpileResponseDto::set_Message
+IL_01F1: nop 
+IL_01F2: stloc.s 18
+IL_01F4: leave IL_0705
+IL_01F9: ldc.i4.0 
+IL_01FA: ldloc.0 
+IL_01FB: ldfld RIMAPI.Helpers.MapHelper+<>c__DisplayClass17_0::map
+IL_0200: ldfld Verse.Map::zoneManager
+IL_0205: newobj RimWorld.Zone_Stockpile::.ctor
+IL_020A: stloc.s 10
+IL_020C: ldarg.0 
+IL_020D: callvirt RIMAPI.Models.CreateStockpileRequestDto::get_Name
+IL_0212: call System.String::IsNullOrEmpty
+IL_0217: stloc.s 23
+IL_0219: ldloc.s 23
+IL_021B: brfalse.s IL_0257
+IL_021D: nop 
+IL_021E: ldloc.0 
+IL_021F: ldfld RIMAPI.Helpers.MapHelper+<>c__DisplayClass17_0::map
+IL_0224: ldfld Verse.Map::zoneManager
+IL_0229: callvirt Verse.ZoneManager::get_AllZones
+IL_022E: call System.Linq.Enumerable::OfType
+IL_0233: call System.Linq.Enumerable::Count
+IL_0238: ldc.i4.1 
+IL_0239: add 
+IL_023A: stloc.s 24
+IL_023C: ldloc.s 10
+IL_023E: ldstr "Stockpile {0}"
+IL_0243: ldloc.s 24
+IL_0245: box System.Int32
+IL_024A: call System.String::Format
+IL_024F: stfld Verse.Zone::label
+IL_0254: nop 
+IL_0255: br.s IL_0266
+IL_0257: nop 
+IL_0258: ldloc.s 10
+IL_025A: ldarg.0 
+IL_025B: callvirt RIMAPI.Models.CreateStockpileRequestDto::get_Name
+IL_0260: stfld Verse.Zone::label
+IL_0265: nop 
+IL_0266: ldarg.0 
+IL_0267: callvirt RIMAPI.Models.CreateStockpileRequestDto::get_Priority
+IL_026C: stloc.s 25
+IL_026E: ldloca.s 25
+IL_0270: call System.Nullable`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::GetValueOrDefault
+IL_0275: stloc.s 11
+IL_0277: ldloc.s 11
+IL_0279: ldc.i4.m1 
+IL_027A: ldc.i4.2 
+IL_027B: call UnityEngine.Mathf::Clamp
+IL_0280: stloc.s 11
+IL_0282: ldloc.s 10
+IL_0284: ldfld RimWorld.Zone_Stockpile::settings
+IL_0289: ldloc.s 11
+IL_028B: conv.u1 
+IL_028C: callvirt RimWorld.StorageSettings::set_Priority
+IL_0291: nop 
+IL_0292: ldarg.0 
+IL_0293: callvirt RIMAPI.Models.CreateStockpileRequestDto::get_AllowedItemDefs
+IL_0298: brfalse.s IL_02AA
+IL_029A: ldarg.0 
+IL_029B: callvirt RIMAPI.Models.CreateStockpileRequestDto::get_AllowedItemDefs
+IL_02A0: callvirt System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::get_Count
+IL_02A5: ldc.i4.0 
+IL_02A6: cgt 
+IL_02A8: br.s IL_02AB
+IL_02AA: ldc.i4.0 
+IL_02AB: stloc.s 12
+IL_02AD: ldarg.0 
+IL_02AE: callvirt RIMAPI.Models.CreateStockpileRequestDto::get_AllowedItemCategories
+IL_02B3: brfalse.s IL_02C5
+IL_02B5: ldarg.0 
+IL_02B6: callvirt RIMAPI.Models.CreateStockpileRequestDto::get_AllowedItemCategories
+IL_02BB: callvirt System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::get_Count
+IL_02C0: ldc.i4.0 
+IL_02C1: cgt 
+IL_02C3: br.s IL_02C6
+IL_02C5: ldc.i4.0 
+IL_02C6: stloc.s 13
+IL_02C8: ldloc.s 12
+IL_02CA: ldloc.s 13
+IL_02CC: or 
+IL_02CD: stloc.s 26
+IL_02CF: ldloc.s 26
+IL_02D1: brfalse IL_042E
+IL_02D6: nop 
+IL_02D7: nop 
+IL_02D8: call Verse.DefDatabase`1[[Verse.ThingDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_AllDefs
+IL_02DD: callvirt System.Collections.Generic.IEnumerable`1[[Verse.ThingDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetEnumerator
+IL_02E2: stloc.s 27
+IL_02E4: br.s IL_0306
+IL_02E6: ldloc.s 27
+IL_02E8: callvirt System.Collections.Generic.IEnumerator`1[[Verse.ThingDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Current
+IL_02ED: stloc.s 28
+IL_02EF: nop 
+IL_02F0: ldloc.s 10
+IL_02F2: ldfld RimWorld.Zone_Stockpile::settings
+IL_02F7: ldfld RimWorld.StorageSettings::filter
+IL_02FC: ldloc.s 28
+IL_02FE: ldc.i4.0 
+IL_02FF: callvirt Verse.ThingFilter::SetAllow
+IL_0304: nop 
+IL_0305: nop 
+IL_0306: ldloc.s 27
+IL_0308: callvirt System.Collections.IEnumerator::MoveNext
+IL_030D: brtrue.s IL_02E6
+IL_030F: leave.s IL_031E
+IL_0311: ldloc.s 27
+IL_0313: brfalse.s IL_031D
+IL_0315: ldloc.s 27
+IL_0317: callvirt System.IDisposable::Dispose
+IL_031C: nop 
+IL_031D: endfinally 
+IL_031E: ldloc.s 12
+IL_0320: stloc.s 29
+IL_0322: ldloc.s 29
+IL_0324: brfalse.s IL_0389
+IL_0326: nop 
+IL_0327: nop 
+IL_0328: ldarg.0 
+IL_0329: callvirt RIMAPI.Models.CreateStockpileRequestDto::get_AllowedItemDefs
+IL_032E: callvirt System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::GetEnumerator
+IL_0333: stloc.s 30
+IL_0335: br.s IL_036E
+IL_0337: ldloca.s 30
+IL_0339: call System.Collections.Generic.List`1+Enumerator[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::get_Current
+IL_033E: stloc.s 31
+IL_0340: nop 
+IL_0341: ldloc.s 31
+IL_0343: ldc.i4.0 
+IL_0344: call Verse.DefDatabase`1[[Verse.ThingDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetNamed
+IL_0349: stloc.s 32
+IL_034B: ldloc.s 32
+IL_034D: ldnull 
+IL_034E: cgt.un 
+IL_0350: stloc.s 33
+IL_0352: ldloc.s 33
+IL_0354: brfalse.s IL_036D
+IL_0356: nop 
+IL_0357: ldloc.s 10
+IL_0359: ldfld RimWorld.Zone_Stockpile::settings
+IL_035E: ldfld RimWorld.StorageSettings::filter
+IL_0363: ldloc.s 32
+IL_0365: ldc.i4.1 
+IL_0366: callvirt Verse.ThingFilter::SetAllow
+IL_036B: nop 
+IL_036C: nop 
+IL_036D: nop 
+IL_036E: ldloca.s 30
+IL_0370: call System.Collections.Generic.List`1+Enumerator[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::MoveNext
+IL_0375: brtrue.s IL_0337
+IL_0377: leave.s IL_0388
+IL_0379: ldloca.s 30
+IL_037B: constrained. System.Collections.Generic.List`1+Enumerator[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]
+IL_0381: callvirt System.IDisposable::Dispose
+IL_0386: nop 
+IL_0387: endfinally 
+IL_0388: nop 
+IL_0389: ldloc.s 13
+IL_038B: stloc.s 34
+IL_038D: ldloc.s 34
+IL_038F: brfalse IL_042B
+IL_0394: nop 
+IL_0395: nop 
+IL_0396: ldarg.0 
+IL_0397: callvirt RIMAPI.Models.CreateStockpileRequestDto::get_AllowedItemCategories
+IL_039C: callvirt System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::GetEnumerator
+IL_03A1: stloc.s 35
+IL_03A3: br.s IL_0410
+IL_03A5: ldloca.s 35
+IL_03A7: call System.Collections.Generic.List`1+Enumerator[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::get_Current
+IL_03AC: stloc.s 36
+IL_03AE: nop 
+IL_03AF: ldloc.s 36
+IL_03B1: ldc.i4.0 
+IL_03B2: call Verse.DefDatabase`1[[Verse.ThingCategoryDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetNamed
+IL_03B7: stloc.s 37
+IL_03B9: ldloc.s 37
+IL_03BB: ldnull 
+IL_03BC: cgt.un 
+IL_03BE: stloc.s 38
+IL_03C0: ldloc.s 38
+IL_03C2: brfalse.s IL_040F
+IL_03C4: nop 
+IL_03C5: nop 
+IL_03C6: ldloc.s 37
+IL_03C8: callvirt Verse.ThingCategoryDef::get_DescendantThingDefs
+IL_03CD: callvirt System.Collections.Generic.IEnumerable`1[[Verse.ThingDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetEnumerator
+IL_03D2: stloc.s 39
+IL_03D4: br.s IL_03F6
+IL_03D6: ldloc.s 39
+IL_03D8: callvirt System.Collections.Generic.IEnumerator`1[[Verse.ThingDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Current
+IL_03DD: stloc.s 40
+IL_03DF: nop 
+IL_03E0: ldloc.s 10
+IL_03E2: ldfld RimWorld.Zone_Stockpile::settings
+IL_03E7: ldfld RimWorld.StorageSettings::filter
+IL_03EC: ldloc.s 40
+IL_03EE: ldc.i4.1 
+IL_03EF: callvirt Verse.ThingFilter::SetAllow
+IL_03F4: nop 
+IL_03F5: nop 
+IL_03F6: ldloc.s 39
+IL_03F8: callvirt System.Collections.IEnumerator::MoveNext
+IL_03FD: brtrue.s IL_03D6
+IL_03FF: leave.s IL_040E
+IL_0401: ldloc.s 39
+IL_0403: brfalse.s IL_040D
+IL_0405: ldloc.s 39
+IL_0407: callvirt System.IDisposable::Dispose
+IL_040C: nop 
+IL_040D: endfinally 
+IL_040E: nop 
+IL_040F: nop 
+IL_0410: ldloca.s 35
+IL_0412: call System.Collections.Generic.List`1+Enumerator[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::MoveNext
+IL_0417: brtrue.s IL_03A5
+IL_0419: leave.s IL_042A
+IL_041B: ldloca.s 35
+IL_041D: constrained. System.Collections.Generic.List`1+Enumerator[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]
+IL_0423: callvirt System.IDisposable::Dispose
+IL_0428: nop 
+IL_0429: endfinally 
+IL_042A: nop 
+IL_042B: nop 
+IL_042C: br.s IL_049C
+IL_042E: nop 
+IL_042F: nop 
+IL_0430: call Verse.DefDatabase`1[[Verse.ThingDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_AllDefs
+IL_0435: callvirt System.Collections.Generic.IEnumerable`1[[Verse.ThingDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetEnumerator
+IL_043A: stloc.s 41
+IL_043C: br.s IL_0483
+IL_043E: ldloc.s 41
+IL_0440: callvirt System.Collections.Generic.IEnumerator`1[[Verse.ThingDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Current
+IL_0445: stloc.s 42
+IL_0447: nop 
+IL_0448: ldloc.s 42
+IL_044A: ldfld Verse.ThingDef::category
+IL_044F: ldc.i4.2 
+IL_0450: bne.un.s IL_0464
+IL_0452: ldloc.s 42
+IL_0454: callvirt Verse.ThingDef::get_IsCorpse
+IL_0459: brtrue.s IL_0464
+IL_045B: ldloc.s 42
+IL_045D: ldfld Verse.ThingDef::alwaysHaulable
+IL_0462: br.s IL_0465
+IL_0464: ldc.i4.0 
+IL_0465: stloc.s 43
+IL_0467: ldloc.s 43
+IL_0469: brfalse.s IL_0482
+IL_046B: nop 
+IL_046C: ldloc.s 10
+IL_046E: ldfld RimWorld.Zone_Stockpile::settings
+IL_0473: ldfld RimWorld.StorageSettings::filter
+IL_0478: ldloc.s 42
+IL_047A: ldc.i4.1 
+IL_047B: callvirt Verse.ThingFilter::SetAllow
+IL_0480: nop 
+IL_0481: nop 
+IL_0482: nop 
+IL_0483: ldloc.s 41
+IL_0485: callvirt System.Collections.IEnumerator::MoveNext
+IL_048A: brtrue.s IL_043E
+IL_048C: leave.s IL_049B
+IL_048E: ldloc.s 41
+IL_0490: brfalse.s IL_049A
+IL_0492: ldloc.s 41
+IL_0494: callvirt System.IDisposable::Dispose
+IL_0499: nop 
+IL_049A: endfinally 
+IL_049B: nop 
+IL_049C: ldarg.0 
+IL_049D: callvirt RIMAPI.Models.CreateStockpileRequestDto::get_MinHitPointsPercent
+IL_04A2: stloc.s 44
+IL_04A4: ldloca.s 44
+IL_04A6: call System.Nullable`1[[System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::GetValueOrDefault
+IL_04AB: stloc.s 14
+IL_04AD: ldarg.0 
+IL_04AE: callvirt RIMAPI.Models.CreateStockpileRequestDto::get_MaxHitPointsPercent
+IL_04B3: stloc.s 44
+IL_04B5: ldloca.s 44
+IL_04B7: ldc.r4 1
+IL_04BC: call System.Nullable`1[[System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::GetValueOrDefault
+IL_04C1: stloc.s 15
+IL_04C3: ldloc.s 14
+IL_04C5: call UnityEngine.Mathf::Clamp01
+IL_04CA: stloc.s 14
+IL_04CC: ldloc.s 15
+IL_04CE: call UnityEngine.Mathf::Clamp01
+IL_04D3: stloc.s 15
+IL_04D5: ldloc.s 14
+IL_04D7: ldc.r4 0
+IL_04DC: bgt.s IL_04E9
+IL_04DE: ldloc.s 15
+IL_04E0: ldc.r4 1
+IL_04E5: clt 
+IL_04E7: br.s IL_04EA
+IL_04E9: ldc.i4.1 
+IL_04EA: stloc.s 45
+IL_04EC: ldloc.s 45
+IL_04EE: brfalse.s IL_051F
+IL_04F0: nop 
+IL_04F1: ldloc.s 10
+IL_04F3: ldfld RimWorld.Zone_Stockpile::settings
+IL_04F8: ldfld RimWorld.StorageSettings::filter
+IL_04FD: ldloc.s 14
+IL_04FF: ldloc.s 15
+IL_0501: newobj Verse.FloatRange::.ctor
+IL_0506: callvirt Verse.ThingFilter::set_AllowedHitPointsPercents
+IL_050B: nop 
+IL_050C: ldloc.s 10
+IL_050E: ldfld RimWorld.Zone_Stockpile::settings
+IL_0513: ldfld RimWorld.StorageSettings::filter
+IL_0518: ldc.i4.1 
+IL_0519: stfld Verse.ThingFilter::allowedHitPointsConfigurable
+IL_051E: nop 
+IL_051F: ldarg.0 
+IL_0520: callvirt RIMAPI.Models.CreateStockpileRequestDto::get_MinQuality
+IL_0525: call System.String::IsNullOrEmpty
+IL_052A: brfalse.s IL_053C
+IL_052C: ldarg.0 
+IL_052D: callvirt RIMAPI.Models.CreateStockpileRequestDto::get_MaxQuality
+IL_0532: call System.String::IsNullOrEmpty
+IL_0537: ldc.i4.0 
+IL_0538: ceq 
+IL_053A: br.s IL_053D
+IL_053C: ldc.i4.1 
+IL_053D: stloc.s 46
+IL_053F: ldloc.s 46
+IL_0541: brfalse IL_05D9
+IL_0546: nop 
+IL_0547: ldc.i4.0 
+IL_0548: stloc.s 47
+IL_054A: ldc.i4.6 
+IL_054B: stloc.s 48
+IL_054D: ldarg.0 
+IL_054E: callvirt RIMAPI.Models.CreateStockpileRequestDto::get_MinQuality
+IL_0553: call System.String::IsNullOrEmpty
+IL_0558: ldc.i4.0 
+IL_0559: ceq 
+IL_055B: stloc.s 49
+IL_055D: ldloc.s 49
+IL_055F: brfalse.s IL_057C
+IL_0561: nop 
+IL_0562: ldarg.0 
+IL_0563: callvirt RIMAPI.Models.CreateStockpileRequestDto::get_MinQuality
+IL_0568: ldloca.s 50
+IL_056A: call System.Enum::TryParse
+IL_056F: stloc.s 51
+IL_0571: ldloc.s 51
+IL_0573: brfalse.s IL_057B
+IL_0575: nop 
+IL_0576: ldloc.s 50
+IL_0578: stloc.s 47
+IL_057A: nop 
+IL_057B: nop 
+IL_057C: ldarg.0 
+IL_057D: callvirt RIMAPI.Models.CreateStockpileRequestDto::get_MaxQuality
+IL_0582: call System.String::IsNullOrEmpty
+IL_0587: ldc.i4.0 
+IL_0588: ceq 
+IL_058A: stloc.s 52
+IL_058C: ldloc.s 52
+IL_058E: brfalse.s IL_05AB
+IL_0590: nop 
+IL_0591: ldarg.0 
+IL_0592: callvirt RIMAPI.Models.CreateStockpileRequestDto::get_MaxQuality
+IL_0597: ldloca.s 53
+IL_0599: call System.Enum::TryParse
+IL_059E: stloc.s 54
+IL_05A0: ldloc.s 54
+IL_05A2: brfalse.s IL_05AA
+IL_05A4: nop 
+IL_05A5: ldloc.s 53
+IL_05A7: stloc.s 48
+IL_05A9: nop 
+IL_05AA: nop 
+IL_05AB: ldloc.s 10
+IL_05AD: ldfld RimWorld.Zone_Stockpile::settings
+IL_05B2: ldfld RimWorld.StorageSettings::filter
+IL_05B7: ldloc.s 47
+IL_05B9: ldloc.s 48
+IL_05BB: newobj RimWorld.QualityRange::.ctor
+IL_05C0: callvirt Verse.ThingFilter::set_AllowedQualityLevels
+IL_05C5: nop 
+IL_05C6: ldloc.s 10
+IL_05C8: ldfld RimWorld.Zone_Stockpile::settings
+IL_05CD: ldfld RimWorld.StorageSettings::filter
+IL_05D2: ldc.i4.1 
+IL_05D3: stfld Verse.ThingFilter::allowedQualitiesConfigurable
+IL_05D8: nop 
+IL_05D9: ldloc.0 
+IL_05DA: ldfld RIMAPI.Helpers.MapHelper+<>c__DisplayClass17_0::map
+IL_05DF: ldfld Verse.Map::zoneManager
+IL_05E4: ldloc.s 10
+IL_05E6: callvirt Verse.ZoneManager::RegisterZone
+IL_05EB: nop 
+IL_05EC: nop 
+IL_05ED: ldloca.s 9
+IL_05EF: call Verse.CellRect::GetEnumerator
+IL_05F4: stloc.s 55
+IL_05F6: br.s IL_060D
+IL_05F8: ldloca.s 55
+IL_05FA: call Verse.CellRect+Enumerator::get_Current
+IL_05FF: stloc.s 56
+IL_0601: nop 
+IL_0602: ldloc.s 10
+IL_0604: ldloc.s 56
+IL_0606: callvirt Verse.Zone::AddCell
+IL_060B: nop 
+IL_060C: nop 
+IL_060D: ldloca.s 55
+IL_060F: call Verse.CellRect+Enumerator::MoveNext
+IL_0614: brtrue.s IL_05F8
+IL_0616: leave.s IL_0627
+IL_0618: ldloca.s 55
+IL_061A: constrained. Verse.CellRect+Enumerator
+IL_0620: callvirt System.IDisposable::Dispose
+IL_0625: nop 
+IL_0626: endfinally 
+IL_0627: ldloca.s 9
+IL_0629: call Verse.CellRect::get_Area
+IL_062E: stloc.s 16
+IL_0630: ldstr "Created stockpile '{0}' with {1} cells at priority {2}"
+IL_0635: ldloc.s 10
+IL_0637: ldfld Verse.Zone::label
+IL_063C: ldloc.s 16
+IL_063E: box System.Int32
+IL_0643: ldloc.s 10
+IL_0645: ldfld RimWorld.Zone_Stockpile::settings
+IL_064A: callvirt RimWorld.StorageSettings::get_Priority
+IL_064F: box RimWorld.StoragePriority
+IL_0654: call System.String::Format
+IL_0659: call RIMAPI.Core.LogApi::Info
+IL_065E: nop 
+IL_065F: newobj RIMAPI.Models.StockpileResponseDto::.ctor
+IL_0664: dup 
+IL_0665: ldc.i4.1 
+IL_0666: callvirt RIMAPI.Models.StockpileResponseDto::set_Success
+IL_066B: nop 
+IL_066C: dup 
+IL_066D: ldloc.s 10
+IL_066F: ldfld Verse.Zone::ID
+IL_0674: callvirt RIMAPI.Models.StockpileResponseDto::set_ZoneId
+IL_0679: nop 
+IL_067A: dup 
+IL_067B: ldloc.s 10
+IL_067D: ldfld Verse.Zone::label
+IL_0682: callvirt RIMAPI.Models.StockpileResponseDto::set_Name
+IL_0687: nop 
+IL_0688: dup 
+IL_0689: ldloc.s 16
+IL_068B: callvirt RIMAPI.Models.StockpileResponseDto::set_CellsCount
+IL_0690: nop 
+IL_0691: dup 
+IL_0692: ldloc.s 10
+IL_0694: ldfld RimWorld.Zone_Stockpile::settings
+IL_0699: callvirt RimWorld.StorageSettings::get_Priority
+IL_069E: callvirt RIMAPI.Models.StockpileResponseDto::set_Priority
+IL_06A3: nop 
+IL_06A4: dup 
+IL_06A5: ldstr "Stockpile '{0}' created successfully with {1} cells."
+IL_06AA: ldloc.s 10
+IL_06AC: ldfld Verse.Zone::label
+IL_06B1: ldloc.s 16
+IL_06B3: box System.Int32
+IL_06B8: call System.String::Format
+IL_06BD: callvirt RIMAPI.Models.StockpileResponseDto::set_Message
+IL_06C2: nop 
+IL_06C3: stloc.s 18
+IL_06C5: leave.s IL_0705
+IL_06C7: stloc.s 57
+IL_06C9: nop 
+IL_06CA: ldstr "Error creating stockpile: {0}"
+IL_06CF: ldloc.s 57
+IL_06D1: call System.String::Format
+IL_06D6: call RIMAPI.Core.LogApi::Error
+IL_06DB: nop 
+IL_06DC: newobj RIMAPI.Models.StockpileResponseDto::.ctor
+IL_06E1: dup 
+IL_06E2: ldc.i4.0 
+IL_06E3: callvirt RIMAPI.Models.StockpileResponseDto::set_Success
+IL_06E8: nop 
+IL_06E9: dup 
+IL_06EA: ldstr "Failed to create stockpile: "
+IL_06EF: ldloc.s 57
+IL_06F1: callvirt System.Exception::get_Message
+IL_06F6: call System.String::Concat
+IL_06FB: callvirt RIMAPI.Models.StockpileResponseDto::set_Message
+IL_0700: nop 
+IL_0701: stloc.s 18
+IL_0703: leave.s IL_0705
+IL_0705: ldloc.s 18
+IL_0707: ret 
+
+=== RIMAPI.Helpers.MapHelper::FindStockpileById(Int32) -> ValueTuple`2
+IL_0000: newobj RIMAPI.Helpers.MapHelper+<>c__DisplayClass18_0::.ctor
+IL_0005: stloc.0 
+IL_0006: ldloc.0 
+IL_0007: ldarg.0 
+IL_0008: stfld RIMAPI.Helpers.MapHelper+<>c__DisplayClass18_0::zoneId
+IL_000D: nop 
+IL_000E: nop 
+IL_000F: call Verse.Find::get_Maps
+IL_0014: callvirt System.Collections.Generic.List`1[[Verse.Map, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetEnumerator
+IL_0019: stloc.1 
+IL_001A: br.s IL_0073
+IL_001C: ldloca.s 1
+IL_001E: call System.Collections.Generic.List`1+Enumerator[[Verse.Map, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Current
+IL_0023: stloc.2 
+IL_0024: nop 
+IL_0025: ldloc.2 
+IL_0026: ldfld Verse.Map::zoneManager
+IL_002B: callvirt Verse.ZoneManager::get_AllZones
+IL_0030: call System.Linq.Enumerable::OfType
+IL_0035: ldloc.0 
+IL_0036: ldfld RIMAPI.Helpers.MapHelper+<>c__DisplayClass18_0::<>9__0
+IL_003B: dup 
+IL_003C: brtrue.s IL_0056
+IL_003E: pop 
+IL_003F: ldloc.0 
+IL_0040: ldloc.0 
+IL_0041: ldftn RIMAPI.Helpers.MapHelper+<>c__DisplayClass18_0::<FindStockpileById>b__0
+IL_0047: newobj System.Func`2[[RimWorld.Zone_Stockpile, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null],[System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::.ctor
+IL_004C: dup 
+IL_004D: stloc.s 4
+IL_004F: stfld RIMAPI.Helpers.MapHelper+<>c__DisplayClass18_0::<>9__0
+IL_0054: ldloc.s 4
+IL_0056: call System.Linq.Enumerable::FirstOrDefault
+IL_005B: stloc.3 
+IL_005C: ldloc.3 
+IL_005D: ldnull 
+IL_005E: cgt.un 
+IL_0060: stloc.s 5
+IL_0062: ldloc.s 5
+IL_0064: brfalse.s IL_0072
+IL_0066: nop 
+IL_0067: ldloc.3 
+IL_0068: ldloc.2 
+IL_0069: newobj System.ValueTuple`2[[RimWorld.Zone_Stockpile, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null],[Verse.Map, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::.ctor
+IL_006E: stloc.s 6
+IL_0070: leave.s IL_0098
+IL_0072: nop 
+IL_0073: ldloca.s 1
+IL_0075: call System.Collections.Generic.List`1+Enumerator[[Verse.Map, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::MoveNext
+IL_007A: brtrue.s IL_001C
+IL_007C: leave.s IL_008D
+IL_007E: ldloca.s 1
+IL_0080: constrained. System.Collections.Generic.List`1+Enumerator[[Verse.Map, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]
+IL_0086: callvirt System.IDisposable::Dispose
+IL_008B: nop 
+IL_008C: endfinally 
+IL_008D: ldnull 
+IL_008E: ldnull 
+IL_008F: newobj System.ValueTuple`2[[RimWorld.Zone_Stockpile, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null],[Verse.Map, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::.ctor
+IL_0094: stloc.s 6
+IL_0096: br.s IL_0098
+IL_0098: ldloc.s 6
+IL_009A: ret 
+
+=== RIMAPI.Helpers.MapHelper::DeleteStockpile(Int32) -> ApiResult
+IL_0000: nop 
+IL_0001: newobj RIMAPI.Helpers.MapHelper+<>c__DisplayClass19_0::.ctor
+IL_0006: stloc.0 
+IL_0007: nop 
+IL_0008: ldarg.0 
+IL_0009: call RIMAPI.Helpers.MapHelper::FindStockpileById
+IL_000E: dup 
+IL_000F: ldfld System.ValueTuple`2[[RimWorld.Zone_Stockpile, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null],[Verse.Map, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::Item1
+IL_0014: stloc.1 
+IL_0015: ldfld System.ValueTuple`2[[RimWorld.Zone_Stockpile, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null],[Verse.Map, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::Item2
+IL_001A: stloc.2 
+IL_001B: ldloc.1 
+IL_001C: ldnull 
+IL_001D: ceq 
+IL_001F: stloc.s 5
+IL_0021: ldloc.s 5
+IL_0023: brfalse.s IL_0042
+IL_0025: nop 
+IL_0026: ldstr "Stockpile with ID {0} not found."
+IL_002B: ldarg.0 
+IL_002C: box System.Int32
+IL_0031: call System.String::Format
+IL_0036: call RIMAPI.Core.ApiResult::Fail
+IL_003B: stloc.s 6
+IL_003D: leave IL_00C7
+IL_0042: ldloc.1 
+IL_0043: ldfld Verse.Zone::label
+IL_0048: stloc.3 
+IL_0049: ldloc.1 
+IL_004A: callvirt Verse.Zone::get_CellCount
+IL_004F: stloc.s 4
+IL_0051: ldloc.0 
+IL_0052: ldloc.2 
+IL_0053: stfld RIMAPI.Helpers.MapHelper+<>c__DisplayClass19_0::mapToCleanup
+IL_0058: ldloc.0 
+IL_0059: ldloc.1 
+IL_005A: stfld RIMAPI.Helpers.MapHelper+<>c__DisplayClass19_0::zoneToDelete
+IL_005F: ldloc.0 
+IL_0060: ldftn RIMAPI.Helpers.MapHelper+<>c__DisplayClass19_0::<DeleteStockpile>b__0
+IL_0066: newobj System.Action::.ctor
+IL_006B: call Verse.LongEventHandler::ExecuteWhenFinished
+IL_0070: nop 
+IL_0071: ldstr "Deleted stockpile '{0}' (ID: {1}) with {2} cells"
+IL_0076: ldloc.3 
+IL_0077: ldarg.0 
+IL_0078: box System.Int32
+IL_007D: ldloc.s 4
+IL_007F: box System.Int32
+IL_0084: call System.String::Format
+IL_0089: call RIMAPI.Core.LogApi::Info
+IL_008E: nop 
+IL_008F: call RIMAPI.Core.ApiResult::Ok
+IL_0094: stloc.s 6
+IL_0096: leave.s IL_00C7
+IL_0098: stloc.s 7
+IL_009A: nop 
+IL_009B: ldstr "Error deleting stockpile: {0}"
+IL_00A0: ldloc.s 7
+IL_00A2: call System.String::Format
+IL_00A7: call RIMAPI.Core.LogApi::Error
+IL_00AC: nop 
+IL_00AD: ldstr "Failed to delete stockpile: "
+IL_00B2: ldloc.s 7
+IL_00B4: callvirt System.Exception::get_Message
+IL_00B9: call System.String::Concat
+IL_00BE: call RIMAPI.Core.ApiResult::Fail
+IL_00C3: stloc.s 6
+IL_00C5: leave.s IL_00C7
+IL_00C7: ldloc.s 6
+IL_00C9: ret 
+
+=== RIMAPI.Helpers.MapHelper::UpdateStockpile(UpdateStockpileRequestDto) -> ApiResult`1
+IL_0000: nop 
+IL_0001: nop 
+IL_0002: ldarg.0 
+IL_0003: ldnull 
+IL_0004: ceq 
+IL_0006: stloc.3 
+IL_0007: ldloc.3 
+IL_0008: brfalse.s IL_001C
+IL_000A: nop 
+IL_000B: ldstr "Request cannot be null."
+IL_0010: call RIMAPI.Core.ApiResult`1[[RIMAPI.Models.StockpileResponseDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::Fail
+IL_0015: stloc.s 4
+IL_0017: leave IL_05FE
+IL_001C: ldarg.0 
+IL_001D: callvirt RIMAPI.Models.UpdateStockpileRequestDto::get_ZoneId
+IL_0022: call RIMAPI.Helpers.MapHelper::FindStockpileById
+IL_0027: dup 
+IL_0028: ldfld System.ValueTuple`2[[RimWorld.Zone_Stockpile, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null],[Verse.Map, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::Item1
+IL_002D: stloc.0 
+IL_002E: ldfld System.ValueTuple`2[[RimWorld.Zone_Stockpile, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null],[Verse.Map, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::Item2
+IL_0033: stloc.1 
+IL_0034: ldloc.0 
+IL_0035: ldnull 
+IL_0036: ceq 
+IL_0038: stloc.s 5
+IL_003A: ldloc.s 5
+IL_003C: brfalse.s IL_0060
+IL_003E: nop 
+IL_003F: ldstr "Stockpile with ID {0} not found."
+IL_0044: ldarg.0 
+IL_0045: callvirt RIMAPI.Models.UpdateStockpileRequestDto::get_ZoneId
+IL_004A: box System.Int32
+IL_004F: call System.String::Format
+IL_0054: call RIMAPI.Core.ApiResult`1[[RIMAPI.Models.StockpileResponseDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::Fail
+IL_0059: stloc.s 4
+IL_005B: leave IL_05FE
+IL_0060: ldc.i4.0 
+IL_0061: stloc.2 
+IL_0062: ldarg.0 
+IL_0063: callvirt RIMAPI.Models.UpdateStockpileRequestDto::get_Name
+IL_0068: call System.String::IsNullOrEmpty
+IL_006D: ldc.i4.0 
+IL_006E: ceq 
+IL_0070: stloc.s 6
+IL_0072: ldloc.s 6
+IL_0074: brfalse.s IL_0084
+IL_0076: nop 
+IL_0077: ldloc.0 
+IL_0078: ldarg.0 
+IL_0079: callvirt RIMAPI.Models.UpdateStockpileRequestDto::get_Name
+IL_007E: stfld Verse.Zone::label
+IL_0083: nop 
+IL_0084: ldarg.0 
+IL_0085: callvirt RIMAPI.Models.UpdateStockpileRequestDto::get_Priority
+IL_008A: stloc.s 8
+IL_008C: ldloca.s 8
+IL_008E: call System.Nullable`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::get_HasValue
+IL_0093: stloc.s 7
+IL_0095: ldloc.s 7
+IL_0097: brfalse.s IL_00C2
+IL_0099: nop 
+IL_009A: ldarg.0 
+IL_009B: callvirt RIMAPI.Models.UpdateStockpileRequestDto::get_Priority
+IL_00A0: stloc.s 8
+IL_00A2: ldloca.s 8
+IL_00A4: call System.Nullable`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::get_Value
+IL_00A9: ldc.i4.0 
+IL_00AA: ldc.i4.5 
+IL_00AB: call UnityEngine.Mathf::Clamp
+IL_00B0: stloc.s 9
+IL_00B2: ldloc.0 
+IL_00B3: ldfld RimWorld.Zone_Stockpile::settings
+IL_00B8: ldloc.s 9
+IL_00BA: conv.u1 
+IL_00BB: callvirt RimWorld.StorageSettings::set_Priority
+IL_00C0: nop 
+IL_00C1: nop 
+IL_00C2: ldarg.0 
+IL_00C3: callvirt RIMAPI.Models.UpdateStockpileRequestDto::get_MinHitPointsPercent
+IL_00C8: stloc.s 11
+IL_00CA: ldloca.s 11
+IL_00CC: call System.Nullable`1[[System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::get_HasValue
+IL_00D1: brtrue.s IL_00E4
+IL_00D3: ldarg.0 
+IL_00D4: callvirt RIMAPI.Models.UpdateStockpileRequestDto::get_MaxHitPointsPercent
+IL_00D9: stloc.s 11
+IL_00DB: ldloca.s 11
+IL_00DD: call System.Nullable`1[[System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::get_HasValue
+IL_00E2: br.s IL_00E5
+IL_00E4: ldc.i4.1 
+IL_00E5: stloc.s 10
+IL_00E7: ldloc.s 10
+IL_00E9: brfalse IL_0191
+IL_00EE: nop 
+IL_00EF: ldarg.0 
+IL_00F0: callvirt RIMAPI.Models.UpdateStockpileRequestDto::get_MinHitPointsPercent
+IL_00F5: stloc.s 11
+IL_00F7: ldloca.s 11
+IL_00F9: call System.Nullable`1[[System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::get_HasValue
+IL_00FE: brtrue.s IL_0117
+IL_0100: ldloc.0 
+IL_0101: ldfld RimWorld.Zone_Stockpile::settings
+IL_0106: ldfld RimWorld.StorageSettings::filter
+IL_010B: callvirt Verse.ThingFilter::get_AllowedHitPointsPercents
+IL_0110: ldfld Verse.FloatRange::min
+IL_0115: br.s IL_011E
+IL_0117: ldloca.s 11
+IL_0119: call System.Nullable`1[[System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::GetValueOrDefault
+IL_011E: stloc.s 12
+IL_0120: ldarg.0 
+IL_0121: callvirt RIMAPI.Models.UpdateStockpileRequestDto::get_MaxHitPointsPercent
+IL_0126: stloc.s 11
+IL_0128: ldloca.s 11
+IL_012A: call System.Nullable`1[[System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::get_HasValue
+IL_012F: brtrue.s IL_0148
+IL_0131: ldloc.0 
+IL_0132: ldfld RimWorld.Zone_Stockpile::settings
+IL_0137: ldfld RimWorld.StorageSettings::filter
+IL_013C: callvirt Verse.ThingFilter::get_AllowedHitPointsPercents
+IL_0141: ldfld Verse.FloatRange::max
+IL_0146: br.s IL_014F
+IL_0148: ldloca.s 11
+IL_014A: call System.Nullable`1[[System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::GetValueOrDefault
+IL_014F: stloc.s 13
+IL_0151: ldloc.s 12
+IL_0153: call UnityEngine.Mathf::Clamp01
+IL_0158: stloc.s 12
+IL_015A: ldloc.s 13
+IL_015C: call UnityEngine.Mathf::Clamp01
+IL_0161: stloc.s 13
+IL_0163: ldloc.0 
+IL_0164: ldfld RimWorld.Zone_Stockpile::settings
+IL_0169: ldfld RimWorld.StorageSettings::filter
+IL_016E: ldloc.s 12
+IL_0170: ldloc.s 13
+IL_0172: newobj Verse.FloatRange::.ctor
+IL_0177: callvirt Verse.ThingFilter::set_AllowedHitPointsPercents
+IL_017C: nop 
+IL_017D: ldloc.0 
+IL_017E: ldfld RimWorld.Zone_Stockpile::settings
+IL_0183: ldfld RimWorld.StorageSettings::filter
+IL_0188: ldc.i4.1 
+IL_0189: stfld Verse.ThingFilter::allowedHitPointsConfigurable
+IL_018E: ldc.i4.1 
+IL_018F: stloc.2 
+IL_0190: nop 
+IL_0191: ldarg.0 
+IL_0192: callvirt RIMAPI.Models.UpdateStockpileRequestDto::get_MinQuality
+IL_0197: call System.String::IsNullOrEmpty
+IL_019C: brfalse.s IL_01AE
+IL_019E: ldarg.0 
+IL_019F: callvirt RIMAPI.Models.UpdateStockpileRequestDto::get_MaxQuality
+IL_01A4: call System.String::IsNullOrEmpty
+IL_01A9: ldc.i4.0 
+IL_01AA: ceq 
+IL_01AC: br.s IL_01AF
+IL_01AE: ldc.i4.1 
+IL_01AF: stloc.s 14
+IL_01B1: ldloc.s 14
+IL_01B3: brfalse IL_0273
+IL_01B8: nop 
+IL_01B9: ldloc.0 
+IL_01BA: ldfld RimWorld.Zone_Stockpile::settings
+IL_01BF: ldfld RimWorld.StorageSettings::filter
+IL_01C4: callvirt Verse.ThingFilter::get_AllowedQualityLevels
+IL_01C9: ldfld RimWorld.QualityRange::min
+IL_01CE: stloc.s 15
+IL_01D0: ldloc.0 
+IL_01D1: ldfld RimWorld.Zone_Stockpile::settings
+IL_01D6: ldfld RimWorld.StorageSettings::filter
+IL_01DB: callvirt Verse.ThingFilter::get_AllowedQualityLevels
+IL_01E0: ldfld RimWorld.QualityRange::max
+IL_01E5: stloc.s 16
+IL_01E7: ldarg.0 
+IL_01E8: callvirt RIMAPI.Models.UpdateStockpileRequestDto::get_MinQuality
+IL_01ED: call System.String::IsNullOrEmpty
+IL_01F2: ldc.i4.0 
+IL_01F3: ceq 
+IL_01F5: stloc.s 17
+IL_01F7: ldloc.s 17
+IL_01F9: brfalse.s IL_0216
+IL_01FB: nop 
+IL_01FC: ldarg.0 
+IL_01FD: callvirt RIMAPI.Models.UpdateStockpileRequestDto::get_MinQuality
+IL_0202: ldloca.s 18
+IL_0204: call System.Enum::TryParse
+IL_0209: stloc.s 19
+IL_020B: ldloc.s 19
+IL_020D: brfalse.s IL_0215
+IL_020F: nop 
+IL_0210: ldloc.s 18
+IL_0212: stloc.s 15
+IL_0214: nop 
+IL_0215: nop 
+IL_0216: ldarg.0 
+IL_0217: callvirt RIMAPI.Models.UpdateStockpileRequestDto::get_MaxQuality
+IL_021C: call System.String::IsNullOrEmpty
+IL_0221: ldc.i4.0 
+IL_0222: ceq 
+IL_0224: stloc.s 20
+IL_0226: ldloc.s 20
+IL_0228: brfalse.s IL_0245
+IL_022A: nop 
+IL_022B: ldarg.0 
+IL_022C: callvirt RIMAPI.Models.UpdateStockpileRequestDto::get_MaxQuality
+IL_0231: ldloca.s 21
+IL_0233: call System.Enum::TryParse
+IL_0238: stloc.s 22
+IL_023A: ldloc.s 22
+IL_023C: brfalse.s IL_0244
+IL_023E: nop 
+IL_023F: ldloc.s 21
+IL_0241: stloc.s 16
+IL_0243: nop 
+IL_0244: nop 
+IL_0245: ldloc.0 
+IL_0246: ldfld RimWorld.Zone_Stockpile::settings
+IL_024B: ldfld RimWorld.StorageSettings::filter
+IL_0250: ldloc.s 15
+IL_0252: ldloc.s 16
+IL_0254: newobj RimWorld.QualityRange::.ctor
+IL_0259: callvirt Verse.ThingFilter::set_AllowedQualityLevels
+IL_025E: nop 
+IL_025F: ldloc.0 
+IL_0260: ldfld RimWorld.Zone_Stockpile::settings
+IL_0265: ldfld RimWorld.StorageSettings::filter
+IL_026A: ldc.i4.1 
+IL_026B: stfld Verse.ThingFilter::allowedQualitiesConfigurable
+IL_0270: ldc.i4.1 
+IL_0271: stloc.2 
+IL_0272: nop 
+IL_0273: ldarg.0 
+IL_0274: callvirt RIMAPI.Models.UpdateStockpileRequestDto::get_RemoveItemDefs
+IL_0279: brfalse.s IL_028B
+IL_027B: ldarg.0 
+IL_027C: callvirt RIMAPI.Models.UpdateStockpileRequestDto::get_RemoveItemDefs
+IL_0281: callvirt System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::get_Count
+IL_0286: ldc.i4.0 
+IL_0287: cgt 
+IL_0289: br.s IL_028C
+IL_028B: ldc.i4.0 
+IL_028C: stloc.s 23
+IL_028E: ldloc.s 23
+IL_0290: brfalse.s IL_02F6
+IL_0292: nop 
+IL_0293: nop 
+IL_0294: ldarg.0 
+IL_0295: callvirt RIMAPI.Models.UpdateStockpileRequestDto::get_RemoveItemDefs
+IL_029A: callvirt System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::GetEnumerator
+IL_029F: stloc.s 24
+IL_02A1: br.s IL_02DB
+IL_02A3: ldloca.s 24
+IL_02A5: call System.Collections.Generic.List`1+Enumerator[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::get_Current
+IL_02AA: stloc.s 25
+IL_02AC: nop 
+IL_02AD: ldloc.s 25
+IL_02AF: ldc.i4.0 
+IL_02B0: call Verse.DefDatabase`1[[Verse.ThingDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetNamed
+IL_02B5: stloc.s 26
+IL_02B7: ldloc.s 26
+IL_02B9: ldnull 
+IL_02BA: cgt.un 
+IL_02BC: stloc.s 27
+IL_02BE: ldloc.s 27
+IL_02C0: brfalse.s IL_02DA
+IL_02C2: nop 
+IL_02C3: ldloc.0 
+IL_02C4: ldfld RimWorld.Zone_Stockpile::settings
+IL_02C9: ldfld RimWorld.StorageSettings::filter
+IL_02CE: ldloc.s 26
+IL_02D0: ldc.i4.0 
+IL_02D1: callvirt Verse.ThingFilter::SetAllow
+IL_02D6: nop 
+IL_02D7: ldc.i4.1 
+IL_02D8: stloc.2 
+IL_02D9: nop 
+IL_02DA: nop 
+IL_02DB: ldloca.s 24
+IL_02DD: call System.Collections.Generic.List`1+Enumerator[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::MoveNext
+IL_02E2: brtrue.s IL_02A3
+IL_02E4: leave.s IL_02F5
+IL_02E6: ldloca.s 24
+IL_02E8: constrained. System.Collections.Generic.List`1+Enumerator[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]
+IL_02EE: callvirt System.IDisposable::Dispose
+IL_02F3: nop 
+IL_02F4: endfinally 
+IL_02F5: nop 
+IL_02F6: ldarg.0 
+IL_02F7: callvirt RIMAPI.Models.UpdateStockpileRequestDto::get_RemoveItemCategories
+IL_02FC: brfalse.s IL_030E
+IL_02FE: ldarg.0 
+IL_02FF: callvirt RIMAPI.Models.UpdateStockpileRequestDto::get_RemoveItemCategories
+IL_0304: callvirt System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::get_Count
+IL_0309: ldc.i4.0 
+IL_030A: cgt 
+IL_030C: br.s IL_030F
+IL_030E: ldc.i4.0 
+IL_030F: stloc.s 28
+IL_0311: ldloc.s 28
+IL_0313: brfalse IL_03B0
+IL_0318: nop 
+IL_0319: nop 
+IL_031A: ldarg.0 
+IL_031B: callvirt RIMAPI.Models.UpdateStockpileRequestDto::get_RemoveItemCategories
+IL_0320: callvirt System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::GetEnumerator
+IL_0325: stloc.s 29
+IL_0327: br.s IL_0395
+IL_0329: ldloca.s 29
+IL_032B: call System.Collections.Generic.List`1+Enumerator[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::get_Current
+IL_0330: stloc.s 30
+IL_0332: nop 
+IL_0333: ldloc.s 30
+IL_0335: ldc.i4.0 
+IL_0336: call Verse.DefDatabase`1[[Verse.ThingCategoryDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetNamed
+IL_033B: stloc.s 31
+IL_033D: ldloc.s 31
+IL_033F: ldnull 
+IL_0340: cgt.un 
+IL_0342: stloc.s 32
+IL_0344: ldloc.s 32
+IL_0346: brfalse.s IL_0394
+IL_0348: nop 
+IL_0349: nop 
+IL_034A: ldloc.s 31
+IL_034C: callvirt Verse.ThingCategoryDef::get_DescendantThingDefs
+IL_0351: callvirt System.Collections.Generic.IEnumerable`1[[Verse.ThingDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetEnumerator
+IL_0356: stloc.s 33
+IL_0358: br.s IL_037B
+IL_035A: ldloc.s 33
+IL_035C: callvirt System.Collections.Generic.IEnumerator`1[[Verse.ThingDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Current
+IL_0361: stloc.s 34
+IL_0363: nop 
+IL_0364: ldloc.0 
+IL_0365: ldfld RimWorld.Zone_Stockpile::settings
+IL_036A: ldfld RimWorld.StorageSettings::filter
+IL_036F: ldloc.s 34
+IL_0371: ldc.i4.0 
+IL_0372: callvirt Verse.ThingFilter::SetAllow
+IL_0377: nop 
+IL_0378: ldc.i4.1 
+IL_0379: stloc.2 
+IL_037A: nop 
+IL_037B: ldloc.s 33
+IL_037D: callvirt System.Collections.IEnumerator::MoveNext
+IL_0382: brtrue.s IL_035A
+IL_0384: leave.s IL_0393
+IL_0386: ldloc.s 33
+IL_0388: brfalse.s IL_0392
+IL_038A: ldloc.s 33
+IL_038C: callvirt System.IDisposable::Dispose
+IL_0391: nop 
+IL_0392: endfinally 
+IL_0393: nop 
+IL_0394: nop 
+IL_0395: ldloca.s 29
+IL_0397: call System.Collections.Generic.List`1+Enumerator[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::MoveNext
+IL_039C: brtrue.s IL_0329
+IL_039E: leave.s IL_03AF
+IL_03A0: ldloca.s 29
+IL_03A2: constrained. System.Collections.Generic.List`1+Enumerator[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]
+IL_03A8: callvirt System.IDisposable::Dispose
+IL_03AD: nop 
+IL_03AE: endfinally 
+IL_03AF: nop 
+IL_03B0: ldarg.0 
+IL_03B1: callvirt RIMAPI.Models.UpdateStockpileRequestDto::get_AddItemDefs
+IL_03B6: brfalse.s IL_03C8
+IL_03B8: ldarg.0 
+IL_03B9: callvirt RIMAPI.Models.UpdateStockpileRequestDto::get_AddItemDefs
+IL_03BE: callvirt System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::get_Count
+IL_03C3: ldc.i4.0 
+IL_03C4: cgt 
+IL_03C6: br.s IL_03C9
+IL_03C8: ldc.i4.0 
+IL_03C9: stloc.s 35
+IL_03CB: ldloc.s 35
+IL_03CD: brfalse.s IL_0433
+IL_03CF: nop 
+IL_03D0: nop 
+IL_03D1: ldarg.0 
+IL_03D2: callvirt RIMAPI.Models.UpdateStockpileRequestDto::get_AddItemDefs
+IL_03D7: callvirt System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::GetEnumerator
+IL_03DC: stloc.s 36
+IL_03DE: br.s IL_0418
+IL_03E0: ldloca.s 36
+IL_03E2: call System.Collections.Generic.List`1+Enumerator[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::get_Current
+IL_03E7: stloc.s 37
+IL_03E9: nop 
+IL_03EA: ldloc.s 37
+IL_03EC: ldc.i4.0 
+IL_03ED: call Verse.DefDatabase`1[[Verse.ThingDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetNamed
+IL_03F2: stloc.s 38
+IL_03F4: ldloc.s 38
+IL_03F6: ldnull 
+IL_03F7: cgt.un 
+IL_03F9: stloc.s 39
+IL_03FB: ldloc.s 39
+IL_03FD: brfalse.s IL_0417
+IL_03FF: nop 
+IL_0400: ldloc.0 
+IL_0401: ldfld RimWorld.Zone_Stockpile::settings
+IL_0406: ldfld RimWorld.StorageSettings::filter
+IL_040B: ldloc.s 38
+IL_040D: ldc.i4.1 
+IL_040E: callvirt Verse.ThingFilter::SetAllow
+IL_0413: nop 
+IL_0414: ldc.i4.1 
+IL_0415: stloc.2 
+IL_0416: nop 
+IL_0417: nop 
+IL_0418: ldloca.s 36
+IL_041A: call System.Collections.Generic.List`1+Enumerator[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::MoveNext
+IL_041F: brtrue.s IL_03E0
+IL_0421: leave.s IL_0432
+IL_0423: ldloca.s 36
+IL_0425: constrained. System.Collections.Generic.List`1+Enumerator[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]
+IL_042B: callvirt System.IDisposable::Dispose
+IL_0430: nop 
+IL_0431: endfinally 
+IL_0432: nop 
+IL_0433: ldarg.0 
+IL_0434: callvirt RIMAPI.Models.UpdateStockpileRequestDto::get_AddItemCategories
+IL_0439: brfalse.s IL_044B
+IL_043B: ldarg.0 
+IL_043C: callvirt RIMAPI.Models.UpdateStockpileRequestDto::get_AddItemCategories
+IL_0441: callvirt System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::get_Count
+IL_0446: ldc.i4.0 
+IL_0447: cgt 
+IL_0449: br.s IL_044C
+IL_044B: ldc.i4.0 
+IL_044C: stloc.s 40
+IL_044E: ldloc.s 40
+IL_0450: brfalse IL_04ED
+IL_0455: nop 
+IL_0456: nop 
+IL_0457: ldarg.0 
+IL_0458: callvirt RIMAPI.Models.UpdateStockpileRequestDto::get_AddItemCategories
+IL_045D: callvirt System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::GetEnumerator
+IL_0462: stloc.s 41
+IL_0464: br.s IL_04D2
+IL_0466: ldloca.s 41
+IL_0468: call System.Collections.Generic.List`1+Enumerator[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::get_Current
+IL_046D: stloc.s 42
+IL_046F: nop 
+IL_0470: ldloc.s 42
+IL_0472: ldc.i4.0 
+IL_0473: call Verse.DefDatabase`1[[Verse.ThingCategoryDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetNamed
+IL_0478: stloc.s 43
+IL_047A: ldloc.s 43
+IL_047C: ldnull 
+IL_047D: cgt.un 
+IL_047F: stloc.s 44
+IL_0481: ldloc.s 44
+IL_0483: brfalse.s IL_04D1
+IL_0485: nop 
+IL_0486: nop 
+IL_0487: ldloc.s 43
+IL_0489: callvirt Verse.ThingCategoryDef::get_DescendantThingDefs
+IL_048E: callvirt System.Collections.Generic.IEnumerable`1[[Verse.ThingDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetEnumerator
+IL_0493: stloc.s 45
+IL_0495: br.s IL_04B8
+IL_0497: ldloc.s 45
+IL_0499: callvirt System.Collections.Generic.IEnumerator`1[[Verse.ThingDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Current
+IL_049E: stloc.s 46
+IL_04A0: nop 
+IL_04A1: ldloc.0 
+IL_04A2: ldfld RimWorld.Zone_Stockpile::settings
+IL_04A7: ldfld RimWorld.StorageSettings::filter
+IL_04AC: ldloc.s 46
+IL_04AE: ldc.i4.1 
+IL_04AF: callvirt Verse.ThingFilter::SetAllow
+IL_04B4: nop 
+IL_04B5: ldc.i4.1 
+IL_04B6: stloc.2 
+IL_04B7: nop 
+IL_04B8: ldloc.s 45
+IL_04BA: callvirt System.Collections.IEnumerator::MoveNext
+IL_04BF: brtrue.s IL_0497
+IL_04C1: leave.s IL_04D0
+IL_04C3: ldloc.s 45
+IL_04C5: brfalse.s IL_04CF
+IL_04C7: ldloc.s 45
+IL_04C9: callvirt System.IDisposable::Dispose
+IL_04CE: nop 
+IL_04CF: endfinally 
+IL_04D0: nop 
+IL_04D1: nop 
+IL_04D2: ldloca.s 41
+IL_04D4: call System.Collections.Generic.List`1+Enumerator[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::MoveNext
+IL_04D9: brtrue.s IL_0466
+IL_04DB: leave.s IL_04EC
+IL_04DD: ldloca.s 41
+IL_04DF: constrained. System.Collections.Generic.List`1+Enumerator[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]
+IL_04E5: callvirt System.IDisposable::Dispose
+IL_04EA: nop 
+IL_04EB: endfinally 
+IL_04EC: nop 
+IL_04ED: ldloc.2 
+IL_04EE: stloc.s 47
+IL_04F0: ldloc.s 47
+IL_04F2: brfalse.s IL_0543
+IL_04F4: nop 
+IL_04F5: nop 
+IL_04F6: ldloc.0 
+IL_04F7: ldfld RimWorld.Zone_Stockpile::settings
+IL_04FC: ldfld RimWorld.StorageSettings::filter
+IL_0501: callvirt Verse.ThingFilter::ResolveReferences
+IL_0506: nop 
+IL_0507: ldstr "Applied filter changes to stockpile '"
+IL_050C: ldloc.0 
+IL_050D: ldfld Verse.Zone::label
+IL_0512: ldstr "'"
+IL_0517: call System.String::Concat
+IL_051C: call RIMAPI.Core.LogApi::Info
+IL_0521: nop 
+IL_0522: nop 
+IL_0523: leave.s IL_0542
+IL_0525: stloc.s 48
+IL_0527: nop 
+IL_0528: ldstr "Failed to apply filter changes: "
+IL_052D: ldloc.s 48
+IL_052F: callvirt System.Exception::get_Message
+IL_0534: call System.String::Concat
+IL_0539: call RIMAPI.Core.LogApi::Error
+IL_053E: nop 
+IL_053F: nop 
+IL_0540: leave.s IL_0542
+IL_0542: nop 
+IL_0543: ldstr "Updated stockpile '{0}' (ID: {1})"
+IL_0548: ldloc.0 
+IL_0549: ldfld Verse.Zone::label
+IL_054E: ldarg.0 
+IL_054F: callvirt RIMAPI.Models.UpdateStockpileRequestDto::get_ZoneId
+IL_0554: box System.Int32
+IL_0559: call System.String::Format
+IL_055E: call RIMAPI.Core.LogApi::Info
+IL_0563: nop 
+IL_0564: newobj RIMAPI.Models.StockpileResponseDto::.ctor
+IL_0569: dup 
+IL_056A: ldc.i4.1 
+IL_056B: callvirt RIMAPI.Models.StockpileResponseDto::set_Success
+IL_0570: nop 
+IL_0571: dup 
+IL_0572: ldloc.0 
+IL_0573: ldfld Verse.Zone::ID
+IL_0578: callvirt RIMAPI.Models.StockpileResponseDto::set_ZoneId
+IL_057D: nop 
+IL_057E: dup 
+IL_057F: ldloc.0 
+IL_0580: ldfld Verse.Zone::label
+IL_0585: callvirt RIMAPI.Models.StockpileResponseDto::set_Name
+IL_058A: nop 
+IL_058B: dup 
+IL_058C: ldloc.0 
+IL_058D: callvirt Verse.Zone::get_CellCount
+IL_0592: callvirt RIMAPI.Models.StockpileResponseDto::set_CellsCount
+IL_0597: nop 
+IL_0598: dup 
+IL_0599: ldloc.0 
+IL_059A: ldfld RimWorld.Zone_Stockpile::settings
+IL_059F: callvirt RimWorld.StorageSettings::get_Priority
+IL_05A4: callvirt RIMAPI.Models.StockpileResponseDto::set_Priority
+IL_05A9: nop 
+IL_05AA: dup 
+IL_05AB: ldstr "Stockpile '"
+IL_05B0: ldloc.0 
+IL_05B1: ldfld Verse.Zone::label
+IL_05B6: ldstr "' updated successfully."
+IL_05BB: call System.String::Concat
+IL_05C0: callvirt RIMAPI.Models.StockpileResponseDto::set_Message
+IL_05C5: nop 
+IL_05C6: call RIMAPI.Core.ApiResult`1[[RIMAPI.Models.StockpileResponseDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::Ok
+IL_05CB: stloc.s 4
+IL_05CD: leave.s IL_05FE
+IL_05CF: stloc.s 49
+IL_05D1: nop 
+IL_05D2: ldstr "Error updating stockpile: {0}"
+IL_05D7: ldloc.s 49
+IL_05D9: call System.String::Format
+IL_05DE: call RIMAPI.Core.LogApi::Error
+IL_05E3: nop 
+IL_05E4: ldstr "Failed to update stockpile: "
+IL_05E9: ldloc.s 49
+IL_05EB: callvirt System.Exception::get_Message
+IL_05F0: call System.String::Concat
+IL_05F5: call RIMAPI.Core.ApiResult`1[[RIMAPI.Models.StockpileResponseDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::Fail
+IL_05FA: stloc.s 4
+IL_05FC: leave.s IL_05FE
+IL_05FE: ldloc.s 4
+IL_0600: ret 
+
+=== RIMAPI.Controllers.BuilderController::CheckZone(HttpListenerContext) -> Task
+IL_0000: newobj RIMAPI.Controllers.BuilderController+<CheckZone>d__5::.ctor
+IL_0005: stloc.0 
+IL_0006: ldloc.0 
+IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Create
+IL_000C: stfld RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<>t__builder
+IL_0011: ldloc.0 
+IL_0012: ldarg.0 
+IL_0013: stfld RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<>4__this
+IL_0018: ldloc.0 
+IL_0019: ldarg.1 
+IL_001A: stfld RIMAPI.Controllers.BuilderController+<CheckZone>d__5::context
+IL_001F: ldloc.0 
+IL_0020: ldc.i4.m1 
+IL_0021: stfld RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<>1__state
+IL_0026: ldloc.0 
+IL_0027: ldflda RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<>t__builder
+IL_002C: ldloca.s 0
+IL_002E: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Start
+IL_0033: ldloc.0 
+IL_0034: ldflda RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<>t__builder
+IL_0039: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder::get_Task
+IL_003E: ret 
+
+=== RIMAPI.Controllers.MapController::CreateGrowingZone(HttpListenerContext) -> Task
+IL_0000: newobj RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::.ctor
+IL_0005: stloc.0 
+IL_0006: ldloc.0 
+IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Create
+IL_000C: stfld RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<>t__builder
+IL_0011: ldloc.0 
+IL_0012: ldarg.0 
+IL_0013: stfld RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<>4__this
+IL_0018: ldloc.0 
+IL_0019: ldarg.1 
+IL_001A: stfld RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::context
+IL_001F: ldloc.0 
+IL_0020: ldc.i4.m1 
+IL_0021: stfld RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<>1__state
+IL_0026: ldloc.0 
+IL_0027: ldflda RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<>t__builder
+IL_002C: ldloca.s 0
+IL_002E: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Start
+IL_0033: ldloc.0 
+IL_0034: ldflda RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<>t__builder
+IL_0039: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder::get_Task
+IL_003E: ret 
+
+=== RIMAPI.Controllers.MapController::GetMapZones(HttpListenerContext) -> Task
+IL_0000: newobj RIMAPI.Controllers.MapController+<GetMapZones>d__17::.ctor
+IL_0005: stloc.0 
+IL_0006: ldloc.0 
+IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Create
+IL_000C: stfld RIMAPI.Controllers.MapController+<GetMapZones>d__17::<>t__builder
+IL_0011: ldloc.0 
+IL_0012: ldarg.0 
+IL_0013: stfld RIMAPI.Controllers.MapController+<GetMapZones>d__17::<>4__this
+IL_0018: ldloc.0 
+IL_0019: ldarg.1 
+IL_001A: stfld RIMAPI.Controllers.MapController+<GetMapZones>d__17::context
+IL_001F: ldloc.0 
+IL_0020: ldc.i4.m1 
+IL_0021: stfld RIMAPI.Controllers.MapController+<GetMapZones>d__17::<>1__state
+IL_0026: ldloc.0 
+IL_0027: ldflda RIMAPI.Controllers.MapController+<GetMapZones>d__17::<>t__builder
+IL_002C: ldloca.s 0
+IL_002E: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Start
+IL_0033: ldloc.0 
+IL_0034: ldflda RIMAPI.Controllers.MapController+<GetMapZones>d__17::<>t__builder
+IL_0039: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder::get_Task
+IL_003E: ret 
+
+=== RIMAPI.Controllers.MapController::CreateStockpile(HttpListenerContext) -> Task
+IL_0000: newobj RIMAPI.Controllers.MapController+<CreateStockpile>d__32::.ctor
+IL_0005: stloc.0 
+IL_0006: ldloc.0 
+IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Create
+IL_000C: stfld RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<>t__builder
+IL_0011: ldloc.0 
+IL_0012: ldarg.0 
+IL_0013: stfld RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<>4__this
+IL_0018: ldloc.0 
+IL_0019: ldarg.1 
+IL_001A: stfld RIMAPI.Controllers.MapController+<CreateStockpile>d__32::context
+IL_001F: ldloc.0 
+IL_0020: ldc.i4.m1 
+IL_0021: stfld RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<>1__state
+IL_0026: ldloc.0 
+IL_0027: ldflda RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<>t__builder
+IL_002C: ldloca.s 0
+IL_002E: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Start
+IL_0033: ldloc.0 
+IL_0034: ldflda RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<>t__builder
+IL_0039: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder::get_Task
+IL_003E: ret 
+
+=== RIMAPI.Controllers.MapController::DeleteStockpile(HttpListenerContext) -> Task
+IL_0000: newobj RIMAPI.Controllers.MapController+<DeleteStockpile>d__33::.ctor
+IL_0005: stloc.0 
+IL_0006: ldloc.0 
+IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Create
+IL_000C: stfld RIMAPI.Controllers.MapController+<DeleteStockpile>d__33::<>t__builder
+IL_0011: ldloc.0 
+IL_0012: ldarg.0 
+IL_0013: stfld RIMAPI.Controllers.MapController+<DeleteStockpile>d__33::<>4__this
+IL_0018: ldloc.0 
+IL_0019: ldarg.1 
+IL_001A: stfld RIMAPI.Controllers.MapController+<DeleteStockpile>d__33::context
+IL_001F: ldloc.0 
+IL_0020: ldc.i4.m1 
+IL_0021: stfld RIMAPI.Controllers.MapController+<DeleteStockpile>d__33::<>1__state
+IL_0026: ldloc.0 
+IL_0027: ldflda RIMAPI.Controllers.MapController+<DeleteStockpile>d__33::<>t__builder
+IL_002C: ldloca.s 0
+IL_002E: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Start
+IL_0033: ldloc.0 
+IL_0034: ldflda RIMAPI.Controllers.MapController+<DeleteStockpile>d__33::<>t__builder
+IL_0039: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder::get_Task
+IL_003E: ret 
+
+=== RIMAPI.Controllers.MapController::UpdateStockpile(HttpListenerContext) -> Task
+IL_0000: newobj RIMAPI.Controllers.MapController+<UpdateStockpile>d__34::.ctor
+IL_0005: stloc.0 
+IL_0006: ldloc.0 
+IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Create
+IL_000C: stfld RIMAPI.Controllers.MapController+<UpdateStockpile>d__34::<>t__builder
+IL_0011: ldloc.0 
+IL_0012: ldarg.0 
+IL_0013: stfld RIMAPI.Controllers.MapController+<UpdateStockpile>d__34::<>4__this
+IL_0018: ldloc.0 
+IL_0019: ldarg.1 
+IL_001A: stfld RIMAPI.Controllers.MapController+<UpdateStockpile>d__34::context
+IL_001F: ldloc.0 
+IL_0020: ldc.i4.m1 
+IL_0021: stfld RIMAPI.Controllers.MapController+<UpdateStockpile>d__34::<>1__state
+IL_0026: ldloc.0 
+IL_0027: ldflda RIMAPI.Controllers.MapController+<UpdateStockpile>d__34::<>t__builder
+IL_002C: ldloca.s 0
+IL_002E: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Start
+IL_0033: ldloc.0 
+IL_0034: ldflda RIMAPI.Controllers.MapController+<UpdateStockpile>d__34::<>t__builder
+IL_0039: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder::get_Task
+IL_003E: ret 
+
+=== RIMAPI.Helpers.MapHelper+<>c__DisplayClass17_0::<CreateStockpile>b__0(IntVec3) -> Boolean
+IL_0000: ldarg.1 
+IL_0001: ldarg.0 
+IL_0002: ldfld RIMAPI.Helpers.MapHelper+<>c__DisplayClass17_0::map
+IL_0007: call Verse.GenGrid::InBounds
+IL_000C: ret 
+
+=== RIMAPI.Helpers.MapHelper+<>c__DisplayClass18_0::<FindStockpileById>b__0(Zone_Stockpile) -> Boolean
+IL_0000: ldarg.1 
+IL_0001: ldfld Verse.Zone::ID
+IL_0006: ldarg.0 
+IL_0007: ldfld RIMAPI.Helpers.MapHelper+<>c__DisplayClass18_0::zoneId
+IL_000C: ceq 
+IL_000E: ret 
+
+=== RIMAPI.Helpers.MapHelper+<>c__DisplayClass19_0::<DeleteStockpile>b__0() -> Void
+IL_0000: nop 
+IL_0001: nop 
+IL_0002: ldarg.0 
+IL_0003: ldfld RIMAPI.Helpers.MapHelper+<>c__DisplayClass19_0::mapToCleanup
+IL_0008: brfalse.s IL_0015
+IL_000A: ldarg.0 
+IL_000B: ldfld RIMAPI.Helpers.MapHelper+<>c__DisplayClass19_0::zoneToDelete
+IL_0010: ldnull 
+IL_0011: cgt.un 
+IL_0013: br.s IL_0016
+IL_0015: ldc.i4.0 
+IL_0016: stloc.0 
+IL_0017: ldloc.0 
+IL_0018: brfalse.s IL_0082
+IL_001A: nop 
+IL_001B: ldarg.0 
+IL_001C: ldfld RIMAPI.Helpers.MapHelper+<>c__DisplayClass19_0::zoneToDelete
+IL_0021: callvirt Verse.Zone::get_Cells
+IL_0026: stloc.1 
+IL_0027: ldloc.1 
+IL_0028: brfalse.s IL_0035
+IL_002A: ldloc.1 
+IL_002B: callvirt System.Collections.Generic.List`1[[Verse.IntVec3, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Count
+IL_0030: ldc.i4.0 
+IL_0031: cgt 
+IL_0033: br.s IL_0036
+IL_0035: ldc.i4.0 
+IL_0036: stloc.2 
+IL_0037: ldloc.2 
+IL_0038: brfalse.s IL_0081
+IL_003A: nop 
+IL_003B: ldloc.1 
+IL_003C: call System.Linq.Enumerable::ToList
+IL_0041: stloc.3 
+IL_0042: nop 
+IL_0043: ldloc.3 
+IL_0044: callvirt System.Collections.Generic.List`1[[Verse.IntVec3, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetEnumerator
+IL_0049: stloc.s 4
+IL_004B: br.s IL_0066
+IL_004D: ldloca.s 4
+IL_004F: call System.Collections.Generic.List`1+Enumerator[[Verse.IntVec3, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Current
+IL_0054: stloc.s 5
+IL_0056: nop 
+IL_0057: ldarg.0 
+IL_0058: ldfld RIMAPI.Helpers.MapHelper+<>c__DisplayClass19_0::zoneToDelete
+IL_005D: ldloc.s 5
+IL_005F: callvirt Verse.Zone::RemoveCell
+IL_0064: nop 
+IL_0065: nop 
+IL_0066: ldloca.s 4
+IL_0068: call System.Collections.Generic.List`1+Enumerator[[Verse.IntVec3, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::MoveNext
+IL_006D: brtrue.s IL_004D
+IL_006F: leave.s IL_0080
+IL_0071: ldloca.s 4
+IL_0073: constrained. System.Collections.Generic.List`1+Enumerator[[Verse.IntVec3, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]
+IL_0079: callvirt System.IDisposable::Dispose
+IL_007E: nop 
+IL_007F: endfinally 
+IL_0080: nop 
+IL_0081: nop 
+IL_0082: nop 
+IL_0083: leave.s IL_00BE
+IL_0085: stloc.s 6
+IL_0087: nop 
+IL_0088: ldloc.s 6
+IL_008A: callvirt System.Exception::get_Message
+IL_008F: ldstr "haul destination"
+IL_0094: callvirt System.String::Contains
+IL_0099: ldc.i4.0 
+IL_009A: ceq 
+IL_009C: stloc.s 7
+IL_009E: ldloc.s 7
+IL_00A0: brfalse.s IL_00BB
+IL_00A2: nop 
+IL_00A3: ldstr "Stockpile deletion warning: "
+IL_00A8: ldloc.s 6
+IL_00AA: callvirt System.Exception::get_Message
+IL_00AF: call System.String::Concat
+IL_00B4: call RIMAPI.Core.LogApi::Warning
+IL_00B9: nop 
+IL_00BA: nop 
+IL_00BB: nop 
+IL_00BC: leave.s IL_00BE
+IL_00BE: ret 
+
+=== RIMAPI.Controllers.BuilderController+<CheckZone>d__5::MoveNext() -> Void
+IL_0000: ldarg.0 
+IL_0001: ldfld RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<>1__state
+IL_0006: stloc.0 
+IL_0007: ldloc.0 
+IL_0008: brfalse.s IL_0012
+IL_000A: br.s IL_000C
+IL_000C: ldloc.0 
+IL_000D: ldc.i4.1 
+IL_000E: beq.s IL_0014
+IL_0010: br.s IL_0019
+IL_0012: br.s IL_0060
+IL_0014: br IL_00FC
+IL_0019: nop 
+IL_001A: ldarg.0 
+IL_001B: ldfld RIMAPI.Controllers.BuilderController+<CheckZone>d__5::context
+IL_0020: callvirt System.Net.HttpListenerContext::get_Request
+IL_0025: call HttpListenerRequestExtensions::ReadBodyAsync
+IL_002A: callvirt System.Threading.Tasks.Task`1[[RIMAPI.Models.CheckZoneRequestDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::GetAwaiter
+IL_002F: stloc.1 
+IL_0030: ldloca.s 1
+IL_0032: call System.Runtime.CompilerServices.TaskAwaiter`1[[RIMAPI.Models.CheckZoneRequestDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::get_IsCompleted
+IL_0037: brtrue.s IL_007C
+IL_0039: ldarg.0 
+IL_003A: ldc.i4.0 
+IL_003B: dup 
+IL_003C: stloc.0 
+IL_003D: stfld RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<>1__state
+IL_0042: ldarg.0 
+IL_0043: ldloc.1 
+IL_0044: stfld RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<>u__1
+IL_0049: ldarg.0 
+IL_004A: stloc.2 
+IL_004B: ldarg.0 
+IL_004C: ldflda RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<>t__builder
+IL_0051: ldloca.s 1
+IL_0053: ldloca.s 2
+IL_0055: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder::AwaitUnsafeOnCompleted
+IL_005A: nop 
+IL_005B: leave IL_016C
+IL_0060: ldarg.0 
+IL_0061: ldfld RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<>u__1
+IL_0066: stloc.1 
+IL_0067: ldarg.0 
+IL_0068: ldflda RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<>u__1
+IL_006D: initobj System.Runtime.CompilerServices.TaskAwaiter`1[[RIMAPI.Models.CheckZoneRequestDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]
+IL_0073: ldarg.0 
+IL_0074: ldc.i4.m1 
+IL_0075: dup 
+IL_0076: stloc.0 
+IL_0077: stfld RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<>1__state
+IL_007C: ldarg.0 
+IL_007D: ldloca.s 1
+IL_007F: call System.Runtime.CompilerServices.TaskAwaiter`1[[RIMAPI.Models.CheckZoneRequestDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::GetResult
+IL_0084: stfld RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<>s__3
+IL_0089: ldarg.0 
+IL_008A: ldarg.0 
+IL_008B: ldfld RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<>s__3
+IL_0090: stfld RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<body>5__1
+IL_0095: ldarg.0 
+IL_0096: ldnull 
+IL_0097: stfld RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<>s__3
+IL_009C: ldarg.0 
+IL_009D: ldarg.0 
+IL_009E: ldfld RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<>4__this
+IL_00A3: ldfld RIMAPI.Controllers.BuilderController::_builderService
+IL_00A8: ldarg.0 
+IL_00A9: ldfld RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<body>5__1
+IL_00AE: callvirt RIMAPI.Services.IBuilderService::CheckZone
+IL_00B3: stfld RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<result>5__2
+IL_00B8: ldarg.0 
+IL_00B9: ldfld RIMAPI.Controllers.BuilderController+<CheckZone>d__5::context
+IL_00BE: ldarg.0 
+IL_00BF: ldfld RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<result>5__2
+IL_00C4: call RIMAPI.Core.ResponseBuilderExtensions::SendJsonResponse
+IL_00C9: callvirt System.Threading.Tasks.Task::GetAwaiter
+IL_00CE: stloc.3 
+IL_00CF: ldloca.s 3
+IL_00D1: call System.Runtime.CompilerServices.TaskAwaiter::get_IsCompleted
+IL_00D6: brtrue.s IL_0118
+IL_00D8: ldarg.0 
+IL_00D9: ldc.i4.1 
+IL_00DA: dup 
+IL_00DB: stloc.0 
+IL_00DC: stfld RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<>1__state
+IL_00E1: ldarg.0 
+IL_00E2: ldloc.3 
+IL_00E3: stfld RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<>u__2
+IL_00E8: ldarg.0 
+IL_00E9: stloc.2 
+IL_00EA: ldarg.0 
+IL_00EB: ldflda RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<>t__builder
+IL_00F0: ldloca.s 3
+IL_00F2: ldloca.s 2
+IL_00F4: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder::AwaitUnsafeOnCompleted
+IL_00F9: nop 
+IL_00FA: leave.s IL_016C
+IL_00FC: ldarg.0 
+IL_00FD: ldfld RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<>u__2
+IL_0102: stloc.3 
+IL_0103: ldarg.0 
+IL_0104: ldflda RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<>u__2
+IL_0109: initobj System.Runtime.CompilerServices.TaskAwaiter
+IL_010F: ldarg.0 
+IL_0110: ldc.i4.m1 
+IL_0111: dup 
+IL_0112: stloc.0 
+IL_0113: stfld RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<>1__state
+IL_0118: ldloca.s 3
+IL_011A: call System.Runtime.CompilerServices.TaskAwaiter::GetResult
+IL_011F: nop 
+IL_0120: leave.s IL_014A
+IL_0122: stloc.s 4
+IL_0124: ldarg.0 
+IL_0125: ldc.i4.s -2
+IL_0127: stfld RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<>1__state
+IL_012C: ldarg.0 
+IL_012D: ldnull 
+IL_012E: stfld RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<body>5__1
+IL_0133: ldarg.0 
+IL_0134: ldnull 
+IL_0135: stfld RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<result>5__2
+IL_013A: ldarg.0 
+IL_013B: ldflda RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<>t__builder
+IL_0140: ldloc.s 4
+IL_0142: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder::SetException
+IL_0147: nop 
+IL_0148: leave.s IL_016C
+IL_014A: ldarg.0 
+IL_014B: ldc.i4.s -2
+IL_014D: stfld RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<>1__state
+IL_0152: ldarg.0 
+IL_0153: ldnull 
+IL_0154: stfld RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<body>5__1
+IL_0159: ldarg.0 
+IL_015A: ldnull 
+IL_015B: stfld RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<result>5__2
+IL_0160: ldarg.0 
+IL_0161: ldflda RIMAPI.Controllers.BuilderController+<CheckZone>d__5::<>t__builder
+IL_0166: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder::SetResult
+IL_016B: nop 
+IL_016C: ret 
+
+=== RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::MoveNext() -> Void
+IL_0000: ldarg.0 
+IL_0001: ldfld RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<>1__state
+IL_0006: stloc.0 
+IL_0007: ldloc.0 
+IL_0008: brfalse.s IL_0012
+IL_000A: br.s IL_000C
+IL_000C: ldloc.0 
+IL_000D: ldc.i4.1 
+IL_000E: beq.s IL_0014
+IL_0010: br.s IL_0019
+IL_0012: br.s IL_0060
+IL_0014: br IL_00FC
+IL_0019: nop 
+IL_001A: ldarg.0 
+IL_001B: ldfld RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::context
+IL_0020: callvirt System.Net.HttpListenerContext::get_Request
+IL_0025: call HttpListenerRequestExtensions::ReadBodyAsync
+IL_002A: callvirt System.Threading.Tasks.Task`1[[RIMAPI.Models.CreateGrowingZoneRequestDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::GetAwaiter
+IL_002F: stloc.1 
+IL_0030: ldloca.s 1
+IL_0032: call System.Runtime.CompilerServices.TaskAwaiter`1[[RIMAPI.Models.CreateGrowingZoneRequestDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::get_IsCompleted
+IL_0037: brtrue.s IL_007C
+IL_0039: ldarg.0 
+IL_003A: ldc.i4.0 
+IL_003B: dup 
+IL_003C: stloc.0 
+IL_003D: stfld RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<>1__state
+IL_0042: ldarg.0 
+IL_0043: ldloc.1 
+IL_0044: stfld RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<>u__1
+IL_0049: ldarg.0 
+IL_004A: stloc.2 
+IL_004B: ldarg.0 
+IL_004C: ldflda RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<>t__builder
+IL_0051: ldloca.s 1
+IL_0053: ldloca.s 2
+IL_0055: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder::AwaitUnsafeOnCompleted
+IL_005A: nop 
+IL_005B: leave IL_016C
+IL_0060: ldarg.0 
+IL_0061: ldfld RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<>u__1
+IL_0066: stloc.1 
+IL_0067: ldarg.0 
+IL_0068: ldflda RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<>u__1
+IL_006D: initobj System.Runtime.CompilerServices.TaskAwaiter`1[[RIMAPI.Models.CreateGrowingZoneRequestDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]
+IL_0073: ldarg.0 
+IL_0074: ldc.i4.m1 
+IL_0075: dup 
+IL_0076: stloc.0 
+IL_0077: stfld RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<>1__state
+IL_007C: ldarg.0 
+IL_007D: ldloca.s 1
+IL_007F: call System.Runtime.CompilerServices.TaskAwaiter`1[[RIMAPI.Models.CreateGrowingZoneRequestDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::GetResult
+IL_0084: stfld RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<>s__3
+IL_0089: ldarg.0 
+IL_008A: ldarg.0 
+IL_008B: ldfld RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<>s__3
+IL_0090: stfld RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<body>5__1
+IL_0095: ldarg.0 
+IL_0096: ldnull 
+IL_0097: stfld RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<>s__3
+IL_009C: ldarg.0 
+IL_009D: ldarg.0 
+IL_009E: ldfld RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<>4__this
+IL_00A3: ldfld RIMAPI.Controllers.MapController::_mapService
+IL_00A8: ldarg.0 
+IL_00A9: ldfld RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<body>5__1
+IL_00AE: callvirt RIMAPI.Services.IMapService::CreateGrowingZone
+IL_00B3: stfld RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<result>5__2
+IL_00B8: ldarg.0 
+IL_00B9: ldfld RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::context
+IL_00BE: ldarg.0 
+IL_00BF: ldfld RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<result>5__2
+IL_00C4: call RIMAPI.Core.ResponseBuilderExtensions::SendJsonResponse
+IL_00C9: callvirt System.Threading.Tasks.Task::GetAwaiter
+IL_00CE: stloc.3 
+IL_00CF: ldloca.s 3
+IL_00D1: call System.Runtime.CompilerServices.TaskAwaiter::get_IsCompleted
+IL_00D6: brtrue.s IL_0118
+IL_00D8: ldarg.0 
+IL_00D9: ldc.i4.1 
+IL_00DA: dup 
+IL_00DB: stloc.0 
+IL_00DC: stfld RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<>1__state
+IL_00E1: ldarg.0 
+IL_00E2: ldloc.3 
+IL_00E3: stfld RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<>u__2
+IL_00E8: ldarg.0 
+IL_00E9: stloc.2 
+IL_00EA: ldarg.0 
+IL_00EB: ldflda RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<>t__builder
+IL_00F0: ldloca.s 3
+IL_00F2: ldloca.s 2
+IL_00F4: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder::AwaitUnsafeOnCompleted
+IL_00F9: nop 
+IL_00FA: leave.s IL_016C
+IL_00FC: ldarg.0 
+IL_00FD: ldfld RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<>u__2
+IL_0102: stloc.3 
+IL_0103: ldarg.0 
+IL_0104: ldflda RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<>u__2
+IL_0109: initobj System.Runtime.CompilerServices.TaskAwaiter
+IL_010F: ldarg.0 
+IL_0110: ldc.i4.m1 
+IL_0111: dup 
+IL_0112: stloc.0 
+IL_0113: stfld RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<>1__state
+IL_0118: ldloca.s 3
+IL_011A: call System.Runtime.CompilerServices.TaskAwaiter::GetResult
+IL_011F: nop 
+IL_0120: leave.s IL_014A
+IL_0122: stloc.s 4
+IL_0124: ldarg.0 
+IL_0125: ldc.i4.s -2
+IL_0127: stfld RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<>1__state
+IL_012C: ldarg.0 
+IL_012D: ldnull 
+IL_012E: stfld RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<body>5__1
+IL_0133: ldarg.0 
+IL_0134: ldnull 
+IL_0135: stfld RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<result>5__2
+IL_013A: ldarg.0 
+IL_013B: ldflda RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<>t__builder
+IL_0140: ldloc.s 4
+IL_0142: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder::SetException
+IL_0147: nop 
+IL_0148: leave.s IL_016C
+IL_014A: ldarg.0 
+IL_014B: ldc.i4.s -2
+IL_014D: stfld RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<>1__state
+IL_0152: ldarg.0 
+IL_0153: ldnull 
+IL_0154: stfld RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<body>5__1
+IL_0159: ldarg.0 
+IL_015A: ldnull 
+IL_015B: stfld RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<result>5__2
+IL_0160: ldarg.0 
+IL_0161: ldflda RIMAPI.Controllers.MapController+<CreateGrowingZone>d__16::<>t__builder
+IL_0166: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder::SetResult
+IL_016B: nop 
+IL_016C: ret 
+
+=== RIMAPI.Controllers.MapController+<CreateStockpile>d__32::MoveNext() -> Void
+IL_0000: ldarg.0 
+IL_0001: ldfld RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<>1__state
+IL_0006: stloc.0 
+IL_0007: ldloc.0 
+IL_0008: brfalse.s IL_0012
+IL_000A: br.s IL_000C
+IL_000C: ldloc.0 
+IL_000D: ldc.i4.1 
+IL_000E: beq.s IL_0014
+IL_0010: br.s IL_0019
+IL_0012: br.s IL_0060
+IL_0014: br IL_00FC
+IL_0019: nop 
+IL_001A: ldarg.0 
+IL_001B: ldfld RIMAPI.Controllers.MapController+<CreateStockpile>d__32::context
+IL_0020: callvirt System.Net.HttpListenerContext::get_Request
+IL_0025: call HttpListenerRequestExtensions::ReadBodyAsync
+IL_002A: callvirt System.Threading.Tasks.Task`1[[RIMAPI.Models.CreateStockpileRequestDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::GetAwaiter
+IL_002F: stloc.1 
+IL_0030: ldloca.s 1
+IL_0032: call System.Runtime.CompilerServices.TaskAwaiter`1[[RIMAPI.Models.CreateStockpileRequestDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::get_IsCompleted
+IL_0037: brtrue.s IL_007C
+IL_0039: ldarg.0 
+IL_003A: ldc.i4.0 
+IL_003B: dup 
+IL_003C: stloc.0 
+IL_003D: stfld RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<>1__state
+IL_0042: ldarg.0 
+IL_0043: ldloc.1 
+IL_0044: stfld RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<>u__1
+IL_0049: ldarg.0 
+IL_004A: stloc.2 
+IL_004B: ldarg.0 
+IL_004C: ldflda RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<>t__builder
+IL_0051: ldloca.s 1
+IL_0053: ldloca.s 2
+IL_0055: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder::AwaitUnsafeOnCompleted
+IL_005A: nop 
+IL_005B: leave IL_016C
+IL_0060: ldarg.0 
+IL_0061: ldfld RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<>u__1
+IL_0066: stloc.1 
+IL_0067: ldarg.0 
+IL_0068: ldflda RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<>u__1
+IL_006D: initobj System.Runtime.CompilerServices.TaskAwaiter`1[[RIMAPI.Models.CreateStockpileRequestDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]
+IL_0073: ldarg.0 
+IL_0074: ldc.i4.m1 
+IL_0075: dup 
+IL_0076: stloc.0 
+IL_0077: stfld RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<>1__state
+IL_007C: ldarg.0 
+IL_007D: ldloca.s 1
+IL_007F: call System.Runtime.CompilerServices.TaskAwaiter`1[[RIMAPI.Models.CreateStockpileRequestDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::GetResult
+IL_0084: stfld RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<>s__3
+IL_0089: ldarg.0 
+IL_008A: ldarg.0 
+IL_008B: ldfld RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<>s__3
+IL_0090: stfld RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<body>5__1
+IL_0095: ldarg.0 
+IL_0096: ldnull 
+IL_0097: stfld RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<>s__3
+IL_009C: ldarg.0 
+IL_009D: ldarg.0 
+IL_009E: ldfld RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<>4__this
+IL_00A3: ldfld RIMAPI.Controllers.MapController::_mapService
+IL_00A8: ldarg.0 
+IL_00A9: ldfld RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<body>5__1
+IL_00AE: callvirt RIMAPI.Services.IMapService::CreateStockpile
+IL_00B3: stfld RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<result>5__2
+IL_00B8: ldarg.0 
+IL_00B9: ldfld RIMAPI.Controllers.MapController+<CreateStockpile>d__32::context
+IL_00BE: ldarg.0 
+IL_00BF: ldfld RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<result>5__2
+IL_00C4: call RIMAPI.Core.ResponseBuilderExtensions::SendJsonResponse
+IL_00C9: callvirt System.Threading.Tasks.Task::GetAwaiter
+IL_00CE: stloc.3 
+IL_00CF: ldloca.s 3
+IL_00D1: call System.Runtime.CompilerServices.TaskAwaiter::get_IsCompleted
+IL_00D6: brtrue.s IL_0118
+IL_00D8: ldarg.0 
+IL_00D9: ldc.i4.1 
+IL_00DA: dup 
+IL_00DB: stloc.0 
+IL_00DC: stfld RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<>1__state
+IL_00E1: ldarg.0 
+IL_00E2: ldloc.3 
+IL_00E3: stfld RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<>u__2
+IL_00E8: ldarg.0 
+IL_00E9: stloc.2 
+IL_00EA: ldarg.0 
+IL_00EB: ldflda RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<>t__builder
+IL_00F0: ldloca.s 3
+IL_00F2: ldloca.s 2
+IL_00F4: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder::AwaitUnsafeOnCompleted
+IL_00F9: nop 
+IL_00FA: leave.s IL_016C
+IL_00FC: ldarg.0 
+IL_00FD: ldfld RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<>u__2
+IL_0102: stloc.3 
+IL_0103: ldarg.0 
+IL_0104: ldflda RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<>u__2
+IL_0109: initobj System.Runtime.CompilerServices.TaskAwaiter
+IL_010F: ldarg.0 
+IL_0110: ldc.i4.m1 
+IL_0111: dup 
+IL_0112: stloc.0 
+IL_0113: stfld RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<>1__state
+IL_0118: ldloca.s 3
+IL_011A: call System.Runtime.CompilerServices.TaskAwaiter::GetResult
+IL_011F: nop 
+IL_0120: leave.s IL_014A
+IL_0122: stloc.s 4
+IL_0124: ldarg.0 
+IL_0125: ldc.i4.s -2
+IL_0127: stfld RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<>1__state
+IL_012C: ldarg.0 
+IL_012D: ldnull 
+IL_012E: stfld RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<body>5__1
+IL_0133: ldarg.0 
+IL_0134: ldnull 
+IL_0135: stfld RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<result>5__2
+IL_013A: ldarg.0 
+IL_013B: ldflda RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<>t__builder
+IL_0140: ldloc.s 4
+IL_0142: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder::SetException
+IL_0147: nop 
+IL_0148: leave.s IL_016C
+IL_014A: ldarg.0 
+IL_014B: ldc.i4.s -2
+IL_014D: stfld RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<>1__state
+IL_0152: ldarg.0 
+IL_0153: ldnull 
+IL_0154: stfld RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<body>5__1
+IL_0159: ldarg.0 
+IL_015A: ldnull 
+IL_015B: stfld RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<result>5__2
+IL_0160: ldarg.0 
+IL_0161: ldflda RIMAPI.Controllers.MapController+<CreateStockpile>d__32::<>t__builder
+IL_0166: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder::SetResult
+IL_016B: nop 
+IL_016C: ret 
