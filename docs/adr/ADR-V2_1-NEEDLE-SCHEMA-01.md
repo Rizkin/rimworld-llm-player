@@ -485,3 +485,22 @@ Other observations: the hybrid cloud escalation stayed unavailable in every run 
 rerun 2: 20; `qwen3.7-flash` takes 9–15 s even on a tiny payload against the 20 s timeout, and a longer
 timeout would raise stale discards); spend $0.0013–0.0018 per run. Flag stays default OFF; `hierarchy` stays
 LOCKED (§12 cond. 2). Rerun budget for this campaign is used up (2 of 2).
+
+### 15.1 Item 3 after `ADR-V2_1-HIERARCHY-THAW-06` (2026-09-29)
+
+Item 3 is **fixed offline, not yet resolved live**. `ADR-V2_1-HIERARCHY-THAW-06` (user GO 2026-09-29,
+implementation `6b788dc`, behind this ADR's flag) skips pawns that cannot do the work type when a slot is
+expanded, and rejects a `work_type_covered` slot with `NO_CAPABLE_PAWN` (link row `REJECTED`, commitment
+`BLOCKED`) when no living colonist can do it. The capability test is the reflex check
+(`work_policy.work_type_blocked`) plus the relevant skill's `totally_disabled` / `permanently_disabled` flag,
+because live RIMAPI rows omit disabled work types and the reflex check alone misses Winnie's Doctor. The
+rerun-2 replay is covered offline (0 writes to 670 for Doctor; Construction still written).
+
+| Run | HEAD | ticks/s pre / post | 16L cycles (bound slot) | Slot proposals → EXPLICIT links | Linked outcomes | Commitments | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `artifacts/night_run/20260929_235546` (THAW-06 rerun 1) | `6b788dc` | 45.8 (step 0 gate) / — | — | — | — | — | NOT_EXERCISED_MACHINE_STARVED |
+
+The step 0 TPS gate aborted the night before step 1 started (the game was stopped cleanly, lock released).
+The starvation was machine-wide (all live launches by other tasks between about 23:56 and 01:31 local measured
+45.6–46.4 ticks/s, against 360.0 earlier the same day), so the second THAW-06 rerun was not spent. N3 / N4
+stay open; the next step 1 rerun needs a machine that passes the gate.

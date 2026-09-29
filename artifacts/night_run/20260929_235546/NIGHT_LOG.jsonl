@@ -1,0 +1,3 @@
+{"utc": "2026-09-29T18:25:47.268529+00:00", "event": "night_begin", "dry_run": false, "steps": [0, 1], "out": "artifacts/night_run/20260929_235546"}
+{"utc": "2026-09-29T18:25:47.274554+00:00", "event": "step_begin", "step": 0, "key": "preflight", "budget_min": 25.0}
+{"utc": "2026-09-29T18:28:52.819777+00:00", "event": "step_end", "step": 0, "verdict": "NOT_EXERCISED_MACHINE_STARVED", "reason": "TPS 45.8 over 82.46 s -> STARVED"}

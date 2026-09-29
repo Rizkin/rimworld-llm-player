@@ -1,0 +1,24 @@
+{
+  "evidence": [
+    "artifacts/night_run/20260929_235546/step0_preflight/PREFLIGHT.json",
+    "artifacts/night_run/20260929_235546/step0_preflight/TPS_GATE.json"
+  ],
+  "tps_gate": {
+    "exit_code": 1,
+    "evidence": "artifacts/night_run/20260929_235546/step0_preflight/TPS_gate.json",
+    "decision": "STARVED",
+    "tps": 45.8,
+    "window_s": 82.46,
+    "ticks": 3780,
+    "segment_tps_min": 45.6,
+    "segment_tps_max": 46.0,
+    "set_speed_result": "SUCCESS",
+    "error": null
+  },
+  "verdict": "NOT_EXERCISED_MACHINE_STARVED",
+  "reason": "TPS 45.8 over 82.46 s -> STARVED",
+  "night_abort": "NOT_EXERCISED_MACHINE_STARVED",
+  "wall_s": 185.5,
+  "budget_s": 1500.0,
+  "over_budget": false
+}
