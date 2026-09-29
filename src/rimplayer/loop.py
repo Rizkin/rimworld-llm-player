@@ -292,6 +292,7 @@ class GameLoop:
         # ADR-V2_1-NEEDLE-SCHEMA-01: set at run start when needle_commitment_schema_enabled is effective.
         self._slot_schema = False
         self._monitoring: Any | None = None
+        self._phase4: Any | None = None
         self._intel: Any | None = None
         self._intel_startup_done = False
         self._last_intel_refresh_ms: float | None = None
@@ -915,6 +916,21 @@ class GameLoop:
                     allow_emergency=settings.allow_emergency_grand_strategy_reviews,
                     store=LedgerGrandStore(self.ledger),
                 )
+        if settings.strategic_digest_enabled or settings.scene_graph_enabled:
+            from rimplayer.digest.runtime import Phase4ContextRuntime
+
+            self._phase4 = Phase4ContextRuntime(
+                digest_enabled=settings.strategic_digest_enabled,
+                scene_enabled=settings.scene_graph_enabled,
+                ledger=self.ledger,
+                monitoring=self._monitoring,
+                commitments=self._commitments,
+            )
+            log.info(
+                "phase4 context enabled digest=%s scene=%s",
+                settings.strategic_digest_enabled,
+                settings.scene_graph_enabled,
+            )
         self._restore_run_config(epochs, grand)
         cloud = cloud_planner_for(settings)
         dialogs = BlockingDialogManager(self.ledger, run_id=self.run_id, timeline_id=timeline)
@@ -945,6 +961,8 @@ class GameLoop:
                 if not needle_armed:
                     self._needle_scheduler.arm(state.game_tick)
                     needle_armed = True
+                if self._phase4 is not None:
+                    self._phase4.on_tick(state)
                 # SCR-P50-01: first stable Playing polls → FULL_STARTUP refresh.
                 if self._intel is not None and not self._intel_startup_done and state.game_tick > 0:
                     try:
@@ -1304,6 +1322,10 @@ class GameLoop:
                         if signals:
                             obs = obs.model_copy(update={"monitoring_signals": signals})
                         self._monitoring.record_needle_surfacing(state.game_tick, signals)
+                    if self._phase4 is not None:
+                        digest_lines, scene_lines = self._phase4.needle_lines(state, timeline)
+                        if digest_lines or scene_lines:
+                            obs = obs.model_copy(update={"digest_lines": digest_lines, "scene_lines": scene_lines})
                     knowledge_lines = self._needle_knowledge_lines(
                         obs,
                         timeline_id=timeline,
@@ -2198,6 +2220,8 @@ class GameLoop:
         factory = None if runtime is None else runtime.context_factory(state)
         if self._monitoring is not None:
             factory = self._monitoring.council_factory(factory, state.game_tick)
+        if self._phase4 is not None:
+            factory = self._phase4.council_factory(factory, state, timeline)
         await council.review(
             tick=state.game_tick,
             dossier=dossier,

@@ -316,7 +316,9 @@ class NeedleContextBuilder:
                 "commitments", 6, commitment_lines(request.observation.active_commitments), mandatory=False
             ),
             _Section("metrics", 6, _metrics_lines(state), mandatory=False),
+            _Section("digest", 6, _bounded_lines(request.observation.digest_lines, 2, 160), mandatory=False),
             _Section("blocked", 7, [f"BLOCKED {blocked}"] if blocked else [], mandatory=False),
+            _Section("scene", 7, _bounded_lines(request.observation.scene_lines, 3, 120), mandatory=False),
             _Section("pawns", 8, _people_lines(pawns, domain), mandatory=False),
             _Section("recent", 9, [f"RECENT {item}" for item in recent[:3]], mandatory=False),
             _Section("soft", 10, [f"SOFT {item}" for item in soft[:2]], mandatory=False),
@@ -540,6 +542,10 @@ def diagnostics_from_call(
         ),
         retrieved_tools=_retrieved(payload),
     )
+
+
+def _bounded_lines(rows: list[str], max_lines: int, max_chars: int) -> list[str]:
+    return [str(row)[:max_chars] for row in rows[:max_lines] if str(row).strip()]
 
 
 def _assemble(

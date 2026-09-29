@@ -598,6 +598,9 @@ class CouncilCommitmentContext(CouncilModel):
     commitment_candidates: list[dict[str, Any]] | None = None
     active_commitments: list[dict[str, Any]] | None = None
     monitoring_signals: list[str] | None = None
+    # Phase 4 read-only context; bounded by its own builders, outside the Phase 2 budget.
+    strategic_digest: dict[str, Any] | None = None
+    scene_relations: list[str] | None = None
 
     @property
     def allows_commitments(self) -> bool:
@@ -605,7 +608,7 @@ class CouncilCommitmentContext(CouncilModel):
 
     def packet_bytes(self) -> int:
         """Compact JSON size of the Phase 2 sections as they appear in the Council packet."""
-        return len(self.model_dump_json(exclude_none=True).encode("utf-8"))
+        return len(self.model_dump_json(exclude_none=True, exclude=set(_PHASE4_PACKET_FIELDS)).encode("utf-8"))
 
     def bounded(self, budget: int = PHASE2_PACKET_BYTE_BUDGET) -> CouncilCommitmentContext:
         """Apply the packet caps, then drop trailing rows (signals, active, candidates) until under budget."""
@@ -619,7 +622,11 @@ class CouncilCommitmentContext(CouncilModel):
             str(item)[:MAX_PACKET_SIGNAL_CHARS] for item in self.monitoring_signals[:MAX_PACKET_SIGNALS]
         ]
         context = CouncilCommitmentContext(
-            commitment_candidates=candidates, active_commitments=active, monitoring_signals=signals
+            commitment_candidates=candidates,
+            active_commitments=active,
+            monitoring_signals=signals,
+            strategic_digest=self.strategic_digest,
+            scene_relations=None if self.scene_relations is None else list(self.scene_relations),
         )
         for field in ("monitoring_signals", "active_commitments", "commitment_candidates"):
             while context.packet_bytes() > budget:
@@ -730,14 +737,17 @@ class CouncilPacket(CouncilModel):
     commitment_candidates: list[dict[str, Any]] | None = None
     active_commitments: list[dict[str, Any]] | None = None
     monitoring_signals: list[str] | None = None
+    strategic_digest: dict[str, Any] | None = None
+    scene_relations: list[str] | None = None
 
     def request_json(self) -> str:
-        """Unset Phase 2 fields are omitted so a flag-OFF request is byte-identical."""
-        omit = {name for name in _PHASE2_PACKET_FIELDS if getattr(self, name) is None}
+        """Unset Phase 2/4 fields are omitted so a flag-OFF request is byte-identical."""
+        omit = {name for name in (*_PHASE2_PACKET_FIELDS, *_PHASE4_PACKET_FIELDS) if getattr(self, name) is None}
         return self.model_dump_json(exclude=omit)
 
 
 _PHASE2_PACKET_FIELDS = ("commitment_candidates", "active_commitments", "monitoring_signals")
+_PHASE4_PACKET_FIELDS = ("strategic_digest", "scene_relations")
 
 
 class StrategyOverride(CouncilModel):
