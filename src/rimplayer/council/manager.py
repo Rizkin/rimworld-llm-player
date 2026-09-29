@@ -49,7 +49,9 @@ from rimplayer.council.store import (
     LedgerCouncilStore,
     MemoryCouncilStore,
 )
+from rimplayer.council.strategic_digest_adapter import digest_source_for
 from rimplayer.council.synthesis import build_synthesis_packet
+from rimplayer.council.typed_client import request_council_directive_typed
 from rimplayer.grand_strategy.dossier import GrandStrategyDossier, personality_version
 from rimplayer.grand_strategy.pause import PauseOwner
 from rimplayer.logging import get_logger
@@ -61,6 +63,17 @@ Pause = Callable[[], Awaitable[bool]]
 Resume = Callable[[int], Awaitable[bool]]
 # Receives the guardian ids active this cycle; returns the optional Phase 2 packet additions.
 CommitmentContextFactory = Callable[[list[str]], CouncilCommitmentContext | None]
+
+
+def typed_domains_effective(settings: Settings, context: CouncilCommitmentContext | None) -> bool:
+    """HIERARCHY-THAW-07: typed reply only with its flag, council_enabled and a commitment context."""
+    return (
+        bool(getattr(settings, "council_typed_domains_enabled", False))
+        and bool(getattr(settings, "council_enabled", False))
+        and bool(getattr(settings, "commitments_enabled", False))
+        and context is not None
+        and context.allows_commitments
+    )
 
 
 @dataclass
@@ -353,19 +366,37 @@ class CouncilManager:
                         o.guardian_id.value for o in self.directive.objectives if o.guardian_id is not None
                     }
                 context = commitment_context(sorted(guardians))
-            directive, record, proposal, compile_result = await request_council_directive(
-                self.settings,
-                snapshot=snapshot,
-                reports=reports,
-                arbiter=arbiter,
-                digest=digest,
-                pruned_candidates=pruned,
-                synthesis=synthesis,
-                previous=self.directive,
-                response_store=self.store,
-                run_id=self.run_id,
-                commitment_context=context,
-            )
+            if typed_domains_effective(self.settings, context):
+                assert context is not None
+                directive, record, proposal, compile_result = await request_council_directive_typed(
+                    self.settings,
+                    snapshot=snapshot,
+                    reports=reports,
+                    arbiter=arbiter,
+                    digest=digest,
+                    pruned_candidates=pruned,
+                    synthesis=synthesis,
+                    commitment_context=context,
+                    pull_detail=bool(getattr(self.settings, "council_pull_detail_enabled", False)),
+                    digest_source=digest_source_for(state),
+                    previous=self.directive,
+                    response_store=self.store,
+                    run_id=self.run_id,
+                )
+            else:
+                directive, record, proposal, compile_result = await request_council_directive(
+                    self.settings,
+                    snapshot=snapshot,
+                    reports=reports,
+                    arbiter=arbiter,
+                    digest=digest,
+                    pruned_candidates=pruned,
+                    synthesis=synthesis,
+                    previous=self.directive,
+                    response_store=self.store,
+                    run_id=self.run_id,
+                    commitment_context=context,
+                )
             self.events.append("qwen")
             self.last_record = record
             self.last_proposal = proposal

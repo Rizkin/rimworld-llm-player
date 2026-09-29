@@ -1,0 +1,40 @@
+{
+  "schema": "phase5_council_pilot_freeze_v1",
+  "frozen_at": "2026-09-29",
+  "code_sha": "c9a6273",
+  "contract": "council_typed_domains_v1",
+  "prompt_sha256": {
+    "COUNCIL_TYPED_SYSTEM": "2ffba39482ed9a0d3f899f6342c01a4209a60a1b2b938f4fb1a24e118c58c2ac",
+    "COUNCIL_PULL_ADDENDUM": "778c62abb1b1217672bb8921018b889712ce262db8f072e427e2d8a488b416dc"
+  },
+  "transport": {
+    "response_format": "json_object",
+    "max_completion_tokens": 4096,
+    "reasoning_max_tokens": 2048,
+    "provider_routing": {"sort": "latency", "allow_fallbacks": true}
+  },
+  "models": {
+    "current": "qwen/qwen3.7-flash",
+    "lower_cost": "openai/gpt-oss-20b",
+    "prices_source": "artifacts/phase5_council/or_prices.json"
+  },
+  "arms": {
+    "A_C10_flash": {"analysts": "C10", "model": "qwen/qwen3.7-flash", "pull": false},
+    "B_C1_flash": {"analysts": "C1", "model": "qwen/qwen3.7-flash", "pull": false, "compares": "5D vs A, only user.guardian_summaries differs"},
+    "C_C10_cheap": {"analysts": "C10", "model": "openai/gpt-oss-20b", "pull": false, "compares": "5E vs A, only model differs"},
+    "D_C10_flash_pull": {"analysts": "C10", "model": "qwen/qwen3.7-flash", "pull": true, "compares": "5C digest-first vs A (interface change; never mixed with a model change)"}
+  },
+  "cases": [
+    "v2_phase2_fix_20260928_231206_7f50a0__c2",
+    "v2_phase2_20260928_215715_3e482a__c2",
+    "v2_phase2_20260928_215715_3e482a__c1",
+    "night_run_20260929_220650_3dd03d__c2"
+  ],
+  "case_selection": "the only multi-candidate cases with >1 domain (3) plus the richest WORKFORCE-only case (3 candidates, 3 signals); 14 remaining cases have a single WORKFORCE candidate and cannot discriminate selection quality",
+  "sample_target": {"run1": "4 cases x 4 arms, 1 trial each (<=20 calls)", "run2": "A_C10_flash repeat x 4 cases (4 calls) for repeat variance"},
+  "paid_call_budget": {"task_cap": 40, "pilot_max": 24, "reserved_for_live_smoke_and_contingency": 16},
+  "primary_metric": "valid_selection = typed parse ok AND compile+semantic ok AND >=1 valid commitment AND top-priority commitment filed in the offered domain with the most severe deterministic assessment",
+  "secondary_metrics": ["parse_ok_rate", "compile_ok_rate", "commitments_required_missing_rate", "mean_valid_commitments", "mean_rejections", "mean_sections_ok", "mean_assessment_agreement", "input/output tokens", "latency", "cost", "detail_reads_per_cycle", "repeat_jaccard_mean"],
+  "stop_rule": "stop at the CALL_LEDGER cap (SENT rows >= 40); never retry a failed call; a pilot is descriptive only (no PASS/FAIL, no kill decision)",
+  "not_measured_offline": ["commitment execution (ledger completion in game)", "strategic outcome"]
+}
