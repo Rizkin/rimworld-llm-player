@@ -1,16 +1,15 @@
-"""Bounded strategic digest for the digest-first Council packet (ADR-V2_1-HIERARCHY-THAW-07 §3.4).
+"""Strategic digest sources for the digest-first Council packet (ADR-V2_1-HIERARCHY-THAW-07 §3.4).
 
-ADAPTER_PENDING_PHASE4: Phase 4 owns ``StrategicDigest``. Until its typed interface is merged, this
-adapter derives a digest from fields the flag-OFF ``CouncilPacket`` already carries (global summary,
-guardian severities, execution digest), so the digest never exposes anything the Council did not
-already see. Replace ``AdapterStrategicDigest`` with the Phase 4 source once it lands; the Council side
-only depends on ``StrategicDigestSource``.
+Live cycles with a ``ColonyState`` push the Phase 4 ``StrategicDigest``
+(ADR-V2_1-PHASE4-DIGEST-SCENEGRAPH-01 §4: bounded, semantic-only, read-only). Without a state (dossier
+projection) and for offline frozen packets, ``AdapterStrategicDigest`` derives a digest from fields the
+flag-OFF ``CouncilPacket`` already carries. The Council side only depends on ``StrategicDigestSource``.
 """
 
 from __future__ import annotations
 
 import json
-from typing import Any, Protocol
+from typing import TYPE_CHECKING, Any, Protocol
 
 from rimplayer.council.models import CouncilPacket, GuardianId
 from rimplayer.council.typed_output import (
@@ -18,8 +17,13 @@ from rimplayer.council.typed_output import (
     STRATEGIC_DOMAINS,
     deterministic_assessment,
 )
+from rimplayer.digest import DIGEST_SCHEMA, build_strategic_digest
+
+if TYPE_CHECKING:
+    from rimplayer.state import ColonyState
 
 ADAPTER_PENDING_PHASE4 = "ADAPTER_PENDING_PHASE4"
+PHASE4_DIGEST_SOURCE = DIGEST_SCHEMA
 DIGEST_BYTE_BUDGET = 1536
 _SUMMARY_CHARS = 400
 _RISK_CHARS = 60
@@ -75,8 +79,28 @@ class AdapterStrategicDigest:
         return digest
 
 
+class Phase4StrategicDigest:
+    """Phase 4 ``build_strategic_digest`` over the live state the Council snapshot was built from."""
+
+    source = PHASE4_DIGEST_SOURCE
+
+    def __init__(self, state: ColonyState) -> None:
+        self._state = state
+
+    def digest(self, packet: CouncilPacket) -> dict[str, Any]:
+        # Deferred: rimplayer.digest.live pulls in alerts/commitments modules (see rimplayer.digest docstring).
+        from rimplayer.digest.live import digest_inputs_from_state
+
+        built = build_strategic_digest(digest_inputs_from_state(self._state))
+        return {"source": self.source, **built.packet_dict()}
+
+
 def _size(value: object) -> int:
     return len(json.dumps(value, separators=(",", ":"), ensure_ascii=False).encode("utf-8"))
 
 
 DEFAULT_DIGEST_SOURCE: StrategicDigestSource = AdapterStrategicDigest()
+
+
+def digest_source_for(state: ColonyState | None) -> StrategicDigestSource:
+    return DEFAULT_DIGEST_SOURCE if state is None else Phase4StrategicDigest(state)

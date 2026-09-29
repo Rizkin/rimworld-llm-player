@@ -101,11 +101,21 @@ The packet drops `guardian_summaries` and `global_summary`, compacts catalog `ca
 `{objective_id, guardian_id, severity, locked, deadline_day}`, and adds `digest` and `views_available`.
 `arbiter`, `previous_directive`, identity fields and the Phase 2 sections stay.
 
-`digest` comes from a `StrategicDigestSource`. Phase 4 owns `StrategicDigest`; it had not merged when this
-ADR was written, so `council/strategic_digest_adapter.py` ships `AdapterStrategicDigest`, stamped
-`source = "ADAPTER_PENDING_PHASE4"`, derived only from the flag-OFF packet (summary ≤400 chars, per-domain
-deterministic assessment from guardian severities, top risk ≤60 chars, execution digest keys), bounded to
-1536 bytes. No competing digest is built; switching to Phase 4 replaces the default source only.
+`digest` comes from a `StrategicDigestSource` (`council/strategic_digest_adapter.py`):
+
+- **Live cycles with a `ColonyState`:** `Phase4StrategicDigest` pushes Phase 4's
+  `build_strategic_digest(digest_inputs_from_state(state))`, stamped `source =
+  "rimplayer.strategic_digest.v1"`. This follows ADR-V2_1-PHASE4-DIGEST-SCENEGRAPH-01 §4, which allows 5C
+  to use it as the default push layer. It is bounded by Phase 4's `DIGEST_BYTE_BUDGET`, semantic-only,
+  and has no ids, coordinates or routes. Its per-domain levels are `OK/WATCH/CRITICAL/UNKNOWN`, so the pull
+  addendum states that returned assessments must still use the typed enum.
+- **No state (dossier projection) and offline frozen packets (ablation harness):** `AdapterStrategicDigest`,
+  stamped `source = "ADAPTER_PENDING_PHASE4"`, derived only from the flag-OFF packet (summary ≤400 chars,
+  per-domain deterministic assessment from guardian severities, top risk ≤60 chars, execution digest
+  keys), bounded to 1536 bytes.
+
+No competing digest is built. The pilot arm D ran on the adapter with the earlier addendum (`778c62ab…`,
+recorded in `PILOT_FREEZE.json`).
 
 ### 3.5 Pull protocol (5C)
 
@@ -154,7 +164,7 @@ Flag-OFF (and flag-ineffective) requests are byte-identical to `7b5488a`; pinned
 | fixture flag-OFF request body (sorted keys) | `1ccea676951811494dc06d41fdd61ab90d5f8d45253bdbef86e93f00078a4ed8` |
 | fixture Phase 2 request body (sorted keys) | `ec4e2089d0d046819b997960499468382eace8fcc018fefe379e9f4ceb1b5773` |
 | `COUNCIL_TYPED_SYSTEM` (new) | `2ffba39482ed9a0d3f899f6342c01a4209a60a1b2b938f4fb1a24e118c58c2ac` |
-| `COUNCIL_PULL_ADDENDUM` (new) | `778c62abb1b1217672bb8921018b889712ce262db8f072e427e2d8a488b416dc` |
+| `COUNCIL_PULL_ADDENDUM` (new) | `b87bb3a97f5dea1f13cb985e7f747810c79ba4e36e1b2855c6c54949ec027476` |
 
 Needle catalogue pins (`test_needle_commitment_slots`) are untouched.
 
@@ -189,8 +199,10 @@ mappings, caps or pull limits needs a new ADR.
 
 ## 11. Open questions
 
-1. Switch `DEFAULT_DIGEST_SOURCE` to Phase 4 `StrategicDigest` when it merges (adapter marked
-   `ADAPTER_PENDING_PHASE4`).
+1. Live pull cycles now use the Phase 4 `StrategicDigest`. It currently carries state-derived facts
+   only: monitoring, commitment, history and action facts are not yet passed from the runtime. Frozen
+   ablation cases have no `ColonyState`, so the offline harness still uses the adapter. A full ablation
+   of arm D against the Phase 4 digest needs frozen `DigestInputs` per case.
 2. Whether `assessment` should ever feed Needle (currently audit-only).
 3. Commitment domains cover survival / medical / economy / research / population only; security,
    infrastructure and world sections are assessment-only until those domains gain commitment candidates.

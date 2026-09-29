@@ -63,8 +63,13 @@ from rimplayer.pause_coordinator import (
 from rimplayer.planner.cloud import cloud_planner_for
 from rimplayer.planner.commander_client import last_commander_call_record, request_commander_plan
 from rimplayer.planner.commitment_slots import (
+    NO_CAPABLE_PAWN,
+    WORK_PREDICATE,
     CycleBinding,
     bind_slots,
+    capability_block,
+    capable_intents,
+    capable_pawn_ids,
     resolve_slot_proposals,
     schema_effective,
     schema_requested,
@@ -82,6 +87,7 @@ from rimplayer.reflexes import reflex_intents
 from rimplayer.reporting import dashboard_line, write_run_report
 from rimplayer.saves import SaveManager
 from rimplayer.state import ColonyState
+from rimplayer.steward import Steward, build_steward
 from rimplayer.strategy.epoch_manager import ColonySnapshot, StrategicEpochManager
 from rimplayer.strategy.models import ColonyEpochSignals, OperationalProposal, PersonalityPreset, StrategyProfile
 from rimplayer.strategy.needle_context import (
@@ -246,6 +252,8 @@ class GameLoop:
         self.fire_backstop: set[str] | None = (
             set() if getattr(self.settings, "fire_thaw_enabled", False) is True else None
         )
+        # Phase 3B Steward; None while every steward flag is off.
+        self.steward: Steward | None = build_steward(self.settings, ledger)
         self.arbiter = executor.arbiter
         self.last_plan_tick = -10**9
         self.last_save_tick = 0
@@ -893,6 +901,7 @@ class GameLoop:
                     self.run_id,
                     actions_enabled=settings.commitment_actions_enabled,
                     link_store=LedgerLinkStore(self.ledger),
+                    capability_check=capability_block if self._slot_schema else None,
                 )
                 log.info(
                     "typed commitments enabled actions=%s", settings.commitment_actions_enabled
@@ -1410,6 +1419,10 @@ class GameLoop:
                             constraint=constraint,
                             statement="P0/P1 reflex acted against council constraint",
                         )
+                if self.steward is not None:
+                    self.steward.run_id = self.run_id
+                    self.steward.drop_unexecuted()
+                    intents.extend(self.steward.plan(state, intents, day0_completed=self.day0.completed))
                 zone_gate = GrowingZoneCheckGate(state) if food_thaw_02_enabled() else None
                 for item in sort_intents(intents):
                     if zone_gate is not None and not await zone_gate.prepare(self.executor, item):
@@ -1417,6 +1430,8 @@ class GameLoop:
                     result = await self.executor.execute(item)
                     if zone_gate is not None:
                         zone_gate.note_result(item, result)
+                    if self.steward is not None:
+                        self.steward.note_result(item, result, self.executor.last_outcome)
                     self.last_action = f"{item.kind}:{result.value}"
                     self._note_commitment_outcome(item, result, state.game_tick)
                     if result == ActionResult.DEFERRED_PAUSED_UNKNOWN:
@@ -1695,6 +1710,7 @@ class GameLoop:
         targets: list[Any],
         binding: CycleBinding,
         candidate_names: list[str] | None,
+        tick: int | None = None,
     ) -> list[Any]:
         """Deny-by-default V1–V9, then expand to the bound path and attribute it EXPLICIT via the slot."""
         rows = {row.commitment_id: row for row in runtime.ledger.all()}
@@ -1725,6 +1741,8 @@ class GameLoop:
                 reason = linked[0].reason if linked else "slot_link_failed"
             else:
                 reason = outcome.reason or "slot_rejected"
+                if bound is not None and reason.startswith(NO_CAPABLE_PAWN):
+                    self._block_no_capable(runtime, rows.get(bound.commitment_id), reason, snapshot, tick)
             verdicts.append(
                 ProposalVerdict(
                     proposal=outcome.proposal,
@@ -1766,7 +1784,9 @@ class GameLoop:
             verdicts = runtime.validate_proposals(others, snapshot, targets)
             if verdicts is not None and slot_items:
                 verdicts.extend(
-                    self._slot_verdicts(runtime, slot_items, snapshot, targets, slot_binding, candidate_names)
+                    self._slot_verdicts(
+                        runtime, slot_items, snapshot, targets, slot_binding, candidate_names, tick=tick
+                    )
                 )
         if verdicts is None:
             return None
@@ -1780,10 +1800,30 @@ class GameLoop:
                     verdict.reason,
                 )
             routed = proposals_to_intents([verdict.proposal], snapshot, source) if verdict.routable else []
+            if routed and verdict.via_slot is not None:
+                # HIERARCHY-THAW-06 §2.2: slot expansions write only to pawns that can take the work type.
+                routed = capable_intents(routed, snapshot)
             runtime.record_link(verdict, tick, routed, self.planner_route)
             routed_all.extend(routed)
         runtime.end_needle_cycle(targets, verdicts, tick)
         return routed_all
+
+    @staticmethod
+    def _block_no_capable(
+        runtime: Any, row: Any, reason: str, snapshot: ColonyState, tick: int | None
+    ) -> None:
+        """HIERARCHY-THAW-06 §2.3: a slot rejected for no capable pawn blocks its commitment."""
+        if row is None or row.completion_predicate_id != WORK_PREDICATE:
+            return
+        work = str(row.completion_args.get("work") or "")
+        blocked = runtime.block_for_capability(
+            row.commitment_id,
+            reason,
+            int(snapshot.game_tick if tick is None else tick),
+            {"work": work, "living": len(snapshot.living()), "capable": len(capable_pawn_ids(snapshot, work))},
+        )
+        if blocked is not None:
+            log.info("commitment blocked id=%s reason=%s", row.commitment_id, reason)
 
     @staticmethod
     def _reserve_work_verdict(verdict: ProposalVerdict) -> ProposalVerdict:

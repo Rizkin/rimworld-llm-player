@@ -25,7 +25,13 @@ from rimplayer.council.domain_views import (
 from rimplayer.council.manager import CouncilManager, typed_domains_effective
 from rimplayer.council.models import CouncilCommitmentContext, CouncilDirectiveProposal, InstallSource
 from rimplayer.council.store import MemoryCouncilStore
-from rimplayer.council.strategic_digest_adapter import ADAPTER_PENDING_PHASE4
+from rimplayer.council.strategic_digest_adapter import (
+    ADAPTER_PENDING_PHASE4,
+    DEFAULT_DIGEST_SOURCE,
+    PHASE4_DIGEST_SOURCE,
+    Phase4StrategicDigest,
+    digest_source_for,
+)
 from rimplayer.council.typed_client import (
     COUNCIL_PULL_ADDENDUM,
     COUNCIL_TYPED_SYSTEM,
@@ -44,6 +50,10 @@ from rimplayer.council.typed_output import (
     group_candidate_rows,
     parse_typed_proposal,
 )
+from rimplayer.digest import DIGEST_BYTE_BUDGET as PHASE4_BYTE_BUDGET
+from rimplayer.digest import build_strategic_digest
+from rimplayer.digest.live import digest_inputs_from_state
+from rimplayer.state import ColonyState
 from tests.unit.test_council import _dossier
 from tests.unit.test_council_commitment_proposal import _Completer, _fixture, _proposal_for
 
@@ -136,7 +146,7 @@ def test_golden_flag_off_and_phase2_council_bytes_unchanged() -> None:
 def test_typed_prompt_pins() -> None:
     # Changing either prompt is a contract change: update ADR-V2_1-HIERARCHY-THAW-07 §6 with the new hash.
     assert _sha(COUNCIL_TYPED_SYSTEM) == "2ffba39482ed9a0d3f899f6342c01a4209a60a1b2b938f4fb1a24e118c58c2ac"
-    assert _sha(COUNCIL_PULL_ADDENDUM) == "778c62abb1b1217672bb8921018b889712ce262db8f072e427e2d8a488b416dc"
+    assert _sha(COUNCIL_PULL_ADDENDUM) == "b87bb3a97f5dea1f13cb985e7f747810c79ba4e36e1b2855c6c54949ec027476"
 
 
 def test_flags_default_off() -> None:
@@ -334,6 +344,24 @@ def test_pull_packet_is_digest_first_and_smaller() -> None:
     compact = {"objective_id", "guardian_id", "severity", "locked", "deadline_day"}
     assert all(set(c) <= compact for c in pull_packet["candidates"])
     assert len(json.dumps(pull_packet)) < len(push)
+
+
+def test_live_pull_packet_uses_phase4_strategic_digest() -> None:
+    assert digest_source_for(None) is DEFAULT_DIGEST_SOURCE
+    state = ColonyState(game_tick=120000)
+    source = digest_source_for(state)
+    assert isinstance(source, Phase4StrategicDigest)
+    fx = _fixture()
+    base = build_council_packet(previous=None, commitment_context=_context(), **fx)
+    digest = build_typed_packet(base, pull_detail=True, digest_source=source)["digest"]
+    expected = build_strategic_digest(digest_inputs_from_state(state))
+    assert digest == {"source": PHASE4_DIGEST_SOURCE, **expected.packet_dict()}
+    assert digest["schema_id"] == PHASE4_DIGEST_SOURCE
+    assert [row["domain"] for row in digest["domains"]] == [d.value for d in STRATEGIC_DOMAINS]
+    assert expected.packet_bytes() <= PHASE4_BYTE_BUDGET
+    assert build_typed_packet(base, pull_detail=True, digest_source=source) == build_typed_packet(
+        base, pull_detail=True, digest_source=digest_source_for(state)
+    )
 
 
 def test_domain_views_are_bounded_subsets_of_the_base_packet() -> None:
@@ -537,6 +565,7 @@ async def _review(settings: Settings, monkeypatch: pytest.MonkeyPatch, context: 
 
     async def typed(settings: Settings, **kwargs: Any) -> Any:
         called.append("typed:pull" if kwargs["pull_detail"] else "typed:push")
+        assert isinstance(kwargs["digest_source"], Phase4StrategicDigest)
         return None, _record(), None, None
 
     monkeypatch.setattr(manager_module, "request_council_directive", legacy)

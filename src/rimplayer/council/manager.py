@@ -49,6 +49,7 @@ from rimplayer.council.store import (
     LedgerCouncilStore,
     MemoryCouncilStore,
 )
+from rimplayer.council.strategic_digest_adapter import digest_source_for
 from rimplayer.council.synthesis import build_synthesis_packet
 from rimplayer.council.typed_client import request_council_directive_typed
 from rimplayer.grand_strategy.dossier import GrandStrategyDossier, personality_version
@@ -377,6 +378,7 @@ class CouncilManager:
                     synthesis=synthesis,
                     commitment_context=context,
                     pull_detail=bool(getattr(self.settings, "council_pull_detail_enabled", False)),
+                    digest_source=digest_source_for(state),
                     previous=self.directive,
                     response_store=self.store,
                     run_id=self.run_id,

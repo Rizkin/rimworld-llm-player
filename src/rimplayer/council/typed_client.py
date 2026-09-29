@@ -112,7 +112,9 @@ inside your reasoning.
 """
 
 COUNCIL_PULL_ADDENDUM = """
-This packet is digest-first: digest carries one deterministic assessment and top risk per domain, and
+This packet is digest-first: digest carries a deterministic status and short summary per domain (and,
+when available, safety flags, threats, trends and execution totals). Digest levels are evidence only;
+every domains.*.assessment you return must still be one of STABLE|WATCH|AT_RISK|CRITICAL.
 views_available names read-only domain views with the detailed guardian evidence. If you need detail
 before deciding, your FIRST reply may instead be exactly {"snapshot_id": <same>, "detail_requests":
 [1 or 2 names from views_available]} and nothing else. The controller answers once with those views and
@@ -131,7 +133,11 @@ def build_typed_packet(
     pull_detail: bool,
     digest_source: StrategicDigestSource = DEFAULT_DIGEST_SOURCE,
 ) -> dict[str, Any]:
-    """Typed packet over the product ``CouncilPacket``; never adds a field the base packet lacks."""
+    """Typed packet over the product ``CouncilPacket``.
+
+    Push mode never adds a field the base packet lacks. Pull mode replaces the bulky sections with the
+    bounded digest from ``digest_source`` (Phase 4 ``StrategicDigest`` on live cycles).
+    """
     domain_candidates = group_candidate_rows(packet.commitment_candidates)
     head: dict[str, Any] = {
         "contract": TYPED_CONTRACT_VERSION,

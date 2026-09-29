@@ -78,7 +78,7 @@ import common as C  # noqa: E402
 import harvest as H  # noqa: E402
 import logic as L  # noqa: E402
 
-sys.path.insert(0, str(C.REPO / "src"))
+sys.path.insert(0, str(C.CODE / "src"))
 
 HERE = C.HERE
 PY = sys.executable
@@ -165,6 +165,8 @@ class Night:
             env.pop(k, None)
         (step_dir / "ledger").mkdir(parents=True, exist_ok=True)
         env["PYTHONUNBUFFERED"] = "1"
+        # The editable install points at the main tree; subprocesses must import this checkout's code.
+        env["PYTHONPATH"] = os.pathsep.join([str(C.CODE / "src"), *filter(None, [env.get("PYTHONPATH")])])
         env["RIMPLAYER_DB"] = str(step_dir / "ledger" / "rimplayer.sqlite3")
         env["INTELLIGENCE_DB_PATH"] = str(step_dir / "ledger" / "intelligence.db")
         env["RIMPLAYER_SAVE_PREFIX"] = prefix
@@ -466,7 +468,7 @@ class Night:
         return {"saves": rows, "pick": pick}
 
     def scan_faults(self) -> dict[str, Any]:
-        path = C.REPO / "src" / "rimplayer" / "qualification" / "faults.py"
+        path = C.CODE / "src" / "rimplayer" / "qualification" / "faults.py"
         names: list[str] = []
         try:
             tree = ast.parse(path.read_text(encoding="utf-8"))
