@@ -147,6 +147,11 @@ class Phase4ContextRuntime:
                 update["scene_relations"] = scene.relation_lines()
             if not update:
                 return base
+            log.info(
+                "phase4 council context digest_bytes=%s scene_lines=%s",
+                None if digest is None else digest.packet_bytes(),
+                None if scene is None else len(update["scene_relations"]),
+            )
             if base is None:
                 return CouncilCommitmentContext(**update)
             return base.model_copy(update=update)
