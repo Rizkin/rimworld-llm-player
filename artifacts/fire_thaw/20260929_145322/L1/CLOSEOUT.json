@@ -1,0 +1,629 @@
+{
+  "mode": "L1",
+  "started_utc": "2026-09-29T09:24:55.318186+00:00",
+  "wall_cap_s": 600.0,
+  "base_save": "v21_base_manualprio",
+  "base_save_sha256": "6e487aef8da536aa6375a71880b2754122f09402ccc55b91dff0578da6694941",
+  "prefix": "nightfireL1_",
+  "static_before": {
+    "modsconfig_order": [
+      "brrainz.harmony",
+      "ludeon.rimworld",
+      "ludeon.rimworld.royalty",
+      "ludeon.rimworld.ideology",
+      "ludeon.rimworld.biotech",
+      "ludeon.rimworld.anomaly",
+      "redeyedev.rimapi",
+      "rimplayer.bridge"
+    ],
+    "modsconfig_exact": true,
+    "prefs": {
+      "automaticPauseMode": "Never",
+      "pauseOnLoad": "False",
+      "runInBackground": "True"
+    },
+    "prefs_pinned": true,
+    "rimapi_dll_pinned": true,
+    "base_saves_match": {
+      "gateb_frozen_base": true,
+      "v21_base_manualprio": true
+    },
+    "normal_profile_sha": "ff3f6033af1e7d99d3981d2698cc39d5126cfd07687cb4e53bc5b795808dce3c",
+    "git_head": "39e9573e43b85673a24f01754a67e6599d0f7532",
+    "git_status_tracked": [
+      "M artifacts/kb_integration/perf.json",
+      " M artifacts/pre50/PRE50_READINESS_REPORT.md",
+      " M artifacts/pre50/dashboard/PERF_50D.json",
+      " M artifacts/rimapi_live/benchmark.json",
+      " M artifacts/rimapi_live/strategic_epoch_real_needle_2.0day.json",
+      " M artifacts/soak50/READY_FOR_SOAK50.md",
+      " M pyproject.toml",
+      " M scripts/hierarchy_sim/syn01a_field_discovery.py",
+      " M scripts/hierarchy_sim/syn01a_r_overlay.py",
+      " M scripts/hierarchy_sim/syn01c1_intelligence_attribution.py",
+      " M scripts/hierarchy_sim/syn_f1_attribution.py",
+      " M scripts/hierarchy_sim/syn_f2_normalize.py",
+      " M scripts/hierarchy_sim/syn_f3_transitions.py",
+      " M scripts/hierarchy_sim/syn_f4_generate.py",
+      " M scripts/hierarchy_sim/syn_replay_01.py"
+    ],
+    "src_tree": "889ffc61781618ad2a44555f63c759e1a4eef188c17e6613758ded2000519075"
+  },
+  "lock": {
+    "acquired": true,
+    "polls": 0,
+    "waited_s": 0.0,
+    "body": "{\"task\": \"fire_thaw_L1\", \"pid\": 44600, \"start_utc\": \"2026-09-29T09:24:55.526150+00:00\"}"
+  },
+  "disposable_save": "nightfireL1_A",
+  "launch_load": {
+    "exit_code": 0,
+    "started_utc": "2026-09-29T09:24:56.645391+00:00",
+    "save_name": "nightfireL1_A",
+    "ledger_db": "D:\\Rim_worldplayer\\artifacts\\fire_thaw\\20260929_145322\\L1\\ledger\\rimplayer.sqlite3",
+    "focus_calls": 0,
+    "mouse_keyboard_input": 0,
+    "dialog_dismiss": 0,
+    "isolated_ne_user_profile": true,
+    "ok": true,
+    "save_sha256_before_launch": "6e487aef8da536aa6375a71880b2754122f09402ccc55b91dff0578da6694941",
+    "modsconfig_order_exact": true,
+    "launch_utc": "2026-09-29T09:24:56.870624+00:00",
+    "prefs_policy": {
+      "path": "D:\\Rim_worldplayer\\runtime\\rimworld_data\\Config\\Prefs.xml",
+      "created": false,
+      "changed": false,
+      "changed_keys": [],
+      "before": {
+        "automaticPauseMode": "Never",
+        "pauseOnLoad": "False",
+        "runInBackground": "True"
+      },
+      "after": {
+        "automaticPauseMode": "Never",
+        "pauseOnLoad": "False",
+        "runInBackground": "True"
+      },
+      "sha256": "22c567786e11f534766bc430d95e05c2da5d8948dc490f537543ee70e2e28b93"
+    },
+    "popen_pid": 78084,
+    "phase_elapsed_s": {
+      "pid": 0.7,
+      "port": 28.6,
+      "window": 2.0
+    },
+    "rimapi_version": {
+      "rim_world_version": "1.5.4063",
+      "mod_version": "1.10.0",
+      "api_version": "v1"
+    },
+    "rimapi_ready": true,
+    "rimapi_ready_elapsed_s": 30.6,
+    "playable_before_load": false,
+    "load_begin_utc": "2026-09-29T09:25:37.466503+00:00",
+    "load_result": "ACCEPTED_PENDING",
+    "load_api_error": null,
+    "playable_after_load": true,
+    "load_to_playable_s": 12.0,
+    "post_load_state": {
+      "game_tick": 361931,
+      "living_colonists": 2,
+      "paused": false,
+      "program_state": "Playing",
+      "windows": [
+        "ImmediateWindow",
+        "EditWindow_Log",
+        "ImmediateWindow"
+      ]
+    },
+    "provenance_reasserted_for_pid": 78084,
+    "prefs_values_after_load": {
+      "automaticPauseMode": "Never",
+      "pauseOnLoad": "False",
+      "runInBackground": "True"
+    },
+    "save_sha256_after_load": "6e487aef8da536aa6375a71880b2754122f09402ccc55b91dff0578da6694941",
+    "window_final": {
+      "hwnd": 7668818,
+      "pid": 78084,
+      "is_iconic": false,
+      "is_foreground": false
+    },
+    "finished_utc": "2026-09-29T09:25:50.417120+00:00",
+    "elapsed_s": 53.8
+  },
+  "tps_pre": {
+    "exit_code": 0,
+    "decision": "PASS",
+    "tps": 360.0,
+    "window_s": 30.21,
+    "ticks": 10877,
+    "segment_tps_min": 360.0,
+    "segment_tps_max": 360.1,
+    "set_speed_result": "SUCCESS"
+  },
+  "controller": {
+    "pid": 24492,
+    "spawn_utc": "2026-09-29T09:26:26.488541+00:00",
+    "cmd": "-u -m rimplayer run --no-ai --max-days 50",
+    "flags": {
+      "FIRE_THAW_ENABLED": "true",
+      "MONITORING_ENABLED": "true",
+      "COUNCIL_ENABLED": "false",
+      "COMMITMENTS_ENABLED": "false",
+      "COMMITMENT_ACTIONS_ENABLED": "false",
+      "NEEDLE_COMMITMENT_SCHEMA_ENABLED": "false"
+    },
+    "budget_s": 358.8,
+    "exit_code": 1,
+    "stop_reason": "BUDGET_REACHED",
+    "wall_s": 367.1,
+    "end_utc": "2026-09-29T09:32:33.604524+00:00",
+    "samples": 36,
+    "ignite": null
+  },
+  "stop_after": {
+    "exit_code": 0,
+    "started_utc": "2026-09-29T09:32:34.330506+00:00",
+    "pids_before": [
+      78084
+    ],
+    "focus_calls": 0,
+    "rimapi_reachable": true,
+    "tick_probe": {
+      "valid": true,
+      "reason": null,
+      "samples": 5,
+      "window_s": 20.14,
+      "ticks": 1208,
+      "tps": 60.0,
+      "segment_tps_min": 60.0,
+      "segment_tps_max": 60.0,
+      "first_tick": 517633,
+      "last_tick": 518841,
+      "samples_raw": [
+        {
+          "utc": "2026-09-29T09:32:34.884780+00:00",
+          "ok": true,
+          "tick": 517633,
+          "paused": false,
+          "speed": null
+        },
+        {
+          "utc": "2026-09-29T09:32:39.920238+00:00",
+          "ok": true,
+          "tick": 517935,
+          "paused": false,
+          "speed": null
+        },
+        {
+          "utc": "2026-09-29T09:32:44.954878+00:00",
+          "ok": true,
+          "tick": 518237,
+          "paused": false,
+          "speed": null
+        },
+        {
+          "utc": "2026-09-29T09:32:49.990283+00:00",
+          "ok": true,
+          "tick": 518539,
+          "paused": false,
+          "speed": null
+        },
+        {
+          "utc": "2026-09-29T09:32:55.025916+00:00",
+          "ok": true,
+          "tick": 518841,
+          "paused": false,
+          "speed": null
+        }
+      ],
+      "advancing": true
+    },
+    "quit_result": "ACCEPTED_PENDING",
+    "exited_gracefully": true,
+    "pids_after": [],
+    "result": "STOPPED",
+    "elapsed_s": 23.5,
+    "finished_utc": "2026-09-29T09:32:57.832781+00:00"
+  },
+  "tps_post": 60.0,
+  "rimworld_pids_after": [],
+  "disposables_deleted": [
+    "nightfireL1_A.rws",
+    "nightfireL1_B.rws",
+    "nightfireL1_C.rws",
+    "nightfireL1_D.rws"
+  ],
+  "lock_released": true,
+  "static_after": {
+    "modsconfig_order": [
+      "brrainz.harmony",
+      "ludeon.rimworld",
+      "ludeon.rimworld.royalty",
+      "ludeon.rimworld.ideology",
+      "ludeon.rimworld.biotech",
+      "ludeon.rimworld.anomaly",
+      "redeyedev.rimapi",
+      "rimplayer.bridge"
+    ],
+    "modsconfig_exact": true,
+    "prefs": {
+      "automaticPauseMode": "Never",
+      "pauseOnLoad": "False",
+      "runInBackground": "True"
+    },
+    "prefs_pinned": true,
+    "rimapi_dll_pinned": true,
+    "base_saves_match": {
+      "gateb_frozen_base": true,
+      "v21_base_manualprio": true
+    },
+    "normal_profile_sha": "ff3f6033af1e7d99d3981d2698cc39d5126cfd07687cb4e53bc5b795808dce3c",
+    "git_head": "3976ca66fd8139ffe7edbf2e36ee4f98365dc4ed",
+    "git_status_tracked": [
+      "M artifacts/kb_integration/perf.json",
+      " M artifacts/pre50/PRE50_READINESS_REPORT.md",
+      " M artifacts/pre50/dashboard/PERF_50D.json",
+      " M artifacts/rimapi_live/benchmark.json",
+      " M artifacts/rimapi_live/strategic_epoch_real_needle_2.0day.json",
+      " M artifacts/soak50/READY_FOR_SOAK50.md",
+      " M src/rimplayer/authorization.py",
+      " M src/rimplayer/cli.py",
+      " M src/rimplayer/config.py",
+      " M src/rimplayer/executor.py",
+      " M src/rimplayer/models.py",
+      " M src/rimplayer/planner/capability_router.py",
+      " M src/rimplayer/playbooks/crashlanded.py",
+      " M src/rimplayer/production.py",
+      " M src/rimplayer/qualification/actions.py",
+      " M src/rimplayer/verification.py"
+    ],
+    "src_tree": "b00f4ac56cb2e3e879ead530e8b3a66d1a675de1acae869062ebbcfedadfc943"
+  },
+  "profile_unchanged": true,
+  "base_saves_unchanged": true,
+  "wall_s": 483.3,
+  "evidence": {
+    "ledger_fire_evidence": {
+      "alerts": [
+        {
+          "label": "Toxic buildup",
+          "normalized_kind": "UNKNOWN_RIMWORLD_ALERT",
+          "explanation": "These colonists have serious toxic buildup:\n\n - Winnie\n\nMove them away from toxic sources.\n\nToxic buildup can be caused by many things including toxic fallout, tox gas, and polluted terrain.",
+          "first_seen_tick": 378477,
+          "last_seen_tick": 426554,
+          "cleared_tick": 426554,
+          "active": 0
+        },
+        {
+          "label": "Low food",
+          "normalized_kind": "FOOD_LOW",
+          "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 2\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+          "first_seen_tick": 378477,
+          "last_seen_tick": 517454,
+          "cleared_tick": null,
+          "active": 1
+        },
+        {
+          "label": "2 colonists idle",
+          "normalized_kind": "IDLE",
+          "explanation": "These colonists are wandering idly:\n  - Winnie\r\n  - Speedy\n\nYou should probably find them something productive to do.",
+          "first_seen_tick": 378477,
+          "last_seen_tick": 395427,
+          "cleared_tick": 395427,
+          "active": 0
+        },
+        {
+          "label": "Low medicine",
+          "normalized_kind": "UNKNOWN_RIMWORLD_ALERT",
+          "explanation": "You have no medicine left in storage.\n\nBuy more medicine from traders.",
+          "first_seen_tick": 378477,
+          "last_seen_tick": 517454,
+          "cleared_tick": null,
+          "active": 1
+        },
+        {
+          "label": "Need warm clothes",
+          "normalized_kind": "UNKNOWN_RIMWORLD_ALERT",
+          "explanation": "At least 1 of your colonists will lack warm clothes when the cold season comes.\n\nThe outdoor temperature is going to reach -13C.\n\nYou can tailor warm clothes at the tailoring bench, or buy them from traders.",
+          "first_seen_tick": 378477,
+          "last_seen_tick": 517454,
+          "cleared_tick": null,
+          "active": 1
+        },
+        {
+          "label": "Colonist left unburied",
+          "normalized_kind": "UNBURIED",
+          "explanation": "A colonist is left unburied.\n\nThis may negatively affect your colonists' mood.",
+          "first_seen_tick": 378477,
+          "last_seen_tick": 517454,
+          "cleared_tick": null,
+          "active": 1
+        },
+        {
+          "label": "Hunter lacks suitable weapon",
+          "normalized_kind": "UNKNOWN_RIMWORLD_ALERT",
+          "explanation": "A colonist is assigned to work as a hunter but does not have a ranged weapon appropriate for hunting.\n\nThey will not hunt until they are carrying an appropriate weapon.\n\nThe following colonists are assigned as hunters and need suitable ranged weapons:\n  - Winnie",
+          "first_seen_tick": 378477,
+          "last_seen_tick": 392791,
+          "cleared_tick": 392791,
+          "active": 0
+        },
+        {
+          "label": "Need meal source",
+          "normalized_kind": "NO_FOOD_SOURCE",
+          "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+          "first_seen_tick": 378477,
+          "last_seen_tick": 517454,
+          "cleared_tick": null,
+          "active": 1
+        },
+        {
+          "label": "1 colonists idle",
+          "normalized_kind": "IDLE",
+          "explanation": "These colonists are wandering idly:\n  - Speedy\n\nYou should probably find them something productive to do.",
+          "first_seen_tick": 395427,
+          "last_seen_tick": 401387,
+          "cleared_tick": 401387,
+          "active": 0
+        },
+        {
+          "label": "Hunter lacks suitable weapon",
+          "normalized_kind": "UNKNOWN_RIMWORLD_ALERT",
+          "explanation": "A colonist is assigned to work as a hunter but does not have a ranged weapon appropriate for hunting.\n\nThey will not hunt until they are carrying an appropriate weapon.\n\nThe following colonists are assigned as hunters and need suitable ranged weapons:\n  - Speedy",
+          "first_seen_tick": 397749,
+          "last_seen_tick": 399994,
+          "cleared_tick": 399994,
+          "active": 0
+        },
+        {
+          "label": "1 colonists idle",
+          "normalized_kind": "IDLE",
+          "explanation": "These colonists are wandering idly:\n  - Winnie\n\nYou should probably find them something productive to do.",
+          "first_seen_tick": 414496,
+          "last_seen_tick": 418631,
+          "cleared_tick": 418631,
+          "active": 0
+        },
+        {
+          "label": "2 colonists idle",
+          "normalized_kind": "IDLE",
+          "explanation": "These colonists are wandering idly:\n  - Winnie\r\n  - Speedy\n\nYou should probably find them something productive to do.",
+          "first_seen_tick": 420794,
+          "last_seen_tick": 441073,
+          "cleared_tick": 441073,
+          "active": 0
+        },
+        {
+          "label": "2 colonists idle",
+          "normalized_kind": "IDLE",
+          "explanation": "These colonists are wandering idly:\n  - Winnie\r\n  - Speedy\n\nYou should probably find them something productive to do.",
+          "first_seen_tick": 441073,
+          "last_seen_tick": 442466,
+          "cleared_tick": 442466,
+          "active": 0
+        },
+        {
+          "label": "1 colonists idle",
+          "normalized_kind": "IDLE",
+          "explanation": "These colonists are wandering idly:\n  - Speedy\n\nYou should probably find them something productive to do.",
+          "first_seen_tick": 442466,
+          "last_seen_tick": 445485,
+          "cleared_tick": 445485,
+          "active": 0
+        },
+        {
+          "label": "Minor break risk",
+          "normalized_kind": "MENTAL_BREAK_RISK",
+          "explanation": "These colonists are in a poor mood and may have a minor mental break at any time:\n  - Winnie\r\n\r\nCheck these colonists' Needs tab to see what's bothering them.\n\nTo make colonists feel better, you can do things like make them fancy meals, give them more recreation hours per day an\u2026",
+          "first_seen_tick": 446896,
+          "last_seen_tick": 448299,
+          "cleared_tick": 448299,
+          "active": 0
+        },
+        {
+          "label": "1 colonists idle",
+          "normalized_kind": "IDLE",
+          "explanation": "These colonists are wandering idly:\n  - Speedy\n\nYou should probably find them something productive to do.",
+          "first_seen_tick": 446896,
+          "last_seen_tick": 461069,
+          "cleared_tick": 461069,
+          "active": 0
+        },
+        {
+          "label": "Minor break risk",
+          "normalized_kind": "MENTAL_BREAK_RISK",
+          "explanation": "These colonists are in a poor mood and may have a minor mental break at any time:\n  - Winnie\r\n\r\nCheck these colonists' Needs tab to see what's bothering them.\n\nTo make colonists feel better, you can do things like make them fancy meals, give them more recreation hours per day an\u2026",
+          "first_seen_tick": 449722,
+          "last_seen_tick": 453558,
+          "cleared_tick": 453558,
+          "active": 0
+        },
+        {
+          "label": "Minor break risk",
+          "normalized_kind": "MENTAL_BREAK_RISK",
+          "explanation": "These colonists are in a poor mood and may have a minor mental break at any time:\n  - Winnie\r\n\r\nCheck these colonists' Needs tab to see what's bothering them.\n\nTo make colonists feel better, you can do things like make them fancy meals, give them more recreation hours per day an\u2026",
+          "first_seen_tick": 461069,
+          "last_seen_tick": 511776,
+          "cleared_tick": 511776,
+          "active": 0
+        },
+        {
+          "label": "1 colonists idle",
+          "normalized_kind": "IDLE",
+          "explanation": "These colonists are wandering idly:\n  - Speedy\n\nYou should probably find them something productive to do.",
+          "first_seen_tick": 480132,
+          "last_seen_tick": 517454,
+          "cleared_tick": null,
+          "active": 1
+        },
+        {
+          "label": "Medical treatment needed",
+          "normalized_kind": "NEEDS_TREATMENT",
+          "explanation": "These people need medical treatment. Without it, they may die of their wounds, or their wounds may become permanent.\n  - Winnie\n\nTreat them by sending them to a medical bed.\n\n(First, assign a medical bed by selecting it and toggling it into a medical bed. Then, select the wounde\u2026",
+          "first_seen_tick": 493948,
+          "last_seen_tick": 499889,
+          "cleared_tick": 499889,
+          "active": 0
+        },
+        {
+          "label": "Major break risk",
+          "normalized_kind": "MAJOR_BREAK_RISK",
+          "explanation": "These colonists are in a very poor mood and may have a major mental break at any time:\n  - Winnie\r\n\r\nCheck these colonists' Needs tab to see what's bothering them.\n\nTo make colonists feel better, you can do things like make them fancy meals, give them more recreation hours per d\u2026",
+          "first_seen_tick": 511776,
+          "last_seen_tick": 517454,
+          "cleared_tick": null,
+          "active": 1
+        },
+        {
+          "label": "Medical treatment needed",
+          "normalized_kind": "NEEDS_TREATMENT",
+          "explanation": "These people need medical treatment. Without it, they may die of their wounds, or their wounds may become permanent.\n  - Winnie\n\nTreat them by sending them to a medical bed.\n\n(First, assign a medical bed by selecting it and toggling it into a medical bed. Then, select the wounde\u2026",
+          "first_seen_tick": 517454,
+          "last_seen_tick": 517454,
+          "cleared_tick": null,
+          "active": 1
+        }
+      ],
+      "firefighter_reflex_rows": [],
+      "fire_alert_readings": 0,
+      "fire_alert_readings_true": 0,
+      "fire_alert_true_outside_fire_windows": 0,
+      "monitoring_active": false
+    },
+    "firefighter_rows": [],
+    "firefighter_delivered_per_pawn": {},
+    "deferred_p5_p8_total": 0,
+    "deferred_p5_p8_within_2500_ticks_of_fire_write_same_pawn": [],
+    "safety_scan": {
+      "delivered_semantics_not_allowlisted": [],
+      "mutation_routes_used": [
+        "POST /api/v1/colonist/work-priority",
+        "POST /api/v1/game/load",
+        "POST /api/v1/game/quit",
+        "POST /api/v1/game/save",
+        "POST /api/v1/game/speed",
+        "POST /api/v1/order/designate/area",
+        "POST /api/v1/pawn/job",
+        "POST /api/v1/things/set-forbidden"
+      ],
+      "dialog_mutation_rows": 0,
+      "dialog_mutation_attempt_rows": 0,
+      "dialog_mutation_detail": [],
+      "advance_commitment_rows": 0,
+      "actions_total": 188,
+      "actions_by_source": {
+        "saves": 6,
+        "night_run_tps_gate": 1,
+        "demo": 1,
+        "reflexes": 3,
+        "production": 154,
+        "day0": 22,
+        "night_run_harness_stop": 1
+      }
+    },
+    "controller_request_routes": [],
+    "controller_used_test_routes": [],
+    "log_counts": {
+      "paused_unknown": 0,
+      "blocking_dialog": 0,
+      "focus_calls": 0,
+      "stall_candidate": 0,
+      "engineering_terminal": 0,
+      "controller_crash": 0,
+      "traceback": 0,
+      "commitments_enabled": 0,
+      "commitment_failures": 0,
+      "commitment_action_failures": 0,
+      "monitoring_enabled": 0,
+      "monitoring_failures": 0,
+      "council_truncated": 0,
+      "slot_binding": 0,
+      "needle_loaded_16l": 1,
+      "needle_loaded_other": 0
+    },
+    "fire_thaw_flag_log": false,
+    "live_alert_labels_seen": [
+      "1 colonists idle",
+      "2 colonists idle",
+      "Colonist left unburied",
+      "Hunter lacks suitable weapon",
+      "Low food",
+      "Low medicine",
+      "Major break risk",
+      "Medical treatment needed",
+      "Minor break risk",
+      "Need meal source",
+      "Need warm clothes",
+      "Toxic buildup"
+    ],
+    "live_fire_alert_labels": {},
+    "live_fire_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "live_derived_fire_true_samples": 0,
+    "live_derived_fire_true_ticks": [],
+    "ledger_fire_alerts": [],
+    "in_run_tps_from_samples": 394.2,
+    "live_jobs_seen": [],
+    "samples": 36,
+    "tick_first": 375075,
+    "tick_last": 515326
+  },
+  "verdict": {
+    "verdict": "PASS",
+    "criteria": {
+      "F1": "PASS",
+      "F4": true,
+      "F5": true,
+      "F7": true,
+      "need_meal_source_seen": true,
+      "monitoring_readings": 0,
+      "F1_monitoring_fire_alert_readings": "NOT_EXERCISED: MonitoringRuntime is built only with council_enabled (cloud); --no-ai run",
+      "F1_derived_flag_replay_true_samples": 0
+    },
+    "tps_pre": 360.0,
+    "tps_post": 60.0,
+    "reasons": [
+      "fire_l1=PASS"
+    ]
+  },
+  "finished_utc": "2026-09-29T09:32:58.643379+00:00",
+  "reharvest_utc": "2026-09-29T09:34:32.848897+00:00"
+}

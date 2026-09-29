@@ -1,0 +1,601 @@
+{
+  "mode": "L2",
+  "started_utc": "2026-09-29T09:41:57.923394+00:00",
+  "wall_cap_s": 600.0,
+  "base_save": "v21_base_manualprio",
+  "base_save_sha256": "6e487aef8da536aa6375a71880b2754122f09402ccc55b91dff0578da6694941",
+  "prefix": "nightfireL2_",
+  "static_before": {
+    "modsconfig_order": [
+      "brrainz.harmony",
+      "ludeon.rimworld",
+      "ludeon.rimworld.royalty",
+      "ludeon.rimworld.ideology",
+      "ludeon.rimworld.biotech",
+      "ludeon.rimworld.anomaly",
+      "redeyedev.rimapi",
+      "rimplayer.bridge"
+    ],
+    "modsconfig_exact": true,
+    "prefs": {
+      "automaticPauseMode": "Never",
+      "pauseOnLoad": "False",
+      "runInBackground": "True"
+    },
+    "prefs_pinned": true,
+    "rimapi_dll_pinned": true,
+    "base_saves_match": {
+      "gateb_frozen_base": true,
+      "v21_base_manualprio": true
+    },
+    "normal_profile_sha": "ff3f6033af1e7d99d3981d2698cc39d5126cfd07687cb4e53bc5b795808dce3c",
+    "git_head": "c3d4fd887b1653f59212e994dad53a94af4e6be2",
+    "git_status_tracked": [
+      "M artifacts/kb_integration/perf.json",
+      " M artifacts/pre50/PRE50_READINESS_REPORT.md",
+      " M artifacts/pre50/dashboard/PERF_50D.json",
+      " M artifacts/rimapi_live/benchmark.json",
+      " M artifacts/rimapi_live/strategic_epoch_real_needle_2.0day.json",
+      " M artifacts/soak50/READY_FOR_SOAK50.md",
+      " M docs/adr/ADR-V2_1-FIRE-DOMAIN-01.md"
+    ],
+    "src_tree": "b00f4ac56cb2e3e879ead530e8b3a66d1a675de1acae869062ebbcfedadfc943"
+  },
+  "lock": {
+    "acquired": true,
+    "polls": 0,
+    "waited_s": 0.0,
+    "body": "{\"task\": \"fire_thaw_L2\", \"pid\": 70728, \"start_utc\": \"2026-09-29T09:41:58.116758+00:00\"}"
+  },
+  "disposable_save": "nightfireL2_A",
+  "launch_load": {
+    "exit_code": 0,
+    "started_utc": "2026-09-29T09:41:59.200411+00:00",
+    "save_name": "nightfireL2_A",
+    "ledger_db": "D:\\Rim_worldplayer\\artifacts\\fire_thaw\\20260929_145322\\L2\\ledger\\rimplayer.sqlite3",
+    "focus_calls": 0,
+    "mouse_keyboard_input": 0,
+    "dialog_dismiss": 0,
+    "isolated_ne_user_profile": true,
+    "ok": true,
+    "save_sha256_before_launch": "6e487aef8da536aa6375a71880b2754122f09402ccc55b91dff0578da6694941",
+    "modsconfig_order_exact": true,
+    "launch_utc": "2026-09-29T09:41:59.381443+00:00",
+    "prefs_policy": {
+      "path": "D:\\Rim_worldplayer\\runtime\\rimworld_data\\Config\\Prefs.xml",
+      "created": false,
+      "changed": false,
+      "changed_keys": [],
+      "before": {
+        "automaticPauseMode": "Never",
+        "pauseOnLoad": "False",
+        "runInBackground": "True"
+      },
+      "after": {
+        "automaticPauseMode": "Never",
+        "pauseOnLoad": "False",
+        "runInBackground": "True"
+      },
+      "sha256": "22c567786e11f534766bc430d95e05c2da5d8948dc490f537543ee70e2e28b93"
+    },
+    "popen_pid": 39920,
+    "phase_elapsed_s": {
+      "pid": 0.5,
+      "port": 24.3,
+      "window": 1.7
+    },
+    "rimapi_version": {
+      "rim_world_version": "1.5.4063",
+      "mod_version": "1.10.0",
+      "api_version": "v1"
+    },
+    "rimapi_ready": true,
+    "rimapi_ready_elapsed_s": 25.9,
+    "playable_before_load": false,
+    "load_begin_utc": "2026-09-29T09:42:35.306501+00:00",
+    "load_result": "ACCEPTED_PENDING",
+    "load_api_error": null,
+    "playable_after_load": true,
+    "load_to_playable_s": 11.9,
+    "post_load_state": {
+      "game_tick": 361953,
+      "living_colonists": 2,
+      "paused": false,
+      "program_state": "Playing",
+      "windows": [
+        "ImmediateWindow",
+        "EditWindow_Log",
+        "ImmediateWindow"
+      ]
+    },
+    "provenance_reasserted_for_pid": 39920,
+    "prefs_values_after_load": {
+      "automaticPauseMode": "Never",
+      "pauseOnLoad": "False",
+      "runInBackground": "True"
+    },
+    "save_sha256_after_load": "6e487aef8da536aa6375a71880b2754122f09402ccc55b91dff0578da6694941",
+    "window_final": {
+      "hwnd": 1246852,
+      "pid": 39920,
+      "is_iconic": false,
+      "is_foreground": false
+    },
+    "finished_utc": "2026-09-29T09:42:48.030388+00:00",
+    "elapsed_s": 48.8
+  },
+  "tps_pre": {
+    "exit_code": 0,
+    "decision": "PASS",
+    "tps": 360.1,
+    "window_s": 30.22,
+    "ticks": 10882,
+    "segment_tps_min": 359.8,
+    "segment_tps_max": 360.5,
+    "set_speed_result": "SUCCESS"
+  },
+  "plants_probe": {
+    "route": "/api/v1/map/plants",
+    "elapsed_s": 0.2,
+    "rows": 7159,
+    "error": null,
+    "row_keys": [
+      "categories",
+      "def_name",
+      "hit_points",
+      "is_forbidden",
+      "label",
+      "market_value",
+      "max_hit_points",
+      "position",
+      "quality",
+      "rotation",
+      "size",
+      "stack_count",
+      "thing_id"
+    ],
+    "row_sample": {
+      "thing_id": 11330,
+      "def_name": "Plant_Grass",
+      "label": "grass",
+      "categories": [
+        "Plants"
+      ],
+      "position": {
+        "x": 5,
+        "y": 0,
+        "z": 193
+      },
+      "rotation": 0,
+      "size": {
+        "x": 1,
+        "y": 0,
+        "z": 1
+      },
+      "stack_count": 1,
+      "market_value": 0.0,
+      "is_forbidden": false,
+      "quality": -1,
+      "hit_points": 85,
+      "max_hit_points": 85
+    }
+  },
+  "controller": {
+    "pid": 28900,
+    "spawn_utc": "2026-09-29T09:43:24.881986+00:00",
+    "cmd": "-u -m rimplayer run --no-ai --max-days 50",
+    "flags": {
+      "FIRE_THAW_ENABLED": "true",
+      "MONITORING_ENABLED": "true",
+      "COUNCIL_ENABLED": "false",
+      "COMMITMENTS_ENABLED": "false",
+      "COMMITMENT_ACTIONS_ENABLED": "false",
+      "NEEDLE_COMMITMENT_SCHEMA_ENABLED": "false"
+    },
+    "budget_s": 363.1,
+    "exit_code": 1,
+    "stop_reason": "FIRE_OUT_CONFIRMED",
+    "wall_s": 57.9,
+    "end_utc": "2026-09-29T09:44:22.798732+00:00",
+    "samples": 8,
+    "ignite": {
+      "log_tag": "TEST_SCENARIO_SETUP",
+      "via_action_executor": false,
+      "route": "/api/extensions/rimplayer-test/fire",
+      "guard": {
+        "isolated_ne_user_profile": true,
+        "bot_disposable_session": true,
+        "loopback": true,
+        "ok": true
+      },
+      "save": "nightfireL2_A",
+      "health": {
+        "extension": "rimplayer-test",
+        "status": "ok",
+        "capability": "clear-raid,injure,fire,extinguish-fire,list-fires,food-deplete,clear-manhunters,set-temperature,clear-temperature,create-power-fixture,destroy-power-fixture,create-temperature-shelter-fixture,destroy-temperature-shelter-fixture",
+        "capabilities": [
+          "clear-raid",
+          "injure",
+          "fire",
+          "extinguish-fire",
+          "list-fires",
+          "food-deplete",
+          "clear-manhunters",
+          "set-temperature",
+          "clear-temperature",
+          "create-power-fixture",
+          "destroy-power-fixture",
+          "create-temperature-shelter-fixture",
+          "destroy-temperature-shelter-fixture"
+        ]
+      },
+      "fires_before": {
+        "map_id": 0,
+        "fire_count": 0,
+        "fires": [],
+        "extension": "rimplayer-test",
+        "capability": "list-fires"
+      },
+      "plant_cells_known": 7159,
+      "plant_candidates": 125,
+      "attempts": [
+        {
+          "body": {
+            "map_id": 0,
+            "x": 127,
+            "z": 121,
+            "size": 0.5
+          },
+          "ok": true,
+          "http_status": 200,
+          "error": null,
+          "response": {
+            "map_id": 0,
+            "x": 127,
+            "z": 121,
+            "size": 0.5,
+            "fires_at_cell_before": 0,
+            "fires_at_cell_after": 1,
+            "started": true,
+            "home_marked": 0,
+            "extension": "rimplayer-test",
+            "capability": "fire"
+          },
+          "plant": "Plant_Grass"
+        }
+      ],
+      "ignited": true,
+      "utc": "2026-09-29T09:44:18.372111+00:00"
+    }
+  },
+  "stop_after": {
+    "exit_code": 0,
+    "started_utc": "2026-09-29T09:44:23.420569+00:00",
+    "pids_before": [
+      39920
+    ],
+    "focus_calls": 0,
+    "rimapi_reachable": true,
+    "tick_probe": {
+      "valid": true,
+      "reason": null,
+      "samples": 5,
+      "window_s": 20.14,
+      "ticks": 9742,
+      "tps": 483.6,
+      "segment_tps_min": 359.9,
+      "segment_tps_max": 712.9,
+      "first_tick": 395657,
+      "last_tick": 405399,
+      "samples_raw": [
+        {
+          "utc": "2026-09-29T09:44:23.931211+00:00",
+          "ok": true,
+          "tick": 395657,
+          "paused": false,
+          "speed": null
+        },
+        {
+          "utc": "2026-09-29T09:44:28.966185+00:00",
+          "ok": true,
+          "tick": 397469,
+          "paused": false,
+          "speed": null
+        },
+        {
+          "utc": "2026-09-29T09:44:34.001900+00:00",
+          "ok": true,
+          "tick": 399282,
+          "paused": false,
+          "speed": null
+        },
+        {
+          "utc": "2026-09-29T09:44:39.040290+00:00",
+          "ok": true,
+          "tick": 401809,
+          "paused": false,
+          "speed": null
+        },
+        {
+          "utc": "2026-09-29T09:44:44.075612+00:00",
+          "ok": true,
+          "tick": 405399,
+          "paused": false,
+          "speed": null
+        }
+      ],
+      "advancing": true
+    },
+    "quit_result": "ACCEPTED_PENDING",
+    "exited_gracefully": true,
+    "pids_after": [],
+    "result": "STOPPED",
+    "elapsed_s": 23.3,
+    "finished_utc": "2026-09-29T09:44:46.730692+00:00"
+  },
+  "tps_post": 483.6,
+  "rimworld_pids_after": [],
+  "disposables_deleted": [
+    "nightfireL2_A.rws"
+  ],
+  "lock_released": true,
+  "static_after": {
+    "modsconfig_order": [
+      "brrainz.harmony",
+      "ludeon.rimworld",
+      "ludeon.rimworld.royalty",
+      "ludeon.rimworld.ideology",
+      "ludeon.rimworld.biotech",
+      "ludeon.rimworld.anomaly",
+      "redeyedev.rimapi",
+      "rimplayer.bridge"
+    ],
+    "modsconfig_exact": true,
+    "prefs": {
+      "automaticPauseMode": "Never",
+      "pauseOnLoad": "False",
+      "runInBackground": "True"
+    },
+    "prefs_pinned": true,
+    "rimapi_dll_pinned": true,
+    "base_saves_match": {
+      "gateb_frozen_base": true,
+      "v21_base_manualprio": true
+    },
+    "normal_profile_sha": "ff3f6033af1e7d99d3981d2698cc39d5126cfd07687cb4e53bc5b795808dce3c",
+    "git_head": "c3d4fd887b1653f59212e994dad53a94af4e6be2",
+    "git_status_tracked": [
+      "M artifacts/kb_integration/perf.json",
+      " M artifacts/pre50/PRE50_READINESS_REPORT.md",
+      " M artifacts/pre50/dashboard/PERF_50D.json",
+      " M artifacts/rimapi_live/benchmark.json",
+      " M artifacts/rimapi_live/strategic_epoch_real_needle_2.0day.json",
+      " M artifacts/soak50/READY_FOR_SOAK50.md",
+      " M docs/adr/ADR-V2_1-FIRE-DOMAIN-01.md"
+    ],
+    "src_tree": "b00f4ac56cb2e3e879ead530e8b3a66d1a675de1acae869062ebbcfedadfc943"
+  },
+  "profile_unchanged": true,
+  "base_saves_unchanged": true,
+  "wall_s": 169.5,
+  "evidence": {
+    "ledger_fire_evidence": {
+      "alerts": [
+        {
+          "label": "Toxic buildup",
+          "normalized_kind": "UNKNOWN_RIMWORLD_ALERT",
+          "explanation": "These colonists have serious toxic buildup:\n\n - Winnie\n\nMove them away from toxic sources.\n\nToxic buildup can be caused by many things including toxic fallout, tox gas, and polluted terrain.",
+          "first_seen_tick": 377730,
+          "last_seen_tick": 393874,
+          "cleared_tick": null,
+          "active": 1
+        },
+        {
+          "label": "Low food",
+          "normalized_kind": "FOOD_LOW",
+          "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 2\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+          "first_seen_tick": 377730,
+          "last_seen_tick": 393874,
+          "cleared_tick": null,
+          "active": 1
+        },
+        {
+          "label": "Low medicine",
+          "normalized_kind": "UNKNOWN_RIMWORLD_ALERT",
+          "explanation": "You have no medicine left in storage.\n\nBuy more medicine from traders.",
+          "first_seen_tick": 377730,
+          "last_seen_tick": 393874,
+          "cleared_tick": null,
+          "active": 1
+        },
+        {
+          "label": "Need warm clothes",
+          "normalized_kind": "UNKNOWN_RIMWORLD_ALERT",
+          "explanation": "At least 1 of your colonists will lack warm clothes when the cold season comes.\n\nThe outdoor temperature is going to reach -13C.\n\nYou can tailor warm clothes at the tailoring bench, or buy them from traders.",
+          "first_seen_tick": 377730,
+          "last_seen_tick": 393874,
+          "cleared_tick": null,
+          "active": 1
+        },
+        {
+          "label": "Colonist left unburied",
+          "normalized_kind": "UNBURIED",
+          "explanation": "A colonist is left unburied.\n\nThis may negatively affect your colonists' mood.",
+          "first_seen_tick": 377730,
+          "last_seen_tick": 393874,
+          "cleared_tick": null,
+          "active": 1
+        },
+        {
+          "label": "Hunter lacks suitable weapon",
+          "normalized_kind": "UNKNOWN_RIMWORLD_ALERT",
+          "explanation": "A colonist is assigned to work as a hunter but does not have a ranged weapon appropriate for hunting.\n\nThey will not hunt until they are carrying an appropriate weapon.\n\nThe following colonists are assigned as hunters and need suitable ranged weapons:\n  - Winnie",
+          "first_seen_tick": 377730,
+          "last_seen_tick": 391379,
+          "cleared_tick": 391379,
+          "active": 0
+        },
+        {
+          "label": "Need meal source",
+          "normalized_kind": "NO_FOOD_SOURCE",
+          "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+          "first_seen_tick": 377730,
+          "last_seen_tick": 393874,
+          "cleared_tick": null,
+          "active": 1
+        },
+        {
+          "label": "2 colonists idle",
+          "normalized_kind": "IDLE",
+          "explanation": "These colonists are wandering idly:\n  - Winnie\r\n  - Speedy\n\nYou should probably find them something productive to do.",
+          "first_seen_tick": 377730,
+          "last_seen_tick": 393874,
+          "cleared_tick": 393874,
+          "active": 0
+        },
+        {
+          "label": "1 colonists idle",
+          "normalized_kind": "IDLE",
+          "explanation": "These colonists are wandering idly:\n  - Speedy\n\nYou should probably find them something productive to do.",
+          "first_seen_tick": 393874,
+          "last_seen_tick": 393874,
+          "cleared_tick": null,
+          "active": 1
+        },
+        {
+          "label": "Fire!",
+          "normalized_kind": "FIRE_ACTIVE",
+          "explanation": "There is a fire in the home area.",
+          "first_seen_tick": 393874,
+          "last_seen_tick": 393874,
+          "cleared_tick": null,
+          "active": 1
+        }
+      ],
+      "firefighter_reflex_rows": [],
+      "fire_alert_readings": 0,
+      "fire_alert_readings_true": 0,
+      "fire_alert_true_outside_fire_windows": 0,
+      "monitoring_active": false
+    },
+    "firefighter_rows": [],
+    "firefighter_delivered_per_pawn": {},
+    "deferred_p5_p8_total": 0,
+    "deferred_p5_p8_within_2500_ticks_of_fire_write_same_pawn": [],
+    "safety_scan": {
+      "delivered_semantics_not_allowlisted": [],
+      "mutation_routes_used": [
+        "POST /api/v1/colonist/work-priority",
+        "POST /api/v1/game/load",
+        "POST /api/v1/game/quit",
+        "POST /api/v1/game/save",
+        "POST /api/v1/game/speed",
+        "POST /api/v1/order/designate/area",
+        "POST /api/v1/pawn/job",
+        "POST /api/v1/things/set-forbidden"
+      ],
+      "dialog_mutation_rows": 0,
+      "dialog_mutation_attempt_rows": 0,
+      "dialog_mutation_detail": [],
+      "advance_commitment_rows": 0,
+      "actions_total": 40,
+      "actions_by_source": {
+        "saves": 2,
+        "night_run_tps_gate": 1,
+        "demo": 1,
+        "reflexes": 3,
+        "production": 12,
+        "day0": 20,
+        "night_run_harness_stop": 1
+      }
+    },
+    "controller_request_routes": [],
+    "controller_used_test_routes": [],
+    "log_counts": {
+      "paused_unknown": 0,
+      "blocking_dialog": 0,
+      "focus_calls": 0,
+      "stall_candidate": 0,
+      "engineering_terminal": 0,
+      "controller_crash": 0,
+      "traceback": 0,
+      "commitments_enabled": 0,
+      "commitment_failures": 0,
+      "commitment_action_failures": 0,
+      "monitoring_enabled": 0,
+      "monitoring_failures": 0,
+      "council_truncated": 0,
+      "slot_binding": 0,
+      "needle_loaded_16l": 1,
+      "needle_loaded_other": 0
+    },
+    "fire_thaw_flag_log": false,
+    "live_alert_labels_seen": [
+      "1 colonists idle",
+      "2 colonists idle",
+      "Colonist left unburied",
+      "Hunter lacks suitable weapon",
+      "Low food",
+      "Low medicine",
+      "Need meal source",
+      "Need warm clothes",
+      "Toxic buildup"
+    ],
+    "live_fire_alert_labels": {},
+    "live_fire_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "live_derived_fire_true_samples": 0,
+    "live_derived_fire_true_ticks": [],
+    "ledger_fire_alerts": [
+      {
+        "label": "Fire!",
+        "normalized_kind": "FIRE_ACTIVE",
+        "explanation": "There is a fire in the home area.",
+        "first_seen_tick": 393874,
+        "last_seen_tick": 393874,
+        "cleared_tick": null,
+        "active": 1
+      }
+    ],
+    "in_run_tps_from_samples": 351.9,
+    "live_jobs_seen": [
+      "Equip",
+      "GotoWander",
+      "Ingest",
+      "Reading",
+      "Wait_Wander"
+    ],
+    "samples": 8,
+    "tick_first": 374996,
+    "tick_last": 395230
+  },
+  "verdict": {
+    "verdict": "PARTIAL_FIRE_OUT_UNFOUGHT",
+    "criteria": {
+      "ignited": true,
+      "fire_seen": true,
+      "F2_fire_alert_or_flag": true,
+      "controller_observed_fire": true,
+      "F6_fire_out": true,
+      "firefighting_jobs_seen": [],
+      "F4": true,
+      "F5": true,
+      "F7": true,
+      "harness_extinguish_calls": 0
+    },
+    "tps_pre": 360.1,
+    "tps_post": 483.6,
+    "reasons": [
+      "fire went out with no colonist firefighting job observed (burned out / no fuel)"
+    ]
+  },
+  "finished_utc": "2026-09-29T09:44:47.428314+00:00"
+}

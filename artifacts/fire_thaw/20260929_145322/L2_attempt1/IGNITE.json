@@ -1,0 +1,77 @@
+{
+  "log_tag": "TEST_SCENARIO_SETUP",
+  "via_action_executor": false,
+  "route": "/api/extensions/rimplayer-test/fire",
+  "guard": {
+    "isolated_ne_user_profile": true,
+    "bot_disposable_session": true,
+    "loopback": true,
+    "ok": true
+  },
+  "save": "nightfireL2_A",
+  "health": {
+    "extension": "rimplayer-test",
+    "status": "ok",
+    "capability": "clear-raid,injure,fire,extinguish-fire,list-fires,food-deplete,clear-manhunters,set-temperature,clear-temperature,create-power-fixture,destroy-power-fixture,create-temperature-shelter-fixture,destroy-temperature-shelter-fixture",
+    "capabilities": [
+      "clear-raid",
+      "injure",
+      "fire",
+      "extinguish-fire",
+      "list-fires",
+      "food-deplete",
+      "clear-manhunters",
+      "set-temperature",
+      "clear-temperature",
+      "create-power-fixture",
+      "destroy-power-fixture",
+      "create-temperature-shelter-fixture",
+      "destroy-temperature-shelter-fixture"
+    ]
+  },
+  "fires_before": {
+    "map_id": 0,
+    "fire_count": 0,
+    "fires": [],
+    "extension": "rimplayer-test",
+    "capability": "list-fires"
+  },
+  "plant_cells_known": 0,
+  "safe_cell": {
+    "ok": true,
+    "center": {
+      "x": 127,
+      "z": 117
+    },
+    "candidates_considered": 16,
+    "reason": null
+  },
+  "attempts": [
+    {
+      "body": {
+        "map_id": 0,
+        "x": 125,
+        "z": 117,
+        "size": 0.5
+      },
+      "ok": true,
+      "http_status": 200,
+      "error": null,
+      "response": {
+        "map_id": 0,
+        "x": 125,
+        "z": 117,
+        "size": 0.5,
+        "fires_at_cell_before": 0,
+        "fires_at_cell_after": 1,
+        "started": true,
+        "home_marked": 20,
+        "extension": "rimplayer-test",
+        "capability": "fire"
+      },
+      "cell_has_plant": false
+    }
+  ],
+  "ignited": true,
+  "utc": "2026-09-29T09:38:51.088997+00:00"
+}

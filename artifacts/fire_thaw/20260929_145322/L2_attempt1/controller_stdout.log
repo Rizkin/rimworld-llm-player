@@ -1,0 +1,20 @@
+2026-09-29 15:07:57,709 INFO rimplayer.launcher isolated savedatafolder=D:\Rim_worldplayer\runtime\rimworld_data provenance=BOT_DISPOSABLE_TEST
+2026-09-29 15:07:57,967 INFO rimplayer.lifecycle attaching to running RimWorld process
+2026-09-29 15:07:58,436 INFO rimplayer.lifecycle window policy run_in_background=True focus_called=False foreground=False
+2026-09-29 15:07:58,772 INFO rimplayer.observer map playable program_state=Playing tick=375109 map_id=0
+2026-09-29 15:07:59,556 INFO rimplayer.observer map playable program_state=Playing tick=375382 map_id=0
+2026-09-29 15:08:03,626 INFO rimplayer.planner.needle Needle 3 loaded status=REAL_LOCAL_AI_16L weights=D:\Rim_worldplayer\runtime\models\needle3_16L.cact layers=16
+2026-09-29 15:08:04,264 INFO rimplayer.loop intelligence startup refresh snapshot=9fe711bc-8c84-43b1-bd00-8ed057555c53 rows=16 ms=53.3
+2026-09-29 15:08:07,993 INFO rimplayer.loop d6 t377705 spd=1 pop=2 food=6.7d temp=14.36315 hostiles=0 med=0 intent=set_work_priority:ALREADY_SATISFIED strategy=deterministic route=none needle=None ai=none save=nightfireL2_A last=set_work_priority:ALREADY_SATISFIED wd=None
+2026-09-29 15:08:25,075 WARNING rimplayer.executor API refused POST /api/v1/pawn/job: Target thing not found: 11280
+2026-09-29 15:08:32,084 WARNING rimplayer.executor API refused POST /api/v1/pawn/job: Target thing not found: 11280
+2026-09-29 15:08:34,505 INFO rimplayer.saves VERIFIED_SAVE nightfireL2_A api=ACCEPTED_PENDING file=D:\Rim_worldplayer\runtime\rimworld_data\Saves\nightfireL2_A.rws bytes=5909313
+2026-09-29 15:08:37,276 WARNING rimplayer.executor API refused POST /api/v1/colonist/work-priority: Cannot set priority for disabled work type Growing on pawn Speedy
+2026-09-29 15:08:38,298 INFO rimplayer.loop d6 t388553 spd=1 pop=2 food=6.7d temp=15.1089468 hostiles=0 med=0 intent=set_work_priority:REJECTED strategy=deterministic route=none needle=None ai=none save=nightfireL2_A last=set_work_priority:REJECTED wd=None
+2026-09-29 15:08:42,519 WARNING rimplayer.executor API refused POST /api/v1/pawn/job: Target thing not found: 11278
+2026-09-29 15:08:43,343 WARNING rimplayer.executor API refused POST /api/v1/pawn/job: Target thing not found: 11278
+2026-09-29 15:08:45,646 INFO rimplayer.loop d6 t391567 spd=1 pop=2 food=6.7d temp=13.8334084 hostiles=0 med=0 intent=equip:REJECTED strategy=deterministic route=none needle=None ai=none save=nightfireL2_A last=equip:REJECTED wd=None
+2026-09-29 15:08:49,989 WARNING rimplayer.executor API refused POST /api/v1/pawn/job: Target thing not found: 11278
+2026-09-29 15:08:51,010 WARNING rimplayer.executor API refused POST /api/v1/pawn/job: Target thing not found: 11278
+2026-09-29 15:08:53,016 WARNING rimplayer.loop watchdog PENDING_ACTIONS_PAST_HORIZON: reconciled 2 overdue pending
+2026-09-29 15:08:53,252 INFO rimplayer.loop d6 t394297 spd=1 pop=2 food=6.7d temp=12.2110233 hostiles=0 med=0 intent=equip:REJECTED strategy=deterministic route=none needle=None ai=none save=nightfireL2_A last=equip:REJECTED wd=None

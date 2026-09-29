@@ -1,0 +1,26 @@
+{
+  "adr": "docs/adr/ADR-V2_1-FIRE-DOMAIN-01.md \u00a76 / \u00a77.2",
+  "mode": "L2",
+  "written_utc": "2026-09-29T09:49:04.463490+00:00",
+  "flags": {
+    "FIRE_THAW_ENABLED": "true",
+    "MONITORING_ENABLED": "true",
+    "COUNCIL_ENABLED": "false",
+    "COMMITMENTS_ENABLED": "false",
+    "COMMITMENT_ACTIONS_ENABLED": "false",
+    "NEEDLE_COMMITMENT_SCHEMA_ENABLED": "false"
+  },
+  "controller_cmd": "-u -m rimplayer run --no-ai --max-days 50",
+  "ignite": {
+    "prefer": "tree",
+    "fire_size": 1.0,
+    "fire_sample_s": 1.0,
+    "plant_r": [
+      8,
+      16
+    ]
+  },
+  "pass": "ignited by operator test route on a plant (fuel) cell; F2 fire-labelled alert/flag; controller ledger records the fire alert; a colonist firefighting job observed; F6 fire count reaches 0 with no harness extinguish; F4, F5, F7",
+  "tps_rule": "tps_pre < 300 => weak evidence, never PASS",
+  "wall_cap_s": 600.0
+}

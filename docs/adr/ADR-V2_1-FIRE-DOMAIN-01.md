@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | PROPOSED (2026-09-29). Exception: §4.1 detection shipped **unflagged** as a correctness fix in `29bc748` (operator answer to Q4, 2026-09-29). §4.2–§4.5 (guard, back-stop, `claim_ownership`, `fire_thaw_enabled`) are still not implemented and still need a GO. Operator answers are recorded in §12 |
+| Status | **ACCEPTED (2026-09-29): implemented, live L1 PASS and L2 PASS.** §4.1 detection shipped unflagged in `29bc748` (Q4). §4.2–§4.5 (guard, back-stop, `claim_ownership=False`, `fire_thaw_enabled`) are implemented in `39e9573` behind `fire_thaw_enabled`, default **OFF**. Default-ON needs a separate GO (§9). Live evidence covers F1, F2, F5, F6 and F7. The guard write path, the back-stop and the ownership change were not exercised live, because no Firefighter write was needed (§13.3). Operator answers are in §12, and the implementation and live record are in §13 |
 | Parent rule | ADR-V2.1-006 (locked domains require an explicit ownership ADR), ADR-V2.1-007 (silent success is a first-class defect), ADR-V2.1-005 ("explicitly not assumed available: … firefighting control"), spec §16 ("deferred until bridge or better API: … firefighting micro"), spec §34 (no guessed fire endpoints), spec §38 (locked domain modified without ADR / live test needing an unverified endpoint are global stops) |
 | Locked domain | `fire` — **no PROJECT_STATE §13 row**. PROJECT_STATE prose and `STEWARD_OWNERSHIP_TABLE.md` §4 treat it as LOCKED (conservative); `PRODUCTION_RELIANCE.json` records the fire reflex as `locked: false`. This ADR treats it as LOCKED. On acceptance the coordinator adds the §13 row (this ADR does not edit PROJECT_STATE) |
 | Blockers | `B-SILENT-SUCCESS` residual (1): "Firefighter reflex re-emits every observation … a back-stop needs its own ADR"; `B-NEXT-PHASE-GO` option (b) "fire-domain thaw ADR for a Firefighter reflex back-stop"; `B-WORK-PRIORITY-MODE` (interacts) |
@@ -343,6 +343,111 @@ alert extracts, `firefight:` ledger rows and `CLOSEOUT.json`.
 
 ### 12.3 Still open
 
-- Q1, Q3, Q6 unresolved; the rest of the ADR stays PROPOSED.
+- Q1 and Q6 unresolved. Q3 answered by the 2026-09-29 GO for the rest of the ADR (`claim_ownership=False`,
+  §13).
 - Q5 answered 2026-09-29 (later GO): `Firefighter` removed from the strategic work-type choices by
   `ADR-V2_1-HIERARCHY-THAW-04`. That is a hierarchy change; nothing in this fire ADR's §4.6 changed.
+
+## 13. Implementation and live record (2026-09-29)
+
+### 13.1 Implementation (`39e9573`, §4.6 files only)
+
+- `config.py`: `fire_thaw_enabled: bool = False` (env `FIRE_THAW_ENABLED`). No committed `.env` enables it.
+- `reflexes.py` (`reflex_intents(..., *, fire_thaw=False)`), fire block only. With the flag ON, the reflex
+  infers the work-priority mode once per observation (`infer_work_priority_mode`). For each capable pawn
+  it then applies these checks in order:
+  1. `_work_blocked` / `refused` keep precedence.
+  2. The §4.3 back-stop skips the pawn if `firefight:{pawn}` is in `blocked`.
+  3. The §4.2 guard skips it when `work_priority_readback` already satisfies
+     `work_priority_already_effective(current, 1, mode)`. In simple mode any present row counts; in
+     manual mode only a value of 1 counts. An unknown readback does not satisfy the guard, and the
+     back-stop bounds it.
+  4. §4.4: the intent is emitted with `claim_ownership=False`.
+
+  With the flag OFF the block is unchanged, including `claim_ownership=True`.
+- `loop.py`: `FIRE_BACKSTOP_PREFIX`, `note_fire_backstop`, and a `fire_backstop` set on `GameLoop`,
+  created only when the flag is True. A delivered `reflexes` `set_work_priority` result on a
+  `firefight:` key adds the key. Results that are not delivered (`DEFERRED`, `DEFERRED_PAUSED_UNKNOWN`,
+  `CIRCUIT_OPEN`, `CAPABILITY_MISSING`, `REJECTED`) do not, the same skip set as the food back-stop.
+  A `REJECTED` write still becomes `work:{pawn}:Firefighter` refused through Day-0. The set clears when
+  `fire_emergency` goes false, which ends the episode. `collect_deterministic_intents(...,
+  fire_backstop=)` joins it into `blocked` and passes `fire_thaw`. Both loop call sites (main tick and
+  `_execute_immediate`) are wired.
+- Not wired: `day0_start.py`, the qualification driver and regression scripts call
+  `collect_deterministic_intents` without `fire_backstop` and keep the flag-OFF behaviour.
+- No new route, DTO, allowlist entry, semantic or priority. The reflex emits only the existing
+  `set_work_priority` intent, and `ActionExecutor` stays the only writer.
+- Tests: `tests/unit/test_fire_thaw.py`, 57 tests covering every item in §7.1:
+  - flag default and flag-OFF invariance;
+  - the guard table per mode;
+  - the incapable path: one `REJECTED`, then refused;
+  - 1,000 observations give at most 1 emission per pair in both modes;
+  - a frozen readback stays bounded;
+  - back-stop feed, skip set and episode reset;
+  - `claim_ownership=False`, with a P8 intent on the same pawn not deferred (it is `DEFERRED` with the
+    flag OFF);
+  - intent shape and consumers.
+
+### 13.2 Live runs (`artifacts/fire_thaw/20260929_145322/`)
+
+Both runs used:
+- a disposable copy of `v21_base_manualprio` (sha `6e487aef…4941`) in the isolated `BOT_DISPOSABLE_TEST`
+  profile;
+- the exact 8-mod order and the pinned RIMAPI 1.10.0;
+- prefs `automaticPauseMode=Never`, `pauseOnLoad=False`, `runInBackground=True`;
+- `LIVE_RUN.lock` held for the whole run;
+- the controller `python -m rimplayer run --no-ai` with `FIRE_THAW_ENABLED=true`, as the only writer.
+
+After both runs the normal profile hash and the base saves were unchanged, and the disposables were
+deleted. Harness: `scripts/fire_live.py`.
+
+| Run | Wall | Ticks/s (pre / in-run / post) | Verdict |
+| --- | --- | --- | --- |
+| L1 no fire | 483 s (controller 367 s) | 360.0 / 394.2 / 60.0 (post-quit probe) | **PASS** |
+| L2 real fire, attempt 4 | 171 s | 360.0 / 352.5 / 456.0 | **PASS** |
+
+- **L1.** "Need meal source" (whose explanation mentions "campfire") was present throughout. The results:
+  - 0 fire-classified alerts;
+  - 0 `firefight:` rows;
+  - 0 P5–P8 `DEFERRED` rows;
+  - the derived-flag replay of the 36 live alert samples gave `fire_emergency` false in 36 of 36;
+  - only allowlisted mutation routes were used, and there were 0 test routes on the controller.
+  
+  F1's `fire.alert` monitoring sub-criterion is **NOT_EXERCISED**, because `MonitoringRuntime` exists
+  only when `council_enabled` is set. `--no-ai` therefore produced 0 readings, not 0 false readings.
+- **L2 ignition** was operator test setup only. The harness made one POST to the RimPlayerBridge test
+  route `/api/extensions/rimplayer-test/fire`. It never went through `ActionExecutor`, and no model saw
+  it. There were 0 extinguish calls. Plant cells came from one read-only `GET /api/v1/map/plants`
+  (7,179 rows) made by the harness before the controller started.
+- **L2 attempt 4** lit `Plant_Bush` at (126, 114) with size 1.0 at tick ≈ 393493:
+  - the controller ledger recorded `Fire!` as `FIRE_ACTIVE` at tick 393686 (F2 for the classifier);
+  - the fire grew to 1.25;
+  - colonist 670 ran `BeatFire`;
+  - the fire count reached 0 by tick 394317 and stayed 0 (F6).
+
+  F3, F4, F5 and F7 held, with 0 `firefight:` rows (see §13.3).
+- **Earlier L2 attempts** are kept as evidence and judged under the same stricter rule. Fire going out is
+  not enough: the rule also needs a controller observation and a firefighting job.
+
+  | Attempt | Cell | Outcome | Verdict |
+  | --- | --- | --- | --- |
+  | 1 | bare soil | no fuel; out within one sample; no job | `PARTIAL_FIRE_OUT_UNFOUGHT` |
+  | 2 | `Plant_Grass`, size 0.5 | controller saw `Fire!`; burned out in under 800 ticks; no job | `PARTIAL_FIRE_OUT_UNFOUGHT` |
+  | 3 | bush, size 1.0 | `BeatFire`, fire out, but the controller loop did not observe the roughly 800-tick fire | `PARTIAL` |
+
+### 13.3 Live facts and what stays unproven
+
+- Fire alert on the pinned build: label **`Fire!`**, explanation `"There is a fire in the home area."`,
+  `priority "Critical"`, `targets [<fire thing id>]`, `cells []`. The existing normalizer classifies it
+  as `FIRE_ACTIVE`. This closes the §1.4 / §12.1 UNVERIFIED label.
+- Test route `GET rimplayer-test/fires` row: `{thing_id: "Fire<id>", x, z, size}`.
+- Firefighting is RimWorld's own AI (`BeatFire`), as §11 says.
+- Not exercised live: the guard's write path, the back-stop and `claim_ownership=False`. On this manual
+  save Day-0 sets Firefighter=1 for both colonists before any fire, so the guard correctly emitted
+  nothing: 0 rows, and F4 and F5 held trivially. These paths are proven offline only. Exercising them
+  live needs a save where a capable colonist's Firefighter is not 1 during a fire, which Day-0 on these
+  saves prevents.
+- F2's "flag true" is inferred, not logged. The controller classified the alert as `FIRE_ACTIVE`, and
+  `fire_emergency` derives from that kind (§12.1). The flag itself is not logged.
+- Re-lock (§9) still needs Q1: the coordinator's §13 row with `CHANGE_POLICY=LOCKED`. Default-ON needs a
+  separate GO.

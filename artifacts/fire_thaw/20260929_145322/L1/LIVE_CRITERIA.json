@@ -1,0 +1,17 @@
+{
+  "adr": "docs/adr/ADR-V2_1-FIRE-DOMAIN-01.md \u00a76 / \u00a77.2",
+  "mode": "L1",
+  "written_utc": "2026-09-29T09:24:55.318208+00:00",
+  "flags": {
+    "FIRE_THAW_ENABLED": "true",
+    "MONITORING_ENABLED": "true",
+    "COUNCIL_ENABLED": "false",
+    "COMMITMENTS_ENABLED": "false",
+    "COMMITMENT_ACTIONS_ENABLED": "false",
+    "NEEDLE_COMMITMENT_SCHEMA_ENABLED": "false"
+  },
+  "controller_cmd": "-u -m rimplayer run --no-ai --max-days 50",
+  "pass": "F1 (0 fire.alert true and 0 firefight rows without a fire-labelled alert), F4, F5, F7",
+  "tps_rule": "tps_pre < 300 => weak evidence, never PASS",
+  "wall_cap_s": 600.0
+}
