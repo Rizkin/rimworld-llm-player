@@ -17,7 +17,11 @@ def _rate(numerator: int, denominator: int) -> float | None:
 
 
 def commitment_metrics(
-    ledger: CommitmentLedger, *, now_tick: int, cadence_ticks: int = MONITOR_CADENCE_TICKS
+    ledger: CommitmentLedger,
+    *,
+    now_tick: int,
+    cadence_ticks: int = MONITOR_CADENCE_TICKS,
+    links: list[Any] | None = None,
 ) -> dict[str, Any]:
     """CER@H = commitments DONE within H ticks of creation / commitments whose H window has elapsed.
 
@@ -73,4 +77,55 @@ def commitment_metrics(
     audit = silent_drop_audit(ledger, now_tick=now_tick, cadence_ticks=cadence_ticks)
     result["silent_drop_audit"] = audit
     result["silent_drop_count"] = len({cid for ids in audit.values() for cid in ids})
+
+    blocked_events = [e for e in events if e.kind == CommitmentEventKind.BLOCKED]
+    blocked_with_reason = [e for e in blocked_events if (e.reason or "").strip()]
+    result["blocked_event_count"] = len(blocked_events)
+    result["blocked_with_reason_rate"] = _rate(len(blocked_with_reason), len(blocked_events))
+    block_reasons: dict[str, int] = {}
+    for event in blocked_events:
+        key = (event.reason or "UNSPECIFIED").split(":", 1)[0]
+        block_reasons[key] = block_reasons.get(key, 0) + 1
+    result["blocked_by_reason"] = dict(sorted(block_reasons.items()))
+    result["needle_no_action_count"] = sum(1 for e in events if e.kind == CommitmentEventKind.NEEDLE_NO_ACTION)
+    if links is not None:
+        result.update(link_metrics(links, [row.commitment_id for row in rows]))
     return result
+
+
+def link_metrics(links: list[Any], commitment_ids: list[str]) -> dict[str, Any]:
+    """Needle→commitment linkage: actions / verified effects per commitment (THAW-03 item 3)."""
+    per: dict[str, dict[str, int]] = {cid: {"linked_intents": 0, "actions": 0, "verified": 0} for cid in commitment_ids}
+    verdicts: dict[str, int] = {}
+    rejections: dict[str, int] = {}
+    methods: dict[str, int] = {}
+    outcomes: dict[str, int] = {}
+    for link in links:
+        verdicts[link.verdict] = verdicts.get(link.verdict, 0) + 1
+        if link.verdict == "REJECTED":
+            key = (link.reason or "UNSPECIFIED").split(":", 1)[0]
+            rejections[key] = rejections.get(key, 0) + 1
+        if link.verdict != "LINKED" or link.commitment_id is None or link.intent_id is None:
+            continue
+        methods[link.link_method] = methods.get(link.link_method, 0) + 1
+        row = per.setdefault(link.commitment_id, {"linked_intents": 0, "actions": 0, "verified": 0})
+        row["linked_intents"] += 1
+        if link.outcome_class is not None:
+            row["actions"] += 1
+            outcomes[link.outcome_class] = outcomes.get(link.outcome_class, 0) + 1
+        if link.outcome_class == "VERIFIED_EFFECT":
+            row["verified"] += 1
+    count = len(per)
+    return {
+        "link_verdicts": dict(sorted(verdicts.items())),
+        "link_rejections_by_reason": dict(sorted(rejections.items())),
+        "link_methods": dict(sorted(methods.items())),
+        "linked_outcomes": dict(sorted(outcomes.items())),
+        "linked_intents_total": sum(row["linked_intents"] for row in per.values()),
+        "linked_verified_effects_total": sum(row["verified"] for row in per.values()),
+        "actions_per_commitment": None if count == 0 else round(sum(r["actions"] for r in per.values()) / count, 4),
+        "verified_effects_per_commitment": (
+            None if count == 0 else round(sum(r["verified"] for r in per.values()) / count, 4)
+        ),
+        "per_commitment": {cid: dict(row) for cid, row in sorted(per.items())},
+    }

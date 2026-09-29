@@ -792,6 +792,7 @@ class GameLoop:
             self._council = council
             log.info("council mode enabled model=%s", settings.council_model)
             if settings.commitments_enabled:
+                from rimplayer.commitments.linkage import LedgerLinkStore
                 from rimplayer.commitments.runtime import CommitmentRuntime
                 from rimplayer.commitments.store import LedgerCommitmentStore
 
@@ -799,6 +800,7 @@ class GameLoop:
                     LedgerCommitmentStore(self.ledger),
                     self.run_id,
                     actions_enabled=settings.commitment_actions_enabled,
+                    link_store=LedgerLinkStore(self.ledger),
                 )
                 log.info(
                     "typed commitments enabled actions=%s", settings.commitment_actions_enabled

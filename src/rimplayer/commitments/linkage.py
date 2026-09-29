@@ -114,6 +114,27 @@ class MemoryLinkStore:
         return [row for row in self.rows if row.run_id == run_id]
 
 
+class LedgerLinkStore:
+    """SQLite-backed link store (additive ``commitment_intent_links`` table)."""
+
+    _FIELDS = frozenset(LinkRecord.__dataclass_fields__)
+
+    def __init__(self, ledger: Any) -> None:
+        self._ledger = ledger
+
+    def add(self, record: LinkRecord) -> None:
+        self._ledger.insert_commitment_link(dict(record.__dict__))
+
+    def set_outcome(self, intent_id: str, result: str | None, outcome_class: str | None) -> None:
+        self._ledger.update_commitment_link_outcome(intent_id, result, outcome_class)
+
+    def all(self, run_id: str) -> list[LinkRecord]:
+        return [
+            LinkRecord(**{k: v for k, v in row.items() if k in self._FIELDS})
+            for row in self._ledger.list_commitment_links(run_id)
+        ]
+
+
 def target_fields(targets: list[Target], now_tick: int) -> dict[str, list[str]]:
     """PlannerObservation update for Needle: TARGET lines + tools that must be retrievable."""
     return {

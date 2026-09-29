@@ -517,6 +517,27 @@ CREATE TABLE IF NOT EXISTS commitment_events (
     created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_commitment_events_run ON commitment_events(run_id, tick);
+CREATE TABLE IF NOT EXISTS commitment_intent_links (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    run_id TEXT NOT NULL,
+    tick INTEGER NOT NULL,
+    cycle INTEGER NOT NULL,
+    route TEXT,
+    tool TEXT NOT NULL,
+    args_json TEXT,
+    verdict TEXT NOT NULL,
+    link_method TEXT,
+    reason TEXT,
+    commitment_id TEXT,
+    objective_id TEXT,
+    intent_id TEXT,
+    kind TEXT,
+    result TEXT,
+    outcome_class TEXT,
+    created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_commitment_links_run ON commitment_intent_links(run_id, commitment_id);
+CREATE INDEX IF NOT EXISTS idx_commitment_links_intent ON commitment_intent_links(intent_id);
 CREATE TABLE IF NOT EXISTS monitoring_evaluations (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     run_id TEXT NOT NULL,
@@ -2680,6 +2701,58 @@ class Ledger:
             item["evidence"] = json.loads(str(item.pop("evidence_json") or "{}"))
             events.append(item)
         return events
+
+    def insert_commitment_link(self, row: dict[str, Any]) -> None:
+        with self._lock:
+            self._conn.execute(
+                """
+                INSERT INTO commitment_intent_links(
+                    run_id, tick, cycle, route, tool, args_json, verdict, link_method, reason,
+                    commitment_id, objective_id, intent_id, kind, result, outcome_class, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    row["run_id"],
+                    row["tick"],
+                    row["cycle"],
+                    row.get("route") or "",
+                    row["tool"],
+                    json.dumps(row.get("args") or {}, sort_keys=True),
+                    row["verdict"],
+                    row.get("link_method") or "",
+                    row.get("reason") or "",
+                    row.get("commitment_id"),
+                    row.get("objective_id"),
+                    row.get("intent_id"),
+                    row.get("kind"),
+                    row.get("result"),
+                    row.get("outcome_class"),
+                    _now(),
+                ),
+            )
+            self._conn.commit()
+
+    def update_commitment_link_outcome(
+        self, intent_id: str, result: str | None, outcome_class: str | None
+    ) -> None:
+        with self._lock:
+            self._conn.execute(
+                "UPDATE commitment_intent_links SET result = ?, outcome_class = ? WHERE intent_id = ?",
+                (result, outcome_class, intent_id),
+            )
+            self._conn.commit()
+
+    def list_commitment_links(self, run_id: str) -> list[dict[str, Any]]:
+        with self._lock:
+            rows = self._conn.execute(
+                "SELECT * FROM commitment_intent_links WHERE run_id = ? ORDER BY id", (run_id,)
+            ).fetchall()
+        links: list[dict[str, Any]] = []
+        for row in rows:
+            item = dict(row)
+            item["args"] = json.loads(str(item.pop("args_json") or "{}"))
+            links.append(item)
+        return links
 
     def action_outcome(self, intent_id: str) -> tuple[str | None, str | None] | None:
         """(result, outcome_class) of the persisted action row, or None when not recorded."""
