@@ -170,6 +170,13 @@ urgency and are never a reason to skip commitments.
 Keep reasoning brief: decide once; do not draft or re-check the JSON inside your reasoning.
 """
 
+COUNCIL_CONTEXT_ADDENDUM = """
+strategic_digest (when present) is a bounded deterministic colony summary: safety flags, domain levels,
+major threats, active alerts, commitment status, trends and recent execution outcomes. scene_relations
+(when present) are deterministic spatial facts. Both are read-only evidence for urgency and ordering;
+they are never actions and never a source of ids, coordinates or DefNames.
+"""
+
 
 class CouncilCompletion(Protocol):
     content: str
@@ -281,6 +288,8 @@ def build_council_packet(
         commitment_candidates=context.commitment_candidates,
         active_commitments=context.active_commitments,
         monitoring_signals=context.monitoring_signals,
+        strategic_digest=context.strategic_digest,
+        scene_relations=context.scene_relations,
     )
 
 
@@ -291,6 +300,8 @@ def council_request_body(*, model: str, packet: CouncilPacket) -> dict[str, Any]
     system = COUNCIL_SYSTEM
     if packet.commitment_candidates is not None:
         system = COUNCIL_SYSTEM + COUNCIL_COMMITMENT_ADDENDUM
+    if packet.strategic_digest is not None or packet.scene_relations is not None:
+        system = system + COUNCIL_CONTEXT_ADDENDUM
     body: dict[str, Any] = {
         "model": model,
         "messages": [

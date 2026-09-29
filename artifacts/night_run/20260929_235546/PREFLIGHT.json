@@ -1,0 +1,276 @@
+{
+  "utc": "2026-09-29T18:25:47.275154+00:00",
+  "dry_run": false,
+  "selected_steps": [
+    0,
+    1
+  ],
+  "time_gate": {
+    "local_time": "2026-09-29T23:55:47",
+    "window": "21:00-06:00 local",
+    "inside_window": true,
+    "force_time": true,
+    "ok": true
+  },
+  "memory": {
+    "available": true,
+    "memory_load_pct": 85,
+    "total_gb": 15.8,
+    "free_gb": 2.3
+  },
+  "cpu_busy_pct_3s": 29.2,
+  "heavy_processes_report_only": [
+    {
+      "Name": "Cursor",
+      "Id": 40932,
+      "cpu_s": 29268.2,
+      "ws_mb": 1298
+    },
+    {
+      "Name": "python",
+      "Id": 15172,
+      "cpu_s": 23179.5,
+      "ws_mb": 18
+    },
+    {
+      "Name": "chrome",
+      "Id": 50696,
+      "cpu_s": 11594.6,
+      "ws_mb": 172
+    },
+    {
+      "Name": "Cursor",
+      "Id": 62332,
+      "cpu_s": 11469.6,
+      "ws_mb": 185
+    },
+    {
+      "Name": "chrome",
+      "Id": 4480,
+      "cpu_s": 8488.3,
+      "ws_mb": 381
+    },
+    {
+      "Name": "Cursor",
+      "Id": 55940,
+      "cpu_s": 3869.8,
+      "ws_mb": 74
+    },
+    {
+      "Name": "Cursor",
+      "Id": 58228,
+      "cpu_s": 3647.6,
+      "ws_mb": 336
+    },
+    {
+      "Name": "Cursor",
+      "Id": 33648,
+      "cpu_s": 2917.3,
+      "ws_mb": 184
+    },
+    {
+      "Name": "Cursor",
+      "Id": 33340,
+      "cpu_s": 2463.2,
+      "ws_mb": 457
+    },
+    {
+      "Name": "chrome",
+      "Id": 52432,
+      "cpu_s": 1995.4,
+      "ws_mb": 81
+    },
+    {
+      "Name": "nvsphelper64",
+      "Id": 53444,
+      "cpu_s": 1790.3,
+      "ws_mb": 17
+    },
+    {
+      "Name": "nvcontainer",
+      "Id": 27452,
+      "cpu_s": 992.7,
+      "ws_mb": 104
+    }
+  ],
+  "rimworld_processes": [],
+  "foreign_rimworld_pids": [],
+  "modsconfig": {
+    "order": [
+      "brrainz.harmony",
+      "ludeon.rimworld",
+      "ludeon.rimworld.royalty",
+      "ludeon.rimworld.ideology",
+      "ludeon.rimworld.biotech",
+      "ludeon.rimworld.anomaly",
+      "redeyedev.rimapi",
+      "rimplayer.bridge"
+    ],
+    "exact": true,
+    "path": "D:\\Rim_worldplayer\\runtime\\rimworld_data\\Config\\ModsConfig.xml"
+  },
+  "prefs": {
+    "values": {
+      "automaticPauseMode": "Never",
+      "pauseOnLoad": "False",
+      "runInBackground": "True"
+    },
+    "expected": {
+      "automaticPauseMode": "Never",
+      "pauseOnLoad": "False",
+      "runInBackground": "True"
+    },
+    "note": "Launcher.launch re-pins isolated Prefs before every start"
+  },
+  "base_saves": {
+    "gateb_frozen_base": {
+      "expected": "af6a572e51ee2120e7eff438f666fe6940e0d7abba967d85a0cb11705efc87ff",
+      "actual": "af6a572e51ee2120e7eff438f666fe6940e0d7abba967d85a0cb11705efc87ff"
+    },
+    "v21_base_manualprio": {
+      "expected": "6e487aef8da536aa6375a71880b2754122f09402ccc55b91dff0578da6694941",
+      "actual": "6e487aef8da536aa6375a71880b2754122f09402ccc55b91dff0578da6694941"
+    },
+    "v21_base_worktable": {
+      "expected": "e37febb67d5118d07e4e550322ee7d2994c7d54946338c18cf5c9d8a2d1c2f12",
+      "actual": "e37febb67d5118d07e4e550322ee7d2994c7d54946338c18cf5c9d8a2d1c2f12"
+    }
+  },
+  "rimapi_dll": {
+    "path": "D:\\Games\\RimWorld\\Mods\\RIMAPI\\1.5\\Assemblies\\RIMAPI.dll",
+    "sha256": "daa5163cddef2521de391ada07ef63b3ebe03879774230ac97cb4d14e7387304",
+    "pinned": "daa5163cddef2521de391ada07ef63b3ebe03879774230ac97cb4d14e7387304"
+  },
+  "git": {
+    "head": "6b788dc30927fd99039d83a24ded8a8778110506",
+    "tracked_changes": [
+      "M artifacts/kb_integration/perf.json",
+      " M artifacts/pre50/PRE50_READINESS_REPORT.md",
+      " M artifacts/pre50/dashboard/PERF_50D.json",
+      " M artifacts/rimapi_live/benchmark.json",
+      " M artifacts/rimapi_live/strategic_epoch_real_needle_2.0day.json",
+      " M artifacts/soak50/READY_FOR_SOAK50.md"
+    ]
+  },
+  "normal_profile": {
+    "path": "C:\\Users\\rizwa\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios",
+    "exists": true,
+    "protected_set_sha256": "ff3f6033af1e7d99d3981d2698cc39d5126cfd07687cb4e53bc5b795808dce3c",
+    "excluded": [
+      "Player.log",
+      "Player-prev.log"
+    ]
+  },
+  "env": {
+    "present": true,
+    "sha256": "4f57074d0b063fe5dee85a2bf74a98dcc99674a363c9d80ba69b61899a034a65",
+    "openrouter_key_present": true
+  },
+  "settings": {
+    "exit_code": 0,
+    "flags_present": {
+      "council_enabled": true,
+      "commitments_enabled": true,
+      "monitoring_enabled": true,
+      "commitment_actions_enabled": true,
+      "needle_commitment_schema_enabled": true
+    },
+    "flags_resolved": {
+      "council_enabled": true,
+      "commitments_enabled": true,
+      "monitoring_enabled": true,
+      "commitment_actions_enabled": true,
+      "needle_commitment_schema_enabled": true
+    },
+    "needle_model_path": "runtime/models/needle3_16L.cact",
+    "needle_model_exists": true,
+    "openrouter_key_present": true,
+    "cloud_enabled": true,
+    "needle_enabled": true,
+    "isolated_savedata_dir": "D:\\Rim_worldplayer\\runtime\\rimworld_data",
+    "db_path": "D:\\Rim_worldplayer\\artifacts\\night_run\\20260929_235546\\step0_preflight\\ledger\\rimplayer.sqlite3"
+  },
+  "commitment_flags": {
+    "requested": [
+      "council_enabled",
+      "commitments_enabled",
+      "monitoring_enabled",
+      "commitment_actions_enabled",
+      "needle_commitment_schema_enabled"
+    ],
+    "missing_in_settings": [],
+    "resolved_true_in_env": [
+      "council_enabled",
+      "commitments_enabled",
+      "monitoring_enabled",
+      "commitment_actions_enabled",
+      "needle_commitment_schema_enabled"
+    ],
+    "schema_flag": "needle_commitment_schema_enabled",
+    "schema_flag_present": true
+  },
+  "bill_saves": {
+    "pick": {
+      "save": "v21_base_worktable",
+      "reason": "default: BASE_SAVE",
+      "sha256": "e37febb67d5118d07e4e550322ee7d2994c7d54946338c18cf5c9d8a2d1c2f12"
+    },
+    "bill_capable": [
+      "v21_base_worktable"
+    ],
+    "scan": "artifacts/night_run/20260929_235546/step0_preflight/SAVE_SCAN.json"
+  },
+  "fault_harness": {
+    "harness": "src/rimplayer/qualification/faults.py",
+    "faults": [
+      "grand_network_failure",
+      "commander_network_failure",
+      "grand_timeout",
+      "commander_timeout",
+      "needle_inference_error",
+      "needle_model_unavailable",
+      "rimapi_temporarily_unreachable",
+      "dashboard_stopped",
+      "schema_rejection",
+      "http_429",
+      "stale_needle_result",
+      "timeline_rollback",
+      "all_ai_unavailable_reflexes"
+    ],
+    "stall_capable": [],
+    "live_capable": false,
+    "explanation": "qualification/faults.py injects provider/network/schema faults offline (mocks) plus a dead-port RIMAPI probe; none freezes the simulation. The only live stall sources are bridge test fixtures (spawn/incident class, god-mode, forbidden for ActionExecutor) or undocumented RIMAPI routes (not invented)."
+  },
+  "budget_plan": {
+    "steps": [
+      {
+        "step": 0,
+        "key": "preflight",
+        "title": "Preflight + TPS gate",
+        "budget_min": 25.0,
+        "min_start_min": 15.0,
+        "cumulative_min": 25.0,
+        "base_save": "v21_base_manualprio",
+        "launches_game": true
+      },
+      {
+        "step": 1,
+        "key": "commitments",
+        "title": "Commitments rerun, Needle schema ON",
+        "budget_min": 55.0,
+        "min_start_min": 45.0,
+        "cumulative_min": 80.0,
+        "base_save": "v21_base_manualprio",
+        "launches_game": true
+      }
+    ],
+    "sum_of_step_budgets_min": 80.0,
+    "total_budget_min": 240.0,
+    "closeout_reserve_min": 5.0,
+    "fits_total_budget": true
+  },
+  "warnings": [
+    "6 tracked files modified: the run uses the working tree; the src-tree hash is pinned at night start"
+  ],
+  "hard_errors": []
+}

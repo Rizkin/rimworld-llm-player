@@ -1,0 +1,87 @@
+{
+  "schema": "RIMPLAYER_NIGHT_RUN_CLOSEOUT_V1",
+  "out": "artifacts/night_run/20260929_235546",
+  "dry_run": false,
+  "finished_utc": "2026-09-29T18:28:53.071699+00:00",
+  "wall_min": 3.1,
+  "total_budget_min": 240.0,
+  "git_head": "6b788dc30927fd99039d83a24ded8a8778110506",
+  "selected_steps": [
+    0,
+    1
+  ],
+  "overall": "NOT_EXERCISED_MACHINE_STARVED",
+  "counts": {
+    "NOT_EXERCISED": 2
+  },
+  "steps": {
+    "0": {
+      "key": "preflight",
+      "title": "Preflight + TPS gate",
+      "evidence": [
+        "artifacts/night_run/20260929_235546/step0_preflight/PREFLIGHT.json",
+        "artifacts/night_run/20260929_235546/step0_preflight/TPS_GATE.json"
+      ],
+      "tps_gate": {
+        "exit_code": 1,
+        "evidence": "artifacts/night_run/20260929_235546/step0_preflight/TPS_gate.json",
+        "decision": "STARVED",
+        "tps": 45.8,
+        "window_s": 82.46,
+        "ticks": 3780,
+        "segment_tps_min": 45.6,
+        "segment_tps_max": 46.0,
+        "set_speed_result": "SUCCESS",
+        "error": null
+      },
+      "verdict": "NOT_EXERCISED_MACHINE_STARVED",
+      "reason": "TPS 45.8 over 82.46 s -> STARVED",
+      "night_abort": "NOT_EXERCISED_MACHINE_STARVED",
+      "wall_s": 185.5,
+      "budget_s": 1500.0,
+      "over_budget": false
+    },
+    "1": {
+      "key": "commitments",
+      "title": "Commitments rerun, Needle schema ON",
+      "verdict": "NOT_EXERCISED_MACHINE_STARVED",
+      "reason": "night aborted at step 0: TPS 45.8 over 82.46 s -> STARVED"
+    }
+  },
+  "blockers": [],
+  "natural_worktable_save_captured": null,
+  "budget_plan": {
+    "steps": [
+      {
+        "step": 0,
+        "key": "preflight",
+        "title": "Preflight + TPS gate",
+        "budget_min": 25.0,
+        "min_start_min": 15.0,
+        "cumulative_min": 25.0,
+        "base_save": "v21_base_manualprio",
+        "launches_game": true
+      },
+      {
+        "step": 1,
+        "key": "commitments",
+        "title": "Commitments rerun, Needle schema ON",
+        "budget_min": 55.0,
+        "min_start_min": 45.0,
+        "cumulative_min": 80.0,
+        "base_save": "v21_base_manualprio",
+        "launches_game": true
+      }
+    ],
+    "sum_of_step_budgets_min": 80.0,
+    "total_budget_min": 240.0,
+    "closeout_reserve_min": 5.0,
+    "fits_total_budget": true
+  },
+  "rules": [
+    "verdicts come only from measured live evidence; dry run is NOT_EXERCISED_DRY_RUN",
+    "orchestrator never calls RIMAPI mutation routes; harness writes go through ActionExecutor",
+    "base saves never written; disposables night*_A deleted after each step",
+    "controller never dismisses dialogs; harness sends no input and never focuses windows"
+  ]
+}

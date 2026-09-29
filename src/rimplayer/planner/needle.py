@@ -98,6 +98,13 @@ class NeedlePlanner:
                 rag_lines=rag_lines,
             )
         )
+        if observation.digest_lines or observation.scene_lines:
+            log.info(
+                "phase4 needle sections digest=%s scene=%s context_chars=%s",
+                _phase4_section_state(built, "digest", observation.digest_lines),
+                _phase4_section_state(built, "scene", observation.scene_lines),
+                len(built.text),
+            )
         slots_state: str | None = None
         if ADVANCE_COMMITMENT_TOOL in names:
             # The context hides the slot tool when the target section was dropped (§4.2).
@@ -602,6 +609,12 @@ def _unavailable(built: BuiltNeedleContext, tools: list[ToolDefinition], reason:
         source="needle",
         raw={"diagnostics": diagnostics.model_dump(mode="json"), "section_chars": built.section_chars},
     )
+
+
+def _phase4_section_state(built: BuiltNeedleContext, name: str, lines: list[str]) -> str:
+    if not lines:
+        return "absent"
+    return "dropped" if name in built.dropped_sections else f"kept:{built.section_chars.get(name, 0)}"
 
 
 def _oversize_decision(

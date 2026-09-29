@@ -1,0 +1,206 @@
+{
+  "schema": "rimplayer.phase4.digest_measure.v1",
+  "budget_bytes": 2560,
+  "cases": 225,
+  "council_cycle_cases": 134,
+  "safety_event_cases": 91,
+  "size": {
+    "digest_bytes_all": {
+      "n": 225,
+      "min": 1255,
+      "median": 1740,
+      "p95": 2232.0,
+      "max": 2524,
+      "mean": 1723.23
+    },
+    "digest_bytes_council_cases": {
+      "n": 134,
+      "min": 1255,
+      "median": 1433.5,
+      "p95": 1901.0,
+      "max": 2367,
+      "mean": 1514.62
+    },
+    "digest_tokens_est_all": {
+      "n": 225,
+      "min": 359,
+      "median": 498,
+      "p95": 638.0,
+      "max": 722,
+      "mean": 492.66
+    },
+    "packet_user_bytes": {
+      "n": 134,
+      "min": 10645,
+      "median": 11095.0,
+      "p95": 11839.0,
+      "max": 12592,
+      "mean": 11107.55
+    },
+    "packet_request_bytes": {
+      "n": 134,
+      "min": 12779,
+      "median": 13297.0,
+      "p95": 15262.0,
+      "max": 16209,
+      "mean": 13459.7
+    },
+    "packet_input_tokens": {
+      "n": 127,
+      "min": 3145,
+      "median": 3240,
+      "p95": 3772.0,
+      "max": 3959,
+      "mean": 3307.35
+    },
+    "digest_to_packet_user_ratio": {
+      "n": 134,
+      "min": 0.11,
+      "median": 0.12,
+      "p95": 0.17,
+      "max": 0.2,
+      "mean": 0.14
+    },
+    "bytes_per_token_recorded": {
+      "n": 127,
+      "min": 3.58,
+      "median": 3.65,
+      "p95": 3.7,
+      "max": 3.73,
+      "mean": 3.64
+    },
+    "over_budget_cases": 0,
+    "truncated_cases": 0
+  },
+  "recall": {
+    "critical_all_cases": {
+      "ALERT": {
+        "facts": 90,
+        "digest_hits": 90
+      },
+      "COMMITMENTS_OPEN": {
+        "facts": 1,
+        "digest_hits": 1
+      },
+      "DIALOG": {
+        "facts": 5,
+        "digest_hits": 5
+      },
+      "DOWNED": {
+        "facts": 50,
+        "digest_hits": 50
+      },
+      "FIRE": {
+        "facts": 4,
+        "digest_hits": 4
+      },
+      "FOOD_CRITICAL": {
+        "facts": 4,
+        "digest_hits": 4
+      },
+      "HOSTILES": {
+        "facts": 52,
+        "digest_hits": 52
+      },
+      "MEDICAL": {
+        "facts": 15,
+        "digest_hits": 15
+      },
+      "STARVATION": {
+        "facts": 8,
+        "digest_hits": 8
+      },
+      "TEMPERATURE": {
+        "facts": 7,
+        "digest_hits": 7
+      }
+    },
+    "critical_council_cases_digest_vs_packet": {
+      "ALERT": {
+        "facts": 3,
+        "digest_hits": 3,
+        "packet_hits": 1
+      },
+      "DOWNED": {
+        "facts": 1,
+        "digest_hits": 1,
+        "packet_hits": 0
+      },
+      "HOSTILES": {
+        "facts": 1,
+        "digest_hits": 1,
+        "packet_hits": 1
+      },
+      "MEDICAL": {
+        "facts": 1,
+        "digest_hits": 1,
+        "packet_hits": 0
+      },
+      "TEMPERATURE": {
+        "facts": 1,
+        "digest_hits": 1,
+        "packet_hits": 0
+      }
+    },
+    "digest_critical_misses": [],
+    "digest_high_severity_recall": {
+      "facts": 406,
+      "hits": 402
+    }
+  },
+  "determinism": {
+    "cases": 225,
+    "nondeterministic": []
+  },
+  "budget_sweep": {
+    "1024": {
+      "max_bytes": 1806,
+      "over_budget_cases": 225,
+      "truncated_cases": 225,
+      "critical_facts": 236,
+      "critical_misses": 0
+    },
+    "1280": {
+      "max_bytes": 1806,
+      "over_budget_cases": 143,
+      "truncated_cases": 216,
+      "critical_facts": 236,
+      "critical_misses": 0
+    },
+    "1536": {
+      "max_bytes": 1806,
+      "over_budget_cases": 47,
+      "truncated_cases": 147,
+      "critical_facts": 236,
+      "critical_misses": 0
+    },
+    "1792": {
+      "max_bytes": 1806,
+      "over_budget_cases": 2,
+      "truncated_cases": 105,
+      "critical_facts": 236,
+      "critical_misses": 0
+    },
+    "2048": {
+      "max_bytes": 2040,
+      "over_budget_cases": 0,
+      "truncated_cases": 39,
+      "critical_facts": 236,
+      "critical_misses": 0
+    },
+    "2560": {
+      "max_bytes": 2524,
+      "over_budget_cases": 0,
+      "truncated_cases": 0,
+      "critical_facts": 236,
+      "critical_misses": 0
+    },
+    "3072": {
+      "max_bytes": 2524,
+      "over_budget_cases": 0,
+      "truncated_cases": 0,
+      "critical_facts": 236,
+      "critical_misses": 0
+    }
+  }
+}

@@ -1,0 +1,828 @@
+{
+ "alerts": [
+  {
+   "cells": [],
+   "explanation": "These colonists have serious toxic buildup:\n\n - Winnie\n\nMove them away from toxic sources.\n\nToxic buildup can be caused by many things including toxic fallout, tox gas, and polluted terrain.",
+   "label": "Toxic buildup",
+   "priority": "High",
+   "targets": [
+    670
+   ]
+  },
+  {
+   "cells": [],
+   "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 2\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+   "label": "Low food",
+   "priority": "High",
+   "targets": []
+  },
+  {
+   "cells": [],
+   "explanation": "These colonists are wandering idly:\n  - Winnie\n\nYou should probably find them something productive to do.",
+   "label": "1 colonists idle",
+   "priority": "Medium",
+   "targets": [
+    670
+   ]
+  },
+  {
+   "cells": [],
+   "explanation": "You have no medicine left in storage.\n\nBuy more medicine from traders.",
+   "label": "Low medicine",
+   "priority": "High",
+   "targets": []
+  },
+  {
+   "cells": [],
+   "explanation": "At least 1 of your colonists will lack warm clothes when the cold season comes.\n\nThe outdoor temperature is going to reach -13C.\n\nYou can tailor warm clothes at the tailoring bench, or buy them from traders.",
+   "label": "Need warm clothes",
+   "priority": "High",
+   "targets": [
+    670
+   ]
+  },
+  {
+   "cells": [],
+   "explanation": "A colonist is left unburied.\n\nThis may negatively affect your colonists' mood.",
+   "label": "Colonist left unburied",
+   "priority": "High",
+   "targets": [
+    25197
+   ]
+  },
+  {
+   "cells": [],
+   "explanation": "A colonist is assigned to work as a hunter but does not have a ranged weapon appropriate for hunting.\n\nThey will not hunt until they are carrying an appropriate weapon.\n\nThe following colonists are assigned as hunters and need suitable ranged weapons:\n  - Winnie",
+   "label": "Hunter lacks suitable weapon",
+   "priority": "High",
+   "targets": [
+    670
+   ]
+  },
+  {
+   "cells": [],
+   "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+   "label": "Need meal source",
+   "priority": "Medium",
+   "targets": []
+  },
+  {
+   "cells": [],
+   "explanation": "You've been here some time and have probably been seen. Pirate raids will start soon.\n\nYou should prepare defenses, like sandbags or traps.",
+   "label": "Need defenses",
+   "priority": "High",
+   "targets": []
+  }
+ ],
+ "alerts_utc": "2026-09-28T10:52:08.329253+00:00",
+ "buildings": [
+  {
+   "def": "Wall",
+   "id": 20103,
+   "label": "wooden wall",
+   "position": {
+    "x": 117,
+    "y": 0,
+    "z": 111
+   },
+   "rotation": 0,
+   "size": {
+    "x": 1,
+    "y": 0,
+    "z": 1
+   },
+   "type": "Building"
+  },
+  {
+   "def": "Wall",
+   "id": 20104,
+   "label": "wooden wall",
+   "position": {
+    "x": 117,
+    "y": 0,
+    "z": 112
+   },
+   "rotation": 0,
+   "size": {
+    "x": 1,
+    "y": 0,
+    "z": 1
+   },
+   "type": "Building"
+  },
+  {
+   "def": "Wall",
+   "id": 20106,
+   "label": "wooden wall",
+   "position": {
+    "x": 117,
+    "y": 0,
+    "z": 113
+   },
+   "rotation": 0,
+   "size": {
+    "x": 1,
+    "y": 0,
+    "z": 1
+   },
+   "type": "Building"
+  },
+  {
+   "def": "Wall",
+   "id": 20107,
+   "label": "wooden wall",
+   "position": {
+    "x": 117,
+    "y": 0,
+    "z": 114
+   },
+   "rotation": 0,
+   "size": {
+    "x": 1,
+    "y": 0,
+    "z": 1
+   },
+   "type": "Building"
+  },
+  {
+   "def": "Wall",
+   "id": 20108,
+   "label": "wooden wall",
+   "position": {
+    "x": 116,
+    "y": 0,
+    "z": 115
+   },
+   "rotation": 0,
+   "size": {
+    "x": 1,
+    "y": 0,
+    "z": 1
+   },
+   "type": "Building"
+  },
+  {
+   "def": "Wall",
+   "id": 20109,
+   "label": "wooden wall",
+   "position": {
+    "x": 115,
+    "y": 0,
+    "z": 115
+   },
+   "rotation": 0,
+   "size": {
+    "x": 1,
+    "y": 0,
+    "z": 1
+   },
+   "type": "Building"
+  },
+  {
+   "def": "Wall",
+   "id": 20110,
+   "label": "wooden wall",
+   "position": {
+    "x": 117,
+    "y": 0,
+    "z": 115
+   },
+   "rotation": 0,
+   "size": {
+    "x": 1,
+    "y": 0,
+    "z": 1
+   },
+   "type": "Building"
+  },
+  {
+   "def": "Wall",
+   "id": 20111,
+   "label": "wooden wall",
+   "position": {
+    "x": 114,
+    "y": 0,
+    "z": 115
+   },
+   "rotation": 0,
+   "size": {
+    "x": 1,
+    "y": 0,
+    "z": 1
+   },
+   "type": "Building"
+  },
+  {
+   "def": "Wall",
+   "id": 20112,
+   "label": "wooden wall",
+   "position": {
+    "x": 113,
+    "y": 0,
+    "z": 115
+   },
+   "rotation": 0,
+   "size": {
+    "x": 1,
+    "y": 0,
+    "z": 1
+   },
+   "type": "Building"
+  },
+  {
+   "def": "Door",
+   "id": 20130,
+   "label": "wooden door",
+   "position": {
+    "x": 114,
+    "y": 0,
+    "z": 109
+   },
+   "rotation": 0,
+   "size": {
+    "x": 1,
+    "y": 0,
+    "z": 1
+   },
+   "type": "Building_Door"
+  },
+  {
+   "def": "Wall",
+   "id": 20131,
+   "label": "wooden wall",
+   "position": {
+    "x": 115,
+    "y": 0,
+    "z": 109
+   },
+   "rotation": 0,
+   "size": {
+    "x": 1,
+    "y": 0,
+    "z": 1
+   },
+   "type": "Building"
+  },
+  {
+   "def": "Wall",
+   "id": 20133,
+   "label": "wooden wall",
+   "position": {
+    "x": 116,
+    "y": 0,
+    "z": 109
+   },
+   "rotation": 0,
+   "size": {
+    "x": 1,
+    "y": 0,
+    "z": 1
+   },
+   "type": "Building"
+  },
+  {
+   "def": "Wall",
+   "id": 20145,
+   "label": "wooden wall",
+   "position": {
+    "x": 111,
+    "y": 0,
+    "z": 112
+   },
+   "rotation": 0,
+   "size": {
+    "x": 1,
+    "y": 0,
+    "z": 1
+   },
+   "type": "Building"
+  },
+  {
+   "def": "Wall",
+   "id": 20154,
+   "label": "wooden wall",
+   "position": {
+    "x": 111,
+    "y": 0,
+    "z": 111
+   },
+   "rotation": 0,
+   "size": {
+    "x": 1,
+    "y": 0,
+    "z": 1
+   },
+   "type": "Building"
+  },
+  {
+   "def": "Frame_Wall",
+   "id": 20173,
+   "label": "wooden wall (building)",
+   "position": {
+    "x": 112,
+    "y": 0,
+    "z": 115
+   },
+   "rotation": 0,
+   "size": {
+    "x": 1,
+    "y": 0,
+    "z": 1
+   },
+   "type": "Frame"
+  },
+  {
+   "def": "Wall",
+   "id": 20174,
+   "label": "wooden wall",
+   "position": {
+    "x": 111,
+    "y": 0,
+    "z": 115
+   },
+   "rotation": 0,
+   "size": {
+    "x": 1,
+    "y": 0,
+    "z": 1
+   },
+   "type": "Building"
+  },
+  {
+   "def": "Wall",
+   "id": 20175,
+   "label": "wooden wall",
+   "position": {
+    "x": 111,
+    "y": 0,
+    "z": 114
+   },
+   "rotation": 0,
+   "size": {
+    "x": 1,
+    "y": 0,
+    "z": 1
+   },
+   "type": "Building"
+  },
+  {
+   "def": "Wall",
+   "id": 20176,
+   "label": "wooden wall",
+   "position": {
+    "x": 111,
+    "y": 0,
+    "z": 109
+   },
+   "rotation": 0,
+   "size": {
+    "x": 1,
+    "y": 0,
+    "z": 1
+   },
+   "type": "Building"
+  },
+  {
+   "def": "Wall",
+   "id": 20177,
+   "label": "wooden wall",
+   "position": {
+    "x": 111,
+    "y": 0,
+    "z": 110
+   },
+   "rotation": 0,
+   "size": {
+    "x": 1,
+    "y": 0,
+    "z": 1
+   },
+   "type": "Building"
+  },
+  {
+   "def": "Wall",
+   "id": 20179,
+   "label": "wooden wall",
+   "position": {
+    "x": 112,
+    "y": 0,
+    "z": 109
+   },
+   "rotation": 0,
+   "size": {
+    "x": 1,
+    "y": 0,
+    "z": 1
+   },
+   "type": "Building"
+  },
+  {
+   "def": "Wall",
+   "id": 20180,
+   "label": "wooden wall",
+   "position": {
+    "x": 113,
+    "y": 0,
+    "z": 109
+   },
+   "rotation": 0,
+   "size": {
+    "x": 1,
+    "y": 0,
+    "z": 1
+   },
+   "type": "Building"
+  },
+  {
+   "def": "Wall",
+   "id": 20181,
+   "label": "wooden wall",
+   "position": {
+    "x": 117,
+    "y": 0,
+    "z": 109
+   },
+   "rotation": 0,
+   "size": {
+    "x": 1,
+    "y": 0,
+    "z": 1
+   },
+   "type": "Building"
+  },
+  {
+   "def": "Wall",
+   "id": 20183,
+   "label": "wooden wall",
+   "position": {
+    "x": 117,
+    "y": 0,
+    "z": 110
+   },
+   "rotation": 0,
+   "size": {
+    "x": 1,
+    "y": 0,
+    "z": 1
+   },
+   "type": "Building"
+  },
+  {
+   "def": "Wall",
+   "id": 20185,
+   "label": "wooden wall",
+   "position": {
+    "x": 111,
+    "y": 0,
+    "z": 113
+   },
+   "rotation": 0,
+   "size": {
+    "x": 1,
+    "y": 0,
+    "z": 1
+   },
+   "type": "Building"
+  },
+  {
+   "def": "Bed",
+   "id": 20129,
+   "label": "wooden bed (normal)",
+   "position": {
+    "x": 115,
+    "y": 0,
+    "z": 110
+   },
+   "rotation": 0,
+   "size": {
+    "x": 1,
+    "y": 0,
+    "z": 2
+   },
+   "type": "Building_Bed"
+  },
+  {
+   "def": "Bed",
+   "id": 20144,
+   "label": "wooden bed (good)",
+   "position": {
+    "x": 113,
+    "y": 0,
+    "z": 112
+   },
+   "rotation": 0,
+   "size": {
+    "x": 1,
+    "y": 0,
+    "z": 2
+   },
+   "type": "Building_Bed"
+  },
+  {
+   "def": "Bed",
+   "id": 20153,
+   "label": "wooden bed (normal)",
+   "position": {
+    "x": 113,
+    "y": 0,
+    "z": 110
+   },
+   "rotation": 0,
+   "size": {
+    "x": 1,
+    "y": 0,
+    "z": 2
+   },
+   "type": "Building_Bed"
+  }
+ ],
+ "buildings_utc": "2026-09-28T10:51:58.247775+00:00",
+ "colonists": [
+  {
+   "age": 43,
+   "gender": "Male",
+   "health": 1.0,
+   "hunger": 0.331998646,
+   "id": 25414,
+   "mood": 0.65625,
+   "name": "Speedy",
+   "position": {
+    "x": 113,
+    "y": 0,
+    "z": 112
+   }
+  },
+  {
+   "age": 76,
+   "gender": "Female",
+   "health": 1.0,
+   "hunger": 0.391998738,
+   "id": 670,
+   "mood": 0.574587464,
+   "name": "Winnie",
+   "position": {
+    "x": 115,
+    "y": 0,
+    "z": 113
+   }
+  }
+ ],
+ "colonists_detailed": null,
+ "colonists_detailed_utc": "2026-09-28T10:52:11.560953+00:00",
+ "colonists_utc": "2026-09-28T10:51:57.719606+00:00",
+ "creatures": {
+  "animals_count": 16,
+  "colonists_count": 2,
+  "enemies_count": 0,
+  "insectoids_count": 0,
+  "mechanoids_count": 0,
+  "prisoners_count": 0
+ },
+ "creatures_utc": "2026-09-28T10:52:45.796964+00:00",
+ "game_state": {
+  "colonist_count": 2,
+  "colony_wealth": 12368.502,
+  "current_view": "Map",
+  "game_tick": 294459,
+  "is_mod_settings_open": false,
+  "is_paused": false,
+  "is_settings_open": false,
+  "map_count": 1,
+  "program_state": "Playing",
+  "storyteller": "Randy"
+ },
+ "game_state_utc": "2026-09-28T10:52:01.477983+00:00",
+ "power": {
+  "consume_power_buildings": [],
+  "consumption_power_on": 0,
+  "current_power": 0,
+  "currently_stored_power": 0,
+  "produce_power_buildings": [],
+  "store_power_buildings": [],
+  "total_consumption": 0,
+  "total_possible_power": 0,
+  "total_power_storage": 0
+ },
+ "power_utc": "2026-09-28T10:52:44.155217+00:00",
+ "rooms": {
+  "rooms": [
+   {
+    "cells_count": 59322,
+    "contained_beds_ids": [
+     20153,
+     20129,
+     20144
+    ],
+    "id": 0,
+    "is_doorway": false,
+    "is_prison_cell": false,
+    "open_roof_count": 59322,
+    "role_label": "none",
+    "temperature": 8.409791,
+    "touches_map_edge": true
+   },
+   {
+    "cells_count": 10,
+    "contained_beds_ids": [],
+    "id": 1,
+    "is_doorway": false,
+    "is_prison_cell": false,
+    "open_roof_count": 10,
+    "role_label": "room",
+    "temperature": 8.409791,
+    "touches_map_edge": false
+   },
+   {
+    "cells_count": 3,
+    "contained_beds_ids": [],
+    "id": 2,
+    "is_doorway": false,
+    "is_prison_cell": false,
+    "open_roof_count": 3,
+    "role_label": "none",
+    "temperature": 8.409791,
+    "touches_map_edge": true
+   },
+   {
+    "cells_count": 1,
+    "contained_beds_ids": [],
+    "id": 3,
+    "is_doorway": true,
+    "is_prison_cell": false,
+    "open_roof_count": 1,
+    "role_label": "none",
+    "temperature": 8.409791,
+    "touches_map_edge": false
+   },
+   {
+    "cells_count": 1,
+    "contained_beds_ids": [],
+    "id": 4,
+    "is_doorway": true,
+    "is_prison_cell": false,
+    "open_roof_count": 1,
+    "role_label": "none",
+    "temperature": 8.409791,
+    "touches_map_edge": false
+   },
+   {
+    "cells_count": 1,
+    "contained_beds_ids": [],
+    "id": 5,
+    "is_doorway": true,
+    "is_prison_cell": false,
+    "open_roof_count": 1,
+    "role_label": "none",
+    "temperature": 8.409791,
+    "touches_map_edge": false
+   },
+   {
+    "cells_count": 1,
+    "contained_beds_ids": [],
+    "id": 6,
+    "is_doorway": true,
+    "is_prison_cell": false,
+    "open_roof_count": 1,
+    "role_label": "none",
+    "temperature": 8.409791,
+    "touches_map_edge": false
+   },
+   {
+    "cells_count": 1,
+    "contained_beds_ids": [],
+    "id": 7,
+    "is_doorway": true,
+    "is_prison_cell": false,
+    "open_roof_count": 1,
+    "role_label": "none",
+    "temperature": 8.409791,
+    "touches_map_edge": false
+   },
+   {
+    "cells_count": 1,
+    "contained_beds_ids": [],
+    "id": 8,
+    "is_doorway": true,
+    "is_prison_cell": false,
+    "open_roof_count": 1,
+    "role_label": "none",
+    "temperature": 8.409791,
+    "touches_map_edge": false
+   },
+   {
+    "cells_count": 1,
+    "contained_beds_ids": [
+     20153,
+     20129
+    ],
+    "id": 9,
+    "is_doorway": true,
+    "is_prison_cell": false,
+    "open_roof_count": 1,
+    "role_label": "none",
+    "temperature": 8.409791,
+    "touches_map_edge": false
+   },
+   {
+    "cells_count": 2,
+    "contained_beds_ids": [],
+    "id": 10,
+    "is_doorway": false,
+    "is_prison_cell": false,
+    "open_roof_count": 2,
+    "role_label": "room",
+    "temperature": 8.409791,
+    "touches_map_edge": false
+   },
+   {
+    "cells_count": 140,
+    "contained_beds_ids": [],
+    "id": 11,
+    "is_doorway": false,
+    "is_prison_cell": false,
+    "open_roof_count": 0,
+    "role_label": "room",
+    "temperature": 12.7609339,
+    "touches_map_edge": false
+   },
+   {
+    "cells_count": 1,
+    "contained_beds_ids": [],
+    "id": 12,
+    "is_doorway": false,
+    "is_prison_cell": false,
+    "open_roof_count": 1,
+    "role_label": "none",
+    "temperature": 8.409791,
+    "touches_map_edge": true
+   }
+  ]
+ },
+ "rooms_utc": "2026-09-28T10:52:47.953752+00:00",
+ "schema": "rimplayer.phase4.scene_fixture.v1",
+ "source": "PROBE_RESULTS.json",
+ "source_sha256": "0459ca35de11e090c96f1bbe8a4eb6e1982b2df61094713015d6511ab6408cb7",
+ "zones": {
+  "areas": [
+   {
+    "base_label": "Home",
+    "cells_count": 664,
+    "id": 0,
+    "label": "Home",
+    "type": "Area_Home"
+   },
+   {
+    "base_label": "Build roof",
+    "cells_count": 0,
+    "id": 1,
+    "label": "Build roof",
+    "type": "Area_BuildRoof"
+   },
+   {
+    "base_label": "No roof",
+    "cells_count": 0,
+    "id": 2,
+    "label": "No roof",
+    "type": "Area_NoRoof"
+   },
+   {
+    "base_label": "Snow clear",
+    "cells_count": 0,
+    "id": 3,
+    "label": "Snow clear",
+    "type": "Area_SnowClear"
+   },
+   {
+    "base_label": "Pollution clear",
+    "cells_count": 0,
+    "id": 4,
+    "label": "Pollution clear",
+    "type": "Area_PollutionClear"
+   },
+   {
+    "base_label": "Area 1",
+    "cells_count": 0,
+    "id": 5,
+    "label": "Area 1",
+    "type": "Area_Allowed"
+   }
+  ],
+  "zones": [
+   {
+    "base_label": "Growing zone",
+    "cells_count": 64,
+    "id": 0,
+    "label": "Growing zone 1",
+    "type": "Zone_Growing"
+   },
+   {
+    "base_label": "Stockpile zone",
+    "cells_count": 36,
+    "id": 1,
+    "label": "stockpile_A",
+    "type": "Zone_Stockpile"
+   }
+  ]
+ },
+ "zones_utc": "2026-09-28T10:52:47.425496+00:00"
+}

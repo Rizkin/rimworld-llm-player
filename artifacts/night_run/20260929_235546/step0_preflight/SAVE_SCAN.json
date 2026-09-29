@@ -1,0 +1,431 @@
+{
+  "saves": {
+    "Autosave-1": {
+      "provenance": "ROTATING_AUTOSAVE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "Autosave-2": {
+      "provenance": "ROTATING_AUTOSAVE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "Autosave-3": {
+      "provenance": "ROTATING_AUTOSAVE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "Autosave-4": {
+      "provenance": "ROTATING_AUTOSAVE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "Autosave-5": {
+      "provenance": "ROTATING_AUTOSAVE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "dialogprobe_A": {
+      "provenance": "UNKNOWN",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "dialogprobe_B": {
+      "provenance": "UNKNOWN",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "dialogprobe_C": {
+      "provenance": "UNKNOWN",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "dialogprobe_W": {
+      "provenance": "UNKNOWN",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "gateb_frozen_base": {
+      "provenance": "BASE_SAVE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "gateb_prep_raw": {
+      "provenance": "UNKNOWN",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "gateb_r49_A": {
+      "provenance": "UNKNOWN",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "manualprio_prep_raw": {
+      "provenance": "UNKNOWN",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "phase1c_contract_A": {
+      "provenance": "UNKNOWN",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "randy_gate1_base": {
+      "provenance": "UNKNOWN",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_A": {
+      "provenance": "NATURAL_BOT_RUN",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_B": {
+      "provenance": "NATURAL_BOT_RUN",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_C": {
+      "provenance": "NATURAL_BOT_RUN",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_D": {
+      "provenance": "NATURAL_BOT_RUN",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_gate4_arid": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_gate4_attached": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_gate4_cold": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_gate4_resource_constrained": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_gate4_temperate": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_gate5_arid": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_gate5_attached": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_gate5_cold": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_gate5_targeted": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_gate5_temperate": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_gate6_combat": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_gate7a_planner": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_gate7b_cloud": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_gate7c_hybrid": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_gate8_regression": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_gate9a_arid": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_gate9a_boreal": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_gate9a_desert": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_gate9a_extreme_cold_resource_poor": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_gate9a_extreme_hot_resource_poor": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_gate9a_temperate": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_gate9a_tropical": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_gate9a_tundra": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_gate9b_00": {
+      "provenance": "NATURAL_BOT_RUN",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_gate9b_01": {
+      "provenance": "NATURAL_BOT_RUN",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_gate9b_02": {
+      "provenance": "NATURAL_BOT_RUN",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_gate9b_03": {
+      "provenance": "NATURAL_BOT_RUN",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_gate9b_06": {
+      "provenance": "NATURAL_BOT_RUN",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_gate9b_10": {
+      "provenance": "NATURAL_BOT_RUN",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_qualify_actions": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_qualify_combat": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_scenario_fire_baseline": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_scenario_food_baseline": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_scenario_medical_baseline": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_scenario_power_baseline": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_scenario_raid_baseline": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_scenario_temperature_baseline": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "rimplayer_survival_pack_baseline": {
+      "provenance": "QUALIFICATION_FIXTURE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "v21_base_manualprio": {
+      "provenance": "BASE_SAVE",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "v21_base_manualprio__NOT_ADOPTED_20260928_201228": {
+      "provenance": "UNKNOWN",
+      "bill_stacks": 0,
+      "worktable_defs": {},
+      "bill_capable": false,
+      "sha256": null
+    },
+    "v21_base_worktable": {
+      "provenance": "BASE_SAVE",
+      "bill_stacks": 1,
+      "worktable_defs": {
+        "FueledStove": 1
+      },
+      "bill_capable": true,
+      "sha256": "e37febb67d5118d07e4e550322ee7d2994c7d54946338c18cf5c9d8a2d1c2f12"
+    }
+  },
+  "pick": {
+    "save": "v21_base_worktable",
+    "reason": "default: BASE_SAVE",
+    "sha256": "e37febb67d5118d07e4e550322ee7d2994c7d54946338c18cf5c9d8a2d1c2f12"
+  }
+}

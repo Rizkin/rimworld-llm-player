@@ -198,4 +198,27 @@ Default-ON stays under NEEDLE-SCHEMA-01 §12. Any edit outside §3 needs a new A
 
 ## 10. Live record
 
-Pending (night-run step 1 rerun after the implementation commit).
+**Implementation** `6b788dc` (inside §3). `tests/unit/test_hierarchy_thaw_06.py` +23 tests. Gates at the
+commit: ruff 0; mypy 11 errors in 3 files (baseline 11, none in the touched files); pytest 2265 passed,
+2 skipped, 0 failed; `scripts/check_project_state.py` PASS.
+
+**Night-run step 1, rerun 1** (`artifacts/night_run/20260929_235546`, HEAD `6b788dc`, wrapped in
+`runtime/LIVE_RUN.lock` as task `thaw06_step1_rerun1`): **NOT_EXERCISED_MACHINE_STARVED**. Step 0 launch /
+load OK (RIMAPI 1.10.0, ModsConfig order exact, Prefs pinned, base save SHA unchanged, disposable deleted),
+but the TPS gate measured **45.8 ticks/s** over 82.46 s (segments 45.6–46.0, `set_speed` SUCCESS) against the
+300 floor, so the orchestrator aborted before step 1 launched the controller. No commitment, slot link or
+`set_work_priority` from this rule was produced. The game stopped gracefully (`exited_gracefully`,
+`pids_after` empty); global checks after: profile, env, src tree, git HEAD, RIMAPI DLL, base saves and
+ModsConfig unchanged; lock released.
+
+The starvation was machine-wide, not caused by this change: the three night runs earlier the same day
+measured 360.0 ticks/s, and every live launch by other tasks from about 23:56 to at least 01:31 local
+measured 45.6–46.4 ticks/s (Phase 4 and Phase 5 live smokes, steward_3b TPS diagnostics, including a run
+with Windows power-throttling opted out). Rerun 2 was **not spent**: other tasks held `LIVE_RUN.lock`
+almost continuously for about 100 minutes, and no launch in that window recovered the 300 floor.
+
+**Status:** live acceptance of §2 is **open**. The next step 1 rerun needs a machine that passes the step 0
+TPS gate. PASS criteria unchanged: N3 (an EXPLICIT slot link whose intent reaches a satisfied outcome) plus
+N4 (a DONE commitment with evidence); for this ADR additionally no `set_work_priority` to a pawn whose work
+type is disabled, and any Doctor-class slot with no capable colonist rejected `NO_CAPABLE_PAWN` with the
+commitment `BLOCKED`.
