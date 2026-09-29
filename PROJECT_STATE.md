@@ -192,6 +192,8 @@ Food and actions_equip are re-locked. No kill condition fired and nothing was re
 
 **Current offline baseline (after Phase 1B, `main` @ `5eb1ed3`):** pytest **1 failed** / 1354 passed / 2 skipped (only pre-existing `test_faults_offline_suite_passes` → `commander_timeout` fault, hierarchy LOCKED); ruff **30** / mypy **11** unchanged (all pre-existing, none in touched files). See §9.
 
+**Current offline baseline (2026-09-29, `main` @ `5aa7046`):** pytest **0 failed** — `commander_timeout` fault fixed in the harness (bare `TimeoutError` = `OUTER_ASYNC_TIMEOUT` since `52177ce`, `df2f3e0`); ruff **0** (`scripts/hierarchy_sim` cleaned, `runtime/` scratch excluded, `5aa7046`); mypy **11** pre-existing; defense analyzer `fire_alert_observed` now label-only (`4f1af2d`).
+
 **OpenRouter transcript:** `OPENROUTER-TRANSCRIPT-LIVE-CLOSE-01` stamp `20260926_192932` → `FULL_PRODUCT_TRANSCRIPT=PASS` (1 real provider call; request + raw response captured; no secret in artifacts). Older `LIVE_CAPTURE=NOT_YET` lines refer to the minimize/detector stamps only.
 
 ## MINIMAL-CORE-02
