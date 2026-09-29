@@ -63,8 +63,13 @@ from rimplayer.pause_coordinator import (
 from rimplayer.planner.cloud import cloud_planner_for
 from rimplayer.planner.commander_client import last_commander_call_record, request_commander_plan
 from rimplayer.planner.commitment_slots import (
+    NO_CAPABLE_PAWN,
+    WORK_PREDICATE,
     CycleBinding,
     bind_slots,
+    capability_block,
+    capable_intents,
+    capable_pawn_ids,
     resolve_slot_proposals,
     schema_effective,
     schema_requested,
@@ -896,6 +901,7 @@ class GameLoop:
                     self.run_id,
                     actions_enabled=settings.commitment_actions_enabled,
                     link_store=LedgerLinkStore(self.ledger),
+                    capability_check=capability_block if self._slot_schema else None,
                 )
                 log.info(
                     "typed commitments enabled actions=%s", settings.commitment_actions_enabled
@@ -1704,6 +1710,7 @@ class GameLoop:
         targets: list[Any],
         binding: CycleBinding,
         candidate_names: list[str] | None,
+        tick: int | None = None,
     ) -> list[Any]:
         """Deny-by-default V1–V9, then expand to the bound path and attribute it EXPLICIT via the slot."""
         rows = {row.commitment_id: row for row in runtime.ledger.all()}
@@ -1734,6 +1741,8 @@ class GameLoop:
                 reason = linked[0].reason if linked else "slot_link_failed"
             else:
                 reason = outcome.reason or "slot_rejected"
+                if bound is not None and reason.startswith(NO_CAPABLE_PAWN):
+                    self._block_no_capable(runtime, rows.get(bound.commitment_id), reason, snapshot, tick)
             verdicts.append(
                 ProposalVerdict(
                     proposal=outcome.proposal,
@@ -1775,7 +1784,9 @@ class GameLoop:
             verdicts = runtime.validate_proposals(others, snapshot, targets)
             if verdicts is not None and slot_items:
                 verdicts.extend(
-                    self._slot_verdicts(runtime, slot_items, snapshot, targets, slot_binding, candidate_names)
+                    self._slot_verdicts(
+                        runtime, slot_items, snapshot, targets, slot_binding, candidate_names, tick=tick
+                    )
                 )
         if verdicts is None:
             return None
@@ -1789,10 +1800,30 @@ class GameLoop:
                     verdict.reason,
                 )
             routed = proposals_to_intents([verdict.proposal], snapshot, source) if verdict.routable else []
+            if routed and verdict.via_slot is not None:
+                # HIERARCHY-THAW-06 §2.2: slot expansions write only to pawns that can take the work type.
+                routed = capable_intents(routed, snapshot)
             runtime.record_link(verdict, tick, routed, self.planner_route)
             routed_all.extend(routed)
         runtime.end_needle_cycle(targets, verdicts, tick)
         return routed_all
+
+    @staticmethod
+    def _block_no_capable(
+        runtime: Any, row: Any, reason: str, snapshot: ColonyState, tick: int | None
+    ) -> None:
+        """HIERARCHY-THAW-06 §2.3: a slot rejected for no capable pawn blocks its commitment."""
+        if row is None or row.completion_predicate_id != WORK_PREDICATE:
+            return
+        work = str(row.completion_args.get("work") or "")
+        blocked = runtime.block_for_capability(
+            row.commitment_id,
+            reason,
+            int(snapshot.game_tick if tick is None else tick),
+            {"work": work, "living": len(snapshot.living()), "capable": len(capable_pawn_ids(snapshot, work))},
+        )
+        if blocked is not None:
+            log.info("commitment blocked id=%s reason=%s", row.commitment_id, reason)
 
     @staticmethod
     def _reserve_work_verdict(verdict: ProposalVerdict) -> ProposalVerdict:

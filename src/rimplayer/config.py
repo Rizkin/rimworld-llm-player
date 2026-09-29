@@ -105,6 +105,9 @@ class Settings(BaseSettings):
     # Phase 3B Steward chores, one flag per admitted chore (ADR-V2_1-STEWARD-UNFORBID-01 / -BILLS-02).
     steward_unforbid_enabled: bool = False
     steward_bills_enabled: bool = False
+    # ADR-V2_1-PHASE4-DIGEST-SCENEGRAPH-01: read-only context only; OFF keeps Council/Needle bytes identical.
+    strategic_digest_enabled: bool = False
+    scene_graph_enabled: bool = False
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
     llm_api_mode: LlmApiMode = LlmApiMode.AUTO
     llm_reasoning_effort: str = "low"
