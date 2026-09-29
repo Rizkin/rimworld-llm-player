@@ -423,6 +423,15 @@ class CallLedger:
     def complete(self, seq: int, **meta: Any) -> None:
         self._append({"seq": seq, "state": "DONE", "ts": time.strftime("%Y-%m-%dT%H:%M:%S"), **meta})
 
+    def record_completed(self, *, sent: dict[str, Any], done: dict[str, Any]) -> int:
+        """Record a paid call made outside the harness (live controller). It already happened, so this
+        never refuses; ``sent() > cap`` afterwards is a reportable breach."""
+        seq = self.sent() + 1
+        now = time.strftime("%Y-%m-%dT%H:%M:%S")
+        self._append({"seq": seq, "state": "SENT", "ts": now, **sent})
+        self._append({"seq": seq, "state": "DONE", "ts": now, **done})
+        return seq
+
 
 def request_sha(body: Mapping[str, Any]) -> str:
     return hashlib.sha256(_compact(body).encode("utf-8")).hexdigest()

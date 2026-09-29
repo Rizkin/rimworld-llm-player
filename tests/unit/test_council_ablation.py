@@ -123,6 +123,8 @@ def test_call_ledger_enforces_cap_across_instances(tmp_path: Path) -> None:
         ledger.reserve(model=COUNCIL_MODEL)
     again = CallLedger(path, cap=2)
     assert again.sent() == 2 and again.remaining() == 0
+    assert again.record_completed(sent={"arm": "live_smoke"}, done={"outcome": "ok"}) == 3
+    assert CallLedger(path, cap=2).sent() == 3
     assert "sk-or-v1-abcdef" not in path.read_text("utf-8")
 
 

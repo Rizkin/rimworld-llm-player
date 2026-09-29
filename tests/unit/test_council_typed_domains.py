@@ -467,6 +467,7 @@ async def test_push_mode_one_call_installs_typed_directive() -> None:
     assert record.install_source == InstallSource.PROVIDER
     product = record.product_result or {}
     assert product["mode"] == "push" and product["typed"]["assessments"]["survival"] == "CRITICAL"
+    assert product["digest_source"] is None
     assert product["commitment_objective_ids"] == ["food.days_at_least:3"]
     assert record.input_tokens == 100 and record.reported_cost_usd == pytest.approx(0.001)
 
@@ -499,6 +500,7 @@ async def test_pull_mode_serves_views_once_then_requires_final() -> None:
     assert list(served) == ["survival", "population"]
     product = record.product_result or {}
     assert product["detail_requests"] == ["survival", "population"]
+    assert product["digest_source"] == ADAPTER_PENDING_PHASE4
     assert [c["kind"] for c in product["provider_calls"]] == ["pull_probe", "final"]
     assert record.input_tokens == 200 and record.output_tokens == 20
     assert record.reported_cost_usd == pytest.approx(0.002)

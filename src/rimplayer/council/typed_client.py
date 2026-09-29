@@ -241,6 +241,7 @@ _PARSE_ERRORS = (json.JSONDecodeError, ValueError, ValidationError, DirectiveVal
 @dataclass
 class _CallLog:
     calls: list[dict[str, Any]] = field(default_factory=list)
+    digest_source: str | None = None
 
     def add(self, *, kind: str, usage: Mapping[str, Any], provider_call_id: str | None) -> None:
         self.calls.append(
@@ -354,7 +355,7 @@ async def request_council_directive_typed(
     user_json = _compact(build_typed_packet(packet, pull_detail=pull_detail, digest_source=digest_source))
     artifacts_dir = Path(getattr(settings, "artifacts_dir", None) or "artifacts")
     history: list[dict[str, str]] = []
-    call_log = _CallLog()
+    call_log = _CallLog(digest_source=digest_source.source if pull_detail else None)
     requested_views: list[str] = []
     last_request: dict[str, Any] | None = None
     last_storage: str | None = None
@@ -543,6 +544,7 @@ def _partial(mode: str, call_log: _CallLog, requested_views: list[str]) -> dict[
         "mode": mode,
         "provider_calls": call_log.calls,
         "detail_requests": requested_views,
+        "digest_source": call_log.digest_source,
     }
 
 

@@ -138,7 +138,8 @@ recorded in `PILOT_FREEZE.json`).
 
 New: `council/typed_output.py`, `council/typed_client.py`, `council/domain_views.py`,
 `council/strategic_digest_adapter.py`, `council/ablation.py` (offline harness, §8),
-`scripts/council_ablation/*`, `tests/unit/test_council_typed_domains.py`,
+`scripts/council_ablation/*`, `scripts/council_smoke/*` (live smoke wrapper over the night-run session),
+`tests/unit/test_council_typed_domains.py`,
 `tests/unit/test_council_ablation.py`.
 Edited: `config.py` (two flags), `council/manager.py` (one branch on `typed_domains_effective`),
 `cli.py` (ignored-flag warnings).
