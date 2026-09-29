@@ -1,0 +1,152 @@
+{
+  "schema": "RIMPLAYER_NIGHT_RUN_CLOSEOUT_V1",
+  "out": "artifacts/night_run/dryrun_20260929_191408",
+  "dry_run": true,
+  "finished_utc": "2026-09-29T13:44:15.031438+00:00",
+  "wall_min": 0.1,
+  "total_budget_min": 240.0,
+  "git_head": "5325f575d76aa07857014da1110c12d176e46c2e",
+  "selected_steps": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "overall": "NOT_EXERCISED",
+  "counts": {
+    "NOT_EXERCISED": 6
+  },
+  "steps": {
+    "0": {
+      "key": "preflight",
+      "title": "Preflight + TPS gate",
+      "evidence": [
+        "artifacts/night_run/dryrun_20260929_191408/step0_preflight/PREFLIGHT.json"
+      ],
+      "verdict": "NOT_EXERCISED_DRY_RUN",
+      "reason": "dry run: static preflight only, no TPS gate; would block live: outside 21:00-06:00 local and --force-time not given",
+      "wall_s": 5.9,
+      "budget_s": 1500.0,
+      "over_budget": false
+    },
+    "1": {
+      "key": "commitments",
+      "title": "Commitments rerun, Needle schema ON",
+      "verdict": "NOT_EXERCISED_DRY_RUN",
+      "predicted": "LIVE",
+      "reason": "flags=['council_enabled', 'commitments_enabled', 'monitoring_enabled', 'commitment_actions_enabled', 'needle_commitment_schema_enabled'] missing=[]"
+    },
+    "2": {
+      "key": "bill_probe",
+      "title": "Bill probe LP-03b",
+      "verdict": "NOT_EXERCISED_DRY_RUN",
+      "predicted": "LIVE",
+      "reason": "bill save pick: {'save': 'v21_base_worktable', 'reason': 'default: BASE_SAVE', 'sha256': 'e37febb67d5118d07e4e550322ee7d2994c7d54946338c18cf5c9d8a2d1c2f12'}"
+    },
+    "3": {
+      "key": "fire_l1",
+      "title": "Fire L1 no-fire check",
+      "verdict": "NOT_EXERCISED_DRY_RUN",
+      "predicted": "LIVE",
+      "reason": "normal 20-min run on v21_base_manualprio ('Need meal source' seen there before)"
+    },
+    "4": {
+      "key": "dialog_trial",
+      "title": "Hands-off blocking-dialog trial",
+      "verdict": "NOT_EXERCISED_DRY_RUN",
+      "predicted": "LIVE (may end NOT_EXERCISED_NO_DIALOG_REPRODUCED)",
+      "reason": "Gate B saw 4 dialog terminals in 60 x 15-min runs on gateb_frozen_base; 3 attempts give a low reproduction chance"
+    },
+    "5": {
+      "key": "strong_recovery",
+      "title": "Strong recovery live",
+      "verdict": "NOT_EXERCISED_DRY_RUN",
+      "predicted": "NOT_EXERCISED_NO_SAFE_FAULT",
+      "reason": "qualification/faults.py injects provider/network/schema faults offline (mocks) plus a dead-port RIMAPI probe; none freezes the simulation. The only live stall sources are bridge test fixtures (spawn/incident class, god-mode, forbidden for ActionExecutor) or undocumented RIMAPI routes (not invented)."
+    }
+  },
+  "blockers": [
+    {
+      "id": "NO_SAFE_STALL_FAULT",
+      "step": 5,
+      "detail": "qualification/faults.py injects provider/network/schema faults offline (mocks) plus a dead-port RIMAPI probe; none freezes the simulation. The only live stall sources are bridge test fixtures (spawn/incident class, god-mode, forbidden for ActionExecutor) or undocumented RIMAPI routes (not invented)."
+    }
+  ],
+  "natural_worktable_save_captured": null,
+  "budget_plan": {
+    "steps": [
+      {
+        "step": 0,
+        "key": "preflight",
+        "title": "Preflight + TPS gate",
+        "budget_min": 25.0,
+        "min_start_min": 15.0,
+        "cumulative_min": 25.0,
+        "base_save": "v21_base_manualprio",
+        "launches_game": true
+      },
+      {
+        "step": 1,
+        "key": "commitments",
+        "title": "Commitments rerun, Needle schema ON",
+        "budget_min": 55.0,
+        "min_start_min": 45.0,
+        "cumulative_min": 80.0,
+        "base_save": "v21_base_manualprio",
+        "launches_game": true
+      },
+      {
+        "step": 2,
+        "key": "bill_probe",
+        "title": "Bill probe LP-03b",
+        "budget_min": 25.0,
+        "min_start_min": 20.0,
+        "cumulative_min": 105.0,
+        "base_save": "v21_base_worktable",
+        "launches_game": true
+      },
+      {
+        "step": 3,
+        "key": "fire_l1",
+        "title": "Fire L1 no-fire check",
+        "budget_min": 40.0,
+        "min_start_min": 30.0,
+        "cumulative_min": 145.0,
+        "base_save": "v21_base_manualprio",
+        "launches_game": true
+      },
+      {
+        "step": 4,
+        "key": "dialog_trial",
+        "title": "Hands-off blocking-dialog trial",
+        "budget_min": 80.0,
+        "min_start_min": 25.0,
+        "cumulative_min": 225.0,
+        "base_save": "gateb_frozen_base",
+        "launches_game": true
+      },
+      {
+        "step": 5,
+        "key": "strong_recovery",
+        "title": "Strong recovery live",
+        "budget_min": 5.0,
+        "min_start_min": 0.0,
+        "cumulative_min": 230.0,
+        "base_save": null,
+        "launches_game": false
+      }
+    ],
+    "sum_of_step_budgets_min": 230.0,
+    "total_budget_min": 240.0,
+    "closeout_reserve_min": 5.0,
+    "fits_total_budget": true
+  },
+  "rules": [
+    "verdicts come only from measured live evidence; dry run is NOT_EXERCISED_DRY_RUN",
+    "orchestrator never calls RIMAPI mutation routes; harness writes go through ActionExecutor",
+    "base saves never written; disposables night*_A deleted after each step",
+    "controller never dismisses dialogs; harness sends no input and never focuses windows"
+  ]
+}

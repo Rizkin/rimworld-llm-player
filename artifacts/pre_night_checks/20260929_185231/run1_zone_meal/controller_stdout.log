@@ -1,0 +1,55 @@
+2026-09-29 18:59:52,965 INFO rimplayer.launcher isolated savedatafolder=D:\Rim_worldplayer\runtime\rimworld_data provenance=BOT_DISPOSABLE_TEST
+2026-09-29 18:59:53,165 INFO rimplayer.lifecycle attaching to running RimWorld process
+2026-09-29 18:59:53,539 INFO rimplayer.lifecycle window policy run_in_background=True focus_called=False foreground=False
+2026-09-29 18:59:53,850 INFO rimplayer.observer map playable program_state=Playing tick=446037 map_id=0
+2026-09-29 18:59:54,593 INFO rimplayer.observer map playable program_state=Playing tick=446304 map_id=0
+2026-09-29 18:59:58,431 INFO rimplayer.planner.needle Needle 3 loaded status=REAL_LOCAL_AI_16L weights=D:\Rim_worldplayer\runtime\models\needle3_16L.cact layers=16
+2026-09-29 18:59:59,126 INFO rimplayer.loop intelligence startup refresh snapshot=b14eb69c-8b5c-4dde-be85-6e2ccf75337d rows=16 ms=65.2
+2026-09-29 18:59:59,892 WARNING rimplayer.executor API refused POST /api/v1/colonist/work-priority: Cannot set priority for disabled work type Cooking on pawn Speedy
+2026-09-29 19:00:06,423 INFO rimplayer.loop d7 t449715 spd=1 pop=2 food=5.6d temp=15.9188576 hostiles=0 med=0 intent=set_work_priority:SUCCESS strategy=deterministic route=none needle=None ai=needle save=nightpncZ_A last=set_work_priority:SUCCESS wd=None
+2026-09-29 19:00:31,337 WARNING rimplayer.executor API refused POST /api/v1/pawn/job: Target thing not found: 11280
+2026-09-29 19:00:33,701 INFO rimplayer.saves VERIFIED_SAVE nightpncZ_A api=ACCEPTED_PENDING file=D:\Rim_worldplayer\runtime\rimworld_data\Saves\nightpncZ_A.rws bytes=6512336
+2026-09-29 19:00:36,420 WARNING rimplayer.executor API refused POST /api/v1/colonist/work-priority: Cannot set priority for disabled work type Growing on pawn Speedy
+2026-09-29 19:00:38,939 INFO rimplayer.loop d7 t461470 spd=1 pop=2 food=5.3d temp=10.8688107 hostiles=0 med=0 intent=set_work_priority:SUCCESS strategy=deterministic route=none needle=None ai=needle save=nightpncZ_A last=set_work_priority:SUCCESS wd=None
+2026-09-29 19:00:38,950 INFO rimplayer.loop operational planning tick=461470 needle=REAL_LOCAL_AI_16L reason=scheduled (async, no pause)
+2026-09-29 19:00:38,976 INFO rimplayer.planner.router needle meal tool tick=461470 domain=RESEARCH food_days=5.34 presented=True reason=shown:trigger_table_no_bill
+2026-09-29 19:00:46,887 INFO rimplayer.farm growing zone check checked:clear key=strategy:expand-crops:farm_A
+2026-09-29 19:00:48,551 INFO rimplayer.farm growing zone check skipped_farm_created_this_cycle key=strategy:expand-crops:farm_B
+2026-09-29 19:00:49,310 WARNING rimplayer.executor API refused POST /api/v1/colonist/work-priority: Cannot set priority for disabled work type Growing on pawn Speedy
+2026-09-29 19:00:52,000 WARNING rimplayer.loop watchdog PENDING_ACTIONS_PAST_HORIZON: reconciled 2 overdue pending
+2026-09-29 19:00:52,209 INFO rimplayer.loop d7 t466585 spd=1 pop=2 food=5.3d temp=7.67464542 hostiles=0 med=0 intent=set_work_priority:DEFERRED strategy=Never assign forbidden work route=needle needle=0.41 ai=needle save=nightpncZ_A last=set_work_priority:DEFERRED wd=None
+2026-09-29 19:00:52,218 INFO rimplayer.loop operational planning tick=466585 needle=REAL_LOCAL_AI_16L reason=scheduled (async, no pause)
+2026-09-29 19:00:52,244 INFO rimplayer.planner.router needle meal tool tick=466585 domain=RESEARCH food_days=5.34 presented=True reason=shown:trigger_table_no_bill
+2026-09-29 19:01:01,344 INFO rimplayer.farm growing zone check check_cooldown key=strategy:expand-crops:farm_B
+2026-09-29 19:01:02,143 WARNING rimplayer.executor refused intent 60bf6efb-b3cb-419b-905e-e7ac66037b75 before send: GROWING_ZONE_CHECK_MISSING
+2026-09-29 19:01:03,101 WARNING rimplayer.executor API refused POST /api/v1/colonist/work-priority: Cannot set priority for disabled work type Growing on pawn Speedy
+2026-09-29 19:01:06,544 WARNING rimplayer.loop watchdog PENDING_ACTIONS_PAST_HORIZON: reconciled 3 overdue pending
+2026-09-29 19:01:06,758 INFO rimplayer.loop d7 t471555 spd=1 pop=2 food=5.1d temp=6.249172 hostiles=0 med=0 intent=set_work_priority:DEFERRED strategy=Never assign forbidden work route=needle needle=0.4312 ai=needle save=nightpncZ_A last=set_work_priority:DEFERRED wd=None
+2026-09-29 19:01:06,770 INFO rimplayer.loop operational planning tick=471555 needle=REAL_LOCAL_AI_16L reason=scheduled (async, no pause)
+2026-09-29 19:01:06,793 INFO rimplayer.planner.router needle meal tool tick=471555 domain=RESEARCH food_days=5.06 presented=True reason=shown:trigger_table_no_bill
+2026-09-29 19:01:14,397 WARNING rimplayer.loop watchdog PENDING_ACTIONS_PAST_HORIZON: reconciled 1 overdue pending
+2026-09-29 19:01:14,623 INFO rimplayer.loop d7 t476529 spd=1 pop=2 food=5.1d temp=6.449987 hostiles=0 med=0 intent=set_work_priority:SUCCESS strategy=Never assign forbidden work route=needle needle=0.4083 ai=needle save=nightpncZ_A last=set_work_priority:SUCCESS wd=None
+2026-09-29 19:01:14,630 INFO rimplayer.loop operational planning tick=476529 needle=REAL_LOCAL_AI_16L reason=scheduled (async, no pause)
+2026-09-29 19:01:14,658 INFO rimplayer.planner.router needle meal tool tick=476529 domain=RESEARCH food_days=5.06 presented=True reason=shown:trigger_table_no_bill
+2026-09-29 19:01:20,447 WARNING rimplayer.loop watchdog PENDING_ACTIONS_PAST_HORIZON: reconciled 2 overdue pending
+2026-09-29 19:01:20,703 INFO rimplayer.loop d7 t479636 spd=1 pop=2 food=5.1d temp=7.41369534 hostiles=0 med=0 intent=set_work_priority:ALREADY_SATISFIED strategy=Never assign forbidden work route=needle needle=0.4517 ai=needle save=nightpncZ_A last=set_work_priority:ALREADY_SATISFIED wd=None
+2026-09-29 19:01:20,709 INFO rimplayer.loop operational planning tick=479636 needle=REAL_LOCAL_AI_16L reason=scheduled (async, no pause)
+2026-09-29 19:01:20,734 INFO rimplayer.planner.router needle meal tool tick=479636 domain=RESEARCH food_days=5.06 presented=True reason=shown:trigger_table_no_bill
+2026-09-29 19:01:24,942 INFO rimplayer.loop d8 t481183 spd=1 pop=2 food=5.1d temp=8.141971 hostiles=0 med=0 intent=tree_harvest:ALREADY_SATISFIED strategy=Never assign forbidden work route=needle needle=0.4538 ai=needle save=nightpncZ_A last=tree_harvest:ALREADY_SATISFIED wd=None
+2026-09-29 19:01:28,558 INFO rimplayer.loop d8 t482225 spd=1 pop=2 food=5.1d temp=8.692155 hostiles=0 med=0 intent=tree_harvest:ALREADY_SATISFIED strategy=Never assign forbidden work route=needle needle=0.4538 ai=needle save=nightpncZ_A last=tree_harvest:ALREADY_SATISFIED wd=None
+2026-09-29 19:01:31,310 WARNING rimplayer.loop watchdog PENDING_ACTIONS_PAST_HORIZON: reconciled 1 overdue pending
+2026-09-29 19:01:31,514 INFO rimplayer.loop d8 t483541 spd=1 pop=2 food=5.1d temp=9.480197 hostiles=0 med=0 intent=tree_harvest:ALREADY_SATISFIED strategy=Never assign forbidden work route=needle needle=0.4538 ai=needle save=nightpncZ_A last=tree_harvest:ALREADY_SATISFIED wd=None
+2026-09-29 19:01:31,520 INFO rimplayer.loop operational planning tick=483541 needle=REAL_LOCAL_AI_16L reason=scheduled (async, no pause)
+2026-09-29 19:01:31,546 INFO rimplayer.planner.router needle meal tool tick=483541 domain=RESEARCH food_days=5.06 presented=True reason=shown:trigger_table_no_bill
+2026-09-29 19:01:37,172 INFO rimplayer.loop d8 t485574 spd=1 pop=2 food=5.1d temp=10.8366652 hostiles=0 med=0 intent=set_work_priority:ALREADY_SATISFIED strategy=Never assign forbidden work route=needle needle=0.4648 ai=needle save=nightpncZ_A last=set_work_priority:ALREADY_SATISFIED wd=None
+2026-09-29 19:01:40,082 INFO rimplayer.loop d8 t486628 spd=1 pop=2 food=5.1d temp=11.6156349 hostiles=0 med=0 intent=tree_harvest:ALREADY_SATISFIED strategy=Never assign forbidden work route=needle needle=0.4648 ai=needle save=nightpncZ_A last=tree_harvest:ALREADY_SATISFIED wd=None
+2026-09-29 19:01:43,069 INFO rimplayer.loop d8 t487697 spd=1 pop=2 food=5.1d temp=12.4292793 hostiles=0 med=0 intent=tree_harvest:ALREADY_SATISFIED strategy=Never assign forbidden work route=needle needle=0.4648 ai=needle save=nightpncZ_A last=tree_harvest:ALREADY_SATISFIED wd=None
+2026-09-29 19:01:46,013 INFO rimplayer.loop d8 t488746 spd=1 pop=2 food=5.1d temp=13.2215519 hostiles=0 med=0 intent=tree_harvest:ALREADY_SATISFIED strategy=Never assign forbidden work route=needle needle=0.4648 ai=needle save=nightpncZ_A last=tree_harvest:ALREADY_SATISFIED wd=None
+2026-09-29 19:01:46,021 INFO rimplayer.loop operational planning tick=488746 needle=REAL_LOCAL_AI_16L reason=scheduled (async, no pause)
+2026-09-29 19:01:46,049 INFO rimplayer.planner.router needle meal tool tick=488746 domain=RESEARCH food_days=5.06 presented=True reason=shown:trigger_table_no_bill
+2026-09-29 19:01:51,836 INFO rimplayer.saves VERIFIED_SAVE nightpncZ_B api=ACCEPTED_PENDING file=D:\Rim_worldplayer\runtime\rimworld_data\Saves\nightpncZ_B.rws bytes=6195335
+2026-09-29 19:01:54,828 INFO rimplayer.loop d8 t491526 spd=1 pop=2 food=4.8d temp=15.4186563 hostiles=0 med=0 intent=set_work_priority:ALREADY_SATISFIED strategy=Never assign forbidden work route=needle needle=0.4739 ai=needle save=nightpncZ_B last=set_work_priority:ALREADY_SATISFIED wd=None
+2026-09-29 19:01:57,762 INFO rimplayer.loop d8 t492747 spd=1 pop=2 food=4.8d temp=16.4150848 hostiles=0 med=0 intent=tree_harvest:ALREADY_SATISFIED strategy=Never assign forbidden work route=needle needle=0.4739 ai=needle save=nightpncZ_B last=tree_harvest:ALREADY_SATISFIED wd=None
+2026-09-29 19:02:00,729 INFO rimplayer.loop d8 t493810 spd=1 pop=2 food=4.8d temp=17.2037621 hostiles=0 med=0 intent=tree_harvest:ALREADY_SATISFIED strategy=Never assign forbidden work route=needle needle=0.4739 ai=needle save=nightpncZ_B last=tree_harvest:ALREADY_SATISFIED wd=None
+2026-09-29 19:02:00,739 INFO rimplayer.loop operational planning tick=493810 needle=REAL_LOCAL_AI_16L reason=scheduled (async, no pause)
+2026-09-29 19:02:00,765 INFO rimplayer.planner.router needle meal tool tick=493810 domain=RESEARCH food_days=4.78 presented=True reason=shown:trigger_table_no_bill

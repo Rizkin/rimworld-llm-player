@@ -1,0 +1,236 @@
+{
+  "mode": "zone_notclear",
+  "started_utc": "2026-09-29T13:40:31.406895+00:00",
+  "started_local": "2026-09-29T19:10:31",
+  "wall_cap_s": 600.0,
+  "base_save": "v21_base_worktable",
+  "base_save_sha256_pinned": "e37febb67d5118d07e4e550322ee7d2994c7d54946338c18cf5c9d8a2d1c2f12",
+  "prefix": "nightpncN_",
+  "flags": {
+    "FOOD_THAW_02_ENABLED": "true",
+    "NEEDLE_MEAL_BILL_ENABLED": "true",
+    "AI_MODE": "needle",
+    "NEEDLE_ENABLED": "true",
+    "CLOUD_ENABLED": "false",
+    "COUNCIL_ENABLED": "false",
+    "COMMITMENTS_ENABLED": "false",
+    "COMMITMENT_ACTIONS_ENABLED": "false",
+    "NEEDLE_COMMITMENT_SCHEMA_ENABLED": "false",
+    "MONITORING_ENABLED": "false",
+    "FIRE_THAW_ENABLED": "false",
+    "PNC_SEED_SYNC": "1"
+  },
+  "deadline_check": {
+    "now_local": "19:10:31",
+    "deadline_local": "20:45:00",
+    "ok": true
+  },
+  "static_before": {
+    "modsconfig_order": [
+      "brrainz.harmony",
+      "ludeon.rimworld",
+      "ludeon.rimworld.royalty",
+      "ludeon.rimworld.ideology",
+      "ludeon.rimworld.biotech",
+      "ludeon.rimworld.anomaly",
+      "redeyedev.rimapi",
+      "rimplayer.bridge"
+    ],
+    "modsconfig_exact": true,
+    "prefs": {
+      "automaticPauseMode": "Never",
+      "pauseOnLoad": "False",
+      "runInBackground": "True"
+    },
+    "prefs_pinned": true,
+    "rimapi_dll_pinned": true,
+    "base_saves_sha": {
+      "gateb_frozen_base": "af6a572e51ee2120e7eff438f666fe6940e0d7abba967d85a0cb11705efc87ff",
+      "v21_base_manualprio": "6e487aef8da536aa6375a71880b2754122f09402ccc55b91dff0578da6694941",
+      "v21_base_worktable": "e37febb67d5118d07e4e550322ee7d2994c7d54946338c18cf5c9d8a2d1c2f12"
+    },
+    "base_saves_match": {
+      "gateb_frozen_base": true,
+      "v21_base_manualprio": true,
+      "v21_base_worktable": true
+    },
+    "normal_profile_sha": "ff3f6033af1e7d99d3981d2698cc39d5126cfd07687cb4e53bc5b795808dce3c",
+    "git_head": "5325f575d76aa07857014da1110c12d176e46c2e",
+    "cpu_busy_pct": 2.5,
+    "memory": {
+      "available": true,
+      "memory_load_pct": 73,
+      "total_gb": 15.8,
+      "free_gb": 4.1
+    }
+  },
+  "lock": {
+    "acquired": true,
+    "polls": [],
+    "waited_s": 0.0,
+    "body": "{\"task\": \"pre_night_checks_zone_notclear\", \"pid\": 19344, \"start_utc\": \"2026-09-29T13:40:33.498584+00:00\", \"start_local\": \"2026-09-29T19:10:33\"}"
+  },
+  "disposable_save": "nightpncN_A",
+  "launch_load": {
+    "exit_code": 0,
+    "ok": true,
+    "popen_pid": 79496,
+    "elapsed_s": 47.6
+  },
+  "tps_pre": {
+    "exit_code": 0,
+    "decision": "PASS",
+    "tps": 360.0,
+    "window_s": 30.21,
+    "ticks": 10877,
+    "set_speed_result": "SUCCESS"
+  },
+  "controller": {
+    "pid": 77868,
+    "spawn_utc": "2026-09-29T13:41:57.683513+00:00",
+    "cmd": "-u D:\\Rim_worldplayer\\artifacts\\pre_night_checks\\20260929_185231\\scripts\\zone_meal_controller.py",
+    "flags": {
+      "FOOD_THAW_02_ENABLED": "true",
+      "NEEDLE_MEAL_BILL_ENABLED": "true",
+      "AI_MODE": "needle",
+      "NEEDLE_ENABLED": "true",
+      "CLOUD_ENABLED": "false",
+      "COUNCIL_ENABLED": "false",
+      "COMMITMENTS_ENABLED": "false",
+      "COMMITMENT_ACTIONS_ENABLED": "false",
+      "NEEDLE_COMMITMENT_SCHEMA_ENABLED": "false",
+      "MONITORING_ENABLED": "false",
+      "FIRE_THAW_ENABLED": "false",
+      "PNC_SEED_SYNC": "1"
+    },
+    "budget_s": 365.9,
+    "exit_code": 1,
+    "stop_reason": "EVIDENCE_COLLECTED",
+    "wall_s": 79.1,
+    "end_utc": "2026-09-29T13:43:16.808362+00:00",
+    "setup": {
+      "seed": {
+        "log_tag": "TEST_SCENARIO_SETUP",
+        "via_action_executor": true,
+        "check_rect_body": {
+          "map_id": 0,
+          "point_a": {
+            "x": 123,
+            "y": 0,
+            "z": 119
+          },
+          "point_b": {
+            "x": 130,
+            "y": 0,
+            "z": 126
+          }
+        },
+        "seed_body": {
+          "map_id": 0,
+          "point_a": {
+            "x": 125,
+            "y": 0,
+            "z": 121
+          },
+          "point_b": {
+            "x": 127,
+            "y": 0,
+            "z": 123
+          },
+          "name": "pnc_seed_notclear"
+        },
+        "tick": 466821,
+        "result": "ACCEPTED_PENDING",
+        "outcome_class": "SUBMITTED_UNVERIFIED",
+        "api_error": null,
+        "zones_before": [
+          {
+            "id": 0,
+            "type": "Zone_Growing",
+            "label": "Growing zone 1",
+            "cells_count": 64
+          },
+          {
+            "id": 1,
+            "type": "Zone_Stockpile",
+            "label": "stockpile_A",
+            "cells_count": 36
+          }
+        ],
+        "zones_after": [
+          {
+            "id": 0,
+            "type": "Zone_Growing",
+            "label": "Growing zone 1",
+            "cells_count": 64
+          },
+          {
+            "id": 1,
+            "type": "Zone_Stockpile",
+            "label": "stockpile_A",
+            "cells_count": 36
+          },
+          {
+            "id": 2,
+            "type": "Zone_Stockpile",
+            "label": "pnc_seed_notclear",
+            "cells_count": 9
+          }
+        ]
+      }
+    }
+  },
+  "stop_after": {
+    "exit_code": 0,
+    "tps_post": 360.1
+  },
+  "rimworld_pids_after": [],
+  "disposables_deleted": [
+    "nightpncN_A.rws"
+  ],
+  "lock_released": true,
+  "static_after": {
+    "modsconfig_order": [
+      "brrainz.harmony",
+      "ludeon.rimworld",
+      "ludeon.rimworld.royalty",
+      "ludeon.rimworld.ideology",
+      "ludeon.rimworld.biotech",
+      "ludeon.rimworld.anomaly",
+      "redeyedev.rimapi",
+      "rimplayer.bridge"
+    ],
+    "modsconfig_exact": true,
+    "prefs": {
+      "automaticPauseMode": "Never",
+      "pauseOnLoad": "False",
+      "runInBackground": "True"
+    },
+    "prefs_pinned": true,
+    "rimapi_dll_pinned": true,
+    "base_saves_sha": {
+      "gateb_frozen_base": "af6a572e51ee2120e7eff438f666fe6940e0d7abba967d85a0cb11705efc87ff",
+      "v21_base_manualprio": "6e487aef8da536aa6375a71880b2754122f09402ccc55b91dff0578da6694941",
+      "v21_base_worktable": "e37febb67d5118d07e4e550322ee7d2994c7d54946338c18cf5c9d8a2d1c2f12"
+    },
+    "base_saves_match": {
+      "gateb_frozen_base": true,
+      "v21_base_manualprio": true,
+      "v21_base_worktable": true
+    },
+    "normal_profile_sha": "ff3f6033af1e7d99d3981d2698cc39d5126cfd07687cb4e53bc5b795808dce3c",
+    "git_head": "5325f575d76aa07857014da1110c12d176e46c2e",
+    "cpu_busy_pct": 2.4,
+    "memory": {
+      "available": true,
+      "memory_load_pct": 73,
+      "total_gb": 15.8,
+      "free_gb": 4.3
+    }
+  },
+  "profile_unchanged": true,
+  "base_saves_unchanged": true,
+  "wall_s_after_lock": 184.5,
+  "finished_utc": "2026-09-29T13:43:37.992247+00:00",
+  "finished_local": "2026-09-29T19:13:37"
+}

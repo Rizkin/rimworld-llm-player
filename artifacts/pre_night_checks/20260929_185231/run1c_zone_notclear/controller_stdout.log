@@ -1,0 +1,32 @@
+2026-09-29 19:11:58,746 INFO rimplayer.launcher isolated savedatafolder=D:\Rim_worldplayer\runtime\rimworld_data provenance=BOT_DISPOSABLE_TEST
+2026-09-29 19:11:58,921 INFO rimplayer.lifecycle attaching to running RimWorld process
+2026-09-29 19:11:59,259 INFO rimplayer.lifecycle window policy run_in_background=True focus_called=False foreground=False
+2026-09-29 19:11:59,544 INFO rimplayer.observer map playable program_state=Playing tick=446015 map_id=0
+2026-09-29 19:12:00,232 INFO rimplayer.observer map playable program_state=Playing tick=446261 map_id=0
+2026-09-29 19:12:03,672 INFO rimplayer.planner.needle Needle 3 loaded status=REAL_LOCAL_AI_16L weights=D:\Rim_worldplayer\runtime\models\needle3_16L.cact layers=16
+2026-09-29 19:12:04,230 INFO rimplayer.loop intelligence startup refresh snapshot=3cdcbd03-41aa-45a8-bf3a-67e494a42e09 rows=16 ms=41.4
+2026-09-29 19:12:04,933 WARNING rimplayer.executor API refused POST /api/v1/colonist/work-priority: Cannot set priority for disabled work type Cooking on pawn Speedy
+2026-09-29 19:12:10,557 INFO rimplayer.loop d7 t449304 spd=1 pop=2 food=5.3d temp=15.9822693 hostiles=0 med=0 intent=set_work_priority:SUCCESS strategy=deterministic route=none needle=None ai=needle save=nightpncN_A last=set_work_priority:SUCCESS wd=None
+2026-09-29 19:12:34,359 WARNING rimplayer.executor API refused POST /api/v1/pawn/job: Target thing not found: 11278
+2026-09-29 19:12:36,730 INFO rimplayer.saves VERIFIED_SAVE nightpncN_A api=ACCEPTED_PENDING file=D:\Rim_worldplayer\runtime\rimworld_data\Saves\nightpncN_A.rws bytes=6546829
+2026-09-29 19:12:39,376 WARNING rimplayer.executor API refused POST /api/v1/colonist/work-priority: Cannot set priority for disabled work type Growing on pawn Speedy
+2026-09-29 19:12:41,915 INFO rimplayer.loop d7 t460463 spd=1 pop=2 food=5.1d temp=11.4025936 hostiles=0 med=0 intent=set_work_priority:SUCCESS strategy=deterministic route=none needle=None ai=needle save=nightpncN_A last=set_work_priority:SUCCESS wd=None
+2026-09-29 19:12:41,939 INFO rimplayer.loop operational planning tick=460463 needle=REAL_LOCAL_AI_16L reason=scheduled (async, no pause)
+2026-09-29 19:12:41,969 INFO rimplayer.planner.router needle meal tool tick=460463 domain=MOOD food_days=5.06 presented=True reason=shown:trigger_table_no_bill
+2026-09-29 19:12:47,614 WARNING rimplayer.executor API refused POST /api/v1/pawn/job: Target thing not found: 25422
+2026-09-29 19:12:48,389 WARNING rimplayer.executor API refused POST /api/v1/pawn/job: Target thing not found: 25422
+2026-09-29 19:12:53,437 INFO rimplayer.farm growing zone check checked:not_clear key=strategy:expand-crops:farm_A
+2026-09-29 19:12:54,202 WARNING rimplayer.executor refused intent 2ff54f59-9e20-4cc5-a029-cd67cef1825c before send: GROWING_ZONE_CHECK_NOT_CLEAR
+2026-09-29 19:12:55,843 INFO rimplayer.farm growing zone check checked:clear key=strategy:expand-crops:farm_B
+2026-09-29 19:12:58,304 WARNING rimplayer.executor API refused POST /api/v1/colonist/work-priority: Cannot set priority for disabled work type Growing on pawn Speedy
+2026-09-29 19:13:03,186 WARNING rimplayer.loop watchdog PENDING_ACTIONS_PAST_HORIZON: reconciled 6 overdue pending
+2026-09-29 19:13:03,397 INFO rimplayer.loop d7 t474534 spd=1 pop=2 food=5.1d temp=6.1518383 hostiles=0 med=0 intent=set_work_priority:SUCCESS strategy=Never assign forbidden work route=needle needle=0.3924 ai=needle save=nightpncN_A last=set_work_priority:SUCCESS wd=None
+2026-09-29 19:13:03,408 INFO rimplayer.loop operational planning tick=474534 needle=REAL_LOCAL_AI_16L reason=scheduled (async, no pause)
+2026-09-29 19:13:03,433 INFO rimplayer.planner.router needle meal tool tick=474534 domain=MOOD food_days=5.06 presented=True reason=shown:trigger_table_no_bill
+2026-09-29 19:13:09,688 INFO rimplayer.farm growing zone check checked:not_clear key=strategy:expand-crops:farm_A
+2026-09-29 19:13:10,453 WARNING rimplayer.executor refused intent 8939c2c5-d4a8-4e5d-93f0-288c34cb1d45 before send: GROWING_ZONE_CHECK_NOT_CLEAR
+2026-09-29 19:13:12,122 WARNING rimplayer.executor API refused POST /api/v1/colonist/work-priority: Cannot set priority for disabled work type Growing on pawn Speedy
+2026-09-29 19:13:14,790 WARNING rimplayer.loop watchdog PENDING_ACTIONS_PAST_HORIZON: reconciled 1 overdue pending
+2026-09-29 19:13:14,994 INFO rimplayer.loop d8 t480291 spd=1 pop=2 food=5.1d temp=7.704194 hostiles=0 med=0 intent=set_work_priority:DEFERRED strategy=Never assign forbidden work route=needle needle=0.4411 ai=needle save=nightpncN_A last=set_work_priority:DEFERRED wd=None
+2026-09-29 19:13:15,008 INFO rimplayer.loop operational planning tick=480291 needle=REAL_LOCAL_AI_16L reason=scheduled (async, no pause)
+2026-09-29 19:13:15,033 INFO rimplayer.planner.router needle meal tool tick=480291 domain=MOOD food_days=5.06 presented=True reason=shown:trigger_table_no_bill

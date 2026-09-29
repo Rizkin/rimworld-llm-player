@@ -1,0 +1,550 @@
+{
+  "run": "run1c_zone_notclear",
+  "tps_pre": 360.0,
+  "tps_post": 360.1,
+  "weak_evidence_low_tps": false,
+  "controller": {
+    "stop_reason": "EVIDENCE_COLLECTED",
+    "exit_code": 1,
+    "wall_s": 79.1
+  },
+  "lock_released": true,
+  "rimworld_pids_after": [],
+  "base_saves_unchanged": true,
+  "profile_unchanged": true,
+  "disposables_deleted": [
+    "nightpncN_A.rws"
+  ],
+  "gate": {
+    "pairs": [
+      {
+        "check_key": "food-check-zone:2ff54f59-9e20-4cc5-a029-cd67cef1825c",
+        "create_intent_id": "2ff54f59-9e20-4cc5-a029-cd67cef1825c",
+        "create_key": "strategy:expand-crops:farm_A",
+        "check_tick": 467487,
+        "create_tick": 468580,
+        "tick_gap": 1093,
+        "gap_ok": true,
+        "same_rect": true,
+        "check_response": {
+          "can_build": false,
+          "issues": {
+            "terrain": [],
+            "ores": [],
+            "buildings": [
+              {
+                "x": 131,
+                "z": 117,
+                "def_name": "AncientWarspiderRemains",
+                "label": "ancient warspider remains"
+              }
+            ],
+            "zones": [
+              {
+                "x": 129,
+                "z": 126,
+                "def_name": "Zone_Growing",
+                "label": "Growing zone 1",
+                "zone_type": "Growing"
+              },
+              {
+                "x": 125,
+                "z": 121,
+                "def_name": "Zone_Stockpile",
+                "label": "pnc_seed_notclear",
+                "zone_type": "Stockpile"
+              }
+            ]
+          }
+        },
+        "gate_decision": "checked:not_clear",
+        "create_result": "REJECTED",
+        "create_outcome": "REJECTED_PRECONDITION",
+        "create_category": "GROWING_ZONE_CHECK_NOT_CLEAR",
+        "rect_area": 64,
+        "new_zones": [],
+        "check_readonly": true,
+        "zones_before_check": [
+          {
+            "id": 0,
+            "type": "Zone_Growing",
+            "label": "Growing zone 1",
+            "cells_count": 64
+          },
+          {
+            "id": 1,
+            "type": "Zone_Stockpile",
+            "label": "stockpile_A",
+            "cells_count": 36
+          },
+          {
+            "id": 2,
+            "type": "Zone_Stockpile",
+            "label": "pnc_seed_notclear",
+            "cells_count": 9
+          }
+        ],
+        "buildings_before_after": [
+          28,
+          28
+        ]
+      },
+      {
+        "check_key": "food-check-zone:6f9217ce-1769-4de8-97ed-4181d2ffd176",
+        "create_intent_id": "6f9217ce-1769-4de8-97ed-4181d2ffd176",
+        "create_key": "strategy:expand-crops:farm_B",
+        "check_tick": 469181,
+        "create_tick": 470309,
+        "tick_gap": 1128,
+        "gap_ok": true,
+        "same_rect": true,
+        "check_response": {
+          "can_build": true,
+          "issues": {
+            "terrain": [],
+            "ores": [],
+            "buildings": [],
+            "zones": []
+          }
+        },
+        "gate_decision": "checked:clear",
+        "create_result": "SUCCESS",
+        "create_outcome": "VERIFIED_EFFECT",
+        "create_category": null,
+        "rect_area": 112,
+        "new_zones": [
+          {
+            "id": 3,
+            "type": "Zone_Growing",
+            "label": "Growing zone 2",
+            "cells_count": 112
+          }
+        ],
+        "check_readonly": true,
+        "zones_before_check": [
+          {
+            "id": 0,
+            "type": "Zone_Growing",
+            "label": "Growing zone 1",
+            "cells_count": 64
+          },
+          {
+            "id": 1,
+            "type": "Zone_Stockpile",
+            "label": "stockpile_A",
+            "cells_count": 36
+          },
+          {
+            "id": 2,
+            "type": "Zone_Stockpile",
+            "label": "pnc_seed_notclear",
+            "cells_count": 9
+          }
+        ],
+        "buildings_before_after": [
+          28,
+          28
+        ]
+      },
+      {
+        "check_key": "food-check-zone:8939c2c5-d4a8-4e5d-93f0-288c34cb1d45",
+        "create_intent_id": "8939c2c5-d4a8-4e5d-93f0-288c34cb1d45",
+        "create_key": "strategy:expand-crops:farm_A",
+        "check_tick": 478094,
+        "create_tick": 478646,
+        "tick_gap": 552,
+        "gap_ok": true,
+        "same_rect": true,
+        "check_response": {
+          "can_build": false,
+          "issues": {
+            "terrain": [],
+            "ores": [],
+            "buildings": [
+              {
+                "x": 131,
+                "z": 117,
+                "def_name": "AncientWarspiderRemains",
+                "label": "ancient warspider remains"
+              }
+            ],
+            "zones": [
+              {
+                "x": 129,
+                "z": 126,
+                "def_name": "Zone_Growing",
+                "label": "Growing zone 1",
+                "zone_type": "Growing"
+              },
+              {
+                "x": 125,
+                "z": 121,
+                "def_name": "Zone_Stockpile",
+                "label": "pnc_seed_notclear",
+                "zone_type": "Stockpile"
+              }
+            ]
+          }
+        },
+        "gate_decision": "checked:not_clear",
+        "create_result": "REJECTED",
+        "create_outcome": "REJECTED_PRECONDITION",
+        "create_category": "GROWING_ZONE_CHECK_NOT_CLEAR",
+        "rect_area": 64,
+        "new_zones": [],
+        "check_readonly": true,
+        "zones_before_check": [
+          {
+            "id": 0,
+            "type": "Zone_Growing",
+            "label": "Growing zone 1",
+            "cells_count": 64
+          },
+          {
+            "id": 1,
+            "type": "Zone_Stockpile",
+            "label": "stockpile_A",
+            "cells_count": 36
+          },
+          {
+            "id": 2,
+            "type": "Zone_Stockpile",
+            "label": "pnc_seed_notclear",
+            "cells_count": 9
+          },
+          {
+            "id": 3,
+            "type": "Zone_Growing",
+            "label": "Growing zone 2",
+            "cells_count": 112
+          }
+        ],
+        "buildings_before_after": [
+          28,
+          28
+        ]
+      }
+    ],
+    "clear_case": [
+      {
+        "exercised": true,
+        "key_is_food_check_zone_create_id": true,
+        "check_right_before_create_gap_le_2500": true,
+        "same_rect": true,
+        "success_verified": true,
+        "cells_equal_area": true,
+        "footprint_row": []
+      }
+    ],
+    "not_clear_case": [
+      {
+        "exercised": true,
+        "rejected_not_clear": true,
+        "no_new_zone": true,
+        "check_zone_issue_rows": {
+          "terrain": [],
+          "ores": [],
+          "buildings": [
+            {
+              "x": 131,
+              "z": 117,
+              "def_name": "AncientWarspiderRemains",
+              "label": "ancient warspider remains"
+            }
+          ],
+          "zones": [
+            {
+              "x": 129,
+              "z": 126,
+              "def_name": "Zone_Growing",
+              "label": "Growing zone 1",
+              "zone_type": "Growing"
+            },
+            {
+              "x": 125,
+              "z": 121,
+              "def_name": "Zone_Stockpile",
+              "label": "pnc_seed_notclear",
+              "zone_type": "Stockpile"
+            }
+          ]
+        }
+      },
+      {
+        "exercised": true,
+        "rejected_not_clear": true,
+        "no_new_zone": true,
+        "check_zone_issue_rows": {
+          "terrain": [],
+          "ores": [],
+          "buildings": [
+            {
+              "x": 131,
+              "z": 117,
+              "def_name": "AncientWarspiderRemains",
+              "label": "ancient warspider remains"
+            }
+          ],
+          "zones": [
+            {
+              "x": 129,
+              "z": 126,
+              "def_name": "Zone_Growing",
+              "label": "Growing zone 1",
+              "zone_type": "Growing"
+            },
+            {
+              "x": 125,
+              "z": 121,
+              "def_name": "Zone_Stockpile",
+              "label": "pnc_seed_notclear",
+              "zone_type": "Stockpile"
+            }
+          ]
+        }
+      }
+    ],
+    "growing_rows": [
+      {
+        "game_tick": 468580,
+        "result": "REJECTED",
+        "category": "GROWING_ZONE_CHECK_NOT_CLEAR",
+        "outcome_class": "REJECTED_PRECONDITION",
+        "args_json": "{\"body\": {\"map_id\": 0, \"point_a\": {\"x\": 123, \"y\": 0, \"z\": 119}, \"point_b\": {\"x\": 130, \"y\": 0, \"z\": 126}, \"plant_def\": \"Plant_Rice\"}}"
+      },
+      {
+        "game_tick": 470309,
+        "result": "SUCCESS",
+        "category": null,
+        "outcome_class": "VERIFIED_EFFECT",
+        "args_json": "{\"body\": {\"map_id\": 0, \"point_a\": {\"x\": 95, \"y\": 0, \"z\": 115}, \"point_b\": {\"x\": 110, \"y\": 0, \"z\": 121}, \"plant_def\": \"Plant_Rice\"}}"
+      },
+      {
+        "game_tick": 478646,
+        "result": "REJECTED",
+        "category": "GROWING_ZONE_CHECK_NOT_CLEAR",
+        "outcome_class": "REJECTED_PRECONDITION",
+        "args_json": "{\"body\": {\"map_id\": 0, \"point_a\": {\"x\": 123, \"y\": 0, \"z\": 119}, \"point_b\": {\"x\": 130, \"y\": 0, \"z\": 126}, \"plant_def\": \"Plant_Rice\"}}"
+      },
+      {
+        "game_tick": 478946,
+        "result": "ALREADY_SATISFIED",
+        "category": null,
+        "outcome_class": "UNCHANGED",
+        "args_json": "{\"body\": {\"map_id\": 0, \"point_a\": {\"x\": 106, \"y\": 0, \"z\": 122}, \"point_b\": {\"x\": 110, \"y\": 0, \"z\": 129}, \"plant_def\": \"Plant_Rice\"}}"
+      }
+    ],
+    "growing_posts": 1,
+    "farm_b_skipped": [],
+    "checks_per_cycle": {
+      "468004": 1,
+      "469708": 1,
+      "478358": 1
+    },
+    "max_checks_per_cycle_le_2": true,
+    "cooldown_decisions": [],
+    "cooldown_creates": [],
+    "all_checks_readonly": true,
+    "day0_rows": [
+      {
+        "game_tick": 452004,
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "category": "READBACK_FRESH",
+        "outcome_class": "VERIFIED_EFFECT"
+      },
+      {
+        "game_tick": 452526,
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "category": "READBACK_FRESH",
+        "outcome_class": "VERIFIED_EFFECT"
+      },
+      {
+        "game_tick": 453048,
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "category": "READBACK_FRESH",
+        "outcome_class": "VERIFIED_EFFECT"
+      },
+      {
+        "game_tick": 453570,
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "category": "READBACK_FRESH",
+        "outcome_class": "VERIFIED_EFFECT"
+      },
+      {
+        "game_tick": 454099,
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "category": "READBACK_FRESH",
+        "outcome_class": "VERIFIED_EFFECT"
+      },
+      {
+        "game_tick": 454622,
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "category": "READBACK_FRESH",
+        "outcome_class": "VERIFIED_EFFECT"
+      },
+      {
+        "game_tick": 455156,
+        "kind": "equip",
+        "result": "ACCEPTED_PENDING",
+        "category": null,
+        "outcome_class": "SUBMITTED_UNVERIFIED"
+      },
+      {
+        "game_tick": 455660,
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "category": "WORK_PRIORITY_INERT_SAME_VALUE",
+        "outcome_class": "UNCHANGED"
+      },
+      {
+        "game_tick": 455912,
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "category": "WORK_PRIORITY_INERT_SAME_VALUE",
+        "outcome_class": "UNCHANGED"
+      },
+      {
+        "game_tick": 456158,
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "category": "WORK_PRIORITY_INERT_SAME_VALUE",
+        "outcome_class": "UNCHANGED"
+      },
+      {
+        "game_tick": 456404,
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "category": "READBACK_FRESH",
+        "outcome_class": "VERIFIED_EFFECT"
+      },
+      {
+        "game_tick": 456945,
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "category": "READBACK_FRESH",
+        "outcome_class": "VERIFIED_EFFECT"
+      },
+      {
+        "game_tick": 457467,
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "category": "READBACK_FRESH",
+        "outcome_class": "VERIFIED_EFFECT"
+      },
+      {
+        "game_tick": 457995,
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "category": "WORK_PRIORITY_INERT_SAME_VALUE",
+        "outcome_class": "UNCHANGED"
+      },
+      {
+        "game_tick": 458241,
+        "kind": "equip",
+        "result": "REJECTED",
+        "category": null,
+        "outcome_class": "GAME_REJECTED"
+      },
+      {
+        "game_tick": 464309,
+        "kind": "equip",
+        "result": "REJECTED",
+        "category": null,
+        "outcome_class": "GAME_REJECTED"
+      },
+      {
+        "game_tick": 464610,
+        "kind": "equip",
+        "result": "REJECTED",
+        "category": null,
+        "outcome_class": "GAME_REJECTED"
+      },
+      {
+        "game_tick": 477308,
+        "kind": "equip",
+        "result": "ALREADY_SATISFIED",
+        "category": null,
+        "outcome_class": "UNCHANGED"
+      },
+      {
+        "game_tick": 477560,
+        "kind": "equip",
+        "result": "ACCEPTED_PENDING",
+        "category": null,
+        "outcome_class": "SUBMITTED_UNVERIFIED"
+      }
+    ],
+    "day0_zone_check_refusals": [],
+    "footprints": [],
+    "gate_log_lines": [
+      "growing zone check checked:not_clear key=strategy:expand-crops:farm_A",
+      "growing zone check checked:clear key=strategy:expand-crops:farm_B",
+      "growing zone check checked:not_clear key=strategy:expand-crops:farm_A"
+    ]
+  },
+  "meal": {
+    "cycles": 3,
+    "per_cycle": [
+      {
+        "tick": 460463,
+        "domain": "MOOD",
+        "meal_tool": "shown:trigger_table_no_bill",
+        "in_retrieved": true,
+        "runtime": "REAL_LOCAL_AI_16L",
+        "needle_tools": [
+          "mark_objective_blocked"
+        ]
+      },
+      {
+        "tick": 474534,
+        "domain": "MOOD",
+        "meal_tool": "shown:trigger_table_no_bill",
+        "in_retrieved": true,
+        "runtime": "REAL_LOCAL_AI_16L",
+        "needle_tools": [
+          "mark_objective_blocked"
+        ]
+      },
+      {
+        "tick": 480291,
+        "domain": "MOOD",
+        "meal_tool": "shown:trigger_table_no_bill",
+        "in_retrieved": true,
+        "runtime": "REAL_LOCAL_AI_16L",
+        "needle_tools": [
+          "mark_objective_blocked",
+          "increase_hauling"
+        ]
+      }
+    ],
+    "every_cycle_shown_table_no_bill": true,
+    "every_cycle_in_retrieved": true,
+    "router_log_lines": [
+      "needle meal tool tick=460463 domain=MOOD food_days=5.06 presented=True reason=shown:trigger_table_no_bill",
+      "needle meal tool tick=474534 domain=MOOD food_days=5.06 presented=True reason=shown:trigger_table_no_bill",
+      "needle meal tool tick=480291 domain=MOOD food_days=5.06 presented=True reason=shown:trigger_table_no_bill"
+    ],
+    "every_log_line_presented_true": true,
+    "prompts": 3,
+    "every_prompt_has_tool": true,
+    "prompt_forbidden_tokens": [],
+    "prompt_tools_line_sample": "TOOLS hold_current_plan|assign_backup_role|increase_cleaning|increase_hauling|protect_critical_specialist|mark_objective_blocked|request_strategic_review|increase_meal_production",
+    "planner_decisions": 3,
+    "planner_decisions_with_meal_tool": 3,
+    "planner_decision_meal_tool_values": [
+      "shown:trigger_table_no_bill"
+    ],
+    "runtime_log": [
+      "Needle 3 loaded status=REAL_LOCAL_AI_16L weights=D:\\Rim_worldplayer\\runtime\\models\\needle3_16L.cact layers=16"
+    ],
+    "needle_chose_meal_tool": false,
+    "bill_add_rows": [],
+    "catalogue_sha256_runtime": null
+  }
+}

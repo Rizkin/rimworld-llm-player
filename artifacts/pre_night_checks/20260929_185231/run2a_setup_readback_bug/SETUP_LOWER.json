@@ -1,0 +1,18 @@
+{
+  "log_tag": "TEST_SCENARIO_SETUP",
+  "via_action_executor": true,
+  "candidates": [
+    {
+      "id": 25414,
+      "firefighter": null,
+      "blocked": false
+    },
+    {
+      "id": 670,
+      "firefighter": null,
+      "blocked": false
+    }
+  ],
+  "tick": 382988,
+  "refused": "no capable colonist with Firefighter=1"
+}

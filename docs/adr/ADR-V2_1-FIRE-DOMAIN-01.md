@@ -446,8 +446,49 @@ deleted. Harness: `scripts/fire_live.py`.
   save Day-0 sets Firefighter=1 for both colonists before any fire, so the guard correctly emitted
   nothing: 0 rows, and F4 and F5 held trivially. These paths are proven offline only. Exercising them
   live needs a save where a capable colonist's Firefighter is not 1 during a fire, which Day-0 on these
-  saves prevents.
+  saves prevents. **Write path since exercised live: §13.4.**
 - F2's "flag true" is inferred, not logged. The controller classified the alert as `FIRE_ACTIVE`, and
   `fire_emergency` derives from that kind (§12.1). The flag itself is not logged.
 - Re-lock (§9) still needs Q1: the coordinator's §13 row with `CHANGE_POLICY=LOCKED`. Default-ON needs a
   separate GO.
+
+### 13.4 Guard write path live (pre-night checks 2026-09-29): PASS
+
+Run `artifacts/pre_night_checks/20260929_185231/run2_fire/` (`FIRE_VERDICT.json`, `SETUP_LOWER.json`,
+`IGNITE.json`, `LIVE_SAMPLES.jsonl`, controller ledger, `CLOSEOUT.json`). Disposable copy of
+`v21_base_manualprio` (sha `6e487aef…4941` before and after, copy deleted), `BOT_DISPOSABLE_TEST`, exact 8-mod
+order and prefs, normal profile hash unchanged, `runtime/LIVE_RUN.lock` taken and released, game stopped
+cleanly. 360.0 ticks/s before (30 s window). Controller `python -m rimplayer run --no-ai` with
+`fire_thaw_enabled` and `monitoring_enabled` ON, everything else OFF. An earlier attempt (`run2a_setup_readback_bug/`)
+stopped before any fire because the harness read Firefighter from a fast poll without work data; no verdict.
+
+Test setup (harness process, never visible to a model):
+
+1. Waited until Day-0's Firefighter rows stopped growing: 25414 `SUCCESS`, 670 `ALREADY_SATISFIED`
+   (`WORK_PRIORITY_INERT_SAME_VALUE`), both source `day0`, P6.
+2. Lowered pawn 670's Firefighter 1 → 3 with one allowlisted `set_work_priority` through the harness's own
+   `ActionExecutor` (source `test_setup`, own ledger): `SUCCESS` / `VERIFIED_EFFECT`, readback 3.
+3. Held 30 s (longer than the 20 s strategic refresh): 10 / 10 `/colonists/detailed` readbacks stayed 3, so no
+   controller path restored it before the fire.
+4. Ignited one `Plant_Bush` cell (122,118), size 1.0, with the guarded test route
+   `POST /api/extensions/rimplayer-test/fire` (not `ActionExecutor`, not a controller mutation).
+
+Controller results:
+
+| Check | Evidence |
+| --- | --- |
+| Guard write path | 3.2 s after ignition: one row, source `reflexes`, P4, body `{id: 670, work: Firefighter, priority: 1}`, `SUCCESS` / `READBACK_FRESH` / `VERIFIED_EFFECT` (key `firefight:670`; the ledger has no key column) |
+| Mode-aware guard skip | pawn 25414 (Firefighter already 1, manual mode) got no reflex row |
+| Once per episode | 1 reflex Firefighter row for 670 in the whole episode, no retry, no `ALREADY_SATISFIED` duplicate |
+| Controller saw `Fire!` | `alerts`: `Fire!`, `FIRE_ACTIVE`, category `FIRE`, first seen 403583, cleared 404993 |
+| Fought and out | both colonists `BeatFire` (tick 403475 and 404249); fire count 1 → 4 → 0 at tick 405026; 0 in the next 4 samples |
+| `claim_ownership=False` | 0 `DEFERRED*` rows after the write; later P5 rows (`production` `tree_harvest` / `safe_hunt`) ran as usual |
+
+What this does and does not prove:
+
+- The §4.2 guard's write path and the §4.2 skip for a pawn already at 1 are now live-proven.
+- The §4.3 back-stop is not isolated. The executor's readback after the write already showed 1 and the fire
+  was out about 1800 ticks later, so the readback guard may have stopped a second write on its own. Only
+  "no second write" is observed.
+- `claim_ownership=False` is not isolated either: no P5–P8 intent targeting pawn 670 was proposed during the
+  episode, so "no deferral" is shown only in the absence of competing intents. Both stay proven offline (§6).

@@ -679,7 +679,8 @@ Resolved: §13.7.2 (pre-existing zones on the steady-state path: 4a/4b), §13.7.
 cycle by construction). Still before a GO:
 
 1. **LP-04 fresh-map day-0, flag ON** (unchanged).
-2. **Live rerun of §14** (follow-up task; also covers §13.7.4).
+2. ~~**Live rerun of §14** (follow-up task; also covers §13.7.4).~~ Done 2026-09-29, §14.12: clear and not-clear
+   cases PASS through the real `GameLoop`; the footprint row was **not** persisted there (§14.12, item 7).
 3. Footprint reconciliation blind spot (§13.7.5, unchanged).
 4. Callers other than `GameLoop` that execute router / production intents build no gate, so their
    `expand_crops` creates are refused `GROWING_ZONE_CHECK_MISSING` with the flag ON (fail closed).
@@ -706,3 +707,57 @@ ruff 0 → 0; mypy 11 → 11 (same 3 files); pytest 0F/2200P/2S → 0F/2229P/2S 
 counts a concurrent agent's uncommitted tests; one baseline failure in `test_phase2_fix_monitoring_cadence.py`
 was `inspect.getsource` reading `loop.py` while it was being edited mid-run, and passes on a clean run);
 `scripts/check_project_state.py` PASS.
+
+### 14.12 Live record: §14 through the real `GameLoop` (pre-night checks 2026-09-29)
+
+Evidence `artifacts/pre_night_checks/20260929_185231/` (`run1_zone_meal/`, `run1c_zone_notclear/`, each with
+`EVIDENCE_SUMMARY.json`, `TRACE.jsonl`, controller ledger, `CLOSEOUT.json`; scripts in `scripts/`). Both runs:
+disposable copy of `v21_base_worktable` (sha `e37febb6…2f12` before and after, copy deleted),
+`BOT_DISPOSABLE_TEST` profile, exact 8-mod order and prefs before and after, normal profile hash unchanged,
+`runtime/LIVE_RUN.lock` taken and released, game stopped cleanly. Controller: `python -m rimplayer run
+--local-ai` (`cli.main` → `cmd_run` → `GameLoop.run`) with `food_thaw_02_enabled` and `needle_meal_bill_enabled`
+ON, real Needle 16L, cloud / council / commitments / monitoring / fire OFF, `--needle-interval-hours 2`.
+Test setup (in the controller process, no controller file changed): one `expand_crops` semantic proposal
+(`crop_bias=rice`) appended to `final_proposals` after the real planner ran, so router → gate → executor are
+the production path. Run 1c also put a 3×3 stockpile inside the pending rectangle through the harness's own
+`ActionExecutor` (allowlisted `stockpile_create`, source `test_setup`) while the controller waited before its
+check.
+
+| Run | ticks/s | Verdict |
+| --- | --- | --- |
+| `run1_zone_meal` | 359.5 pre | clear case PASS; cooldown PASS; not-clear not exercised |
+| `run1c_zone_notclear` | 360.0 pre / 360.1 post | not-clear case PASS (twice); clear fallback PASS; ≤2 checks per cycle PASS |
+| `run1a_harness_crash` | — | harness `TypeError` in the trace hook; kept for the record, no verdict |
+
+1. **Check right before the create, same rectangle.** Every create was preceded by a `zone_validate` with key
+   `food-check-zone:<create intent_id>` of exactly its rectangle. Tick gaps (ledger): 561 (run 1), 1093, 1128,
+   552 (run 1c), all ≤ 2500.
+2. **Clear case.** Run 1 cycle 1: `farm_A` x107..114 z137..144 (analyst: invalid only by "zone overlap: free-cell
+   lower bound 0 < 58") → gate `checked:clear` → `growing_zone_create` `SUCCESS` / `VERIFIED_EFFECT`, new zone
+   `Growing zone 2` `cells_count` 64 = 8×8 → `farm_B` `skipped_farm_created_this_cycle`. Run 1c: `farm_B` x95..110
+   z115..121 → `checked:clear` → `SUCCESS` / `VERIFIED_EFFECT`, 112 cells = 16×7. One growing-zone POST per run.
+3. **Not-clear case.** Run 1c cycle 1: `farm_A` x123..130 z119..126 → check-zone `issues.zones` = `Growing zone 1`
+   (129,126) and the seeded stockpile (125,121), `issues.buildings` = `AncientWarspiderRemains` (131,117) →
+   `checked:not_clear` → create `REJECTED` `GROWING_ZONE_CHECK_NOT_CLEAR` / `REJECTED_PRECONDITION`, nothing sent,
+   no zone. Cycle 2: same `farm_A` rectangle checked again (cooldown had expired), rejected again the same way.
+   The rectangle was already blocked without the seed (it overlaps pre-existing `Growing zone 1`, whose
+   footprint the analyst does not know, plus a building), so this is the §13.7.2 case the gate exists for.
+4. **Bounds.** Run 1c cycle 1 used exactly 2 checks (`farm_A` not clear, `farm_B` clear; gate counter 1 → 2).
+   Run 1 cycle 2 (about 5400 ticks after the first check, inside the 7500-tick window): `farm_B` →
+   `check_cooldown` → `REJECTED` `GROWING_ZONE_CHECK_MISSING`, no check, no POST.
+5. **Check-zone is read-only.** Read-only `GET /map/zones` and `/map/buildings` right before and after each of the
+   4 checks: zone list and building count (28) identical.
+6. **Day-0 unaffected.** Day-0 `set_work_priority` rows `SUCCESS` / `VERIFIED_EFFECT` in both runs; no Day-0 row
+   carries a `GROWING_ZONE_CHECK_*` category.
+7. **Finding: footprint row not persisted under `GameLoop` attach.** `zone_footprints` stayed empty in both
+   runs. The gate logged `identity=None`: `cmd_run` → `ensure_playing_colony` attaches to a playing colony
+   without `Observer.poll_config`, so `map_seed` / `starting_tile` stay unset and `food_thaw.save_identity`
+   returns None, which by design (§13.1) disables persistence and reload. The footprint is still recorded in
+   process memory, and the per-save cooldown is keyed by None for that process. Persistence was proven only
+   by the probe path that calls `poll_config` (§13). Not fixed here: adding `poll_config` to the attach path
+   also changes `map_id` / `starting_tile` for other `GameLoop` users (`_map_fingerprint`) and needs its own
+   change. Open before default-ON.
+8. **Observed key reuse.** Router keys are `strategy:expand-crops:<farm name>` across cycles. After a `SUCCESS`,
+   a later `farm_A` with a different rectangle is `ALREADY_SATISFIED` with no check and no POST (run 1 cycle 2).
+   After `NOT_CLEAR`, the same bad rectangle is re-checked each cycle outside the cooldown (run 1c), spending one
+   of the 2 checks. Pre-existing behaviour, bounded; recorded for the default-ON review.

@@ -1,0 +1,400 @@
+{
+  "run": "run2_fire",
+  "verdict": "PASS",
+  "tps_pre": 360.0,
+  "tps_post": 539.6,
+  "weak_evidence_low_tps": false,
+  "stop_reason": "FIRE_OUT_CONFIRMED",
+  "checks": {
+    "setup_lower_success": true,
+    "setup_readback_3": true,
+    "hold_stayed_3": true,
+    "ignited": true,
+    "controller_saw_fire_alert": true,
+    "reflex_ff1_once_for_pawn": true,
+    "no_second_reflex_write_same_episode": true,
+    "fire_seen": true,
+    "fire_out": true,
+    "colonist_beat_fire": true,
+    "no_ownership_deferral_after_write": true
+  },
+  "lowered_pawn": 670,
+  "ff_rows": [
+    {
+      "game_tick": 379407,
+      "source": "day0",
+      "priority": 6,
+      "pawn": 25414,
+      "value": 1,
+      "result": "SUCCESS",
+      "category": "READBACK_FRESH",
+      "outcome_class": "VERIFIED_EFFECT",
+      "created_at": "2026-09-29T13:38:21.122665+00:00"
+    },
+    {
+      "game_tick": 382919,
+      "source": "day0",
+      "priority": 6,
+      "pawn": 670,
+      "value": 1,
+      "result": "ALREADY_SATISFIED",
+      "category": "WORK_PRIORITY_INERT_SAME_VALUE",
+      "outcome_class": "UNCHANGED",
+      "created_at": "2026-09-29T13:38:30.117027+00:00"
+    },
+    {
+      "game_tick": 403234,
+      "source": "reflexes",
+      "priority": 4,
+      "pawn": 670,
+      "value": 1,
+      "result": "SUCCESS",
+      "category": "READBACK_FRESH",
+      "outcome_class": "VERIFIED_EFFECT",
+      "created_at": "2026-09-29T13:39:23.599626+00:00"
+    }
+  ],
+  "reflex_ff_rows_for_pawn": [
+    {
+      "game_tick": 403234,
+      "source": "reflexes",
+      "priority": 4,
+      "pawn": 670,
+      "value": 1,
+      "result": "SUCCESS",
+      "category": "READBACK_FRESH",
+      "outcome_class": "VERIFIED_EFFECT",
+      "created_at": "2026-09-29T13:39:23.599626+00:00"
+    }
+  ],
+  "fire_alerts": [
+    {
+      "label": "Fire!",
+      "normalized_kind": "FIRE_ACTIVE",
+      "category": "FIRE",
+      "first_seen_tick": 403583,
+      "last_seen_tick": 404993,
+      "cleared_tick": 404993,
+      "active": 0
+    }
+  ],
+  "beat_fire_samples": [
+    {
+      "elapsed_s": 77.7,
+      "tick": 403475,
+      "pawn": 25414,
+      "job": "BeatFire",
+      "ff": 1
+    },
+    {
+      "elapsed_s": 77.7,
+      "tick": 403475,
+      "pawn": 670,
+      "job": "BeatFire",
+      "ff": 3
+    },
+    {
+      "elapsed_s": 79.8,
+      "tick": 404249,
+      "pawn": 25414,
+      "job": "BeatFire",
+      "ff": 1
+    },
+    {
+      "elapsed_s": 79.8,
+      "tick": 404249,
+      "pawn": 670,
+      "job": "BeatFire",
+      "ff": 1
+    }
+  ],
+  "ff_track": [
+    {
+      "elapsed_s": 43.1,
+      "phase": "hold",
+      "tick": 389405,
+      "ff": 3,
+      "fire_count": 0
+    },
+    {
+      "elapsed_s": 46.2,
+      "phase": "hold",
+      "tick": 390540,
+      "ff": 3,
+      "fire_count": 0
+    },
+    {
+      "elapsed_s": 49.4,
+      "phase": "hold",
+      "tick": 391662,
+      "ff": 3,
+      "fire_count": 0
+    },
+    {
+      "elapsed_s": 52.5,
+      "phase": "hold",
+      "tick": 392791,
+      "ff": 3,
+      "fire_count": 0
+    },
+    {
+      "elapsed_s": 55.6,
+      "phase": "hold",
+      "tick": 393919,
+      "ff": 3,
+      "fire_count": 0
+    },
+    {
+      "elapsed_s": 58.8,
+      "phase": "hold",
+      "tick": 395054,
+      "ff": 3,
+      "fire_count": 0
+    },
+    {
+      "elapsed_s": 61.9,
+      "phase": "hold",
+      "tick": 396188,
+      "ff": 3,
+      "fire_count": 0
+    },
+    {
+      "elapsed_s": 65.1,
+      "phase": "hold",
+      "tick": 397317,
+      "ff": 3,
+      "fire_count": 0
+    },
+    {
+      "elapsed_s": 68.2,
+      "phase": "hold",
+      "tick": 398445,
+      "ff": 3,
+      "fire_count": 0
+    },
+    {
+      "elapsed_s": 71.3,
+      "phase": "hold",
+      "tick": 399573,
+      "ff": 3,
+      "fire_count": 0
+    },
+    {
+      "elapsed_s": 75.6,
+      "phase": "fire",
+      "tick": 402046,
+      "ff": 3,
+      "fire_count": 1
+    },
+    {
+      "elapsed_s": 77.7,
+      "phase": "fire",
+      "tick": 403475,
+      "ff": 3,
+      "fire_count": 4
+    },
+    {
+      "elapsed_s": 79.8,
+      "phase": "fire",
+      "tick": 404249,
+      "ff": 1,
+      "fire_count": 4
+    },
+    {
+      "elapsed_s": 82.0,
+      "phase": "fire",
+      "tick": 405026,
+      "ff": 1,
+      "fire_count": 0
+    },
+    {
+      "elapsed_s": 84.2,
+      "phase": "fire",
+      "tick": 406498,
+      "ff": 1,
+      "fire_count": 0
+    },
+    {
+      "elapsed_s": 86.5,
+      "phase": "after",
+      "tick": 408047,
+      "ff": 1,
+      "fire_count": 0
+    },
+    {
+      "elapsed_s": 88.6,
+      "phase": "after",
+      "tick": 409584,
+      "ff": 1,
+      "fire_count": 0
+    },
+    {
+      "elapsed_s": 90.8,
+      "phase": "after",
+      "tick": 411121,
+      "ff": 1,
+      "fire_count": 0
+    }
+  ],
+  "first_zero_after_fire": {
+    "elapsed_s": 82.0,
+    "tick": 405026
+  },
+  "deferred_after_write": [],
+  "p5_p8_rows_after_write": [
+    {
+      "game_tick": 403925,
+      "source": "production",
+      "kind": "tree_harvest",
+      "priority": 5,
+      "result": "ALREADY_SATISFIED",
+      "category": null,
+      "body": {
+        "map_id": 0,
+        "type": "harvest",
+        "point_a": {
+          "x": 118,
+          "y": 0,
+          "z": 123
+        },
+        "point_b": {
+          "x": 118,
+          "y": 0,
+          "z": 123
+        }
+      }
+    },
+    {
+      "game_tick": 404195,
+      "source": "production",
+      "kind": "safe_hunt",
+      "priority": 5,
+      "result": "ALREADY_SATISFIED",
+      "category": null,
+      "body": {
+        "map_id": 0,
+        "type": "hunt",
+        "point_a": {
+          "x": 114,
+          "y": 0,
+          "z": 110
+        },
+        "point_b": {
+          "x": 114,
+          "y": 0,
+          "z": 110
+        }
+      }
+    },
+    {
+      "game_tick": 405899,
+      "source": "production",
+      "kind": "tree_harvest",
+      "priority": 5,
+      "result": "ALREADY_SATISFIED",
+      "category": null,
+      "body": {
+        "map_id": 0,
+        "type": "harvest",
+        "point_a": {
+          "x": 118,
+          "y": 0,
+          "z": 123
+        },
+        "point_b": {
+          "x": 118,
+          "y": 0,
+          "z": 123
+        }
+      }
+    },
+    {
+      "game_tick": 406390,
+      "source": "production",
+      "kind": "safe_hunt",
+      "priority": 5,
+      "result": "ALREADY_SATISFIED",
+      "category": null,
+      "body": {
+        "map_id": 0,
+        "type": "hunt",
+        "point_a": {
+          "x": 110,
+          "y": 0,
+          "z": 115
+        },
+        "point_b": {
+          "x": 110,
+          "y": 0,
+          "z": 115
+        }
+      }
+    },
+    {
+      "game_tick": 408467,
+      "source": "production",
+      "kind": "tree_harvest",
+      "priority": 5,
+      "result": "ALREADY_SATISFIED",
+      "category": null,
+      "body": {
+        "map_id": 0,
+        "type": "harvest",
+        "point_a": {
+          "x": 118,
+          "y": 0,
+          "z": 123
+        },
+        "point_b": {
+          "x": 118,
+          "y": 0,
+          "z": 123
+        }
+      }
+    },
+    {
+      "game_tick": 408971,
+      "source": "production",
+      "kind": "safe_hunt",
+      "priority": 5,
+      "result": "ALREADY_SATISFIED",
+      "category": null,
+      "body": {
+        "map_id": 0,
+        "type": "hunt",
+        "point_a": {
+          "x": 110,
+          "y": 0,
+          "z": 115
+        },
+        "point_b": {
+          "x": 110,
+          "y": 0,
+          "z": 115
+        }
+      }
+    }
+  ],
+  "ignite": {
+    "ignited": true,
+    "cell": null,
+    "kind": null,
+    "target": null,
+    "guard": {
+      "isolated_ne_user_profile": true,
+      "bot_disposable_session": true,
+      "loopback": true,
+      "ok": true
+    },
+    "save": "nightpncF_A",
+    "utc": "2026-09-29T13:39:20.441420+00:00"
+  },
+  "fire_log": [],
+  "lock_released": true,
+  "rimworld_pids_after": [],
+  "base_saves_unchanged": true,
+  "profile_unchanged": true,
+  "disposables_deleted": [
+    "nightpncF_A.rws"
+  ]
+}

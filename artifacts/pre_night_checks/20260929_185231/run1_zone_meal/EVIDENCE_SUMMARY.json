@@ -1,0 +1,426 @@
+{
+  "run": "run1_zone_meal",
+  "tps_pre": 359.5,
+  "tps_post": 59.4,
+  "weak_evidence_low_tps": false,
+  "controller": {
+    "stop_reason": "EVIDENCE_COLLECTED",
+    "exit_code": 1,
+    "wall_s": 130.3
+  },
+  "lock_released": true,
+  "rimworld_pids_after": [],
+  "base_saves_unchanged": true,
+  "profile_unchanged": true,
+  "disposables_deleted": [
+    "nightpncZ_A.rws",
+    "nightpncZ_B.rws"
+  ],
+  "gate": {
+    "pairs": [
+      {
+        "check_key": "food-check-zone:52c86c00-6a0e-4de9-95ea-af3bd2091b93",
+        "create_intent_id": "52c86c00-6a0e-4de9-95ea-af3bd2091b93",
+        "create_key": "strategy:expand-crops:farm_A",
+        "check_tick": 464404,
+        "create_tick": 464965,
+        "tick_gap": 561,
+        "gap_ok": true,
+        "same_rect": true,
+        "check_response": {
+          "can_build": true,
+          "issues": {
+            "terrain": [],
+            "ores": [],
+            "buildings": [],
+            "zones": []
+          }
+        },
+        "gate_decision": "checked:clear",
+        "create_result": "SUCCESS",
+        "create_outcome": "VERIFIED_EFFECT",
+        "create_category": null,
+        "rect_area": 64,
+        "new_zones": [
+          {
+            "id": 2,
+            "type": "Zone_Growing",
+            "label": "Growing zone 2",
+            "cells_count": 64
+          }
+        ],
+        "check_readonly": true,
+        "zones_before_check": [
+          {
+            "id": 0,
+            "type": "Zone_Growing",
+            "label": "Growing zone 1",
+            "cells_count": 64
+          },
+          {
+            "id": 1,
+            "type": "Zone_Stockpile",
+            "label": "stockpile_A",
+            "cells_count": 36
+          }
+        ],
+        "buildings_before_after": [
+          28,
+          28
+        ]
+      }
+    ],
+    "clear_case": [
+      {
+        "exercised": true,
+        "key_is_food_check_zone_create_id": true,
+        "check_right_before_create_gap_le_2500": true,
+        "same_rect": true,
+        "success_verified": true,
+        "cells_equal_area": true,
+        "footprint_row": []
+      }
+    ],
+    "not_clear_case": [
+      {
+        "exercised": false
+      }
+    ],
+    "growing_rows": [
+      {
+        "game_tick": 464965,
+        "result": "SUCCESS",
+        "category": null,
+        "outcome_class": "VERIFIED_EFFECT",
+        "args_json": "{\"body\": {\"map_id\": 0, \"point_a\": {\"x\": 107, \"y\": 0, \"z\": 137}, \"point_b\": {\"x\": 114, \"y\": 0, \"z\": 144}, \"plant_def\": \"Plant_Rice\"}}"
+      },
+      {
+        "game_tick": 469832,
+        "result": "ALREADY_SATISFIED",
+        "category": null,
+        "outcome_class": "UNCHANGED",
+        "args_json": "{\"body\": {\"map_id\": 0, \"point_a\": {\"x\": 132, \"y\": 0, \"z\": 124}, \"point_b\": {\"x\": 139, \"y\": 0, \"z\": 131}, \"plant_def\": \"Plant_Rice\"}}"
+      },
+      {
+        "game_tick": 470143,
+        "result": "REJECTED",
+        "category": "GROWING_ZONE_CHECK_MISSING",
+        "outcome_class": "REJECTED_PRECONDITION",
+        "args_json": "{\"body\": {\"map_id\": 0, \"point_a\": {\"x\": 108, \"y\": 0, \"z\": 124}, \"point_b\": {\"x\": 115, \"y\": 0, \"z\": 131}, \"plant_def\": \"Plant_Rice\"}}"
+      }
+    ],
+    "growing_posts": 1,
+    "farm_b_skipped": [
+      {
+        "utc": "2026-09-29T13:30:48Z",
+        "event": "gate",
+        "decision": "skipped_farm_created_this_cycle",
+        "idempotency_key": "strategy:expand-crops:farm_B",
+        "intent_id": "60d03d95-be60-4bbd-be1e-024985c914f0",
+        "tick": 465252,
+        "checks": 1,
+        "created": true,
+        "identity": null
+      }
+    ],
+    "checks_per_cycle": {
+      "464671": 1
+    },
+    "max_checks_per_cycle_le_2": true,
+    "cooldown_decisions": [
+      {
+        "utc": "2026-09-29T13:31:01Z",
+        "event": "gate",
+        "decision": "check_cooldown",
+        "idempotency_key": "strategy:expand-crops:farm_B",
+        "intent_id": "60bf6efb-b3cb-419b-905e-e7ac66037b75",
+        "tick": 469832,
+        "checks": 0,
+        "created": false,
+        "identity": null
+      }
+    ],
+    "cooldown_creates": [
+      {
+        "key": "strategy:expand-crops:farm_B",
+        "result": "REJECTED",
+        "category": "GROWING_ZONE_CHECK_MISSING"
+      }
+    ],
+    "all_checks_readonly": true,
+    "day0_rows": [
+      {
+        "game_tick": 452680,
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "category": "READBACK_FRESH",
+        "outcome_class": "VERIFIED_EFFECT"
+      },
+      {
+        "game_tick": 453221,
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "category": "READBACK_FRESH",
+        "outcome_class": "VERIFIED_EFFECT"
+      },
+      {
+        "game_tick": 453761,
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "category": "READBACK_FRESH",
+        "outcome_class": "VERIFIED_EFFECT"
+      },
+      {
+        "game_tick": 454318,
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "category": "READBACK_FRESH",
+        "outcome_class": "VERIFIED_EFFECT"
+      },
+      {
+        "game_tick": 454868,
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "category": "READBACK_FRESH",
+        "outcome_class": "VERIFIED_EFFECT"
+      },
+      {
+        "game_tick": 455426,
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "category": "READBACK_FRESH",
+        "outcome_class": "VERIFIED_EFFECT"
+      },
+      {
+        "game_tick": 455978,
+        "kind": "equip",
+        "result": "ACCEPTED_PENDING",
+        "category": null,
+        "outcome_class": "SUBMITTED_UNVERIFIED"
+      },
+      {
+        "game_tick": 456511,
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "category": "WORK_PRIORITY_INERT_SAME_VALUE",
+        "outcome_class": "UNCHANGED"
+      },
+      {
+        "game_tick": 456780,
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "category": "WORK_PRIORITY_INERT_SAME_VALUE",
+        "outcome_class": "UNCHANGED"
+      },
+      {
+        "game_tick": 457034,
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "category": "WORK_PRIORITY_INERT_SAME_VALUE",
+        "outcome_class": "UNCHANGED"
+      },
+      {
+        "game_tick": 457291,
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "category": "READBACK_FRESH",
+        "outcome_class": "VERIFIED_EFFECT"
+      },
+      {
+        "game_tick": 457836,
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "category": "READBACK_FRESH",
+        "outcome_class": "VERIFIED_EFFECT"
+      },
+      {
+        "game_tick": 458387,
+        "kind": "set_work_priority",
+        "result": "SUCCESS",
+        "category": "READBACK_FRESH",
+        "outcome_class": "VERIFIED_EFFECT"
+      },
+      {
+        "game_tick": 458932,
+        "kind": "set_work_priority",
+        "result": "ALREADY_SATISFIED",
+        "category": "WORK_PRIORITY_INERT_SAME_VALUE",
+        "outcome_class": "UNCHANGED"
+      },
+      {
+        "game_tick": 459198,
+        "kind": "equip",
+        "result": "REJECTED",
+        "category": null,
+        "outcome_class": "GAME_REJECTED"
+      },
+      {
+        "game_tick": 462805,
+        "kind": "equip",
+        "result": "ACCEPTED_PENDING",
+        "category": null,
+        "outcome_class": "SUBMITTED_UNVERIFIED"
+      },
+      {
+        "game_tick": 463339,
+        "kind": "equip",
+        "result": "ACCEPTED_PENDING",
+        "category": null,
+        "outcome_class": "SUBMITTED_UNVERIFIED"
+      },
+      {
+        "game_tick": 467281,
+        "kind": "set_forbidden",
+        "result": "SUCCESS",
+        "category": "READBACK_FRESH",
+        "outcome_class": "VERIFIED_EFFECT"
+      },
+      {
+        "game_tick": 468161,
+        "kind": "equip",
+        "result": "ALREADY_SATISFIED",
+        "category": null,
+        "outcome_class": "UNCHANGED"
+      },
+      {
+        "game_tick": 468422,
+        "kind": "equip",
+        "result": "ACCEPTED_PENDING",
+        "category": null,
+        "outcome_class": "SUBMITTED_UNVERIFIED"
+      },
+      {
+        "game_tick": 472828,
+        "kind": "equip",
+        "result": "ALREADY_SATISFIED",
+        "category": null,
+        "outcome_class": "UNCHANGED"
+      },
+      {
+        "game_tick": 473324,
+        "kind": "equip",
+        "result": "ALREADY_SATISFIED",
+        "category": null,
+        "outcome_class": "UNCHANGED"
+      }
+    ],
+    "day0_zone_check_refusals": [],
+    "footprints": [],
+    "gate_log_lines": [
+      "growing zone check checked:clear key=strategy:expand-crops:farm_A",
+      "growing zone check skipped_farm_created_this_cycle key=strategy:expand-crops:farm_B",
+      "growing zone check check_cooldown key=strategy:expand-crops:farm_B"
+    ]
+  },
+  "meal": {
+    "cycles": 8,
+    "per_cycle": [
+      {
+        "tick": 461470,
+        "domain": "RESEARCH",
+        "meal_tool": "shown:trigger_table_no_bill",
+        "in_retrieved": true,
+        "runtime": "REAL_LOCAL_AI_16L",
+        "needle_tools": [
+          "increase_cleaning"
+        ]
+      },
+      {
+        "tick": 466585,
+        "domain": "RESEARCH",
+        "meal_tool": "shown:trigger_table_no_bill",
+        "in_retrieved": true,
+        "runtime": "REAL_LOCAL_AI_16L",
+        "needle_tools": [
+          "increase_cleaning"
+        ]
+      },
+      {
+        "tick": 471555,
+        "domain": "RESEARCH",
+        "meal_tool": "shown:trigger_table_no_bill",
+        "in_retrieved": true,
+        "runtime": "REAL_LOCAL_AI_16L",
+        "needle_tools": [
+          "increase_cleaning"
+        ]
+      },
+      {
+        "tick": 476529,
+        "domain": "RESEARCH",
+        "meal_tool": "shown:trigger_table_no_bill",
+        "in_retrieved": true,
+        "runtime": "REAL_LOCAL_AI_16L",
+        "needle_tools": [
+          "increase_cleaning"
+        ]
+      },
+      {
+        "tick": 479636,
+        "domain": "RESEARCH",
+        "meal_tool": "shown:trigger_table_no_bill",
+        "in_retrieved": true,
+        "runtime": "REAL_LOCAL_AI_16L",
+        "needle_tools": []
+      },
+      {
+        "tick": 483541,
+        "domain": "RESEARCH",
+        "meal_tool": "shown:trigger_table_no_bill",
+        "in_retrieved": true,
+        "runtime": "REAL_LOCAL_AI_16L",
+        "needle_tools": [
+          "increase_cleaning"
+        ]
+      },
+      {
+        "tick": 488746,
+        "domain": "RESEARCH",
+        "meal_tool": "shown:trigger_table_no_bill",
+        "in_retrieved": true,
+        "runtime": "REAL_LOCAL_AI_16L",
+        "needle_tools": [
+          "increase_cleaning"
+        ]
+      },
+      {
+        "tick": 493810,
+        "domain": "RESEARCH",
+        "meal_tool": "shown:trigger_table_no_bill",
+        "in_retrieved": true,
+        "runtime": "REAL_LOCAL_AI_16L",
+        "needle_tools": [
+          "increase_cleaning"
+        ]
+      }
+    ],
+    "every_cycle_shown_table_no_bill": true,
+    "every_cycle_in_retrieved": true,
+    "router_log_lines": [
+      "needle meal tool tick=461470 domain=RESEARCH food_days=5.34 presented=True reason=shown:trigger_table_no_bill",
+      "needle meal tool tick=466585 domain=RESEARCH food_days=5.34 presented=True reason=shown:trigger_table_no_bill",
+      "needle meal tool tick=471555 domain=RESEARCH food_days=5.06 presented=True reason=shown:trigger_table_no_bill",
+      "needle meal tool tick=476529 domain=RESEARCH food_days=5.06 presented=True reason=shown:trigger_table_no_bill",
+      "needle meal tool tick=479636 domain=RESEARCH food_days=5.06 presented=True reason=shown:trigger_table_no_bill",
+      "needle meal tool tick=483541 domain=RESEARCH food_days=5.06 presented=True reason=shown:trigger_table_no_bill",
+      "needle meal tool tick=488746 domain=RESEARCH food_days=5.06 presented=True reason=shown:trigger_table_no_bill",
+      "needle meal tool tick=493810 domain=RESEARCH food_days=4.78 presented=True reason=shown:trigger_table_no_bill"
+    ],
+    "every_log_line_presented_true": true,
+    "prompts": 8,
+    "every_prompt_has_tool": true,
+    "prompt_forbidden_tokens": [],
+    "prompt_tools_line_sample": "TOOLS hold_current_plan|change_research_priority|prioritize_survival_tech|assign_backup_role|increase_cleaning|mark_objective_blocked|request_strategic_review|increase_meal_production",
+    "planner_decisions": 8,
+    "planner_decisions_with_meal_tool": 8,
+    "planner_decision_meal_tool_values": [
+      "shown:trigger_table_no_bill"
+    ],
+    "runtime_log": [
+      "Needle 3 loaded status=REAL_LOCAL_AI_16L weights=D:\\Rim_worldplayer\\runtime\\models\\needle3_16L.cact layers=16"
+    ],
+    "needle_chose_meal_tool": false,
+    "bill_add_rows": [],
+    "catalogue_sha256_runtime": null
+  }
+}

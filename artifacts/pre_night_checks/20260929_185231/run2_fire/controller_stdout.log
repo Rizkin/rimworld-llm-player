@@ -1,0 +1,32 @@
+2026-09-29 19:08:05,957 INFO rimplayer.launcher isolated savedatafolder=D:\Rim_worldplayer\runtime\rimworld_data provenance=BOT_DISPOSABLE_TEST
+2026-09-29 19:08:06,130 INFO rimplayer.lifecycle attaching to running RimWorld process
+2026-09-29 19:08:06,461 INFO rimplayer.lifecycle window policy run_in_background=True focus_called=False foreground=False
+2026-09-29 19:08:06,746 INFO rimplayer.observer map playable program_state=Playing tick=374780 map_id=0
+2026-09-29 19:08:07,450 INFO rimplayer.observer map playable program_state=Playing tick=375032 map_id=0
+2026-09-29 19:08:10,784 INFO rimplayer.planner.needle Needle 3 loaded status=REAL_LOCAL_AI_16L weights=D:\Rim_worldplayer\runtime\models\needle3_16L.cact layers=16
+2026-09-29 19:08:11,332 INFO rimplayer.loop intelligence startup refresh snapshot=62ac03a9-d08d-48c1-9b98-866acb186041 rows=16 ms=39.7
+2026-09-29 19:08:15,207 INFO rimplayer.loop d6 t377078 spd=1 pop=2 food=6.7d temp=14.08138 hostiles=0 med=0 intent=set_work_priority:ALREADY_SATISFIED strategy=deterministic route=none needle=None ai=none save=nightpncF_A last=set_work_priority:ALREADY_SATISFIED wd=None
+2026-09-29 19:08:29,426 WARNING rimplayer.executor API refused POST /api/v1/pawn/job: Target thing not found: 11280
+2026-09-29 19:08:35,778 WARNING rimplayer.executor API refused POST /api/v1/pawn/job: Target thing not found: 11280
+2026-09-29 19:08:38,051 INFO rimplayer.saves VERIFIED_SAVE nightpncF_A api=ACCEPTED_PENDING file=D:\Rim_worldplayer\runtime\rimworld_data\Saves\nightpncF_A.rws bytes=5904842
+2026-09-29 19:08:40,747 WARNING rimplayer.executor API refused POST /api/v1/colonist/work-priority: Cannot set priority for disabled work type Growing on pawn Speedy
+2026-09-29 19:08:41,695 INFO rimplayer.loop d6 t386604 spd=1 pop=2 food=6.7d temp=15.6141882 hostiles=0 med=0 intent=set_work_priority:REJECTED strategy=deterministic route=none needle=None ai=none save=nightpncF_A last=set_work_priority:REJECTED wd=None
+2026-09-29 19:08:47,050 WARNING rimplayer.executor API refused POST /api/v1/pawn/job: Target thing not found: 11278
+2026-09-29 19:08:49,234 INFO rimplayer.loop d6 t389651 spd=1 pop=2 food=6.7d temp=14.7151327 hostiles=0 med=0 intent=equip:REJECTED strategy=deterministic route=none needle=None ai=none save=nightpncF_A last=equip:REJECTED wd=None
+2026-09-29 19:08:54,336 WARNING rimplayer.executor API refused POST /api/v1/pawn/job: Target thing not found: 11278
+2026-09-29 19:08:56,559 INFO rimplayer.loop d6 t392275 spd=1 pop=2 food=6.7d temp=13.4473934 hostiles=0 med=0 intent=equip:REJECTED strategy=deterministic route=none needle=None ai=none save=nightpncF_A last=equip:REJECTED wd=None
+2026-09-29 19:09:01,721 WARNING rimplayer.executor API refused POST /api/v1/pawn/job: Target thing not found: 25422
+2026-09-29 19:09:04,378 WARNING rimplayer.loop watchdog PENDING_ACTIONS_PAST_HORIZON: reconciled 3 overdue pending
+2026-09-29 19:09:04,576 INFO rimplayer.loop d6 t394928 spd=1 pop=2 food=6.5d temp=11.812295 hostiles=0 med=0 intent=equip:REJECTED strategy=deterministic route=none needle=None ai=none save=nightpncF_A last=equip:REJECTED wd=None
+2026-09-29 19:09:08,127 INFO rimplayer.loop d6 t396452 spd=1 pop=2 food=6.5d temp=10.7159529 hostiles=0 med=0 intent=safe_hunt:ALREADY_SATISFIED strategy=deterministic route=none needle=None ai=none save=nightpncF_A last=safe_hunt:ALREADY_SATISFIED wd=None
+2026-09-29 19:09:11,669 INFO rimplayer.loop d6 t397731 spd=1 pop=2 food=6.5d temp=9.781652 hostiles=0 med=0 intent=safe_hunt:ALREADY_SATISFIED strategy=deterministic route=none needle=None ai=none save=nightpncF_A last=safe_hunt:ALREADY_SATISFIED wd=None
+2026-09-29 19:09:15,231 INFO rimplayer.loop d6 t399009 spd=1 pop=2 food=6.5d temp=8.819689 hostiles=0 med=0 intent=safe_hunt:ALREADY_SATISFIED strategy=deterministic route=none needle=None ai=none save=nightpncF_A last=safe_hunt:ALREADY_SATISFIED wd=None
+2026-09-29 19:09:18,580 WARNING rimplayer.loop watchdog PENDING_ACTIONS_PAST_HORIZON: reconciled 1 overdue pending
+2026-09-29 19:09:18,778 INFO rimplayer.loop d6 t400329 spd=1 pop=2 food=6.5d temp=7.706257 hostiles=0 med=0 intent=safe_hunt:ALREADY_SATISFIED strategy=deterministic route=none needle=None ai=none save=nightpncF_A last=safe_hunt:ALREADY_SATISFIED wd=None
+2026-09-29 19:09:23,631 WARNING rimplayer.loop watchdog PENDING_ACTIONS_PAST_HORIZON: reconciled 2 overdue pending
+2026-09-29 19:09:23,887 INFO rimplayer.loop d6 t403583 spd=1 pop=2 food=6.5d temp=5.30823231 hostiles=0 med=0 intent=set_work_priority:SUCCESS strategy=deterministic route=none needle=None ai=none save=nightpncF_A last=set_work_priority:SUCCESS wd=None
+2026-09-29 19:09:28,308 INFO rimplayer.loop d6 t404993 spd=1 pop=2 food=6.5d temp=3.975905 hostiles=0 med=0 intent=safe_hunt:ALREADY_SATISFIED strategy=deterministic route=none needle=None ai=none save=nightpncF_A last=safe_hunt:ALREADY_SATISFIED wd=None
+2026-09-29 19:09:31,669 WARNING rimplayer.loop watchdog PENDING_ACTIONS_PAST_HORIZON: reconciled 1 overdue pending
+2026-09-29 19:09:31,867 INFO rimplayer.loop d6 t407975 spd=1 pop=2 food=6.5d temp=2.12412214 hostiles=0 med=0 intent=safe_hunt:ALREADY_SATISFIED strategy=deterministic route=none needle=None ai=none save=nightpncF_A last=safe_hunt:ALREADY_SATISFIED wd=None
+2026-09-29 19:09:35,240 WARNING rimplayer.loop watchdog PENDING_ACTIONS_PAST_HORIZON: reconciled 1 overdue pending
+2026-09-29 19:09:35,437 INFO rimplayer.loop d6 t410556 spd=1 pop=2 food=6.5d temp=0.97879076 hostiles=0 med=0 intent=safe_hunt:ALREADY_SATISFIED strategy=deterministic route=none needle=None ai=none save=nightpncF_A last=safe_hunt:ALREADY_SATISFIED wd=None

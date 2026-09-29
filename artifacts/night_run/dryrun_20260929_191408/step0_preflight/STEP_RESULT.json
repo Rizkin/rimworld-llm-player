@@ -1,0 +1,10 @@
+{
+  "evidence": [
+    "artifacts/night_run/dryrun_20260929_191408/step0_preflight/PREFLIGHT.json"
+  ],
+  "verdict": "NOT_EXERCISED_DRY_RUN",
+  "reason": "dry run: static preflight only, no TPS gate; would block live: outside 21:00-06:00 local and --force-time not given",
+  "wall_s": 5.9,
+  "budget_s": 1500.0,
+  "over_budget": false
+}

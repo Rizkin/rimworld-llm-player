@@ -312,7 +312,31 @@ call. So the controller path (resolution → authorization → `VERIFIED_EFFECT`
 Needle choice; it stays proven offline (§6) and by the controller-driven B-C10 PASS (`378320f`). No prompt,
 retrieval or context change was made to force the choice (§3.9). Live Needle selection is open under §10 Q2.
 
-### 9.2 After §3.10 — live re-check pending (not run in the Q2 change)
+### 9.2 After §3.10 — live re-check (pre-night checks 2026-09-29): trigger PASS, `NOT_EXERCISED_MODEL_DID_NOT_CHOOSE`
+
+Runs `artifacts/pre_night_checks/20260929_185231/run1_zone_meal/` (8 cycles, 359.5 ticks/s) and
+`run1c_zone_notclear/` (3 cycles, 360.0 ticks/s); both `EVIDENCE_SUMMARY.json` → `meal`. Disposable copies of
+`v21_base_worktable` (sha unchanged, copies deleted), `BOT_DISPOSABLE_TEST`, lock taken and released, game
+stopped cleanly. Real `GameLoop` (`python -m rimplayer run --local-ai`), `food_thaw_02_enabled` +
+`needle_meal_bill_enabled` ON, real Needle `REAL_LOCAL_AI_16L`, cloud off. The same runs carried the
+FOOD-THAW-02 §14 test (an `expand_crops` proposal appended after the planner); that injection did not touch
+the Needle prompt, retrieval or the meal tool.
+
+| Check | Result |
+| --- | --- |
+| Log `needle meal tool … presented=True reason=shown:trigger_table_no_bill` | 11 / 11 cycles |
+| `increase_meal_production` in `retrieved_tools` | 11 / 11 (domain `RESEARCH` in run 1, `MOOD` in run 1c) |
+| Tool name in the prompt's `TOOLS` line (captured prompt text) | 11 / 11 |
+| `35200`, `CookMealSimple`, `FueledStove`, `building_id`, `recipe_def_name`, `bill_id` in the prompt | none |
+| `planner_decisions.proposal_json` with `"meal_tool": "shown:trigger_table_no_bill"` | 11 / 11 rows |
+| Native catalogue hash (tool-index sidecar written by the run) | `cb28cb5a…d1d8` = §5 flag ON |
+| Needle chose the tool | no: `increase_cleaning` (7) or nothing (1) in run 1, `mark_objective_blocked` / `increase_hauling` in run 1c; 0 `bill_add` rows |
+
+Verdict: the §3.10 trigger works live (presented every cycle); the Needle choice stays
+`NOT_EXERCISED_MODEL_DID_NOT_CHOOSE`. No prompt was changed to force it. So the flip to
+`hidden:meal_bill_present` was not reached live either.
+
+Expectation written before the run:
 
 On `v21_base_worktable` (FueledStove 35200, `bills_count=0`, food ~4.5–5.1 days, domain `MOOD` / `RESEARCH`)
 the trigger's table arm is true, so a re-run with the same flags should show, every Needle cycle until a

@@ -1,0 +1,9 @@
+2026-09-29 19:05:12,139 INFO rimplayer.launcher isolated savedatafolder=D:\Rim_worldplayer\runtime\rimworld_data provenance=BOT_DISPOSABLE_TEST
+2026-09-29 19:05:12,319 INFO rimplayer.lifecycle attaching to running RimWorld process
+2026-09-29 19:05:12,654 INFO rimplayer.lifecycle window policy run_in_background=True focus_called=False foreground=False
+2026-09-29 19:05:12,945 INFO rimplayer.observer map playable program_state=Playing tick=375194 map_id=0
+2026-09-29 19:05:13,631 INFO rimplayer.observer map playable program_state=Playing tick=375440 map_id=0
+2026-09-29 19:05:16,969 INFO rimplayer.planner.needle Needle 3 loaded status=REAL_LOCAL_AI_16L weights=D:\Rim_worldplayer\runtime\models\needle3_16L.cact layers=16
+2026-09-29 19:05:17,533 INFO rimplayer.loop intelligence startup refresh snapshot=9fd87798-c2df-439e-a910-2e755d8a5ec2 rows=16 ms=41.0
+2026-09-29 19:05:20,991 INFO rimplayer.loop d6 t377426 spd=1 pop=2 food=6.7d temp=14.2528038 hostiles=0 med=0 intent=set_work_priority:ALREADY_SATISFIED strategy=deterministic route=none needle=None ai=none save=nightpncF_A last=set_work_priority:ALREADY_SATISFIED wd=None
+2026-09-29 19:05:34,774 WARNING rimplayer.executor API refused POST /api/v1/pawn/job: Target thing not found: 11280

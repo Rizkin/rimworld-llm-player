@@ -1,0 +1,69 @@
+{
+  "log_tag": "TEST_SCENARIO_SETUP",
+  "via_action_executor": true,
+  "check_rect_body": {
+    "map_id": 0,
+    "point_a": {
+      "x": 123,
+      "y": 0,
+      "z": 119
+    },
+    "point_b": {
+      "x": 130,
+      "y": 0,
+      "z": 126
+    }
+  },
+  "seed_body": {
+    "map_id": 0,
+    "point_a": {
+      "x": 125,
+      "y": 0,
+      "z": 121
+    },
+    "point_b": {
+      "x": 127,
+      "y": 0,
+      "z": 123
+    },
+    "name": "pnc_seed_notclear"
+  },
+  "tick": 466821,
+  "result": "ACCEPTED_PENDING",
+  "outcome_class": "SUBMITTED_UNVERIFIED",
+  "api_error": null,
+  "zones_before": [
+    {
+      "id": 0,
+      "type": "Zone_Growing",
+      "label": "Growing zone 1",
+      "cells_count": 64
+    },
+    {
+      "id": 1,
+      "type": "Zone_Stockpile",
+      "label": "stockpile_A",
+      "cells_count": 36
+    }
+  ],
+  "zones_after": [
+    {
+      "id": 0,
+      "type": "Zone_Growing",
+      "label": "Growing zone 1",
+      "cells_count": 64
+    },
+    {
+      "id": 1,
+      "type": "Zone_Stockpile",
+      "label": "stockpile_A",
+      "cells_count": 36
+    },
+    {
+      "id": 2,
+      "type": "Zone_Stockpile",
+      "label": "pnc_seed_notclear",
+      "cells_count": 9
+    }
+  ]
+}

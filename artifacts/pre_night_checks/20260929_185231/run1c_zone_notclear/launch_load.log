@@ -1,0 +1,8 @@
+2026-09-29 19:10:34,611 INFO rimplayer.launcher isolated savedatafolder=D:\Rim_worldplayer\runtime\rimworld_data provenance=BOT_DISPOSABLE_TEST
+2026-09-29 19:10:34,776 INFO rimplayer.launcher launching ['D:\\Games\\RimWorld\\RimWorldWin64.exe', '-savedatafolder=D:\\Rim_worldplayer\\runtime\\rimworld_data']
+2026-09-29 19:10:59,274 INFO rimplayer.observer waiting for playable map maps_empty=true
+2026-09-29 19:11:10,910 INFO rimplayer.observer waiting for playable map maps_empty=true
+2026-09-29 19:11:12,986 INFO rimplayer.observer waiting for playable map program_state=MapInitializing map_id=0 backoff=8.0
+2026-09-29 19:11:21,232 INFO rimplayer.observer map playable program_state=Playing tick=433052 map_id=0
+2026-09-29 19:11:21,825 INFO rimplayer.launcher isolated savedatafolder=D:\Rim_worldplayer\runtime\rimworld_data provenance=BOT_DISPOSABLE_TEST
+{"ok": true, "popen_pid": 79496, "load_result": "ACCEPTED_PENDING", "load_to_playable_s": 11.8, "post_load_state": {"game_tick": 433064, "living_colonists": 2, "paused": false, "program_state": "Playing", "windows": ["ImmediateWindow", "EditWindow_Log", "ImmediateWindow", "ImmediateWindow"]}, "elapsed_s": 47.6}

@@ -1,0 +1,41 @@
+{
+  "log_tag": "TEST_SCENARIO_SETUP",
+  "via_action_executor": true,
+  "candidates": [
+    {
+      "id": 25414,
+      "firefighter": 1,
+      "blocked": false,
+      "day0_ff_row": true
+    },
+    {
+      "id": 670,
+      "firefighter": 1,
+      "blocked": false,
+      "day0_ff_row": true
+    }
+  ],
+  "tick": 388232,
+  "pawn_id": 670,
+  "body": {
+    "id": 670,
+    "work": "Firefighter",
+    "priority": 3
+  },
+  "result": "SUCCESS",
+  "outcome_class": "VERIFIED_EFFECT",
+  "api_error": null,
+  "response": null,
+  "readback_after": [
+    {
+      "id": 25414,
+      "job": "GotoWander",
+      "firefighter": 1
+    },
+    {
+      "id": 670,
+      "job": "GotoWander",
+      "firefighter": 3
+    }
+  ]
+}
