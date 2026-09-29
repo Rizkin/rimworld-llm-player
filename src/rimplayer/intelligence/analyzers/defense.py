@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from rimplayer.alerts.models import AlertKind
 from rimplayer.intelligence.models.common import FieldProvenance, ProvenancedInt, SeverityBand
 from rimplayer.intelligence.models.defense import (
     CombatRosterEntry,
@@ -20,7 +21,7 @@ from rimplayer.intelligence.models.defense import (
     SafeZoneSlice,
 )
 from rimplayer.intelligence.models.local_map import LocalMapDossier, RegionKind
-from rimplayer.state import ColonyState
+from rimplayer.state import ColonyState, alert_kinds_present
 
 
 def _pi(
@@ -230,7 +231,8 @@ def analyze_defense(
         combat_n = sum(1 for r in roster if r.combat_capable)
 
     fire_emergency = bool(state.derived.fire_emergency) if state.derived else None
-    fire_alert = any("fire" in str(a).lower() for a in (state.alerts or []))
+    # Labels only: explanation text such as "Build a stove, campfire, ..." must not trip fire.
+    fire_alert = AlertKind.FIRE_ACTIVE in alert_kinds_present(state.alerts or [])
     if fire_emergency is None and (state.fires or fire_alert):
         fire_emergency = True
     fire_sev = SeverityBand.UNKNOWN
