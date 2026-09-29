@@ -10,8 +10,9 @@ from rimplayer.intents import ActionIntent
 from rimplayer.planner.capability_router import route_semantic_proposals
 from rimplayer.planner.cloud import CloudPlanner
 from rimplayer.planner.needle import NeedlePlanner
+from rimplayer.planner.semantic_registry import SemanticToolSpec, get_tool, is_presented_eligible
 from rimplayer.planner.state import PlannerDecision, PlannerObservation, SemanticProposal
-from rimplayer.planner.tool_retrieval import retrieve_semantic_tools
+from rimplayer.planner.tool_retrieval import ToolRetrievalResult, retrieve_semantic_tools
 from rimplayer.planner.tools import SEMANTIC_TOOLS, tool_names
 from rimplayer.planner.validators import should_escalate, validate_decision
 from rimplayer.state import ColonyState
@@ -139,6 +140,8 @@ async def run_route(
     if mode == AiMode.NONE:
         return PlannerDecision(source="none"), "none", None
     retrieval = retrieve_semantic_tools(observation, colony=colony, complex_call=_complex(colony))
+    if observation.commitment_tools:
+        retrieval = with_priority_tools(retrieval, observation.commitment_tools)
     candidates = retrieval.as_tool_definitions()
     rag_lines: list[str] = []
     if rag_line_builder is not None:
@@ -194,6 +197,27 @@ async def run_route(
             cloud_decision.escalation_reason = "validation_failure"
         return cloud_decision, "cloud", None
     return PlannerDecision(source="none"), "none", None
+
+
+def with_priority_tools(retrieval: ToolRetrievalResult, names: list[str]) -> ToolRetrievalResult:
+    """Put commitment target tools first (THAW-03); trailing non-meta tools make room."""
+    front: list[SemanticToolSpec] = []
+    for name in names:
+        spec = get_tool(name)
+        if spec is not None and is_presented_eligible(spec) and spec not in front:
+            front.append(spec)
+    if not front:
+        return retrieval
+    front_names = {spec.name for spec in front}
+    rest = [spec for spec in retrieval.candidates if spec.name not in front_names]
+    limit = max(len(retrieval.candidates), len(front))
+    while len(front) + len(rest) > limit:
+        drop = next((i for i in range(len(rest) - 1, -1, -1) if rest[i].domain != "META"), None)
+        if drop is None:
+            rest.pop()
+        else:
+            rest.pop(drop)
+    return retrieval.model_copy(update={"candidates": [*front, *rest]})
 
 
 def _complex(colony: ColonyState) -> bool:

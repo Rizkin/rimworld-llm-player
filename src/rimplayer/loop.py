@@ -13,6 +13,7 @@ from rimplayer.arbiter import sort_intents
 from rimplayer.blocking_dialog.classify import blocking_dialogs
 from rimplayer.blocking_dialog.manager import BlockingDialogManager
 from rimplayer.combat import CombatDirector
+from rimplayer.commitments.linkage import target_fields
 from rimplayer.config import AiMode, KbMode, RagMode, Settings, get_settings
 from rimplayer.council.manager import CouncilManager
 from rimplayer.council.needle import needle_brief_from_directive
@@ -1189,10 +1190,14 @@ class GameLoop:
                     )
                     if hard_constraints:
                         obs = obs.model_copy(update={"hard_constraints": hard_constraints})
+                    commitment_targets: list[Any] = []
                     if self._commitments is not None:
                         commitment_lines = self._commitments.needle_lines(state.game_tick)
                         if commitment_lines:
                             obs = obs.model_copy(update={"active_commitments": commitment_lines})
+                        commitment_targets = self._commitments.needle_targets(state)
+                        if commitment_targets:
+                            obs = obs.model_copy(update=target_fields(commitment_targets, state.game_tick))
                     if self._monitoring is not None:
                         signals = self._monitoring.signals()
                         if signals:
@@ -1261,11 +1266,14 @@ class GameLoop:
                                     for item in graph_state.final_proposals
                                 ),
                             )
-                        intents.extend(
-                            proposals_to_intents(
-                                accepted, planning_snapshot, f"planner:{self.planner_route}"
-                            )
+                        planner_source = f"planner:{self.planner_route}"
+                        linked_intents = self._commitment_routed(
+                            accepted, planning_snapshot, planner_source, commitment_targets, state.game_tick
                         )
+                        if linked_intents is None:
+                            intents.extend(proposals_to_intents(accepted, planning_snapshot, planner_source))
+                        else:
+                            intents.extend(linked_intents)
                     self.last_plan_tick = state.game_tick
                 if epochs is not None and state.derived.hostile_presence:
                     if any(item.kind == "set_draft" for item in intents):
@@ -1292,6 +1300,7 @@ class GameLoop:
                 for item in sort_intents(intents):
                     result = await self.executor.execute(item)
                     self.last_action = f"{item.kind}:{result.value}"
+                    self._note_commitment_outcome(item, result, state.game_tick)
                     if result == ActionResult.DEFERRED_PAUSED_UNKNOWN:
                         continue
                     self.day0.note_result(item, result, self.executor.last_api_error)
@@ -1532,6 +1541,47 @@ class GameLoop:
                 request_counts=dict(getattr(self.observer.transport, "route_counts", {}) or {}),
                 now_tick=now_tick,
             )
+
+    def _commitment_routed(
+        self,
+        accepted: list[Any],
+        snapshot: ColonyState,
+        source: str,
+        targets: list[Any],
+        tick: int,
+    ) -> list[ActionIntent] | None:
+        """THAW-03: validate/attribute Needle proposals, route each unchanged; None = legacy batch path."""
+        runtime = self._commitments
+        if runtime is None:
+            return None
+        verdicts = runtime.validate_proposals(accepted, snapshot, targets)
+        if verdicts is None:
+            return None
+        routed_all: list[ActionIntent] = []
+        for verdict in verdicts:
+            if not verdict.routable:
+                log.info(
+                    "needle proposal rejected by commitment check tool=%s reason=%s",
+                    verdict.proposal.tool,
+                    verdict.reason,
+                )
+            routed = proposals_to_intents([verdict.proposal], snapshot, source) if verdict.routable else []
+            runtime.record_link(verdict, tick, routed, self.planner_route)
+            routed_all.extend(routed)
+        runtime.end_needle_cycle(targets, verdicts, tick)
+        return routed_all
+
+    def _note_commitment_outcome(self, item: ActionIntent, result: ActionResult, tick: int) -> None:
+        runtime = self._commitments
+        if runtime is None or runtime.linker is None:
+            return
+        persisted = self.ledger.action_outcome(item.intent_id)
+        runtime.note_intent_outcome(
+            item.intent_id,
+            result.value if persisted is None else persisted[0],
+            None if persisted is None else persisted[1],
+            tick,
+        )
 
     def _on_heartbeat_done(self, task: asyncio.Task[None]) -> None:
         if task.cancelled():

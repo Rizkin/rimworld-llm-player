@@ -9,6 +9,7 @@ from rimplayer.commitments.actionability import actionability
 from rimplayer.commitments.candidates import actionable_only, generate_candidates
 from rimplayer.commitments.domain import GAME_TICKS_PER_HOUR
 from rimplayer.commitments.ledger import CommitmentLedger, MaterializeResult
+from rimplayer.commitments.linkage import CommitmentLinker, LinkStore, ProposalVerdict, Target
 from rimplayer.commitments.models import CandidateExclusion, CandidateSet, Commitment
 from rimplayer.commitments.monitor import CommitmentMonitor, MonitorPass
 from rimplayer.commitments.store import CommitmentStore
@@ -20,6 +21,7 @@ from rimplayer.council.models import (
     InstallSource,
 )
 from rimplayer.logging import get_logger
+from rimplayer.planner.state import SemanticProposal
 from rimplayer.state import ColonyState
 
 log = get_logger(__name__)
@@ -83,10 +85,12 @@ class CommitmentRuntime:
         *,
         signals_provider: Callable[[], list[str]] | None = None,
         actions_enabled: bool = False,
+        link_store: LinkStore | None = None,
     ) -> None:
         self.ledger = CommitmentLedger(store, run_id)
         self.actions_enabled = actions_enabled
         self.monitor = CommitmentMonitor(self.ledger, path_check=path_block if actions_enabled else None)
+        self.linker = CommitmentLinker(self.ledger, store=link_store) if actions_enabled else None
         self.signals_provider = signals_provider
         self.last_candidates: CandidateSet | None = None
         self.last_result: MaterializeResult | None = None
@@ -165,6 +169,58 @@ class CommitmentRuntime:
             self.errors += 1
             log.warning("commitment monitor failed", exc_info=True)
             return None
+
+    def needle_targets(self, state: ColonyState) -> list[Target]:
+        if self.linker is None:
+            return []
+        try:
+            return self.linker.targets(state)
+        except Exception:
+            self.errors += 1
+            log.warning("commitment target build failed; Needle runs without targets", exc_info=True)
+            return []
+
+    def validate_proposals(
+        self, proposals: list[SemanticProposal], state: ColonyState, targets: list[Target]
+    ) -> list[ProposalVerdict] | None:
+        """None means 'route unchanged' (flag OFF or validation error)."""
+        if self.linker is None:
+            return None
+        try:
+            return self.linker.validate(proposals, state, targets)
+        except Exception:
+            self.errors += 1
+            log.warning("commitment proposal validation failed; routing unchanged", exc_info=True)
+            return None
+
+    def record_link(self, verdict: ProposalVerdict, tick: int, intents: list[Any], route: str) -> None:
+        if self.linker is None:
+            return
+        try:
+            self.linker.record(verdict, tick, intents, route=route)
+        except Exception:
+            self.errors += 1
+            log.warning("commitment link record failed", exc_info=True)
+
+    def end_needle_cycle(self, targets: list[Target], verdicts: list[ProposalVerdict], tick: int) -> None:
+        if self.linker is None:
+            return
+        try:
+            self.linker.end_cycle(targets, verdicts, tick)
+        except Exception:
+            self.errors += 1
+            log.warning("commitment needle cycle bookkeeping failed", exc_info=True)
+
+    def note_intent_outcome(
+        self, intent_id: str, result: str | None, outcome_class: str | None, tick: int
+    ) -> None:
+        if self.linker is None or not self.linker.tracks(intent_id):
+            return
+        try:
+            self.linker.note_outcome(intent_id, result, outcome_class, tick)
+        except Exception:
+            self.errors += 1
+            log.warning("commitment outcome bookkeeping failed", exc_info=True)
 
     def needle_lines(self, now_tick: int, limit: int = MAX_NEEDLE_COMMITMENTS) -> list[str]:
         lines: list[str] = []

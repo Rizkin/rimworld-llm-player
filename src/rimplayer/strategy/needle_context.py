@@ -291,11 +291,13 @@ class NeedleContextBuilder:
         state = _state_tokens(request.observation, domain)
         blocked = request.blocked_reason or _blocked_from_observation(request.observation, domain)
         soft = _soft(request, domain)
+        targets = _Section("targets", 2, target_lines(request.observation.commitment_targets), mandatory=True)
         sections = [
             _Section("domain", 0, [f"DOMAIN {domain.value}"], mandatory=True),
             _Section("safety", 1, _safety_lines(request.observation), mandatory=True),
             _Section("hard", 2, [f"HARD {line}" for line in constraints], mandatory=True),
             _Section("signals", 2, signal_lines(request.observation.monitoring_signals), mandatory=True),
+            targets,
             _Section("goal", 3, _goal_lines(goal, dependency), mandatory=True),
             _Section("concern", 4, [f"CONCERN {item}" for item in concerns[:1]], mandatory=True),
             _Section(
@@ -318,6 +320,10 @@ class NeedleContextBuilder:
             _Section("rag", 13, _rag_section_lines(request.rag_lines), mandatory=False),
         ]
         text, _kept, dropped, oversize = _assemble(sections, request.max_chars, request.target_chars)
+        if oversize and targets.lines:
+            # Targets never make an otherwise callable context oversize.
+            targets.mandatory = False
+            text, _kept, dropped, oversize = _assemble(sections, request.max_chars, request.target_chars)
         encoded = text.encode("utf-8")
         operational = NeedleOperationalContext(
             domain=domain,
@@ -367,6 +373,8 @@ def request_from_observation(
 MAX_SIGNAL_LINE_CHARS = 160
 MAX_COMMITMENT_LINES = 4
 MAX_COMMITMENT_LINE_CHARS = 72
+MAX_TARGET_LINES = 3
+MAX_TARGET_LINE_CHARS = 96
 
 
 def signal_lines(signals: list[str]) -> list[str]:
@@ -378,6 +386,11 @@ def signal_lines(signals: list[str]) -> list[str]:
     if len(line) > MAX_SIGNAL_LINE_CHARS:
         line = line[: MAX_SIGNAL_LINE_CHARS - 3].rstrip() + "..."
     return [line]
+
+
+def target_lines(targets: list[str]) -> list[str]:
+    cleaned = [item.strip() for item in targets if item and item.strip()]
+    return [item[:MAX_TARGET_LINE_CHARS] for item in cleaned[:MAX_TARGET_LINES]]
 
 
 def commitment_lines(commitments: list[str]) -> list[str]:

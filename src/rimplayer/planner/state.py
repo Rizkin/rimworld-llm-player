@@ -41,6 +41,9 @@ class PlannerObservation(BaseModel):
     # Phase 2 Needle-only inputs; excluded from dumps so cloud prompts / hashes stay unchanged.
     active_commitments: list[str] = Field(default_factory=list, exclude=True)
     monitoring_signals: list[str] = Field(default_factory=list, exclude=True)
+    # THAW-03 Needle-only inputs (flag commitment_actions_enabled); excluded like the Phase 2 fields.
+    commitment_targets: list[str] = Field(default_factory=list, exclude=True)
+    commitment_tools: list[str] = Field(default_factory=list, exclude=True)
 
 
 class ToolDefinition(BaseModel):

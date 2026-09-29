@@ -2681,6 +2681,16 @@ class Ledger:
             events.append(item)
         return events
 
+    def action_outcome(self, intent_id: str) -> tuple[str | None, str | None] | None:
+        """(result, outcome_class) of the persisted action row, or None when not recorded."""
+        with self._lock:
+            row = self._conn.execute(
+                "SELECT result, outcome_class FROM actions WHERE intent_id = ?", (intent_id,)
+            ).fetchone()
+        if row is None:
+            return None
+        return row["result"], row["outcome_class"]
+
     def insert_monitoring_evaluations(self, rows: list[dict[str, Any]]) -> None:
         if not rows:
             return
