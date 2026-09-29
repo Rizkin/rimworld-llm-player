@@ -453,7 +453,7 @@ def write_report(
         f"- Output: `{rel}`",
         f"- Parent SYN-01A: `{overlay['parent_syn01a_dir']}`",
         f"- Promotion count: **{overlay['promotion_count']}** (hard cap {PROMOTION_CAP})",
-        f"- Expected promotions: 6 (explicit allowlist)",
+        "- Expected promotions: 6 (explicit allowlist)",
         f"- World-event counters: `{WORLD_EVENT_STATUS}`",
         "",
         "## Parent hash verification",

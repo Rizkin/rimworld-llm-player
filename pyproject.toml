@@ -49,7 +49,7 @@ exclude = ["archive*"]
 line-length = 120
 target-version = "py311"
 src = ["src", "tests"]
-extend-exclude = ["research", "archive", "tools"]
+extend-exclude = ["research", "archive", "tools", "runtime"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]

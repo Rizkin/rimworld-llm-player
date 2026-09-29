@@ -844,7 +844,7 @@ def build_store_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
         slot["by_evidence_type"][rec["evidence_type"]] += 1
 
     stores_out = []
-    for sp, slot in sorted(by_store.items(), key=lambda x: -x[1]["row_count"]):
+    for _sp, slot in sorted(by_store.items(), key=lambda x: -x[1]["row_count"]):
         stores_out.append(
             {
                 "source_store": slot["source_store"],

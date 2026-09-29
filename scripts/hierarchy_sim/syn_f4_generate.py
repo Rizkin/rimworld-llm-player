@@ -317,7 +317,6 @@ def synthesize_chain(
     fields = deepcopy(start["fields"])
     tick = int(start["game_tick"] or 100000)
     for i in range(length):
-        issues = validate_state(fields, tick)
         # repair trivial negatives once
         for fid in ("population", "food_days", "medicine", "hostile_count"):
             v = num(fields.get(fid))
@@ -509,7 +508,13 @@ def generate_all(
         scen_i += 1
 
     # --- REAL_REPLAY_DERIVATIVE (~100 preferred; use all credible if <50) ---
-    n_replay_target = min(100, max(len(replay_seeds), MIN_REPLAY_DESIRED if len(replay_seeds) >= MIN_REPLAY_DESIRED else len(replay_seeds)))
+    n_replay_target = min(
+        100,
+        max(
+            len(replay_seeds),
+            MIN_REPLAY_DESIRED if len(replay_seeds) >= MIN_REPLAY_DESIRED else len(replay_seeds),
+        ),
+    )
     n_replay_target = min(n_replay_target, len(replay_seeds) * 3)  # allow limited slices, not endless clone
     # Prefer unique runs first
     used_runs: set[str] = set()
@@ -869,7 +874,7 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    parent = assert_parents_ok("F4_start")
+    assert_parents_ok("F4_start")
     f2_dir = args.f2_dir or find_latest("f2")
     f3_dir = args.f3_dir or find_latest("f3")
     f1_dir = find_latest("f1")
@@ -908,7 +913,7 @@ def main() -> int:
 
     # 100% provenance + lineage
     scen_ids = {s["scenario_id"] for s in data["scenarios"]}
-    lineage_ids = {l["scenario_id"] for l in data["lineage"]}
+    lineage_ids = {row["scenario_id"] for row in data["lineage"]}
     provenance_ok = True
     for ev in data["events"]:
         if not ev.get("provenance_class"):
@@ -921,7 +926,7 @@ def main() -> int:
     by_sc: dict[str, list] = defaultdict(list)
     for st in data["states"]:
         by_sc[st["scenario_id"]].append(st)
-    for sid, sts in by_sc.items():
+    for sts in by_sc.values():
         sts = sorted(sts, key=lambda x: x["state_index"])
         ticks = [x["game_tick"] for x in sts]
         if any(t is None for t in ticks) or ticks != sorted(ticks):

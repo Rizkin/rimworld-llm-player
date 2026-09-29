@@ -219,7 +219,7 @@ def _num(v: Any, default: float = 0.0) -> float:
 
 def fields_to_colony_state(fields: dict[str, Any], tick: int) -> Any:
     from rimplayer.models import FoodBand
-    from rimplayer.state import ColonyState, DerivedMetrics, compute_derived
+    from rimplayer.state import ColonyState, compute_derived
 
     pop = int(_num(fields.get("population"), 3))
     food_days = _num(fields.get("food_days"), 4.0)
@@ -653,7 +653,6 @@ async def replay_one(
         return True
 
     # Index states by tick; build evaluation timeline.
-    by_index = {s["state_index"]: s for s in states}
     event_by_to = {e["to_index"]: e for e in events}
     state_ticks = [s["game_tick"] for s in states]
     eval_ticks = set(state_ticks)
@@ -1257,7 +1256,6 @@ async def run_all(f4_dir: Path, out_dir: Path) -> dict[str, Any]:
 
 
 def write_report(out_dir: Path, payload: dict[str, Any]) -> None:
-    rr = payload["replay_results"]
     c = payload["counts"]
     lines = [
         "# SYN-REPLAY-01 Report",
@@ -1268,7 +1266,7 @@ def write_report(out_dir: Path, payload: dict[str, Any]) -> None:
         f"- PRODUCT_BUG_FOUND: `{bool(payload['product_bugs'])}`",
         f"- F4 dataset sha256: `{EXPECTED_DATASET_SHA256}`",
         f"- F4 input: `{F4_DIR.relative_to(ROOT).as_posix()}`",
-        f"- runs_started (replay artifact only): `true`",
+        "- runs_started (replay artifact only): `true`",
         "",
         "## Counts",
         "",
@@ -1338,7 +1336,8 @@ def update_project_state(out_dir: Path, pass_ok: bool, counts: dict[str, Any]) -
 
     # Point SYN-FAST next at replay complete.
     text = text.replace(
-        "- Next: later hierarchy replay / other project priorities — do **not** start SYN-05+, OpenRouter, RimWorld, RIMAPI, ActionExecutor, soak, or Gate 9B from this track.",
+        "- Next: later hierarchy replay / other project priorities — do **not** start SYN-05+, OpenRouter, "
+        "RimWorld, RIMAPI, ActionExecutor, soak, or Gate 9B from this track.",
         "- Next: SYN-REPLAY-01 complete — see section; LIVE-HIERARCHY-QUAL-01 not started.",
     )
     path.write_text(text, encoding="utf-8")

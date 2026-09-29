@@ -11,7 +11,7 @@ import argparse
 import json
 import sqlite3
 import sys
-from collections import Counter, defaultdict
+from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
@@ -327,7 +327,7 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    parent = assert_parents_ok("F2_start")
+    assert_parents_ok("F2_start")
     f1_dir = args.f1_dir or find_latest_f1(ROOT)
     f1_frozen = load_json(f1_dir / "FROZEN.json")
     if f1_frozen.get("status") != "PASS":
@@ -625,7 +625,7 @@ def main() -> int:
         if key[0] != "tick":
             continue
         by_rt[(key[1], key[2])].append(key)
-    for rt, keys in by_rt.items():
+    for keys in by_rt.values():
         keys.sort(key=lambda k: k[3])
         durable_last: dict[str, tuple[Any, dict[str, Any]]] = {}
         for key in keys:
@@ -657,7 +657,7 @@ def main() -> int:
                         durable_last[fid] = (val, p)
 
     # Ensure identity fields present
-    for key, b in buckets.items():
+    for b in buckets.values():
         if "run_id" in field_ids and b.get("run_id"):
             if "run_id" not in b["fields"]:
                 b["fields"]["run_id"] = b["run_id"]
@@ -706,7 +706,7 @@ def main() -> int:
         )
 
     state_rows = []
-    for i, (key, b) in enumerate(sorted(buckets.items(), key=lambda x: (str(x[0])))):
+    for i, (_key, b) in enumerate(sorted(buckets.items(), key=lambda x: (str(x[0])))):
         state_id = f"ns_{i:06d}"
         # Fill UNKNOWN for missing union fields (explicit null + UNKNOWN provenance)
         fields = dict(b["fields"])
@@ -768,7 +768,7 @@ def main() -> int:
     for s in state_rows:
         if s["game_tick"] is not None:
             by_rt_states[(s["run_id"], s["timeline_id"])].append(s)
-    for rt, sts in by_rt_states.items():
+    for sts in by_rt_states.values():
         ticks = [s["game_tick"] for s in sts]
         if ticks != sorted(ticks):
             # duplicates ok; non-monotonic unique sequence issues
@@ -890,6 +890,10 @@ def main() -> int:
         },
     )
 
+    union_line = (
+        f"{union_meta['union_count']} (KEEP={union_meta['keep_count']}, "
+        f"SPARSE={union_meta['keep_sparse_count']}, overlay={union_meta['overlay_promotion_count']})"
+    )
     report = f"""# SYN-FAST F2 Normalization Report
 
 - Status: PASS candidate
@@ -897,7 +901,7 @@ def main() -> int:
 - Runs: {n_runs}
 - Timelines: {len(timelines)}
 - Quality: `{quality}`
-- Field union: {union_meta['union_count']} (KEEP={union_meta['keep_count']}, SPARSE={union_meta['keep_sparse_count']}, overlay={union_meta['overlay_promotion_count']})
+- Field union: {union_line}
 - Exact tick merge: true
 - Interpolation: false
 - Co-observation rate: {co_obs_rate}

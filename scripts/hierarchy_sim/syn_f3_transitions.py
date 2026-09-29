@@ -250,7 +250,7 @@ def domain_support(transitions: list[dict], field_union: list[dict]) -> dict[str
 
     # Also count non-null observations in F2 via transition endpoints
     support: dict[str, str] = {}
-    for dom, fids in domain_fields.items():
+    for dom in domain_fields:
         n = touch.get(dom, 0)
         if n >= 50:
             support[dom] = "HIGH"
@@ -305,7 +305,7 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    parent = assert_parents_ok("F3_start")
+    assert_parents_ok("F3_start")
     f2_dir = args.f2_dir or find_latest("f2")
     f2_frozen = load_json(f2_dir / "FROZEN.json")
     if f2_frozen.get("status") != "PASS":
@@ -336,7 +336,7 @@ def main() -> int:
     family_examples: dict[str, list[str]] = defaultdict(list)
     invariant_violations = 0
 
-    for rt, sts in by_rt.items():
+    for sts in by_rt.values():
         for i in range(len(sts) - 1):
             a, b = sts[i], sts[i + 1]
             if a["game_tick"] == b["game_tick"]:

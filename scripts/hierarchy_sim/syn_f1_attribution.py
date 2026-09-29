@@ -11,7 +11,7 @@ import argparse
 import json
 import sqlite3
 import sys
-from collections import Counter, defaultdict
+from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
@@ -482,7 +482,7 @@ def main() -> int:
 
     # Route must never force NEEDLE
     route_forced = 0
-    for a, raw in zip(planner_attrs, planner_raw):
+    for a, raw in zip(planner_attrs, planner_raw, strict=False):
         if (raw.get("route") or "").lower() == "needle" and a[
             "attribution_method"
         ] == "UNKNOWN":

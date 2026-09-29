@@ -236,7 +236,6 @@ STRATEGIC_VALUE: dict[str, str] = {
     # Dashboard snapshot extras
     "needle_confidence": "LOW",
     "planner_route": "DEFER_01C",  # route ≠ hierarchy layer
-    "hostile_presence": "HIGH",
     # Planner / layer attribution — never KEEP as Needle layer
     "route": "DEFER_01C",
     "layer": "DEFER_01C",
@@ -577,9 +576,18 @@ def _domain_for(field_name: str) -> str:
         return "capability"
     if any(x in n for x in ("grand_strategy", "epoch", "doctrine", "policy_vector", "personality", "status")):
         return "strategy_refs"
-    if any(x in n for x in ("biome", "faction", "diplomacy", "caravan", "world", "quest", "geography", "storyteller", "difficulty", "tile")):
+    if any(
+        x in n
+        for x in (
+            "biome", "faction", "diplomacy", "caravan", "world", "quest", "geography", "storyteller", "difficulty",
+            "tile",
+        )
+    ):
         return "world"
-    if any(x in n for x in ("latency", "rss", "loop_", "rag_", "sqlite_size", "log_size", "mutation_count", "get_count")):
+    if any(
+        x in n
+        for x in ("latency", "rss", "loop_", "rag_", "sqlite_size", "log_size", "mutation_count", "get_count")
+    ):
         return "controller"
     if any(x in n for x in ("run_id", "timeline_id", "map_id", "world_seed", "map_fingerprint")):
         return "identity"
@@ -1713,19 +1721,7 @@ def update_project_state(out_dir: Path, counts: dict[str, int], pass_ok: bool) -
     if marker in text:
         # Replace SYN-00 section through next ## that isn't SYN-01A, or insert SYN-01A
         start = text.index(marker)
-        # Find following major section after SYN-00 (## 2. ENVIRONMENT or similar)
-        rest = text[start + len(marker) :]
-        # If SYN-01A already present, replace both
-        import re
-
-        m = re.search(r"\n## (?!SYN-0)(?!SYN-01A)", "\n" + rest)
-        # Look for next non-SYN section
-        next_hdr = None
-        for m2 in re.finditer(r"\n## ", "\n" + rest):
-            hdr_line_start = m2.start()
-            # peek
-            pass
-        # Simpler: replace from SYN-00 through just before "## 2. ENVIRONMENT"
+        # Replace from SYN-00 through just before "## 2. ENVIRONMENT"
         end_marker = "\n## 2. ENVIRONMENT"
         if end_marker in text[start:]:
             end = text.index(end_marker, start)
