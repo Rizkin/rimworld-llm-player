@@ -1,0 +1,61 @@
+{
+  "arms": [
+    {
+      "arm": "A_C10_flash",
+      "model": "qwen/qwen3.7-flash",
+      "mean_input_tokens_est": 3905,
+      "output_tokens_assumed": 2700,
+      "trials": 108,
+      "calls": 108.0,
+      "cost_usd": 0.0506
+    },
+    {
+      "arm": "B_C1_flash",
+      "model": "qwen/qwen3.7-flash",
+      "mean_input_tokens_est": 2765,
+      "output_tokens_assumed": 2700,
+      "trials": 108,
+      "calls": 108.0,
+      "cost_usd": 0.0469
+    },
+    {
+      "arm": "B3_C3_flash",
+      "model": "qwen/qwen3.7-flash",
+      "mean_input_tokens_est": 3105,
+      "output_tokens_assumed": 2700,
+      "trials": 108,
+      "calls": 108.0,
+      "cost_usd": 0.048
+    },
+    {
+      "arm": "C_C10_cheap",
+      "model": "openai/gpt-oss-20b",
+      "mean_input_tokens_est": 3905,
+      "output_tokens_assumed": 2700,
+      "trials": 108,
+      "calls": 108.0,
+      "cost_usd": 0.0338
+    },
+    {
+      "arm": "D_C10_flash_pull",
+      "model": "qwen/qwen3.7-flash",
+      "mean_input_tokens_est": 2812,
+      "output_tokens_assumed": 2700,
+      "trials": 108,
+      "calls": 194.4,
+      "cost_usd": 0.0896
+    }
+  ],
+  "total_calls": 626.4,
+  "total_cost_usd": 0.2689,
+  "prices": {
+    "qwen/qwen3.7-flash": [
+      0.03,
+      0.13
+    ],
+    "openai/gpt-oss-20b": [
+      0.018,
+      0.09
+    ]
+  }
+}

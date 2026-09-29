@@ -1,0 +1,28 @@
+{
+  "results": "artifacts\\phase5_council\\pilot\\pilot_run2_repeat\\results.jsonl",
+  "arms": {
+    "A_C10_flash": {
+      "trials": 4,
+      "provider_calls": 4,
+      "parse_ok_rate": 0.75,
+      "compile_ok_rate": 0.75,
+      "valid_selection_rate": 0.5,
+      "top_aligned_rate": 0.5,
+      "commitments_required_missing_rate": 0.25,
+      "mean_valid_commitments": 1,
+      "mean_rejections": 1.25,
+      "mean_sections_ok": 5.25,
+      "mean_assessment_agreement": 0.5,
+      "mean_input_tokens": 3806,
+      "mean_output_tokens": 2597.3,
+      "mean_latency_ms": 16557.2,
+      "latency_sd_ms": 8975.3,
+      "mean_cost_usd": 0.000393,
+      "detail_reads_per_cycle": 0,
+      "repeat_jaccard_mean": null,
+      "errors": [
+        "NO_CONTENT"
+      ]
+    }
+  }
+}

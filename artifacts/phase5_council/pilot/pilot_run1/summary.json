@@ -1,0 +1,95 @@
+{
+  "results": "artifacts\\phase5_council\\pilot\\pilot_run1\\results.jsonl",
+  "arms": {
+    "A_C10_flash": {
+      "trials": 4,
+      "provider_calls": 4,
+      "parse_ok_rate": 0.75,
+      "compile_ok_rate": 0.75,
+      "valid_selection_rate": 0.5,
+      "top_aligned_rate": 0.5,
+      "commitments_required_missing_rate": 0.25,
+      "mean_valid_commitments": 1.25,
+      "mean_rejections": 1.25,
+      "mean_sections_ok": 5.5,
+      "mean_assessment_agreement": 0.5,
+      "mean_input_tokens": 3910.3,
+      "mean_output_tokens": 2649.3,
+      "mean_latency_ms": 16771.7,
+      "latency_sd_ms": 9682.1,
+      "mean_cost_usd": 0.000462,
+      "detail_reads_per_cycle": 0,
+      "repeat_jaccard_mean": null,
+      "errors": [
+        "NO_CONTENT"
+      ]
+    },
+    "B_C1_flash": {
+      "trials": 4,
+      "provider_calls": 4,
+      "parse_ok_rate": 0.75,
+      "compile_ok_rate": 0.75,
+      "valid_selection_rate": 0.75,
+      "top_aligned_rate": 0.75,
+      "commitments_required_missing_rate": 0.0,
+      "mean_valid_commitments": 1.75,
+      "mean_rejections": 0.25,
+      "mean_sections_ok": 5.75,
+      "mean_assessment_agreement": 0.542,
+      "mean_input_tokens": 2844.3,
+      "mean_output_tokens": 2677,
+      "mean_latency_ms": 17807.5,
+      "latency_sd_ms": 10231.5,
+      "mean_cost_usd": 0.000433,
+      "detail_reads_per_cycle": 0,
+      "repeat_jaccard_mean": null,
+      "errors": [
+        "NO_CONTENT"
+      ]
+    },
+    "C_C10_cheap": {
+      "trials": 4,
+      "provider_calls": 4,
+      "parse_ok_rate": 1.0,
+      "compile_ok_rate": 1.0,
+      "valid_selection_rate": 0.5,
+      "top_aligned_rate": 0.5,
+      "commitments_required_missing_rate": 0.25,
+      "mean_valid_commitments": 2,
+      "mean_rejections": 0.5,
+      "mean_sections_ok": 8,
+      "mean_assessment_agreement": 0.469,
+      "mean_input_tokens": 3806.8,
+      "mean_output_tokens": 520.5,
+      "mean_latency_ms": 4521.1,
+      "latency_sd_ms": 1010.4,
+      "mean_cost_usd": 0.000182,
+      "detail_reads_per_cycle": 0,
+      "repeat_jaccard_mean": null,
+      "errors": []
+    },
+    "D_C10_flash_pull": {
+      "trials": 4,
+      "provider_calls": 4,
+      "parse_ok_rate": 0.5,
+      "compile_ok_rate": 0.5,
+      "valid_selection_rate": 0.5,
+      "top_aligned_rate": 0.5,
+      "commitments_required_missing_rate": 0.0,
+      "mean_valid_commitments": 1,
+      "mean_rejections": 0.25,
+      "mean_sections_ok": 4,
+      "mean_assessment_agreement": 1.0,
+      "mean_input_tokens": 3029,
+      "mean_output_tokens": 2774.5,
+      "mean_latency_ms": 11647.4,
+      "latency_sd_ms": 11560.7,
+      "mean_cost_usd": 0.000452,
+      "detail_reads_per_cycle": 0,
+      "repeat_jaccard_mean": null,
+      "errors": [
+        "NO_CONTENT"
+      ]
+    }
+  }
+}

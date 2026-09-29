@@ -1,0 +1,241 @@
+{
+  "cases": [
+    {
+      "case_id": "night_run_20260929_191724_6e544e__c0",
+      "ledger": "artifacts/night_run/20260929_191724/step1_commitments/ledger/rimplayer.sqlite3",
+      "cycle_id": "c0",
+      "game_tick": 374363,
+      "candidate_domains": [
+        "WORKFORCE"
+      ],
+      "active": 0,
+      "signals": 2,
+      "recorded_failure_class": null
+    },
+    {
+      "case_id": "night_run_20260929_191724_6e544e__c1",
+      "ledger": "artifacts/night_run/20260929_191724/step1_commitments/ledger/rimplayer.sqlite3",
+      "cycle_id": "c1",
+      "game_tick": 685177,
+      "candidate_domains": [
+        "WORKFORCE"
+      ],
+      "active": 0,
+      "signals": 2,
+      "recorded_failure_class": null
+    },
+    {
+      "case_id": "night_run_20260929_191724_6e544e__c2",
+      "ledger": "artifacts/night_run/20260929_191724/step1_commitments/ledger/rimplayer.sqlite3",
+      "cycle_id": "c2",
+      "game_tick": 986475,
+      "candidate_domains": [
+        "WORKFORCE"
+      ],
+      "active": 0,
+      "signals": 2,
+      "recorded_failure_class": null
+    },
+    {
+      "case_id": "night_run_20260929_191724_6e544e__c3",
+      "ledger": "artifacts/night_run/20260929_191724/step1_commitments/ledger/rimplayer.sqlite3",
+      "cycle_id": "c3",
+      "game_tick": 1284239,
+      "candidate_domains": [
+        "WORKFORCE"
+      ],
+      "active": 0,
+      "signals": 2,
+      "recorded_failure_class": null
+    },
+    {
+      "case_id": "night_run_20260929_211212_b82496__c0",
+      "ledger": "artifacts/night_run/20260929_211212/step1_commitments/ledger/rimplayer.sqlite3",
+      "cycle_id": "c0",
+      "game_tick": 373882,
+      "candidate_domains": [
+        "WORKFORCE"
+      ],
+      "active": 0,
+      "signals": 2,
+      "recorded_failure_class": null
+    },
+    {
+      "case_id": "night_run_20260929_211212_b82496__c1",
+      "ledger": "artifacts/night_run/20260929_211212/step1_commitments/ledger/rimplayer.sqlite3",
+      "cycle_id": "c1",
+      "game_tick": 674074,
+      "candidate_domains": [
+        "WORKFORCE"
+      ],
+      "active": 0,
+      "signals": 2,
+      "recorded_failure_class": null
+    },
+    {
+      "case_id": "night_run_20260929_211212_b82496__c2",
+      "ledger": "artifacts/night_run/20260929_211212/step1_commitments/ledger/rimplayer.sqlite3",
+      "cycle_id": "c2",
+      "game_tick": 991785,
+      "candidate_domains": [
+        "WORKFORCE",
+        "WORKFORCE",
+        "WORKFORCE"
+      ],
+      "active": 0,
+      "signals": 2,
+      "recorded_failure_class": null
+    },
+    {
+      "case_id": "night_run_20260929_220650_3dd03d__c0",
+      "ledger": "artifacts/night_run/20260929_220650/step1_commitments/ledger/rimplayer.sqlite3",
+      "cycle_id": "c0",
+      "game_tick": 373967,
+      "candidate_domains": [
+        "WORKFORCE"
+      ],
+      "active": 0,
+      "signals": 2,
+      "recorded_failure_class": null
+    },
+    {
+      "case_id": "night_run_20260929_220650_3dd03d__c1",
+      "ledger": "artifacts/night_run/20260929_220650/step1_commitments/ledger/rimplayer.sqlite3",
+      "cycle_id": "c1",
+      "game_tick": 674070,
+      "candidate_domains": [
+        "WORKFORCE",
+        "WORKFORCE",
+        "WORKFORCE"
+      ],
+      "active": 0,
+      "signals": 1,
+      "recorded_failure_class": null
+    },
+    {
+      "case_id": "night_run_20260929_220650_3dd03d__c2",
+      "ledger": "artifacts/night_run/20260929_220650/step1_commitments/ledger/rimplayer.sqlite3",
+      "cycle_id": "c2",
+      "game_tick": 982997,
+      "candidate_domains": [
+        "WORKFORCE",
+        "WORKFORCE",
+        "WORKFORCE"
+      ],
+      "active": 0,
+      "signals": 3,
+      "recorded_failure_class": null
+    },
+    {
+      "case_id": "v2_commitments_act_20260929_105845_d65604__c0",
+      "ledger": "artifacts/v2_commitments_act/20260929_105845/micro/MICRO_RUN_commitments_act_on/ledger/rimplayer.sqlite3",
+      "cycle_id": "c0",
+      "game_tick": 363806,
+      "candidate_domains": [
+        "WORKFORCE"
+      ],
+      "active": 0,
+      "signals": 3,
+      "recorded_failure_class": null
+    },
+    {
+      "case_id": "v2_phase2_20260928_215715_3e482a__c0",
+      "ledger": "artifacts/v2_phase2/20260928_215715/micro/MICRO_RUN_phase2_on/ledger/rimplayer.sqlite3",
+      "cycle_id": "c0",
+      "game_tick": 364887,
+      "candidate_domains": [
+        "WORKFORCE"
+      ],
+      "active": 0,
+      "signals": 0,
+      "recorded_failure_class": null
+    },
+    {
+      "case_id": "v2_phase2_20260928_215715_3e482a__c1",
+      "ledger": "artifacts/v2_phase2/20260928_215715/micro/MICRO_RUN_phase2_on/ledger/rimplayer.sqlite3",
+      "cycle_id": "c1",
+      "game_tick": 665311,
+      "candidate_domains": [
+        "FOOD",
+        "WORKFORCE"
+      ],
+      "active": 0,
+      "signals": 3,
+      "recorded_failure_class": "MODEL_RESULT_INVALID"
+    },
+    {
+      "case_id": "v2_phase2_20260928_215715_3e482a__c2",
+      "ledger": "artifacts/v2_phase2/20260928_215715/micro/MICRO_RUN_phase2_on/ledger/rimplayer.sqlite3",
+      "cycle_id": "c2",
+      "game_tick": 966901,
+      "candidate_domains": [
+        "FOOD",
+        "WORKFORCE",
+        "WORKFORCE",
+        "WORKFORCE"
+      ],
+      "active": 0,
+      "signals": 1,
+      "recorded_failure_class": null
+    },
+    {
+      "case_id": "v2_phase2_fix_20260928_231206_7f50a0__c0",
+      "ledger": "artifacts/v2_phase2_fix/20260928_231206/micro/MICRO_RUN_phase2_fix_on/ledger/rimplayer.sqlite3",
+      "cycle_id": "c0",
+      "game_tick": 364878,
+      "candidate_domains": [
+        "WORKFORCE"
+      ],
+      "active": 0,
+      "signals": 3,
+      "recorded_failure_class": null
+    },
+    {
+      "case_id": "v2_phase2_fix_20260928_231206_7f50a0__c1",
+      "ledger": "artifacts/v2_phase2_fix/20260928_231206/micro/MICRO_RUN_phase2_fix_on/ledger/rimplayer.sqlite3",
+      "cycle_id": "c1",
+      "game_tick": 666351,
+      "candidate_domains": [
+        "WORKFORCE",
+        "WORKFORCE",
+        "WORKFORCE"
+      ],
+      "active": 0,
+      "signals": 2,
+      "recorded_failure_class": null
+    },
+    {
+      "case_id": "v2_phase2_fix_20260928_231206_7f50a0__c2",
+      "ledger": "artifacts/v2_phase2_fix/20260928_231206/micro/MICRO_RUN_phase2_fix_on/ledger/rimplayer.sqlite3",
+      "cycle_id": "c2",
+      "game_tick": 969017,
+      "candidate_domains": [
+        "FOOD",
+        "LOGISTICS",
+        "WORKFORCE",
+        "WORKFORCE",
+        "WORKFORCE"
+      ],
+      "active": 0,
+      "signals": 2,
+      "recorded_failure_class": null
+    },
+    {
+      "case_id": "v2_phase2_fix_20260928_231206_7f50a0__c3",
+      "ledger": "artifacts/v2_phase2_fix/20260928_231206/micro/MICRO_RUN_phase2_fix_on/ledger/rimplayer.sqlite3",
+      "cycle_id": "c3",
+      "game_tick": 1265626,
+      "candidate_domains": [
+        "FOOD",
+        "LOGISTICS",
+        "WORKFORCE",
+        "WORKFORCE",
+        "WORKFORCE"
+      ],
+      "active": 0,
+      "signals": 3,
+      "recorded_failure_class": null
+    }
+  ],
+  "count": 18
+}

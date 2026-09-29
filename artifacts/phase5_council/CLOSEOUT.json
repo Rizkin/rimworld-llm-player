@@ -1,0 +1,144 @@
+{
+  "schema": "RIMPLAYER_V2_1_PHASE_CLOSEOUT_V1",
+  "phase": "V2_1-PHASE5-COUNCIL-01 (5A-5E: typed domain-sectioned Council, pull detail, ablation harness)",
+  "issue_ids": [
+    "5A",
+    "5B",
+    "5C",
+    "5D",
+    "5E"
+  ],
+  "baseline_sha": "7b5488a (golden pins); main before merge f4316d8",
+  "result": "NOT_YET",
+  "result_detail": {
+    "5A_5B_5C": "IMPLEMENTED behind default-OFF flags; offline tests PASS; flag-OFF bytes identical",
+    "5D_5E": "harness + protocol + pilot (descriptive only); full ablation NOT launched, needs separate GO",
+    "live_smoke": "NOT_EXERCISED_MACHINE_STARVED: 2 bounded attempts, pre-run TPS recheck 46.1 and 46.0 ticks/s < 300 floor; launch/load, Prefs and ModsConfig OK; controller never started; 0 paid calls; lock released both times"
+  },
+  "adr": "docs/adr/ADR-V2_1-HIERARCHY-THAW-07.md",
+  "flags": {
+    "council_typed_domains_enabled": false,
+    "council_pull_detail_enabled": false
+  },
+  "files_changed": [
+    "src/rimplayer/config.py",
+    "src/rimplayer/cli.py",
+    "src/rimplayer/council/manager.py",
+    "src/rimplayer/council/typed_output.py",
+    "src/rimplayer/council/typed_client.py",
+    "src/rimplayer/council/domain_views.py",
+    "src/rimplayer/council/strategic_digest_adapter.py",
+    "src/rimplayer/council/ablation.py",
+    "scripts/council_ablation/run_ablation.py",
+    "scripts/council_smoke/run_council_smoke.py",
+    "tests/unit/test_council_typed_domains.py",
+    "tests/unit/test_council_ablation.py",
+    "docs/adr/ADR-V2_1-HIERARCHY-THAW-07.md",
+    "PROJECT_STATE.md",
+    "artifacts/phase5_council/*"
+  ],
+  "commits": [
+    "c9a6273",
+    "507eca3",
+    "239be10",
+    "26f71c3",
+    "ad001a2",
+    "6417413"
+  ],
+  "tests": {
+    "new_tests": 47,
+    "ruff": 0,
+    "mypy_src_rimplayer": 11,
+    "pytest_main_after_merge": "2416 passed, 2 skipped, 0 failed",
+    "check_project_state": "PASS",
+    "golden_pins": {
+      "COUNCIL_SYSTEM": "3f7ba59b...a1d4",
+      "COUNCIL_COMMITMENT_ADDENDUM": "0c3feee9...aa82",
+      "flag_off_user_packet": "47997535...31e4",
+      "flag_off_request_body": "1ccea676...4ed8",
+      "phase2_request_body": "ec4e2089...5773",
+      "COUNCIL_TYPED_SYSTEM": "2ffba394...c2ac",
+      "COUNCIL_PULL_ADDENDUM": "b87bb3a9...7476"
+    }
+  },
+  "live_runs": {
+    "council_smoke": {
+      "20260930_002435": {
+        "label": "pull",
+        "classification": "TPS_GATE",
+        "tps": {
+          "pre_recheck": 46.1,
+          "post_probe": 46.3,
+          "in_run": null
+        },
+        "council_cycles": 0,
+        "paid_provider_calls": 0,
+        "digest_sources": {},
+        "detail_reads": 0,
+        "commitments_by_status": {},
+        "logs": {
+          "traceback": 0,
+          "typed_ignored_warning": false,
+          "pull_ignored_warning": false,
+          "council_mode_line": false
+        },
+        "lock_released": true
+      },
+      "20260930_002732": {
+        "label": "pull",
+        "classification": "TPS_GATE",
+        "tps": {
+          "pre_recheck": 46.0,
+          "post_probe": 46.0,
+          "in_run": null
+        },
+        "council_cycles": 0,
+        "paid_provider_calls": 0,
+        "digest_sources": {},
+        "detail_reads": 0,
+        "commitments_by_status": {},
+        "logs": {
+          "traceback": 0,
+          "typed_ignored_warning": false,
+          "pull_ignored_warning": false,
+          "council_mode_line": false
+        },
+        "lock_released": true
+      }
+    }
+  },
+  "paid_calls": {
+    "cap": 40,
+    "sent": 20,
+    "reported_cost_usd": 0.005496,
+    "upstream_429": 5
+  },
+  "metrics_before": {
+    "council_reply": "prose fields + flat commitments (Phase 2 contract)"
+  },
+  "metrics_after": {
+    "pilot": "artifacts/phase5_council/pilot/*/summary.json (n=4 per arm; descriptive only)",
+    "full_ablation_estimate": {
+      "calls": 626,
+      "cost_usd": 0.27,
+      "with_429_headroom_calls": 850,
+      "with_429_headroom_cost_usd": 0.36,
+      "reduced_5D_5E_only_calls": 324,
+      "reduced_cost_usd": 0.13
+    }
+  },
+  "new_failures": [],
+  "profile_breach": false,
+  "action_executor_bypass": 0,
+  "research_inferences_used": [],
+  "unresolved_unknowns": [
+    "pull path never chosen by the paid model in the pilot (arm D answered final on the first call)",
+    "contract-ergonomics rejections: phase value DISCRETIONARY used as assessment (6/12 flash replies), cross-section filing, invented objective, over-long strategic_reason (cheap model)",
+    "only 4 of 18 frozen cases discriminate selection quality; >=12 needed before the full ablation",
+    "Phase 4 digest on live pull cycles carries state-derived facts only (monitoring/commitment/history/action facts not yet passed); offline harness still uses the adapter",
+    "upstream 429 rate limits on qwen/qwen3.7-flash (5/16 flash calls)"
+  ],
+  "kill_conditions_triggered": [],
+  "next_recommended_phase": "Operator decision: (a) typed-prompt ergonomics amendment + re-freeze, then GO for the full 5D/5E ablation with the estimate above; (b) live smoke on an idle machine if not exercised",
+  "operator_go_required": true
+}
