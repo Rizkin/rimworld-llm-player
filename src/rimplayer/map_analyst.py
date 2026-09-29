@@ -7,6 +7,14 @@ from rimplayer.farm import (
     growable_cells,
     largest_rectangle,
 )
+from rimplayer.food_thaw import (
+    GROWING_ZONE_MIN_FREE_CELLS,
+    Rect,
+    food_thaw_02_enabled,
+    growing_rect_admissible,
+    rect_cells,
+    zone_occupancy,
+)
 from rimplayer.models import EnvironmentClass
 from rimplayer.state import ColonyState, SpatialCandidate
 from rimplayer.world_cache import WorldCache
@@ -103,8 +111,13 @@ class MapAnalyst:
             growable = None
         else:
             growable = growable_cells(cache)
-        farm_a = _farm_candidate(growable, (cx + 10, cz + 8), 8, "farm_A", 0.8, farming)
-        farm_b = _farm_candidate(growable, (cx - 14, cz + 8), 8, "farm_B", 0.55, farming)
+        if food_thaw_02_enabled():
+            occupancy = zone_occupancy(state)
+            farm_a = _zone_free_farm_candidate(growable, (cx + 10, cz + 8), 8, "farm_A", 0.8, farming, occupancy)
+            farm_b = _zone_free_farm_candidate(growable, (cx - 14, cz + 8), 8, "farm_B", 0.55, farming, occupancy)
+        else:
+            farm_a = _farm_candidate(growable, (cx + 10, cz + 8), 8, "farm_A", 0.8, farming)
+            farm_b = _farm_candidate(growable, (cx - 14, cz + 8), 8, "farm_B", 0.55, farming)
         candidates = [
             _score_rect(
                 (cx - 6, cz - 6), 11, 11, ["near colonists", "compact starter"], True, 0.9, "starter_shelter_A"
@@ -181,3 +194,49 @@ def _farm_candidate(
         score=score,
         reasons=["validated fertile non-water cells"],
     )
+
+
+def _zone_free_farm_candidate(
+    growable: list[tuple[int, int]] | None,
+    origin: tuple[int, int],
+    size: int,
+    name: str,
+    score: float,
+    farming: bool,
+    occupancy: tuple[list[Rect], int],
+) -> SpatialCandidate:
+    """FOOD-THAW-02 OQ-1: the farm rectangle avoids known zone footprints and keeps enough worst-case free cells."""
+    if not farming or (growable is not None and not growable):
+        return _farm_candidate(growable, origin, size, name, score, farming)
+    footprints, _unplaced = occupancy
+    if growable is None:
+        cells = [{"x": origin[0] + x, "y": 0, "z": origin[1] + z} for x in range(size) for z in range(size)]
+        reasons = ["farm rect; terrain grid unavailable"]
+    else:
+        blocked = rect_cells(footprints)
+        free = [cell for cell in growable if cell not in blocked]
+        cells = largest_rectangle(cells_in_window(free, origin, size), GROWING_ZONE_MIN_FREE_CELLS)
+        if not cells:
+            nearby = cells_in_window(free, (origin[0] - 4, origin[1] - 4), size + 8)
+            cells = largest_rectangle(nearby, GROWING_ZONE_MIN_FREE_CELLS)
+        reasons = ["validated fertile non-water cells outside known zone footprints"]
+    if not cells:
+        return candidate_from_cells(
+            name,
+            [],
+            valid=False,
+            score=0.1,
+            reasons=[f"no zone-free growable rectangle of {GROWING_ZONE_MIN_FREE_CELLS}+ cells"],
+        )
+    xs = [c["x"] for c in cells]
+    zs = [c["z"] for c in cells]
+    ok, free_cells, need = growing_rect_admissible((min(xs), min(zs), max(xs), max(zs)), occupancy)
+    if not ok:
+        return candidate_from_cells(
+            name,
+            cells,
+            valid=False,
+            score=0.1,
+            reasons=[*reasons, f"zone overlap: free-cell lower bound {free_cells} < {need}"],
+        )
+    return candidate_from_cells(name, cells, valid=True, score=score, reasons=reasons)

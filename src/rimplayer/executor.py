@@ -195,6 +195,12 @@ class ActionExecutor:
             result = ActionResult.REJECTED
             self._persist(intent, result, now_tick, category="AUTHORIZATION_REJECTED")
             return result
+        refusal = self.verifier.local_refusal(intent, before)
+        if refusal is not None:
+            log.warning("refused intent %s before send: %s", intent.intent_id, refusal)
+            result = ActionResult.REJECTED
+            self._persist(intent, result, now_tick, category=refusal)
+            return result
         if intent.semantic in {"pause", "set_speed"} and body is not None:
             speed = (query or {}).get("speed")
             if speed == 0 and not self.context.pause_allowed:

@@ -7,8 +7,10 @@ from typing import Any
 from rimplayer.food_thaw import (
     bill_load_id,
     food_thaw_02_enabled,
+    growing_rect_refusal,
     growing_zone_identity,
     growing_zone_ids,
+    note_zone_footprint,
     strict_int,
 )
 from rimplayer.intents import ActionIntent
@@ -111,7 +113,10 @@ class Verifier:
 
     def note_response(self, intent: ActionIntent, data: object) -> None:
         """Record the created object's id from a successful mutation response (FOOD-THAW-02 only)."""
-        if not food_thaw_02_enabled() or intent.kind not in {"growing_zone_create", "bill_add"}:
+        if not food_thaw_02_enabled():
+            return
+        note_zone_footprint(intent.kind, intent.args.get("body"), data)
+        if intent.kind not in {"growing_zone_create", "bill_add"}:
             return
         self._remember(self._responded, intent.intent_id, 1)
         identity: int | None = None
@@ -215,6 +220,12 @@ class Verifier:
 
     def precheck_reason(self, intent: ActionIntent, state: ColonyState) -> str | None:
         return self.work_priority_inert_reason(intent, state)
+
+    def local_refusal(self, intent: ActionIntent, state: ColonyState) -> str | None:
+        """Reason code for refusing an authorized write before it is sent, else None (FOOD-THAW-02 OQ-1)."""
+        if not food_thaw_02_enabled() or intent.kind != "growing_zone_create":
+            return None
+        return growing_rect_refusal(state, intent.args.get("body"))
 
     def _already_satisfied(self, intent: ActionIntent, state: ColonyState) -> bool:
         kind = intent.kind

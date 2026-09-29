@@ -20,6 +20,7 @@ from rimplayer.authorization import AuthorizationError, authorize
 from rimplayer.config import Settings
 from rimplayer.executor import ActionExecutor, ExecutorContext
 from rimplayer.food_thaw import (
+    ZONE_FOOTPRINTS,
     food_thaw_02_enabled,
     growing_zone_identity,
     meal_bill_present,
@@ -43,7 +44,7 @@ from tests.unit import food_thaw_02_corpus as corpus
 
 GZ_ROUTE = ("POST", "/api/v1/map/zone/growing")
 BILL_ROUTE = ("POST", "/api/v1/buildings/bills/add")
-RECT = {"map_id": 0, "point_a": {"x": 10, "y": 0, "z": 10}, "point_b": {"x": 14, "y": 0, "z": 14}}
+RECT = {"map_id": 0, "point_a": {"x": 10, "y": 0, "z": 10}, "point_b": {"x": 17, "y": 0, "z": 17}}
 GROW = {"id": 0, "cells_count": 64, "label": "Growing zone 1", "base_label": "Growing zone", "type": "Zone_Growing"}
 STOCK = {"id": 1, "cells_count": 36, "label": "stockpile_A", "base_label": "Stockpile zone", "type": "Zone_Stockpile"}
 NEW = {"id": 3, "cells_count": 25, "label": "Growing zone 2", "base_label": "Growing zone", "type": "Zone_Growing"}
@@ -54,8 +55,13 @@ GROWER = [{"id": 670, "name": "Winnie", "work_priorities": [{"work_type": "Growi
 @pytest.fixture(autouse=True)
 def _flag_reset() -> Iterator[None]:
     set_food_thaw_02_enabled(False)
+    ZONE_FOOTPRINTS.clear()
+    # GROW / STOCK footprints are known and away from RECT, so the OQ-1 sliver guard admits RECT.
+    ZONE_FOOTPRINTS.record(0, GROW["id"], (100, 100, 107, 107))
+    ZONE_FOOTPRINTS.record(0, STOCK["id"], (120, 100, 125, 105))
     yield
     set_food_thaw_02_enabled(False)
+    ZONE_FOOTPRINTS.clear()
 
 
 @pytest.fixture
@@ -64,7 +70,7 @@ def flag_on() -> None:
 
 
 def _farm() -> SpatialCandidate:
-    return SpatialCandidate(name="farm_A", cells=[{"x": 10, "z": 10}, {"x": 14, "z": 14}], valid=True, score=1.0)
+    return SpatialCandidate(name="farm_A", cells=[{"x": 10, "z": 10}, {"x": 17, "z": 17}], valid=True, score=1.0)
 
 
 def _state(zones: list[dict[str, Any]] | None = None, **extra: Any) -> ColonyState:
