@@ -3,7 +3,8 @@
 Modes::
 
     accept-unforbid   one controller run, STEWARD_UNFORBID_ENABLED only, with forbid_probe.py concurrently
-    accept-bills      one controller run, STEWARD_BILLS_ENABLED only (Day-0 adds the Forever meal bill)
+    accept-bills      one controller run, STEWARD_BILLS_ENABLED only, with bill_target_probe.py concurrently (the
+                      harness creates the Forever meal bill: no default-config controller path does on this build)
     ablation          next runs of the frozen OFF/ON pair schedule in --out (FREEZE.json + runs.jsonl)
 
 Every run: take runtime/LIVE_RUN.lock of the data tree (atomic create; 60-s poll; bounded wait) -> global
@@ -52,11 +53,27 @@ MODE_FLAGS = {
     "accept-unforbid": {"steward_unforbid_enabled": "true", "steward_bills_enabled": "false"},
     "accept-bills": {"steward_unforbid_enabled": "false", "steward_bills_enabled": "true"},
 }
+# STEWARD-BILLS-02 was rejected at live acceptance (its ADR §9): the ON arm is the admitted chore only.
 ARM_FLAGS = {
     S.ARM_OFF: {"steward_unforbid_enabled": "false", "steward_bills_enabled": "false"},
-    S.ARM_ON: {"steward_unforbid_enabled": "true", "steward_bills_enabled": "true"},
+    S.ARM_ON: {"steward_unforbid_enabled": "true", "steward_bills_enabled": "false"},
 }
 LOCK_WAIT_S = 45 * 60.0
+TPS_RETRY_SETTLE_S = 30.0
+WEAK_TPS_FLOOR = 30.0
+ES_CONTINUOUS = 0x80000000
+ES_SYSTEM_REQUIRED = 0x00000001
+ES_DISPLAY_REQUIRED = 0x00000002
+
+
+def hold_awake(on: bool) -> None:
+    """Keep system + display awake while live work runs (a sleeping display throttles RimWorld to ~46 TPS)."""
+    if sys.platform != "win32":
+        return
+    import ctypes
+
+    flags = ES_CONTINUOUS | ES_SYSTEM_REQUIRED | ES_DISPLAY_REQUIRED if on else ES_CONTINUOUS
+    ctypes.windll.kernel32.SetThreadExecutionState(flags)
 RUN_OVERHEAD_S = 12 * 60.0
 SECRETISH = ("key", "token", "secret", "password")
 LLM_SOURCES = ("needle", "commander", "planner", "council", "grand")
@@ -65,10 +82,25 @@ LLM_SOURCES = ("needle", "commander", "planner", "council", "grand")
 class StewardNight(RN.Night):
     """Night controller session with Steward flags, an optional concurrent probe and a bills snapshot."""
 
-    probe_args: list[str] | None = None
+    probe_script: str | None = None
+    probe_args: tuple[str, ...] = ()
+    allow_weak_tps: bool = False
 
     def capture_worktable_save(self, step_id: int, step_dir: Path, prefix: str) -> dict[str, Any] | None:
         return None
+
+    def tps(self, step_dir: Path, env: dict[str, str], tag: str, window_s: float, recheck: bool) -> dict[str, Any]:
+        """Pre-run gate: one bounded re-measure after a settle, so a single post-load hitch is not 'starved'."""
+        first = super().tps(step_dir, env, tag, window_s, recheck)
+        if tag != "pre" or first.get("decision") == "PASS":
+            return first
+        time.sleep(TPS_RETRY_SETTLE_S)
+        second = {**super().tps(step_dir, env, f"{tag}_retry", window_s, recheck), "first_attempt": first}
+        if self.allow_weak_tps and second.get("decision") != "PASS" and (second.get("tps") or 0) >= WEAK_TPS_FLOOR:
+            # Acceptance only: exercise the mechanism anyway; every verdict is labeled weak evidence.
+            return {**second, "decision": "PASS", "weak_tps_override": True,
+                    "original_decision": second.get("decision")}
+        return second
 
     def env_for(self, step_dir: Path, prefix: str, flags: dict[str, str] | None = None) -> dict[str, str]:
         env = super().env_for(step_dir, prefix, flags)
@@ -78,15 +110,16 @@ class StewardNight(RN.Night):
 
     def run_controller(self, step_dir: Path, env: dict[str, str], db: Path, budget_s: float) -> dict[str, Any]:
         probe = None
-        if self.probe_args is not None:
+        probe_json = step_dir / "PROBE.json"
+        if self.probe_script is not None:
             penv = dict(env)
             (step_dir / "probe").mkdir(parents=True, exist_ok=True)
             penv["RIMPLAYER_DB"] = str(step_dir / "probe" / "probe.sqlite3")
             penv["INTELLIGENCE_DB_PATH"] = str(step_dir / "probe" / "intelligence.db")
             for k in STEWARD_FLAGS:
                 penv.pop(k.upper(), None)
-            log = (step_dir / "forbid_probe.log").open("w", encoding="utf-8")
-            args = [RN.PY, str(HERE / "forbid_probe.py"), "--out", str(step_dir / "FORBID_PROBE.json"),
+            log = (step_dir / "probe.log").open("w", encoding="utf-8")
+            args = [RN.PY, str(HERE / self.probe_script), "--out", str(probe_json),
                     "--controller-db", str(db), "--run-id", f"steward-probe-{step_dir.name}", *self.probe_args]
             probe = subprocess.Popen(args, cwd=str(C.REPO), env=penv, stdout=log, stderr=subprocess.STDOUT,
                                      creationflags=C.CREATE_NO_WINDOW)
@@ -103,18 +136,22 @@ class StewardNight(RN.Night):
                     except subprocess.TimeoutExpired:
                         probe.kill()
         if probe is not None:
-            res["forbid_probe"] = {"exit_code": probe.returncode, **(C.read_json(step_dir / "FORBID_PROBE.json") or {})}
+            res["probe"] = {"script": self.probe_script, "exit_code": probe.returncode,
+                            **(C.read_json(probe_json) or {})}
         code = self.sub([RN.PY, str(HERE / "bills_read.py"), "--out", str(step_dir / "BILLS_AFTER.json")], env, 120.0,
                         step_dir / "bills_read.log")
         res["bills_after"] = {"exit_code": code, **(C.read_json(step_dir / "BILLS_AFTER.json") or {})}
         return res
 
 
-def night_for(out: Path, probe_args: list[str] | None = None) -> StewardNight:
+def night_for(out: Path, probe: tuple[str, list[str]] | None = None, *, allow_weak_tps: bool = False
+              ) -> StewardNight:
     ns = argparse.Namespace(out=str(out), dry_run=False, steps=None, total_budget_min=24 * 60, force_time=True,
                             commitment_flags=RN.DEFAULT_COMMITMENT_FLAGS, bill_save=None)
     night = StewardNight(ns)
-    night.probe_args = probe_args
+    if probe is not None:
+        night.probe_script, night.probe_args = probe[0], tuple(probe[1])
+    night.allow_weak_tps = allow_weak_tps
     return night
 
 
@@ -242,21 +279,24 @@ def redact_dir(run_dir: Path) -> int:
 
 # ---------------------------------------------------------------------- one run
 def one_run(out: Path, label: str, step_id: int, flags: dict[str, str], run_s: float,
-            probe_args: list[str] | None, lock_wait_s: float) -> dict[str, Any] | None:
+            probe: tuple[str, list[str]] | None, lock_wait_s: float, *, allow_weak_tps: bool = False
+            ) -> dict[str, Any] | None:
     run_dir = out / label
     run_dir.mkdir(parents=True, exist_ok=True)
     task = f"steward_3b:{out.name}:{label}"
     if not livelock.acquire(C.REPO, task, max_wait_s=lock_wait_s, log=C.log):
         return None
     rec: dict[str, Any] = {"schema": "STEWARD_3B_RUN_V1", "label": label, "flags": flags, "base_save": BASE,
-                           "started_utc": C.utc(), "code": str(C.CODE), "data_root": str(C.REPO)}
+                           "started_utc": C.utc(), "code": str(C.CODE), "data_root": str(C.REPO),
+                           "allow_weak_tps": allow_weak_tps, "idle_s_at_start": C.idle_seconds()}
+    hold_awake(True)
     try:
         foreign = livelock.rimworld_pids()
         if foreign:
             rec["classification"] = "START_FAILURE"
             rec["start_failure_reason"] = f"RimWorld already running (pids {foreign}); not started by this task"
             return rec
-        night = night_for(out, probe_args)
+        night = night_for(out, probe, allow_weak_tps=allow_weak_tps)
         night.baseline = night.capture_baseline()
         rec["freeze_now"] = freeze_fields()
         prefix = f"nightsw{label.replace('_', '').lower()}"
@@ -269,6 +309,7 @@ def one_run(out: Path, label: str, step_id: int, flags: dict[str, str], run_s: f
             rec["classification"] = "GLOBAL_CHECK_ABORT"
             rec["abort"] = {"verdict": exc.verdict, "reason": exc.reason}
     finally:
+        hold_awake(False)
         rec["finished_utc"] = C.utc()
         rec["lock_released"] = livelock.release(C.REPO, log=C.log)
         rec["metrics"] = harvest(run_dir / "ledger" / "rimplayer.sqlite3", run_dir)
@@ -282,39 +323,35 @@ def one_run(out: Path, label: str, step_id: int, flags: dict[str, str], run_s: f
 
 
 # ---------------------------------------------------------------------- acceptance verdicts
-def bills_verdict(rec: dict[str, Any]) -> dict[str, Any]:
-    m = rec.get("metrics") or {}
-    outcomes = m.get("steward_outcomes") or {}
-    verified = outcomes.get("STEWARD-BILLS-02:VERIFIED_EFFECT", 0)
-    rows = [b for t in (rec.get("bills_after") or {}).get("tables") or [] for b in (t.get("bills") or [])
-            if isinstance(b, dict) and b.get("recipe_def_name") == "CookMealSimple"]
-    target_rows = [b for b in rows if str(b.get("repeat_mode") or "").lower().startswith("targetcount")
-                   or b.get("repeat_mode") in {"TargetCount", "Do until you have X"}]
-    ok = verified >= 1 and bool(target_rows) and rec.get("classification") in S.COMPLETED_CLASSES
-    return {"verdict": "PASS" if ok else "FAIL", "steward_verified_writes": verified,
-            "final_meal_bills": rows, "final_targetcount_rows": len(target_rows),
-            "no_effect": outcomes.get("STEWARD-BILLS-02:NO_EFFECT", 0)}
-
-
-def unforbid_verdict(rec: dict[str, Any]) -> dict[str, Any]:
-    probe = rec.get("forbid_probe") or {}
+def probe_verdict(rec: dict[str, Any]) -> dict[str, Any]:
+    probe = rec.get("probe") or {}
     m = rec.get("metrics") or {}
     ok = probe.get("result") == "ACCEPT" and rec.get("classification") in S.COMPLETED_CLASSES
-    return {"verdict": "PASS" if ok else "FAIL", "probe_result": probe.get("result"),
-            "attempts": probe.get("attempts"), "steward_events": m.get("steward_events"),
-            "steward_outcomes": m.get("steward_outcomes")}
+    keep = ("result", "attempts", "bill", "steward_decision", "read_after_steward", "steward_verified",
+            "player_edit", "manual_touch", "read_after_observe", "steward_proposals", "respected_player_edit",
+            "restore", "meal_bills_after_restore", "error")
+    return {"verdict": "PASS" if ok else "FAIL", "probe": {k: probe.get(k) for k in keep if k in probe},
+            "steward_events": m.get("steward_events"), "steward_outcomes": m.get("steward_outcomes"),
+            "steward_summary_last": m.get("steward_summary_last")}
+
+
+PROBES = {
+    "accept-unforbid": ("forbid_probe.py", ["--start-wait-s", "620", "--observe-s", "90"]),
+    "accept-bills": ("bill_target_probe.py", ["--observe-s", "150"]),
+}
 
 
 def run_accept(ns: argparse.Namespace) -> int:
     out = Path(ns.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
-    probe_args = ["--start-wait-s", "480", "--observe-s", "150"] if ns.mode == "accept-unforbid" else None
-    rec = one_run(out, ns.mode.replace("-", "_"), 1, MODE_FLAGS[ns.mode], ns.run_min * 60.0, probe_args,
-                  ns.lock_wait_min * 60.0)
+    rec = one_run(out, ns.mode.replace("-", "_"), 1, MODE_FLAGS[ns.mode], ns.run_min * 60.0, PROBES[ns.mode],
+                  ns.lock_wait_min * 60.0, allow_weak_tps=ns.allow_weak_tps)
     if rec is None:
         C.log("ACCEPT_NOT_STARTED lock busy")
         return 4
-    verdict = unforbid_verdict(rec) if ns.mode == "accept-unforbid" else bills_verdict(rec)
+    verdict = probe_verdict(rec)
+    if verdict["verdict"] == "PASS" and (rec.get("tps_summary") or {}).get("weak_evidence"):
+        verdict["verdict"] = "PASS_WEAK_TPS"
     verdict.update({"mode": ns.mode, "classification": rec.get("classification"), "tps": rec.get("tps_summary"),
                     "run_record": str(out / ns.mode.replace("-", "_") / "RUN_RECORD.json")})
     C.write_json(out / "ACCEPTANCE.json", verdict)
@@ -348,7 +385,11 @@ def run_ablation(ns: argparse.Namespace) -> int:
     started = 0
     not_started = 0
     run_s = float(freeze["run_min"]) * 60.0
-    while started < ns.max_runs and not_started < 2:
+    while started < ns.max_runs and not_started < ns.max_not_started:
+        if not_started:
+            wait = min(ns.retry_wait_min * 60.0, max(0.0, t_end - time.monotonic() - run_s - RUN_OVERHEAD_S))
+            C.log(f"ABLATION_RETRY_WAIT {wait:.0f}s after {not_started} not-started attempt(s)")
+            time.sleep(wait)
         records = load_records(out)
         slot = S.next_slot(records, target)
         if slot is None:
@@ -367,8 +408,9 @@ def run_ablation(ns: argparse.Namespace) -> int:
         C.log(f"ABLATION_RUN {label}")
         rec = one_run(out, label, len(records) + 1, ARM_FLAGS[arm], run_s, None, ns.lock_wait_min * 60.0)
         if rec is None:
-            C.log("ABLATION_LOCK_BUSY stop")
-            break
+            not_started += 1
+            C.log("ABLATION_LOCK_BUSY")
+            continue
         rec.update({"pair": pair, "arm": arm, "attempt": attempt})
         if "controller" not in rec and rec.get("classification") != "GLOBAL_CHECK_ABORT":
             # Never reached the controller (foreign RimWorld, launch/TPS gate): not an observation, slot kept.
@@ -435,7 +477,12 @@ def main() -> int:
     ap.add_argument("--lock-wait-min", type=float, default=LOCK_WAIT_S / 60.0)
     ap.add_argument("--target-pairs", type=int, default=0)
     ap.add_argument("--primary", default="")
+    ap.add_argument("--allow-weak-tps", action="store_true", help="acceptance only; verdicts labeled weak")
+    ap.add_argument("--max-not-started", type=int, default=2)
+    ap.add_argument("--retry-wait-min", type=float, default=20.0)
     ns = ap.parse_args()
+    if ns.allow_weak_tps and ns.mode not in MODE_FLAGS:
+        ap.error("--allow-weak-tps is for acceptance modes only")
     if ns.mode == "init-freeze":
         return init_freeze(ns)
     if ns.mode == "ablation":

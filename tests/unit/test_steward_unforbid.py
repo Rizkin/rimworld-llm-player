@@ -273,3 +273,18 @@ def test_steward_plan_passes_only_stronger_intents_and_records_decisions() -> No
     assert updates == [(proposed["decision_id"], "SUCCESS", "VERIFIED_EFFECT")]
     assert steward.summary()["STEWARD-UNFORBID-01"]["verified"] == 1
     assert steward.plan(_state([_thing(5, ["Leathers"])], tick=1), [], day0_completed=set()) == []
+
+
+def test_stand_down_reason_logged_once_per_change(caplog: pytest.LogCaptureFixture) -> None:
+    steward = Steward([UnforbidRule()])
+    things = [_thing(5, ["Leathers"])]
+    with caplog.at_level("INFO", logger="rimplayer.steward"):
+        for tick in (1, 2, 3):
+            steward.plan(_state(things, tick=tick), [], day0_completed=set())
+        steward.plan(_state(things, tick=4, hostile_presence=True), [], day0_completed=DONE)
+        steward.plan(_state(things, tick=5, hostile_presence=True), [], day0_completed=DONE)
+    lines = [r.getMessage() for r in caplog.records if "standing down" in r.getMessage()]
+    assert lines == [
+        "steward STEWARD-UNFORBID-01 standing down: day0_active at tick 1",
+        "steward STEWARD-UNFORBID-01 standing down: hostiles at tick 4",
+    ]
