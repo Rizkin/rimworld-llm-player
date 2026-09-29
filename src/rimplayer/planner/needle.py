@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import importlib
 import os
 import time
@@ -8,7 +9,9 @@ from pathlib import Path
 from typing import Any, Protocol
 
 from rimplayer.logging import get_logger
-from rimplayer.planner.prompts import NEEDLE_SYSTEM
+from rimplayer.planner.commitment_slots import schema_effective
+from rimplayer.planner.prompts import NEEDLE_SYSTEM, NEEDLE_SYSTEM_COMMITMENT_SLOTS
+from rimplayer.planner.semantic_registry import ADVANCE_COMMITMENT_TOOL, needle_catalogue_definitions
 from rimplayer.planner.state import (
     PlannerDecision,
     PlannerObservation,
@@ -90,6 +93,12 @@ class NeedlePlanner:
                 rag_lines=rag_lines,
             )
         )
+        slots_state: str | None = None
+        if ADVANCE_COMMITMENT_TOOL in names:
+            # The context hides the slot tool when the target section was dropped (§4.2).
+            slots_state = "dropped" if "targets" in built.dropped_sections else "presented"
+            if slots_state == "dropped":
+                names = [name for name in names if name != ADVANCE_COMMITMENT_TOOL]
         if self.runtime is None:
             return _unavailable(built, tools, "needle_unavailable")
         if not built.call_needle:
@@ -131,6 +140,15 @@ class NeedlePlanner:
         )
         diagnostics.retrieved_tools = names
         payload = raw if isinstance(raw, dict) else {}
+        decision_raw: dict[str, Any] = {
+            "latency_ms": latency_ms,
+            "payload": payload,
+            "diagnostics": diagnostics.model_dump(mode="json"),
+            "runtime_status": runtime_status_label(self.runtime),
+            "retrieved_tools": names,
+        }
+        if slots_state is not None:
+            decision_raw["commitment_slots"] = slots_state
         return PlannerDecision(
             proposals=proposals,
             confidence=_confidence(confidence),
@@ -139,13 +157,7 @@ class NeedlePlanner:
             if proposals
             else (_text_or_none(payload.get("escalation_reason")) or "needle_empty_call"),
             source="needle",
-            raw={
-                "latency_ms": latency_ms,
-                "payload": payload,
-                "diagnostics": diagnostics.model_dump(mode="json"),
-                "runtime_status": runtime_status_label(self.runtime),
-                "retrieved_tools": names,
-            },
+            raw=decision_raw,
         )
 
 
@@ -186,6 +198,7 @@ class CactusNeedleRuntime:
         max_new_tokens: int | None = None,
         context_max_chars: int = MAX_NEEDLE_CONTEXT_CHARS,
         tool_index_path: str | None = None,
+        commitment_schema: bool = False,
     ) -> None:
         self.generation = generation
         self.max_new_tokens = PRODUCTION_MAX_NEW_TOKENS if max_new_tokens is None else int(max_new_tokens)
@@ -196,9 +209,15 @@ class CactusNeedleRuntime:
         self.tool_index_native = False
         self.tool_index_path = tool_index_path or ""
         self.catalogue_sha256 = ""
+        self.commitment_schema = commitment_schema
         needle = importlib.import_module("needle")
         # Native catalogue is presented-eligible only; full registry stays internal.
-        schemas = [_tool_schema(tool) for tool in NEEDLE_CATALOGUE_TOOLS]
+        catalogue = (
+            needle_catalogue_definitions(commitment_schema=True) if commitment_schema else NEEDLE_CATALOGUE_TOOLS
+        )
+        system = NEEDLE_SYSTEM_COMMITMENT_SLOTS if commitment_schema else NEEDLE_SYSTEM
+        self.system_sha256 = hashlib.sha256(system.encode("utf-8")).hexdigest()
+        schemas = [_tool_schema(tool) for tool in catalogue]
         self.tool_count_registered = len(SEMANTIC_TOOLS)
         self.tool_count_catalogue = len(schemas)
         if weights and Path(weights).is_file():
@@ -206,7 +225,7 @@ class CactusNeedleRuntime:
             self.weights_sha256 = _sha256_file(Path(weights))
         kwargs: dict[str, Any] = {
             "tools": schemas,
-            "system": NEEDLE_SYSTEM,
+            "system": system,
             "generation": generation,
             "auto_date": False,
         }
@@ -226,7 +245,7 @@ class CactusNeedleRuntime:
     def runtime_metadata(self) -> dict[str, Any]:
         """Facts for the dashboard and run artifacts. Does not reload weights."""
         label = runtime_status_label(self)
-        return {
+        metadata: dict[str, Any] = {
             "runtime_status": label,
             "generation": self.generation,
             "layers": self.loaded_layers,
@@ -243,6 +262,10 @@ class CactusNeedleRuntime:
             "fallback_20l_label": REAL_LOCAL_AI_20L_FALLBACK,
             "fallback_heuristic_label": HEURISTIC_FALLBACK,
         }
+        if getattr(self, "commitment_schema", False):
+            metadata["commitment_schema_enabled"] = True
+            metadata["system_prompt_sha256"] = getattr(self, "system_sha256", "")
+        return metadata
 
     def reset_context(self) -> None:
         """Drop conversation state. Production generate() calls this before every complete()."""
@@ -309,6 +332,7 @@ def load_needle_runtime(settings: Any, *, ledger: Any | None = None, run_id: str
             max_new_tokens=int(getattr(settings, "needle_max_new_tokens", PRODUCTION_MAX_NEW_TOKENS)),
             context_max_chars=int(getattr(settings, "needle_context_max_chars", MAX_NEEDLE_CONTEXT_CHARS)),
             tool_index_path=tool_index or None,
+            **({"commitment_schema": True} if schema_effective(settings) else {}),
         )
         log.info(
             "Needle 3 loaded status=%s weights=%s layers=%s",
@@ -418,6 +442,9 @@ class HeuristicNeedleRuntime:
 
     async def generate(self, prompt: str) -> dict[str, Any]:
         allowed = _tools_from_prompt(prompt)
+        if allowed is not None and ADVANCE_COMMITMENT_TOOL in allowed:
+            # ADR-V2_1-NEEDLE-SCHEMA-01 §6: fallback cycles never emit the slot tool.
+            allowed = allowed - {ADVANCE_COMMITMENT_TOOL}
         return _heuristic_from_observation(_observation_from_prompt(prompt), allowed=allowed)
 
     def runtime_metadata(self) -> dict[str, Any]:

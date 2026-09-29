@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | PROPOSED (2026-09-29) — docs only. Needs an operator GO to become ACCEPTED, and a separate implementation GO before any code change. Nothing in this ADR is implemented |
+| Status | ACCEPTED (implemented; live acceptance pending) — 2026-09-29. Operator GO and implementation GO given 2026-09-29 (§9 Q1). Flag `needle_commitment_schema_enabled` default OFF; §8.1 offline plan PASS; §8.2 live run not yet executed. Implementation notes in §14 |
 | Parent rule | ADR-V2.1-003 (typed commitments originate in Council output; no invented predicates), ADR-V2.1-006 (locked domains require an explicit ownership ADR), `ADR-V2_1-HIERARCHY-THAW-03` (closed; its §4.4 excluded `semantic_registry.py`, the Needle catalogue, native tool schemas and `capability_router.py` routing), spec §38 (a locked domain modified without ADR is a global stop), spec §39 (commitment kill conditions), workspace rule "Needle 3 and cloud/Commander planners may only propose semantic strategic intents" |
 | Locked domain | `hierarchy` (`CHANGE_POLICY=LOCKED`, PROJECT_STATE §13): Guardian Council → FiveDayDirective → Needle chain, including the native Needle tool catalogue |
 | Issues | THAW-03 live criteria C3 (`DONE_PRIMARY`) and C5 (`NEEDLE_LINKED`) failed; PROJECT_STATE POSTURE: "if Needle still ignores the committed argument, argument binding needs a new ADR (native Needle schema is outside THAW-03)" |
@@ -304,12 +304,14 @@ completion not). Any N5–N9 failure → FAIL and rollback. Artifacts:
 
 1. **Order vs the gated rerun.** Run the no-code rerun behind the throughput gate first (recommended by
    PROJECT_STATE) and only implement this ADR if linkage still fails, or implement this directly?
+   **Answer: user chose implement-before-rerun, 2026-09-29.**
 2. **Slot tool vs reference parameter.** This ADR recommends the single `advance_commitment{target}`
    tool. The alternative — adding a `commitment_ref` enum to each target tool — keeps the model choosing
    the argument (the observed failure) and needs optional parameters, which `_tool_schema` does not
    support today. Confirm the recommendation.
 3. **Heuristic fallback.** Keep `HeuristicNeedleRuntime` blind to `advance_commitment` (recommended),
-   or let it emit `advance_commitment{T1}` when a slot is bound?
+   or let it emit `advance_commitment{T1}` when a slot is bound? *(Implemented per the recommendation, §14;
+   the operator may still revisit.)*
 4. **Free-string parameters.** `expand_crops.{priority,expansion,crop_bias}`, `change_crop_mix.crop_bias`
    and `change_research_priority.project` stay free strings at the schema level (checked afterwards).
    Convert them to static enums in a follow-up ADR, or accept post-hoc validation?
@@ -376,3 +378,53 @@ completion not). Any N5–N9 failure → FAIL and rollback. Artifacts:
   remain are model tool-choice failures, which the live run measures directly.
 - The 18 existing tools, their free-string parameters and `PATH_MATCH` behaviour are unchanged.
 - `hierarchy` stays `CHANGE_POLICY=LOCKED` for everything outside §4.5.
+
+## 14. Implementation notes (2026-09-29)
+
+Implemented offline on top of `29bc748`. The diff touches only the §4.5 files. No new route, DTO,
+`AllowedMutation`, allowlist entry or semantic kind. `capability_router.py`, `router.py`, `graph.py`,
+`authorization.py` and `models.py` are unchanged.
+
+| File | What landed |
+| --- | --- |
+| `config.py` | `needle_commitment_schema_enabled: bool = False` |
+| `planner/semantic_registry.py` | `ADVANCE_COMMITMENT_SPEC` (§4.1), kept **outside** `SEMANTIC_REGISTRY` so every registry consumer (router, cloud schemas, the heuristic) is unchanged; `get_tool` resolves it; `needle_catalogue_definitions(commitment_schema=True)` appends it (19 tools) |
+| `planner/prompts.py` | `NEEDLE_SYSTEM_COMMITMENT_SLOTS` = `NEEDLE_SYSTEM` + the §4.4 sentence; `NEEDLE_SYSTEM` byte-identical |
+| `planner/needle.py` | `CactusNeedleRuntime(commitment_schema=...)` picks catalogue and system text; `runtime_metadata` adds `commitment_schema_enabled` and `system_prompt_sha256` only when ON; `load_needle_runtime` passes the flag only when effective; `NeedlePlanner` removes the slot tool when the target section was dropped and marks `raw["commitment_slots"]` (`presented` / `dropped`) only when the tool was offered |
+| `planner/commitment_slots.py` (new) | pure: `schema_effective`, `bind_slots`, `slot_arg_issue`, `expand`, `resolve_slot_proposals` (V1–V9 in §5 order) |
+| `planner/validators.py` | `advance_commitment` gets V1 (`illegal_tool` when not a candidate, same as today's flag-OFF behaviour) and V2/V3 (`invalid_args:advance_commitment`); no other rule changed |
+| `strategy/needle_context.py` | when the slot tool is a candidate, target lines read `T1 <objective>: <path> due Xh` (the `c1` ref is replaced, 96-char cap kept); if the target section is empty or dropped, the tool is removed from the `TOOLS` line and the target lines are cleared; budgets unchanged |
+| `commitments/linkage.py` | optional `via_slot` on `ProposalVerdict` / `LinkRecord` (additive) |
+| `loop.py` | effective flag read once at run start (one warning when requested but not effective); per-cycle `CycleBinding` built from the THAW-03 targets and logged as `needle slot binding {json}`; `_commitment_routed` splits slot proposals, expands accepted ones (routed through the unchanged `proposals_to_intents` at P8) and writes `REJECTED` link rows for the rest; the legacy batch path drops the slot tool |
+| `tests/unit/test_needle_commitment_slots.py` (new) | 64 tests covering every §8.1 bullet |
+
+Decisions and deviations recorded here:
+
+- **Presentation signal.** "Presented this cycle" means `advance_commitment` is in
+  `observation.commitment_tools`, and so in the retrieval candidates. It is added only when at least
+  one slot is bound; `router.py` is unchanged.
+- **Cloud escalation.** Because `router.py` is unchanged, a hybrid escalation's cloud candidate list may
+  include the slot tool definition. A cloud-route `advance_commitment` is rejected (`illegal_tool`,
+  V1). Needle-only.
+- **`via_slot` persistence.** The SQLite table `commitment_intent_links` has no column for it, and no
+  migration was added. `via_slot` is stored in the row's `reason` as `via_slot=T<n>` when the reason is
+  otherwise empty (accepted rows). For rejected rows it is re-derived from the stored args, only when
+  they are exactly `{"target": "T1"|"T2"|"T3"}`. Older ledgers read back with `via_slot=None`.
+- **Research expansion order.** `research_project_allowlist` returns a `frozenset` with no "existing
+  order". The fallback therefore picks `sorted(allowlist)[0]` so the choice is deterministic.
+- **Binding storage.** The binding lives in memory for the cycle and is logged as one JSON line per
+  cycle. There is no new ledger table.
+- **Heuristic fallback (§9 Q3).** Implemented as recommended in §6. The slot tool is removed from
+  `HeuristicNeedleRuntime`'s allowed set, and its decision logic is unchanged.
+- **Commitments runtime prerequisite.** The commitments runtime exists only with `council_enabled` and
+  `commitments_enabled`, and the linker only with `commitment_actions_enabled`. A live run therefore also
+  needs `COUNCIL_ENABLED`.
+- **Duplicate check (V8).** A slot counts as seen only after its proposal passes V1–V7, so an invalid
+  first proposal does not block a valid second one for the same slot.
+
+Flag-OFF invariance pinned against baseline digests: catalogue `614fff52…eb715` (18 tools),
+`NEEDLE_SYSTEM` `a195405a…6a7f`, context `0d136f4e…ae78`. Routing and link rows for the THAW-03
+fixture are unchanged.
+
+Still unproven until §8.2: B1 (enum-constrained decoding) and B2 (whether 16L picks the tool), plus
+N1–N9.

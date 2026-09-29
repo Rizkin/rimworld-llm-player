@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | PROPOSED (2026-09-29) — docs only. Needs an operator GO to become ACCEPTED, and a separate implementation GO before any code change. Nothing in this ADR is implemented |
+| Status | PROPOSED (2026-09-29). Exception: §4.1 detection shipped **unflagged** as a correctness fix in `29bc748` (operator answer to Q4, 2026-09-29). §4.2–§4.5 (guard, back-stop, `claim_ownership`, `fire_thaw_enabled`) are still not implemented and still need a GO. Operator answers are recorded in §12 |
 | Parent rule | ADR-V2.1-006 (locked domains require an explicit ownership ADR), ADR-V2.1-007 (silent success is a first-class defect), ADR-V2.1-005 ("explicitly not assumed available: … firefighting control"), spec §16 ("deferred until bridge or better API: … firefighting micro"), spec §34 (no guessed fire endpoints), spec §38 (locked domain modified without ADR / live test needing an unverified endpoint are global stops) |
 | Locked domain | `fire` — **no PROJECT_STATE §13 row**. PROJECT_STATE prose and `STEWARD_OWNERSHIP_TABLE.md` §4 treat it as LOCKED (conservative); `PRODUCTION_RELIANCE.json` records the fire reflex as `locked: false`. This ADR treats it as LOCKED. On acceptance the coordinator adds the §13 row (this ADR does not edit PROJECT_STATE) |
 | Blockers | `B-SILENT-SUCCESS` residual (1): "Firefighter reflex re-emits every observation … a back-stop needs its own ADR"; `B-NEXT-PHASE-GO` option (b) "fire-domain thaw ADR for a Firefighter reflex back-stop"; `B-WORK-PRIORITY-MODE` (interacts) |
@@ -287,11 +287,12 @@ alert extracts, `firefight:` ledger rows and `CLOSEOUT.json`.
    can add the row.
 2. **Ignition for L2.** May L2 use the qualification-only `rimplayer-test` ignite (BOT_DISPOSABLE,
    scenario mode, never `ActionExecutor`, presence on the pinned profile to be probed first), or only a
-   natural fire (likely `NOT_EXERCISED` for a long time)?
+   natural fire (likely `NOT_EXERCISED` for a long time)? **Answered 2026-09-29, see §12.**
 3. **Ownership claim.** Accept `claim_ownership=False` for the fire reflex (recommended), or keep the
    P4 claim for 2,500 ticks as a deliberate "fire first" lease?
 4. **Flag.** Gate the detection fix behind `fire_thaw_enabled` (recommended for rollback), or ship
-   detection unflagged as a correctness fix and flag only the reflex changes?
+   detection unflagged as a correctness fix and flag only the reflex changes? **Answered 2026-09-29:
+   detection shipped unflagged (`29bc748`), see §12.**
 5. **Needle writing Firefighter.** Remove `Firefighter` from the Needle work-type enum (a hierarchy /
    `models.py` change, not in this ADR) or accept that Needle may lower it to rank 2 in manual mode?
 6. **Scope growth.** If live discovery later finds a fire read route, should a follow-up ADR add a
@@ -305,3 +306,39 @@ alert extracts, `firefight:` ledger rows and `CLOSEOUT.json`.
 - Firefighting remains "make sure capable colonists do Firefighter work"; RimWorld's own AI does the
   fighting. Firefighting micro stays deferred (spec §16) until a verified route exists.
 - `fire` stays `CHANGE_POLICY=LOCKED` for everything outside §4.6.
+
+## 12. Operator answers (2026-09-29)
+
+### 12.1 Detection fix: shipped unflagged (Q4)
+
+- Commit `29bc748` `fix(state): derive fire_emergency from alert labels only`. It changes only the
+  `fire` expression in `state.py` derive:
+  `fire = bool(state.fires) or AlertKind.FIRE_ACTIVE in alert_kinds_present(state.alerts)`. The label
+  is classified by the existing normalizer, and explanation text, `priority`, `targets` and `cells` are
+  no longer searched. The change is not flag-gated, and `fire_thaw_enabled` does not exist.
+- Evidence (`tests/unit/test_fire_detection.py`). The replay covered 187 saved alert lists from 110 repo
+  artifacts (build-contract probe, dialog-thaw readbacks, outcome-fixes live checks, scenarios). The
+  old substring rule flagged fire in 127 of them and the new rule in 0: 127 true→false flips and 0
+  false→true flips. No sample carried a fire-classified label. The saved live "Need meal source" alert,
+  which mentions "campfire" only in its explanation, tripped the old rule and does not trip the new one.
+  The same test file failed on the old code (7 failed) and passes on the fix.
+- True positive: `"Fire"` (the vanilla `Alert_Fire` label) is still detected. That label is
+  **UNVERIFIED**: it has never been captured live on the pinned build (§1.4). L2 must record it.
+- Not done, still PROPOSED: guard (§4.2), back-stop (§4.3), `claim_ownership=False` (§4.4), flag
+  (§4.5), `test_fire_thaw.py`.
+- Residual outside §4.6, not changed: `intelligence/analyzers/defense.py` still uses a `"fire" in
+  str(alert)` substring for its own `fire_alert_observed` evidence. It does not feed
+  `fire_emergency`.
+
+### 12.2 L2 ignition (Q2)
+
+- L2 may use the test-only `rimplayer-test` ignite harness. If the harness cannot ignite on the
+  pinned profile, the operator may start a fire with RimWorld dev tools.
+- Ignition happens **only** in the test harness or operator setup. It must never become an allowlisted
+  controller mutation, never pass through `ActionExecutor`, and never be exposed to Needle, Council,
+  Commander or any cloud model. `FORBIDDEN_ROUTES` and §3 are unchanged.
+
+### 12.3 Still open
+
+- Q1, Q3, Q6 unresolved; the rest of the ADR stays PROPOSED.
+- Q5 (removing `Firefighter` from Needle's work-type enum) is **not** resolved here.

@@ -64,6 +64,8 @@ class ProposalVerdict:
     objective_id: str | None = None
     reason: str = ""
     ref: str | None = None
+    # ADR-V2_1-NEEDLE-SCHEMA-01: slot token when the proposal came from advance_commitment.
+    via_slot: str | None = None
 
     @property
     def routable(self) -> bool:
@@ -87,6 +89,19 @@ class LinkRecord:
     kind: str | None = None
     result: str | None = None
     outcome_class: str | None = None
+    via_slot: str | None = None
+
+
+VIA_SLOT_REASON_PREFIX = "via_slot="
+_SLOT_TOKENS = frozenset({"T1", "T2", "T3"})
+
+
+def _slot_token(args: dict[str, Any] | None) -> str | None:
+    """Slot named by a stored advance_commitment row, only when its args were well formed."""
+    if not isinstance(args, dict) or set(args) != {"target"}:
+        return None
+    target = args["target"]
+    return target if isinstance(target, str) and target in _SLOT_TOKENS else None
 
 
 class LinkStore(Protocol):
@@ -129,10 +144,16 @@ class LedgerLinkStore:
         self._ledger.update_commitment_link_outcome(intent_id, result, outcome_class)
 
     def all(self, run_id: str) -> list[LinkRecord]:
-        return [
-            LinkRecord(**{k: v for k, v in row.items() if k in self._FIELDS})
-            for row in self._ledger.list_commitment_links(run_id)
-        ]
+        records: list[LinkRecord] = []
+        for row in self._ledger.list_commitment_links(run_id):
+            record = LinkRecord(**{k: v for k, v in row.items() if k in self._FIELDS})
+            reason = record.reason or ""
+            if record.via_slot is None and reason.startswith(VIA_SLOT_REASON_PREFIX):
+                record.via_slot = reason[len(VIA_SLOT_REASON_PREFIX) :]
+            elif record.via_slot is None and record.tool == "advance_commitment":
+                record.via_slot = _slot_token(record.args)
+            records.append(record)
+        return records
 
 
 def target_fields(targets: list[Target], now_tick: int) -> dict[str, list[str]]:
@@ -257,6 +278,10 @@ class CommitmentLinker:
         self, verdict: ProposalVerdict, tick: int, intents: list[Any] | None = None, *, route: str = ""
     ) -> list[LinkRecord]:
         """One record per routed intent (or one for a rejected / intent-less proposal)."""
+        reason = verdict.reason
+        if verdict.via_slot is not None and not reason:
+            # The ledger table has no via_slot column; the reason carries it for linked slot rows.
+            reason = f"{VIA_SLOT_REASON_PREFIX}{verdict.via_slot}"
         common: dict[str, Any] = {
             "run_id": self.run_id,
             "route": route,
@@ -266,9 +291,10 @@ class CommitmentLinker:
             "args": dict(verdict.proposal.args),
             "verdict": verdict.verdict,
             "link_method": verdict.link_method,
-            "reason": verdict.reason,
+            "reason": reason,
             "commitment_id": verdict.commitment_id,
             "objective_id": verdict.objective_id,
+            "via_slot": verdict.via_slot,
         }
         records: list[LinkRecord] = []
         for item in intents or []:

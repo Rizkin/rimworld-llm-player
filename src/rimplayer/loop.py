@@ -13,7 +13,7 @@ from rimplayer.arbiter import sort_intents
 from rimplayer.blocking_dialog.classify import blocking_dialogs
 from rimplayer.blocking_dialog.manager import BlockingDialogManager
 from rimplayer.combat import CombatDirector
-from rimplayer.commitments.linkage import target_fields
+from rimplayer.commitments.linkage import EXPLICIT, LINKED, REJECTED, ProposalVerdict, target_fields
 from rimplayer.config import AiMode, KbMode, RagMode, Settings, get_settings
 from rimplayer.council.manager import CouncilManager
 from rimplayer.council.needle import needle_brief_from_directive
@@ -59,9 +59,19 @@ from rimplayer.pause_coordinator import (
 )
 from rimplayer.planner.cloud import cloud_planner_for
 from rimplayer.planner.commander_client import last_commander_call_record, request_commander_plan
+from rimplayer.planner.commitment_slots import (
+    CycleBinding,
+    bind_slots,
+    resolve_slot_proposals,
+    schema_effective,
+    schema_requested,
+)
 from rimplayer.planner.graph import plan as graph_plan
 from rimplayer.planner.needle import NeedlePlanner, load_needle_runtime
 from rimplayer.planner.router import build_observation, proposals_to_intents, stale
+from rimplayer.planner.semantic_registry import ADVANCE_COMMITMENT_TOOL
+from rimplayer.planner.state import PlannerDecision, SemanticProposal
+from rimplayer.planner.validators import validate_decision
 from rimplayer.playbooks.crashlanded import CrashlandedDay0
 from rimplayer.production import food_pressure_active, production_intents
 from rimplayer.progress_detector import ProgressDetector, ProgressObservation
@@ -210,6 +220,8 @@ class GameLoop:
         self._needle_kb = NeedleKnowledgeAdapter()
         self._council: CouncilManager | None = None
         self._commitments: Any | None = None
+        # ADR-V2_1-NEEDLE-SCHEMA-01: set at run start when needle_commitment_schema_enabled is effective.
+        self._slot_schema = False
         self._monitoring: Any | None = None
         self._intel: Any | None = None
         self._intel_startup_done = False
@@ -764,6 +776,12 @@ class GameLoop:
             self._intel = None
         alerts = AlertTracker(self.ledger, run_id=self.run_id, timeline_id=timeline)
         await self.observer.start_sse()
+        self._slot_schema = schema_effective(settings)
+        if schema_requested(settings) and not self._slot_schema:
+            log.warning(
+                "needle_commitment_schema_enabled ignored: needs commitments_enabled and "
+                "commitment_actions_enabled"
+            )
         needle_runtime = load_needle_runtime(settings, ledger=self.ledger, run_id=self.run_id)
         needle = NeedlePlanner(
             needle_runtime,
@@ -1193,13 +1211,16 @@ class GameLoop:
                     if hard_constraints:
                         obs = obs.model_copy(update={"hard_constraints": hard_constraints})
                     commitment_targets: list[Any] = []
+                    slot_binding: CycleBinding | None = None
                     if self._commitments is not None:
                         commitment_lines = self._commitments.needle_lines(state.game_tick)
                         if commitment_lines:
                             obs = obs.model_copy(update={"active_commitments": commitment_lines})
                         commitment_targets = self._commitments.needle_targets(state)
                         if commitment_targets:
-                            obs = obs.model_copy(update=target_fields(commitment_targets, state.game_tick))
+                            fields = target_fields(commitment_targets, state.game_tick)
+                            slot_binding = self._bind_commitment_slots(commitment_targets, fields)
+                            obs = obs.model_copy(update=fields)
                     if self._monitoring is not None:
                         signals = self._monitoring.signals()
                         if signals:
@@ -1270,10 +1291,16 @@ class GameLoop:
                             )
                         planner_source = f"planner:{self.planner_route}"
                         linked_intents = self._commitment_routed(
-                            accepted, planning_snapshot, planner_source, commitment_targets, state.game_tick
+                            accepted,
+                            planning_snapshot,
+                            planner_source,
+                            commitment_targets,
+                            state.game_tick,
+                            **self._slot_route_kwargs(slot_binding, graph_state.needle_proposal),
                         )
                         if linked_intents is None:
-                            intents.extend(proposals_to_intents(accepted, planning_snapshot, planner_source))
+                            routable = [item for item in accepted if item.tool != ADVANCE_COMMITMENT_TOOL]
+                            intents.extend(proposals_to_intents(routable, planning_snapshot, planner_source))
                         else:
                             intents.extend(linked_intents)
                     self.last_plan_tick = state.game_tick
@@ -1544,6 +1571,83 @@ class GameLoop:
                 now_tick=now_tick,
             )
 
+    def _bind_commitment_slots(self, targets: list[Any], fields: dict[str, list[str]]) -> CycleBinding | None:
+        """NEEDLE-SCHEMA-01 §4.2: bind T1..T3 for this cycle and offer advance_commitment first."""
+        runtime = self._commitments
+        if not self._slot_schema or runtime is None or runtime.linker is None:
+            return None
+        binding = bind_slots(targets, runtime.linker.cycle)
+        if binding.presented:
+            fields["commitment_tools"] = [ADVANCE_COMMITMENT_TOOL, *fields.get("commitment_tools", [])]
+            log.info("needle slot binding %s", json.dumps(binding.as_dict(), sort_keys=True))
+        return binding
+
+    @staticmethod
+    def _slot_route_kwargs(binding: CycleBinding | None, needle_decision: Any | None) -> dict[str, Any]:
+        if binding is None:
+            return {}
+        raw = getattr(needle_decision, "raw", None) or {}
+        if raw.get("commitment_slots") == "dropped":
+            log.info("needle slot binding cleared cycle=%s: target section dropped", binding.cycle)
+            binding = binding.cleared()
+        names = raw.get("retrieved_tools")
+        return {
+            "slot_binding": binding,
+            "candidate_names": list(names) if isinstance(names, list) else None,
+        }
+
+    def _slot_verdicts(
+        self,
+        runtime: Any,
+        proposals: list[Any],
+        snapshot: ColonyState,
+        targets: list[Any],
+        binding: CycleBinding,
+        candidate_names: list[str] | None,
+    ) -> list[Any]:
+        """Deny-by-default V1–V9, then expand to the bound path and attribute it EXPLICIT via the slot."""
+        rows = {row.commitment_id: row for row in runtime.ledger.all()}
+
+        def _validate(expanded: SemanticProposal) -> list[str]:
+            return validate_decision(
+                PlannerDecision(proposals=[expanded]), snapshot, candidate_tools=candidate_names
+            )
+
+        outcomes = resolve_slot_proposals(
+            proposals,
+            binding,
+            rows,
+            snapshot,
+            needle_route=self.planner_route == "needle",
+            candidate_names=candidate_names,
+            validate=_validate,
+        )
+        verdicts: list[Any] = []
+        for outcome in outcomes:
+            bound = outcome.binding
+            if outcome.accepted and outcome.expanded is not None:
+                linked = runtime.validate_proposals([outcome.expanded], snapshot, targets) or []
+                if len(linked) == 1 and linked[0].verdict == LINKED:
+                    linked[0].via_slot = outcome.slot
+                    verdicts.append(linked[0])
+                    continue
+                reason = linked[0].reason if linked else "slot_link_failed"
+            else:
+                reason = outcome.reason or "slot_rejected"
+            verdicts.append(
+                ProposalVerdict(
+                    proposal=outcome.proposal,
+                    verdict=REJECTED,
+                    link_method=EXPLICIT,
+                    commitment_id=None if bound is None else bound.commitment_id,
+                    objective_id=None if bound is None else bound.objective_id,
+                    reason=reason,
+                    ref=outcome.slot,
+                    via_slot=outcome.slot,
+                )
+            )
+        return verdicts
+
     def _commitment_routed(
         self,
         accepted: list[Any],
@@ -1551,12 +1655,28 @@ class GameLoop:
         source: str,
         targets: list[Any],
         tick: int,
+        *,
+        slot_binding: CycleBinding | None = None,
+        candidate_names: list[str] | None = None,
     ) -> list[ActionIntent] | None:
-        """THAW-03: validate/attribute Needle proposals, route each unchanged; None = legacy batch path."""
+        """THAW-03: validate/attribute Needle proposals, route each unchanged; None = legacy batch path.
+
+        With a NEEDLE-SCHEMA-01 ``slot_binding``, ``advance_commitment`` proposals are validated and
+        expanded here and never reach ``capability_router`` unexpanded.
+        """
         runtime = self._commitments
         if runtime is None:
             return None
-        verdicts = runtime.validate_proposals(accepted, snapshot, targets)
+        if slot_binding is None:
+            verdicts = runtime.validate_proposals(accepted, snapshot, targets)
+        else:
+            others = [item for item in accepted if item.tool != ADVANCE_COMMITMENT_TOOL]
+            slot_items = [item for item in accepted if item.tool == ADVANCE_COMMITMENT_TOOL]
+            verdicts = runtime.validate_proposals(others, snapshot, targets)
+            if verdicts is not None and slot_items:
+                verdicts.extend(
+                    self._slot_verdicts(runtime, slot_items, snapshot, targets, slot_binding, candidate_names)
+                )
         if verdicts is None:
             return None
         routed_all: list[ActionIntent] = []

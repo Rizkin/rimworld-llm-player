@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from rimplayer.planner.semantic_registry import all_tool_names
+from rimplayer.planner.commitment_slots import ILLEGAL_TOOL, slot_arg_issue
+from rimplayer.planner.semantic_registry import ADVANCE_COMMITMENT_TOOL, all_tool_names
 from rimplayer.planner.state import PlannerDecision, SemanticProposal
 from rimplayer.state import ColonyState, research_project_allowlist
 
@@ -21,6 +22,14 @@ def validate_decision(
     allowed = set(candidate_tools) if candidate_tools is not None else LEGAL_TOOLS
     allowlist = research_project_allowlist(colony)
     for proposal in decision.proposals:
+        if proposal.tool == ADVANCE_COMMITMENT_TOOL:
+            # Legal only when this cycle presented it (flag effective and a slot bound); otherwise the
+            # same illegal_tool issue as any tool outside LEGAL_TOOLS.
+            if candidate_tools is None or proposal.tool not in allowed:
+                issues.append(ILLEGAL_TOOL)
+            elif (issue := slot_arg_issue(proposal.args)) is not None:
+                issues.append(issue)
+            continue
         if proposal.tool not in LEGAL_TOOLS:
             issues.append(f"illegal_tool:{proposal.tool}")
         elif candidate_tools is not None and proposal.tool not in allowed:

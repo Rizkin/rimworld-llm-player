@@ -425,12 +425,28 @@ SEMANTIC_REGISTRY: tuple[SemanticToolSpec, ...] = (
 
 _BY_NAME: dict[str, SemanticToolSpec] = {item.name: item for item in SEMANTIC_REGISTRY}
 
+# ADR-V2_1-NEEDLE-SCHEMA-01 §4.1. Kept outside SEMANTIC_REGISTRY so registry counts, retrieval and the
+# flag-OFF catalogue never include it. Never routed unexpanded: the controller replaces it with an
+# existing routed proposal (planner.commitment_slots).
+ADVANCE_COMMITMENT_TOOL = "advance_commitment"
+COMMITMENT_SLOT_TOKENS: tuple[str, ...] = ("T1", "T2", "T3")
+ADVANCE_COMMITMENT_SPEC = _spec(
+    ADVANCE_COMMITMENT_TOOL,
+    "Act on the target listed as T<n> in this cycle's context.",
+    "STRATEGY",
+    risk=ToolRisk.LOW,
+    parameters={"target": {"type": "string", "enum": list(COMMITMENT_SLOT_TOKENS)}},
+    routed=True,
+)
+
 
 def registry_size() -> int:
     return len(SEMANTIC_REGISTRY)
 
 
 def get_tool(name: str) -> SemanticToolSpec | None:
+    if name == ADVANCE_COMMITMENT_TOOL:
+        return ADVANCE_COMMITMENT_SPEC
     return _BY_NAME.get(name)
 
 
@@ -474,6 +490,12 @@ def tool_definitions(names: list[str] | None = None) -> list[ToolDefinition]:
     return found
 
 
-def needle_catalogue_definitions() -> list[ToolDefinition]:
-    """Native Needle tools= catalogue: presented-eligible only, never unrouted stubs."""
-    return [to_tool_definition(item) for item in presented_eligible_specs()]
+def needle_catalogue_definitions(*, commitment_schema: bool = False) -> list[ToolDefinition]:
+    """Native Needle tools= catalogue: presented-eligible only, never unrouted stubs.
+
+    ``commitment_schema`` appends ``advance_commitment``; pass it only when the flag is effective.
+    """
+    tools = [to_tool_definition(item) for item in presented_eligible_specs()]
+    if commitment_schema:
+        tools.append(to_tool_definition(ADVANCE_COMMITMENT_SPEC))
+    return tools

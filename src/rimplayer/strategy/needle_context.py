@@ -13,6 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 from rimplayer.alerts.models import CanonicalAlert
 from rimplayer.alerts.summaries import needle_alert_lines
+from rimplayer.planner.semantic_registry import ADVANCE_COMMITMENT_TOOL, COMMITMENT_SLOT_TOKENS
 from rimplayer.planner.state import PlannerObservation
 from rimplayer.state import ColonyState
 
@@ -291,7 +292,17 @@ class NeedleContextBuilder:
         state = _state_tokens(request.observation, domain)
         blocked = request.blocked_reason or _blocked_from_observation(request.observation, domain)
         soft = _soft(request, domain)
-        targets = _Section("targets", 2, target_lines(request.observation.commitment_targets), mandatory=True)
+        slots_offered = ADVANCE_COMMITMENT_TOOL in request.candidate_tools
+        target_rows = target_lines(request.observation.commitment_targets)
+        if slots_offered:
+            target_rows = slot_target_lines(target_rows)
+        targets = _Section("targets", 2, target_rows, mandatory=True)
+        tools = _Section(
+            "tools",
+            5,
+            _candidate_tool_lines(request.candidate_tools),
+            mandatory=bool(request.candidate_tools),
+        )
         sections = [
             _Section("domain", 0, [f"DOMAIN {domain.value}"], mandatory=True),
             _Section("safety", 1, _safety_lines(request.observation), mandatory=True),
@@ -300,12 +311,7 @@ class NeedleContextBuilder:
             targets,
             _Section("goal", 3, _goal_lines(goal, dependency), mandatory=True),
             _Section("concern", 4, [f"CONCERN {item}" for item in concerns[:1]], mandatory=True),
-            _Section(
-                "tools",
-                5,
-                _candidate_tool_lines(request.candidate_tools),
-                mandatory=bool(request.candidate_tools),
-            ),
+            tools,
             _Section(
                 "commitments", 6, commitment_lines(request.observation.active_commitments), mandatory=False
             ),
@@ -324,6 +330,17 @@ class NeedleContextBuilder:
             # Targets never make an otherwise callable context oversize.
             targets.mandatory = False
             text, _kept, dropped, oversize = _assemble(sections, request.max_chars, request.target_chars)
+        if slots_offered and (not targets.lines or "targets" in dropped):
+            # ADR-V2_1-NEEDLE-SCHEMA-01 §4.2: no visible slot → advance_commitment is not presented,
+            # and the freed space must not bring the slot lines back.
+            had_targets = bool(targets.lines)
+            targets.lines = []
+            tools.lines = _candidate_tool_lines(
+                [name for name in request.candidate_tools if name != ADVANCE_COMMITMENT_TOOL]
+            )
+            text, _kept, dropped, oversize = _assemble(sections, request.max_chars, request.target_chars)
+            if had_targets and "targets" not in dropped:
+                dropped = [*dropped, "targets"]
         encoded = text.encode("utf-8")
         operational = NeedleOperationalContext(
             domain=domain,
@@ -391,6 +408,17 @@ def signal_lines(signals: list[str]) -> list[str]:
 def target_lines(targets: list[str]) -> list[str]:
     cleaned = [item.strip() for item in targets if item and item.strip()]
     return [item[:MAX_TARGET_LINE_CHARS] for item in cleaned[:MAX_TARGET_LINES]]
+
+
+_TARGET_REF = re.compile(r"^TARGET c\d+ ")
+
+
+def slot_target_lines(lines: list[str]) -> list[str]:
+    """Slot token in place of the THAW-03 ``TARGET cN`` ref, in binding order; same budget."""
+    return [
+        f"{token} {_TARGET_REF.sub('', line)}"[:MAX_TARGET_LINE_CHARS]
+        for token, line in zip(COMMITMENT_SLOT_TOKENS, lines, strict=False)
+    ]
 
 
 def commitment_lines(commitments: list[str]) -> list[str]:
