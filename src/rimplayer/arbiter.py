@@ -5,9 +5,17 @@ from dataclasses import dataclass, field
 from rimplayer.intents import ActionIntent
 from rimplayer.models import ActionClass, ActionResult
 
+STEWARD_SOURCE = "steward"
+
 
 def breaker_key(intent: ActionIntent) -> str:
-    """Per-kind breaker key. Draft direction is separate so failed drafts never block undraft."""
+    """Per-kind breaker key. Draft direction is separate so failed drafts never block undraft.
+
+    Steward failures trip only the Steward's own breaker (PHASE_3A_SUMMARY binding order 4), so a
+    failing chore never blocks the same kind for Day-0, reflexes or Needle.
+    """
+    if intent.source == STEWARD_SOURCE:
+        return f"{STEWARD_SOURCE}:{intent.kind}"
     if intent.kind == "set_draft":
         raw_body = intent.args.get("body")
         body: dict[str, object] = raw_body if isinstance(raw_body, dict) else {}

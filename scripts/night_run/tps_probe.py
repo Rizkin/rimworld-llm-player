@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common as C  # noqa: E402
 import logic as L  # noqa: E402
 
-sys.path.insert(0, str(C.REPO / "src"))
+sys.path.insert(0, str(C.CODE / "src"))
 
 SAMPLE_GAP_S = 5.0
 SETTLE_S = 3.0

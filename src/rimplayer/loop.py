@@ -87,6 +87,7 @@ from rimplayer.reflexes import reflex_intents
 from rimplayer.reporting import dashboard_line, write_run_report
 from rimplayer.saves import SaveManager
 from rimplayer.state import ColonyState
+from rimplayer.steward import Steward, build_steward
 from rimplayer.strategy.epoch_manager import ColonySnapshot, StrategicEpochManager
 from rimplayer.strategy.models import ColonyEpochSignals, OperationalProposal, PersonalityPreset, StrategyProfile
 from rimplayer.strategy.needle_context import (
@@ -251,6 +252,8 @@ class GameLoop:
         self.fire_backstop: set[str] | None = (
             set() if getattr(self.settings, "fire_thaw_enabled", False) is True else None
         )
+        # Phase 3B Steward; None while every steward flag is off.
+        self.steward: Steward | None = build_steward(self.settings, ledger)
         self.arbiter = executor.arbiter
         self.last_plan_tick = -10**9
         self.last_save_tick = 0
@@ -1416,6 +1419,10 @@ class GameLoop:
                             constraint=constraint,
                             statement="P0/P1 reflex acted against council constraint",
                         )
+                if self.steward is not None:
+                    self.steward.run_id = self.run_id
+                    self.steward.drop_unexecuted()
+                    intents.extend(self.steward.plan(state, intents, day0_completed=self.day0.completed))
                 zone_gate = GrowingZoneCheckGate(state) if food_thaw_02_enabled() else None
                 for item in sort_intents(intents):
                     if zone_gate is not None and not await zone_gate.prepare(self.executor, item):
@@ -1423,6 +1430,8 @@ class GameLoop:
                     result = await self.executor.execute(item)
                     if zone_gate is not None:
                         zone_gate.note_result(item, result)
+                    if self.steward is not None:
+                        self.steward.note_result(item, result, self.executor.last_outcome)
                     self.last_action = f"{item.kind}:{result.value}"
                     self._note_commitment_outcome(item, result, state.game_tick)
                     if result == ActionResult.DEFERRED_PAUSED_UNKNOWN:

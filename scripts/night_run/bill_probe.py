@@ -27,7 +27,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common as C  # noqa: E402
 
-sys.path.insert(0, str(C.REPO / "src"))
+sys.path.insert(0, str(C.CODE / "src"))
 
 SOURCE = "night_run_bill_probe"
 ADD_REPEAT_COUNT = 1

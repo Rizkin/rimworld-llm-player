@@ -17,7 +17,10 @@ from pathlib import Path
 from typing import Any
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[1]
+# CODE is this checkout (imported rimplayer, git identity, src hash). REPO holds the shared data (runtime/,
+# .env, artifacts/); RIMPLAYER_DATA_ROOT lets a frozen code checkout drive the main tree's isolated profile.
+CODE = HERE.parents[1]
+REPO = Path(os.environ["RIMPLAYER_DATA_ROOT"]).resolve() if os.environ.get("RIMPLAYER_DATA_ROOT") else CODE
 ISOLATED = REPO / "runtime" / "rimworld_data"
 SAVES = ISOLATED / "Saves"
 PREFS = ISOLATED / "Config" / "Prefs.xml"
@@ -146,7 +149,7 @@ def prefs_values() -> dict[str, str | None]:
 
 def _git(*args: str) -> str:
     try:
-        return subprocess.check_output(["git", *args], cwd=str(REPO), text=True, encoding="utf-8",
+        return subprocess.check_output(["git", *args], cwd=str(CODE), text=True, encoding="utf-8",
                                        errors="replace", stderr=subprocess.DEVNULL).strip()
     except (subprocess.CalledProcessError, FileNotFoundError):
         return "UNKNOWN"
@@ -162,7 +165,7 @@ def git_status_tracked() -> list[str]:
 
 def src_tree_hash() -> str:
     h = hashlib.sha256()
-    roots = [REPO / "src", REPO / "pyproject.toml", REPO / "uv.lock", REPO / "requirements.txt"]
+    roots = [CODE / "src", CODE / "pyproject.toml", CODE / "uv.lock", CODE / "requirements.txt"]
     files: list[Path] = []
     for root in roots:
         if root.is_file():
@@ -171,7 +174,7 @@ def src_tree_hash() -> str:
             files.extend(sorted(p for p in root.rglob("*") if p.is_file() and "__pycache__" not in p.parts
                                 and p.suffix not in {".pyc", ".pyo"}))
     for path in files:
-        h.update(path.relative_to(REPO).as_posix().encode())
+        h.update(path.relative_to(CODE).as_posix().encode())
         h.update(b"\0")
         h.update(path.read_bytes())
         h.update(b"\0")

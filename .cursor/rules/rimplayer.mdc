@@ -20,6 +20,7 @@ These modules emit `ActionIntent` only (or doctrine-only for Grand Strategy) and
 - `production.py`
 - `map_analyst.py`
 - `playbooks/*`
+- `steward/*`
 - `watchdog.py`
 - `observer.py`
 
