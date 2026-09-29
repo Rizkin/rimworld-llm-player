@@ -204,7 +204,10 @@ def _fault_report_md(summary: dict[str, Any]) -> str:
 async def _fault_grand_network() -> dict[str, Any]:
     clock = _Clock()
     manager = GrandStrategyManager(10, 2, model="test", origin_tick=0, allow_emergency=True)
-    await _grand_review(manager, 0, clock, _model_plan)
+    async def healthy(dossier: Any, _validation_error: Any) -> Any:
+        return _model_plan(dossier)
+
+    await _grand_review(manager, 0, clock, healthy)
     original_id = manager.plan.grand_strategy_id if manager.plan else None
     thesis = manager.plan.strategic_thesis if manager.plan else None
 
@@ -213,7 +216,8 @@ async def _fault_grand_network() -> dict[str, Any]:
 
     _result, events = await _grand_review(manager, 600_000, clock, fail)
     ok = (
-        manager.plan is not None
+        original_id == "grand-ok-0"
+        and manager.plan is not None
         and manager.plan.grand_strategy_id == original_id
         and manager.plan.strategic_thesis == thesis
         and manager.plan.status == GrandDoctrineStatus.DEGRADED
@@ -324,9 +328,10 @@ async def _fault_commander_network() -> dict[str, Any]:
 
 
 async def _fault_commander_timeout() -> dict[str, Any]:
+    # A bare TimeoutError is the asyncio.wait_for total-budget expiry, not an httpx read phase.
     return await _fault_commander_injected(
         exc=TimeoutError("simulated Commander timeout"),
-        expected_class="READ_TIMEOUT",
+        expected_class="OUTER_ASYNC_TIMEOUT",
         label="commander_timeout",
     )
 
