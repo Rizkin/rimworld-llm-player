@@ -115,6 +115,18 @@ def merge_pawn_rows(
     return merged
 
 
+def _read_no_colonists(payload: object) -> bool:
+    """A successful colonists read that lists nobody.
+
+    RIMAPI builds both colonist lists from PawnsFinder.AllMapsCaravansAndTravelingTransportPods_Alive_Colonists
+    and returns Ok([]) once the last colonist is dead (VERIFIED_BINARY), so cached detailed rows must not
+    stand in for pawns. A failed read (None) keeps the last known rows.
+    """
+    if isinstance(payload, dict):
+        payload = payload.get("colonists", payload.get("pawns"))
+    return isinstance(payload, list) and not payload
+
+
 def game_is_playable(game: object) -> bool:
     """True when live /game/state says the map is playable, not MapInitializing."""
     if not isinstance(game, dict):
@@ -468,6 +480,8 @@ class Observer:
         self.state.speed = int(game.get("speed") or (0 if self.state.paused else 1))
         self.state.storyteller = game.get("storyteller")
         self._fast_pawns = flatten_colonist_rows(colonists)
+        if _read_no_colonists(raw.get("/api/v1/colonists")):
+            self._detailed_pawns = []
         self.state.pawns = merge_pawn_rows(self._fast_pawns, self._detailed_pawns)
         self.state.alerts = list(alerts) if isinstance(alerts, list) else []
         self.state.windows = list(windows) if isinstance(windows, list) else []
@@ -816,7 +830,7 @@ class Observer:
             raw[route] = result.envelope.data if result.envelope else None
         detailed = raw.get("/api/v2/colonists/detailed") or raw.get("/api/v1/colonists/detailed")
         normalized = flatten_colonist_rows(detailed)
-        if normalized:
+        if normalized or _read_no_colonists(detailed):
             self._apply_detailed(normalized)
         resources = raw.get("/api/v1/resources/summary") or {}
         stored = raw.get("/api/v1/resources/stored")
