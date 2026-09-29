@@ -77,7 +77,8 @@ def _state(zones: list[dict[str, Any]] | None = None, **extra: Any) -> ColonySta
     return ColonyState(game_tick=1000, map_id=0, zones=[dict(z) for z in zones or []], **extra)
 
 
-def _gz(key: str = "food-expand-crops:farm_A", plant: str = "Plant_Potato") -> ActionIntent:
+# Not an expand_crops key: §14's same-cycle check-zone requirement is covered in test_growing_zone_check_gate.py.
+def _gz(key: str = "test:grow:farm_A", plant: str = "Plant_Potato") -> ActionIntent:
     return intent(
         source="production",
         priority=Priority.P5_CRITICAL_INFRA,

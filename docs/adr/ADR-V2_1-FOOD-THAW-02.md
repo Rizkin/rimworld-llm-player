@@ -7,7 +7,7 @@
 | Locked domains | `food` (`CHANGE_POLICY=LOCKED`, PROJECT_STATE §13); scoped co-touch of `hierarchy` (`planner/capability_router.py`, two functions only, §3.6) |
 | Blockers | `B-REQ-SHAPE-LATENT` (growing-zone `name` dropped + "any growing zone" verifier), `B-C10` (Needle meal-bill tool without `building_id`) |
 | Flag | `food_thaw_02_enabled` (`Settings`, env `FOOD_THAW_02_ENABLED`), **default OFF** |
-| Evidence | commit `5216293`; `artifacts/bill_dto_fix/20260929_141421/`; `artifacts/silent_success_investigation/20260928_175443/`; `artifacts/rimapi_build_contract/20260928_161738/work/PROBE_RESULTS.json`; OQ-1 fix `artifacts/sliver_zone_fix/20260929_171928/` (§12); default-ON blockers `artifacts/food_flag_blockers/20260929_180154/` (§13) |
+| Evidence | commit `5216293`; `artifacts/bill_dto_fix/20260929_141421/`; `artifacts/silent_success_investigation/20260928_175443/`; `artifacts/rimapi_build_contract/20260928_161738/work/PROBE_RESULTS.json`; OQ-1 fix `artifacts/sliver_zone_fix/20260929_171928/` (§12); default-ON blockers `artifacts/food_flag_blockers/20260929_180154/` (§13); same-cycle check-zone for `expand_crops` (§14, offline; live rerun pending) |
 | Baseline | `main` @ `3976ca6` |
 
 ## 1. Context
@@ -527,7 +527,7 @@ farm_A, farm_B and the refine rectangle are refused under it. Both are pinned by
 captured responses (`tests/fixtures/check_zone_live_response.json`). The corrected code was not run live
 (task limit: two runs).
 
-### 13.7 Default-ON status (replaces §12.8)
+### 13.7 Default-ON status (replaces §12.8; superseded by §14.9)
 
 Resolved: restart loses footprints (§13.2), failed zone read (§13.3), OQ-6 (§13.4), OQ-7 (§13.5).
 Still blocking or recommended before a GO:
@@ -571,3 +571,138 @@ ignored) or revert; no data migration.
 
 ruff 0 → 0; mypy 11 → 11 (same 3 files); pytest 0F/2069P/2S → 0F/2147P/2S (+43 from this change, the rest
 from concurrent work in the tree); `scripts/check_project_state.py` PASS.
+
+## 14. Same-cycle check-zone admission for `expand_crops` (4a + 4b, user GO 2026-09-29)
+
+Decision on §13.7.2 / §13.7.3. Offline only; the live check-zone rerun is a follow-up task. The default stays
+OFF (§7).
+
+### 14.1 Decision
+
+- **4a:** before an `expand_crops` `growing_zone_create` executes, the controller runs a check-zone of exactly
+  that rectangle in the same decision cycle. A clear, fresh result lifts the "unknown zone" worst case (§12.2)
+  for that rectangle only.
+- **4b:** when the check cannot positively clear the rectangle (failure, timeout, unparseable shape, stale
+  result, any non-empty issue list), the create is refused before send. On a save where no candidate clears,
+  `expand_crops` adds no farm.
+
+### 14.2 Check-zone is a POST, so it stays on the executor path
+
+The brief described check-zone as a GET read. Discovery says otherwise: `POST /api/v1/builder/check-zone` in
+`artifacts/rimapi_live/endpoints.json` and in the build contract (`NORMALIZED_ENDPOINTS.json`, class
+`UNKNOWN`, "allowlisted as zone_validate"). `Transport` decides read vs write by method (`READ_METHODS =
+{GET, HEAD}`), so a POST is a single-attempt write request with no read retry, and the allowlist holds it as
+`AllowedMutation(POST, /api/v1/builder/check-zone, ZoneCheckRequest, {"zone_validate"})` (`extra="forbid"`,
+integer points). The IL shows no side effect (§13.4), but the brief's rule ("add it to the read registry only if
+discovery documents a GET read") excludes the observer read path. The check therefore runs as a
+`zone_validate` intent through `ActionExecutor` (authorization, ledger row, transport), exactly like the day-0
+refine. Observer unchanged; no new route, DTO, allowlist entry or semantic.
+
+### 14.3 Where the check happens
+
+- **Router** `capability_router._expand_crops` (flag ON): offers up to 2 farm candidates in analyst order
+  (`farm_A`, then `farm_B` as the same-cycle fallback) that are `valid` or invalid only by `"zone overlap"`
+  (`food_thaw.growing_zone_checkable`, the same rule as the day-0 refine). `"zone read failed"` and empty
+  candidates are never offered. Keys stay `strategy:expand-crops:<name>`. Flag OFF: first valid farm, as HEAD.
+- **Controller** `farm.GrowingZoneCheckGate` (new): `GameLoop` builds one per decision cycle in its main
+  execution pass, only with the flag ON. `prepare()` runs right before each `expand_crops` create
+  (`food_thaw.expand_crops_create`: flag ON, `growing_zone_create`, key prefix `strategy:expand-crops:` or
+  `food-expand-crops:`): it executes a `zone_validate` of exactly the create's rectangle (key
+  `food-check-zone:<intent_id>`, `IMMEDIATE`), then the create executes. `note_result()` records an accepted
+  create.
+- **Executor** `Verifier.local_refusal` → `food_thaw.rect_check_refusal` for `expand_crops` creates, before the
+  §12 floor. It covers every caller, so a create that arrives without a gate (qualification driver, replay,
+  harness) is refused (`GROWING_ZONE_CHECK_MISSING`). Day-0 (`day0:farm_A`) and harness probe keys are not
+  `expand_crops` and keep the §12/§13 rules only.
+
+### 14.4 Bounds
+
+- At most `GROWING_ZONE_CHECKS_PER_CYCLE = 2` checks per cycle; a third `expand_crops` create gets no check and
+  is refused.
+- Once an `expand_crops` create returns `SUCCESS` / `ACCEPTED_PENDING`, the remaining ones of that cycle are not
+  executed (`skipped_farm_created_this_cycle`), so the fallback never adds a second farm in the same cycle.
+- Per-save cooldown: the first check of a cycle opens a `GROWING_ZONE_CHECK_COOLDOWN_TICKS = 7500` window keyed
+  by save identity (§13.1). Cycles starting inside it issue no check, so their creates are refused. 7500 (three
+  in-game hours) is a design value, not a game fact.
+- No check when the arbiter would answer the create without a POST (deferred, already satisfied, circuit open).
+- One POST per check, no retry; bounded memories (32 rectangle results, 32 cooldown keys).
+
+### 14.5 Freshness and admission
+
+`note_rect_check` (via `Verifier.note_response` for `zone_validate`) stores per `(map_id, rectangle)`: status,
+game tick, save identity, zone signature (`/map/zones` id → type, `cells_count`). The gate stores `failed` when
+the executor returns anything but `SUCCESS` or no response data. A create is admitted iff:
+
+1. a record exists for exactly its rectangle and map;
+2. same save identity and `0 <= age <= 2500` ticks (`CHECK_ZONE_EVIDENCE_MAX_AGE_TICKS`);
+3. status clear: the strict live shape, `can_build` true, all four issue lists empty, and a zone list
+   check-zone can see completely (only `Zone_Growing` / `Zone_Stockpile` rows, successful read);
+4. at create time the zone read succeeded and the zone signature is unchanged.
+
+Admission consumes the record, so every create needs its own check. The §12 floor still runs afterwards and
+passes (the same response gives a zoned bound of 0, §13.4).
+
+### 14.6 Reason categories (ledger `category`, outcome `REJECTED_PRECONDITION`, nothing sent)
+
+| Category | When |
+| --- | --- |
+| `GROWING_ZONE_CHECK_MISSING` | no check of this rectangle (budget, cooldown, caller without gate, evidence consumed) |
+| `GROWING_ZONE_CHECK_STALE` | older than 2500 ticks, tick went back, other save, zone added/changed, or failed zone read at create time |
+| `GROWING_ZONE_CHECK_FAILED` | executor result not `SUCCESS` (API refusal, network failure / timeout, unparseable envelope, capability missing, circuit open), unparseable data, or a zone class check-zone cannot see |
+| `GROWING_ZONE_CHECK_NOT_CLEAR` | parsed, but `can_build` false or any issue row (terrain, ores, buildings, zones) |
+
+The gate also logs `growing zone check <decision> key=<key>` (`checked:<status>`, `check_budget_exhausted`,
+`check_cooldown`, `skipped_farm_created_this_cycle`).
+
+### 14.7 Flag OFF
+
+The gate is not built, the router takes the HEAD path, `local_refusal` / `note_response` return early. The
+golden corpus (§5.1) is unchanged and passes.
+
+### 14.8 Tests
+
+`tests/unit/test_growing_zone_check_gate.py` (new, 29 tests, scripted transport with the captured live
+responses): clear live shape → `farm_A` admitted, fallback skipped; `farm_B` admitted when `farm_A` is listed;
+zones issue refused; live buildings / ores / terrain / `can_build` false refused; API failure, timeout,
+unparseable envelope, HEAD shape, missing issue list, null data, invisible zone class refused; stale (TTL, tick
+back, zone added, zone changed, other save, failed read) refused; executor refuses without a check (also on an
+empty map); evidence consumed; 2 checks per cycle; per-save cooldown; day-0 create needs no check; flag OFF
+inert; run-2 `farm_A` (x124..131 z119..126, overlapping growing zone 1) refused with the captured row, and the
+refine rectangle refused with its own captured response. Existing tests: `_gz` helpers in
+`test_food_thaw_02.py`, `test_sliver_zone_fix.py`, `test_food_flag_blockers.py` now use a non-`expand_crops`
+key (they test identity / floor rules); two sliver router tests now expect both candidates offered and refused
+without a check.
+
+### 14.9 Default-ON status (replaces §13.7)
+
+Resolved: §13.7.2 (pre-existing zones on the steady-state path: 4a/4b), §13.7.3 (check and create in the same
+cycle by construction). Still before a GO:
+
+1. **LP-04 fresh-map day-0, flag ON** (unchanged).
+2. **Live rerun of §14** (follow-up task; also covers §13.7.4).
+3. Footprint reconciliation blind spot (§13.7.5, unchanged).
+4. Callers other than `GameLoop` that execute router / production intents build no gate, so their
+   `expand_crops` creates are refused `GROWING_ZONE_CHECK_MISSING` with the flag ON (fail closed).
+5. Buildings, ores and terrain rows also block (§13.4), so a colony whose two candidate windows each hold a wall
+   or a non-heavy terrain cell gets no farm from `expand_crops` (4b by design).
+
+### 14.10 Change set (amends §3.7 / §12.6 / §13.8)
+
+| File | Change |
+| --- | --- |
+| `src/rimplayer/food_thaw.py` | §14 constants, `expand_crops_create`, `growing_zone_checkable`, `body_rect`, rectangle check records, `rect_check_refusal`, cooldown |
+| `src/rimplayer/farm.py` | `GrowingZoneCheckGate` (issues `zone_validate` through the executor) |
+| `src/rimplayer/verification.py` | `note_response` records the rectangle check; `local_refusal` applies `rect_check_refusal` to `expand_crops` creates |
+| `src/rimplayer/planner/capability_router.py` | `_expand_crops` flag ON: up to 2 checkable candidates (§3.6 scope) |
+| `src/rimplayer/loop.py` | flag-ON gate around the main execution pass (two hunks: import, loop) |
+| `tests/unit/test_growing_zone_check_gate.py` (new); `test_food_thaw_02.py`, `test_sliver_zone_fix.py`, `test_food_flag_blockers.py` | §14.8 |
+
+No new route, DTO, allowlist entry or semantic; nothing reaches Needle / cloud (the router tool keeps its
+single `crop_bias` argument). Rollback: flag OFF or revert; no data migration.
+
+### 14.11 Gates
+
+ruff 0 → 0; mypy 11 → 11 (same 3 files); pytest 0F/2200P/2S → 0F/2229P/2S (+29 new; the baseline already
+counts a concurrent agent's uncommitted tests; one baseline failure in `test_phase2_fix_monitoring_cadence.py`
+was `inspect.getsource` reading `loop.py` while it was being edited mid-run, and passes on a clean run);
+`scripts/check_project_state.py` PASS.

@@ -5,9 +5,11 @@ from __future__ import annotations
 from typing import Any
 
 from rimplayer.food_thaw import (
+    GROWING_ZONE_CHECKS_PER_CYCLE,
     MEAL_BILL_RECIPE,
     food_thaw_02_enabled,
     growing_zone_body,
+    growing_zone_checkable,
     meal_bill_present,
     select_meal_bill_table,
 )
@@ -159,8 +161,15 @@ def _expand_crops(proposal: SemanticProposal, state: ColonyState, source: str) -
     intents: list[ActionIntent] = []
     farming = EnvironmentClass.NO_PRACTICAL_FARMING not in state.environment
     plant = _plant_def(proposal.args)
-    farm = next((c for c in state.candidates if c.name.startswith("farm") and c.valid and c.cells), None)
-    if farming and farm is not None:
+    if food_thaw_02_enabled():
+        # FOOD-THAW-02 §14: farm_A, then farm_B as the same-cycle fallback; each needs a clear check-zone.
+        farms = [
+            c for c in state.candidates if c.name.startswith("farm") and c.cells and growing_zone_checkable(c)
+        ][:GROWING_ZONE_CHECKS_PER_CYCLE]
+    else:
+        first = next((c for c in state.candidates if c.name.startswith("farm") and c.valid and c.cells), None)
+        farms = [first] if first is not None else []
+    for farm in farms if farming else []:
         point_a, point_b = _rect(farm.cells)
         if point_a is not None and point_b is not None:
             intents.append(

@@ -20,6 +20,8 @@ from rimplayer.council.manager import CouncilManager
 from rimplayer.council.needle import needle_brief_from_directive
 from rimplayer.demo_start import PLAY_SPEED, played_requested_days
 from rimplayer.executor import ActionExecutor
+from rimplayer.farm import GrowingZoneCheckGate
+from rimplayer.food_thaw import food_thaw_02_enabled
 from rimplayer.grand_strategy.cadence import (
     DEFAULT_COMMANDER_EPOCH_DAYS,
     NEEDLE_INTERVAL_HOURS,
@@ -1373,8 +1375,13 @@ class GameLoop:
                             constraint=constraint,
                             statement="P0/P1 reflex acted against council constraint",
                         )
+                zone_gate = GrowingZoneCheckGate(state) if food_thaw_02_enabled() else None
                 for item in sort_intents(intents):
+                    if zone_gate is not None and not await zone_gate.prepare(self.executor, item):
+                        continue
                     result = await self.executor.execute(item)
+                    if zone_gate is not None:
+                        zone_gate.note_result(item, result)
                     self.last_action = f"{item.kind}:{result.value}"
                     self._note_commitment_outcome(item, result, state.game_tick)
                     if result == ActionResult.DEFERRED_PAUSED_UNKNOWN:

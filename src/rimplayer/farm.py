@@ -3,11 +3,26 @@ from __future__ import annotations
 from typing import Any
 
 from rimplayer.executor import ActionExecutor
-from rimplayer.food_thaw import GROWING_ZONE_MIN_FREE_CELLS, check_zone_clear, food_thaw_02_enabled
-from rimplayer.intents import intent
+from rimplayer.food_thaw import (
+    GROWING_ZONE_CHECKS_PER_CYCLE,
+    GROWING_ZONE_MIN_FREE_CELLS,
+    body_rect,
+    check_cooldown_active,
+    check_zone_clear,
+    expand_crops_create,
+    food_thaw_02_enabled,
+    note_rect_check_failed,
+    rect_check_status,
+    save_identity,
+    start_check_cooldown,
+)
+from rimplayer.intents import ActionIntent, intent
+from rimplayer.logging import get_logger
 from rimplayer.models import ActionClass, ActionResult, Priority
-from rimplayer.state import SpatialCandidate
+from rimplayer.state import ColonyState, SpatialCandidate
 from rimplayer.world_cache import WorldCache
+
+log = get_logger(__name__)
 
 MIN_FARM_CELLS = 9
 MAX_ZONE_CHECKS = 8
@@ -274,3 +289,76 @@ async def refine_farm_candidate(
     return candidate.model_copy(
         update={"valid": False, "reasons": list(candidate.reasons) + ["check-zone occupied"]}
     )
+
+
+_CREATED = frozenset({ActionResult.SUCCESS, ActionResult.ACCEPTED_PENDING})
+
+
+class GrowingZoneCheckGate:
+    """FOOD-THAW-02 §14: check-zone admission for expand_crops growing zones within one decision cycle.
+
+    Right before an expand_crops ``growing_zone_create`` executes, a ``zone_validate`` (POST check-zone,
+    allowlisted, executor-only) of exactly its rectangle goes through the executor. Bounds: at most
+    ``max_checks`` checks per cycle, no check while the save's cooldown runs, and once one expand_crops
+    create was accepted the remaining ones are skipped. The executor refuses the create unless that check
+    was clear and is still fresh (``food_thaw.rect_check_refusal``), so skipping a check fails closed.
+    """
+
+    def __init__(self, state: ColonyState, *, max_checks: int = GROWING_ZONE_CHECKS_PER_CYCLE) -> None:
+        self.state = state
+        self.identity = save_identity(state)
+        self.max_checks = max_checks
+        self.checks = 0
+        self.created = False
+        self._cooldown: bool | None = None
+        self.decisions: list[tuple[str, str]] = []
+
+    def _decide(self, decision: str, item: ActionIntent) -> None:
+        self.decisions.append((decision, item.idempotency_key))
+        log.info("growing zone check %s key=%s", decision, item.idempotency_key)
+
+    async def prepare(self, executor: ActionExecutor, item: ActionIntent) -> bool:
+        """Issue the check for ``item`` when due; False means do not execute ``item`` this cycle."""
+        if not expand_crops_create(item):
+            return True
+        if self.created:
+            self._decide("skipped_farm_created_this_cycle", item)
+            return False
+        body = item.args.get("body")
+        target = body_rect(body)
+        # The executor answers these without a POST (deferred / already satisfied / invalid body).
+        if target is None or executor.arbiter.decide(item, self.state.game_tick) is not None:
+            return True
+        if self.checks >= self.max_checks:
+            self._decide("check_budget_exhausted", item)
+            return True
+        if self._cooldown is None:
+            self._cooldown = check_cooldown_active(self.identity, self.state.game_tick)
+            if not self._cooldown:
+                start_check_cooldown(self.identity, self.state.game_tick)
+        if self._cooldown:
+            self._decide("check_cooldown", item)
+            return True
+        self.checks += 1
+        map_id, (x0, z0, x1, z1) = target
+        check_body = {"map_id": map_id, "point_a": {"x": x0, "y": 0, "z": z0}, "point_b": {"x": x1, "y": 0, "z": z1}}
+        result = await executor.execute(
+            intent(
+                source="farm",
+                priority=item.priority,
+                kind="zone_validate",
+                semantic="zone_validate",
+                args={"body": check_body},
+                created_game_tick=self.state.game_tick,
+                action_class=ActionClass.IMMEDIATE,
+                idempotency_key=f"food-check-zone:{item.intent_id}",
+            )
+        )
+        if result != ActionResult.SUCCESS or executor.last_response_data is None:
+            note_rect_check_failed(check_body, self.state)
+        self._decide(f"checked:{rect_check_status(check_body)}", item)
+        return True
+
+    def note_result(self, item: ActionIntent, result: ActionResult) -> None:
+        if expand_crops_create(item) and result in _CREATED:
+            self.created = True

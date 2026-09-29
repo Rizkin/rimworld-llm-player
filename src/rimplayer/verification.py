@@ -6,12 +6,15 @@ from typing import Any
 
 from rimplayer.food_thaw import (
     bill_load_id,
+    expand_crops_create,
     food_thaw_02_enabled,
     growing_rect_refusal,
     growing_zone_identity,
     growing_zone_ids,
     note_check_zone,
+    note_rect_check,
     note_zone_footprint,
+    rect_check_refusal,
     strict_int,
 )
 from rimplayer.intents import ActionIntent
@@ -129,6 +132,7 @@ class Verifier:
             return
         if intent.kind == "zone_validate" and state is not None:
             note_check_zone(intent.args.get("body"), data, state)
+            note_rect_check(intent.args.get("body"), data, state)
             return
         note_zone_footprint(intent.kind, intent.args.get("body"), data, state)
         if intent.kind not in {"growing_zone_create", "bill_add"}:
@@ -237,10 +241,15 @@ class Verifier:
         return self.work_priority_inert_reason(intent, state)
 
     def local_refusal(self, intent: ActionIntent, state: ColonyState) -> str | None:
-        """Reason code for refusing an authorized write before it is sent, else None (FOOD-THAW-02 OQ-1)."""
+        """Reason code for refusing an authorized write before it is sent, else None (FOOD-THAW-02 OQ-1, §14)."""
         if not food_thaw_02_enabled() or intent.kind != "growing_zone_create":
             return None
-        return growing_rect_refusal(state, intent.args.get("body"))
+        body = intent.args.get("body")
+        if expand_crops_create(intent):
+            refusal = rect_check_refusal(state, body)
+            if refusal is not None:
+                return refusal
+        return growing_rect_refusal(state, body)
 
     def _already_satisfied(self, intent: ActionIntent, state: ColonyState) -> bool:
         kind = intent.kind

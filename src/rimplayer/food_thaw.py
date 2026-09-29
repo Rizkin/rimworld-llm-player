@@ -12,7 +12,8 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Protocol
 
 if TYPE_CHECKING:
-    from rimplayer.state import ColonyState
+    from rimplayer.intents import ActionIntent
+    from rimplayer.state import ColonyState, SpatialCandidate
 
 _state = {"enabled": False}
 
@@ -49,6 +50,21 @@ CHECK_ZONE_ISSUE_KEYS = ("terrain", "ores", "buildings", "zones")
 CHECK_ZONE_EVIDENCE_MAX = 32
 # One in-game hour; older check-zone evidence is ignored even when the zone list is unchanged.
 CHECK_ZONE_EVIDENCE_MAX_AGE_TICKS = 2500
+
+# §14 (4a/4b): an expand_crops growing_zone_create needs a fresh, clear check-zone of exactly its rectangle,
+# issued by the controller in the same decision cycle; anything else refuses the create before send.
+EXPAND_CROPS_KEY_PREFIXES = ("strategy:expand-crops:", "food-expand-crops:")
+GROWING_ZONE_CHECK_NOT_CLEAR = "GROWING_ZONE_CHECK_NOT_CLEAR"
+GROWING_ZONE_CHECK_FAILED = "GROWING_ZONE_CHECK_FAILED"
+GROWING_ZONE_CHECK_STALE = "GROWING_ZONE_CHECK_STALE"
+GROWING_ZONE_CHECK_MISSING = "GROWING_ZONE_CHECK_MISSING"
+RECT_CHECK_CLEAR = "clear"
+RECT_CHECK_NOT_CLEAR = "not_clear"
+RECT_CHECK_FAILED = "failed"
+RECT_CHECK_MEMORY_MAX = 32
+GROWING_ZONE_CHECKS_PER_CYCLE = 2
+# Design value (three in-game hours), not a game fact: a save gets at most one checking cycle per window.
+GROWING_ZONE_CHECK_COOLDOWN_TICKS = 7500
 
 Rect = tuple[int, int, int, int]
 
@@ -640,3 +656,132 @@ def growing_rect_refusal(state: ColonyState, body: object) -> str | None:
     occupancy = zone_occupancy(state, map_id)
     ok, _free, _need = growing_rect_admissible(rect, occupancy, zoned_cells_upper_bound(state, rect, map_id))
     return None if ok else GROWING_ZONE_REFUSAL
+
+
+# --- §14 (4a/4b): same-cycle check-zone admission for expand_crops ------------------------------
+
+
+def expand_crops_create(intent: ActionIntent) -> bool:
+    """A flag-ON growing_zone_create from an expand_crops emitter (router or production), never day 0."""
+    return (
+        food_thaw_02_enabled()
+        and intent.kind == "growing_zone_create"
+        and intent.idempotency_key.startswith(EXPAND_CROPS_KEY_PREFIXES)
+    )
+
+
+def growing_zone_checkable(candidate: SpatialCandidate) -> bool:
+    """Valid, or refused only by the worst-case zone bound, which a clear check-zone may lift."""
+    return candidate.valid or any(reason.startswith("zone overlap") for reason in candidate.reasons)
+
+
+def body_rect(body: object) -> tuple[int, Rect] | None:
+    if not isinstance(body, dict):
+        return None
+    map_id = strict_int(body.get("map_id"))
+    rect = rect_from_points(body.get("point_a"), body.get("point_b"))
+    if map_id is None or rect is None:
+        return None
+    return map_id, rect
+
+
+@dataclass(frozen=True)
+class RectCheck:
+    """One check-zone outcome for an exact rectangle, with the zone list it was taken against."""
+
+    status: str
+    tick: int
+    identity: str | None
+    zones: tuple[tuple[int, str, int], ...] | None
+
+
+_RECT_CHECKS: OrderedDict[tuple[int, Rect], RectCheck] = OrderedDict()
+_CHECK_COOLDOWN_UNTIL: OrderedDict[str | None, int] = OrderedDict()
+
+
+def clear_rect_checks() -> None:
+    _RECT_CHECKS.clear()
+    _CHECK_COOLDOWN_UNTIL.clear()
+
+
+def _zone_signature_rows(state: ColonyState) -> tuple[tuple[int, str, int], ...] | None:
+    signature = zone_rows_signature(state)
+    if signature is None:
+        return None
+    return tuple(sorted((zid, ztype, cells) for zid, (ztype, cells) in signature.items()))
+
+
+def _remember_rect_check(target: tuple[int, Rect], check: RectCheck) -> None:
+    _RECT_CHECKS.pop(target, None)
+    _RECT_CHECKS[target] = check
+    while len(_RECT_CHECKS) > RECT_CHECK_MEMORY_MAX:
+        _RECT_CHECKS.popitem(last=False)
+
+
+def note_rect_check(body: object, data: object, state: ColonyState) -> str | None:
+    """Record a check-zone response for its exact rectangle; returns the recorded status.
+
+    Clear needs the strict live shape with ``can_build`` true and every issue list empty, and a zone list
+    check-zone can see completely (only growing / stockpile zones, successful read).
+    """
+    target = body_rect(body)
+    if target is None:
+        return None
+    parsed = check_zone_result(data)
+    zones = _zone_signature_rows(state)
+    if parsed is None or zones is None:
+        status = RECT_CHECK_FAILED
+    elif parsed.clear:
+        status = RECT_CHECK_CLEAR
+    else:
+        status = RECT_CHECK_NOT_CLEAR
+    _remember_rect_check(target, RectCheck(status, state.game_tick, save_identity(state), zones))
+    return status
+
+
+def note_rect_check_failed(body: object, state: ColonyState) -> None:
+    """A check-zone that produced no usable response (transport/API failure, refusal, timeout)."""
+    target = body_rect(body)
+    if target is not None:
+        _remember_rect_check(target, RectCheck(RECT_CHECK_FAILED, state.game_tick, save_identity(state), None))
+
+
+def rect_check_status(body: object) -> str | None:
+    target = body_rect(body)
+    check = _RECT_CHECKS.get(target) if target is not None else None
+    return check.status if check is not None else None
+
+
+def rect_check_refusal(state: ColonyState, body: object) -> str | None:
+    """Refusal category for an expand_crops create without fresh clear check-zone evidence of its rectangle.
+
+    Fresh: same save identity, ``0 <= age <= CHECK_ZONE_EVIDENCE_MAX_AGE_TICKS``, zone list unchanged and
+    readable. Admission consumes the evidence, so every create needs its own check.
+    """
+    target = body_rect(body)
+    check = _RECT_CHECKS.get(target) if target is not None else None
+    if target is None or check is None:
+        return GROWING_ZONE_CHECK_MISSING
+    age = state.game_tick - check.tick
+    if check.identity != save_identity(state) or not 0 <= age <= CHECK_ZONE_EVIDENCE_MAX_AGE_TICKS:
+        return GROWING_ZONE_CHECK_STALE
+    if check.status == RECT_CHECK_FAILED:
+        return GROWING_ZONE_CHECK_FAILED
+    if check.status != RECT_CHECK_CLEAR:
+        return GROWING_ZONE_CHECK_NOT_CLEAR
+    if state.zones_read_failed or _zone_signature_rows(state) != check.zones:
+        return GROWING_ZONE_CHECK_STALE
+    del _RECT_CHECKS[target]
+    return None
+
+
+def check_cooldown_active(identity: str | None, tick: int) -> bool:
+    until = _CHECK_COOLDOWN_UNTIL.get(identity)
+    return until is not None and until - GROWING_ZONE_CHECK_COOLDOWN_TICKS <= tick < until
+
+
+def start_check_cooldown(identity: str | None, tick: int) -> None:
+    _CHECK_COOLDOWN_UNTIL.pop(identity, None)
+    _CHECK_COOLDOWN_UNTIL[identity] = tick + GROWING_ZONE_CHECK_COOLDOWN_TICKS
+    while len(_CHECK_COOLDOWN_UNTIL) > RECT_CHECK_MEMORY_MAX:
+        _CHECK_COOLDOWN_UNTIL.popitem(last=False)

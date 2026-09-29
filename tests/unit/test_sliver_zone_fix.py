@@ -19,14 +19,17 @@ import pytest
 from rimplayer.arbiter import IntentArbiter
 from rimplayer.executor import ActionExecutor, ExecutorContext
 from rimplayer.food_thaw import (
+    GROWING_ZONE_CHECK_MISSING,
     GROWING_ZONE_REFUSAL,
     ZONE_CELLS_UNBOUNDED,
     ZONE_FOOTPRINT_MEMORY_MAX,
     ZONE_FOOTPRINTS,
     Rect,
+    clear_rect_checks,
     free_cells_lower_bound,
     growing_rect_refusal,
     min_free_cells,
+    note_rect_check,
     rect_area,
     rect_cells,
     set_food_thaw_02_enabled,
@@ -58,15 +61,18 @@ PAWNS = [
     {"id": 1, "name": "A", "position": {"x": 114, "y": 0, "z": 113}},
     {"id": 2, "name": "B", "position": {"x": 116, "y": 0, "z": 115}},
 ]
+CLEAR_CHECK = {"can_build": True, "issues": {"terrain": [], "ores": [], "buildings": [], "zones": []}}
 
 
 @pytest.fixture(autouse=True)
 def _reset() -> Iterator[None]:
     set_food_thaw_02_enabled(False)
     ZONE_FOOTPRINTS.clear()
+    clear_rect_checks()
     yield
     set_food_thaw_02_enabled(False)
     ZONE_FOOTPRINTS.clear()
+    clear_rect_checks()
 
 
 @pytest.fixture
@@ -109,7 +115,8 @@ def _routed_growing(state: ColonyState) -> list[ActionIntent]:
     return [i for i in routed if i.kind == "growing_zone_create"]
 
 
-def _gz(body: dict[str, Any], key: str = "strategy:expand-crops:farm_A") -> ActionIntent:
+# Not an expand_crops key: §14's same-cycle check-zone requirement is covered in test_growing_zone_check_gate.py.
+def _gz(body: dict[str, Any], key: str = "test:grow:farm_A") -> ActionIntent:
     return intent(
         source="planner:needle",
         priority=Priority.P8_STRATEGIC,
@@ -207,7 +214,11 @@ def test_replay_unknown_footprints_reject_every_farm_candidate(flag_on: None) ->
     assert not farms["farm_A"].valid
     assert any("free-cell lower bound 0 < 58" in r for r in farms["farm_A"].reasons)
     assert not farms["farm_B"].valid
-    assert _routed_growing(state) == []
+    # §14: the router offers both rectangles for a same-cycle check-zone; without a clear one the executor
+    # refuses each before send.
+    routed = _routed_growing(state)
+    assert [i.idempotency_key for i in routed] == ["strategy:expand-crops:farm_A", "strategy:expand-crops:farm_B"]
+    assert all(Verifier().local_refusal(i, state) == GROWING_ZONE_CHECK_MISSING for i in routed)
 
 
 def test_replay_known_footprints_move_farm_a_off_the_existing_zone(flag_on: None) -> None:
@@ -221,8 +232,10 @@ def test_replay_known_footprints_move_farm_a_off_the_existing_zone(flag_on: None
     assert not rect_cells([rect]) & rect_cells([OLD_FARM_RECT, STOCKPILE_RECT])
     assert rect_area(rect) >= min_free_cells(rect_area(rect))
     routed = _routed_growing(state)
-    assert len(routed) == 1
+    assert routed[0].idempotency_key == "strategy:expand-crops:farm_A"
     assert routed[0].args["body"]["point_a"] == {"x": rect[0], "y": 0, "z": rect[1]}
+    assert Verifier().local_refusal(routed[0], state) == GROWING_ZONE_CHECK_MISSING
+    note_rect_check(routed[0].args["body"], CLEAR_CHECK, state)
     assert Verifier().local_refusal(routed[0], state) is None
 
 

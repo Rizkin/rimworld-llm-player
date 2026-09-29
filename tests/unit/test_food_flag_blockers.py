@@ -63,10 +63,12 @@ def _reset() -> Iterator[None]:
     set_food_thaw_02_enabled(False)
     ZONE_FOOTPRINTS.clear()
     clear_check_zone_evidence()
+    food_thaw.clear_rect_checks()
     yield
     set_food_thaw_02_enabled(False)
     ZONE_FOOTPRINTS.clear()
     clear_check_zone_evidence()
+    food_thaw.clear_rect_checks()
 
 
 @pytest.fixture
@@ -85,7 +87,8 @@ def _body(rect: tuple[int, int, int, int]) -> dict[str, Any]:
             "point_b": {"x": rect[2], "y": 0, "z": rect[3]}, "plant_def": "Plant_Rice"}
 
 
-def _gz(rect: tuple[int, int, int, int], key: str = "strategy:expand-crops:farm_A") -> ActionIntent:
+# Not an expand_crops key: §14's same-cycle check-zone requirement is covered in test_growing_zone_check_gate.py.
+def _gz(rect: tuple[int, int, int, int], key: str = "test:grow:farm_A") -> ActionIntent:
     return intent(source="planner:needle", priority=Priority.P8_STRATEGIC, kind="growing_zone_create",
                   semantic="growing_zone_create", args={"body": _body(rect)}, created_game_tick=5000,
                   action_class=ActionClass.DESIGNATION, idempotency_key=key)
@@ -493,7 +496,7 @@ def test_executor_check_zone_then_create_uses_the_evidence(flag_on: None, tmp_pa
     assert food_thaw.check_zone_evidence_count() == 1
     create = ScriptedTransport(_created_response(7, 64))
     executor = _executor(ledger, create, [before, _state([GROW, STOCK, _created_row(7, 64)])])
-    assert asyncio.run(executor.execute(_gz(FARM_RECT))) == ActionResult.SUCCESS
+    assert asyncio.run(executor.execute(_gz(FARM_RECT, "strategy:expand-crops:farm_A"))) == ActionResult.SUCCESS
     assert len(create.calls) == 1
     assert ledger.load_zone_footprints("map_seed=16622162;tile=1234")[0]["zone_id"] == 7
 
