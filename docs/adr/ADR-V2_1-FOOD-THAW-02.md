@@ -678,9 +678,11 @@ without a check.
 Resolved: §13.7.2 (pre-existing zones on the steady-state path: 4a/4b), §13.7.3 (check and create in the same
 cycle by construction). Still before a GO:
 
-1. **LP-04 fresh-map day-0, flag ON** (unchanged).
+1. ~~**LP-04 fresh-map day-0, flag ON**.~~ Done 2026-09-29, §14.13.2: stockpile `zone_id` key observed, both
+   day-0 footprints persisted under a live identity; new finding on the day-0 farm (§14.13.2, item 4).
 2. ~~**Live rerun of §14** (follow-up task; also covers §13.7.4).~~ Done 2026-09-29, §14.12: clear and not-clear
-   cases PASS through the real `GameLoop`; the footprint row was **not** persisted there (§14.12, item 7).
+   cases PASS through the real `GameLoop`; the footprint row was **not** persisted there (§14.12, item 7;
+   fixed in `40dac67`, live PASS §14.13.1).
 3. Footprint reconciliation blind spot (§13.7.5, unchanged).
 4. Callers other than `GameLoop` that execute router / production intents build no gate, so their
    `expand_crops` creates are refused `GROWING_ZONE_CHECK_MISSING` with the flag ON (fail closed).
@@ -756,8 +758,58 @@ check.
    process memory, and the per-save cooldown is keyed by None for that process. Persistence was proven only
    by the probe path that calls `poll_config` (§13). Not fixed here: adding `poll_config` to the attach path
    also changes `map_id` / `starting_tile` for other `GameLoop` users (`_map_fingerprint`) and needs its own
-   change. Open before default-ON.
+   change. Open before default-ON. **Resolved 2026-09-29** (`40dac67`, live PASS §14.13.1).
 8. **Observed key reuse.** Router keys are `strategy:expand-crops:<farm name>` across cycles. After a `SUCCESS`,
    a later `farm_A` with a different rectangle is `ALREADY_SATISFIED` with no check and no POST (run 1 cycle 2).
    After `NOT_CLEAR`, the same bad rectangle is re-checked each cycle outside the cooldown (run 1c), spending one
    of the 2 checks. Pre-existing behaviour, bounded; recorded for the default-ON review.
+
+### 14.13 Live record: overnight campaign 2026-09-29 (attach identity fix, LP-04)
+
+Both runs: `BOT_DISPOSABLE_TEST` profile, exact 8-mod order and pinned prefs before and after, base saves and
+normal profile hash unchanged, `runtime/LIVE_RUN.lock` taken and released, RimWorld stopped, disposable copy
+deleted. Controller `python -m rimplayer run --local-ai` with `food_thaw_02_enabled` ON (env only; default not
+flipped), real Needle 16L, cloud / council / commitments / monitoring / fire OFF.
+
+#### 14.13.1 §14.12 item 7 fix: save identity under `GameLoop` attach
+
+Fix `40dac67`: `demo_start._attach_config` calls `Observer.poll_config()` when `ensure_playing_colony` attaches
+to a playing colony (before `_set_speed`); a failed config read logs a warning and keeps the attach and the
+memory-only fallback. +5 tests (`tests/unit/test_attach_save_identity.py`).
+
+Live `artifacts/zone_footprint_attach/20260929_210809/` on a `v21_base_worktable` copy, 360.0 ticks/s pre and
+post, **PASS**:
+
+1. Controller A: `footprints_sync identity=map_seed=16622162;tile=61450 store=true`; `farm_A` check-zone not
+   clear (refused, nothing sent), `farm_B` clear → `growing_zone_create` `SUCCESS` / `VERIFIED_EFFECT` zone 2;
+   `zone_footprints` row seq 1 persisted with that identity.
+2. Controller A stopped, controller B started on the same running game: `footprints_sync reload_count=1 size=1
+   rects={"0:2": [95,115,110,121]}` (row reloaded from the ledger), then a new `farm_A` rectangle
+   (x136..143 z133..140) clear → zone 3 `VERIFIED_EFFECT`, row seq 2 persisted.
+
+#### 14.13.2 LP-04 fresh-map day-0, flag ON
+
+Live `artifacts/lp04_fresh_day0/20260929_215622/` (`CLOSEOUT.json`, `TRACE.jsonl`, ledger). No operator, no
+dev mode: the harness made `demo_start.should_start_new_colony` return True once, so `ensure_playing_colony`
+took its new-colony branch and `Lifecycle` sent the allowlisted `start_game` (`POST /api/v1/game/start`,
+source `lifecycle`, key `start:backgammon:100781`, Randy / Medium / 250 map). Everything after that was the
+unchanged `GameLoop`. 359.6 ticks/s pre (loaded base), ~359 ticks/s in-run (tick 15773 → 25254 in 26.4 s),
+360.0 post on the fresh map. Controller stopped by the harness 60 s after both day-0 zones were traced (95 s).
+**PASS** on the two §12.8.1 questions:
+
+1. **Stockpile response carries `zone_id`.** Day-0 `stockpile_create` response
+   `{"zone_id": 0, "name": "stockpile_A", "cells_count": 36, "priority": 0, "success": true, …}`,
+   `VERIFIED_EFFECT`.
+2. **Footprints persisted on a fresh colony.** `footprints_sync identity=map_seed=16622162;tile=100781
+   store=true` before the first create; `zone_footprints` rows seq 1 `Zone_Stockpile` zone 0
+   (132,153)–(137,158) and seq 2 `Zone_Growing` zone 1 (146,153)–(153,159), both `source=created` with that
+   identity. `map_seed` equals the `v21_base_worktable` value (same world seed); the identity still differs by
+   tile.
+3. **Day-0 farm admitted.** Day-0 `growing_zone_create` (`Plant_Potato`) `SUCCESS` / `VERIFIED_EFFECT`, zone 1.
+4. **Finding: day-0 farm under the §12.3 threshold.** The same cycle's router `expand_crops` `farm_A` had the
+   same rectangle (8×7 = 56 cells); its check-zone returned `can_build=false`, `issues.buildings` =
+   `AncientMiniWarwalkerRemains` (145,157), `zones=[]`, so it was refused `GROWING_ZONE_CHECK_NOT_CLEAR`, nothing
+   sent. The day-0 create of that rectangle is not gated by check-zone (§14, "Day-0 unchanged") and the §12
+   free-area guard counts zones only, so it was sent and made a 50-cell zone (89 % of 56, below
+   max(36, 90 %)). A partial day-0 farm is not a sliver, but the day-0 path and the steady-state path disagree
+   on the same rectangle. Recorded for the default-ON review; no change made.

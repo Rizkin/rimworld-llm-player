@@ -433,3 +433,55 @@ fixture are unchanged.
 
 Still unproven until §8.2: B1 (enum-constrained decoding) and B2 (whether 16L picks the tool), plus
 N1–N9.
+
+## 15. Live record: §8.2 via night-run step 1 (2026-09-29)
+
+Three runs of night-run step 1 (`scripts/night_run/run_night.py --steps 0,1`, `--force-time`): a disposable
+`v21_base_manualprio` copy, `--hybrid-ai`, all five flags ON in the controller environment only, 30-min controller
+budget, hands-off, `runtime/LIVE_RUN.lock` held, RimWorld stopped after each. Planner diagnosis fields
+(`needle.proposed`, `slot_tool_presented`, `commitment_slots`, `cloud.escalation_reason` / `outcome`) are in
+`planner_decisions.proposal_json` from `14e1424` on, summarised in `COMMITMENTS_EVIDENCE.json` →
+`planner_evidence`.
+
+| Run | HEAD | ticks/s pre / post | 16L cycles (bound slot) | Slot proposals → EXPLICIT links | Linked outcomes | Commitments | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `artifacts/night_run/20260929_191724` | `5f9037b` | 360.0 / 536.3 | 59 (9) | 0 | none | 4 EXPIRED | FAIL (N3) |
+| `artifacts/night_run/20260929_211212` (rerun 1) | `14e1424` | 360.0 / 709.5 | 47 (7) | 2 → 2 | `GAME_REJECTED` 1, `REJECTED_PRECONDITION` 1 (circuit open) | 4 EXPIRED | FAIL (N3) |
+| `artifacts/night_run/20260929_220650` (rerun 2) | `45331d4` | 360.0 / 352.6 | 48 (12) | 2 → 2 | slot: `GAME_REJECTED` 2; `PATH_MATCH`: `VERIFIED_EFFECT` 1 | 1 DONE, 5 EXPIRED | FAIL (N3) |
+
+N1 PASS in all three. N2 PASS (≥ 6 cycles with a bound slot in each). N3 FAIL. N4 not reached through a slot;
+rerun 2 recorded the first live commitment DONE by predicate evidence (`workforce.work_type_covered`
+Research, `{"covered": 1, "min_pawns": 1, "outcome": "SATISFIED"}` at tick 1004359), through a Needle
+`rebalance_work emphasis=Research` that was `PATH_MATCH`-linked and `VERIFIED_EFFECT` (pawn 670). N5: slot reject
+rate 0.0, 0 rejects without reason. B2 answered live: **16L does choose `advance_commitment`** (2 of 7 and 2 of
+12 presented cycles), and the router kept every one (0 lost to escalation or stale discard).
+
+Why the slot links did not reach a satisfied outcome:
+
+1. **Run 1:** no slot proposal reached routing (0 slot rows). The per-cycle evidence did not exist yet, so
+   "not proposed" and "proposed, then escalated away" cannot be told apart; `14e1424` added it. Most cycles
+   escalated to the cloud, which timed out after 20 s (48 `cloud planner failed: TimeoutError` lines), leaving
+   those cycles without proposals.
+2. **Rerun 1 — dead colonist kept as living (fixed, `45331d4`).** The last colonist (Speedy, 25414) went down
+   at tick 788194 and every alert naming him cleared at 789050; writes to him succeeded up to 749251 and were
+   all refused from 885241 ("does not have work settings initialized"; RimWorld nulls `workSettings` on death).
+   Both EXPLICIT links (ticks 1015139, 1021041, `work_type_covered` Construction) came after the death. RIMAPI
+   returns `Ok([])` for `/colonists` once nobody is alive (VERIFIED_BINARY), and the observer replaced the
+   empty list with cached detailed rows, so pop stayed 1 for 340k ticks. Fixed in the observer (not a
+   hierarchy file): a successful empty colonists read now means 0 living colonists, and a failed read keeps the
+   last rows (+4 tests, `tests/unit/test_observer_no_colonists.py`). The fixed path was not exercised live:
+   nobody died in rerun 2.
+3. **Rerun 2 — slot expansion targets a pawn whose work type is disabled (open, needs a thaw).** Both
+   EXPLICIT links were `work_type_covered` Doctor (ticks 685018, 1019588). The only living pawn (Winnie, 670)
+   has Doctor disabled, and RIMAPI refused both `set_work_priority` writes: "Cannot set priority for disabled
+   work type Doctor on pawn Winnie". The expansion goes through `capability_router._work_family`, which writes
+   to every `state.living()` pawn without the `work_policy.work_type_blocked` check that reflexes already use
+   (CTRL-001), and the THAW-03 actionability check does not ask whether any living pawn can do the work type.
+   Proposed fix (needs its own hierarchy thaw, both files are outside §4.5): skip blocked pawns in the
+   expansion; mark a `work_type_covered` target BLOCKED (`NO_CAPABLE_PAWN`) when no living pawn can take the
+   work type, so it is not offered as a slot.
+
+Other observations: the hybrid cloud escalation stayed unavailable in every run (rerun 1: 30 timeouts,
+rerun 2: 20; `qwen3.7-flash` takes 9–15 s even on a tiny payload against the 20 s timeout, and a longer
+timeout would raise stale discards); spend $0.0013–0.0018 per run. Flag stays default OFF; `hierarchy` stays
+LOCKED (§12 cond. 2). Rerun budget for this campaign is used up (2 of 2).
