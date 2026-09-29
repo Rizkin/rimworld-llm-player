@@ -1,0 +1,55 @@
+# RIMAPI 1.10.0 IL (DLL sha256 daa5163c...), MapController.GetMapGrowingZoneById: zoneId is read with RequestParser.GetMapId
+
+ -- System.Void RIMAPI.Controllers.MapController+<GetMapGrowingZoneById>d__15::MoveNext()
+  IL_0000: ldarg.0 
+  IL_0001: ldfld System.Int32 RIMAPI.Controllers.MapController+<GetMapGrowingZoneById>d__15::<>1__state
+  IL_0006: stloc.0 
+  IL_0007: ldloc.0 
+  IL_0008: brfalse.s IL_000C
+  IL_000A: br.s IL_0011
+  IL_000C: br IL_009A
+  IL_0011: nop 
+  IL_0012: ldarg.0 
+  IL_0013: ldarg.0 
+  IL_0014: ldfld System.Net.HttpListenerContext RIMAPI.Controllers.MapController+<GetMapGrowingZoneById>d__15::context
+  IL_0019: call System.Int32 RIMAPI.Http.RequestParser::GetMapId(System.Net.HttpListenerContext context)
+  IL_001E: stfld System.Int32 RIMAPI.Controllers.MapController+<GetMapGrowingZoneById>d__15::<mapId>5__1
+  IL_0023: ldarg.0 
+  IL_0024: ldarg.0 
+  IL_0025: ldfld System.Net.HttpListenerContext RIMAPI.Controllers.MapController+<GetMapGrowingZoneById>d__15::context
+  IL_002A: call System.Int32 RIMAPI.Http.RequestParser::GetMapId(System.Net.HttpListenerContext context)
+  IL_002F: stfld System.Int32 RIMAPI.Controllers.MapController+<GetMapGrowingZoneById>d__15::<zoneId>5__2
+  IL_0034: ldarg.0 
+  IL_0035: ldarg.0 
+  IL_0036: ldfld RIMAPI.Controllers.MapController RIMAPI.Controllers.MapController+<GetMapGrowingZoneById>d__15::<>4__this
+  IL_003B: ldfld RIMAPI.Services.IMapService RIMAPI.Controllers.MapController::_mapService
+  IL_0040: ldarg.0 
+  IL_0041: ldfld System.Int32 RIMAPI.Controllers.MapController+<GetMapGrowingZoneById>d__15::<mapId>5__1
+  IL_0046: ldarg.0 
+  IL_0047: ldfld System.Int32 RIMAPI.Controllers.MapController+<GetMapGrowingZoneById>d__15::<zoneId>5__2
+  IL_004C: callvirt RIMAPI.Core.ApiResult`1[[RIMAPI.Models.GrowingZoneDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Services.IMapService::GetGrowingZoneById(System.Int32 mapId, System.Int32 zoneId)
+  IL_0051: stfld RIMAPI.Core.ApiResult`1[[RIMAPI.Models.GrowingZoneDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Controllers.MapController+<GetMapGrowingZoneById>d__15::<result>5__3
+
+# FarmHelper.GetGrowingZoneById(map, zoneId): FirstOrDefault over Zone_Growing by id
+
+  IL_037E: nop 
+  IL_037F: ldloc.0 
+  IL_0380: ldloc.2 
+  IL_0381: callvirt System.Collections.Generic.Dictionary`2+ValueCollection[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[RIMAPI.Models.CropTypeDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] System.Collections.Generic.Dictionary`2[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[RIMAPI.Models.CropTypeDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::get_Values()
+  IL_0386: ldsfld System.Func`2[[RIMAPI.Models.CropTypeDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Helpers.FarmHelper+<>c::<>9__0_0
+  IL_038B: dup 
+  IL_038C: brtrue.s IL_03A5
+  IL_038E: pop 
+  IL_038F: ldsfld RIMAPI.Helpers.FarmHelper+<>c RIMAPI.Helpers.FarmHelper+<>c::<>9
+  IL_0394: ldftn System.Int32 RIMAPI.Helpers.FarmHelper+<>c::<GenerateFarmSummary>b__0_0(RIMAPI.Models.CropTypeDto c)
+  IL_039A: newobj System.Func`2[[RIMAPI.Models.CropTypeDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::.ctor(System.Object object, System.IntPtr method)
+  IL_039F: dup 
+  IL_03A0: stsfld System.Func`2[[RIMAPI.Models.CropTypeDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Helpers.FarmHelper+<>c::<>9__0_0
+  IL_03A5: call System.Linq.IOrderedEnumerable`1[[RIMAPI.Models.CropTypeDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] System.Linq.Enumerable::OrderByDescending(System.Collections.Generic.IEnumerable`1[[RIMAPI.Models.CropTypeDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] source, System.Func`2[[RIMAPI.Models.CropTypeDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] keySelector)
+  IL_03AA: call System.Collections.Generic.List`1[[RIMAPI.Models.CropTypeDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] System.Linq.Enumerable::ToList(System.Collections.Generic.IEnumerable`1[[RIMAPI.Models.CropTypeDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] source)
+  IL_03AF: callvirt System.Void RIMAPI.Models.MapFarmSummaryDto::set_CropTypes(System.Collections.Generic.List`1[[RIMAPI.Models.CropTypeDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] value)
+  IL_03B4: nop 
+  IL_03B5: ldloc.0 
+  IL_03B6: stloc.s 23
+  IL_03B8: br.s IL_03BA
+  IL_03BA: ldloc.s 23

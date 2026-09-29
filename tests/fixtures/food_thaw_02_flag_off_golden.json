@@ -1,0 +1,1196 @@
+{
+ "authorization": [
+  {
+   "body": {
+    "map_id": 0,
+    "name": "farm_A",
+    "plant_def": "Plant_Potato",
+    "point_a": {
+     "x": 1,
+     "y": 0,
+     "z": 1
+    },
+    "point_b": {
+     "x": 3,
+     "y": 0,
+     "z": 3
+    }
+   },
+   "case": "gz_named_potato",
+   "ok": true,
+   "query": null
+  },
+  {
+   "body": {
+    "map_id": 0,
+    "name": "farm_B",
+    "plant_def": "Rice",
+    "point_a": {
+     "x": 1,
+     "y": 0,
+     "z": 1
+    },
+    "point_b": {
+     "x": 3,
+     "y": 0,
+     "z": 3
+    }
+   },
+   "case": "gz_rice_label",
+   "ok": true,
+   "query": null
+  },
+  {
+   "body": {
+    "map_id": 0,
+    "plant_def": "Plant_Corn",
+    "point_a": {
+     "x": 1,
+     "y": 0,
+     "z": 1
+    },
+    "point_b": {
+     "x": 3,
+     "y": 0,
+     "z": 3
+    }
+   },
+   "case": "gz_no_name",
+   "ok": true,
+   "query": null
+  },
+  {
+   "body": {
+    "map_id": 0,
+    "point_a": {
+     "x": 1,
+     "y": 0,
+     "z": 1
+    },
+    "point_b": {
+     "x": 3,
+     "y": 0,
+     "z": 3
+    }
+   },
+   "case": "gz_no_plant",
+   "ok": true,
+   "query": null
+  },
+  {
+   "body": {
+    "map_id": 0,
+    "plant_def": "Plant_Healroot",
+    "point_a": {
+     "x": 1,
+     "y": 0,
+     "z": 1
+    },
+    "point_b": {
+     "x": 3,
+     "y": 0,
+     "z": 3
+    }
+   },
+   "case": "gz_other_plant",
+   "ok": true,
+   "query": null
+  },
+  {
+   "case": "gz_extra",
+   "ok": false
+  },
+  {
+   "case": "gz_str_map",
+   "ok": false
+  },
+  {
+   "body": {
+    "recipe_def_name": "CookMealSimple",
+    "repeat_mode": "Forever"
+   },
+   "case": "bill_with_query",
+   "ok": true,
+   "query": {
+    "building_id": 501
+   }
+  },
+  {
+   "case": "bill_no_query",
+   "ok": false
+  },
+  {
+   "case": "bill_bool_query",
+   "ok": false
+  }
+ ],
+ "emitters": [
+  {
+   "emitter": "production._expand_crop_intent",
+   "intent": {
+    "action_class": "DESIGNATION",
+    "args": {
+     "body": {
+      "map_id": 0,
+      "name": "farm_A",
+      "plant_def": "Rice",
+      "point_a": {
+       "x": 10,
+       "y": 0,
+       "z": 10
+      },
+      "point_b": {
+       "x": 14,
+       "y": 0,
+       "z": 14
+      }
+     }
+    },
+    "claim_ownership": false,
+    "cooldown_game_ticks": 0,
+    "created_game_tick": 1234,
+    "expires_game_tick": null,
+    "idempotency_key": "food-expand-crops:farm_A",
+    "kind": "growing_zone_create",
+    "method": null,
+    "priority": 5,
+    "route": null,
+    "semantic": "growing_zone_create",
+    "source": "production",
+    "target_pawn_ids": []
+   }
+  },
+  {
+   "emitter": "day0.plan",
+   "intents": [
+    {
+     "action_class": "DESIGNATION",
+     "args": {
+      "body": {
+       "map_id": 0,
+       "name": "farm_A",
+       "plant_def": "Plant_Potato",
+       "point_a": {
+        "x": 10,
+        "y": 0,
+        "z": 10
+       },
+       "point_b": {
+        "x": 14,
+        "y": 0,
+        "z": 14
+       }
+      }
+     },
+     "claim_ownership": true,
+     "cooldown_game_ticks": 0,
+     "created_game_tick": 1000,
+     "expires_game_tick": null,
+     "idempotency_key": "day0:farm_A",
+     "kind": "growing_zone_create",
+     "method": null,
+     "priority": 6,
+     "route": null,
+     "semantic": "growing_zone_create",
+     "source": "day0",
+     "target_pawn_ids": []
+    },
+    {
+     "action_class": "IMMEDIATE",
+     "args": {
+      "body": {
+       "recipe_def_name": "CookMealSimple",
+       "repeat_mode": "Forever"
+      },
+      "query": {
+       "building_id": 501
+      }
+     },
+     "claim_ownership": true,
+     "cooldown_game_ticks": 0,
+     "created_game_tick": 1000,
+     "expires_game_tick": null,
+     "idempotency_key": "day0:simple-meal",
+     "kind": "bill_add",
+     "method": null,
+     "priority": 6,
+     "route": null,
+     "semantic": "bill_add",
+     "source": "day0",
+     "target_pawn_ids": []
+    }
+   ]
+  }
+ ],
+ "router": [
+  {
+   "args": {
+    "crop_bias": "rice"
+   },
+   "intents": [
+    {
+     "action_class": "DESIGNATION",
+     "args": {
+      "body": {
+       "map_id": 0,
+       "name": "farm_A",
+       "plant_def": "Plant_Rice",
+       "point_a": {
+        "x": 10,
+        "y": 0,
+        "z": 10
+       },
+       "point_b": {
+        "x": 14,
+        "y": 0,
+        "z": 14
+       }
+      }
+     },
+     "claim_ownership": true,
+     "cooldown_game_ticks": 0,
+     "created_game_tick": 1000,
+     "expires_game_tick": null,
+     "idempotency_key": "strategy:expand-crops:farm_A",
+     "kind": "growing_zone_create",
+     "method": null,
+     "priority": 8,
+     "route": null,
+     "semantic": "growing_zone_create",
+     "source": "planner:needle",
+     "target_pawn_ids": []
+    },
+    {
+     "action_class": "IMMEDIATE",
+     "args": {
+      "body": {
+       "id": 670,
+       "priority": 1,
+       "work": "Growing"
+      }
+     },
+     "claim_ownership": true,
+     "cooldown_game_ticks": 0,
+     "created_game_tick": 1000,
+     "expires_game_tick": null,
+     "idempotency_key": "strategy:expand-crops:670:Growing:1",
+     "kind": "set_work_priority",
+     "method": null,
+     "priority": 8,
+     "route": null,
+     "semantic": "set_work_priority",
+     "source": "planner:needle",
+     "target_pawn_ids": [
+      670
+     ]
+    },
+    {
+     "action_class": "IMMEDIATE",
+     "args": {
+      "body": {
+       "id": 25414,
+       "priority": 1,
+       "work": "Growing"
+      }
+     },
+     "claim_ownership": true,
+     "cooldown_game_ticks": 0,
+     "created_game_tick": 1000,
+     "expires_game_tick": null,
+     "idempotency_key": "strategy:expand-crops:25414:Growing:1",
+     "kind": "set_work_priority",
+     "method": null,
+     "priority": 8,
+     "route": null,
+     "semantic": "set_work_priority",
+     "source": "planner:needle",
+     "target_pawn_ids": [
+      25414
+     ]
+    }
+   ],
+   "tool": "expand_crops"
+  },
+  {
+   "args": {},
+   "intents": [
+    {
+     "action_class": "DESIGNATION",
+     "args": {
+      "body": {
+       "map_id": 0,
+       "name": "farm_A",
+       "plant_def": "Plant_Potato",
+       "point_a": {
+        "x": 10,
+        "y": 0,
+        "z": 10
+       },
+       "point_b": {
+        "x": 14,
+        "y": 0,
+        "z": 14
+       }
+      }
+     },
+     "claim_ownership": true,
+     "cooldown_game_ticks": 0,
+     "created_game_tick": 1000,
+     "expires_game_tick": null,
+     "idempotency_key": "strategy:expand-crops:farm_A",
+     "kind": "growing_zone_create",
+     "method": null,
+     "priority": 8,
+     "route": null,
+     "semantic": "growing_zone_create",
+     "source": "planner:needle",
+     "target_pawn_ids": []
+    },
+    {
+     "action_class": "IMMEDIATE",
+     "args": {
+      "body": {
+       "id": 670,
+       "priority": 1,
+       "work": "Growing"
+      }
+     },
+     "claim_ownership": true,
+     "cooldown_game_ticks": 0,
+     "created_game_tick": 1000,
+     "expires_game_tick": null,
+     "idempotency_key": "strategy:expand-crops:670:Growing:1",
+     "kind": "set_work_priority",
+     "method": null,
+     "priority": 8,
+     "route": null,
+     "semantic": "set_work_priority",
+     "source": "planner:needle",
+     "target_pawn_ids": [
+      670
+     ]
+    },
+    {
+     "action_class": "IMMEDIATE",
+     "args": {
+      "body": {
+       "id": 25414,
+       "priority": 1,
+       "work": "Growing"
+      }
+     },
+     "claim_ownership": true,
+     "cooldown_game_ticks": 0,
+     "created_game_tick": 1000,
+     "expires_game_tick": null,
+     "idempotency_key": "strategy:expand-crops:25414:Growing:1",
+     "kind": "set_work_priority",
+     "method": null,
+     "priority": 8,
+     "route": null,
+     "semantic": "set_work_priority",
+     "source": "planner:needle",
+     "target_pawn_ids": [
+      25414
+     ]
+    }
+   ],
+   "tool": "expand_crops"
+  },
+  {
+   "args": {
+    "crop_bias": "corn"
+   },
+   "intents": [
+    {
+     "action_class": "IMMEDIATE",
+     "args": {
+      "body": {
+       "id": 670,
+       "priority": 1,
+       "work": "Growing"
+      }
+     },
+     "claim_ownership": true,
+     "cooldown_game_ticks": 0,
+     "created_game_tick": 1000,
+     "expires_game_tick": null,
+     "idempotency_key": "strategy:crop-mix:670:Growing:1",
+     "kind": "set_work_priority",
+     "method": null,
+     "priority": 8,
+     "route": null,
+     "semantic": "set_work_priority",
+     "source": "planner:needle",
+     "target_pawn_ids": [
+      670
+     ]
+    },
+    {
+     "action_class": "IMMEDIATE",
+     "args": {
+      "body": {
+       "id": 25414,
+       "priority": 1,
+       "work": "Growing"
+      }
+     },
+     "claim_ownership": true,
+     "cooldown_game_ticks": 0,
+     "created_game_tick": 1000,
+     "expires_game_tick": null,
+     "idempotency_key": "strategy:crop-mix:25414:Growing:1",
+     "kind": "set_work_priority",
+     "method": null,
+     "priority": 8,
+     "route": null,
+     "semantic": "set_work_priority",
+     "source": "planner:needle",
+     "target_pawn_ids": [
+      25414
+     ]
+    }
+   ],
+   "tool": "change_crop_mix"
+  },
+  {
+   "args": {},
+   "intents": [],
+   "tool": "increase_meal_production"
+  },
+  {
+   "args": {},
+   "intents": [],
+   "tool": "prioritize_food_infrastructure"
+  },
+  {
+   "intents": [
+    {
+     "action_class": "IMMEDIATE",
+     "args": {
+      "body": {
+       "id": 670,
+       "priority": 1,
+       "work": "Cooking"
+      }
+     },
+     "claim_ownership": true,
+     "cooldown_game_ticks": 0,
+     "created_game_tick": 1000,
+     "expires_game_tick": null,
+     "idempotency_key": "strategy:meals:670:Cooking:1",
+     "kind": "set_work_priority",
+     "method": null,
+     "priority": 8,
+     "route": null,
+     "semantic": "set_work_priority",
+     "source": "planner:needle",
+     "target_pawn_ids": [
+      670
+     ]
+    },
+    {
+     "action_class": "IMMEDIATE",
+     "args": {
+      "body": {
+       "id": 25414,
+       "priority": 1,
+       "work": "Cooking"
+      }
+     },
+     "claim_ownership": true,
+     "cooldown_game_ticks": 0,
+     "created_game_tick": 1000,
+     "expires_game_tick": null,
+     "idempotency_key": "strategy:meals:25414:Cooking:1",
+     "kind": "set_work_priority",
+     "method": null,
+     "priority": 8,
+     "route": null,
+     "semantic": "set_work_priority",
+     "source": "planner:needle",
+     "target_pawn_ids": [
+      25414
+     ]
+    },
+    {
+     "action_class": "IMMEDIATE",
+     "args": {
+      "body": {
+       "recipe_def_name": "CookMealSimple",
+       "repeat_mode": "Forever"
+      }
+     },
+     "claim_ownership": true,
+     "cooldown_game_ticks": 0,
+     "created_game_tick": 1000,
+     "expires_game_tick": null,
+     "idempotency_key": "strategy:meal-bill",
+     "kind": "bill_add",
+     "method": null,
+     "priority": 8,
+     "route": null,
+     "semantic": "bill_add",
+     "source": "planner:needle",
+     "target_pawn_ids": []
+    }
+   ],
+   "tool": "_increase_meal_production(direct)"
+  },
+  {
+   "intents": [
+    {
+     "action_class": "IMMEDIATE",
+     "args": {
+      "body": {
+       "id": 670,
+       "priority": 1,
+       "work": "Cooking"
+      }
+     },
+     "claim_ownership": true,
+     "cooldown_game_ticks": 0,
+     "created_game_tick": 1000,
+     "expires_game_tick": null,
+     "idempotency_key": "strategy:meals:670:Cooking:1",
+     "kind": "set_work_priority",
+     "method": null,
+     "priority": 8,
+     "route": null,
+     "semantic": "set_work_priority",
+     "source": "planner:needle",
+     "target_pawn_ids": [
+      670
+     ]
+    },
+    {
+     "action_class": "IMMEDIATE",
+     "args": {
+      "body": {
+       "id": 25414,
+       "priority": 1,
+       "work": "Cooking"
+      }
+     },
+     "claim_ownership": true,
+     "cooldown_game_ticks": 0,
+     "created_game_tick": 1000,
+     "expires_game_tick": null,
+     "idempotency_key": "strategy:meals:25414:Cooking:1",
+     "kind": "set_work_priority",
+     "method": null,
+     "priority": 8,
+     "route": null,
+     "semantic": "set_work_priority",
+     "source": "planner:needle",
+     "target_pawn_ids": [
+      25414
+     ]
+    }
+   ],
+   "tool": "_increase_meal_production(no_stove)"
+  }
+ ],
+ "verifier": [
+  {
+   "after:bill_none": "ACCEPTED_PENDING",
+   "after:bill_other": "ACCEPTED_PENDING",
+   "after:bill_same": "ACCEPTED_PENDING",
+   "after:empty": "ACCEPTED_PENDING",
+   "after:named": "ACCEPTED_PENDING",
+   "after:other_grow": "ACCEPTED_PENDING",
+   "after:other_plus_new": "ACCEPTED_PENDING",
+   "after:stock_only": "ACCEPTED_PENDING",
+   "effect": false,
+   "intent": "gz_named",
+   "precheck": "ACCEPTED_PENDING",
+   "precheck_reason": null,
+   "state": "empty"
+  },
+  {
+   "after:bill_none": "ACCEPTED_PENDING",
+   "after:bill_other": "ACCEPTED_PENDING",
+   "after:bill_same": "ACCEPTED_PENDING",
+   "after:empty": "ACCEPTED_PENDING",
+   "after:named": "ACCEPTED_PENDING",
+   "after:other_grow": "ACCEPTED_PENDING",
+   "after:other_plus_new": "ACCEPTED_PENDING",
+   "after:stock_only": "ACCEPTED_PENDING",
+   "effect": false,
+   "intent": "gz_named",
+   "precheck": "ACCEPTED_PENDING",
+   "precheck_reason": null,
+   "state": "stock_only"
+  },
+  {
+   "after:bill_none": "ALREADY_SATISFIED",
+   "after:bill_other": "ALREADY_SATISFIED",
+   "after:bill_same": "ALREADY_SATISFIED",
+   "after:empty": "ALREADY_SATISFIED",
+   "after:named": "ALREADY_SATISFIED",
+   "after:other_grow": "ALREADY_SATISFIED",
+   "after:other_plus_new": "ALREADY_SATISFIED",
+   "after:stock_only": "ALREADY_SATISFIED",
+   "effect": true,
+   "intent": "gz_named",
+   "precheck": "ALREADY_SATISFIED",
+   "precheck_reason": null,
+   "state": "other_grow"
+  },
+  {
+   "after:bill_none": "ALREADY_SATISFIED",
+   "after:bill_other": "ALREADY_SATISFIED",
+   "after:bill_same": "ALREADY_SATISFIED",
+   "after:empty": "ALREADY_SATISFIED",
+   "after:named": "ALREADY_SATISFIED",
+   "after:other_grow": "ALREADY_SATISFIED",
+   "after:other_plus_new": "ALREADY_SATISFIED",
+   "after:stock_only": "ALREADY_SATISFIED",
+   "effect": true,
+   "intent": "gz_named",
+   "precheck": "ALREADY_SATISFIED",
+   "precheck_reason": null,
+   "state": "named"
+  },
+  {
+   "after:bill_none": "ALREADY_SATISFIED",
+   "after:bill_other": "ALREADY_SATISFIED",
+   "after:bill_same": "ALREADY_SATISFIED",
+   "after:empty": "ALREADY_SATISFIED",
+   "after:named": "ALREADY_SATISFIED",
+   "after:other_grow": "ALREADY_SATISFIED",
+   "after:other_plus_new": "ALREADY_SATISFIED",
+   "after:stock_only": "ALREADY_SATISFIED",
+   "effect": true,
+   "intent": "gz_named",
+   "precheck": "ALREADY_SATISFIED",
+   "precheck_reason": null,
+   "state": "other_plus_new"
+  },
+  {
+   "after:bill_none": "ACCEPTED_PENDING",
+   "after:bill_other": "ACCEPTED_PENDING",
+   "after:bill_same": "ACCEPTED_PENDING",
+   "after:empty": "ACCEPTED_PENDING",
+   "after:named": "ACCEPTED_PENDING",
+   "after:other_grow": "ACCEPTED_PENDING",
+   "after:other_plus_new": "ACCEPTED_PENDING",
+   "after:stock_only": "ACCEPTED_PENDING",
+   "effect": false,
+   "intent": "gz_named",
+   "precheck": "ACCEPTED_PENDING",
+   "precheck_reason": null,
+   "state": "bill_same"
+  },
+  {
+   "after:bill_none": "ACCEPTED_PENDING",
+   "after:bill_other": "ACCEPTED_PENDING",
+   "after:bill_same": "ACCEPTED_PENDING",
+   "after:empty": "ACCEPTED_PENDING",
+   "after:named": "ACCEPTED_PENDING",
+   "after:other_grow": "ACCEPTED_PENDING",
+   "after:other_plus_new": "ACCEPTED_PENDING",
+   "after:stock_only": "ACCEPTED_PENDING",
+   "effect": false,
+   "intent": "gz_named",
+   "precheck": "ACCEPTED_PENDING",
+   "precheck_reason": null,
+   "state": "bill_other"
+  },
+  {
+   "after:bill_none": "ACCEPTED_PENDING",
+   "after:bill_other": "ACCEPTED_PENDING",
+   "after:bill_same": "ACCEPTED_PENDING",
+   "after:empty": "ACCEPTED_PENDING",
+   "after:named": "ACCEPTED_PENDING",
+   "after:other_grow": "ACCEPTED_PENDING",
+   "after:other_plus_new": "ACCEPTED_PENDING",
+   "after:stock_only": "ACCEPTED_PENDING",
+   "effect": false,
+   "intent": "gz_named",
+   "precheck": "ACCEPTED_PENDING",
+   "precheck_reason": null,
+   "state": "bill_none"
+  },
+  {
+   "after:bill_none": "ACCEPTED_PENDING",
+   "after:bill_other": "ACCEPTED_PENDING",
+   "after:bill_same": "ACCEPTED_PENDING",
+   "after:empty": "ACCEPTED_PENDING",
+   "after:named": "ACCEPTED_PENDING",
+   "after:other_grow": "ACCEPTED_PENDING",
+   "after:other_plus_new": "ACCEPTED_PENDING",
+   "after:stock_only": "ACCEPTED_PENDING",
+   "effect": false,
+   "intent": "gz_rice_named",
+   "precheck": "ACCEPTED_PENDING",
+   "precheck_reason": null,
+   "state": "empty"
+  },
+  {
+   "after:bill_none": "ACCEPTED_PENDING",
+   "after:bill_other": "ACCEPTED_PENDING",
+   "after:bill_same": "ACCEPTED_PENDING",
+   "after:empty": "ACCEPTED_PENDING",
+   "after:named": "ACCEPTED_PENDING",
+   "after:other_grow": "ACCEPTED_PENDING",
+   "after:other_plus_new": "ACCEPTED_PENDING",
+   "after:stock_only": "ACCEPTED_PENDING",
+   "effect": false,
+   "intent": "gz_rice_named",
+   "precheck": "ACCEPTED_PENDING",
+   "precheck_reason": null,
+   "state": "stock_only"
+  },
+  {
+   "after:bill_none": "ALREADY_SATISFIED",
+   "after:bill_other": "ALREADY_SATISFIED",
+   "after:bill_same": "ALREADY_SATISFIED",
+   "after:empty": "ALREADY_SATISFIED",
+   "after:named": "ALREADY_SATISFIED",
+   "after:other_grow": "ALREADY_SATISFIED",
+   "after:other_plus_new": "ALREADY_SATISFIED",
+   "after:stock_only": "ALREADY_SATISFIED",
+   "effect": true,
+   "intent": "gz_rice_named",
+   "precheck": "ALREADY_SATISFIED",
+   "precheck_reason": null,
+   "state": "other_grow"
+  },
+  {
+   "after:bill_none": "ALREADY_SATISFIED",
+   "after:bill_other": "ALREADY_SATISFIED",
+   "after:bill_same": "ALREADY_SATISFIED",
+   "after:empty": "ALREADY_SATISFIED",
+   "after:named": "ALREADY_SATISFIED",
+   "after:other_grow": "ALREADY_SATISFIED",
+   "after:other_plus_new": "ALREADY_SATISFIED",
+   "after:stock_only": "ALREADY_SATISFIED",
+   "effect": true,
+   "intent": "gz_rice_named",
+   "precheck": "ALREADY_SATISFIED",
+   "precheck_reason": null,
+   "state": "named"
+  },
+  {
+   "after:bill_none": "ALREADY_SATISFIED",
+   "after:bill_other": "ALREADY_SATISFIED",
+   "after:bill_same": "ALREADY_SATISFIED",
+   "after:empty": "ALREADY_SATISFIED",
+   "after:named": "ALREADY_SATISFIED",
+   "after:other_grow": "ALREADY_SATISFIED",
+   "after:other_plus_new": "ALREADY_SATISFIED",
+   "after:stock_only": "ALREADY_SATISFIED",
+   "effect": true,
+   "intent": "gz_rice_named",
+   "precheck": "ALREADY_SATISFIED",
+   "precheck_reason": null,
+   "state": "other_plus_new"
+  },
+  {
+   "after:bill_none": "ACCEPTED_PENDING",
+   "after:bill_other": "ACCEPTED_PENDING",
+   "after:bill_same": "ACCEPTED_PENDING",
+   "after:empty": "ACCEPTED_PENDING",
+   "after:named": "ACCEPTED_PENDING",
+   "after:other_grow": "ACCEPTED_PENDING",
+   "after:other_plus_new": "ACCEPTED_PENDING",
+   "after:stock_only": "ACCEPTED_PENDING",
+   "effect": false,
+   "intent": "gz_rice_named",
+   "precheck": "ACCEPTED_PENDING",
+   "precheck_reason": null,
+   "state": "bill_same"
+  },
+  {
+   "after:bill_none": "ACCEPTED_PENDING",
+   "after:bill_other": "ACCEPTED_PENDING",
+   "after:bill_same": "ACCEPTED_PENDING",
+   "after:empty": "ACCEPTED_PENDING",
+   "after:named": "ACCEPTED_PENDING",
+   "after:other_grow": "ACCEPTED_PENDING",
+   "after:other_plus_new": "ACCEPTED_PENDING",
+   "after:stock_only": "ACCEPTED_PENDING",
+   "effect": false,
+   "intent": "gz_rice_named",
+   "precheck": "ACCEPTED_PENDING",
+   "precheck_reason": null,
+   "state": "bill_other"
+  },
+  {
+   "after:bill_none": "ACCEPTED_PENDING",
+   "after:bill_other": "ACCEPTED_PENDING",
+   "after:bill_same": "ACCEPTED_PENDING",
+   "after:empty": "ACCEPTED_PENDING",
+   "after:named": "ACCEPTED_PENDING",
+   "after:other_grow": "ACCEPTED_PENDING",
+   "after:other_plus_new": "ACCEPTED_PENDING",
+   "after:stock_only": "ACCEPTED_PENDING",
+   "effect": false,
+   "intent": "gz_rice_named",
+   "precheck": "ACCEPTED_PENDING",
+   "precheck_reason": null,
+   "state": "bill_none"
+  },
+  {
+   "after:bill_none": "ACCEPTED_PENDING",
+   "after:bill_other": "ACCEPTED_PENDING",
+   "after:bill_same": "ACCEPTED_PENDING",
+   "after:empty": "ACCEPTED_PENDING",
+   "after:named": "ACCEPTED_PENDING",
+   "after:other_grow": "ACCEPTED_PENDING",
+   "after:other_plus_new": "ACCEPTED_PENDING",
+   "after:stock_only": "ACCEPTED_PENDING",
+   "effect": false,
+   "intent": "gz_unnamed",
+   "precheck": "ACCEPTED_PENDING",
+   "precheck_reason": null,
+   "state": "empty"
+  },
+  {
+   "after:bill_none": "ACCEPTED_PENDING",
+   "after:bill_other": "ACCEPTED_PENDING",
+   "after:bill_same": "ACCEPTED_PENDING",
+   "after:empty": "ACCEPTED_PENDING",
+   "after:named": "ACCEPTED_PENDING",
+   "after:other_grow": "ACCEPTED_PENDING",
+   "after:other_plus_new": "ACCEPTED_PENDING",
+   "after:stock_only": "ACCEPTED_PENDING",
+   "effect": false,
+   "intent": "gz_unnamed",
+   "precheck": "ACCEPTED_PENDING",
+   "precheck_reason": null,
+   "state": "stock_only"
+  },
+  {
+   "after:bill_none": "ALREADY_SATISFIED",
+   "after:bill_other": "ALREADY_SATISFIED",
+   "after:bill_same": "ALREADY_SATISFIED",
+   "after:empty": "ALREADY_SATISFIED",
+   "after:named": "ALREADY_SATISFIED",
+   "after:other_grow": "ALREADY_SATISFIED",
+   "after:other_plus_new": "ALREADY_SATISFIED",
+   "after:stock_only": "ALREADY_SATISFIED",
+   "effect": true,
+   "intent": "gz_unnamed",
+   "precheck": "ALREADY_SATISFIED",
+   "precheck_reason": null,
+   "state": "other_grow"
+  },
+  {
+   "after:bill_none": "ALREADY_SATISFIED",
+   "after:bill_other": "ALREADY_SATISFIED",
+   "after:bill_same": "ALREADY_SATISFIED",
+   "after:empty": "ALREADY_SATISFIED",
+   "after:named": "ALREADY_SATISFIED",
+   "after:other_grow": "ALREADY_SATISFIED",
+   "after:other_plus_new": "ALREADY_SATISFIED",
+   "after:stock_only": "ALREADY_SATISFIED",
+   "effect": true,
+   "intent": "gz_unnamed",
+   "precheck": "ALREADY_SATISFIED",
+   "precheck_reason": null,
+   "state": "named"
+  },
+  {
+   "after:bill_none": "ALREADY_SATISFIED",
+   "after:bill_other": "ALREADY_SATISFIED",
+   "after:bill_same": "ALREADY_SATISFIED",
+   "after:empty": "ALREADY_SATISFIED",
+   "after:named": "ALREADY_SATISFIED",
+   "after:other_grow": "ALREADY_SATISFIED",
+   "after:other_plus_new": "ALREADY_SATISFIED",
+   "after:stock_only": "ALREADY_SATISFIED",
+   "effect": true,
+   "intent": "gz_unnamed",
+   "precheck": "ALREADY_SATISFIED",
+   "precheck_reason": null,
+   "state": "other_plus_new"
+  },
+  {
+   "after:bill_none": "ACCEPTED_PENDING",
+   "after:bill_other": "ACCEPTED_PENDING",
+   "after:bill_same": "ACCEPTED_PENDING",
+   "after:empty": "ACCEPTED_PENDING",
+   "after:named": "ACCEPTED_PENDING",
+   "after:other_grow": "ACCEPTED_PENDING",
+   "after:other_plus_new": "ACCEPTED_PENDING",
+   "after:stock_only": "ACCEPTED_PENDING",
+   "effect": false,
+   "intent": "gz_unnamed",
+   "precheck": "ACCEPTED_PENDING",
+   "precheck_reason": null,
+   "state": "bill_same"
+  },
+  {
+   "after:bill_none": "ACCEPTED_PENDING",
+   "after:bill_other": "ACCEPTED_PENDING",
+   "after:bill_same": "ACCEPTED_PENDING",
+   "after:empty": "ACCEPTED_PENDING",
+   "after:named": "ACCEPTED_PENDING",
+   "after:other_grow": "ACCEPTED_PENDING",
+   "after:other_plus_new": "ACCEPTED_PENDING",
+   "after:stock_only": "ACCEPTED_PENDING",
+   "effect": false,
+   "intent": "gz_unnamed",
+   "precheck": "ACCEPTED_PENDING",
+   "precheck_reason": null,
+   "state": "bill_other"
+  },
+  {
+   "after:bill_none": "ACCEPTED_PENDING",
+   "after:bill_other": "ACCEPTED_PENDING",
+   "after:bill_same": "ACCEPTED_PENDING",
+   "after:empty": "ACCEPTED_PENDING",
+   "after:named": "ACCEPTED_PENDING",
+   "after:other_grow": "ACCEPTED_PENDING",
+   "after:other_plus_new": "ACCEPTED_PENDING",
+   "after:stock_only": "ACCEPTED_PENDING",
+   "effect": false,
+   "intent": "gz_unnamed",
+   "precheck": "ACCEPTED_PENDING",
+   "precheck_reason": null,
+   "state": "bill_none"
+  },
+  {
+   "after:bill_none": "FAILED_VERIFIED",
+   "after:bill_other": "SUCCESS",
+   "after:bill_same": "SUCCESS",
+   "after:empty": "FAILED_VERIFIED",
+   "after:named": "FAILED_VERIFIED",
+   "after:other_grow": "FAILED_VERIFIED",
+   "after:other_plus_new": "FAILED_VERIFIED",
+   "after:stock_only": "FAILED_VERIFIED",
+   "effect": false,
+   "intent": "bill_query",
+   "precheck": "FAILED_VERIFIED",
+   "precheck_reason": null,
+   "state": "empty"
+  },
+  {
+   "after:bill_none": "FAILED_VERIFIED",
+   "after:bill_other": "SUCCESS",
+   "after:bill_same": "SUCCESS",
+   "after:empty": "FAILED_VERIFIED",
+   "after:named": "FAILED_VERIFIED",
+   "after:other_grow": "FAILED_VERIFIED",
+   "after:other_plus_new": "FAILED_VERIFIED",
+   "after:stock_only": "FAILED_VERIFIED",
+   "effect": false,
+   "intent": "bill_query",
+   "precheck": "FAILED_VERIFIED",
+   "precheck_reason": null,
+   "state": "stock_only"
+  },
+  {
+   "after:bill_none": "FAILED_VERIFIED",
+   "after:bill_other": "SUCCESS",
+   "after:bill_same": "SUCCESS",
+   "after:empty": "FAILED_VERIFIED",
+   "after:named": "FAILED_VERIFIED",
+   "after:other_grow": "FAILED_VERIFIED",
+   "after:other_plus_new": "FAILED_VERIFIED",
+   "after:stock_only": "FAILED_VERIFIED",
+   "effect": false,
+   "intent": "bill_query",
+   "precheck": "FAILED_VERIFIED",
+   "precheck_reason": null,
+   "state": "other_grow"
+  },
+  {
+   "after:bill_none": "FAILED_VERIFIED",
+   "after:bill_other": "SUCCESS",
+   "after:bill_same": "SUCCESS",
+   "after:empty": "FAILED_VERIFIED",
+   "after:named": "FAILED_VERIFIED",
+   "after:other_grow": "FAILED_VERIFIED",
+   "after:other_plus_new": "FAILED_VERIFIED",
+   "after:stock_only": "FAILED_VERIFIED",
+   "effect": false,
+   "intent": "bill_query",
+   "precheck": "FAILED_VERIFIED",
+   "precheck_reason": null,
+   "state": "named"
+  },
+  {
+   "after:bill_none": "FAILED_VERIFIED",
+   "after:bill_other": "SUCCESS",
+   "after:bill_same": "SUCCESS",
+   "after:empty": "FAILED_VERIFIED",
+   "after:named": "FAILED_VERIFIED",
+   "after:other_grow": "FAILED_VERIFIED",
+   "after:other_plus_new": "FAILED_VERIFIED",
+   "after:stock_only": "FAILED_VERIFIED",
+   "effect": false,
+   "intent": "bill_query",
+   "precheck": "FAILED_VERIFIED",
+   "precheck_reason": null,
+   "state": "other_plus_new"
+  },
+  {
+   "after:bill_none": "ALREADY_SATISFIED",
+   "after:bill_other": "ALREADY_SATISFIED",
+   "after:bill_same": "ALREADY_SATISFIED",
+   "after:empty": "ALREADY_SATISFIED",
+   "after:named": "ALREADY_SATISFIED",
+   "after:other_grow": "ALREADY_SATISFIED",
+   "after:other_plus_new": "ALREADY_SATISFIED",
+   "after:stock_only": "ALREADY_SATISFIED",
+   "effect": true,
+   "intent": "bill_query",
+   "precheck": "ALREADY_SATISFIED",
+   "precheck_reason": null,
+   "state": "bill_same"
+  },
+  {
+   "after:bill_none": "ALREADY_SATISFIED",
+   "after:bill_other": "ALREADY_SATISFIED",
+   "after:bill_same": "ALREADY_SATISFIED",
+   "after:empty": "ALREADY_SATISFIED",
+   "after:named": "ALREADY_SATISFIED",
+   "after:other_grow": "ALREADY_SATISFIED",
+   "after:other_plus_new": "ALREADY_SATISFIED",
+   "after:stock_only": "ALREADY_SATISFIED",
+   "effect": true,
+   "intent": "bill_query",
+   "precheck": "ALREADY_SATISFIED",
+   "precheck_reason": null,
+   "state": "bill_other"
+  },
+  {
+   "after:bill_none": "FAILED_VERIFIED",
+   "after:bill_other": "SUCCESS",
+   "after:bill_same": "SUCCESS",
+   "after:empty": "FAILED_VERIFIED",
+   "after:named": "FAILED_VERIFIED",
+   "after:other_grow": "FAILED_VERIFIED",
+   "after:other_plus_new": "FAILED_VERIFIED",
+   "after:stock_only": "FAILED_VERIFIED",
+   "effect": false,
+   "intent": "bill_query",
+   "precheck": "FAILED_VERIFIED",
+   "precheck_reason": null,
+   "state": "bill_none"
+  },
+  {
+   "after:bill_none": "FAILED_VERIFIED",
+   "after:bill_other": "SUCCESS",
+   "after:bill_same": "SUCCESS",
+   "after:empty": "FAILED_VERIFIED",
+   "after:named": "FAILED_VERIFIED",
+   "after:other_grow": "FAILED_VERIFIED",
+   "after:other_plus_new": "FAILED_VERIFIED",
+   "after:stock_only": "FAILED_VERIFIED",
+   "effect": false,
+   "intent": "bill_noquery",
+   "precheck": "FAILED_VERIFIED",
+   "precheck_reason": null,
+   "state": "empty"
+  },
+  {
+   "after:bill_none": "FAILED_VERIFIED",
+   "after:bill_other": "SUCCESS",
+   "after:bill_same": "SUCCESS",
+   "after:empty": "FAILED_VERIFIED",
+   "after:named": "FAILED_VERIFIED",
+   "after:other_grow": "FAILED_VERIFIED",
+   "after:other_plus_new": "FAILED_VERIFIED",
+   "after:stock_only": "FAILED_VERIFIED",
+   "effect": false,
+   "intent": "bill_noquery",
+   "precheck": "FAILED_VERIFIED",
+   "precheck_reason": null,
+   "state": "stock_only"
+  },
+  {
+   "after:bill_none": "FAILED_VERIFIED",
+   "after:bill_other": "SUCCESS",
+   "after:bill_same": "SUCCESS",
+   "after:empty": "FAILED_VERIFIED",
+   "after:named": "FAILED_VERIFIED",
+   "after:other_grow": "FAILED_VERIFIED",
+   "after:other_plus_new": "FAILED_VERIFIED",
+   "after:stock_only": "FAILED_VERIFIED",
+   "effect": false,
+   "intent": "bill_noquery",
+   "precheck": "FAILED_VERIFIED",
+   "precheck_reason": null,
+   "state": "other_grow"
+  },
+  {
+   "after:bill_none": "FAILED_VERIFIED",
+   "after:bill_other": "SUCCESS",
+   "after:bill_same": "SUCCESS",
+   "after:empty": "FAILED_VERIFIED",
+   "after:named": "FAILED_VERIFIED",
+   "after:other_grow": "FAILED_VERIFIED",
+   "after:other_plus_new": "FAILED_VERIFIED",
+   "after:stock_only": "FAILED_VERIFIED",
+   "effect": false,
+   "intent": "bill_noquery",
+   "precheck": "FAILED_VERIFIED",
+   "precheck_reason": null,
+   "state": "named"
+  },
+  {
+   "after:bill_none": "FAILED_VERIFIED",
+   "after:bill_other": "SUCCESS",
+   "after:bill_same": "SUCCESS",
+   "after:empty": "FAILED_VERIFIED",
+   "after:named": "FAILED_VERIFIED",
+   "after:other_grow": "FAILED_VERIFIED",
+   "after:other_plus_new": "FAILED_VERIFIED",
+   "after:stock_only": "FAILED_VERIFIED",
+   "effect": false,
+   "intent": "bill_noquery",
+   "precheck": "FAILED_VERIFIED",
+   "precheck_reason": null,
+   "state": "other_plus_new"
+  },
+  {
+   "after:bill_none": "ALREADY_SATISFIED",
+   "after:bill_other": "ALREADY_SATISFIED",
+   "after:bill_same": "ALREADY_SATISFIED",
+   "after:empty": "ALREADY_SATISFIED",
+   "after:named": "ALREADY_SATISFIED",
+   "after:other_grow": "ALREADY_SATISFIED",
+   "after:other_plus_new": "ALREADY_SATISFIED",
+   "after:stock_only": "ALREADY_SATISFIED",
+   "effect": true,
+   "intent": "bill_noquery",
+   "precheck": "ALREADY_SATISFIED",
+   "precheck_reason": null,
+   "state": "bill_same"
+  },
+  {
+   "after:bill_none": "ALREADY_SATISFIED",
+   "after:bill_other": "ALREADY_SATISFIED",
+   "after:bill_same": "ALREADY_SATISFIED",
+   "after:empty": "ALREADY_SATISFIED",
+   "after:named": "ALREADY_SATISFIED",
+   "after:other_grow": "ALREADY_SATISFIED",
+   "after:other_plus_new": "ALREADY_SATISFIED",
+   "after:stock_only": "ALREADY_SATISFIED",
+   "effect": true,
+   "intent": "bill_noquery",
+   "precheck": "ALREADY_SATISFIED",
+   "precheck_reason": null,
+   "state": "bill_other"
+  },
+  {
+   "after:bill_none": "FAILED_VERIFIED",
+   "after:bill_other": "SUCCESS",
+   "after:bill_same": "SUCCESS",
+   "after:empty": "FAILED_VERIFIED",
+   "after:named": "FAILED_VERIFIED",
+   "after:other_grow": "FAILED_VERIFIED",
+   "after:other_plus_new": "FAILED_VERIFIED",
+   "after:stock_only": "FAILED_VERIFIED",
+   "effect": false,
+   "intent": "bill_noquery",
+   "precheck": "FAILED_VERIFIED",
+   "precheck_reason": null,
+   "state": "bill_none"
+  }
+ ]
+}

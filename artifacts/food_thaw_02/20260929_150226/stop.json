@@ -1,0 +1,50 @@
+{
+  "started_utc": "2026-09-29T09:36:01.987497+00:00",
+  "pids_before": [
+    25456
+  ],
+  "focus_calls": 0,
+  "rimapi_reachable": true,
+  "tick_probe": {
+    "valid": true,
+    "reason": null,
+    "samples": 3,
+    "window_s": 10.08,
+    "ticks": 3628,
+    "tps": 359.9,
+    "segment_tps_min": 359.9,
+    "segment_tps_max": 360.0,
+    "first_tick": 388564,
+    "last_tick": 392192,
+    "samples_raw": [
+      {
+        "utc": "2026-09-29T09:36:02.632826+00:00",
+        "ok": true,
+        "tick": 388564,
+        "paused": false,
+        "speed": null
+      },
+      {
+        "utc": "2026-09-29T09:36:07.676351+00:00",
+        "ok": true,
+        "tick": 390379,
+        "paused": false,
+        "speed": null
+      },
+      {
+        "utc": "2026-09-29T09:36:12.712802+00:00",
+        "ok": true,
+        "tick": 392192,
+        "paused": false,
+        "speed": null
+      }
+    ],
+    "advancing": true
+  },
+  "quit_result": "ACCEPTED_PENDING",
+  "exited_gracefully": true,
+  "pids_after": [],
+  "result": "STOPPED",
+  "elapsed_s": 13.5,
+  "finished_utc": "2026-09-29T09:36:15.497045+00:00"
+}

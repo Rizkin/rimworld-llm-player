@@ -306,6 +306,15 @@ class GrowingZoneCreateRequest(StrictDto):
     name: StrictStr | None = None
 
 
+class GrowingZoneCreateWireRequest(StrictDto):
+    """ADR-V2_1-FOOD-THAW-02: RIMAPI CreateGrowingZoneRequestDto has no name; plant is an exact Core defName."""
+
+    map_id: StrictInt
+    point_a: IntVec3
+    point_b: IntVec3
+    plant_def: Literal["Plant_Potato", "Plant_Rice", "Plant_Corn"]
+
+
 class BlueprintCell(StrictDto):
     def_name: StrictStr
     rel_x: StrictInt
@@ -352,6 +361,12 @@ class BillAddRequest(StrictDto):
     repeat_mode: BillRepeatMode | None = None
     repeat_count: StrictInt | None = None
     suspended: StrictBool | None = None
+
+
+class BillAddMealRequest(BillAddRequest):
+    """ADR-V2_1-FOOD-THAW-02: RIMAPI does not check recipe-vs-table, so the recipe is allowlisted locally."""
+
+    recipe_def_name: Literal["CookMealSimple"]
 
 
 class BillAddQuery(StrictDto):

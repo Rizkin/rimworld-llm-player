@@ -4,6 +4,13 @@ from __future__ import annotations
 
 from typing import Any
 
+from rimplayer.food_thaw import (
+    MEAL_BILL_RECIPE,
+    food_thaw_02_enabled,
+    growing_zone_body,
+    meal_bill_present,
+    select_meal_bill_table,
+)
 from rimplayer.intents import ActionIntent, intent
 from rimplayer.models import ActionClass, EnvironmentClass, Priority
 from rimplayer.planner.semantic_registry import get_tool, reserved_work_issue
@@ -153,13 +160,13 @@ def _expand_crops(proposal: SemanticProposal, state: ColonyState, source: str) -
                     kind="growing_zone_create",
                     semantic="growing_zone_create",
                     args={
-                        "body": {
-                            "map_id": state.map_id or 0,
-                            "point_a": point_a,
-                            "point_b": point_b,
-                            "plant_def": plant,
-                            "name": farm.name,
-                        }
+                        "body": growing_zone_body(
+                            map_id=state.map_id or 0,
+                            point_a=point_a,
+                            point_b=point_b,
+                            plant_def=plant,
+                            name=farm.name,
+                        )
                     },
                     created_game_tick=state.game_tick,
                     action_class=ActionClass.DESIGNATION,
@@ -178,6 +185,8 @@ def _change_crop_mix(proposal: SemanticProposal, state: ColonyState, source: str
 
 def _increase_meal_production(state: ColonyState, source: str) -> list[ActionIntent]:
     intents = _work_family(state, source, "Cooking", priority=1, key="meals")
+    if food_thaw_02_enabled():
+        return intents + _meal_bill_intents(state, source)
     if any(b.get("recipe_def_name") == "CookMealSimple" for b in state.bills):
         return intents
     stove = next((b for b in state.buildings if "stove" in str(b.get("def_name", "")).lower()), None)
@@ -195,6 +204,29 @@ def _increase_meal_production(state: ColonyState, source: str) -> list[ActionInt
         )
     )
     return intents
+
+
+def _meal_bill_intents(state: ColonyState, source: str) -> list[ActionIntent]:
+    """FOOD-THAW-02 §3.4: the controller picks the work table from its own read; the model never does."""
+    if meal_bill_present(state):
+        return []
+    table_id = select_meal_bill_table(state)
+    if table_id is None:
+        return []
+    return [
+        intent(
+            source=source,
+            priority=Priority.P8_STRATEGIC,
+            kind="bill_add",
+            semantic="bill_add",
+            args={
+                "body": {"recipe_def_name": MEAL_BILL_RECIPE, "repeat_mode": "Forever"},
+                "query": {"building_id": table_id},
+            },
+            created_game_tick=state.game_tick,
+            idempotency_key=f"strategy:meal-bill:{table_id}",
+        )
+    ]
 
 
 def _start_hunting(state: ColonyState, source: str) -> list[ActionIntent]:

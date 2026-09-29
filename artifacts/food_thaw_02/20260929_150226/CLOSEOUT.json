@@ -1,0 +1,41 @@
+{
+  "schema": "FOOD_THAW_02_CLOSEOUT_V1",
+  "adr": "docs/adr/ADR-V2_1-FOOD-THAW-02.md",
+  "adr_status": "ACCEPTED (user GO 2026-09-29; live acceptance pending)",
+  "flag": {"name": "food_thaw_02_enabled", "env": "FOOD_THAW_02_ENABLED", "default": false},
+  "baseline_commit": "3976ca6",
+  "implemented": {
+    "growing_zone_create": [
+      "name no longer sent (flag ON); production plant 'Rice' -> 'Plant_Rice'",
+      "wire DTO GrowingZoneCreateWireRequest: plant_def Literal[Plant_Potato, Plant_Rice, Plant_Corn], extra=forbid",
+      "verifier: identity = response data.zone.id (fallback: exactly one new Zone_Growing id); precheck only for the zone this idempotency key created; effect from /map/zones membership"
+    ],
+    "bill_add_B_C10": [
+      "food_thaw.select_meal_bill_table: ElectricStove > FueledStove > Campfire, lowest id, bills_count < 15, int non-bool id",
+      "capability_router._increase_meal_production attaches query building_id from the selector (flag ON)",
+      "BillAddMealRequest: recipe_def_name Literal[CookMealSimple] (flag ON)",
+      "verifier: per-building already-satisfied; load_id readback effect, None when bills are stale"
+    ]
+  },
+  "kept_hidden": {
+    "tools": ["increase_meal_production", "prioritize_food_infrastructure"],
+    "reason": "work-table and bill rows never observed live (0 work tables on every pinned save, again [] in this run): LP-03a/LP-03b NOT_EXERCISED_NO_WORKTABLE; RIMAPI does not check recipe-vs-table; un-hiding changes the Needle catalogue (hierarchy)"
+  },
+  "live": {
+    "run": "artifacts/food_thaw_02/20260929_150226/LIVE_SUMMARY.json",
+    "verdict_LP01": "PASS",
+    "verdict_LP02": "OBSERVED (partial 22-cell zone from a 64-cell rectangle; overlap refusal visible)",
+    "verdict_LP03": "NOT_EXERCISED_NO_WORKTABLE",
+    "ticks_per_s": 356.7,
+    "ticks_per_s_at_stop": 359.9,
+    "wall_clock_after_lock_s": 140.5,
+    "new_finding": "GET /api/v1/map/zone/growing ignores zone_id (MapController reads zoneId via RequestParser.GetMapId; live zone_id=2 returned zone 0)"
+  },
+  "gates": {
+    "ruff": {"before": 0, "after": 0},
+    "mypy_src_rimplayer_errors": {"before": 11, "after": 11},
+    "pytest": {"before": "0 failed / 1984 passed / 2 skipped", "after": "0 failed / 2025 passed / 1 skipped"},
+    "check_project_state": "PASS"
+  },
+  "open_questions": ["OQ-1 partial zones / analyst candidates overlapping existing zones", "OQ-2 identity memory not persisted across restarts", "OQ-3 day0 bill table pick", "OQ-4 qualification harness _grow_verify"]
+}

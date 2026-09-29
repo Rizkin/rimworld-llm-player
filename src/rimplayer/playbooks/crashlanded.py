@@ -5,6 +5,7 @@ import re
 from collections.abc import Iterable
 from typing import Any
 
+from rimplayer.food_thaw import growing_zone_body
 from rimplayer.intents import ActionIntent, intent
 from rimplayer.map_analyst import MapAnalyst
 from rimplayer.models import ActionClass, ActionResult, EnvironmentClass, Priority
@@ -119,13 +120,13 @@ class CrashlandedDay0:
                     kind="growing_zone_create",
                     semantic="growing_zone_create",
                     args={
-                        "body": {
-                            "map_id": state.map_id or 0,
-                            "point_a": a,
-                            "point_b": b,
-                            "plant_def": "Plant_Potato",
-                            "name": "farm_A",
-                        }
+                        "body": growing_zone_body(
+                            map_id=state.map_id or 0,
+                            point_a=a,
+                            point_b=b,
+                            plant_def="Plant_Potato",
+                            name="farm_A",
+                        )
                     },
                     created_game_tick=tick,
                     action_class=ActionClass.DESIGNATION,

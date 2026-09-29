@@ -17,6 +17,7 @@ from rimplayer.authorization import AuthorizationError, authorize, mutation_for_
 from rimplayer.config import Settings
 from rimplayer.demo_start import ensure_playing_colony
 from rimplayer.executor import ActionExecutor
+from rimplayer.food_thaw import growing_zone_body
 from rimplayer.intents import ActionIntent, intent
 from rimplayer.launcher import (
     USER_LUDEON_CONFIG,
@@ -642,13 +643,13 @@ async def _run_live_actions(
             kind="growing_zone_create",
             semantic="growing_zone_create",
             args={
-                "body": {
-                    "map_id": map_id,
-                    "point_a": ga,
-                    "point_b": gb,
-                    "plant_def": "Plant_Potato",
-                    "name": grow_name,
-                }
+                "body": growing_zone_body(
+                    map_id=map_id,
+                    point_a=ga,
+                    point_b=gb,
+                    plant_def="Plant_Potato",
+                    name=grow_name,
+                )
             },
             created_game_tick=observer.state.game_tick,
             action_class=ActionClass.DESIGNATION,

@@ -1,0 +1,272 @@
+{
+  "schema": "FOOD_THAW_02_ZONE_PROBE_V1",
+  "started_utc": "2026-09-29T09:35:53.091183+00:00",
+  "source": "food_thaw_02_live",
+  "focus_calls": 0,
+  "posts_sent": 2,
+  "steps": {
+    "A_create": {
+      "intent_id": "8fc8dd23-47de-4561-89e7-be34e613c84a",
+      "idempotency_key": "strategy:expand-crops:farm_A",
+      "args": {
+        "body": {
+          "map_id": 0,
+          "point_a": {
+            "x": 125,
+            "y": 0,
+            "z": 122
+          },
+          "point_b": {
+            "x": 132,
+            "y": 0,
+            "z": 129
+          },
+          "plant_def": "Plant_Rice"
+        }
+      },
+      "result": "SUCCESS",
+      "outcome_class": "VERIFIED_EFFECT",
+      "api_error": null,
+      "response_data": {
+        "zone": {
+          "id": 2,
+          "cells_count": 22,
+          "label": "Growing zone 2",
+          "base_label": "Growing zone"
+        },
+        "plant_def_name": "Plant_Rice",
+        "plant_count": 0,
+        "def_expected_yield": 0,
+        "expected_yield": 0,
+        "infected_count": 0,
+        "growth_progress": 0.0,
+        "is_sowing": true,
+        "soil_type": "Soil",
+        "fertility": 1.0,
+        "has_dying": false,
+        "has_dying_from_pollution": false,
+        "has_dying_from_no_pollution": false
+      },
+      "post_sent": true,
+      "verifier_identity": 2,
+      "zones_after": [
+        {
+          "id": 0,
+          "cells_count": 64,
+          "label": "Growing zone 1",
+          "base_label": "Growing zone",
+          "type": "Zone_Growing"
+        },
+        {
+          "id": 1,
+          "cells_count": 36,
+          "label": "stockpile_A",
+          "base_label": "Stockpile zone",
+          "type": "Zone_Stockpile"
+        },
+        {
+          "id": 2,
+          "cells_count": 22,
+          "label": "Growing zone 2",
+          "base_label": "Growing zone",
+          "type": "Zone_Growing"
+        }
+      ],
+      "zone_growing_read": {
+        "route": "/api/v1/map/zone/growing",
+        "query": {
+          "map_id": 0,
+          "zone_id": 2
+        },
+        "ok": true,
+        "error": null,
+        "data": {
+          "zone": {
+            "id": 0,
+            "cells_count": 64,
+            "label": "Growing zone 1",
+            "base_label": "Growing zone"
+          },
+          "plant_def_name": "Plant_Rice",
+          "plant_count": 64,
+          "def_expected_yield": 384,
+          "expected_yield": 304,
+          "infected_count": 0,
+          "growth_progress": 0.8577813,
+          "is_sowing": false,
+          "soil_type": "Soil",
+          "fertility": 1.0,
+          "has_dying": false,
+          "has_dying_from_pollution": false,
+          "has_dying_from_no_pollution": false
+        }
+      },
+      "new_growing_ids": [
+        2
+      ],
+      "farm_summary": {
+        "total_growing_zones": 2,
+        "total_plants": 64,
+        "total_expected_yield": 308,
+        "total_infected_plants": 0,
+        "growth_progress_average": 54.898,
+        "crop_types": [
+          {
+            "plant_def_name": "Plant_Rice",
+            "plant_label": "rice plant",
+            "plant_category": "Crop",
+            "total_plants": 64,
+            "harvestable_plants": 64,
+            "expected_yield": 308,
+            "infected_count": 0,
+            "growth_progress_average": 54.898,
+            "days_until_harvest": 0.0,
+            "is_fully_grown": false,
+            "is_harvestable": true,
+            "zone_id": 0
+          }
+        ]
+      }
+    },
+    "B_same_key": {
+      "intent_id": "8fc8dd23-47de-4561-89e7-be34e613c84a-again",
+      "idempotency_key": "strategy:expand-crops:farm_A",
+      "args": {
+        "body": {
+          "map_id": 0,
+          "point_a": {
+            "x": 125,
+            "y": 0,
+            "z": 122
+          },
+          "point_b": {
+            "x": 132,
+            "y": 0,
+            "z": 129
+          },
+          "plant_def": "Plant_Rice"
+        }
+      },
+      "result": "ALREADY_SATISFIED",
+      "outcome_class": "UNCHANGED",
+      "api_error": null,
+      "response_data": null,
+      "post_sent": false,
+      "verifier_identity": null
+    },
+    "C_overlap_new_key": {
+      "intent_id": "8fc8dd23-47de-4561-89e7-be34e613c84a-newkey",
+      "idempotency_key": "strategy:expand-crops:farm_A:overlap",
+      "args": {
+        "body": {
+          "map_id": 0,
+          "point_a": {
+            "x": 125,
+            "y": 0,
+            "z": 122
+          },
+          "point_b": {
+            "x": 132,
+            "y": 0,
+            "z": 129
+          },
+          "plant_def": "Plant_Rice"
+        }
+      },
+      "result": "REJECTED",
+      "outcome_class": "GAME_REJECTED",
+      "api_error": "No free cells in the requested 64-cell rectangle (64 already belong to another zone, 0 out of bounds). The area likely overlaps an existing zone \u2014 a zone for 'Plant_Rice' may already exist here.",
+      "response_data": null,
+      "post_sent": true,
+      "verifier_identity": null
+    },
+    "D_flag_off_precheck": {
+      "classification": "ALREADY_SATISFIED",
+      "note": "HEAD behaviour: any Zone_Growing satisfies a new-key request (no POST sent)"
+    }
+  },
+  "food_thaw_02_enabled": true,
+  "zones_before": [
+    {
+      "id": 0,
+      "cells_count": 64,
+      "label": "Growing zone 1",
+      "base_label": "Growing zone",
+      "type": "Zone_Growing"
+    },
+    {
+      "id": 1,
+      "cells_count": 36,
+      "label": "stockpile_A",
+      "base_label": "Stockpile zone",
+      "type": "Zone_Stockpile"
+    }
+  ],
+  "work_tables": {
+    "ok": true,
+    "error": null,
+    "rows": []
+  },
+  "farm_candidates": [
+    {
+      "name": "farm_A",
+      "valid": true,
+      "cells": 64
+    },
+    {
+      "name": "farm_B",
+      "valid": true,
+      "cells": 64
+    }
+  ],
+  "wire_body": {
+    "map_id": 0,
+    "point_a": {
+      "x": 125,
+      "y": 0,
+      "z": 122
+    },
+    "point_b": {
+      "x": 132,
+      "y": 0,
+      "z": 129
+    },
+    "plant_def": "Plant_Rice"
+  },
+  "zones_final": [
+    {
+      "id": 0,
+      "cells_count": 64,
+      "label": "Growing zone 1",
+      "base_label": "Growing zone",
+      "type": "Zone_Growing"
+    },
+    {
+      "id": 1,
+      "cells_count": 36,
+      "label": "stockpile_A",
+      "base_label": "Stockpile zone",
+      "type": "Zone_Stockpile"
+    },
+    {
+      "id": 2,
+      "cells_count": 22,
+      "label": "Growing zone 2",
+      "base_label": "Growing zone",
+      "type": "Zone_Growing"
+    }
+  ],
+  "checks": {
+    "A_post_sent": true,
+    "A_response_is_growing_zone_dto": true,
+    "A_identity_from_response": true,
+    "A_identity_in_readback": true,
+    "A_success_verified": true,
+    "A_name_not_sent": true,
+    "B_already_satisfied_no_post": true,
+    "C_overlap_rejected_visible": true,
+    "D_head_bug_reproduced": true
+  },
+  "result": "SEQUENCE_DONE",
+  "finished_utc": "2026-09-29T09:36:00.929999+00:00"
+}

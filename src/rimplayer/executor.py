@@ -212,6 +212,8 @@ class ActionExecutor:
         skip_after = is_lifecycle and intent.semantic in {"save_game", "quit_game"}
         if transport_result.envelope is not None:
             self.last_response_data = transport_result.envelope.data
+            if transport_result.category == TransportCategory.TRANSPORT_SUCCESS:
+                self.verifier.note_response(intent, transport_result.envelope.data)
         fresh_readback = intent.semantic in FRESH_READBACK_SEMANTICS
         fresh_effect: bool | None = None
         readback_category: str | None = None

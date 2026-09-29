@@ -3,6 +3,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
+from rimplayer.food_thaw import food_thaw_02_enabled, growing_zone_body
 from rimplayer.intents import ActionIntent, intent
 from rimplayer.models import ActionClass, EnvironmentClass, FoodBand, Priority
 from rimplayer.playbooks.crashlanded import forbiddable_unforbid_target, nearest_weapon_id
@@ -376,13 +377,13 @@ def _expand_crop_intent(state: ColonyState, tick: int) -> ActionIntent | None:
             kind="growing_zone_create",
             semantic="growing_zone_create",
             args={
-                "body": {
-                    "map_id": state.map_id or 0,
-                    "point_a": {"x": ax, "y": 0, "z": az},
-                    "point_b": {"x": bx, "y": 0, "z": bz},
-                    "plant_def": "Rice",
-                    "name": name,
-                }
+                "body": growing_zone_body(
+                    map_id=state.map_id or 0,
+                    point_a={"x": ax, "y": 0, "z": az},
+                    point_b={"x": bx, "y": 0, "z": bz},
+                    plant_def="Plant_Rice" if food_thaw_02_enabled() else "Rice",
+                    name=name,
+                )
             },
             created_game_tick=tick,
             action_class=ActionClass.DESIGNATION,

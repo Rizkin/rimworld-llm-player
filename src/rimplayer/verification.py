@@ -1,8 +1,16 @@
 from __future__ import annotations
 
+from collections import OrderedDict
 from collections.abc import Callable
 from typing import Any
 
+from rimplayer.food_thaw import (
+    bill_load_id,
+    food_thaw_02_enabled,
+    growing_zone_identity,
+    growing_zone_ids,
+    strict_int,
+)
 from rimplayer.intents import ActionIntent
 from rimplayer.models import (
     FACTION_INFO_DIALOG_TYPE,
@@ -37,6 +45,8 @@ COMPLETION_READBACK_KINDS = frozenset({"goto", "medical_tend", "equip"})
 # The observer caches these fields for up to a strategic interval, so after-state proof must
 # come from a fresh targeted re-read, never the cached ColonyState.
 FRESH_READBACK_SEMANTICS = frozenset({"set_work_priority", "set_forbidden", "set_research"})
+# ADR-V2_1-FOOD-THAW-02 §3.3: bounded response-identity memory.
+IDENTITY_MEMORY_MAX = 256
 
 
 def zone_matches_name(zone: dict[str, Any], name: object) -> bool:
@@ -84,6 +94,63 @@ def prefer_realtime_route(route: str, reports: list[CacheEndpointReport]) -> str
 class Verifier:
     def __init__(self, cache_reports: list[CacheEndpointReport] | None = None) -> None:
         self.cache_reports = cache_reports or []
+        self._identity_by_intent: OrderedDict[str, int] = OrderedDict()
+        self._identity_by_key: OrderedDict[str, int] = OrderedDict()
+        self._responded: OrderedDict[str, int] = OrderedDict()
+
+    @staticmethod
+    def _remember(memory: OrderedDict[str, int], key: str, value: int) -> None:
+        memory.pop(key, None)
+        memory[key] = value
+        while len(memory) > IDENTITY_MEMORY_MAX:
+            memory.popitem(last=False)
+
+    def _forget(self, intent: ActionIntent) -> None:
+        self._identity_by_intent.pop(intent.intent_id, None)
+        self._identity_by_key.pop(intent.idempotency_key, None)
+
+    def note_response(self, intent: ActionIntent, data: object) -> None:
+        """Record the created object's id from a successful mutation response (FOOD-THAW-02 only)."""
+        if not food_thaw_02_enabled() or intent.kind not in {"growing_zone_create", "bill_add"}:
+            return
+        self._remember(self._responded, intent.intent_id, 1)
+        identity: int | None = None
+        if intent.kind == "growing_zone_create":
+            parsed = growing_zone_identity(data)
+            identity = parsed[0] if parsed is not None else None
+        elif intent.kind == "bill_add":
+            identity = bill_load_id(data)
+        if identity is None:
+            return
+        self._remember(self._identity_by_intent, intent.intent_id, identity)
+        self._remember(self._identity_by_key, intent.idempotency_key, identity)
+
+    def _zone_identity(self, intent: ActionIntent, before: ColonyState | None, after: ColonyState) -> int | None:
+        noted = self._identity_by_intent.get(intent.intent_id)
+        if noted is not None or before is None:
+            return noted
+        new_ids = set(growing_zone_ids(after)) - set(growing_zone_ids(before))
+        if len(new_ids) != 1:
+            return None
+        zone_id = next(iter(new_ids))
+        self._remember(self._identity_by_intent, intent.intent_id, zone_id)
+        self._remember(self._identity_by_key, intent.idempotency_key, zone_id)
+        return zone_id
+
+    def _bill_on_building(self, intent: ActionIntent, state: ColonyState, *, load_id: int | None = None) -> bool:
+        args = self._args(intent)
+        building_id = strict_int(args.get("building_id"))
+        if building_id is None:
+            return False
+        for bill in state.bills or []:
+            if not isinstance(bill, dict) or strict_int(bill.get("building_id")) != building_id:
+                continue
+            if load_id is not None:
+                if strict_int(bill.get("load_id")) == load_id:
+                    return True
+            elif bill.get("recipe_def_name") == args.get("recipe_def_name"):
+                return True
+        return False
 
     def _args(self, intent: ActionIntent) -> dict[str, Any]:
         body = intent.args.get("body")
@@ -96,6 +163,20 @@ class Verifier:
         return merged
 
     def classify_acceptance(self, intent: ActionIntent, before: ColonyState, after: ColonyState) -> ActionResult:
+        if intent.kind == "growing_zone_create" and food_thaw_02_enabled():
+            # After a response the key memory holds this POST's own zone; it is not a precheck hit.
+            if intent.intent_id not in self._responded and self._already_satisfied(intent, before):
+                return ActionResult.ALREADY_SATISFIED
+            if before is after:
+                return ActionResult.ACCEPTED_PENDING
+            zone_id = self._zone_identity(intent, before, after)
+            if zone_id is not None and zone_id in growing_zone_ids(before):
+                # A zone that already existed is not proof this POST created anything.
+                self._forget(intent)
+                return ActionResult.ACCEPTED_PENDING
+            if zone_id is not None and zone_id in growing_zone_ids(after):
+                return ActionResult.SUCCESS
+            return ActionResult.ACCEPTED_PENDING
         if intent.action_class == ActionClass.IMMEDIATE:
             if self._already_satisfied(intent, before):
                 return ActionResult.ALREADY_SATISFIED
@@ -172,6 +253,10 @@ class Verifier:
         if kind == "stockpile_create":
             return any(zone_matches_name(zone, args.get("name")) for zone in state.zones)
         if kind == "growing_zone_create":
+            if food_thaw_02_enabled():
+                # Only the zone this idempotency key created counts, never "any growing zone".
+                zone_id = self._identity_by_key.get(intent.idempotency_key)
+                return zone_id is not None and zone_id in growing_zone_ids(state)
             wanted = args.get("name")
             return any(
                 zone_matches_name(zone, wanted)
@@ -179,6 +264,8 @@ class Verifier:
                 for zone in state.zones
             )
         if kind == "bill_add":
+            if food_thaw_02_enabled():
+                return self._bill_on_building(intent, state)
             return any(
                 bill.get("recipe_def_name") == args.get("recipe_def_name") for bill in state.bills
             )
@@ -262,6 +349,8 @@ class Verifier:
             if kind == "close_faction_info_dialog":
                 open_now = faction_info_dialog_open(state)
                 return None if open_now is None else not open_now
+            if kind in {"growing_zone_create", "bill_add"} and food_thaw_02_enabled():
+                return self._food_thaw_02_effect(intent, state)
             if kind in STATE_READBACK_KINDS:
                 return self._already_satisfied(intent, state)
             if kind in COMPLETION_READBACK_KINDS:
@@ -276,6 +365,20 @@ class Verifier:
         except (KeyError, TypeError, ValueError):
             return None
         return None
+
+    def _food_thaw_02_effect(self, intent: ActionIntent, state: ColonyState) -> bool | None:
+        """Identity readback. Before a response: the pre-POST baseline. After: None unless proven."""
+        identity = self._identity_by_intent.get(intent.intent_id)
+        if intent.intent_id not in self._responded:
+            if intent.kind == "growing_zone_create" and identity is not None:
+                return identity in growing_zone_ids(state)
+            return self._already_satisfied(intent, state)
+        if intent.kind == "growing_zone_create":
+            return None if identity is None else identity in growing_zone_ids(state)
+        if identity is not None and self._bill_on_building(intent, state, load_id=identity):
+            return True
+        # Bills are a strategic (cached) read: absence right after the POST is not proof.
+        return True if self._bill_on_building(intent, state) else None
 
     def _forbidden_readback(self, intent: ActionIntent, state: ColonyState) -> bool | None:
         """All requested rows read back as requested -> True; none -> False; mixed/missing -> None."""

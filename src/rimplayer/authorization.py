@@ -5,9 +5,11 @@ from typing import Any
 
 from pydantic import BaseModel, RootModel, ValidationError
 
+from rimplayer.food_thaw import food_thaw_02_enabled
 from rimplayer.models import (
     FACTION_INFO_DIALOG_TYPE,
     BedRestRequest,
+    BillAddMealRequest,
     BillAddQuery,
     BillAddRequest,
     BillSuspendRequest,
@@ -26,6 +28,7 @@ from rimplayer.models import (
     GameSpeedQuery,
     GameStartRequest,
     GrowingZoneCreateRequest,
+    GrowingZoneCreateWireRequest,
     JsonBoolBody,
     MedicalTendRequest,
     NameFactionAndSettlementRequest,
@@ -443,6 +446,12 @@ _register(
     )
 )
 
+# ADR-V2_1-FOOD-THAW-02 §3.2/§3.4: stricter wire DTOs, active only with food_thaw_02_enabled.
+_FOOD_THAW_02_MODELS: dict[str, type[BaseModel]] = {
+    "growing_zone_create": GrowingZoneCreateWireRequest,
+    "bill_add": BillAddMealRequest,
+}
+
 DIAGNOSTIC_GET_ROUTES: frozenset[tuple[str, str]] = frozenset(
     {("GET", "/api/v1/cache/status")}
 )
@@ -496,6 +505,8 @@ def authorize(
             f"source {source!r} may not emit {semantic!r}; permitted {sorted(permitted_sources)}"
         )
     request_model = allowed.request_model_for(semantic)
+    if food_thaw_02_enabled():
+        request_model = _FOOD_THAW_02_MODELS.get(semantic, request_model)
     query_payload = dict(query or {})
     dumped_query: dict[str, Any] | None = None
     if issubclass(request_model, RootModel):

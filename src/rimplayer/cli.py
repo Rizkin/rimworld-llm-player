@@ -18,6 +18,7 @@ from rimplayer.config import AiMode, Settings, get_settings, reset_settings
 from rimplayer.config import rimapi_candidate_urls as doctor_rimapi_candidate_urls
 from rimplayer.diagnostic.stages import STAGE_NAMES as DIAGNOSE_STAGES
 from rimplayer.executor import ActionExecutor, ExecutorContext
+from rimplayer.food_thaw import growing_zone_body, set_food_thaw_02_enabled
 from rimplayer.intents import ActionIntent, intent
 from rimplayer.launcher import (
     Launcher,
@@ -280,6 +281,7 @@ def _apply_run_flags(ns: argparse.Namespace, settings: Settings) -> Settings:
 def _runtime(
     settings: Settings,
 ) -> tuple[Transport, Ledger, Observer, ActionExecutor, Lifecycle, SaveManager, Watchdog, MapAnalyst]:
+    set_food_thaw_02_enabled(settings.food_thaw_02_enabled)
     transport = Transport(settings.rimapi_url)
     ledger = Ledger(settings.db_path(), settings)
     cache = WorldCache(transport)
@@ -933,13 +935,13 @@ async def _live_write_probe(
                 kind="growing_zone_create",
                 semantic="growing_zone_create",
                 args={
-                    "body": {
-                        "map_id": map_id,
-                        "point_a": ga,
-                        "point_b": gb,
-                        "plant_def": "Plant_Potato",
-                        "name": "probe_farm",
-                    }
+                    "body": growing_zone_body(
+                        map_id=map_id,
+                        point_a=ga,
+                        point_b=gb,
+                        plant_def="Plant_Potato",
+                        name="probe_farm",
+                    )
                 },
                 created_game_tick=state.game_tick,
                 action_class=ActionClass.DESIGNATION,
