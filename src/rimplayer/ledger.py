@@ -587,6 +587,23 @@ CREATE TABLE IF NOT EXISTS zone_footprints (
     created_at TEXT NOT NULL,
     UNIQUE (save_identity, map_id, zone_id)
 );
+CREATE TABLE IF NOT EXISTS steward_decisions (
+    decision_id TEXT PRIMARY KEY,
+    run_id TEXT,
+    game_tick INTEGER NOT NULL,
+    rule_id TEXT NOT NULL,
+    event TEXT NOT NULL,
+    target_json TEXT NOT NULL,
+    evidence_json TEXT NOT NULL,
+    desired_effect TEXT NOT NULL,
+    owning_commitment_id TEXT,
+    intent_id TEXT,
+    idempotency_key TEXT,
+    result TEXT,
+    outcome_class TEXT,
+    created_at TEXT NOT NULL,
+    updated_at TEXT
+);
 """
 
 
@@ -912,6 +929,51 @@ class Ledger:
                 (save_identity, map_id, zone_id),
             )
             self._conn.commit()
+
+    def record_steward_decision(self, row: dict[str, Any]) -> None:
+        """One Phase 3B StewardDecision (or lease/stuck event); kept apart from controller actions."""
+        with self._lock:
+            self._conn.execute(
+                """
+                INSERT OR REPLACE INTO steward_decisions(
+                    decision_id, run_id, game_tick, rule_id, event, target_json, evidence_json,
+                    desired_effect, owning_commitment_id, intent_id, idempotency_key, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    row["decision_id"],
+                    row.get("run_id"),
+                    row["game_tick"],
+                    row["rule_id"],
+                    row["event"],
+                    row["target_json"],
+                    row["evidence_json"],
+                    row["desired_effect"],
+                    row.get("owning_commitment_id"),
+                    row.get("intent_id"),
+                    row.get("idempotency_key"),
+                    _now(),
+                ),
+            )
+            self._conn.commit()
+
+    def update_steward_decision(self, decision_id: str, *, result: str, outcome_class: str | None) -> None:
+        with self._lock:
+            self._conn.execute(
+                "UPDATE steward_decisions SET result = ?, outcome_class = ?, updated_at = ? WHERE decision_id = ?",
+                (result, outcome_class, _now(), decision_id),
+            )
+            self._conn.commit()
+
+    def steward_decisions(self, run_id: str | None = None) -> list[dict[str, Any]]:
+        with self._lock:
+            if run_id is None:
+                rows = self._conn.execute("SELECT * FROM steward_decisions ORDER BY game_tick, created_at").fetchall()
+            else:
+                rows = self._conn.execute(
+                    "SELECT * FROM steward_decisions WHERE run_id = ? ORDER BY game_tick, created_at", (run_id,)
+                ).fetchall()
+        return [dict(row) for row in rows]
 
     def add_pending(
         self,

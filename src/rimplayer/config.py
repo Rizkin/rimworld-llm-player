@@ -102,6 +102,9 @@ class Settings(BaseSettings):
     # HIERARCHY-THAW-05 §3.10: below this many food days the meal tool is added to Needle's candidates
     # whatever the retrieval domain (only while the flag is effective and a table without a meal bill exists).
     needle_meal_bill_trigger_food_days: float = 3.0
+    # Phase 3B Steward chores, one flag per admitted chore (ADR-V2_1-STEWARD-UNFORBID-01 / -BILLS-02).
+    steward_unforbid_enabled: bool = False
+    steward_bills_enabled: bool = False
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
     llm_api_mode: LlmApiMode = LlmApiMode.AUTO
     llm_reasoning_effort: str = "low"
