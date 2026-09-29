@@ -77,6 +77,12 @@ SCHEDULER_TOLERANCE_SECONDS = 1.0
 STRONG_RECOVERY_RESERVE_SECONDS = 70.0
 # Observed wall time of one soft cycle at GameLoop cadence (live spacing 25.6s).
 SOFT_CYCLE_COST_SECONDS = 26.0
+# A BLOCKING_DIALOG hold returns to the GameLoop, which re-checks the T0 deadline only on
+# its next recover() call one cycle later (Gate B 20260927_234603: up to 2.6s slip). Inside
+# the final cycle the hold waits in place so the terminal lands at the deadline.
+BLOCKING_DIALOG_FINAL_HOLD_SECONDS = SOFT_CYCLE_COST_SECONDS
+# Matches the 1s progress-detector timer.
+BLOCKING_DIALOG_HOLD_POLL_SECONDS = 1.0
 
 # Absolute-deadline stage tags for INCIDENT / telemetry.
 STOP_WAIT_API = "STOP_WAIT_API"
@@ -1833,7 +1839,10 @@ class Lifecycle:
             # Fall through as stall after one bounded wait.
 
         if paused and isinstance(blocking_types, list) and blocking_types:
-            return self._hold_incident(INCIDENT_BLOCKING_DIALOG, ctx, tick)
+            outcome = self._hold_incident(INCIDENT_BLOCKING_DIALOG, ctx, tick)
+            return await self._final_blocking_dialog_hold(
+                outcome, tick, [str(item) for item in blocking_types]
+            )
         if paused and str(ctx.get("pause_owner") or "").upper() == "OPERATOR":
             return self._hold_incident(INCIDENT_OPERATOR_PAUSE, ctx, tick)
         if paused and self._controller_pause_owned(ctx):
@@ -1935,6 +1944,59 @@ class Lifecycle:
             recorder.active.incident["incident_class"] = incident_class
             recorder.active.incident["blocking_dialog_types"] = ctx.get("blocking_dialog_types")
         return incident_class.lower()
+
+    async def _final_blocking_dialog_hold(
+        self, outcome: str, tick: int, held_types: list[str]
+    ) -> str:
+        """Read-only hold in place when the next GameLoop recover() would land past T0+180.
+
+        Ends on tick progress (recovered), a changed blocking-window set (back to the loop so
+        the dialog manager sees it), or the deadline (terminal). No mutation.
+        """
+        rem = self._remaining_global_budget_s()
+        observer = self.observer
+        if rem is None or rem > BLOCKING_DIALOG_FINAL_HOLD_SECONDS or observer is None:
+            return outcome
+        held = sorted(held_types)
+
+        async def _hold(timeout: float) -> tuple[str, int]:
+            end = self._now() + timeout
+            latest = tick
+            for _ in range(int(timeout / BLOCKING_DIALOG_HOLD_POLL_SECONDS) + 2):
+                state = await observer.poll_fast(lifecycle=self._lifecycle_poll())
+                latest = int(state.game_tick)
+                if latest > tick:
+                    return "advanced", latest
+                current = sorted(
+                    item.window_type or "unknown"
+                    for item in blocking_dialogs(list(state.windows))
+                )
+                if current != held:
+                    return "dialog_changed", latest
+                remaining = end - self._now()
+                if remaining <= 0:
+                    break
+                await asyncio.sleep(min(BLOCKING_DIALOG_HOLD_POLL_SECONDS, remaining))
+            return "expired", latest
+
+        result, latest = await self._await_deadline_stage(BLOCKING_DIALOG_WAIT, rem, _hold)
+        if result == "advanced":
+            self._emit_recovery_telemetry(
+                recovery_level="blocking_dialog_hold",
+                incident_class=self._incident_class,
+                restart_attempted=False,
+                save_loaded=False,
+                tick_before=tick,
+                tick_after=latest,
+                verified_progress=True,
+            )
+            self._finish_stall_blackbox(tick_after=latest, recovered=True)
+            self._reset_stall_tracking()
+            return "recovered"
+        if result == "dialog_changed":
+            return outcome
+        self._raise_deadline(BLOCKING_DIALOG_WAIT, tick_after=latest)
+        raise AssertionError("unreachable: _raise_deadline always raises")
 
     async def _escalate_strong_or_engineering(self, tick: int) -> str:
         if self._strong_attempts >= STRONG_RECOVERY_MAX:
