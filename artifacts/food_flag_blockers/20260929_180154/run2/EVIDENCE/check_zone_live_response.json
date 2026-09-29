@@ -1,0 +1,467 @@
+{
+  "route": "POST /api/v1/builder/check-zone",
+  "request_rect": [
+    78,
+    75,
+    150,
+    147
+  ],
+  "response_data": {
+    "can_build": false,
+    "issues": {
+      "terrain": [],
+      "ores": [
+        {
+          "x": 97,
+          "z": 125,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 98,
+          "z": 125,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 100,
+          "z": 125,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 95,
+          "z": 126,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 96,
+          "z": 126,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 97,
+          "z": 126,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 98,
+          "z": 126,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 99,
+          "z": 126,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 100,
+          "z": 126,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 101,
+          "z": 126,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 95,
+          "z": 127,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 96,
+          "z": 127,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 97,
+          "z": 127,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 98,
+          "z": 127,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 99,
+          "z": 127,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 100,
+          "z": 127,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 101,
+          "z": 127,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 102,
+          "z": 127,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 96,
+          "z": 128,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 97,
+          "z": 128,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 98,
+          "z": 128,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 99,
+          "z": 128,
+          "def_name": "MineableUranium",
+          "label": "uranium ore"
+        },
+        {
+          "x": 100,
+          "z": 128,
+          "def_name": "MineableUranium",
+          "label": "uranium ore"
+        },
+        {
+          "x": 101,
+          "z": 128,
+          "def_name": "MineableUranium",
+          "label": "uranium ore"
+        },
+        {
+          "x": 102,
+          "z": 128,
+          "def_name": "MineableUranium",
+          "label": "uranium ore"
+        },
+        {
+          "x": 103,
+          "z": 128,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 97,
+          "z": 129,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 98,
+          "z": 129,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 99,
+          "z": 129,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 100,
+          "z": 129,
+          "def_name": "MineableUranium",
+          "label": "uranium ore"
+        },
+        {
+          "x": 101,
+          "z": 129,
+          "def_name": "MineableUranium",
+          "label": "uranium ore"
+        },
+        {
+          "x": 102,
+          "z": 129,
+          "def_name": "MineableUranium",
+          "label": "uranium ore"
+        },
+        {
+          "x": 103,
+          "z": 129,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 104,
+          "z": 129,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 97,
+          "z": 130,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 101,
+          "z": 130,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 102,
+          "z": 130,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 103,
+          "z": 130,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 104,
+          "z": 130,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 97,
+          "z": 131,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 101,
+          "z": 131,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 102,
+          "z": 131,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 103,
+          "z": 131,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 104,
+          "z": 131,
+          "def_name": "Limestone",
+          "label": "limestone"
+        },
+        {
+          "x": 104,
+          "z": 132,
+          "def_name": "Limestone",
+          "label": "limestone"
+        }
+      ],
+      "buildings": [
+        {
+          "x": 111,
+          "z": 109,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 112,
+          "z": 109,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 113,
+          "z": 109,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 115,
+          "z": 109,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 116,
+          "z": 109,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 117,
+          "z": 109,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 111,
+          "z": 110,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 115,
+          "z": 110,
+          "def_name": "Bed",
+          "label": "bed"
+        },
+        {
+          "x": 117,
+          "z": 110,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 111,
+          "z": 111,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 117,
+          "z": 111,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 120,
+          "z": 111,
+          "def_name": "FueledStove",
+          "label": "fueled stove"
+        },
+        {
+          "x": 111,
+          "z": 112,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 113,
+          "z": 112,
+          "def_name": "Bed",
+          "label": "bed"
+        },
+        {
+          "x": 117,
+          "z": 112,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 111,
+          "z": 113,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 117,
+          "z": 113,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 111,
+          "z": 114,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 117,
+          "z": 114,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 111,
+          "z": 115,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 112,
+          "z": 115,
+          "def_name": "Frame_Wall",
+          "label": "wall (building)"
+        },
+        {
+          "x": 113,
+          "z": 115,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 114,
+          "z": 115,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 115,
+          "z": 115,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 116,
+          "z": 115,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 117,
+          "z": 115,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 131,
+          "z": 117,
+          "def_name": "AncientWarspiderRemains",
+          "label": "ancient warspider remains"
+        }
+      ],
+      "zones": [
+        {
+          "x": 133,
+          "z": 128,
+          "def_name": "Zone_Growing",
+          "label": "Growing zone 1",
+          "zone_type": "Growing"
+        },
+        {
+          "x": 113,
+          "z": 123,
+          "def_name": "Zone_Stockpile",
+          "label": "stockpile_A",
+          "zone_type": "Stockpile"
+        }
+      ]
+    }
+  }
+}

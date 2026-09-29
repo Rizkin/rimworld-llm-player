@@ -1,0 +1,226 @@
+{
+  "schema": "FOOD_FLAG_BLOCKERS_PROBE_V1",
+  "phase": "reload",
+  "started_utc": "2026-09-29T12:40:35.543440+00:00",
+  "source": "food_flag_blockers_live",
+  "pid": 68252,
+  "mutations_sent": [],
+  "steps": {},
+  "food_thaw_02_enabled": true,
+  "identity": "map_seed=16622162;tile=61450",
+  "map_seed": 16622162,
+  "starting_tile": "61450",
+  "game_tick_start": 461073,
+  "zones_read_failed": false,
+  "zones_before": [
+    {
+      "id": 0,
+      "cells_count": 64,
+      "label": "Growing zone 1",
+      "base_label": "Growing zone",
+      "type": "Zone_Growing"
+    },
+    {
+      "id": 1,
+      "cells_count": 36,
+      "label": "stockpile_A",
+      "base_label": "Stockpile zone",
+      "type": "Zone_Stockpile"
+    },
+    {
+      "id": 2,
+      "cells_count": 64,
+      "label": "Growing zone 2",
+      "base_label": "Growing zone",
+      "type": "Zone_Growing"
+    }
+  ],
+  "terrain_oq7": {
+    "cache_terrain_type": "dict",
+    "cache_terrain_keys": [
+      "floor_grid",
+      "floor_palette",
+      "grid",
+      "height",
+      "palette",
+      "width"
+    ],
+    "cache_decoded_rows": 250,
+    "direct_default_timeout": {
+      "category": "TRANSPORT_SUCCESS",
+      "ok": true,
+      "elapsed_s": 0.03,
+      "error": null
+    },
+    "direct_default_decoded_rows": 250,
+    "direct_60s": {
+      "category": "TRANSPORT_SUCCESS",
+      "ok": true,
+      "elapsed_s": 0.03,
+      "error": null
+    },
+    "direct_60s_decoded_rows": 250,
+    "cache_dimensions": {
+      "width": 250,
+      "height": 250
+    }
+  },
+  "footprints_at_start": {
+    "memory": 0,
+    "db_rows": [
+      {
+        "seq": 1,
+        "save_identity": "map_seed=16622162;tile=61450",
+        "map_id": 0,
+        "zone_id": 2,
+        "zone_type": "Zone_Growing",
+        "x0": 140,
+        "z0": 104,
+        "x1": 147,
+        "z1": 111,
+        "created_tick": 459088,
+        "source": "created",
+        "created_at": "2026-09-29T12:40:32.559925+00:00"
+      }
+    ]
+  },
+  "occupancy_reloaded": {
+    "identity": "map_seed=16622162;tile=61450",
+    "applicable": {
+      "2": [
+        140,
+        104,
+        147,
+        111
+      ]
+    },
+    "footprint_rects": [
+      [
+        140,
+        104,
+        147,
+        111
+      ]
+    ],
+    "unplaced_cells": 100,
+    "dropped": [],
+    "reloaded_rows": 1
+  },
+  "farms_with_persisted": [
+    {
+      "name": "farm_A",
+      "valid": false,
+      "rect": [
+        138,
+        97,
+        144,
+        102
+      ],
+      "cells": 42,
+      "reasons": [
+        "validated fertile non-water cells outside known zone footprints",
+        "zone overlap: free-cell lower bound 0 < 38"
+      ],
+      "admissible": {
+        "ok": false,
+        "free": 0,
+        "required": 38,
+        "exact_zoned": null
+      }
+    },
+    {
+      "name": "farm_B",
+      "valid": false,
+      "rect": [
+        113,
+        97,
+        120,
+        104
+      ],
+      "cells": 64,
+      "reasons": [
+        "validated fertile non-water cells outside known zone footprints",
+        "zone overlap: free-cell lower bound 0 < 58"
+      ],
+      "admissible": {
+        "ok": false,
+        "free": 0,
+        "required": 58,
+        "exact_zoned": null
+      }
+    }
+  ],
+  "farms_with_persisted_grid": null,
+  "second_admission": {
+    "created_rect_again": "GROWING_ZONE_FREE_AREA_BELOW_MIN",
+    "without_persisted": {
+      "footprint_rects": [],
+      "unplaced_cells": 164,
+      "created_rect_again": "GROWING_ZONE_FREE_AREA_BELOW_MIN"
+    },
+    "refusal_code": "GROWING_ZONE_FREE_AREA_BELOW_MIN",
+    "restored_rows": 1
+  },
+  "occupancy_end": {
+    "identity": "map_seed=16622162;tile=61450",
+    "applicable": {
+      "2": [
+        140,
+        104,
+        147,
+        111
+      ]
+    },
+    "footprint_rects": [
+      [
+        140,
+        104,
+        147,
+        111
+      ]
+    ],
+    "unplaced_cells": 100,
+    "dropped": []
+  },
+  "db_rows_end": [
+    {
+      "seq": 1,
+      "save_identity": "map_seed=16622162;tile=61450",
+      "map_id": 0,
+      "zone_id": 2,
+      "zone_type": "Zone_Growing",
+      "x0": 140,
+      "z0": 104,
+      "x1": 147,
+      "z1": 111,
+      "created_tick": 459088,
+      "source": "created",
+      "created_at": "2026-09-29T12:40:32.559925+00:00"
+    }
+  ],
+  "zones_after": [
+    {
+      "id": 0,
+      "cells_count": 64,
+      "label": "Growing zone 1",
+      "base_label": "Growing zone",
+      "type": "Zone_Growing"
+    },
+    {
+      "id": 1,
+      "cells_count": 36,
+      "label": "stockpile_A",
+      "base_label": "Stockpile zone",
+      "type": "Zone_Stockpile"
+    },
+    {
+      "id": 2,
+      "cells_count": 64,
+      "label": "Growing zone 2",
+      "base_label": "Growing zone",
+      "type": "Zone_Growing"
+    }
+  ],
+  "result": "SEQUENCE_DONE",
+  "finished_utc": "2026-09-29T12:40:38.993564+00:00"
+}

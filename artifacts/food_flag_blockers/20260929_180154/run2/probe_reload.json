@@ -1,0 +1,162 @@
+{
+  "schema": "FOOD_FLAG_BLOCKERS_PROBE_V1",
+  "phase": "reload",
+  "started_utc": "2026-09-29T12:47:49.827119+00:00",
+  "source": "food_flag_blockers_live",
+  "pid": 46844,
+  "mutations_sent": [],
+  "steps": {},
+  "food_thaw_02_enabled": true,
+  "identity": "map_seed=16622162;tile=61450",
+  "map_seed": 16622162,
+  "starting_tile": "61450",
+  "game_tick_start": 477012,
+  "zones_read_failed": false,
+  "zones_before": [
+    {
+      "id": 0,
+      "cells_count": 64,
+      "label": "Growing zone 1",
+      "base_label": "Growing zone",
+      "type": "Zone_Growing"
+    },
+    {
+      "id": 1,
+      "cells_count": 36,
+      "label": "stockpile_A",
+      "base_label": "Stockpile zone",
+      "type": "Zone_Stockpile"
+    }
+  ],
+  "terrain_oq7_no_map_id": {
+    "category": "API_FAILURE",
+    "ok": false,
+    "elapsed_s": 0.03,
+    "error": "Internal server error: Required parameter 'map_id' was not found or is empty.",
+    "data_type": "NoneType",
+    "decoded_rows": 0
+  },
+  "terrain_oq7": {
+    "cache_terrain_type": "dict",
+    "cache_terrain_keys": [
+      "floor_grid",
+      "floor_palette",
+      "grid",
+      "height",
+      "palette",
+      "width"
+    ],
+    "cache_decoded_rows": 250,
+    "direct_default_timeout": {
+      "category": "TRANSPORT_SUCCESS",
+      "ok": true,
+      "elapsed_s": 0.08,
+      "error": null
+    },
+    "direct_default_decoded_rows": 250,
+    "direct_60s": {
+      "category": "TRANSPORT_SUCCESS",
+      "ok": true,
+      "elapsed_s": 0.05,
+      "error": null
+    },
+    "direct_60s_decoded_rows": 250,
+    "cache_dimensions": {
+      "width": 250,
+      "height": 250
+    }
+  },
+  "footprints_at_start": {
+    "memory": 0,
+    "db_rows": []
+  },
+  "occupancy_reloaded": {
+    "identity": "map_seed=16622162;tile=61450",
+    "applicable": {},
+    "footprint_rects": [],
+    "unplaced_cells": 100,
+    "dropped": [],
+    "reloaded_rows": 0
+  },
+  "farms_with_persisted": [
+    {
+      "name": "farm_A",
+      "valid": false,
+      "rect": [
+        124,
+        119,
+        131,
+        126
+      ],
+      "cells": 64,
+      "reasons": [
+        "validated fertile non-water cells outside known zone footprints",
+        "zone overlap: free-cell lower bound 0 < 58"
+      ],
+      "admissible": {
+        "ok": false,
+        "free": 0,
+        "required": 58,
+        "exact_zoned": null
+      }
+    },
+    {
+      "name": "farm_B",
+      "valid": false,
+      "rect": [
+        96,
+        115,
+        111,
+        121
+      ],
+      "cells": 112,
+      "reasons": [
+        "validated fertile non-water cells outside known zone footprints",
+        "zone overlap: free-cell lower bound 12 < 101"
+      ],
+      "admissible": {
+        "ok": false,
+        "free": 12,
+        "required": 101,
+        "exact_zoned": null
+      }
+    }
+  ],
+  "farms_with_persisted_grid": null,
+  "second_admission": {
+    "created_rect_again": "GROWING_ZONE_FREE_AREA_BELOW_MIN",
+    "without_persisted": {
+      "footprint_rects": [],
+      "unplaced_cells": 100,
+      "created_rect_again": "GROWING_ZONE_FREE_AREA_BELOW_MIN"
+    },
+    "refusal_code": "GROWING_ZONE_FREE_AREA_BELOW_MIN",
+    "restored_rows": 0
+  },
+  "occupancy_end": {
+    "identity": "map_seed=16622162;tile=61450",
+    "applicable": {},
+    "footprint_rects": [],
+    "unplaced_cells": 100,
+    "dropped": []
+  },
+  "db_rows_end": [],
+  "zones_after": [
+    {
+      "id": 0,
+      "cells_count": 64,
+      "label": "Growing zone 1",
+      "base_label": "Growing zone",
+      "type": "Zone_Growing"
+    },
+    {
+      "id": 1,
+      "cells_count": 36,
+      "label": "stockpile_A",
+      "base_label": "Stockpile zone",
+      "type": "Zone_Stockpile"
+    }
+  ],
+  "result": "SEQUENCE_DONE",
+  "finished_utc": "2026-09-29T12:47:53.605897+00:00"
+}

@@ -10,10 +10,12 @@ from rimplayer.farm import (
 from rimplayer.food_thaw import (
     GROWING_ZONE_MIN_FREE_CELLS,
     Rect,
+    ZonedBoundFn,
     food_thaw_02_enabled,
     growing_rect_admissible,
     rect_cells,
     zone_occupancy,
+    zoned_bound_fn,
 )
 from rimplayer.models import EnvironmentClass
 from rimplayer.state import ColonyState, SpatialCandidate
@@ -113,8 +115,13 @@ class MapAnalyst:
             growable = growable_cells(cache)
         if food_thaw_02_enabled():
             occupancy = zone_occupancy(state)
-            farm_a = _zone_free_farm_candidate(growable, (cx + 10, cz + 8), 8, "farm_A", 0.8, farming, occupancy)
-            farm_b = _zone_free_farm_candidate(growable, (cx - 14, cz + 8), 8, "farm_B", 0.55, farming, occupancy)
+            bound = zoned_bound_fn(state)
+            farm_a = _zone_free_farm_candidate(
+                growable, (cx + 10, cz + 8), 8, "farm_A", 0.8, farming, occupancy, bound, state.zones_read_failed
+            )
+            farm_b = _zone_free_farm_candidate(
+                growable, (cx - 14, cz + 8), 8, "farm_B", 0.55, farming, occupancy, bound, state.zones_read_failed
+            )
         else:
             farm_a = _farm_candidate(growable, (cx + 10, cz + 8), 8, "farm_A", 0.8, farming)
             farm_b = _farm_candidate(growable, (cx - 14, cz + 8), 8, "farm_B", 0.55, farming)
@@ -204,8 +211,14 @@ def _zone_free_farm_candidate(
     score: float,
     farming: bool,
     occupancy: tuple[list[Rect], int],
+    zoned_bound: ZonedBoundFn | None = None,
+    zones_read_failed: bool = False,
 ) -> SpatialCandidate:
-    """FOOD-THAW-02 OQ-1: the farm rectangle avoids known zone footprints and keeps enough worst-case free cells."""
+    """FOOD-THAW-02 OQ-1: the farm rectangle avoids known zone footprints and keeps enough worst-case free cells.
+
+    ``zoned_bound`` gives check-zone upper bounds on zoned cells (a second free-cell lower bound); a failed
+    zone read admits nothing.
+    """
     if not farming or (growable is not None and not growable):
         return _farm_candidate(growable, origin, size, name, score, farming)
     footprints, _unplaced = occupancy
@@ -230,7 +243,14 @@ def _zone_free_farm_candidate(
         )
     xs = [c["x"] for c in cells]
     zs = [c["z"] for c in cells]
-    ok, free_cells, need = growing_rect_admissible((min(xs), min(zs), max(xs), max(zs)), occupancy)
+    rect = (min(xs), min(zs), max(xs), max(zs))
+    if zones_read_failed:
+        return candidate_from_cells(
+            name, cells, valid=False, score=0.1, reasons=[*reasons, "zone read failed: admitting no farm"]
+        )
+    ok, free_cells, need = growing_rect_admissible(
+        rect, occupancy, zoned_bound(rect) if zoned_bound is not None else None
+    )
     if not ok:
         return candidate_from_cells(
             name,

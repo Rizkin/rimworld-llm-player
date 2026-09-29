@@ -12,6 +12,7 @@ from rimplayer.config import Settings, get_settings
 from rimplayer.dialogs import dismiss_blocking
 from rimplayer.executor import ActionExecutor
 from rimplayer.farm import refine_farm_candidate
+from rimplayer.food_thaw import food_thaw_02_enabled
 from rimplayer.intents import ActionIntent, intent
 from rimplayer.launcher import rimworld_pid
 from rimplayer.ledger import Ledger
@@ -537,7 +538,11 @@ class Day0StartRunner:
         updated: list[SpatialCandidate] = []
         locked: dict[str, SpatialCandidate] = {}
         for item in state.candidates:
-            if item.name in {"farm_A", "farm_B"} and item.valid and item.cells:
+            # FOOD-THAW-02: a farm refused only by the worst-case zone bound may still be clear per check-zone.
+            refinable = item.valid or (
+                food_thaw_02_enabled() and any(reason.startswith("zone overlap") for reason in item.reasons)
+            )
+            if item.name in {"farm_A", "farm_B"} and refinable and item.cells:
                 refined = await refine_farm_candidate(
                     self.executor,
                     item,

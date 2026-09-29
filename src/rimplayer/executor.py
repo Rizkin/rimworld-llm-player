@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 
 from rimplayer.arbiter import IntentArbiter
 from rimplayer.authorization import AuthorizationError, authorize, mutation_for_semantic
+from rimplayer.food_thaw import ZONE_FOOTPRINTS, food_thaw_02_enabled
 from rimplayer.intents import ActionIntent
 from rimplayer.ledger import Ledger
 from rimplayer.logging import get_logger
@@ -107,6 +108,8 @@ class ActionExecutor:
         self.last_outcome: MutationOutcome | None = None
         self.last_category: str | None = None
         self.mutation_attempts = 0
+        if food_thaw_02_enabled():
+            ZONE_FOOTPRINTS.attach_store(ledger)
 
     async def execute(self, intent: ActionIntent) -> ActionResult:
         self.mutation_attempts += 1
@@ -222,7 +225,7 @@ class ActionExecutor:
         if transport_result.envelope is not None:
             self.last_response_data = transport_result.envelope.data
             if transport_result.category == TransportCategory.TRANSPORT_SUCCESS:
-                self.verifier.note_response(intent, transport_result.envelope.data)
+                self.verifier.note_response(intent, transport_result.envelope.data, before)
         fresh_readback = intent.semantic in FRESH_READBACK_SEMANTICS
         fresh_effect: bool | None = None
         readback_category: str | None = None

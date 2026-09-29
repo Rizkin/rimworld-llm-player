@@ -1,0 +1,193 @@
+{
+  "route": "POST /api/v1/builder/check-zone",
+  "request_rect": [
+    104,
+    72,
+    152,
+    120
+  ],
+  "response_data": {
+    "can_build": false,
+    "issues": {
+      "terrain": [],
+      "ores": [],
+      "buildings": [
+        {
+          "x": 111,
+          "z": 109,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 112,
+          "z": 109,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 113,
+          "z": 109,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 114,
+          "z": 109,
+          "def_name": "Door",
+          "label": "door"
+        },
+        {
+          "x": 115,
+          "z": 109,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 116,
+          "z": 109,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 117,
+          "z": 109,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 111,
+          "z": 110,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 113,
+          "z": 110,
+          "def_name": "Bed",
+          "label": "bed"
+        },
+        {
+          "x": 115,
+          "z": 110,
+          "def_name": "Bed",
+          "label": "bed"
+        },
+        {
+          "x": 117,
+          "z": 110,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 111,
+          "z": 111,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 117,
+          "z": 111,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 120,
+          "z": 111,
+          "def_name": "FueledStove",
+          "label": "fueled stove"
+        },
+        {
+          "x": 111,
+          "z": 112,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 113,
+          "z": 112,
+          "def_name": "Bed",
+          "label": "bed"
+        },
+        {
+          "x": 117,
+          "z": 112,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 111,
+          "z": 113,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 117,
+          "z": 113,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 111,
+          "z": 114,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 117,
+          "z": 114,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 111,
+          "z": 115,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 112,
+          "z": 115,
+          "def_name": "Frame_Wall",
+          "label": "wall (building)"
+        },
+        {
+          "x": 113,
+          "z": 115,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 114,
+          "z": 115,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 115,
+          "z": 115,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 116,
+          "z": 115,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 117,
+          "z": 115,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 131,
+          "z": 117,
+          "def_name": "AncientWarspiderRemains",
+          "label": "ancient warspider remains"
+        }
+      ],
+      "zones": []
+    }
+  }
+}

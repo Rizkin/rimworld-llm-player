@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import Any
 
 from rimplayer.executor import ActionExecutor
+from rimplayer.food_thaw import GROWING_ZONE_MIN_FREE_CELLS, check_zone_clear, food_thaw_02_enabled
 from rimplayer.intents import intent
 from rimplayer.models import ActionClass, ActionResult, Priority
 from rimplayer.state import SpatialCandidate
@@ -194,6 +195,12 @@ async def validate_growing_rect(
 
 
 def rect_is_clear(data: dict[str, Any] | None) -> bool:
+    """FOOD-THAW-02 OQ-6: the live check-zone data is ``{can_build, issues: {terrain, ores, buildings, zones}}``.
+
+    With the flag OFF the HEAD parser (``can_create`` / ``occupied_cells``, never present live) is kept.
+    """
+    if food_thaw_02_enabled():
+        return check_zone_clear(data)
     if not data:
         return False
     occupied = data.get("occupied_cells")
@@ -230,6 +237,7 @@ async def refine_farm_candidate(
     valid_xy = {(int(c["x"]), int(c["z"])) for c in candidate.cells}
     width = point_b["x"] - point_a["x"] + 1
     height = point_b["z"] - point_a["z"] + 1
+    min_cells = GROWING_ZONE_MIN_FREE_CELLS if food_thaw_02_enabled() else MIN_FARM_CELLS
     attempt = 1
     for size in range(min(width, height), 2, -1):
         if attempt >= MAX_ZONE_CHECKS:
@@ -246,7 +254,7 @@ async def refine_farm_candidate(
                     for z in range(z0, z0 + size)
                     if (x, z) in valid_xy
                 ]
-                if len(subset) < MIN_FARM_CELLS or len(subset) != size * size:
+                if len(subset) < min_cells or len(subset) != size * size:
                     continue
                 a = {"x": x0, "y": 0, "z": z0}
                 b = {"x": x0 + size - 1, "y": 0, "z": z0 + size - 1}

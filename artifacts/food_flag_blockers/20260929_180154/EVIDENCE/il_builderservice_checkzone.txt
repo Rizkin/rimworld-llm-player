@@ -1,0 +1,450 @@
+﻿=== RIMAPI.Services.BuilderService::CheckZone
+IL_0000: nop 
+IL_0001: nop 
+IL_0002: ldarg.1 
+IL_0003: callvirt RIMAPI.Models.CheckZoneRequestDto::get_MapId
+IL_0008: call RIMAPI.Helpers.MapHelper::GetMapByID
+IL_000D: stloc.0 
+IL_000E: ldloc.0 
+IL_000F: ldnull 
+IL_0010: ceq 
+IL_0012: stloc.s 9
+IL_0014: ldloc.s 9
+IL_0016: brfalse.s IL_0039
+IL_0018: ldstr "Map {0} not found."
+IL_001D: ldarg.1 
+IL_001E: callvirt RIMAPI.Models.CheckZoneRequestDto::get_MapId
+IL_0023: box System.Int32
+IL_0028: call System.String::Format
+IL_002D: call RIMAPI.Core.ApiResult`1<...>::Fail
+IL_0032: stloc.s 10
+IL_0034: leave IL_04F4
+IL_0039: ldarg.1 
+IL_003A: callvirt RIMAPI.Models.CheckZoneRequestDto::get_PointA
+IL_003F: brfalse.s IL_004C
+IL_0041: ldarg.1 
+IL_0042: callvirt RIMAPI.Models.CheckZoneRequestDto::get_PointB
+IL_0047: ldnull 
+IL_0048: ceq 
+IL_004A: br.s IL_004D
+IL_004C: ldc.i4.1 
+IL_004D: stloc.s 11
+IL_004F: ldloc.s 11
+IL_0051: brfalse.s IL_0064
+IL_0053: ldstr "PointA and PointB are required."
+IL_0058: call RIMAPI.Core.ApiResult`1<...>::Fail
+IL_005D: stloc.s 10
+IL_005F: leave IL_04F4
+IL_0064: ldarg.1 
+IL_0065: callvirt RIMAPI.Models.CheckZoneRequestDto::get_PointA
+IL_006A: callvirt RIMAPI.Models.PositionDto::get_X
+IL_006F: ldarg.1 
+IL_0070: callvirt RIMAPI.Models.CheckZoneRequestDto::get_PointB
+IL_0075: callvirt RIMAPI.Models.PositionDto::get_X
+IL_007A: call UnityEngine.Mathf::Min
+IL_007F: stloc.1 
+IL_0080: ldarg.1 
+IL_0081: callvirt RIMAPI.Models.CheckZoneRequestDto::get_PointA
+IL_0086: callvirt RIMAPI.Models.PositionDto::get_Z
+IL_008B: ldarg.1 
+IL_008C: callvirt RIMAPI.Models.CheckZoneRequestDto::get_PointB
+IL_0091: callvirt RIMAPI.Models.PositionDto::get_Z
+IL_0096: call UnityEngine.Mathf::Min
+IL_009B: stloc.2 
+IL_009C: ldarg.1 
+IL_009D: callvirt RIMAPI.Models.CheckZoneRequestDto::get_PointA
+IL_00A2: callvirt RIMAPI.Models.PositionDto::get_X
+IL_00A7: ldarg.1 
+IL_00A8: callvirt RIMAPI.Models.CheckZoneRequestDto::get_PointB
+IL_00AD: callvirt RIMAPI.Models.PositionDto::get_X
+IL_00B2: call UnityEngine.Mathf::Max
+IL_00B7: stloc.3 
+IL_00B8: ldarg.1 
+IL_00B9: callvirt RIMAPI.Models.CheckZoneRequestDto::get_PointA
+IL_00BE: callvirt RIMAPI.Models.PositionDto::get_Z
+IL_00C3: ldarg.1 
+IL_00C4: callvirt RIMAPI.Models.CheckZoneRequestDto::get_PointB
+IL_00C9: callvirt RIMAPI.Models.PositionDto::get_Z
+IL_00CE: call UnityEngine.Mathf::Max
+IL_00D3: stloc.s 4
+IL_00D5: newobj RIMAPI.Models.CheckZoneIssuesDto::.ctor
+IL_00DA: stloc.s 5
+IL_00DC: newobj System.Collections.Generic.HashSet`1<...>::.ctor
+IL_00E1: stloc.s 6
+IL_00E3: ldloca.s 7
+IL_00E5: ldloc.1 
+IL_00E6: ldloc.2 
+IL_00E7: ldloc.3 
+IL_00E8: ldloc.1 
+IL_00E9: sub 
+IL_00EA: ldc.i4.1 
+IL_00EB: add 
+IL_00EC: ldloc.s 4
+IL_00EE: ldloc.2 
+IL_00EF: sub 
+IL_00F0: ldc.i4.1 
+IL_00F1: add 
+IL_00F2: call Verse.CellRect::.ctor
+IL_00F7: nop 
+IL_00F8: ldloca.s 7
+IL_00FA: call Verse.CellRect::GetEnumerator
+IL_00FF: stloc.s 12
+IL_0101: br IL_030B
+IL_0106: ldloca.s 12
+IL_0108: call .Enumerator::get_Current
+IL_010D: stloc.s 13
+IL_010F: nop 
+IL_0110: ldloc.s 13
+IL_0112: ldloc.0 
+IL_0113: call Verse.GenGrid::InBounds
+IL_0118: ldc.i4.0 
+IL_0119: ceq 
+IL_011B: stloc.s 16
+IL_011D: ldloc.s 16
+IL_011F: brfalse.s IL_0126
+IL_0121: br IL_030B
+IL_0126: ldloc.0 
+IL_0127: ldfld Verse.Map::terrainGrid
+IL_012C: ldloc.s 13
+IL_012E: callvirt Verse.TerrainGrid::TerrainAt
+IL_0133: stloc.s 14
+IL_0135: ldloc.s 14
+IL_0137: ldnull 
+IL_0138: cgt.un 
+IL_013A: stloc.s 17
+IL_013C: ldloc.s 17
+IL_013E: brfalse.s IL_01B8
+IL_0140: nop 
+IL_0141: ldloc.s 14
+IL_0143: ldfld Verse.TerrainDef::affordances
+IL_0148: brfalse.s IL_015D
+IL_014A: ldloc.s 14
+IL_014C: ldfld Verse.TerrainDef::affordances
+IL_0151: ldsfld RimWorld.TerrainAffordanceDefOf::Heavy
+IL_0156: callvirt System.Collections.Generic.List`1<...>::Contains
+IL_015B: br.s IL_015E
+IL_015D: ldc.i4.0 
+IL_015E: stloc.s 18
+IL_0160: ldloc.s 18
+IL_0162: ldc.i4.0 
+IL_0163: ceq 
+IL_0165: stloc.s 19
+IL_0167: ldloc.s 19
+IL_0169: brfalse.s IL_01B7
+IL_016B: nop 
+IL_016C: ldloc.s 5
+IL_016E: callvirt RIMAPI.Models.CheckZoneIssuesDto::get_Terrain
+IL_0173: newobj RIMAPI.Models.CheckZoneIssueDto::.ctor
+IL_0178: dup 
+IL_0179: ldloc.s 13
+IL_017B: ldfld Verse.IntVec3::x
+IL_0180: callvirt RIMAPI.Models.CheckZoneIssueDto::set_X
+IL_0185: nop 
+IL_0186: dup 
+IL_0187: ldloc.s 13
+IL_0189: ldfld Verse.IntVec3::z
+IL_018E: callvirt RIMAPI.Models.CheckZoneIssueDto::set_Z
+IL_0193: nop 
+IL_0194: dup 
+IL_0195: ldloc.s 14
+IL_0197: ldfld Verse.Def::defName
+IL_019C: callvirt RIMAPI.Models.CheckZoneIssueDto::set_DefName
+IL_01A1: nop 
+IL_01A2: dup 
+IL_01A3: ldloc.s 14
+IL_01A5: ldfld Verse.Def::label
+IL_01AA: callvirt RIMAPI.Models.CheckZoneIssueDto::set_Label
+IL_01AF: nop 
+IL_01B0: callvirt System.Collections.Generic.List`1<...>::Add
+IL_01B5: nop 
+IL_01B6: nop 
+IL_01B7: nop 
+IL_01B8: ldloc.s 13
+IL_01BA: ldloc.0 
+IL_01BB: call Verse.GridsUtility::GetThingList
+IL_01C0: stloc.s 15
+IL_01C2: nop 
+IL_01C3: ldloc.s 15
+IL_01C5: callvirt System.Collections.Generic.List`1<...>::GetEnumerator
+IL_01CA: stloc.s 20
+IL_01CC: br IL_02ED
+IL_01D1: ldloca.s 20
+IL_01D3: call .Enumerator<...>::get_Current
+IL_01D8: stloc.s 21
+IL_01DA: nop 
+IL_01DB: ldloc.s 6
+IL_01DD: ldloc.s 21
+IL_01DF: callvirt System.Collections.Generic.HashSet`1<...>::Contains
+IL_01E4: stloc.s 22
+IL_01E6: ldloc.s 22
+IL_01E8: brfalse.s IL_01EF
+IL_01EA: br IL_02ED
+IL_01EF: ldloc.s 21
+IL_01F1: ldfld Verse.Thing::def
+IL_01F6: ldfld Verse.ThingDef::mineable
+IL_01FB: stloc.s 23
+IL_01FD: ldloc.s 23
+IL_01FF: brfalse.s IL_026D
+IL_0201: nop 
+IL_0202: ldloc.s 6
+IL_0204: ldloc.s 21
+IL_0206: callvirt System.Collections.Generic.HashSet`1<...>::Add
+IL_020B: pop 
+IL_020C: ldloc.s 5
+IL_020E: callvirt RIMAPI.Models.CheckZoneIssuesDto::get_Ores
+IL_0213: newobj RIMAPI.Models.CheckZoneIssueDto::.ctor
+IL_0218: dup 
+IL_0219: ldloc.s 21
+IL_021B: callvirt Verse.Thing::get_Position
+IL_0220: ldfld Verse.IntVec3::x
+IL_0225: callvirt RIMAPI.Models.CheckZoneIssueDto::set_X
+IL_022A: nop 
+IL_022B: dup 
+IL_022C: ldloc.s 21
+IL_022E: callvirt Verse.Thing::get_Position
+IL_0233: ldfld Verse.IntVec3::z
+IL_0238: callvirt RIMAPI.Models.CheckZoneIssueDto::set_Z
+IL_023D: nop 
+IL_023E: dup 
+IL_023F: ldloc.s 21
+IL_0241: ldfld Verse.Thing::def
+IL_0246: ldfld Verse.Def::defName
+IL_024B: callvirt RIMAPI.Models.CheckZoneIssueDto::set_DefName
+IL_0250: nop 
+IL_0251: dup 
+IL_0252: ldloc.s 21
+IL_0254: ldfld Verse.Thing::def
+IL_0259: ldfld Verse.Def::label
+IL_025E: callvirt RIMAPI.Models.CheckZoneIssueDto::set_Label
+IL_0263: nop 
+IL_0264: callvirt System.Collections.Generic.List`1<...>::Add
+IL_0269: nop 
+IL_026A: nop 
+IL_026B: br.s IL_02EC
+IL_026D: ldloc.s 21
+IL_026F: ldfld Verse.Thing::def
+IL_0274: ldfld Verse.ThingDef::category
+IL_0279: ldc.i4.3 
+IL_027A: ceq 
+IL_027C: stloc.s 24
+IL_027E: ldloc.s 24
+IL_0280: brfalse.s IL_02EC
+IL_0282: nop 
+IL_0283: ldloc.s 6
+IL_0285: ldloc.s 21
+IL_0287: callvirt System.Collections.Generic.HashSet`1<...>::Add
+IL_028C: pop 
+IL_028D: ldloc.s 5
+IL_028F: callvirt RIMAPI.Models.CheckZoneIssuesDto::get_Buildings
+IL_0294: newobj RIMAPI.Models.CheckZoneIssueDto::.ctor
+IL_0299: dup 
+IL_029A: ldloc.s 21
+IL_029C: callvirt Verse.Thing::get_Position
+IL_02A1: ldfld Verse.IntVec3::x
+IL_02A6: callvirt RIMAPI.Models.CheckZoneIssueDto::set_X
+IL_02AB: nop 
+IL_02AC: dup 
+IL_02AD: ldloc.s 21
+IL_02AF: callvirt Verse.Thing::get_Position
+IL_02B4: ldfld Verse.IntVec3::z
+IL_02B9: callvirt RIMAPI.Models.CheckZoneIssueDto::set_Z
+IL_02BE: nop 
+IL_02BF: dup 
+IL_02C0: ldloc.s 21
+IL_02C2: ldfld Verse.Thing::def
+IL_02C7: ldfld Verse.Def::defName
+IL_02CC: callvirt RIMAPI.Models.CheckZoneIssueDto::set_DefName
+IL_02D1: nop 
+IL_02D2: dup 
+IL_02D3: ldloc.s 21
+IL_02D5: ldfld Verse.Thing::def
+IL_02DA: ldfld Verse.Def::label
+IL_02DF: callvirt RIMAPI.Models.CheckZoneIssueDto::set_Label
+IL_02E4: nop 
+IL_02E5: callvirt System.Collections.Generic.List`1<...>::Add
+IL_02EA: nop 
+IL_02EB: nop 
+IL_02EC: nop 
+IL_02ED: ldloca.s 20
+IL_02EF: call .Enumerator<...>::MoveNext
+IL_02F4: brtrue IL_01D1
+IL_02F9: leave.s IL_030A
+IL_02FB: ldloca.s 20
+IL_02FD: constrained. .Enumerator<...>
+IL_0303: callvirt System.IDisposable::Dispose
+IL_0308: nop 
+IL_0309: endfinally 
+IL_030A: nop 
+IL_030B: ldloca.s 12
+IL_030D: call .Enumerator::MoveNext
+IL_0312: brtrue IL_0106
+IL_0317: leave.s IL_0328
+IL_0319: ldloca.s 12
+IL_031B: constrained. .Enumerator
+IL_0321: callvirt System.IDisposable::Dispose
+IL_0326: nop 
+IL_0327: endfinally 
+IL_0328: nop 
+IL_0329: ldloc.0 
+IL_032A: ldfld Verse.Map::zoneManager
+IL_032F: callvirt Verse.ZoneManager::get_AllZones
+IL_0334: callvirt System.Collections.Generic.List`1<...>::GetEnumerator
+IL_0339: stloc.s 25
+IL_033B: br IL_0454
+IL_0340: ldloca.s 25
+IL_0342: call .Enumerator<...>::get_Current
+IL_0347: stloc.s 26
+IL_0349: nop 
+IL_034A: ldloc.s 26
+IL_034C: isinst RimWorld.Zone_Growing
+IL_0351: brtrue.s IL_035F
+IL_0353: ldloc.s 26
+IL_0355: isinst RimWorld.Zone_Stockpile
+IL_035A: ldnull 
+IL_035B: cgt.un 
+IL_035D: br.s IL_0360
+IL_035F: ldc.i4.1 
+IL_0360: stloc.s 27
+IL_0362: ldloc.s 27
+IL_0364: brfalse IL_0453
+IL_0369: nop 
+IL_036A: nop 
+IL_036B: ldloc.s 26
+IL_036D: ldfld Verse.Zone::cells
+IL_0372: callvirt System.Collections.Generic.List`1<...>::GetEnumerator
+IL_0377: stloc.s 28
+IL_0379: br IL_0435
+IL_037E: ldloca.s 28
+IL_0380: call .Enumerator<...>::get_Current
+IL_0385: stloc.s 29
+IL_0387: nop 
+IL_0388: ldloc.s 29
+IL_038A: ldfld Verse.IntVec3::x
+IL_038F: ldloc.1 
+IL_0390: blt.s IL_03B6
+IL_0392: ldloc.s 29
+IL_0394: ldfld Verse.IntVec3::x
+IL_0399: ldloc.3 
+IL_039A: bgt.s IL_03B6
+IL_039C: ldloc.s 29
+IL_039E: ldfld Verse.IntVec3::z
+IL_03A3: ldloc.2 
+IL_03A4: blt.s IL_03B6
+IL_03A6: ldloc.s 29
+IL_03A8: ldfld Verse.IntVec3::z
+IL_03AD: ldloc.s 4
+IL_03AF: cgt 
+IL_03B1: ldc.i4.0 
+IL_03B2: ceq 
+IL_03B4: br.s IL_03B7
+IL_03B6: ldc.i4.0 
+IL_03B7: stloc.s 30
+IL_03B9: ldloc.s 30
+IL_03BB: brfalse.s IL_0434
+IL_03BD: nop 
+IL_03BE: ldloc.s 5
+IL_03C0: callvirt RIMAPI.Models.CheckZoneIssuesDto::get_Zones
+IL_03C5: newobj RIMAPI.Models.CheckZoneIssueDto::.ctor
+IL_03CA: stloc.s 31
+IL_03CC: ldloc.s 31
+IL_03CE: ldloc.s 29
+IL_03D0: ldfld Verse.IntVec3::x
+IL_03D5: callvirt RIMAPI.Models.CheckZoneIssueDto::set_X
+IL_03DA: nop 
+IL_03DB: ldloc.s 31
+IL_03DD: ldloc.s 29
+IL_03DF: ldfld Verse.IntVec3::z
+IL_03E4: callvirt RIMAPI.Models.CheckZoneIssueDto::set_Z
+IL_03E9: nop 
+IL_03EA: ldloc.s 31
+IL_03EC: ldloc.s 26
+IL_03EE: callvirt System.Object::GetType
+IL_03F3: callvirt System.Reflection.MemberInfo::get_Name
+IL_03F8: callvirt RIMAPI.Models.CheckZoneIssueDto::set_DefName
+IL_03FD: nop 
+IL_03FE: ldloc.s 31
+IL_0400: ldloc.s 26
+IL_0402: ldfld Verse.Zone::label
+IL_0407: callvirt RIMAPI.Models.CheckZoneIssueDto::set_Label
+IL_040C: nop 
+IL_040D: ldloc.s 31
+IL_040F: ldloc.s 26
+IL_0411: isinst RimWorld.Zone_Growing
+IL_0416: brtrue.s IL_041F
+IL_0418: ldstr "Stockpile"
+IL_041D: br.s IL_0424
+IL_041F: ldstr "Growing"
+IL_0424: callvirt RIMAPI.Models.CheckZoneIssueDto::set_ZoneType
+IL_0429: nop 
+IL_042A: ldloc.s 31
+IL_042C: callvirt System.Collections.Generic.List`1<...>::Add
+IL_0431: nop 
+IL_0432: br.s IL_0441
+IL_0434: nop 
+IL_0435: ldloca.s 28
+IL_0437: call .Enumerator<...>::MoveNext
+IL_043C: brtrue IL_037E
+IL_0441: leave.s IL_0452
+IL_0443: ldloca.s 28
+IL_0445: constrained. .Enumerator<...>
+IL_044B: callvirt System.IDisposable::Dispose
+IL_0450: nop 
+IL_0451: endfinally 
+IL_0452: nop 
+IL_0453: nop 
+IL_0454: ldloca.s 25
+IL_0456: call .Enumerator<...>::MoveNext
+IL_045B: brtrue IL_0340
+IL_0460: leave.s IL_0471
+IL_0462: ldloca.s 25
+IL_0464: constrained. .Enumerator<...>
+IL_046A: callvirt System.IDisposable::Dispose
+IL_046F: nop 
+IL_0470: endfinally 
+IL_0471: ldloc.s 5
+IL_0473: callvirt RIMAPI.Models.CheckZoneIssuesDto::get_Terrain
+IL_0478: callvirt System.Collections.Generic.List`1<...>::get_Count
+IL_047D: brtrue.s IL_04AC
+IL_047F: ldloc.s 5
+IL_0481: callvirt RIMAPI.Models.CheckZoneIssuesDto::get_Ores
+IL_0486: callvirt System.Collections.Generic.List`1<...>::get_Count
+IL_048B: brtrue.s IL_04AC
+IL_048D: ldloc.s 5
+IL_048F: callvirt RIMAPI.Models.CheckZoneIssuesDto::get_Buildings
+IL_0494: callvirt System.Collections.Generic.List`1<...>::get_Count
+IL_0499: brtrue.s IL_04AC
+IL_049B: ldloc.s 5
+IL_049D: callvirt RIMAPI.Models.CheckZoneIssuesDto::get_Zones
+IL_04A2: callvirt System.Collections.Generic.List`1<...>::get_Count
+IL_04A7: ldc.i4.0 
+IL_04A8: ceq 
+IL_04AA: br.s IL_04AD
+IL_04AC: ldc.i4.0 
+IL_04AD: stloc.s 8
+IL_04AF: newobj RIMAPI.Models.CheckZoneResultDto::.ctor
+IL_04B4: dup 
+IL_04B5: ldloc.s 8
+IL_04B7: callvirt RIMAPI.Models.CheckZoneResultDto::set_CanBuild
+IL_04BC: nop 
+IL_04BD: dup 
+IL_04BE: ldloc.s 5
+IL_04C0: callvirt RIMAPI.Models.CheckZoneResultDto::set_Issues
+IL_04C5: nop 
+IL_04C6: call RIMAPI.Core.ApiResult`1<...>::Ok
+IL_04CB: stloc.s 10
+IL_04CD: leave.s IL_04F4
+IL_04CF: stloc.s 32
+IL_04D1: nop 
+IL_04D2: ldstr "CheckZone Error: {0}"
+IL_04D7: ldloc.s 32
+IL_04D9: call System.String::Format
+IL_04DE: call RIMAPI.Core.LogApi::Error
+IL_04E3: nop 
+IL_04E4: ldloc.s 32
+IL_04E6: callvirt System.Exception::get_Message
+IL_04EB: call RIMAPI.Core.ApiResult`1<...>::Fail
+IL_04F0: stloc.s 10
+IL_04F2: leave.s IL_04F4
+IL_04F4: ldloc.s 10
+IL_04F6: ret 
+

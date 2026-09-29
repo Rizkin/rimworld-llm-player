@@ -10,6 +10,7 @@ from typing import Any
 from httpx_sse import aconnect_sse
 
 from rimplayer.config import Settings, get_settings
+from rimplayer.food_thaw import food_thaw_02_enabled
 from rimplayer.launcher import rimworld_pid
 from rimplayer.logging import get_logger
 from rimplayer.models import LifecyclePhase
@@ -596,6 +597,9 @@ class Observer:
         return merged
 
     def _apply_zones(self, payload: object) -> None:
+        if food_thaw_02_enabled():
+            listed = payload.get("zones") if isinstance(payload, dict) else payload
+            self.state.zones_read_failed = not isinstance(listed, list)
         rows: object = payload
         if isinstance(payload, dict):
             rows = payload.get("zones")

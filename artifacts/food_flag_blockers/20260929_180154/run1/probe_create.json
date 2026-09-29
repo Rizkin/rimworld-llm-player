@@ -1,0 +1,452 @@
+{
+  "schema": "FOOD_FLAG_BLOCKERS_PROBE_V1",
+  "phase": "create",
+  "started_utc": "2026-09-29T12:40:24.305358+00:00",
+  "source": "food_flag_blockers_live",
+  "pid": 20568,
+  "mutations_sent": [
+    {
+      "method": "POST",
+      "route": "/api/v1/builder/check-zone",
+      "body": {
+        "map_id": 0,
+        "point_a": {
+          "x": 104,
+          "y": 0,
+          "z": 72
+        },
+        "point_b": {
+          "x": 152,
+          "y": 0,
+          "z": 120
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/builder/check-zone",
+      "body": {
+        "map_id": 0,
+        "point_a": {
+          "x": 140,
+          "y": 0,
+          "z": 104
+        },
+        "point_b": {
+          "x": 147,
+          "y": 0,
+          "z": 111
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/map/zone/growing",
+      "body": {
+        "map_id": 0,
+        "point_a": {
+          "x": 140,
+          "y": 0,
+          "z": 104
+        },
+        "point_b": {
+          "x": 147,
+          "y": 0,
+          "z": 111
+        },
+        "plant_def": "Plant_Rice"
+      }
+    }
+  ],
+  "steps": {
+    "survey_check_zone": {
+      "rect": [
+        104,
+        72,
+        152,
+        120
+      ],
+      "result": "SUBMITTED_UNVERIFIED",
+      "raw_top_keys": [
+        "can_build",
+        "issues"
+      ],
+      "raw_issue_keys": [
+        "buildings",
+        "ores",
+        "terrain",
+        "zones"
+      ],
+      "can_build": false,
+      "issue_counts": {
+        "terrain": 0,
+        "ores": 0,
+        "buildings": 29,
+        "zones": 0
+      },
+      "zone_issue_row_keys": null,
+      "zone_issue_rows_sample": [],
+      "zone_issue_cells_by_label": {},
+      "terrain_issue_sample": [],
+      "building_issue_sample": [
+        {
+          "x": 111,
+          "z": 109,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 112,
+          "z": 109,
+          "def_name": "Wall",
+          "label": "wall"
+        },
+        {
+          "x": 113,
+          "z": 109,
+          "def_name": "Wall",
+          "label": "wall"
+        }
+      ],
+      "ore_issue_sample": [],
+      "parsed_ok": true,
+      "rect_is_clear": false,
+      "zones_unchanged": true,
+      "buildings_count_unchanged": true,
+      "evidence_count": 1,
+      "footprints_after": {},
+      "db_rows_after": []
+    },
+    "refine_chosen": {
+      "name": "farm_A",
+      "rect_before": [
+        140,
+        104,
+        147,
+        111
+      ],
+      "valid_after": true,
+      "reasons_after": [
+        "validated fertile non-water cells outside known zone footprints",
+        "check-zone clear"
+      ],
+      "rect_after": [
+        140,
+        104,
+        147,
+        111
+      ],
+      "check_zone_data": {
+        "can_build": true,
+        "issues": {
+          "terrain": [],
+          "ores": [],
+          "buildings": [],
+          "zones": []
+        }
+      }
+    },
+    "create_farm": {
+      "router_growing_intent": true,
+      "wire_body": {
+        "map_id": 0,
+        "point_a": {
+          "x": 140,
+          "y": 0,
+          "z": 104
+        },
+        "point_b": {
+          "x": 147,
+          "y": 0,
+          "z": 111
+        },
+        "plant_def": "Plant_Rice"
+      },
+      "rect_area": 64,
+      "intent_id": "c7233346-a0c2-43c8-beaa-a87314cc3166",
+      "idempotency_key": "strategy:expand-crops:farm_A",
+      "args": {
+        "body": {
+          "map_id": 0,
+          "point_a": {
+            "x": 140,
+            "y": 0,
+            "z": 104
+          },
+          "point_b": {
+            "x": 147,
+            "y": 0,
+            "z": 111
+          },
+          "plant_def": "Plant_Rice"
+        }
+      },
+      "result": "SUCCESS",
+      "outcome_class": "VERIFIED_EFFECT",
+      "category": null,
+      "api_error": null,
+      "response_data": {
+        "zone": {
+          "id": 2,
+          "cells_count": 64,
+          "label": "Growing zone 2",
+          "base_label": "Growing zone"
+        },
+        "plant_def_name": "Plant_Rice",
+        "plant_count": 8,
+        "def_expected_yield": 0,
+        "expected_yield": 0,
+        "infected_count": 0,
+        "growth_progress": 0.8953314,
+        "is_sowing": true,
+        "soil_type": "Soil",
+        "fertility": 1.0,
+        "has_dying": true,
+        "has_dying_from_pollution": false,
+        "has_dying_from_no_pollution": false
+      },
+      "post_sent": true,
+      "new_zones": [
+        {
+          "id": 2,
+          "cells_count": 64,
+          "label": "Growing zone 2",
+          "base_label": "Growing zone",
+          "type": "Zone_Growing"
+        }
+      ],
+      "full_size": true,
+      "footprint_recorded": [
+        {
+          "zone_id": 2,
+          "footprint": [
+            140,
+            104,
+            147,
+            111
+          ],
+          "zone_type": "Zone_Growing",
+          "source": "created"
+        }
+      ]
+    }
+  },
+  "food_thaw_02_enabled": true,
+  "identity": "map_seed=16622162;tile=61450",
+  "map_seed": 16622162,
+  "starting_tile": "61450",
+  "game_tick_start": 457138,
+  "zones_read_failed": false,
+  "zones_before": [
+    {
+      "id": 0,
+      "cells_count": 64,
+      "label": "Growing zone 1",
+      "base_label": "Growing zone",
+      "type": "Zone_Growing"
+    },
+    {
+      "id": 1,
+      "cells_count": 36,
+      "label": "stockpile_A",
+      "base_label": "Stockpile zone",
+      "type": "Zone_Stockpile"
+    }
+  ],
+  "terrain_oq7": {
+    "cache_terrain_type": "dict",
+    "cache_terrain_keys": [
+      "floor_grid",
+      "floor_palette",
+      "grid",
+      "height",
+      "palette",
+      "width"
+    ],
+    "cache_decoded_rows": 250,
+    "direct_default_timeout": {
+      "category": "TRANSPORT_SUCCESS",
+      "ok": true,
+      "elapsed_s": 0.03,
+      "error": null
+    },
+    "direct_default_decoded_rows": 250,
+    "direct_60s": {
+      "category": "TRANSPORT_SUCCESS",
+      "ok": true,
+      "elapsed_s": 0.04,
+      "error": null
+    },
+    "direct_60s_decoded_rows": 250,
+    "cache_dimensions": {
+      "width": 250,
+      "height": 250
+    }
+  },
+  "footprints_at_start": {
+    "memory": 0,
+    "db_rows": []
+  },
+  "occupancy_initial": {
+    "identity": "map_seed=16622162;tile=61450",
+    "applicable": {},
+    "footprint_rects": [],
+    "unplaced_cells": 100,
+    "dropped": []
+  },
+  "farms_initial": [
+    {
+      "name": "farm_A",
+      "valid": false,
+      "rect": [
+        139,
+        104,
+        145,
+        111
+      ],
+      "cells": 56,
+      "reasons": [
+        "validated fertile non-water cells outside known zone footprints",
+        "zone overlap: free-cell lower bound 0 < 51"
+      ],
+      "admissible": {
+        "ok": false,
+        "free": 0,
+        "required": 51,
+        "exact_zoned": null
+      }
+    },
+    {
+      "name": "farm_B",
+      "valid": false,
+      "rect": [
+        114,
+        104,
+        121,
+        111
+      ],
+      "cells": 64,
+      "reasons": [
+        "validated fertile non-water cells outside known zone footprints",
+        "zone overlap: free-cell lower bound 0 < 58"
+      ],
+      "admissible": {
+        "ok": false,
+        "free": 0,
+        "required": 58,
+        "exact_zoned": null
+      }
+    }
+  ],
+  "occupancy_after_survey": {
+    "identity": "map_seed=16622162;tile=61450",
+    "applicable": {},
+    "footprint_rects": [],
+    "unplaced_cells": 100,
+    "dropped": []
+  },
+  "farms_after_survey": [
+    {
+      "name": "farm_A",
+      "valid": true,
+      "rect": [
+        140,
+        104,
+        147,
+        111
+      ],
+      "cells": 64,
+      "reasons": [
+        "validated fertile non-water cells outside known zone footprints"
+      ],
+      "admissible": {
+        "ok": true,
+        "free": 64,
+        "required": 58,
+        "exact_zoned": 0
+      }
+    },
+    {
+      "name": "farm_B",
+      "valid": true,
+      "rect": [
+        116,
+        104,
+        123,
+        111
+      ],
+      "cells": 64,
+      "reasons": [
+        "validated fertile non-water cells outside known zone footprints"
+      ],
+      "admissible": {
+        "ok": true,
+        "free": 64,
+        "required": 58,
+        "exact_zoned": 0
+      }
+    }
+  ],
+  "occupancy_end": {
+    "identity": "map_seed=16622162;tile=61450",
+    "applicable": {
+      "2": [
+        140,
+        104,
+        147,
+        111
+      ]
+    },
+    "footprint_rects": [
+      [
+        140,
+        104,
+        147,
+        111
+      ]
+    ],
+    "unplaced_cells": 100,
+    "dropped": []
+  },
+  "db_rows_end": [
+    {
+      "seq": 1,
+      "save_identity": "map_seed=16622162;tile=61450",
+      "map_id": 0,
+      "zone_id": 2,
+      "zone_type": "Zone_Growing",
+      "x0": 140,
+      "z0": 104,
+      "x1": 147,
+      "z1": 111,
+      "created_tick": 459088,
+      "source": "created",
+      "created_at": "2026-09-29T12:40:32.559925+00:00"
+    }
+  ],
+  "zones_after": [
+    {
+      "id": 0,
+      "cells_count": 64,
+      "label": "Growing zone 1",
+      "base_label": "Growing zone",
+      "type": "Zone_Growing"
+    },
+    {
+      "id": 1,
+      "cells_count": 36,
+      "label": "stockpile_A",
+      "base_label": "Stockpile zone",
+      "type": "Zone_Stockpile"
+    },
+    {
+      "id": 2,
+      "cells_count": 64,
+      "label": "Growing zone 2",
+      "base_label": "Growing zone",
+      "type": "Zone_Growing"
+    }
+  ],
+  "result": "SEQUENCE_DONE",
+  "finished_utc": "2026-09-29T12:40:34.701574+00:00"
+}

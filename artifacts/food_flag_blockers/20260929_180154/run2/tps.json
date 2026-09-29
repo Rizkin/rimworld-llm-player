@@ -1,0 +1,115 @@
+{
+  "started_utc": "2026-09-29T12:46:09.659677+00:00",
+  "requested_window_s": 60.0,
+  "play_speed": 3,
+  "min_tps": 300.0,
+  "focus_calls": 0,
+  "set_speed_result": "SUCCESS",
+  "set_speed_api_error": null,
+  "valid": true,
+  "reason": null,
+  "samples": 13,
+  "window_s": 60.48,
+  "ticks": 21724,
+  "tps": 359.2,
+  "segment_tps_min": 355.4,
+  "segment_tps_max": 360.9,
+  "first_tick": 434475,
+  "last_tick": 456199,
+  "decision": "PASS",
+  "min_window_s": 60.0,
+  "samples_raw": [
+    {
+      "utc": "2026-09-29T12:46:14.472068+00:00",
+      "ok": true,
+      "tick": 434475,
+      "paused": false,
+      "speed": null
+    },
+    {
+      "utc": "2026-09-29T12:46:19.508517+00:00",
+      "ok": true,
+      "tick": 436288,
+      "paused": false,
+      "speed": null
+    },
+    {
+      "utc": "2026-09-29T12:46:24.541480+00:00",
+      "ok": true,
+      "tick": 438100,
+      "paused": false,
+      "speed": null
+    },
+    {
+      "utc": "2026-09-29T12:46:29.579389+00:00",
+      "ok": true,
+      "tick": 439913,
+      "paused": false,
+      "speed": null
+    },
+    {
+      "utc": "2026-09-29T12:46:34.632413+00:00",
+      "ok": true,
+      "tick": 441723,
+      "paused": false,
+      "speed": null
+    },
+    {
+      "utc": "2026-09-29T12:46:39.681482+00:00",
+      "ok": true,
+      "tick": 443542,
+      "paused": false,
+      "speed": null
+    },
+    {
+      "utc": "2026-09-29T12:46:44.718651+00:00",
+      "ok": true,
+      "tick": 445351,
+      "paused": false,
+      "speed": null
+    },
+    {
+      "utc": "2026-09-29T12:46:49.752666+00:00",
+      "ok": true,
+      "tick": 447163,
+      "paused": false,
+      "speed": null
+    },
+    {
+      "utc": "2026-09-29T12:46:54.787739+00:00",
+      "ok": true,
+      "tick": 448976,
+      "paused": false,
+      "speed": null
+    },
+    {
+      "utc": "2026-09-29T12:46:59.821657+00:00",
+      "ok": true,
+      "tick": 450789,
+      "paused": false,
+      "speed": null
+    },
+    {
+      "utc": "2026-09-29T12:47:04.866578+00:00",
+      "ok": true,
+      "tick": 452589,
+      "paused": false,
+      "speed": null
+    },
+    {
+      "utc": "2026-09-29T12:47:09.908935+00:00",
+      "ok": true,
+      "tick": 454381,
+      "paused": false,
+      "speed": null
+    },
+    {
+      "utc": "2026-09-29T12:47:14.946373+00:00",
+      "ok": true,
+      "tick": 456199,
+      "paused": false,
+      "speed": null
+    }
+  ],
+  "finished_utc": "2026-09-29T12:47:14.956411+00:00"
+}

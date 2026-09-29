@@ -92,6 +92,8 @@ class ColonyState(BaseModel):
     things: list[dict[str, Any]] | None = None
     buildings: list[dict[str, Any]] = Field(default_factory=list)
     zones: list[dict[str, Any]] = Field(default_factory=list)
+    # FOOD-THAW-02: the last /map/zones read failed, so ``zones == []`` does not mean "no zones".
+    zones_read_failed: bool = False
     bills: list[dict[str, Any]] = Field(default_factory=list)
     research: dict[str, Any] = Field(default_factory=dict)
     weather: dict[str, Any] = Field(default_factory=dict)

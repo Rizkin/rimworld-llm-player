@@ -10,6 +10,7 @@ from rimplayer.food_thaw import (
     growing_rect_refusal,
     growing_zone_identity,
     growing_zone_ids,
+    note_check_zone,
     note_zone_footprint,
     strict_int,
 )
@@ -118,11 +119,18 @@ class Verifier:
         self._identity_by_intent.pop(intent.intent_id, None)
         self._identity_by_key.pop(intent.idempotency_key, None)
 
-    def note_response(self, intent: ActionIntent, data: object) -> None:
-        """Record the created object's id from a successful mutation response (FOOD-THAW-02 only)."""
+    def note_response(self, intent: ActionIntent, data: object, state: ColonyState | None = None) -> None:
+        """Record the created object's id from a successful mutation response (FOOD-THAW-02 only).
+
+        ``state`` is the executor's pre-write read: it gives the save identity and tick for persisted zone
+        footprints and the zone list a check-zone result is evidence against.
+        """
         if not food_thaw_02_enabled():
             return
-        note_zone_footprint(intent.kind, intent.args.get("body"), data)
+        if intent.kind == "zone_validate" and state is not None:
+            note_check_zone(intent.args.get("body"), data, state)
+            return
+        note_zone_footprint(intent.kind, intent.args.get("body"), data, state)
         if intent.kind not in {"growing_zone_create", "bill_add"}:
             return
         self._remember(self._responded, intent.intent_id, 1)

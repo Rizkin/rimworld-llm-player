@@ -572,6 +572,21 @@ CREATE TABLE IF NOT EXISTS request_counters (
     by_route_json TEXT NOT NULL,
     created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS zone_footprints (
+    seq INTEGER PRIMARY KEY AUTOINCREMENT,
+    save_identity TEXT NOT NULL,
+    map_id INTEGER NOT NULL,
+    zone_id INTEGER NOT NULL,
+    zone_type TEXT,
+    x0 INTEGER NOT NULL,
+    z0 INTEGER NOT NULL,
+    x1 INTEGER NOT NULL,
+    z1 INTEGER NOT NULL,
+    created_tick INTEGER,
+    source TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    UNIQUE (save_identity, map_id, zone_id)
+);
 """
 
 
@@ -837,6 +852,64 @@ class Ledger:
                     _now(),
                     outcome_class,
                 ),
+            )
+            self._conn.commit()
+
+    def load_zone_footprints(self, save_identity: str) -> list[dict[str, Any]]:
+        """FOOD-THAW-02 zone footprints of one save identity, oldest first."""
+        with self._lock:
+            rows = self._conn.execute(
+                """
+                SELECT map_id, zone_id, zone_type, x0, z0, x1, z1, created_tick, source
+                FROM zone_footprints WHERE save_identity = ? ORDER BY seq
+                """,
+                (save_identity,),
+            ).fetchall()
+        return [dict(row) for row in rows]
+
+    def save_zone_footprint(self, save_identity: str, row: dict[str, Any], *, keep: int) -> None:
+        """Upsert one footprint and keep only the newest ``keep`` rows of that save identity."""
+        with self._lock:
+            self._conn.execute(
+                "DELETE FROM zone_footprints WHERE save_identity = ? AND map_id = ? AND zone_id = ?",
+                (save_identity, row["map_id"], row["zone_id"]),
+            )
+            self._conn.execute(
+                """
+                INSERT INTO zone_footprints(
+                    save_identity, map_id, zone_id, zone_type, x0, z0, x1, z1,
+                    created_tick, source, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    save_identity,
+                    row["map_id"],
+                    row["zone_id"],
+                    row.get("zone_type"),
+                    row["x0"],
+                    row["z0"],
+                    row["x1"],
+                    row["z1"],
+                    row.get("created_tick"),
+                    row.get("source") or "created",
+                    _now(),
+                ),
+            )
+            self._conn.execute(
+                """
+                DELETE FROM zone_footprints WHERE save_identity = ? AND seq NOT IN (
+                    SELECT seq FROM zone_footprints WHERE save_identity = ? ORDER BY seq DESC LIMIT ?
+                )
+                """,
+                (save_identity, save_identity, max(int(keep), 0)),
+            )
+            self._conn.commit()
+
+    def delete_zone_footprint(self, save_identity: str, map_id: int, zone_id: int) -> None:
+        with self._lock:
+            self._conn.execute(
+                "DELETE FROM zone_footprints WHERE save_identity = ? AND map_id = ? AND zone_id = ?",
+                (save_identity, map_id, zone_id),
             )
             self._conn.commit()
 

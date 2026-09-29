@@ -1,11 +1,15 @@
-"""ADR-V2_1-FOOD-THAW-02 switch and pure helpers. Never calls RIMAPI."""
+"""ADR-V2_1-FOOD-THAW-02 switch and pure helpers. Never calls RIMAPI.
+
+The only I/O is through an injected ``ZoneFootprintStore`` (the SQLite ledger) for zone footprints.
+"""
 
 from __future__ import annotations
 
 import sys
 from collections import OrderedDict
-from collections.abc import Iterable
-from typing import TYPE_CHECKING, Any
+from collections.abc import Callable, Iterable
+from dataclasses import dataclass
+from typing import TYPE_CHECKING, Any, Protocol
 
 if TYPE_CHECKING:
     from rimplayer.state import ColonyState
@@ -32,6 +36,19 @@ ZONE_FOOTPRINT_MEMORY_MAX = 256
 ZONE_FOOTPRINT_KINDS = frozenset({"growing_zone_create", "stockpile_create"})
 # A zone row without an integer cells_count may cover the whole rectangle.
 ZONE_CELLS_UNBOUNDED = sys.maxsize
+ZONE_STOCKPILE_TYPE = "Zone_Stockpile"
+ZONE_TYPE_BY_KIND = {"growing_zone_create": ZONE_GROWING_TYPE, "stockpile_create": ZONE_STOCKPILE_TYPE}
+FOOTPRINT_SOURCE_CREATED = "created"
+# BuilderService.CheckZone adds ONE Issues.Zones row per Zone_Growing / Zone_Stockpile with a cell inside the
+# rectangle (the first such cell, then it leaves the cell loop) and ignores every other zone class
+# (VERIFIED_BINARY IL_0432 -> IL_0441; VERIFIED_LIVE: 2 rows for a 64- and a 36-cell zone,
+# artifacts/food_flag_blockers/20260929_180154/run2). An empty list proves no such cell in the rectangle;
+# a row proves only that its zone overlaps it, never how much.
+CHECK_ZONE_ZONE_TYPES = frozenset({ZONE_GROWING_TYPE, ZONE_STOCKPILE_TYPE})
+CHECK_ZONE_ISSUE_KEYS = ("terrain", "ores", "buildings", "zones")
+CHECK_ZONE_EVIDENCE_MAX = 32
+# One in-game hour; older check-zone evidence is ignored even when the zone list is unchanged.
+CHECK_ZONE_EVIDENCE_MAX_AGE_TICKS = 2500
 
 Rect = tuple[int, int, int, int]
 
@@ -169,29 +186,200 @@ def rect_cells(rects: Iterable[Rect], clip: Rect | None = None) -> set[tuple[int
     return cells
 
 
+def rect_within(inner: Rect, outer: Rect) -> bool:
+    return outer[0] <= inner[0] and outer[1] <= inner[1] and inner[2] <= outer[2] and inner[3] <= outer[3]
+
+
+def save_identity(state: ColonyState) -> str | None:
+    """Save/colony identity for persisted footprints: ``/api/v1/maps`` seed + player settlement tile.
+
+    Both come from live RIMAPI reads (``Observer.poll_config``); ``world_seed`` is only filled from a save
+    config file and is not used. None (either part unknown) disables persistence and reload.
+    """
+    seed = strict_int(state.map_seed)
+    tile = str(state.starting_tile).strip() if state.starting_tile is not None else ""
+    if seed is None or not tile:
+        return None
+    return f"map_seed={seed};tile={tile}"
+
+
+@dataclass(frozen=True)
+class ZoneFootprint:
+    """A rectangle that contains every cell of one zone."""
+
+    map_id: int
+    zone_id: int
+    rect: Rect
+    zone_type: str | None = None
+    created_tick: int | None = None
+    source: str = FOOTPRINT_SOURCE_CREATED
+
+
+class ZoneFootprintStore(Protocol):
+    """Persistence for zone footprints (implemented by ``Ledger``); rows are plain dicts."""
+
+    def load_zone_footprints(self, save_identity: str) -> list[dict[str, Any]]: ...
+
+    def save_zone_footprint(self, save_identity: str, row: dict[str, Any], *, keep: int) -> None: ...
+
+    def delete_zone_footprint(self, save_identity: str, map_id: int, zone_id: int) -> None: ...
+
+
+def _footprint_row(footprint: ZoneFootprint) -> dict[str, Any]:
+    x0, z0, x1, z1 = footprint.rect
+    return {
+        "map_id": footprint.map_id,
+        "zone_id": footprint.zone_id,
+        "zone_type": footprint.zone_type,
+        "x0": x0,
+        "z0": z0,
+        "x1": x1,
+        "z1": z1,
+        "created_tick": footprint.created_tick,
+        "source": footprint.source,
+    }
+
+
+def _footprint_from_row(row: dict[str, Any]) -> ZoneFootprint | None:
+    values = [strict_int(row.get(key)) for key in ("map_id", "zone_id", "x0", "z0", "x1", "z1")]
+    map_id, zone_id, x0, z0, x1, z1 = values
+    if map_id is None or zone_id is None or x0 is None or z0 is None or x1 is None or z1 is None:
+        return None
+    if x0 > x1 or z0 > z1:
+        return None
+    zone_type = row.get("zone_type")
+    return ZoneFootprint(
+        map_id=map_id,
+        zone_id=zone_id,
+        rect=(x0, z0, x1, z1),
+        zone_type=zone_type if isinstance(zone_type, str) and zone_type else None,
+        created_tick=strict_int(row.get("created_tick")),
+        source=str(row.get("source") or FOOTPRINT_SOURCE_CREATED),
+    )
+
+
+def footprint_invalid_reason(footprint: ZoneFootprint, row: dict[str, Any] | None, game_tick: int) -> str | None:
+    """Why a footprint no longer bounds the live zone with its id, else None."""
+    if row is None:
+        return "zone_absent"
+    if footprint.created_tick is not None and game_tick < footprint.created_tick:
+        return "tick_before_creation"
+    if footprint.zone_type is not None and str(row.get("type") or "") != footprint.zone_type:
+        return "type_mismatch"
+    cells = strict_int(row.get("cells_count"))
+    if cells is None or cells > rect_area(footprint.rect):
+        return "cells_exceed_rect"
+    return None
+
+
 class ZoneFootprints:
-    """Rectangles the controller submitted for zones RIMAPI reported created, keyed by (map_id, zone_id).
+    """Rectangles bounding zones, keyed by (map_id, zone_id), for one save identity at a time.
 
     Growing and stockpile creation only ever zone cells inside the submitted rectangle (VERIFIED_BINARY),
-    so a recorded rectangle bounds that zone's cells. Bounded FIFO: an evicted zone becomes "unknown
-    footprint", which only makes the occupancy bound more conservative.
+    so a recorded rectangle bounds that zone's cells. With a store attached, footprints of a known save
+    identity are persisted and reloaded, and a footprint is only applied while ``/map/zones`` still lists the
+    same id with a compatible type, ``cells_count`` within the rectangle and a game tick not before its
+    creation; otherwise it is deleted. Bounded FIFO: an evicted zone becomes "unknown footprint", which only
+    makes the occupancy bound more conservative.
     """
 
     def __init__(self) -> None:
-        self._rects: OrderedDict[tuple[int, int], Rect] = OrderedDict()
+        self._rects: OrderedDict[tuple[int, int], ZoneFootprint] = OrderedDict()
+        self._identity: str | None = None
+        self._store: ZoneFootprintStore | None = None
+        self._loaded = False
+        self.last_reload_count = 0
+        self.last_dropped: list[dict[str, Any]] = []
 
-    def record(self, map_id: int, zone_id: int, rect: Rect) -> None:
-        key = (map_id, zone_id)
-        self._rects.pop(key, None)
-        self._rects[key] = rect
+    @property
+    def identity(self) -> str | None:
+        return self._identity
+
+    def attach_store(self, store: ZoneFootprintStore | None) -> None:
+        self._store = store
+        self._loaded = False
+
+    def sync(self, identity: str | None) -> None:
+        """Switch to ``identity``; a different save never sees another save's footprints."""
+        if identity != self._identity:
+            self._rects.clear()
+            self._identity = identity
+            self._loaded = False
+        if self._loaded or identity is None or self._store is None:
+            return
+        self._loaded = True
+        loaded = 0
+        for row in self._store.load_zone_footprints(identity):
+            footprint = _footprint_from_row(row)
+            if footprint is None:
+                continue
+            key = (footprint.map_id, footprint.zone_id)
+            if key not in self._rects:
+                self._rects[key] = footprint
+                loaded += 1
         while len(self._rects) > ZONE_FOOTPRINT_MEMORY_MAX:
             self._rects.popitem(last=False)
+        self.last_reload_count = loaded
+
+    def record(
+        self,
+        map_id: int,
+        zone_id: int,
+        rect: Rect,
+        *,
+        zone_type: str | None = None,
+        created_tick: int | None = None,
+        source: str = FOOTPRINT_SOURCE_CREATED,
+    ) -> None:
+        key = (map_id, zone_id)
+        footprint = ZoneFootprint(map_id, zone_id, rect, zone_type, created_tick, source)
+        self._rects.pop(key, None)
+        self._rects[key] = footprint
+        while len(self._rects) > ZONE_FOOTPRINT_MEMORY_MAX:
+            self._rects.popitem(last=False)
+        if self._store is not None and self._identity is not None:
+            self._store.save_zone_footprint(self._identity, _footprint_row(footprint), keep=ZONE_FOOTPRINT_MEMORY_MAX)
+
+    def _drop(self, key: tuple[int, int], reason: str) -> None:
+        self._rects.pop(key, None)
+        self.last_dropped.append({"map_id": key[0], "zone_id": key[1], "reason": reason})
+        del self.last_dropped[:-ZONE_FOOTPRINT_MEMORY_MAX]
+        if self._store is not None and self._identity is not None:
+            self._store.delete_zone_footprint(self._identity, key[0], key[1])
+
+    def applicable(self, state: ColonyState, map_id: int) -> dict[int, Rect]:
+        """Footprints of ``map_id`` still valid against a successful ``/map/zones`` read; drops the rest."""
+        self.sync(save_identity(state))
+        rows: dict[int, dict[str, Any]] = {}
+        for zone in state.zones or []:
+            if isinstance(zone, dict):
+                zone_id = strict_int(zone.get("id"))
+                if zone_id is not None:
+                    rows[zone_id] = zone
+        out: dict[int, Rect] = {}
+        for key, footprint in list(self._rects.items()):
+            if key[0] != map_id:
+                continue
+            reason = footprint_invalid_reason(footprint, rows.get(footprint.zone_id), state.game_tick)
+            if reason is not None:
+                self._drop(key, reason)
+                continue
+            out[footprint.zone_id] = footprint.rect
+        return out
+
+    def get(self, map_id: int, zone_id: int) -> ZoneFootprint | None:
+        return self._rects.get((map_id, zone_id))
 
     def for_map(self, map_id: int) -> dict[int, Rect]:
-        return {zone_id: rect for (owner, zone_id), rect in self._rects.items() if owner == map_id}
+        return {zone_id: fp.rect for (owner, zone_id), fp in self._rects.items() if owner == map_id}
 
     def clear(self) -> None:
         self._rects.clear()
+        self._identity = None
+        self._store = None
+        self._loaded = False
+        self.last_reload_count = 0
+        self.last_dropped = []
 
     def __len__(self) -> int:
         return len(self._rects)
@@ -215,7 +403,8 @@ def created_zone_id(kind: str, data: object) -> int | None:
     return None
 
 
-def note_zone_footprint(kind: str, body: object, data: object) -> None:
+def note_zone_footprint(kind: str, body: object, data: object, state: ColonyState | None = None) -> None:
+    """Record the submitted rectangle of a created zone; persisted when ``state`` gives a save identity."""
     if kind not in ZONE_FOOTPRINT_KINDS or not isinstance(body, dict):
         return
     map_id = strict_int(body.get("map_id"))
@@ -223,12 +412,178 @@ def note_zone_footprint(kind: str, body: object, data: object) -> None:
     zone_id = created_zone_id(kind, data)
     if map_id is None or rect is None or zone_id is None:
         return
-    ZONE_FOOTPRINTS.record(map_id, zone_id, rect)
+    if state is None:
+        ZONE_FOOTPRINTS.record(map_id, zone_id, rect)
+        return
+    ZONE_FOOTPRINTS.sync(save_identity(state))
+    ZONE_FOOTPRINTS.record(
+        map_id, zone_id, rect, zone_type=ZONE_TYPE_BY_KIND[kind], created_tick=state.game_tick
+    )
+
+
+@dataclass(frozen=True)
+class CheckZoneResult:
+    """Parsed ``POST /builder/check-zone`` data: ``{can_build, issues: {terrain, ores, buildings, zones}}``.
+
+    ``zone_rows`` holds one ``(x, z, def_name, label)`` per ``issues.zones`` row: one per overlapping zone.
+    """
+
+    can_build: bool
+    issue_counts: dict[str, int]
+    zone_rows: tuple[tuple[int, int, str, str], ...]
+
+    @property
+    def clear(self) -> bool:
+        return self.can_build and not any(self.issue_counts.values())
+
+
+def check_zone_result(data: object) -> CheckZoneResult | None:
+    """Strict parse of the live CheckZoneResultDto shape; anything else is None (never "clear")."""
+    if not isinstance(data, dict) or not isinstance(data.get("can_build"), bool):
+        return None
+    issues = data.get("issues")
+    if not isinstance(issues, dict):
+        return None
+    counts: dict[str, int] = {}
+    for key in CHECK_ZONE_ISSUE_KEYS:
+        rows = issues.get(key)
+        if not isinstance(rows, list):
+            return None
+        counts[key] = len(rows)
+    zone_rows: list[tuple[int, int, str, str]] = []
+    for row in issues["zones"]:
+        if not isinstance(row, dict):
+            return None
+        x, z = strict_int(row.get("x")), strict_int(row.get("z"))
+        def_name, label = row.get("def_name"), row.get("label")
+        if x is None or z is None or not isinstance(def_name, str) or not isinstance(label, str):
+            return None
+        zone_rows.append((x, z, def_name, label))
+    return CheckZoneResult(data["can_build"], counts, tuple(zone_rows))
+
+
+def check_zone_clear(data: object) -> bool:
+    parsed = check_zone_result(data)
+    return parsed is not None and parsed.clear
+
+
+def zone_rows_signature(state: ColonyState) -> dict[int, tuple[str, int]] | None:
+    """zone id -> (type, cells_count) when the read succeeded and every row is a check-zone-visible type."""
+    if state.zones_read_failed:
+        return None
+    out: dict[int, tuple[str, int]] = {}
+    for zone in state.zones or []:
+        if not isinstance(zone, dict):
+            return None
+        zone_id, cells = strict_int(zone.get("id")), strict_int(zone.get("cells_count"))
+        zone_type = zone.get("type")
+        if zone_id is None or cells is None or zone_type not in CHECK_ZONE_ZONE_TYPES:
+            return None
+        out[zone_id] = (str(zone_type), cells)
+    return out
+
+
+@dataclass(frozen=True)
+class CheckZoneEvidence:
+    map_id: int
+    rect: Rect
+    overlapping: frozenset[int]
+    zones: tuple[tuple[int, str, int], ...]
+    tick: int
+    identity: str | None
+
+
+_CHECK_ZONE_EVIDENCE: OrderedDict[tuple[int, Rect], CheckZoneEvidence] = OrderedDict()
+
+
+def clear_check_zone_evidence() -> None:
+    _CHECK_ZONE_EVIDENCE.clear()
+
+
+def check_zone_evidence_count() -> int:
+    return len(_CHECK_ZONE_EVIDENCE)
+
+
+def note_check_zone(body: object, data: object, state: ColonyState) -> None:
+    """Keep which live zones overlap a checked rectangle (every other zone has no cell in it)."""
+    if not isinstance(body, dict):
+        return
+    map_id = strict_int(body.get("map_id"))
+    rect = rect_from_points(body.get("point_a"), body.get("point_b"))
+    parsed = check_zone_result(data)
+    signature = zone_rows_signature(state)
+    if map_id is None or rect is None or parsed is None or signature is None:
+        return
+    ids_by_key: dict[tuple[str, str], set[int]] = {}
+    for zone in state.zones or []:
+        zone_id = strict_int(zone.get("id")) if isinstance(zone, dict) else None
+        if zone_id is not None and isinstance(zone.get("label"), str):
+            ids_by_key.setdefault((zone["label"], str(zone.get("type"))), set()).add(zone_id)
+    overlapping: set[int] = set()
+    for x, z, def_name, label in parsed.zone_rows:
+        ids = ids_by_key.get((label, def_name))
+        if not ids or not rect_within((x, z, x, z), rect):
+            return
+        # Duplicate labels: every candidate counts as overlapping.
+        overlapping |= ids
+    identity = save_identity(state)
+    ZONE_FOOTPRINTS.sync(identity)
+    evidence = CheckZoneEvidence(
+        map_id,
+        rect,
+        frozenset(overlapping),
+        tuple(sorted((zid, ztype, cells) for zid, (ztype, cells) in signature.items())),
+        state.game_tick,
+        identity,
+    )
+    _CHECK_ZONE_EVIDENCE.pop((map_id, rect), None)
+    _CHECK_ZONE_EVIDENCE[(map_id, rect)] = evidence
+    while len(_CHECK_ZONE_EVIDENCE) > CHECK_ZONE_EVIDENCE_MAX:
+        _CHECK_ZONE_EVIDENCE.popitem(last=False)
+
+
+def zoned_cells_upper_bound(state: ColonyState, rect: Rect, map_id: int | None = None) -> int | None:
+    """Upper bound on zoned cells of ``rect`` from fresh check-zone evidence of a containing rectangle.
+
+    Zones the evidence did not list have no cell in ``rect``. A listed zone counts its footprint cells in
+    ``rect`` when its footprint is known, else its whole ``cells_count``. Evidence applies while every zone
+    it saw is unchanged (same type and cells_count; removal only frees cells) and every zone added since has
+    a valid footprint, which then counts. None when no evidence applies.
+    """
+    current = zone_rows_signature(state)
+    if current is None:
+        return None
+    owner = map_id if map_id is not None else (state.map_id or 0)
+    identity = save_identity(state)
+    known = ZONE_FOOTPRINTS.applicable(state, owner)
+    for evidence in reversed(_CHECK_ZONE_EVIDENCE.values()):
+        if evidence.map_id != owner or evidence.identity != identity or not rect_within(rect, evidence.rect):
+            continue
+        age = state.game_tick - evidence.tick
+        if age < 0 or age > CHECK_ZONE_EVIDENCE_MAX_AGE_TICKS:
+            continue
+        seen = {zid: (ztype, cells) for zid, ztype, cells in evidence.zones}
+        if any(current.get(zid, sig) != sig for zid, sig in seen.items()):
+            continue
+        added = {zid for zid in current if zid not in seen}
+        if any(zid not in known for zid in added):
+            continue
+        counted = (evidence.overlapping & current.keys()) | added
+        placed = rect_cells([known[zid] for zid in counted if zid in known], clip=rect)
+        unplaced = sum(current[zid][1] for zid in counted if zid not in known)
+        return min(rect_area(rect), len(placed) + unplaced)
+    return None
 
 
 def zone_occupancy(state: ColonyState, map_id: int | None = None) -> tuple[list[Rect], int]:
-    """(own zone footprints, cells of ``/map/zones`` rows whose footprint is unknown)."""
-    known = ZONE_FOOTPRINTS.for_map(map_id if map_id is not None else (state.map_id or 0))
+    """(own zone footprints, cells of ``/map/zones`` rows whose footprint is unknown).
+
+    A failed zone read fails closed: every rectangle counts as fully occupied.
+    """
+    owner = map_id if map_id is not None else (state.map_id or 0)
+    if state.zones_read_failed:
+        return list(ZONE_FOOTPRINTS.for_map(owner).values()), ZONE_CELLS_UNBOUNDED
+    known = ZONE_FOOTPRINTS.applicable(state, owner)
     unplaced = 0
     for zone in state.zones or []:
         if not isinstance(zone, dict):
@@ -252,12 +607,26 @@ def min_free_cells(area: int) -> int:
     return max(GROWING_ZONE_MIN_FREE_CELLS, (area * GROWING_ZONE_MIN_FREE_PERCENT + 99) // 100)
 
 
-def growing_rect_admissible(rect: Rect, occupancy: tuple[list[Rect], int]) -> tuple[bool, int, int]:
-    """(admissible, free-cell lower bound, required free cells) for a growing-zone rectangle."""
+def growing_rect_admissible(
+    rect: Rect, occupancy: tuple[list[Rect], int], zoned_bound: int | None = None
+) -> tuple[bool, int, int]:
+    """(admissible, free-cell lower bound, required free cells) for a growing-zone rectangle.
+
+    ``zoned_bound`` (check-zone evidence) is a second lower bound; the larger one is used.
+    """
     footprints, unplaced = occupancy
     free = free_cells_lower_bound(rect, footprints, unplaced)
+    if zoned_bound is not None:
+        free = max(free, rect_area(rect) - zoned_bound)
     need = min_free_cells(rect_area(rect))
     return free >= need, free, need
+
+
+ZonedBoundFn = Callable[[Rect], "int | None"]
+
+
+def zoned_bound_fn(state: ColonyState, map_id: int | None = None) -> ZonedBoundFn:
+    return lambda rect: zoned_cells_upper_bound(state, rect, map_id)
 
 
 def growing_rect_refusal(state: ColonyState, body: object) -> str | None:
@@ -267,5 +636,7 @@ def growing_rect_refusal(state: ColonyState, body: object) -> str | None:
     rect = rect_from_points(body.get("point_a"), body.get("point_b"))
     if rect is None:
         return None
-    ok, _free, _need = growing_rect_admissible(rect, zone_occupancy(state, strict_int(body.get("map_id"))))
+    map_id = strict_int(body.get("map_id"))
+    occupancy = zone_occupancy(state, map_id)
+    ok, _free, _need = growing_rect_admissible(rect, occupancy, zoned_cells_upper_bound(state, rect, map_id))
     return None if ok else GROWING_ZONE_REFUSAL

@@ -7,7 +7,7 @@
 | Locked domains | `food` (`CHANGE_POLICY=LOCKED`, PROJECT_STATE §13); scoped co-touch of `hierarchy` (`planner/capability_router.py`, two functions only, §3.6) |
 | Blockers | `B-REQ-SHAPE-LATENT` (growing-zone `name` dropped + "any growing zone" verifier), `B-C10` (Needle meal-bill tool without `building_id`) |
 | Flag | `food_thaw_02_enabled` (`Settings`, env `FOOD_THAW_02_ENABLED`), **default OFF** |
-| Evidence | commit `5216293`; `artifacts/bill_dto_fix/20260929_141421/`; `artifacts/silent_success_investigation/20260928_175443/`; `artifacts/rimapi_build_contract/20260928_161738/work/PROBE_RESULTS.json`; OQ-1 fix `artifacts/sliver_zone_fix/20260929_171928/` (§12) |
+| Evidence | commit `5216293`; `artifacts/bill_dto_fix/20260929_141421/`; `artifacts/silent_success_investigation/20260928_175443/`; `artifacts/rimapi_build_contract/20260928_161738/work/PROBE_RESULTS.json`; OQ-1 fix `artifacts/sliver_zone_fix/20260929_171928/` (§12); default-ON blockers `artifacts/food_flag_blockers/20260929_180154/` (§13) |
 | Baseline | `main` @ `3976ca6` |
 
 ## 1. Context
@@ -208,7 +208,7 @@ growing-zone update/plant change, stockpiles, qualification harness verify callb
 ## 6. Rollback
 
 Set `FOOD_THAW_02_ENABLED=false` (the default) → HEAD behaviour. Full rollback: revert the commit(s);
-no data migration, no ledger schema change.
+no data migration. §13 adds one additive ledger table (`zone_footprints`), ignored with the flag OFF.
 
 ## 7. Re-lock condition
 
@@ -259,7 +259,8 @@ un-hiding still needs its own GO (§3.5).
   below that floor before sending. A partial zone that still gets created (stale read) keeps the
   §3.3 rule: `SUCCESS` if the identified zone has `cells_count > 0`.
 - OQ-2 Identity survives restarts only through RIMAPI's own overlap refusal. A persisted key→zone map
-  (ledger) would need a schema change; deferred.
+  (ledger) would need a schema change; deferred. **Partly addressed 2026-09-29 (§13):** zone
+  *footprints* are persisted per save identity (the idempotency key→zone map itself is still not).
 - OQ-3 Day0's `bill_add` picks "stove" from `/map/buildings`; should it use the selector? Deferred
   (NORMAL domain, already sends `building_id`).
 - OQ-4 Qualification harness `_grow_verify` still accepts any growing zone (harness only, not the
@@ -396,16 +397,177 @@ OQ-1 no longer blocks. §7 now needs only the separate GO. Recommended before fl
 1. **LP-04 fresh-map day-0 with the flag ON:** day 0 creates the stockpile and then the farm; the farm is
    admitted only if the stockpile footprint was recorded from `zone_id` in the stockpile response (wire
    key unobserved). If the key differs, the day-0 farm is refused visibly (`REJECTED`), not silently.
-2. **Restart / pre-existing zones:** footprints are process memory. After a restart, or on a save whose
+2. **Restart / pre-existing zones** (restart part **RESOLVED §13**; pre-existing zones partly, §13.7):
+   footprints are process memory. After a restart, or on a save whose
    zones the controller did not create in this process, every zone counts as unknown, so with > 6
    zoned cells no farm rectangle is admissible: `expand_crops` adds nothing, and day 0 creates no farm on
    a save that has a stockpile but no growing zone. That is no worse than flag OFF for second farms (HEAD
    never POSTs them) but differs for that day-0 case. Persisting footprints needs a ledger schema change
    (with OQ-2).
 3. A failed `/map/zones` read leaves `state.zones = []` (`observer._apply_zones`), which reads as "no
-   zones"; RIMAPI then zones only free cells. Observer is outside this change set.
+   zones"; RIMAPI then zones only free cells. Observer is outside this change set. **RESOLVED §13.3.**
 
-- OQ-5 Persist zone footprints across restarts (ledger schema) — deferred with OQ-2.
+- OQ-5 Persist zone footprints across restarts (ledger schema) — deferred with OQ-2. **RESOLVED §13.2.**
 - OQ-6 `farm.refine_farm_candidate` parses `can_create` / `occupied_cells`, which `CheckZoneResultDto`
   does not have; check-zone semantics need a live probe first. Deferred (day-0 start path, not food thaw).
+  **RESOLVED §13.4.**
 - OQ-7 Live `/map/terrain` did not decode into a grid in the analyst (both FOOD-THAW-02 probes). Deferred.
+  **RESOLVED §13.5** (probe artefact, not a controller defect).
+
+## 13. Default-ON blockers: persisted footprints, fail-closed zone reads, check-zone (user GO 2026-09-29)
+
+Evidence: `artifacts/food_flag_blockers/20260929_180154/` (`RECORD.md`, IL dump, two live runs). The
+default stays OFF; flipping it needs its own GO (§7, §13.7).
+
+### 13.1 Save identity (how the ledger tells saves apart)
+
+The ledger identifies a controller process by `run_id` (`runs` table) and a timeline by
+`(save_name, world_seed, starting_tile, map_id)`; actions carry `run_id` / `timeline_id` / `map_id` /
+`world_seed` / `starting_tile`. `world_seed` only comes from the save's config file and is often None, and a
+run id changes on every restart, so neither can key footprints. `food_thaw.save_identity(state)` is
+`"map_seed=<seed>;tile=<starting_tile>"`, both read live (`/maps` home-map `seed`,
+`/world/player/settlements` tile via `poll_config`). If either is missing the identity is None: footprints
+stay in memory only and nothing is persisted or reloaded. Two copies of the same save share an identity;
+the reconciliation in §13.2 is what protects that case (a copy loaded at an older tick fails
+`tick_before_creation`; a copy whose zone was deleted fails `zone_absent`).
+
+### 13.2 Persisted footprints (OQ-5)
+
+- Table `zone_footprints` (ledger `SCHEMA`, `CREATE TABLE IF NOT EXISTS`, additive like every other
+  ledger table): `seq`, `save_identity`, `map_id`, `zone_id`, `zone_type`, `x0 z0 x1 z1`, `created_tick`,
+  `source`, `created_at`; `UNIQUE(save_identity, map_id, zone_id)`. Bounded to the newest 256 rows per
+  identity (same bound as memory). Methods `load_zone_footprints`, `save_zone_footprint`,
+  `delete_zone_footprint`.
+- `ActionExecutor.__init__` attaches the ledger as the footprint store only with the flag ON (the ledger
+  instance is already there; `cli.py` is not touched). `food_thaw` does no I/O except through that
+  injected store.
+- Write: a successful `growing_zone_create` / `stockpile_create` records `(map_id, zone_id) → submitted
+  rectangle` with zone type and the `before` read's game tick (`Verifier.note_response` gets the state).
+- Reload: on the first footprint use under an identity (`ZoneFootprints.sync`), the rows of that identity
+  are loaded; an identity change clears memory first, so another save's footprints never apply.
+- Reconciliation (`footprint_invalid_reason`, only on a successful `/map/zones` read): drop and delete the
+  row when the id is absent (`zone_absent`), the game tick is before the footprint's creation tick
+  (`tick_before_creation`: older copy / rollback), the live type differs (`type_mismatch`), or
+  `cells_count` is missing or exceeds the rectangle area (`cells_exceed_rect`). A zone may lose cells and
+  keep its footprint (it never gains cells outside the rectangle through the controller). Deleting only
+  ever makes the bound more conservative.
+
+### 13.3 Failed zone read fails closed
+
+`ColonyState.zones_read_failed` (new, default False). Flag ON, `observer._apply_zones` sets it when the
+`/map/zones` payload is not a list (None, `{"zones": null}`, other shapes); `zones` stays `[]` as in HEAD.
+Flag ON consumers: `zone_occupancy` returns an unbounded unknown count (every rectangle occupied), the
+analyst marks both farm candidates invalid (`"zone read failed: admitting no farm"`), check-zone evidence
+is neither recorded nor applied, footprints are not reconciled (no deletion on a failed read), and the
+executor's §12.4 guard refuses any `growing_zone_create` before sending. Flag OFF: the field stays False.
+
+### 13.4 Check-zone (OQ-6)
+
+`BuilderService.CheckZone` (raw IL, `EVIDENCE/il_builderservice_checkzone.txt`) is read-only. Per cell:
+terrain row if the terrain lacks `TerrainAffordanceDefOf.Heavy`, ore rows (`def.mineable`), building rows.
+Then per `Zone_Growing` / `Zone_Stockpile` it adds **one** `Issues.Zones` row for the first zone cell inside
+the rectangle and leaves that zone's cell loop; other zone classes are ignored. `CanBuild` = all four
+lists empty. Live shapes (both runs, RIMAPI 1.10.0):
+
+```json
+{"can_build": false,
+ "issues": {"terrain": [], "ores": [{"x": 97, "z": 125, "def_name": "Limestone", "label": "limestone"}],
+            "buildings": [{"x": 111, "z": 109, "def_name": "Wall", "label": "wall"}],
+            "zones": [{"x": 133, "z": 128, "def_name": "Zone_Growing", "label": "Growing zone 1",
+                       "zone_type": "Growing"}]}}
+```
+
+Run 2 returned 2 zone rows for a 64-cell and a 36-cell zone inside the window. The first reading of the
+IL had assumed one row per cell; run 2 contradicted it and the code below was corrected before commit.
+
+- Parser `food_thaw.check_zone_result`: strict (`can_build` bool, all four issue lists, zone rows with
+  int `x`/`z` and str `def_name`/`label`); anything else is None and never "clear". Flag ON,
+  `farm.rect_is_clear` = `can_build` and every issue list empty; flag OFF keeps the HEAD parser.
+- Evidence (`note_check_zone`, via `Verifier.note_response` for `zone_validate`, flag ON, bounded 32,
+  valid 2500 ticks): the checked rectangle, the live zone ids its rows name (matched on label + type;
+  duplicate labels count every candidate; an unmatched row or a row outside the rectangle discards the
+  evidence), the `/map/zones` signature, tick and save identity.
+- `zoned_cells_upper_bound(state, rect)`: for a rectangle inside fresh evidence, unlisted zones have no
+  cell in it; a listed zone counts its footprint cells in the rectangle, or its whole `cells_count` when
+  the footprint is unknown. Stale when a seen zone changed type / `cells_count`, when a zone was added
+  without a valid footprint, on another identity, on a failed read, or when a non growing/stockpile zone
+  exists (check-zone cannot see it).
+- `growing_rect_admissible` uses the larger of the §12.2 lower bound and `area − zoned upper bound`.
+- `refine_farm_candidate` shrinks to at least 36 cells (flag ON) instead of `MIN_FARM_CELLS`;
+  `day0_start._refine_farms` also refines candidates the analyst marked `"zone overlap"` (flag ON), so the
+  day-0 check-zone can admit a rectangle the worst case refused.
+
+**Admission tighter?** No per-cell zoned count or free-cell count exists in any RIMAPI shape (ZoneDto has
+none, check-zone gives zone presence only), so the 36 / 90 % threshold is unchanged. Check-zone makes
+admission more precise: an empty `zones` list proves 0 growing/stockpile cells (admits rectangles the worst
+case refused, e.g. run 1's full 64-cell farm); a listed zone keeps its full count; non-overlapping unknown
+zones drop out. Buildings, ores and terrain issues now also block `rect_is_clear`.
+
+### 13.5 OQ-7 (terrain grid)
+
+Both runs took the grid path: `WorldCache.ensure` with `map_id` 0 decoded 250×250, direct reads with the
+default timeout and with 60 s took 0.03–0.04 s. `GET /map/terrain` without `map_id` →
+`API_FAILURE` "Required parameter 'map_id' was not found or is empty" (run 2). The §8/§12 probes called
+`poll_strategic` (whose `WorldCache.ensure` uses `state.map_id`) before any `/maps` read, so `map_id` was
+None. The controller (`cli.py`, `day0_start.py`) calls `poll_config` first. Probe artefact; no code change.
+
+### 13.6 Live evidence
+
+Same protocol as §12.7 (lock, `BOT_DISPOSABLE_TEST`, exact ModsConfig and prefs before/after, RIMAPI DLL
+sha, disposable `v21_base_worktable` copy with base sha `e37febb6…` unchanged and copy deleted, normal
+profile hash unchanged, graceful quit). Run 2 waited 180 s for another agent's lock.
+
+| Run | Ticks/s | Result |
+| --- | --- | --- |
+| run1 | 358.3 (357.3 at stop) | **(b)** check-zone shape captured; clear 8×8 → `rect_is_clear` True; zones/buildings unchanged after the call. **(c)** admitted farm x140..147 z104..111 → zone id 2, 64 cells = area, `SUCCESS` / `VERIFIED_EFFECT`. **(a)** footprint row persisted; restart (new process, same SQLite) reloaded 1 row, reconciled (kept), same rectangle refused `GROWING_ZONE_FREE_AREA_BELOW_MIN`. Caveat: also refused without the footprint (100 cells of two pre-existing, unknown zones), so the decisive with/without difference is offline only |
+| run2 | 359.2 (360.0 at stop) | zone-row shape captured (one row per zone). Exposed the per-cell misreading: the analyst admitted farm_A x124..131 z119..126, which overlaps growing zone 1. No sliver: the refine check-zone listed the zone (candidate invalid) and farm_B was refused before send (evidence expired); 0 growing-zone POSTs, zones unchanged. Nothing created, so (a)/(c) not re-exercised |
+
+Run 1's decisions hold under the corrected code (an empty `zones` list gives bound 0 either way); run 2's
+farm_A, farm_B and the refine rectangle are refused under it. Both are pinned by offline replays of the
+captured responses (`tests/fixtures/check_zone_live_response.json`). The corrected code was not run live
+(task limit: two runs).
+
+### 13.7 Default-ON status (replaces §12.8)
+
+Resolved: restart loses footprints (§13.2), failed zone read (§13.3), OQ-6 (§13.4), OQ-7 (§13.5).
+Still blocking or recommended before a GO:
+
+1. **LP-04 fresh-map day-0, flag ON** — unchanged from §12.8.1: the stockpile footprint needs the
+   `zone_id` key in the stockpile-create response, never observed live.
+2. **Pre-existing zones on the steady-state path.** Zones the controller did not create stay "unknown"
+   (worst case: inside every rectangle). Only a fresh check-zone of a containing rectangle lifts that, and
+   `zone_validate` is issued only by the day-0 refine. So on a save like `v21_base_worktable`,
+   router / production `expand_crops` still admits no farm (run 1 reload: refused). Fix options (need a
+   decision): emit a `zone_validate` intent for the chosen candidate one cycle before
+   `growing_zone_create`, or accept "no second farm" on such saves.
+3. **Evidence lifetime** is 2500 ticks (~7 s at speed 3); the check and the create must land in the same
+   decision cycle, as in the day-0 refine.
+4. **Corrected check-zone semantics are offline-proven only** (§13.6); a live re-run of admission with a
+   listed zone is recommended.
+5. Footprint reconciliation cannot see a zone that lost cells and regained the same count elsewhere
+   (only possible through a non-controller writer; the AFK controller is the only zone writer).
+
+### 13.8 Change set (amends §3.7 / §12.6)
+
+| File | Change |
+| --- | --- |
+| `src/rimplayer/food_thaw.py` | `save_identity`, `ZoneFootprint`, `ZoneFootprintStore`, reconciled/persisted `ZoneFootprints`, `CheckZoneResult` / `check_zone_result` / `check_zone_clear`, check-zone evidence, `zoned_cells_upper_bound`, failed-read handling in `zone_occupancy` |
+| `src/rimplayer/ledger.py` | `zone_footprints` table + 3 methods |
+| `src/rimplayer/state.py` | `zones_read_failed` |
+| `src/rimplayer/observer.py` | flag-ON `zones_read_failed` in `_apply_zones` (no RIMAPI write) |
+| `src/rimplayer/executor.py` | flag-ON store attach; passes `before` to `note_response` |
+| `src/rimplayer/verification.py` | `note_response(intent, data, state)`: footprints with type/tick, check-zone evidence |
+| `src/rimplayer/map_analyst.py` | zoned upper bound + failed-read refusal in `_zone_free_farm_candidate` |
+| `src/rimplayer/farm.py` | flag-ON `rect_is_clear` parser; refine minimum 36 |
+| `src/rimplayer/day0_start.py` | flag-ON refine of `"zone overlap"` candidates |
+| `tests/unit/test_food_flag_blockers.py` (new), `tests/fixtures/check_zone_live_response.json` (new) | 43 tests |
+
+No new route, DTO, allowlist entry or semantic; nothing reaches Needle / cloud. Flag OFF: observer,
+verifier, executor, analyst, farm and day-0 behave as HEAD (golden corpus unchanged, tests pin it); the only
+flag-independent change is the empty additive `zone_footprints` table. Rollback: flag OFF (the table is
+ignored) or revert; no data migration.
+
+### 13.9 Gates
+
+ruff 0 → 0; mypy 11 → 11 (same 3 files); pytest 0F/2069P/2S → 0F/2147P/2S (+43 from this change, the rest
+from concurrent work in the tree); `scripts/check_project_state.py` PASS.
