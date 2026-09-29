@@ -84,8 +84,8 @@ RIMAPI 1.10.0 DLL), `VERIFIED_LIVE_PRIOR` (earlier live probe on this machine), 
 | `WorkTableDto {id, thing_def, label, position, bills_count}`; `BillDto {load_id, recipe_def_name, ...}`; success returns `Ok(BillDto)`. | VERIFIED_BINARY |
 | `GET /api/v1/map/work-tables?map_id=0` → `200 []` on every pinned save (no work table ever built); `GET /buildings/bills` without `building_id` → 404. | VERIFIED_LIVE_PRIOR |
 | `CookMealSimple` is offered by `Campfire` (`Building_WorkTable`), `ElectricStove`, `FueledStove` (`Building_WorkTable_HeatPush`); Core only. | VERIFIED_XML |
-| Live `WorkTableDto` row shape (`id`, `thing_def`, `bills_count` keys and value types). | BLOCKED_NEEDS_LIVE_PROBE (LP-03a) |
-| Live `bill_add` success path and `GET /buildings/bills` row shape (`load_id`). | BLOCKED_NEEDS_LIVE_PROBE (LP-03b) |
+| Live `WorkTableDto` row `{id:int, thing_def:str, label:str, position:{x,y,z}, bills_count:int}` (FueledStove id 35200 on `v21_base_worktable`). | VERIFIED_LIVE (LP-03a, §8.1) |
+| Live `bill_add` success returns the full `BillDto` (first bill `load_id` 0); `GET /buildings/bills?building_id=` returns a list of the same `BillDto`; `bill_update` returns `BillDto`, `bill_suspend`/`bill_delete` return `null`. | VERIFIED_LIVE (LP-03b, §8.1) |
 
 ## 3. Decision
 
@@ -236,6 +236,21 @@ unchanged; 140.5 s wall clock after the lock. **Ticks/s 356.7** (60.4-s window a
 
 Verdict **LP-01 PASS**, **LP-02 observed** (partial zone, see OQ-1). `/map/work-tables` → `[]` again, so
 LP-03a/LP-03b stay `NOT_EXERCISED_NO_WORKTABLE` and the meal tool stays hidden (§3.5).
+
+### 8.1 LP-03a / LP-03b / B-C10 on `v21_base_worktable` (2026-09-29)
+
+Record `artifacts/worktable_bill_probe/20260929_171829/RECORD.md`. New base save `v21_base_worktable.rws`
+(sha `e37febb6…`) was built with no god-mode: allowlisted `blueprint_place` (FueledStove) through
+`ActionExecutor` on a disposable `v21_base_manualprio` copy, colonists built it at normal speed, then
+saved through the normal save route. Same lock/profile/ModsConfig/prefs protocol as §8.
+
+| Run | Ticks/s | Result |
+| --- | --- | --- |
+| LP-03b (bill add → update → suspend → delete, query `building_id`+`bill_id`, fresh bills readback) | 359.3 | all four `SUCCESS` + `VERIFIED_EFFECT` (earlier run without the fresh readback: update/suspend/delete `SUBMITTED_UNVERIFIED`) |
+| B-C10 meal path, flag ON (controller `_increase_meal_production`) | 360.0 | table 35200 selected; one `bill_add` `CookMealSimple` `VERIFIED_EFFECT` (load_id 0 read back); same key `ALREADY_SATISFIED` no POST; emitter re-poll emits nothing; `CookMealFine` refused locally; Needle meal tool still `routed=False` |
+
+Verdict **LP-03a PASS**, **LP-03b PASS**, **B-C10 controller path PASS**. The meal tool stays hidden;
+un-hiding still needs its own GO (§3.5).
 
 ## 9. Open questions
 

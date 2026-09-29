@@ -1,0 +1,45 @@
+{
+  "save_name": "v21_base_worktable",
+  "sha256": "e37febb67d5118d07e4e550322ee7d2994c7d54946338c18cf5c9d8a2d1c2f12",
+  "bytes": 6228743,
+  "built_from": "v21_base_manualprio",
+  "base_sha256": "6e487aef8da536aa6375a71880b2754122f09402ccc55b91dff0578da6694941",
+  "run": "run_build_173456",
+  "site": {
+    "x": 120,
+    "y": 0,
+    "z": 111,
+    "rotation": 0,
+    "footprint": [
+      {
+        "x": 119,
+        "z": 111
+      },
+      {
+        "x": 120,
+        "z": 111
+      },
+      {
+        "x": 121,
+        "z": 111
+      }
+    ],
+    "interaction_cell": {
+      "x": 120,
+      "z": 110
+    }
+  },
+  "work_table_row_raw": {
+    "id": 35200,
+    "thing_def": "FueledStove",
+    "label": "fueled stove",
+    "position": {
+      "x": 120,
+      "y": 0,
+      "z": 111
+    },
+    "bills_count": 0
+  },
+  "tick_before_save": 432367,
+  "recorded_utc": "2026-09-29T12:09:06.927080+00:00"
+}

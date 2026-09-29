@@ -1,0 +1,17 @@
+{
+  "schema": "WORKTABLE_BUILD_V1",
+  "started_utc": "2026-09-29T12:03:17.650876+00:00",
+  "source": "worktable_build_probe",
+  "stove_def": "FueledStove",
+  "target_save": "v21_base_worktable",
+  "writes": [],
+  "tick_start": 386398,
+  "work_tables_before": {
+    "ok": true,
+    "error": null,
+    "rows": []
+  },
+  "result": "NO_TERRAIN_GRID",
+  "probe_wall_s": 2.5,
+  "finished_utc": "2026-09-29T12:03:20.403427+00:00"
+}

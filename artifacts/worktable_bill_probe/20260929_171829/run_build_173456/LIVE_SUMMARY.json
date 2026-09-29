@@ -1,0 +1,87 @@
+{
+  "schema": "WORKTABLE_BILL_LIVE_V1",
+  "task": "worktable_bill_probe:build",
+  "mode": "build",
+  "base_save": "v21_base_manualprio",
+  "base_sha256_expected": "6e487aef8da536aa6375a71880b2754122f09402ccc55b91dff0578da6694941",
+  "started_utc": "2026-09-29T12:04:56.183465+00:00",
+  "git_head": "4a1a3bebfa99640c10f1050f1f97e1d7cae60dd9",
+  "steps": [
+    {
+      "step": "launch_load",
+      "exit": 0,
+      "elapsed_s": 51.8,
+      "tail": "2026-09-29 17:34:59,605 INFO rimplayer.launcher isolated savedatafolder=D:\\Rim_worldplayer\\runtime\\rimworld_data provenance=BOT_DISPOSABLE_TEST\n2026-09-29 17:34:59,784 INFO rimplayer.launcher launching ['D:\\\\Games\\\\RimWorld\\\\RimWorldWin64.exe', '-savedatafolder=D:\\\\Rim_worldplayer\\\\runtime\\\\rimworld_data']\n2026-09-29 17:35:27,476 INFO rimplayer.observer waiting for playable map maps_empty=true\n2026-09-29 17:35:39,301 INFO rimplayer.observer waiting for playable map maps_empty=true\n2026-09-29 17:35:41,369 INFO rimplayer.observer waiting for playable map program_state=MapInitializing map_id=0 backoff=8.0\n2026-09-29 17:35:49,627 INFO rimplayer.observer map playable program_state=Playing tick=361920 map_id=0\n2026-09-29 17:35:50,281 INFO rimplayer.launcher isolated savedatafolder=D:\\Rim_worldplayer\\runtime\\rimworld_data provenance=BOT_DISPOSABLE_TEST\n{\"ok\": true, \"popen_pid\": 15416, \"load_result\": \"ACCEPTED_PENDING\", \"load_to_playable_s\": 12.0, \"post_load_state\": {\"game_tick\": 361933, \"living_colonists\": 2, \"paused\": false, \"program_state\": \"Playing\", \"windows\": [\"ImmediateWindow\", \"EditWindow_Log\", \"ImmediateWindow\"]}, \"elapsed_s\": 51.1}\n"
+    },
+    {
+      "step": "tps_probe",
+      "exit": 0,
+      "elapsed_s": 66.0,
+      "tail": "{\"decision\": \"PASS\", \"tps\": 360.0, \"window_s\": 60.46, \"set_speed_result\": \"SUCCESS\"}\n"
+    },
+    {
+      "step": "build_worktable",
+      "exit": 0,
+      "elapsed_s": 115.3,
+      "tail": "2026-09-29 17:37:02,987 WARNING rimplayer.executor API refused POST /api/v1/colonist/work-priority: Cannot set priority for disabled work type Construction on pawn Speedy\n2026-09-29 17:38:51,592 INFO rimplayer.saves VERIFIED_SAVE v21_base_worktable api=ACCEPTED_PENDING file=D:\\Rim_worldplayer\\runtime\\rimworld_data\\Saves\\v21_base_worktable.rws bytes=6228743\n{\"result\": \"BUILT_AND_SAVED\", \"site\": {\"x\": 120, \"y\": 0, \"z\": 111, \"rotation\": 0, \"footprint\": [{\"x\": 119, \"z\": 111}, {\"x\": 120, \"z\": 111}, {\"x\": 121, \"z\": 111}], \"interaction_cell\": {\"x\": 120, \"z\": 110}}, \"build_wall_s\": 100.2, \"save\": {\"via\": \"ActionExecutor(SaveManager.save)\", \"returned\": \"v21_base_worktable\", \"path\": \"runtime\\\\rimworld_data\\\\Saves\\\\v21_base_worktable.rws\", \"sha256\": \"e37febb67d5118d07e4e550322ee7d2994c7d54946338c18cf5c9d8a2d1c2f12\", \"bytes\": 6228743, \"worktable_defs_in_save\": {\"bill_stacks\": 1, \"worktable_defs\": {\"FueledStove\": 1}, \"bill_capable\": true}, \"use_work_priorities\": [\"True\"]}}\n"
+    },
+    {
+      "step": "stop_rw",
+      "exit": 0,
+      "elapsed_s": 14.1,
+      "tail": "{\"result\": \"STOPPED\", \"quit_result\": \"ACCEPTED_PENDING\", \"exited_gracefully\": true, \"elapsed_s\": 13.3}\n"
+    }
+  ],
+  "lock_polls": [],
+  "lock_waited_s": 0.0,
+  "preflight": {
+    "rimworld_running": false,
+    "modsconfig_order": [
+      "brrainz.harmony",
+      "ludeon.rimworld",
+      "ludeon.rimworld.royalty",
+      "ludeon.rimworld.ideology",
+      "ludeon.rimworld.biotech",
+      "ludeon.rimworld.anomaly",
+      "redeyedev.rimapi",
+      "rimplayer.bridge"
+    ],
+    "modsconfig_exact": true,
+    "prefs": {
+      "automaticPauseMode": "Never",
+      "pauseOnLoad": "False",
+      "runInBackground": "True"
+    },
+    "prefs_exact": true,
+    "rimapi_dll_sha_ok": true,
+    "base_save_sha_ok": true,
+    "target_absent": true,
+    "normal_profile_before": "ff3f6033af1e7d99d3981d2698cc39d5126cfd07687cb4e53bc5b795808dce3c",
+    "cpu_busy_pct": 16.6,
+    "memory": {
+      "available": true,
+      "memory_load_pct": 80,
+      "total_gb": 15.8,
+      "free_gb": 3.1
+    }
+  },
+  "disposable_save": {
+    "stem": "night_wt_build_20260929_171829",
+    "sha256": "6e487aef8da536aa6375a71880b2754122f09402ccc55b91dff0578da6694941"
+  },
+  "food_thaw_02_enabled_env": "false",
+  "rimworld_running_at_end": false,
+  "elapsed_after_lock_s": 250.7,
+  "lock_released": true,
+  "normal_profile_after": "ff3f6033af1e7d99d3981d2698cc39d5126cfd07687cb4e53bc5b795808dce3c",
+  "normal_profile_unchanged": true,
+  "base_save_sha_after_ok": true,
+  "modsconfig_exact_after": true,
+  "disposable_save_deleted": true,
+  "tps": 360.0,
+  "tps_decision": "PASS",
+  "tps_at_stop": 360.0,
+  "probe_result": "BUILT_AND_SAVED",
+  "verdict": "BUILT_AND_SAVED",
+  "finished_utc": "2026-09-29T12:09:06.928048+00:00"
+}

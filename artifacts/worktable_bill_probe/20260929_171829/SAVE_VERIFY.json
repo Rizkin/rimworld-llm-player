@@ -1,0 +1,43 @@
+{
+  "schema": "WORKTABLE_SAVE_VERIFY_V1",
+  "utc": "2026-09-29T12:09:23.496229+00:00",
+  "save": "v21_base_worktable",
+  "path": "runtime\\rimworld_data\\Saves\\v21_base_worktable.rws",
+  "exists": true,
+  "sha256": "e37febb67d5118d07e4e550322ee7d2994c7d54946338c18cf5c9d8a2d1c2f12",
+  "bytes": 6228743,
+  "worktable_defs": {
+    "bill_stacks": 1,
+    "worktable_defs": {
+      "FueledStove": 1
+    },
+    "bill_capable": true
+  },
+  "bill_stacks": 1,
+  "modsconfig_order": [
+    "brrainz.harmony",
+    "ludeon.rimworld",
+    "ludeon.rimworld.royalty",
+    "ludeon.rimworld.ideology",
+    "ludeon.rimworld.biotech",
+    "ludeon.rimworld.anomaly",
+    "redeyedev.rimapi",
+    "rimplayer.bridge"
+  ],
+  "prefs": {
+    "automaticPauseMode": "Never",
+    "pauseOnLoad": "False",
+    "runInBackground": "True"
+  },
+  "checks": {
+    "sha256_matches_expected": true,
+    "work_table_present": true,
+    "no_stove_blueprint_or_frame": true,
+    "use_work_priorities_true": true,
+    "modsconfig_exact": true,
+    "prefs_exact": true,
+    "isolated_profile": true,
+    "source_base_unchanged": true
+  },
+  "verdict": "PASS"
+}

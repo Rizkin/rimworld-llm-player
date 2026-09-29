@@ -1,0 +1,403 @@
+== TYPE OrderService
+ -- RIMAPI.Core.ApiResult OrderService::DesignateArea(RIMAPI.Models.DesignateRequestDto request)
+  IL_0000: nop 
+  IL_0001: ldarg.1 
+  IL_0002: callvirt System.Int32 RIMAPI.Models.DesignateRequestDto::get_MapId()
+  IL_0007: call Verse.Map RIMAPI.Helpers.MapHelper::GetMapByID(System.Int32 uniqueID)
+  IL_000C: stloc.0 
+  IL_000D: ldloc.0 
+  IL_000E: ldnull 
+  IL_000F: ceq 
+  IL_0011: stloc.s 6
+  IL_0013: ldloc.s 6
+  IL_0015: brfalse.s IL_0038
+  IL_0017: ldstr "Map with id: {0} not found"
+  IL_001C: ldarg.1 
+  IL_001D: callvirt System.Int32 RIMAPI.Models.DesignateRequestDto::get_MapId()
+  IL_0022: box System.Int32
+  IL_0027: call System.String System.String::Format(System.String format, System.Object arg0)
+  IL_002C: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Fail(System.String error)
+  IL_0031: stloc.s 7
+  IL_0033: br IL_03D8
+  IL_0038: ldloca.s 1
+  IL_003A: ldarg.1 
+  IL_003B: callvirt RIMAPI.Models.PositionDto RIMAPI.Models.DesignateRequestDto::get_PointA()
+  IL_0040: callvirt System.Int32 RIMAPI.Models.PositionDto::get_X()
+  IL_0045: ldc.i4.0 
+  IL_0046: ldarg.1 
+  IL_0047: callvirt RIMAPI.Models.PositionDto RIMAPI.Models.DesignateRequestDto::get_PointA()
+  IL_004C: callvirt System.Int32 RIMAPI.Models.PositionDto::get_Z()
+  IL_0051: call Verse.IntVec3::.ctor(System.Int32 newX, System.Int32 newY, System.Int32 newZ)
+  IL_0056: ldloca.s 2
+  IL_0058: ldarg.1 
+  IL_0059: callvirt RIMAPI.Models.PositionDto RIMAPI.Models.DesignateRequestDto::get_PointB()
+  IL_005E: callvirt System.Int32 RIMAPI.Models.PositionDto::get_X()
+  IL_0063: ldc.i4.0 
+  IL_0064: ldarg.1 
+  IL_0065: callvirt RIMAPI.Models.PositionDto RIMAPI.Models.DesignateRequestDto::get_PointB()
+  IL_006A: callvirt System.Int32 RIMAPI.Models.PositionDto::get_Z()
+  IL_006F: call Verse.IntVec3::.ctor(System.Int32 newX, System.Int32 newY, System.Int32 newZ)
+  IL_0074: ldloc.1 
+  IL_0075: ldloc.2 
+  IL_0076: call Verse.CellRect Verse.CellRect::FromLimits(Verse.IntVec3 first, Verse.IntVec3 second)
+  IL_007B: stloc.3 
+  IL_007C: ldc.i4.0 
+  IL_007D: stloc.s 4
+  IL_007F: ldarg.1 
+  IL_0080: callvirt System.String RIMAPI.Models.DesignateRequestDto::get_Type()
+  IL_0085: callvirt System.String System.String::ToLower()
+  IL_008A: stloc.s 5
+  IL_008C: nop 
+  IL_008D: ldloca.s 3
+  IL_008F: call Verse.CellRect+Enumerator Verse.CellRect::GetEnumerator()
+  IL_0094: stloc.s 8
+  IL_0096: br IL_03B2
+  IL_009B: ldloca.s 8
+  IL_009D: call Verse.IntVec3 Verse.CellRect+Enumerator::get_Current()
+  IL_00A2: stloc.s 9
+  IL_00A4: nop 
+  IL_00A5: ldloc.s 9
+  IL_00A7: ldloc.0 
+  IL_00A8: call System.Boolean Verse.GenGrid::InBounds(Verse.IntVec3 c, Verse.Map map)
+  IL_00AD: ldc.i4.0 
+  IL_00AE: ceq 
+  IL_00B0: stloc.s 10
+  IL_00B2: ldloc.s 10
+  IL_00B4: brfalse.s IL_00BB
+  IL_00B6: br IL_03B2
+  IL_00BB: ldloc.s 5
+  IL_00BD: ldstr "mine"
+  IL_00C2: call System.Boolean System.String::op_Equality(System.String a, System.String b)
+  IL_00C7: stloc.s 11
+  IL_00C9: ldloc.s 11
+  IL_00CB: brfalse.s IL_0134
+  IL_00CD: nop 
+  IL_00CE: ldloc.s 9
+  IL_00D0: ldloc.0 
+  IL_00D1: call Verse.Building Verse.GridsUtility::GetEdifice(Verse.IntVec3 c, Verse.Map map)
+  IL_00D6: stloc.s 12
+  IL_00D8: ldloc.s 12
+  IL_00DA: brfalse.s IL_0101
+  IL_00DC: ldloc.s 12
+  IL_00DE: ldfld Verse.ThingDef Verse.Thing::def
+  IL_00E3: ldfld System.Boolean Verse.ThingDef::mineable
+  IL_00E8: brfalse.s IL_0101
+  IL_00EA: ldloc.0 
+  IL_00EB: ldfld Verse.DesignationManager Verse.Map::designationManager
+  IL_00F0: ldloc.s 9
+  IL_00F2: ldsfld Verse.DesignationDef RimWorld.DesignationDefOf::Mine
+  IL_00F7: callvirt Verse.Designation Verse.DesignationManager::DesignationAt(Verse.IntVec3 c, Verse.DesignationDef def)
+  IL_00FC: ldnull 
+  IL_00FD: ceq 
+  IL_00FF: br.s IL_0102
+  IL_0101: ldc.i4.0 
+  IL_0102: stloc.s 13
+  IL_0104: ldloc.s 13
+  IL_0106: brfalse.s IL_012E
+  IL_0108: nop 
+  IL_0109: ldloc.0 
+  IL_010A: ldfld Verse.DesignationManager Verse.Map::designationManager
+  IL_010F: ldloc.s 9
+  IL_0111: call Verse.LocalTargetInfo Verse.LocalTargetInfo::op_Implicit(Verse.IntVec3 c)
+  IL_0116: ldsfld Verse.DesignationDef RimWorld.DesignationDefOf::Mine
+  IL_011B: ldnull 
+  IL_011C: newobj Verse.Designation::.ctor(Verse.LocalTargetInfo target, Verse.DesignationDef def, RimWorld.ColorDef colorDef)
+  IL_0121: callvirt System.Void Verse.DesignationManager::AddDesignation(Verse.Designation newDes)
+  IL_0126: nop 
+  IL_0127: ldloc.s 4
+  IL_0129: ldc.i4.1 
+  IL_012A: add 
+  IL_012B: stloc.s 4
+  IL_012D: nop 
+  IL_012E: nop 
+  IL_012F: br IL_03B1
+  IL_0134: ldloc.s 5
+  IL_0136: ldstr "deconstruct"
+  IL_013B: call System.Boolean System.String::op_Equality(System.String a, System.String b)
+  IL_0140: stloc.s 14
+  IL_0142: ldloc.s 14
+  IL_0144: brfalse IL_01CB
+  IL_0149: nop 
+  IL_014A: ldloc.s 9
+  IL_014C: ldloc.0 
+  IL_014D: call System.Collections.Generic.List`1[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] Verse.GridsUtility::GetThingList(Verse.IntVec3 c, Verse.Map map)
+  IL_0152: call System.Collections.Generic.List`1[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] System.Linq.Enumerable::ToList(System.Collections.Generic.IEnumerable`1[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] source)
+  IL_0157: stloc.s 15
+  IL_0159: nop 
+  IL_015A: ldloc.s 15
+  IL_015C: callvirt System.Collections.Generic.List`1+Enumerator[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] System.Collections.Generic.List`1[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetEnumerator()
+  IL_0161: stloc.s 16
+  IL_0163: br.s IL_01AB
+  IL_0165: ldloca.s 16
+  IL_0167: call Verse.Thing System.Collections.Generic.List`1+Enumerator[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Current()
+  IL_016C: stloc.s 17
+  IL_016E: nop 
+  IL_016F: ldloc.s 17
+  IL_0171: ldfld Verse.ThingDef Verse.Thing::def
+  IL_0176: ldfld Verse.ThingCategory Verse.ThingDef::category
+  IL_017B: ldc.i4.3 
+  IL_017C: ceq 
+  IL_017E: stloc.s 18
+  IL_0180: ldloc.s 18
+  IL_0182: brfalse.s IL_01AA
+  IL_0184: nop 
+  IL_0185: ldloc.0 
+  IL_0186: ldfld Verse.DesignationManager Verse.Map::designationManager
+  IL_018B: ldloc.s 17
+  IL_018D: call Verse.LocalTargetInfo Verse.LocalTargetInfo::op_Implicit(Verse.Thing t)
+  IL_0192: ldsfld Verse.DesignationDef RimWorld.DesignationDefOf::Deconstruct
+  IL_0197: ldnull 
+  IL_0198: newobj Verse.Designation::.ctor(Verse.LocalTargetInfo target, Verse.DesignationDef def, RimWorld.ColorDef colorDef)
+  IL_019D: callvirt System.Void Verse.DesignationManager::AddDesignation(Verse.Designation newDes)
+  IL_01A2: nop 
+  IL_01A3: ldloc.s 4
+  IL_01A5: ldc.i4.1 
+  IL_01A6: add 
+  IL_01A7: stloc.s 4
+  IL_01A9: nop 
+  IL_01AA: nop 
+  IL_01AB: ldloca.s 16
+  IL_01AD: call System.Boolean System.Collections.Generic.List`1+Enumerator[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::MoveNext()
+  IL_01B2: brtrue.s IL_0165
+  IL_01B4: leave.s IL_01C5
+  IL_01B6: ldloca.s 16
+  IL_01B8: constrained. System.Collections.Generic.List`1+Enumerator[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]
+  IL_01BE: callvirt System.Void System.IDisposable::Dispose()
+  IL_01C3: nop 
+  IL_01C4: endfinally 
+  IL_01C5: nop 
+  IL_01C6: br IL_03B1
+  IL_01CB: ldloc.s 5
+  IL_01CD: ldstr "harvest"
+  IL_01D2: call System.Boolean System.String::op_Equality(System.String a, System.String b)
+  IL_01D7: stloc.s 19
+  IL_01D9: ldloc.s 19
+  IL_01DB: brfalse IL_0296
+  IL_01E0: nop 
+  IL_01E1: ldloc.s 9
+  IL_01E3: ldloc.0 
+  IL_01E4: call System.Collections.Generic.List`1[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] Verse.GridsUtility::GetThingList(Verse.IntVec3 c, Verse.Map map)
+  IL_01E9: ldsfld System.Func`2[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null],[System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] OrderService+<>c::<>9__0_0
+  IL_01EE: dup 
+  IL_01EF: brtrue.s IL_0208
+  IL_01F1: pop 
+  IL_01F2: ldsfld OrderService+<>c OrderService+<>c::<>9
+  IL_01F7: ldftn System.Boolean OrderService+<>c::<DesignateArea>b__0_0(Verse.Thing t)
+  IL_01FD: newobj System.Func`2[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null],[System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]::.ctor(System.Object object, System.IntPtr method)
+  IL_0202: dup 
+  IL_0203: stsfld System.Func`2[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null],[System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] OrderService+<>c::<>9__0_0
+  IL_0208: call System.Collections.Generic.IEnumerable`1[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] System.Linq.Enumerable::Where(System.Collections.Generic.IEnumerable`1[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] source, System.Func`2[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null],[System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] predicate)
+  IL_020D: call System.Collections.Generic.IEnumerable`1[[RimWorld.Plant, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] System.Linq.Enumerable::Cast(System.Collections.IEnumerable source)
+  IL_0212: stloc.s 20
+  IL_0214: nop 
+  IL_0215: ldloc.s 20
+  IL_0217: callvirt System.Collections.Generic.IEnumerator`1[[RimWorld.Plant, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] System.Collections.Generic.IEnumerable`1[[RimWorld.Plant, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetEnumerator()
+  IL_021C: stloc.s 21
+  IL_021E: br.s IL_0278
+  IL_0220: ldloc.s 21
+  IL_0222: callvirt RimWorld.Plant System.Collections.Generic.IEnumerator`1[[RimWorld.Plant, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Current()
+  IL_0227: stloc.s 22
+  IL_0229: nop 
+  IL_022A: ldloc.s 22
+  IL_022C: callvirt System.Boolean RimWorld.Plant::get_HarvestableNow()
+  IL_0231: brfalse.s IL_024A
+  IL_0233: ldloc.0 
+  IL_0234: ldfld Verse.DesignationManager Verse.Map::designationManager
+  IL_0239: ldloc.s 22
+  IL_023B: ldsfld Verse.DesignationDef RimWorld.DesignationDefOf::HarvestPlant
+  IL_0240: callvirt Verse.Designation Verse.DesignationManager::DesignationOn(Verse.Thing t, Verse.DesignationDef def)
+  IL_0245: ldnull 
+  IL_0246: ceq 
+  IL_0248: br.s IL_024B
+  IL_024A: ldc.i4.0 
+  IL_024B: stloc.s 23
+  IL_024D: ldloc.s 23
+  IL_024F: brfalse.s IL_0277
+  IL_0251: nop 
+  IL_0252: ldloc.0 
+  IL_0253: ldfld Verse.DesignationManager Verse.Map::designationManager
+  IL_0258: ldloc.s 22
+  IL_025A: call Verse.LocalTargetInfo Verse.LocalTargetInfo::op_Implicit(Verse.Thing t)
+  IL_025F: ldsfld Verse.DesignationDef RimWorld.DesignationDefOf::HarvestPlant
+  IL_0264: ldnull 
+  IL_0265: newobj Verse.Designation::.ctor(Verse.LocalTargetInfo target, Verse.DesignationDef def, RimWorld.ColorDef colorDef)
+  IL_026A: callvirt System.Void Verse.DesignationManager::AddDesignation(Verse.Designation newDes)
+  IL_026F: nop 
+  IL_0270: ldloc.s 4
+  IL_0272: ldc.i4.1 
+  IL_0273: add 
+  IL_0274: stloc.s 4
+  IL_0276: nop 
+  IL_0277: nop 
+  IL_0278: ldloc.s 21
+  IL_027A: callvirt System.Boolean System.Collections.IEnumerator::MoveNext()
+  IL_027F: brtrue.s IL_0220
+  IL_0281: leave.s IL_0290
+  IL_0283: ldloc.s 21
+  IL_0285: brfalse.s IL_028F
+  IL_0287: ldloc.s 21
+  IL_0289: callvirt System.Void System.IDisposable::Dispose()
+  IL_028E: nop 
+  IL_028F: endfinally 
+  IL_0290: nop 
+  IL_0291: br IL_03B1
+  IL_0296: ldloc.s 5
+  IL_0298: ldstr "hunt"
+  IL_029D: call System.Boolean System.String::op_Equality(System.String a, System.String b)
+  IL_02A2: stloc.s 24
+  IL_02A4: ldloc.s 24
+  IL_02A6: brfalse IL_034D
+  IL_02AB: nop 
+  IL_02AC: ldloc.s 9
+  IL_02AE: ldloc.0 
+  IL_02AF: call System.Collections.Generic.List`1[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] Verse.GridsUtility::GetThingList(Verse.IntVec3 c, Verse.Map map)
+  IL_02B4: call System.Collections.Generic.IEnumerable`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] System.Linq.Enumerable::OfType(System.Collections.IEnumerable source)
+  IL_02B9: stloc.s 25
+  IL_02BB: nop 
+  IL_02BC: ldloc.s 25
+  IL_02BE: callvirt System.Collections.Generic.IEnumerator`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] System.Collections.Generic.IEnumerable`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetEnumerator()
+  IL_02C3: stloc.s 26
+  IL_02C5: br.s IL_0332
+  IL_02C7: ldloc.s 26
+  IL_02C9: callvirt Verse.Pawn System.Collections.Generic.IEnumerator`1[[Verse.Pawn, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Current()
+  IL_02CE: stloc.s 27
+  IL_02D0: nop 
+  IL_02D1: ldloc.s 27
+  IL_02D3: callvirt Verse.RaceProperties Verse.Pawn::get_RaceProps()
+  IL_02D8: callvirt System.Boolean Verse.RaceProperties::get_Animal()
+  IL_02DD: brfalse.s IL_0304
+  IL_02DF: ldloc.s 27
+  IL_02E1: callvirt RimWorld.Faction Verse.Thing::get_Faction()
+  IL_02E6: call RimWorld.Faction RimWorld.Faction::get_OfPlayer()
+  IL_02EB: beq.s IL_0304
+  IL_02ED: ldloc.0 
+  IL_02EE: ldfld Verse.DesignationManager Verse.Map::designationManager
+  IL_02F3: ldloc.s 27
+  IL_02F5: ldsfld Verse.DesignationDef RimWorld.DesignationDefOf::Hunt
+  IL_02FA: callvirt Verse.Designation Verse.DesignationManager::DesignationOn(Verse.Thing t, Verse.DesignationDef def)
+  IL_02FF: ldnull 
+  IL_0300: ceq 
+  IL_0302: br.s IL_0305
+  IL_0304: ldc.i4.0 
+  IL_0305: stloc.s 28
+  IL_0307: ldloc.s 28
+  IL_0309: brfalse.s IL_0331
+  IL_030B: nop 
+  IL_030C: ldloc.0 
+  IL_030D: ldfld Verse.DesignationManager Verse.Map::designationManager
+  IL_0312: ldloc.s 27
+  IL_0314: call Verse.LocalTargetInfo Verse.LocalTargetInfo::op_Implicit(Verse.Thing t)
+  IL_0319: ldsfld Verse.DesignationDef RimWorld.DesignationDefOf::Hunt
+  IL_031E: ldnull 
+  IL_031F: newobj Verse.Designation::.ctor(Verse.LocalTargetInfo target, Verse.DesignationDef def, RimWorld.ColorDef colorDef)
+  IL_0324: callvirt System.Void Verse.DesignationManager::AddDesignation(Verse.Designation newDes)
+  IL_0329: nop 
+  IL_032A: ldloc.s 4
+  IL_032C: ldc.i4.1 
+  IL_032D: add 
+  IL_032E: stloc.s 4
+  IL_0330: nop 
+  IL_0331: nop 
+  IL_0332: ldloc.s 26
+  IL_0334: callvirt System.Boolean System.Collections.IEnumerator::MoveNext()
+  IL_0339: brtrue.s IL_02C7
+  IL_033B: leave.s IL_034A
+  IL_033D: ldloc.s 26
+  IL_033F: brfalse.s IL_0349
+  IL_0341: ldloc.s 26
+  IL_0343: callvirt System.Void System.IDisposable::Dispose()
+  IL_0348: nop 
+  IL_0349: endfinally 
+  IL_034A: nop 
+  IL_034B: br.s IL_03B1
+  IL_034D: ldloc.s 5
+  IL_034F: ldstr "remove-all"
+  IL_0354: call System.Boolean System.String::op_Equality(System.String a, System.String b)
+  IL_0359: stloc.s 29
+  IL_035B: ldloc.s 29
+  IL_035D: brfalse.s IL_03B1
+  IL_035F: nop 
+  IL_0360: ldloc.s 9
+  IL_0362: ldloc.0 
+  IL_0363: call System.Collections.Generic.List`1[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] Verse.GridsUtility::GetThingList(Verse.IntVec3 c, Verse.Map map)
+  IL_0368: stloc.s 30
+  IL_036A: nop 
+  IL_036B: ldloc.s 30
+  IL_036D: callvirt System.Collections.Generic.List`1+Enumerator[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]] System.Collections.Generic.List`1[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetEnumerator()
+  IL_0372: stloc.s 31
+  IL_0374: br.s IL_0390
+  IL_0376: ldloca.s 31
+  IL_0378: call Verse.Thing System.Collections.Generic.List`1+Enumerator[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::get_Current()
+  IL_037D: stloc.s 32
+  IL_037F: nop 
+  IL_0380: ldloc.0 
+  IL_0381: ldfld Verse.DesignationManager Verse.Map::designationManager
+  IL_0386: ldloc.s 32
+  IL_0388: ldc.i4.0 
+  IL_0389: callvirt System.Void Verse.DesignationManager::RemoveAllDesignationsOn(Verse.Thing t, System.Boolean standardCanceling)
+  IL_038E: nop 
+  IL_038F: nop 
+  IL_0390: ldloca.s 31
+  IL_0392: call System.Boolean System.Collections.Generic.List`1+Enumerator[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::MoveNext()
+  IL_0397: brtrue.s IL_0376
+  IL_0399: leave.s IL_03AA
+  IL_039B: ldloca.s 31
+  IL_039D: constrained. System.Collections.Generic.List`1+Enumerator[[Verse.Thing, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]
+  IL_03A3: callvirt System.Void System.IDisposable::Dispose()
+  IL_03A8: nop 
+  IL_03A9: endfinally 
+  IL_03AA: ldloc.s 4
+  IL_03AC: ldc.i4.1 
+  IL_03AD: add 
+  IL_03AE: stloc.s 4
+  IL_03B0: nop 
+  IL_03B1: nop 
+  IL_03B2: ldloca.s 8
+  IL_03B4: call System.Boolean Verse.CellRect+Enumerator::MoveNext()
+  IL_03B9: brtrue IL_009B
+  IL_03BE: leave.s IL_03CF
+  IL_03C0: ldloca.s 8
+  IL_03C2: constrained. Verse.CellRect+Enumerator
+  IL_03C8: callvirt System.Void System.IDisposable::Dispose()
+  IL_03CD: nop 
+  IL_03CE: endfinally 
+  IL_03CF: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Ok()
+  IL_03D4: stloc.s 7
+  IL_03D6: br.s IL_03D8
+  IL_03D8: ldloc.s 7
+  IL_03DA: ret 
+== TYPE OrderService+<>c
+ -- System.Boolean OrderService+<>c::<DesignateArea>b__0_0(Verse.Thing t)
+  IL_0000: ldarg.1 
+  IL_0001: ldfld Verse.ThingDef Verse.Thing::def
+  IL_0006: ldfld Verse.ThingCategory Verse.ThingDef::category
+  IL_000B: ldc.i4.4 
+  IL_000C: ceq 
+  IL_000E: ret 
+== TYPE RIMAPI.Controllers.OrderController
+ -- System.Threading.Tasks.Task RIMAPI.Controllers.OrderController::DesignateArea(System.Net.HttpListenerContext context)  [[System.Runtime.CompilerServices.AsyncStateMachineAttribute(typeof(RIMAPI.Controllers.OrderController+<DesignateArea>d__2))]] [[System.Diagnostics.DebuggerStepThroughAttribute()]] [[RIMAPI.Core.PostAttribute("/api/v1/order/designate/area")]]
+  IL_0000: newobj RIMAPI.Controllers.OrderController+<DesignateArea>d__2::.ctor()
+  IL_0005: stloc.0 
+  IL_0006: ldloc.0 
+  IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Create()
+  IL_000C: stfld System.Runtime.CompilerServices.AsyncTaskMethodBuilder RIMAPI.Controllers.OrderController+<DesignateArea>d__2::<>t__builder
+  IL_0011: ldloc.0 
+  IL_0012: ldarg.0 
+  IL_0013: stfld RIMAPI.Controllers.OrderController RIMAPI.Controllers.OrderController+<DesignateArea>d__2::<>4__this
+  IL_0018: ldloc.0 
+  IL_0019: ldarg.1 
+  IL_001A: stfld System.Net.HttpListenerContext RIMAPI.Controllers.OrderController+<DesignateArea>d__2::context
+  IL_001F: ldloc.0 
+  IL_0020: ldc.i4.m1 
+  IL_0021: stfld System.Int32 RIMAPI.Controllers.OrderController+<DesignateArea>d__2::<>1__state
+  IL_0026: ldloc.0 
+  IL_0027: ldflda System.Runtime.CompilerServices.AsyncTaskMethodBuilder RIMAPI.Controllers.OrderController+<DesignateArea>d__2::<>t__builder
+  IL_002C: ldloca.s 0
+  IL_002E: call System.Void System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Start(RIMAPI.Controllers.OrderController+<DesignateArea>d__2& stateMachine)
+  IL_0033: ldloc.0 
+  IL_0034: ldflda System.Runtime.CompilerServices.AsyncTaskMethodBuilder RIMAPI.Controllers.OrderController+<DesignateArea>d__2::<>t__builder
+  IL_0039: call System.Threading.Tasks.Task System.Runtime.CompilerServices.AsyncTaskMethodBuilder::get_Task()
+  IL_003E: ret 
+== TYPE RIMAPI.Services.IOrderService
+ -- RIMAPI.Core.ApiResult RIMAPI.Services.IOrderService::DesignateArea(RIMAPI.Models.DesignateRequestDto request)
+  <no body>

@@ -1,0 +1,380 @@
+{
+  "schema": "WORKTABLE_BILL_LIVE_SHAPES_V1",
+  "rimapi": "1.10.0 (DLL sha pinned, scripts/night_run/common.py)",
+  "note": "Real live responses; list fields longer than 3 items are truncated here only.",
+  "sources": {
+    "build": "run_build_173456/build.json",
+    "bill": "run_bill_173928/bill_probe.json"
+  },
+  "GET /api/v1/map/work-tables?map_id=0": {
+    "before_build": [],
+    "after_build_row": {
+      "id": 35200,
+      "thing_def": "FueledStove",
+      "label": "fueled stove",
+      "position": {
+        "x": 120,
+        "y": 0,
+        "z": 111
+      },
+      "bills_count": 0
+    }
+  },
+  "GET /api/v1/map/buildings?map_id=0 (stove row)": {
+    "id": 35200,
+    "def": "FueledStove",
+    "label": "fueled stove",
+    "position": {
+      "x": 120,
+      "y": 0,
+      "z": 111
+    },
+    "rotation": 0,
+    "size": {
+      "x": 3,
+      "y": 0,
+      "z": 1
+    },
+    "type": "Building_WorkTable_HeatPush"
+  },
+  "GET /api/v1/buildings/recipes?building_id (first row)": {
+    "def_name": "CookMealSimple",
+    "label": "cook simple meal",
+    "description": "Cook a straightforward meal from one ingredient.",
+    "work_amount": -1.0,
+    "work_skill": "cooking",
+    "products": [
+      {
+        "thing_def": "MealSimple",
+        "count": 1
+      }
+    ],
+    "ingredients": [
+      {
+        "filter_label": "raw food",
+        "count": 0.5
+      }
+    ]
+  },
+  "GET /api/v1/buildings/recipes?building_id (def_names)": [
+    "CookMealFine",
+    "CookMealFineBulk",
+    "CookMealFineBulk_Meat",
+    "CookMealFineBulk_Veg",
+    "CookMealFine_Meat",
+    "CookMealFine_Veg",
+    "CookMealLavish",
+    "CookMealLavishBulk",
+    "CookMealLavishBulk_Meat",
+    "CookMealLavishBulk_Veg",
+    "CookMealLavish_Meat",
+    "CookMealLavish_Veg",
+    "CookMealSimple",
+    "CookMealSimpleBulk",
+    "CookMealSurvival",
+    "CookMealSurvivalBulk",
+    "Make_BabyFood",
+    "Make_BabyFoodBulk",
+    "Make_Pemmican",
+    "Make_PemmicanBulk",
+    "Make_PsychiteTea",
+    "Make_PsychiteTeaBulk"
+  ],
+  "GET /api/v1/buildings/bills?building_id (empty)": [],
+  "POST /api/v1/buildings/bills/add response": {
+    "load_id": 0,
+    "recipe_def_name": "CookMealSimple",
+    "recipe_label": "cook simple meal",
+    "suspended": false,
+    "paused": false,
+    "repeat_mode": "RepeatCount",
+    "repeat_count": 1,
+    "target_count": 10,
+    "store_mode": "BestStockpile",
+    "pause_when_satisfied": false,
+    "unpause_when_you_have": 5,
+    "include_equipped": false,
+    "include_tainted": false,
+    "hp_range": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "quality_range": {
+      "min": 0,
+      "max": 6
+    },
+    "limit_to_allowed_stuff": false,
+    "ingredient_search_radius": 999.0,
+    "allowed_skill_range": {
+      "min": 0,
+      "max": 20
+    },
+    "player_custom_name": "Not supported",
+    "allowed_materials": [
+      "Meat_Bear_Grizzly",
+      "Meat_Cassowary",
+      "Meat_Cougar",
+      "... (63 items total)"
+    ],
+    "available_materials": [
+      "Meat_Twisted",
+      "Meat_Bear_Grizzly",
+      "Meat_Cassowary",
+      "... (77 items total)"
+    ]
+  },
+  "GET /api/v1/buildings/bills?building_id (row after add)": {
+    "load_id": 0,
+    "recipe_def_name": "CookMealSimple",
+    "recipe_label": "cook simple meal",
+    "suspended": false,
+    "paused": false,
+    "repeat_mode": "RepeatCount",
+    "repeat_count": 1,
+    "target_count": 10,
+    "store_mode": "BestStockpile",
+    "pause_when_satisfied": false,
+    "unpause_when_you_have": 5,
+    "include_equipped": false,
+    "include_tainted": false,
+    "hp_range": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "quality_range": {
+      "min": 0,
+      "max": 6
+    },
+    "limit_to_allowed_stuff": false,
+    "ingredient_search_radius": 999.0,
+    "allowed_skill_range": {
+      "min": 0,
+      "max": 20
+    },
+    "player_custom_name": "Not supported",
+    "allowed_materials": [
+      "Meat_Bear_Grizzly",
+      "Meat_Cassowary",
+      "Meat_Cougar",
+      "... (63 items total)"
+    ],
+    "available_materials": [
+      "Meat_Twisted",
+      "Meat_Bear_Grizzly",
+      "Meat_Cassowary",
+      "... (77 items total)"
+    ]
+  },
+  "PUT bill update response": {
+    "load_id": 0,
+    "recipe_def_name": "CookMealSimple",
+    "recipe_label": "cook simple meal",
+    "suspended": false,
+    "paused": false,
+    "repeat_mode": "RepeatCount",
+    "repeat_count": 2,
+    "target_count": 10,
+    "store_mode": "BestStockpile",
+    "pause_when_satisfied": false,
+    "unpause_when_you_have": 5,
+    "include_equipped": false,
+    "include_tainted": false,
+    "hp_range": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "quality_range": {
+      "min": 0,
+      "max": 6
+    },
+    "limit_to_allowed_stuff": false,
+    "ingredient_search_radius": 999.0,
+    "allowed_skill_range": {
+      "min": 0,
+      "max": 20
+    },
+    "player_custom_name": "Not supported",
+    "allowed_materials": [
+      "Meat_Bear_Grizzly",
+      "Meat_Cassowary",
+      "Meat_Cougar",
+      "... (63 items total)"
+    ],
+    "available_materials": [
+      "Meat_Twisted",
+      "Meat_Bear_Grizzly",
+      "Meat_Cassowary",
+      "... (77 items total)"
+    ]
+  },
+  "GET /api/v1/buildings/bills row after update": {
+    "load_id": 0,
+    "recipe_def_name": "CookMealSimple",
+    "recipe_label": "cook simple meal",
+    "suspended": false,
+    "paused": false,
+    "repeat_mode": "RepeatCount",
+    "repeat_count": 2,
+    "target_count": 10,
+    "store_mode": "BestStockpile",
+    "pause_when_satisfied": false,
+    "unpause_when_you_have": 5,
+    "include_equipped": false,
+    "include_tainted": false,
+    "hp_range": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "quality_range": {
+      "min": 0,
+      "max": 6
+    },
+    "limit_to_allowed_stuff": false,
+    "ingredient_search_radius": 999.0,
+    "allowed_skill_range": {
+      "min": 0,
+      "max": 20
+    },
+    "player_custom_name": "Not supported",
+    "allowed_materials": [
+      "Meat_Bear_Grizzly",
+      "Meat_Cassowary",
+      "Meat_Cougar",
+      "... (63 items total)"
+    ],
+    "available_materials": [
+      "Meat_Twisted",
+      "Meat_Bear_Grizzly",
+      "Meat_Cassowary",
+      "... (77 items total)"
+    ]
+  },
+  "PUT bill suspend response": null,
+  "GET /api/v1/buildings/bill?building_id&bill_id after suspend": {
+    "load_id": 0,
+    "recipe_def_name": "CookMealSimple",
+    "recipe_label": "cook simple meal",
+    "suspended": true,
+    "paused": false,
+    "repeat_mode": "RepeatCount",
+    "repeat_count": 2,
+    "target_count": 10,
+    "store_mode": "BestStockpile",
+    "pause_when_satisfied": false,
+    "unpause_when_you_have": 5,
+    "include_equipped": false,
+    "include_tainted": false,
+    "hp_range": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "quality_range": {
+      "min": 0,
+      "max": 6
+    },
+    "limit_to_allowed_stuff": false,
+    "ingredient_search_radius": 999.0,
+    "allowed_skill_range": {
+      "min": 0,
+      "max": 20
+    },
+    "player_custom_name": "Not supported",
+    "allowed_materials": [
+      "Meat_Bear_Grizzly",
+      "Meat_Cassowary",
+      "Meat_Cougar",
+      "... (63 items total)"
+    ],
+    "available_materials": [
+      "Meat_Twisted",
+      "Meat_Bear_Grizzly",
+      "Meat_Cassowary",
+      "... (77 items total)"
+    ]
+  },
+  "DELETE bill response": null,
+  "GET /api/v1/buildings/bills after delete": [],
+  "POST /api/v1/builder/check-zone response": {
+    "can_build": true,
+    "issues": {
+      "terrain": [],
+      "ores": [],
+      "buildings": [],
+      "zones": []
+    }
+  },
+  "POST /api/v1/builder/blueprint response data": null,
+  "GET /api/v1/map/terrain?map_id=0 shape": {
+    "width": {
+      "type": "int",
+      "value": 250
+    },
+    "height": {
+      "type": "int",
+      "value": 250
+    },
+    "palette": {
+      "type": "list",
+      "len": 12,
+      "head": [
+        "Soil",
+        "Gravel",
+        "Granite_Rough",
+        "Limestone_Rough",
+        "MossyTerrain",
+        "Marsh",
+        "SoilRich",
+        "BrokenAsphalt"
+      ]
+    },
+    "grid": {
+      "type": "list",
+      "len": 8018,
+      "head": [
+        22,
+        0,
+        1,
+        1,
+        15,
+        2,
+        2,
+        3
+      ]
+    },
+    "floor_palette": {
+      "type": "list",
+      "len": 0,
+      "head": []
+    },
+    "floor_grid": {
+      "type": "list",
+      "len": 2,
+      "head": [
+        62500,
+        0
+      ]
+    }
+  },
+  "GET /api/v1/maps row": {
+    "id": 0,
+    "index": 0,
+    "seed": 16622162,
+    "faction_id": "14",
+    "is_player_home": true,
+    "is_pocket_map": false,
+    "is_temp_incident_map": false,
+    "size": "(250, 1, 250)"
+  },
+  "set_work_priority on a disabled work type": {
+    "args": {
+      "body": {
+        "id": 25414,
+        "work": "Construction",
+        "priority": 1
+      }
+    },
+    "result": "REJECTED",
+    "outcome_class": "GAME_REJECTED",
+    "api_error": "Cannot set priority for disabled work type Construction on pawn Speedy"
+  }
+}

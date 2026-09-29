@@ -1,0 +1,1031 @@
+{
+  "schema": "WORKTABLE_BUILD_V1",
+  "started_utc": "2026-09-29T12:06:57.744153+00:00",
+  "source": "worktable_build_probe",
+  "stove_def": "FueledStove",
+  "target_save": "v21_base_worktable",
+  "writes": [
+    {
+      "utc": "2026-09-29T12:07:02.990631+00:00",
+      "kind": "set_work_priority",
+      "args": {
+        "body": {
+          "id": 25414,
+          "work": "Construction",
+          "priority": 1
+        }
+      },
+      "result": "REJECTED",
+      "outcome_class": "GAME_REJECTED",
+      "api_error": "Cannot set priority for disabled work type Construction on pawn Speedy",
+      "response_data": null,
+      "via": "ActionExecutor"
+    },
+    {
+      "utc": "2026-09-29T12:07:04.518609+00:00",
+      "kind": "set_work_priority",
+      "args": {
+        "body": {
+          "id": 670,
+          "work": "Construction",
+          "priority": 1
+        }
+      },
+      "result": "SUCCESS",
+      "outcome_class": "VERIFIED_EFFECT",
+      "api_error": null,
+      "response_data": null,
+      "via": "ActionExecutor"
+    },
+    {
+      "utc": "2026-09-29T12:07:06.035206+00:00",
+      "kind": "blueprint_place",
+      "args": {
+        "body": {
+          "map_id": 0,
+          "position": {
+            "x": 120,
+            "y": 0,
+            "z": 111
+          },
+          "blueprint": {
+            "width": 3,
+            "height": 1,
+            "floors": [],
+            "buildings": [
+              {
+                "def_name": "FueledStove",
+                "rel_x": 0,
+                "rel_z": 0,
+                "rotation": 0
+              }
+            ]
+          }
+        }
+      },
+      "result": "SUCCESS",
+      "outcome_class": "SUBMITTED_UNVERIFIED",
+      "api_error": null,
+      "response_data": null,
+      "via": "ActionExecutor"
+    },
+    {
+      "utc": "2026-09-29T12:08:48.218421+00:00",
+      "kind": "set_work_priority",
+      "args": {
+        "body": {
+          "id": 670,
+          "work": "Construction",
+          "priority": 0
+        }
+      },
+      "result": "SUCCESS",
+      "outcome_class": "VERIFIED_EFFECT",
+      "api_error": null,
+      "response_data": null,
+      "via": "ActionExecutor"
+    }
+  ],
+  "tick_start": 386462,
+  "work_tables_before": {
+    "ok": true,
+    "error": null,
+    "rows": []
+  },
+  "terrain_read": {
+    "ok": true,
+    "error": null,
+    "decoded": true,
+    "shape": {
+      "width": {
+        "type": "int",
+        "value": 250
+      },
+      "height": {
+        "type": "int",
+        "value": 250
+      },
+      "palette": {
+        "type": "list",
+        "len": 12,
+        "head": [
+          "Soil",
+          "Gravel",
+          "Granite_Rough",
+          "Limestone_Rough",
+          "MossyTerrain",
+          "Marsh",
+          "SoilRich",
+          "BrokenAsphalt"
+        ]
+      },
+      "grid": {
+        "type": "list",
+        "len": 8018,
+        "head": [
+          22,
+          0,
+          1,
+          1,
+          15,
+          2,
+          2,
+          3
+        ]
+      },
+      "floor_palette": {
+        "type": "list",
+        "len": 0,
+        "head": []
+      },
+      "floor_grid": {
+        "type": "list",
+        "len": 2,
+        "head": [
+          62500,
+          0
+        ]
+      }
+    }
+  },
+  "map_size": {
+    "x": 250,
+    "z": 250,
+    "source": "terrain grid",
+    "maps_row": {
+      "id": 0,
+      "index": 0,
+      "seed": 16622162,
+      "faction_id": "14",
+      "is_player_home": true,
+      "is_pocket_map": false,
+      "is_temp_incident_map": false,
+      "size": "(250, 1, 250)"
+    }
+  },
+  "site_selection": {
+    "colonist_centre": {
+      "x": 116,
+      "z": 111
+    },
+    "blocked_cells": 1719,
+    "buildings": 27,
+    "things": 1690,
+    "candidates": 364,
+    "terrain_filter": "decoded grid",
+    "check_zone": [
+      {
+        "x": 120,
+        "z": 111,
+        "terrain": [
+          "Soil",
+          "Soil",
+          "Soil",
+          "Soil"
+        ],
+        "check_zone_raw": {
+          "can_build": true,
+          "issues": {
+            "terrain": [],
+            "ores": [],
+            "buildings": [],
+            "zones": []
+          }
+        },
+        "farm_rect_is_clear": false,
+        "clear": true
+      }
+    ]
+  },
+  "site": {
+    "x": 120,
+    "y": 0,
+    "z": 111,
+    "rotation": 0,
+    "footprint": [
+      {
+        "x": 119,
+        "z": 111
+      },
+      {
+        "x": 120,
+        "z": 111
+      },
+      {
+        "x": 121,
+        "z": 111
+      }
+    ],
+    "interaction_cell": {
+      "x": 120,
+      "z": 110
+    }
+  },
+  "colonists_detailed_keys": [
+    "beauty",
+    "body_size",
+    "colonist",
+    "colonist_medical_info",
+    "colonist_work_info",
+    "comfort",
+    "drugs_desire",
+    "energy",
+    "fresh_air",
+    "joy",
+    "policies_info",
+    "sleep",
+    "social_info",
+    "surrounding_beauty"
+  ],
+  "construction_priority_before": [
+    {
+      "id": 25414,
+      "name": "Speedy",
+      "construction": 0
+    },
+    {
+      "id": 670,
+      "name": "Winnie",
+      "construction": 0
+    }
+  ],
+  "construction_raised": [
+    670
+  ],
+  "blueprint": {
+    "utc": "2026-09-29T12:07:06.035206+00:00",
+    "kind": "blueprint_place",
+    "args": {
+      "body": {
+        "map_id": 0,
+        "position": {
+          "x": 120,
+          "y": 0,
+          "z": 111
+        },
+        "blueprint": {
+          "width": 3,
+          "height": 1,
+          "floors": [],
+          "buildings": [
+            {
+              "def_name": "FueledStove",
+              "rel_x": 0,
+              "rel_z": 0,
+              "rotation": 0
+            }
+          ]
+        }
+      }
+    },
+    "result": "SUCCESS",
+    "outcome_class": "SUBMITTED_UNVERIFIED",
+    "api_error": null,
+    "response_data": null,
+    "via": "ActionExecutor"
+  },
+  "buildings_after_blueprint": [],
+  "build_progress": [
+    {
+      "utc": "2026-09-29T12:07:14.574099+00:00",
+      "tick": 391534,
+      "work_tables_ok": true,
+      "work_table_defs": [],
+      "stove_building_rows": [
+        {
+          "id": 34867,
+          "position": {
+            "x": 120,
+            "y": 0,
+            "z": 111
+          }
+        }
+      ]
+    },
+    {
+      "utc": "2026-09-29T12:07:22.919907+00:00",
+      "tick": 394535,
+      "work_tables_ok": true,
+      "work_table_defs": [],
+      "stove_building_rows": [
+        {
+          "id": 34867,
+          "position": {
+            "x": 120,
+            "y": 0,
+            "z": 111
+          }
+        }
+      ]
+    },
+    {
+      "utc": "2026-09-29T12:07:31.277694+00:00",
+      "tick": 397549,
+      "work_tables_ok": true,
+      "work_table_defs": [],
+      "stove_building_rows": [
+        {
+          "id": 34910,
+          "position": {
+            "x": 120,
+            "y": 0,
+            "z": 111
+          }
+        }
+      ]
+    },
+    {
+      "utc": "2026-09-29T12:07:39.673270+00:00",
+      "tick": 400568,
+      "work_tables_ok": true,
+      "work_table_defs": [],
+      "stove_building_rows": [
+        {
+          "id": 34910,
+          "position": {
+            "x": 120,
+            "y": 0,
+            "z": 111
+          }
+        }
+      ]
+    },
+    {
+      "utc": "2026-09-29T12:07:48.041945+00:00",
+      "tick": 406324,
+      "work_tables_ok": true,
+      "work_table_defs": [],
+      "stove_building_rows": [
+        {
+          "id": 34910,
+          "position": {
+            "x": 120,
+            "y": 0,
+            "z": 111
+          }
+        }
+      ]
+    },
+    {
+      "utc": "2026-09-29T12:07:56.404442+00:00",
+      "tick": 412351,
+      "work_tables_ok": true,
+      "work_table_defs": [],
+      "stove_building_rows": [
+        {
+          "id": 34910,
+          "position": {
+            "x": 120,
+            "y": 0,
+            "z": 111
+          }
+        }
+      ]
+    },
+    {
+      "utc": "2026-09-29T12:08:04.738356+00:00",
+      "tick": 416583,
+      "work_tables_ok": true,
+      "work_table_defs": [],
+      "stove_building_rows": [
+        {
+          "id": 34910,
+          "position": {
+            "x": 120,
+            "y": 0,
+            "z": 111
+          }
+        }
+      ]
+    },
+    {
+      "utc": "2026-09-29T12:08:13.067674+00:00",
+      "tick": 419578,
+      "work_tables_ok": true,
+      "work_table_defs": [],
+      "stove_building_rows": [
+        {
+          "id": 34990,
+          "position": {
+            "x": 120,
+            "y": 0,
+            "z": 111
+          }
+        }
+      ]
+    },
+    {
+      "utc": "2026-09-29T12:08:21.396184+00:00",
+      "tick": 422376,
+      "work_tables_ok": true,
+      "work_table_defs": [],
+      "stove_building_rows": [
+        {
+          "id": 34990,
+          "position": {
+            "x": 120,
+            "y": 0,
+            "z": 111
+          }
+        }
+      ]
+    },
+    {
+      "utc": "2026-09-29T12:08:29.757935+00:00",
+      "tick": 425380,
+      "work_tables_ok": true,
+      "work_table_defs": [],
+      "stove_building_rows": [
+        {
+          "id": 34990,
+          "position": {
+            "x": 120,
+            "y": 0,
+            "z": 111
+          }
+        }
+      ]
+    },
+    {
+      "utc": "2026-09-29T12:08:38.088191+00:00",
+      "tick": 428385,
+      "work_tables_ok": true,
+      "work_table_defs": [],
+      "stove_building_rows": [
+        {
+          "id": 34990,
+          "position": {
+            "x": 120,
+            "y": 0,
+            "z": 111
+          }
+        }
+      ]
+    },
+    {
+      "utc": "2026-09-29T12:08:46.486657+00:00",
+      "tick": 431404,
+      "work_tables_ok": true,
+      "work_table_defs": [
+        "FueledStove"
+      ],
+      "stove_building_rows": [
+        {
+          "id": 35200,
+          "position": {
+            "x": 120,
+            "y": 0,
+            "z": 111
+          }
+        }
+      ]
+    }
+  ],
+  "build_wall_s": 100.2,
+  "work_table_row_raw": {
+    "id": 35200,
+    "thing_def": "FueledStove",
+    "label": "fueled stove",
+    "position": {
+      "x": 120,
+      "y": 0,
+      "z": 111
+    },
+    "bills_count": 0
+  },
+  "work_tables_after": {
+    "ok": true,
+    "error": null,
+    "rows": [
+      {
+        "id": 35200,
+        "thing_def": "FueledStove",
+        "label": "fueled stove",
+        "position": {
+          "x": 120,
+          "y": 0,
+          "z": 111
+        },
+        "bills_count": 0
+      }
+    ]
+  },
+  "building_row_raw": {
+    "id": 35200,
+    "def": "FueledStove",
+    "label": "fueled stove",
+    "position": {
+      "x": 120,
+      "y": 0,
+      "z": 111
+    },
+    "rotation": 0,
+    "size": {
+      "x": 3,
+      "y": 0,
+      "z": 1
+    },
+    "type": "Building_WorkTable_HeatPush"
+  },
+  "recipes_read": {
+    "route": "/api/v1/buildings/recipes",
+    "query": {
+      "building_id": 35200
+    },
+    "ok": true,
+    "error": null,
+    "data": [
+      {
+        "def_name": "CookMealSimple",
+        "label": "cook simple meal",
+        "description": "Cook a straightforward meal from one ingredient.",
+        "work_amount": -1.0,
+        "work_skill": "cooking",
+        "products": [
+          {
+            "thing_def": "MealSimple",
+            "count": 1
+          }
+        ],
+        "ingredients": [
+          {
+            "filter_label": "raw food",
+            "count": 0.5
+          }
+        ]
+      },
+      {
+        "def_name": "CookMealFine",
+        "label": "cook fine meal",
+        "description": "Cook a somewhat complex meal from a combination of meat and plant ingredients.",
+        "work_amount": -1.0,
+        "work_skill": "cooking",
+        "products": [
+          {
+            "thing_def": "MealFine",
+            "count": 1
+          }
+        ],
+        "ingredients": [
+          {
+            "filter_label": "protein",
+            "count": 0.25
+          },
+          {
+            "filter_label": "vegetarian",
+            "count": 0.25
+          }
+        ]
+      },
+      {
+        "def_name": "CookMealFine_Veg",
+        "label": "cook vegetarian fine meal",
+        "description": "Cook a somewhat complex meal from plant ingredients.",
+        "work_amount": -1.0,
+        "work_skill": "cooking",
+        "products": [
+          {
+            "thing_def": "MealFine_Veg",
+            "count": 1
+          }
+        ],
+        "ingredients": [
+          {
+            "filter_label": "vegetarian ingredients",
+            "count": 0.75
+          }
+        ]
+      },
+      {
+        "def_name": "CookMealFine_Meat",
+        "label": "cook carnivore fine meal",
+        "description": "Cook a somewhat complex meal from meat ingredients.",
+        "work_amount": -1.0,
+        "work_skill": "cooking",
+        "products": [
+          {
+            "thing_def": "MealFine_Meat",
+            "count": 1
+          }
+        ],
+        "ingredients": [
+          {
+            "filter_label": "meat",
+            "count": 0.75
+          }
+        ]
+      },
+      {
+        "def_name": "CookMealLavish",
+        "label": "cook lavish meal",
+        "description": "Cook a very complex meal from a combination of meat and plant ingredients. Much of the ingredients are wasted in order to create the best eating experience.",
+        "work_amount": -1.0,
+        "work_skill": "cooking",
+        "products": [
+          {
+            "thing_def": "MealLavish",
+            "count": 1
+          }
+        ],
+        "ingredients": [
+          {
+            "filter_label": "protein",
+            "count": 0.5
+          },
+          {
+            "filter_label": "vegetarian",
+            "count": 0.5
+          }
+        ]
+      },
+      {
+        "def_name": "CookMealLavish_Veg",
+        "label": "cook vegetarian lavish meal",
+        "description": "Cook a very complex meal from plant ingredients. Much of the ingredients are wasted in order to create the best eating experience. Producing varied flavors with plants alone introduces extra inefficiencies.",
+        "work_amount": -1.0,
+        "work_skill": "cooking",
+        "products": [
+          {
+            "thing_def": "MealLavish_Veg",
+            "count": 1
+          }
+        ],
+        "ingredients": [
+          {
+            "filter_label": "vegetarian ingredients",
+            "count": 1.25
+          }
+        ]
+      },
+      {
+        "def_name": "CookMealLavish_Meat",
+        "label": "cook carnivore lavish meal",
+        "description": "Cook a very complex meal from meat ingredients. Much of the ingredients are wasted in order to create the best eating experience. Producing varied flavors with meat alone introduces extra inefficiencies.",
+        "work_amount": -1.0,
+        "work_skill": "cooking",
+        "products": [
+          {
+            "thing_def": "MealLavish_Meat",
+            "count": 1
+          }
+        ],
+        "ingredients": [
+          {
+            "filter_label": "meat",
+            "count": 1.25
+          }
+        ]
+      },
+      {
+        "def_name": "CookMealSurvival",
+        "label": "cook packaged survival meal",
+        "description": "Prepare a packaged survival meal from a combination of meat and plant ingredients. Much of the ingredients are wasted in the preservation process.",
+        "work_amount": -1.0,
+        "work_skill": "cooking",
+        "products": [
+          {
+            "thing_def": "MealSurvivalPack",
+            "count": 1
+          }
+        ],
+        "ingredients": [
+          {
+            "filter_label": "protein",
+            "count": 0.3
+          },
+          {
+            "filter_label": "vegetarian",
+            "count": 0.3
+          }
+        ]
+      },
+      {
+        "def_name": "CookMealSimpleBulk",
+        "label": "cook simple meal x4",
+        "description": "Cook 4 straightforward meals from one ingredient.",
+        "work_amount": 1200.0,
+        "work_skill": "cooking",
+        "products": [
+          {
+            "thing_def": "MealSimple",
+            "count": 4
+          }
+        ],
+        "ingredients": [
+          {
+            "filter_label": "raw food",
+            "count": 2.0
+          }
+        ]
+      },
+      {
+        "def_name": "CookMealFineBulk",
+        "label": "cook fine meal x4",
+        "description": "Cook 4 somewhat complex meals from a combination of meat and plant ingredients. Some of the ingredients are wasted in order to create a good eating experience.",
+        "work_amount": 1800.0,
+        "work_skill": "cooking",
+        "products": [
+          {
+            "thing_def": "MealFine",
+            "count": 4
+          }
+        ],
+        "ingredients": [
+          {
+            "filter_label": "protein",
+            "count": 1.0
+          },
+          {
+            "filter_label": "vegetarian",
+            "count": 1.0
+          }
+        ]
+      },
+      {
+        "def_name": "CookMealFineBulk_Veg",
+        "label": "cook vegetarian fine meal x4",
+        "description": "Cook 4 somewhat complex meals from plant ingredients. Some of the ingredients are wasted in order to create a good eating experience. Producing varied flavors with plants alone introduces extra inefficiencies.",
+        "work_amount": 1800.0,
+        "work_skill": "cooking",
+        "products": [
+          {
+            "thing_def": "MealFine_Veg",
+            "count": 4
+          }
+        ],
+        "ingredients": [
+          {
+            "filter_label": "vegetarian ingredients",
+            "count": 3.0
+          }
+        ]
+      },
+      {
+        "def_name": "CookMealFineBulk_Meat",
+        "label": "cook carnivore fine meal x4",
+        "description": "Cook 4 somewhat complex meals from meat ingredients. Some of the ingredients are wasted in order to create a good eating experience. Producing varied flavors with meat alone introduces extra inefficiencies.",
+        "work_amount": 1800.0,
+        "work_skill": "cooking",
+        "products": [
+          {
+            "thing_def": "MealFine_Meat",
+            "count": 4
+          }
+        ],
+        "ingredients": [
+          {
+            "filter_label": "meat",
+            "count": 3.0
+          }
+        ]
+      },
+      {
+        "def_name": "CookMealLavishBulk",
+        "label": "cook lavish meal x4",
+        "description": "Cook 4 very complex meals from a combination of meat and plant ingredients. Much of the ingredients are wasted in order to create the best eating experience.",
+        "work_amount": 3200.0,
+        "work_skill": "cooking",
+        "products": [
+          {
+            "thing_def": "MealLavish",
+            "count": 4
+          }
+        ],
+        "ingredients": [
+          {
+            "filter_label": "protein",
+            "count": 2.0
+          },
+          {
+            "filter_label": "vegetarian",
+            "count": 2.0
+          }
+        ]
+      },
+      {
+        "def_name": "CookMealLavishBulk_Veg",
+        "label": "cook vegetarian lavish meal x4",
+        "description": "Cook 4 very complex meals from plant ingredients. Much of the ingredients are wasted in order to create the best eating experience. Producing varied flavors with plants alone introduces extra inefficiencies.",
+        "work_amount": 3200.0,
+        "work_skill": "cooking",
+        "products": [
+          {
+            "thing_def": "MealLavish_Veg",
+            "count": 4
+          }
+        ],
+        "ingredients": [
+          {
+            "filter_label": "vegetarian ingredients",
+            "count": 5.0
+          }
+        ]
+      },
+      {
+        "def_name": "CookMealLavishBulk_Meat",
+        "label": "cook carnivore lavish meal x4",
+        "description": "Cook 4 very complex meals from meat ingredients. Much of the ingredients are wasted in order to create the best eating experience. Producing varied flavors with meat alone introduces extra inefficiencies.",
+        "work_amount": 3200.0,
+        "work_skill": "cooking",
+        "products": [
+          {
+            "thing_def": "MealLavish_Meat",
+            "count": 4
+          }
+        ],
+        "ingredients": [
+          {
+            "filter_label": "meat",
+            "count": 5.0
+          }
+        ]
+      },
+      {
+        "def_name": "CookMealSurvivalBulk",
+        "label": "cook packaged survival meal x4",
+        "description": "Prepare 4 packaged survival meals from a combination of meat and plant ingredients. Much of the ingredients are wasted in the preservation process.",
+        "work_amount": 1440.0,
+        "work_skill": "cooking",
+        "products": [
+          {
+            "thing_def": "MealSurvivalPack",
+            "count": 4
+          }
+        ],
+        "ingredients": [
+          {
+            "filter_label": "protein",
+            "count": 1.2
+          },
+          {
+            "filter_label": "vegetarian",
+            "count": 1.2
+          }
+        ]
+      },
+      {
+        "def_name": "Make_Pemmican",
+        "label": "make pemmican",
+        "description": "Make pemmican, a preserved combination of meat and plant food. It doesn't taste amazing, but lasts a long time without refrigeration.",
+        "work_amount": 700.0,
+        "work_skill": "cooking",
+        "products": [
+          {
+            "thing_def": "Pemmican",
+            "count": 16
+          }
+        ],
+        "ingredients": [
+          {
+            "filter_label": "meat",
+            "count": 0.25
+          },
+          {
+            "filter_label": "vegetarian",
+            "count": 0.25
+          }
+        ]
+      },
+      {
+        "def_name": "Make_PemmicanBulk",
+        "label": "make pemmican x4",
+        "description": "Make bulk pemmican, a preserved combination of meat and plant food. It doesn't taste amazing, but lasts a long time without refrigeration.",
+        "work_amount": 2800.0,
+        "work_skill": "cooking",
+        "products": [
+          {
+            "thing_def": "Pemmican",
+            "count": 64
+          }
+        ],
+        "ingredients": [
+          {
+            "filter_label": "meat",
+            "count": 1.0
+          },
+          {
+            "filter_label": "vegetarian",
+            "count": 1.0
+          }
+        ]
+      },
+      {
+        "def_name": "Make_BabyFood",
+        "label": "make baby food",
+        "description": "Make baby food, a nutritionally balanced vegetarian mash for babies. While easy to make in large quantities, only babies appreciate its bland taste and mushy texture.",
+        "work_amount": 450.0,
+        "work_skill": "cooking",
+        "products": [
+          {
+            "thing_def": "BabyFood",
+            "count": 10
+          }
+        ],
+        "ingredients": [
+          {
+            "filter_label": "vegetarian ingredients",
+            "count": 0.25
+          }
+        ]
+      },
+      {
+        "def_name": "Make_BabyFoodBulk",
+        "label": "make baby food x4",
+        "description": "Make bulk baby food, a nutritionally balanced vegetarian mash for babies. While easy to make in large quantities, only babies appreciate its bland taste and mushy texture.",
+        "work_amount": 1800.0,
+        "work_skill": "cooking",
+        "products": [
+          {
+            "thing_def": "BabyFood",
+            "count": 40
+          }
+        ],
+        "ingredients": [
+          {
+            "filter_label": "vegetarian ingredients",
+            "count": 1.0
+          }
+        ]
+      },
+      {
+        "def_name": "Make_PsychiteTea",
+        "label": "make psychite tea",
+        "description": "Make a psychite tea.",
+        "work_amount": -1.0,
+        "work_skill": "cooking",
+        "products": [
+          {
+            "thing_def": "PsychiteTea",
+            "count": 1
+          }
+        ],
+        "ingredients": [
+          {
+            "filter_label": "psychoid leaves",
+            "count": 4.0
+          }
+        ]
+      },
+      {
+        "def_name": "Make_PsychiteTeaBulk",
+        "label": "make psychite tea x4",
+        "description": "Make psychite tea x4.",
+        "work_amount": 1600.0,
+        "work_skill": "cooking",
+        "products": [
+          {
+            "thing_def": "PsychiteTea",
+            "count": 4
+          }
+        ],
+        "ingredients": [
+          {
+            "filter_label": "psychoid leaves",
+            "count": 16.0
+          }
+        ]
+      }
+    ]
+  },
+  "bills_read": {
+    "route": "/api/v1/buildings/bills",
+    "query": {
+      "building_id": 35200
+    },
+    "ok": true,
+    "error": null,
+    "data": []
+  },
+  "construction_priority_after_restore": [
+    {
+      "id": 25414,
+      "construction": 0
+    },
+    {
+      "id": 670,
+      "construction": 0
+    }
+  ],
+  "priorities_restored": true,
+  "tick_before_save": 432367,
+  "save": {
+    "via": "ActionExecutor(SaveManager.save)",
+    "returned": "v21_base_worktable",
+    "path": "runtime\\rimworld_data\\Saves\\v21_base_worktable.rws",
+    "sha256": "e37febb67d5118d07e4e550322ee7d2994c7d54946338c18cf5c9d8a2d1c2f12",
+    "bytes": 6228743,
+    "worktable_defs_in_save": {
+      "bill_stacks": 1,
+      "worktable_defs": {
+        "FueledStove": 1
+      },
+      "bill_capable": true
+    },
+    "use_work_priorities": [
+      "True"
+    ]
+  },
+  "result": "BUILT_AND_SAVED",
+  "probe_wall_s": 113.7,
+  "finished_utc": "2026-09-29T12:08:51.655736+00:00"
+}

@@ -1,0 +1,239 @@
+== TYPE RIMAPI.Controllers.BuilderController
+ -- System.Threading.Tasks.Task RIMAPI.Controllers.BuilderController::PlaceBlueprints(System.Net.HttpListenerContext context)  [[System.Runtime.CompilerServices.AsyncStateMachineAttribute(typeof(RIMAPI.Controllers.BuilderController+<PlaceBlueprints>d__4))]] [[System.Diagnostics.DebuggerStepThroughAttribute()]] [[RIMAPI.Core.PostAttribute("/api/v1/builder/blueprint")]]
+  IL_0000: newobj RIMAPI.Controllers.BuilderController+<PlaceBlueprints>d__4::.ctor()
+  IL_0005: stloc.0 
+  IL_0006: ldloc.0 
+  IL_0007: call System.Runtime.CompilerServices.AsyncTaskMethodBuilder System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Create()
+  IL_000C: stfld System.Runtime.CompilerServices.AsyncTaskMethodBuilder RIMAPI.Controllers.BuilderController+<PlaceBlueprints>d__4::<>t__builder
+  IL_0011: ldloc.0 
+  IL_0012: ldarg.0 
+  IL_0013: stfld RIMAPI.Controllers.BuilderController RIMAPI.Controllers.BuilderController+<PlaceBlueprints>d__4::<>4__this
+  IL_0018: ldloc.0 
+  IL_0019: ldarg.1 
+  IL_001A: stfld System.Net.HttpListenerContext RIMAPI.Controllers.BuilderController+<PlaceBlueprints>d__4::context
+  IL_001F: ldloc.0 
+  IL_0020: ldc.i4.m1 
+  IL_0021: stfld System.Int32 RIMAPI.Controllers.BuilderController+<PlaceBlueprints>d__4::<>1__state
+  IL_0026: ldloc.0 
+  IL_0027: ldflda System.Runtime.CompilerServices.AsyncTaskMethodBuilder RIMAPI.Controllers.BuilderController+<PlaceBlueprints>d__4::<>t__builder
+  IL_002C: ldloca.s 0
+  IL_002E: call System.Void System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Start(RIMAPI.Controllers.BuilderController+<PlaceBlueprints>d__4& stateMachine)
+  IL_0033: ldloc.0 
+  IL_0034: ldflda System.Runtime.CompilerServices.AsyncTaskMethodBuilder RIMAPI.Controllers.BuilderController+<PlaceBlueprints>d__4::<>t__builder
+  IL_0039: call System.Threading.Tasks.Task System.Runtime.CompilerServices.AsyncTaskMethodBuilder::get_Task()
+  IL_003E: ret 
+== TYPE RIMAPI.Services.BuilderService
+ -- RIMAPI.Core.ApiResult RIMAPI.Services.BuilderService::PlaceBlueprints(RIMAPI.Models.PasteAreaRequestDto request)
+  IL_0000: nop 
+  IL_0001: nop 
+  IL_0002: ldarg.1 
+  IL_0003: callvirt RIMAPI.Models.BlueprintDto RIMAPI.Models.PasteAreaRequestDto::get_Blueprint()
+  IL_0008: ldnull 
+  IL_0009: ceq 
+  IL_000B: stloc.s 4
+  IL_000D: ldloc.s 4
+  IL_000F: brfalse.s IL_0022
+  IL_0011: ldstr "Blueprint is null"
+  IL_0016: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Fail(System.String error)
+  IL_001B: stloc.s 5
+  IL_001D: leave IL_0212
+  IL_0022: ldarg.1 
+  IL_0023: callvirt System.Int32 RIMAPI.Models.PasteAreaRequestDto::get_MapId()
+  IL_0028: call Verse.Map RIMAPI.Helpers.MapHelper::GetMapByID(System.Int32 uniqueID)
+  IL_002D: stloc.0 
+  IL_002E: ldloc.0 
+  IL_002F: ldnull 
+  IL_0030: ceq 
+  IL_0032: stloc.s 6
+  IL_0034: ldloc.s 6
+  IL_0036: brfalse.s IL_0059
+  IL_0038: ldstr "Map {0} not found."
+  IL_003D: ldarg.1 
+  IL_003E: callvirt System.Int32 RIMAPI.Models.PasteAreaRequestDto::get_MapId()
+  IL_0043: box System.Int32
+  IL_0048: call System.String System.String::Format(System.String format, System.Object arg0)
+  IL_004D: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Fail(System.String error)
+  IL_0052: stloc.s 5
+  IL_0054: leave IL_0212
+  IL_0059: ldarg.1 
+  IL_005A: callvirt RIMAPI.Models.PositionDto RIMAPI.Models.PasteAreaRequestDto::get_Position()
+  IL_005F: callvirt System.Int32 RIMAPI.Models.PositionDto::get_X()
+  IL_0064: stloc.1 
+  IL_0065: ldarg.1 
+  IL_0066: callvirt RIMAPI.Models.PositionDto RIMAPI.Models.PasteAreaRequestDto::get_Position()
+  IL_006B: callvirt System.Int32 RIMAPI.Models.PositionDto::get_Z()
+  IL_0070: stloc.2 
+  IL_0071: ldc.i4.0 
+  IL_0072: stloc.3 
+  IL_0073: nop 
+  IL_0074: ldarg.1 
+  IL_0075: callvirt RIMAPI.Models.BlueprintDto RIMAPI.Models.PasteAreaRequestDto::get_Blueprint()
+  IL_007A: callvirt System.Collections.Generic.List`1[[RIMAPI.Models.SavedTerrainDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Models.BlueprintDto::get_Floors()
+  IL_007F: callvirt System.Collections.Generic.List`1+Enumerator[[RIMAPI.Models.SavedTerrainDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] System.Collections.Generic.List`1[[RIMAPI.Models.SavedTerrainDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::GetEnumerator()
+  IL_0084: stloc.s 7
+  IL_0086: br.s IL_00F5
+  IL_0088: ldloca.s 7
+  IL_008A: call RIMAPI.Models.SavedTerrainDto System.Collections.Generic.List`1+Enumerator[[RIMAPI.Models.SavedTerrainDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::get_Current()
+  IL_008F: stloc.s 8
+  IL_0091: nop 
+  IL_0092: ldloca.s 9
+  IL_0094: ldloc.1 
+  IL_0095: ldloc.s 8
+  IL_0097: callvirt System.Int32 RIMAPI.Models.SavedTerrainDto::get_RelX()
+  IL_009C: add 
+  IL_009D: ldc.i4.0 
+  IL_009E: ldloc.2 
+  IL_009F: ldloc.s 8
+  IL_00A1: callvirt System.Int32 RIMAPI.Models.SavedTerrainDto::get_RelZ()
+  IL_00A6: add 
+  IL_00A7: call Verse.IntVec3::.ctor(System.Int32 newX, System.Int32 newY, System.Int32 newZ)
+  IL_00AC: ldloc.s 9
+  IL_00AE: ldloc.0 
+  IL_00AF: call System.Boolean Verse.GenGrid::InBounds(Verse.IntVec3 c, Verse.Map map)
+  IL_00B4: stloc.s 10
+  IL_00B6: ldloc.s 10
+  IL_00B8: brfalse.s IL_00F4
+  IL_00BA: nop 
+  IL_00BB: ldloc.s 8
+  IL_00BD: callvirt System.String RIMAPI.Models.SavedTerrainDto::get_DefName()
+  IL_00C2: call Verse.TerrainDef Verse.DefDatabase`1[[Verse.TerrainDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetNamedSilentFail(System.String defName)
+  IL_00C7: stloc.s 11
+  IL_00C9: ldloc.s 11
+  IL_00CB: ldnull 
+  IL_00CC: cgt.un 
+  IL_00CE: stloc.s 12
+  IL_00D0: ldloc.s 12
+  IL_00D2: brfalse.s IL_00F3
+  IL_00D4: nop 
+  IL_00D5: ldloc.s 11
+  IL_00D7: ldloc.s 9
+  IL_00D9: ldloc.0 
+  IL_00DA: ldsfld Verse.Rot4 Verse.Rot4::North
+  IL_00DF: call RimWorld.Faction RimWorld.Faction::get_OfPlayer()
+  IL_00E4: ldnull 
+  IL_00E5: ldnull 
+  IL_00E6: ldnull 
+  IL_00E7: ldc.i4.1 
+  IL_00E8: call RimWorld.Blueprint_Build RimWorld.GenConstruct::PlaceBlueprintForBuild(Verse.BuildableDef sourceDef, Verse.IntVec3 center, Verse.Map map, Verse.Rot4 rotation, RimWorld.Faction faction, Verse.ThingDef stuff, RimWorld.Precept_ThingStyle styleSource, Verse.ThingStyleDef styleDef, System.Boolean sendBPSpawnedSignal)
+  IL_00ED: pop 
+  IL_00EE: ldloc.3 
+  IL_00EF: ldc.i4.1 
+  IL_00F0: add 
+  IL_00F1: stloc.3 
+  IL_00F2: nop 
+  IL_00F3: nop 
+  IL_00F4: nop 
+  IL_00F5: ldloca.s 7
+  IL_00F7: call System.Boolean System.Collections.Generic.List`1+Enumerator[[RIMAPI.Models.SavedTerrainDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::MoveNext()
+  IL_00FC: brtrue.s IL_0088
+  IL_00FE: leave.s IL_010F
+  IL_0100: ldloca.s 7
+  IL_0102: constrained. System.Collections.Generic.List`1+Enumerator[[RIMAPI.Models.SavedTerrainDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]
+  IL_0108: callvirt System.Void System.IDisposable::Dispose()
+  IL_010D: nop 
+  IL_010E: endfinally 
+  IL_010F: nop 
+  IL_0110: ldarg.1 
+  IL_0111: callvirt RIMAPI.Models.BlueprintDto RIMAPI.Models.PasteAreaRequestDto::get_Blueprint()
+  IL_0116: callvirt System.Collections.Generic.List`1[[RIMAPI.Models.SavedBuildingDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Models.BlueprintDto::get_Buildings()
+  IL_011B: callvirt System.Collections.Generic.List`1+Enumerator[[RIMAPI.Models.SavedBuildingDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] System.Collections.Generic.List`1[[RIMAPI.Models.SavedBuildingDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::GetEnumerator()
+  IL_0120: stloc.s 13
+  IL_0122: br IL_01C7
+  IL_0127: ldloca.s 13
+  IL_0129: call RIMAPI.Models.SavedBuildingDto System.Collections.Generic.List`1+Enumerator[[RIMAPI.Models.SavedBuildingDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::get_Current()
+  IL_012E: stloc.s 14
+  IL_0130: nop 
+  IL_0131: ldloca.s 15
+  IL_0133: ldloc.1 
+  IL_0134: ldloc.s 14
+  IL_0136: callvirt System.Int32 RIMAPI.Models.SavedBuildingDto::get_RelX()
+  IL_013B: add 
+  IL_013C: ldc.i4.0 
+  IL_013D: ldloc.2 
+  IL_013E: ldloc.s 14
+  IL_0140: callvirt System.Int32 RIMAPI.Models.SavedBuildingDto::get_RelZ()
+  IL_0145: add 
+  IL_0146: call Verse.IntVec3::.ctor(System.Int32 newX, System.Int32 newY, System.Int32 newZ)
+  IL_014B: ldloc.s 15
+  IL_014D: ldloc.0 
+  IL_014E: call System.Boolean Verse.GenGrid::InBounds(Verse.IntVec3 c, Verse.Map map)
+  IL_0153: ldc.i4.0 
+  IL_0154: ceq 
+  IL_0156: stloc.s 18
+  IL_0158: ldloc.s 18
+  IL_015A: brfalse.s IL_015E
+  IL_015C: br.s IL_01C7
+  IL_015E: ldloc.s 14
+  IL_0160: callvirt System.String RIMAPI.Models.SavedBuildingDto::get_DefName()
+  IL_0165: call Verse.ThingDef Verse.DefDatabase`1[[Verse.ThingDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetNamedSilentFail(System.String defName)
+  IL_016A: stloc.s 16
+  IL_016C: ldloc.s 16
+  IL_016E: ldnull 
+  IL_016F: ceq 
+  IL_0171: stloc.s 19
+  IL_0173: ldloc.s 19
+  IL_0175: brfalse.s IL_0179
+  IL_0177: br.s IL_01C7
+  IL_0179: ldnull 
+  IL_017A: stloc.s 17
+  IL_017C: ldloc.s 14
+  IL_017E: callvirt System.String RIMAPI.Models.SavedBuildingDto::get_StuffDefName()
+  IL_0183: call System.Boolean System.String::IsNullOrEmpty(System.String value)
+  IL_0188: ldc.i4.0 
+  IL_0189: ceq 
+  IL_018B: stloc.s 20
+  IL_018D: ldloc.s 20
+  IL_018F: brfalse.s IL_01A1
+  IL_0191: nop 
+  IL_0192: ldloc.s 14
+  IL_0194: callvirt System.String RIMAPI.Models.SavedBuildingDto::get_StuffDefName()
+  IL_0199: call Verse.ThingDef Verse.DefDatabase`1[[Verse.ThingDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetNamedSilentFail(System.String defName)
+  IL_019E: stloc.s 17
+  IL_01A0: nop 
+  IL_01A1: ldloc.s 16
+  IL_01A3: ldloc.s 15
+  IL_01A5: ldloc.0 
+  IL_01A6: ldloc.s 14
+  IL_01A8: callvirt System.Int32 RIMAPI.Models.SavedBuildingDto::get_Rotation()
+  IL_01AD: newobj Verse.Rot4::.ctor(System.Int32 newRot)
+  IL_01B2: call RimWorld.Faction RimWorld.Faction::get_OfPlayer()
+  IL_01B7: ldloc.s 17
+  IL_01B9: ldnull 
+  IL_01BA: ldnull 
+  IL_01BB: ldc.i4.1 
+  IL_01BC: call RimWorld.Blueprint_Build RimWorld.GenConstruct::PlaceBlueprintForBuild(Verse.BuildableDef sourceDef, Verse.IntVec3 center, Verse.Map map, Verse.Rot4 rotation, RimWorld.Faction faction, Verse.ThingDef stuff, RimWorld.Precept_ThingStyle styleSource, Verse.ThingStyleDef styleDef, System.Boolean sendBPSpawnedSignal)
+  IL_01C1: pop 
+  IL_01C2: ldloc.3 
+  IL_01C3: ldc.i4.1 
+  IL_01C4: add 
+  IL_01C5: stloc.3 
+  IL_01C6: nop 
+  IL_01C7: ldloca.s 13
+  IL_01C9: call System.Boolean System.Collections.Generic.List`1+Enumerator[[RIMAPI.Models.SavedBuildingDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::MoveNext()
+  IL_01CE: brtrue IL_0127
+  IL_01D3: leave.s IL_01E4
+  IL_01D5: ldloca.s 13
+  IL_01D7: constrained. System.Collections.Generic.List`1+Enumerator[[RIMAPI.Models.SavedBuildingDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]
+  IL_01DD: callvirt System.Void System.IDisposable::Dispose()
+  IL_01E2: nop 
+  IL_01E3: endfinally 
+  IL_01E4: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Ok()
+  IL_01E9: stloc.s 5
+  IL_01EB: leave.s IL_0212
+  IL_01ED: stloc.s 21
+  IL_01EF: nop 
+  IL_01F0: ldstr "Blueprint Error: {0}"
+  IL_01F5: ldloc.s 21
+  IL_01F7: call System.String System.String::Format(System.String format, System.Object arg0)
+  IL_01FC: call System.Void RIMAPI.Core.LogApi::Error(System.Object text)
+  IL_0201: nop 
+  IL_0202: ldloc.s 21
+  IL_0204: callvirt System.String System.Exception::get_Message()
+  IL_0209: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Fail(System.String error)
+  IL_020E: stloc.s 5
+  IL_0210: leave.s IL_0212
+  IL_0212: ldloc.s 5
+  IL_0214: ret 
+== TYPE RIMAPI.Services.IBuilderService
+ -- RIMAPI.Core.ApiResult RIMAPI.Services.IBuilderService::PlaceBlueprints(RIMAPI.Models.PasteAreaRequestDto request)
+  <no body>
