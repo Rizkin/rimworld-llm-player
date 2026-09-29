@@ -4,8 +4,10 @@ from __future__ import annotations
 
 from typing import Any
 
+from rimplayer.alerts.models import AlertKind
 from rimplayer.farm import _blocking_terrain, decode_terrain_grid
 from rimplayer.reflexes import _work_blocked
+from rimplayer.state import alert_kinds_present
 from rimplayer.work_policy import pawn_work_rows
 
 # Thing def markers that must not be adjacent to an ignited cell.
@@ -61,17 +63,18 @@ def fires_from_things(things: list[dict[str, Any]] | None) -> list[dict[str, Any
     return out
 
 
+_FIRE_KINDS = frozenset({AlertKind.FIRE_ACTIVE.value, AlertKind.FIRE.value})
+
+
 def fire_alerts(alerts: list[Any] | None) -> list[dict[str, Any]]:
+    # Labels/kinds only: explanation text such as "Build a stove, campfire, ..." must not trip fire.
+    # Plain strings carry no label, so they never count (same as state.compute_derived).
     out: list[dict[str, Any]] = []
     for alert in alerts or []:
         if not isinstance(alert, dict):
-            text = str(alert).lower()
-            if "fire" in text:
-                out.append({"label": str(alert)})
             continue
         kind = str(alert.get("kind") or alert.get("normalized_kind") or "").upper()
-        label = str(alert.get("label") or "").lower()
-        if "FIRE" in kind or "fire" in label:
+        if kind in _FIRE_KINDS or AlertKind.FIRE_ACTIVE in alert_kinds_present([alert]):
             out.append(alert)
     return out
 
