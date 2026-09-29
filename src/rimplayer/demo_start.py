@@ -6,6 +6,7 @@ Crashlanded game through Lifecycle.start_new_colony. Never uses devquick.
 
 from __future__ import annotations
 
+import logging
 from pathlib import Path
 from typing import Any
 
@@ -15,7 +16,10 @@ from rimplayer.lifecycle import Lifecycle
 from rimplayer.models import ActionClass, ActionResult, Priority
 from rimplayer.observer import Observer
 from rimplayer.saves import SaveManager, read_save_config
+from rimplayer.state import ColonyState
 from rimplayer.tile_select import pick_start_tiles
+
+log = logging.getLogger(__name__)
 
 PLAY_SPEED = 3
 
@@ -64,6 +68,7 @@ async def ensure_playing_colony(
             playable=True,
             living_colonists=state.derived.living_colonists,
         ):
+            state = await _attach_config(observer, state)
             await _set_speed(executor, state.game_tick, "attached")
             report.update(
                 ok=True,
@@ -117,6 +122,18 @@ async def ensure_playing_colony(
         game_tick=state.game_tick,
     )
     return report
+
+
+async def _attach_config(observer: Observer, state: ColonyState) -> ColonyState:
+    """Read map seed and settlement tile on attach; a failed read keeps the attach and the prior state.
+
+    Without them ``food_thaw.save_identity`` is None and zone footprints are never persisted.
+    """
+    try:
+        return await observer.poll_config()
+    except Exception as exc:
+        log.warning("attach config read failed: %s: %s", type(exc).__name__, exc)
+        return state
 
 
 async def _set_speed(executor: ActionExecutor, game_tick: int, tile_id: str) -> None:
