@@ -4,11 +4,16 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from enum import StrEnum
+from typing import TYPE_CHECKING, Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from rimplayer.food_thaw import food_thaw_02_enabled, meal_bill_present, select_meal_bill_table
 from rimplayer.models import WORK_TYPE_DEF_NAMES
 from rimplayer.planner.state import ToolDefinition
+
+if TYPE_CHECKING:
+    from rimplayer.state import ColonyState
 
 # ADR-V2_1-HIERARCHY-THAW-04: Firefighter is owned by the P4 fire reflex; strategic planners
 # (Needle, cloud) may never choose it. WORK_TYPE_DEF_NAMES itself stays whole for the reflex and DTO.
@@ -31,6 +36,44 @@ def reserved_work_issue(args: Mapping[str, object] | None) -> str | None:
         value = args.get(key)
         if isinstance(value, str) and value.strip().casefold() in _RESERVED_FOLDED:
             return FIREFIGHTER_RESERVED
+    return None
+
+
+# ADR-V2_1-HIERARCHY-THAW-05: increase_meal_production is presented to Needle only while
+# needle_meal_bill_enabled and food_thaw_02_enabled are both on. Its spec keeps routed=False, so every
+# consumer that reads the registry directly (cloud full list, qualification) is unchanged with the flag OFF.
+MEAL_BILL_TOOL = "increase_meal_production"
+MEAL_BILL_INVALID_ARGS = f"invalid_args:{MEAL_BILL_TOOL}"
+MEAL_BILL_NO_TABLE = "meal_bill_no_work_table"
+MEAL_BILL_ALREADY_PRESENT = "meal_bill_already_present"
+_meal_bill = {"requested": False}
+
+
+def meal_bill_requested(settings: Any) -> bool:
+    return bool(getattr(settings, "needle_meal_bill_enabled", False))
+
+
+def meal_bill_effective(settings: Any) -> bool:
+    return meal_bill_requested(settings) and bool(getattr(settings, "food_thaw_02_enabled", False))
+
+
+def set_needle_meal_bill_enabled(enabled: bool) -> None:
+    _meal_bill["requested"] = bool(enabled)
+
+
+def meal_bill_tool_exposed() -> bool:
+    """Process-wide: the router's table selector and recipe allowlist exist only under food_thaw_02."""
+    return _meal_bill["requested"] and food_thaw_02_enabled()
+
+
+def meal_bill_issue(args: Mapping[str, object] | None, state: ColonyState) -> str | None:
+    """Deny-by-default: no arguments at all, and the controller must be able to add exactly one bill now."""
+    if args:
+        return MEAL_BILL_INVALID_ARGS
+    if meal_bill_present(state):
+        return MEAL_BILL_ALREADY_PRESENT
+    if select_meal_bill_table(state) is None:
+        return MEAL_BILL_NO_TABLE
     return None
 
 
@@ -477,6 +520,8 @@ def all_tool_names() -> list[str]:
 
 def is_presented_eligible(spec: SemanticToolSpec) -> bool:
     """True when Needle may be offered the tool (routed + complete capability path)."""
+    if spec.name == MEAL_BILL_TOOL and meal_bill_tool_exposed():
+        return True
     return bool(spec.routed)
 
 
@@ -511,12 +556,17 @@ def tool_definitions(names: list[str] | None = None) -> list[ToolDefinition]:
     return found
 
 
-def needle_catalogue_definitions(*, commitment_schema: bool = False) -> list[ToolDefinition]:
-    """Native Needle tools= catalogue: presented-eligible only, never unrouted stubs.
+def needle_catalogue_definitions(*, commitment_schema: bool = False, meal_bill: bool = False) -> list[ToolDefinition]:
+    """Native Needle tools= catalogue: routed specs only, never unrouted stubs.
 
-    ``commitment_schema`` appends ``advance_commitment``; pass it only when the flag is effective.
+    ``commitment_schema`` appends ``advance_commitment``; ``meal_bill`` keeps ``increase_meal_production`` at
+    its registry position. Pass each only when its flag is effective; the result never reads process state.
     """
-    tools = [to_tool_definition(item) for item in presented_eligible_specs()]
+    tools = [
+        to_tool_definition(item)
+        for item in SEMANTIC_REGISTRY
+        if item.routed or (meal_bill and item.name == MEAL_BILL_TOOL)
+    ]
     if commitment_schema:
         tools.append(to_tool_definition(ADVANCE_COMMITMENT_SPEC))
     return tools

@@ -38,6 +38,7 @@ from rimplayer.loop import GameLoop
 from rimplayer.map_analyst import MapAnalyst
 from rimplayer.models import ActionClass, ActionResult, Priority, SessionProvenance
 from rimplayer.observer import Observer
+from rimplayer.planner.semantic_registry import meal_bill_effective, meal_bill_requested, set_needle_meal_bill_enabled
 from rimplayer.playbooks.crashlanded import _shelter_blueprint
 from rimplayer.reporting import write_run_report
 from rimplayer.saves import SaveManager
@@ -282,6 +283,9 @@ def _runtime(
     settings: Settings,
 ) -> tuple[Transport, Ledger, Observer, ActionExecutor, Lifecycle, SaveManager, Watchdog, MapAnalyst]:
     set_food_thaw_02_enabled(settings.food_thaw_02_enabled)
+    set_needle_meal_bill_enabled(settings.needle_meal_bill_enabled)
+    if meal_bill_requested(settings) and not meal_bill_effective(settings):
+        log.warning("needle_meal_bill_enabled ignored: needs food_thaw_02_enabled")
     transport = Transport(settings.rimapi_url)
     ledger = Ledger(settings.db_path(), settings)
     cache = WorldCache(transport)

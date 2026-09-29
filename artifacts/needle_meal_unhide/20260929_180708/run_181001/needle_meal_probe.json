@@ -1,0 +1,628 @@
+{
+  "schema": "NEEDLE_MEAL_UNHIDE_PROBE_V1",
+  "started_utc": "2026-09-29T12:43:02.918557+00:00",
+  "source": "planner:needle",
+  "posts_sent": 0,
+  "cycles": [
+    {
+      "cycle": 0,
+      "utc": "2026-09-29T12:43:08.543931+00:00",
+      "game_tick": 457301,
+      "food_days": 5.062500000000001,
+      "population": 2,
+      "work_tables": [
+        {
+          "id": 35200,
+          "thing_def": "FueledStove",
+          "label": "fueled stove",
+          "position": {
+            "x": 120,
+            "y": 0,
+            "z": 111
+          },
+          "bills_count": 0
+        }
+      ],
+      "selected_table_id": 35200,
+      "meal_bill_present": false,
+      "route": "needle",
+      "retrieval_domain": "MOOD",
+      "retrieved_tools": [
+        "hold_current_plan",
+        "assign_backup_role",
+        "increase_cleaning",
+        "increase_hauling",
+        "protect_critical_specialist",
+        "rebalance_work",
+        "mark_objective_blocked",
+        "request_strategic_review"
+      ],
+      "retrieval_stripped": [
+        "reduce_work_pressure:unrouted",
+        "improve_recreation:unrouted",
+        "improve_sleep_conditions:unrouted",
+        "improve_dining:unrouted",
+        "address_urgent_mood_risk:unrouted",
+        "set_labour_emphasis:unrouted",
+        "set_risk_posture:unrouted"
+      ],
+      "meal_tool_presented": false,
+      "runtime_status": "REAL_LOCAL_AI_16L",
+      "latency_ms": 1287.8994001075625,
+      "needle_payload": {
+        "tools": [],
+        "confidence": 0.3736,
+        "escalate": true,
+        "escalation_reason": "needle_empty_call"
+      },
+      "proposals": [],
+      "validation_issues": [],
+      "escalation_reason": "needle_empty_call"
+    },
+    {
+      "cycle": 1,
+      "utc": "2026-09-29T12:43:21.137339+00:00",
+      "game_tick": 462110,
+      "food_days": 5.062500000000001,
+      "population": 2,
+      "work_tables": [
+        {
+          "id": 35200,
+          "thing_def": "FueledStove",
+          "label": "fueled stove",
+          "position": {
+            "x": 120,
+            "y": 0,
+            "z": 111
+          },
+          "bills_count": 0
+        }
+      ],
+      "selected_table_id": 35200,
+      "meal_bill_present": false,
+      "route": "needle",
+      "retrieval_domain": "MOOD",
+      "retrieved_tools": [
+        "hold_current_plan",
+        "assign_backup_role",
+        "increase_cleaning",
+        "increase_hauling",
+        "protect_critical_specialist",
+        "rebalance_work",
+        "mark_objective_blocked",
+        "request_strategic_review"
+      ],
+      "retrieval_stripped": [
+        "reduce_work_pressure:unrouted",
+        "improve_recreation:unrouted",
+        "improve_sleep_conditions:unrouted",
+        "improve_dining:unrouted",
+        "address_urgent_mood_risk:unrouted",
+        "set_labour_emphasis:unrouted",
+        "set_risk_posture:unrouted"
+      ],
+      "meal_tool_presented": false,
+      "runtime_status": "REAL_LOCAL_AI_16L",
+      "latency_ms": 1284.4142999965698,
+      "needle_payload": {
+        "tools": [
+          {
+            "tool": "increase_hauling",
+            "args": {},
+            "rationale": "'GOAL Reduce the active mood risk' -> decrease_hauling; 'CONCERN Colonist left unburied' -> mark_objective_blocked; 'TOOLS hold_current_plan' -> mark_objective_blocked; 'increase_cleaning' -> rebalance_work; 'increase_hauling' -> rebal"
+          },
+          {
+            "tool": "mark_objective_blocked",
+            "args": {},
+            "rationale": "'GOAL Reduce the active mood risk' -> decrease_hauling; 'CONCERN Colonist left unburied' -> mark_objective_blocked; 'TOOLS hold_current_plan' -> mark_objective_blocked; 'increase_cleaning' -> rebalance_work; 'increase_hauling' -> rebal"
+          }
+        ],
+        "confidence": 0.5349,
+        "escalate": false,
+        "escalation_reason": null
+      },
+      "proposals": [
+        {
+          "tool": "increase_hauling",
+          "args": {},
+          "rationale": "'GOAL Reduce the active mood risk' -> decrease_hauling; 'CONCERN Colonist left unburied' -> mark_objective_blocked; 'TOOLS hold_current_plan' -> mark_objective_blocked; 'increase_cleaning' -> rebalance_work; 'increase_hauling' -> rebal"
+        },
+        {
+          "tool": "mark_objective_blocked",
+          "args": {},
+          "rationale": "'GOAL Reduce the active mood risk' -> decrease_hauling; 'CONCERN Colonist left unburied' -> mark_objective_blocked; 'TOOLS hold_current_plan' -> mark_objective_blocked; 'increase_cleaning' -> rebalance_work; 'increase_hauling' -> rebal"
+        }
+      ],
+      "validation_issues": [],
+      "escalation_reason": null
+    },
+    {
+      "cycle": 2,
+      "utc": "2026-09-29T12:43:34.018457+00:00",
+      "game_tick": 468949,
+      "food_days": 5.062500000000001,
+      "population": 2,
+      "work_tables": [
+        {
+          "id": 35200,
+          "thing_def": "FueledStove",
+          "label": "fueled stove",
+          "position": {
+            "x": 120,
+            "y": 0,
+            "z": 111
+          },
+          "bills_count": 0
+        }
+      ],
+      "selected_table_id": 35200,
+      "meal_bill_present": false,
+      "route": "needle",
+      "retrieval_domain": "RESEARCH",
+      "retrieved_tools": [
+        "hold_current_plan",
+        "change_research_priority",
+        "prioritize_survival_tech",
+        "assign_backup_role",
+        "increase_cleaning",
+        "increase_hauling",
+        "mark_objective_blocked",
+        "request_strategic_review"
+      ],
+      "retrieval_stripped": [
+        "accelerate_current_research:unrouted",
+        "prioritize_industry_tech:unrouted",
+        "prioritize_military_tech:unrouted",
+        "choose_research_goal:unrouted",
+        "set_labour_emphasis:unrouted",
+        "set_risk_posture:unrouted"
+      ],
+      "meal_tool_presented": false,
+      "runtime_status": "REAL_LOCAL_AI_16L",
+      "latency_ms": 1335.412499960512,
+      "needle_payload": {
+        "tools": [
+          {
+            "tool": "increase_hauling",
+            "args": {},
+            "rationale": "Project 'none' from 'GOAL Advance the current survival research'. Project 'none' from 'None'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'None'"
+          },
+          {
+            "tool": "increase_cleaning",
+            "args": {},
+            "rationale": "Project 'none' from 'GOAL Advance the current survival research'. Project 'none' from 'None'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'None'"
+          }
+        ],
+        "confidence": 0.4168,
+        "escalate": false,
+        "escalation_reason": null
+      },
+      "proposals": [
+        {
+          "tool": "increase_hauling",
+          "args": {},
+          "rationale": "Project 'none' from 'GOAL Advance the current survival research'. Project 'none' from 'None'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'None'"
+        },
+        {
+          "tool": "increase_cleaning",
+          "args": {},
+          "rationale": "Project 'none' from 'GOAL Advance the current survival research'. Project 'none' from 'None'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'None'"
+        }
+      ],
+      "validation_issues": [],
+      "escalation_reason": null
+    },
+    {
+      "cycle": 3,
+      "utc": "2026-09-29T12:43:46.949456+00:00",
+      "game_tick": 477423,
+      "food_days": 5.062500000000001,
+      "population": 2,
+      "work_tables": [
+        {
+          "id": 35200,
+          "thing_def": "FueledStove",
+          "label": "fueled stove",
+          "position": {
+            "x": 120,
+            "y": 0,
+            "z": 111
+          },
+          "bills_count": 0
+        }
+      ],
+      "selected_table_id": 35200,
+      "meal_bill_present": false,
+      "route": "needle",
+      "retrieval_domain": "RESEARCH",
+      "retrieved_tools": [
+        "hold_current_plan",
+        "change_research_priority",
+        "prioritize_survival_tech",
+        "assign_backup_role",
+        "increase_cleaning",
+        "increase_hauling",
+        "mark_objective_blocked",
+        "request_strategic_review"
+      ],
+      "retrieval_stripped": [
+        "accelerate_current_research:unrouted",
+        "prioritize_industry_tech:unrouted",
+        "prioritize_military_tech:unrouted",
+        "choose_research_goal:unrouted",
+        "set_labour_emphasis:unrouted",
+        "set_risk_posture:unrouted"
+      ],
+      "meal_tool_presented": false,
+      "runtime_status": "REAL_LOCAL_AI_16L",
+      "latency_ms": 1668.307099957019,
+      "needle_payload": {
+        "tools": [
+          {
+            "tool": "increase_hauling",
+            "args": {},
+            "rationale": "Project 'none' from 'GOAL Advance the current survival research'. Project 'none' from 'None'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'None'"
+          },
+          {
+            "tool": "increase_cleaning",
+            "args": {},
+            "rationale": "Project 'none' from 'GOAL Advance the current survival research'. Project 'none' from 'None'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'None'"
+          }
+        ],
+        "confidence": 0.4011,
+        "escalate": false,
+        "escalation_reason": null
+      },
+      "proposals": [
+        {
+          "tool": "increase_hauling",
+          "args": {},
+          "rationale": "Project 'none' from 'GOAL Advance the current survival research'. Project 'none' from 'None'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'None'"
+        },
+        {
+          "tool": "increase_cleaning",
+          "args": {},
+          "rationale": "Project 'none' from 'GOAL Advance the current survival research'. Project 'none' from 'None'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'None'"
+        }
+      ],
+      "validation_issues": [],
+      "escalation_reason": null
+    },
+    {
+      "cycle": 4,
+      "utc": "2026-09-29T12:43:59.453676+00:00",
+      "game_tick": 482074,
+      "food_days": 4.781250000000001,
+      "population": 2,
+      "work_tables": [
+        {
+          "id": 35200,
+          "thing_def": "FueledStove",
+          "label": "fueled stove",
+          "position": {
+            "x": 120,
+            "y": 0,
+            "z": 111
+          },
+          "bills_count": 0
+        }
+      ],
+      "selected_table_id": 35200,
+      "meal_bill_present": false,
+      "route": "needle",
+      "retrieval_domain": "RESEARCH",
+      "retrieved_tools": [
+        "hold_current_plan",
+        "change_research_priority",
+        "prioritize_survival_tech",
+        "assign_backup_role",
+        "increase_cleaning",
+        "increase_hauling",
+        "mark_objective_blocked",
+        "request_strategic_review"
+      ],
+      "retrieval_stripped": [
+        "accelerate_current_research:unrouted",
+        "prioritize_industry_tech:unrouted",
+        "prioritize_military_tech:unrouted",
+        "choose_research_goal:unrouted",
+        "set_labour_emphasis:unrouted",
+        "set_risk_posture:unrouted"
+      ],
+      "meal_tool_presented": false,
+      "runtime_status": "REAL_LOCAL_AI_16L",
+      "latency_ms": 1216.3746999576688,
+      "needle_payload": {
+        "tools": [
+          {
+            "tool": "increase_hauling",
+            "args": {},
+            "rationale": "Project 'none' from 'GOAL Advance the current survival research'. Project 'none' from 'None'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'None'"
+          },
+          {
+            "tool": "increase_cleaning",
+            "args": {},
+            "rationale": "Project 'none' from 'GOAL Advance the current survival research'. Project 'none' from 'None'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'None'"
+          }
+        ],
+        "confidence": 0.4753,
+        "escalate": false,
+        "escalation_reason": null
+      },
+      "proposals": [
+        {
+          "tool": "increase_hauling",
+          "args": {},
+          "rationale": "Project 'none' from 'GOAL Advance the current survival research'. Project 'none' from 'None'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'None'"
+        },
+        {
+          "tool": "increase_cleaning",
+          "args": {},
+          "rationale": "Project 'none' from 'GOAL Advance the current survival research'. Project 'none' from 'None'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'None'"
+        }
+      ],
+      "validation_issues": [],
+      "escalation_reason": null
+    },
+    {
+      "cycle": 5,
+      "utc": "2026-09-29T12:44:12.032581+00:00",
+      "game_tick": 486574,
+      "food_days": 4.5,
+      "population": 2,
+      "work_tables": [
+        {
+          "id": 35200,
+          "thing_def": "FueledStove",
+          "label": "fueled stove",
+          "position": {
+            "x": 120,
+            "y": 0,
+            "z": 111
+          },
+          "bills_count": 0
+        }
+      ],
+      "selected_table_id": 35200,
+      "meal_bill_present": false,
+      "route": "needle",
+      "retrieval_domain": "RESEARCH",
+      "retrieved_tools": [
+        "hold_current_plan",
+        "change_research_priority",
+        "prioritize_survival_tech",
+        "assign_backup_role",
+        "increase_cleaning",
+        "increase_hauling",
+        "mark_objective_blocked",
+        "request_strategic_review"
+      ],
+      "retrieval_stripped": [
+        "accelerate_current_research:unrouted",
+        "prioritize_industry_tech:unrouted",
+        "prioritize_military_tech:unrouted",
+        "choose_research_goal:unrouted",
+        "set_labour_emphasis:unrouted",
+        "set_risk_posture:unrouted"
+      ],
+      "meal_tool_presented": false,
+      "runtime_status": "REAL_LOCAL_AI_16L",
+      "latency_ms": 1311.5777999628335,
+      "needle_payload": {
+        "tools": [
+          {
+            "tool": "increase_hauling",
+            "args": {},
+            "rationale": "Project 'none' from 'GOAL Advance the current survival research'. Project 'none' from 'None'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'None'"
+          },
+          {
+            "tool": "increase_cleaning",
+            "args": {},
+            "rationale": "Project 'none' from 'GOAL Advance the current survival research'. Project 'none' from 'None'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'None'"
+          }
+        ],
+        "confidence": 0.5031,
+        "escalate": false,
+        "escalation_reason": null
+      },
+      "proposals": [
+        {
+          "tool": "increase_hauling",
+          "args": {},
+          "rationale": "Project 'none' from 'GOAL Advance the current survival research'. Project 'none' from 'None'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'None'"
+        },
+        {
+          "tool": "increase_cleaning",
+          "args": {},
+          "rationale": "Project 'none' from 'GOAL Advance the current survival research'. Project 'none' from 'None'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'None'"
+        }
+      ],
+      "validation_issues": [],
+      "escalation_reason": null
+    },
+    {
+      "cycle": 6,
+      "utc": "2026-09-29T12:44:24.415756+00:00",
+      "game_tick": 491100,
+      "food_days": 4.5,
+      "population": 2,
+      "work_tables": [
+        {
+          "id": 35200,
+          "thing_def": "FueledStove",
+          "label": "fueled stove",
+          "position": {
+            "x": 120,
+            "y": 0,
+            "z": 111
+          },
+          "bills_count": 0
+        }
+      ],
+      "selected_table_id": 35200,
+      "meal_bill_present": false,
+      "route": "needle",
+      "retrieval_domain": "RESEARCH",
+      "retrieved_tools": [
+        "hold_current_plan",
+        "change_research_priority",
+        "prioritize_survival_tech",
+        "assign_backup_role",
+        "increase_cleaning",
+        "increase_hauling",
+        "mark_objective_blocked",
+        "request_strategic_review"
+      ],
+      "retrieval_stripped": [
+        "accelerate_current_research:unrouted",
+        "prioritize_industry_tech:unrouted",
+        "prioritize_military_tech:unrouted",
+        "choose_research_goal:unrouted",
+        "set_labour_emphasis:unrouted",
+        "set_risk_posture:unrouted"
+      ],
+      "meal_tool_presented": false,
+      "runtime_status": "REAL_LOCAL_AI_16L",
+      "latency_ms": 1135.8171999454498,
+      "needle_payload": {
+        "tools": [
+          {
+            "tool": "increase_hauling",
+            "args": {},
+            "rationale": "Project 'none' from 'GOAL Advance the current survival research'. Project 'none' from 'None'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'None'"
+          },
+          {
+            "tool": "increase_cleaning",
+            "args": {},
+            "rationale": "Project 'none' from 'GOAL Advance the current survival research'. Project 'none' from 'None'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'None'"
+          }
+        ],
+        "confidence": 0.4059,
+        "escalate": false,
+        "escalation_reason": null
+      },
+      "proposals": [
+        {
+          "tool": "increase_hauling",
+          "args": {},
+          "rationale": "Project 'none' from 'GOAL Advance the current survival research'. Project 'none' from 'None'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'None'"
+        },
+        {
+          "tool": "increase_cleaning",
+          "args": {},
+          "rationale": "Project 'none' from 'GOAL Advance the current survival research'. Project 'none' from 'None'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'None'"
+        }
+      ],
+      "validation_issues": [],
+      "escalation_reason": null
+    },
+    {
+      "cycle": 7,
+      "utc": "2026-09-29T12:44:36.865684+00:00",
+      "game_tick": 495415,
+      "food_days": 4.5,
+      "population": 2,
+      "work_tables": [
+        {
+          "id": 35200,
+          "thing_def": "FueledStove",
+          "label": "fueled stove",
+          "position": {
+            "x": 120,
+            "y": 0,
+            "z": 111
+          },
+          "bills_count": 0
+        }
+      ],
+      "selected_table_id": 35200,
+      "meal_bill_present": false,
+      "route": "needle",
+      "retrieval_domain": "RESEARCH",
+      "retrieved_tools": [
+        "hold_current_plan",
+        "change_research_priority",
+        "prioritize_survival_tech",
+        "assign_backup_role",
+        "increase_cleaning",
+        "increase_hauling",
+        "mark_objective_blocked",
+        "request_strategic_review"
+      ],
+      "retrieval_stripped": [
+        "accelerate_current_research:unrouted",
+        "prioritize_industry_tech:unrouted",
+        "prioritize_military_tech:unrouted",
+        "choose_research_goal:unrouted",
+        "set_labour_emphasis:unrouted",
+        "set_risk_posture:unrouted"
+      ],
+      "meal_tool_presented": false,
+      "runtime_status": "REAL_LOCAL_AI_16L",
+      "latency_ms": 1198.791799833998,
+      "needle_payload": {
+        "tools": [
+          {
+            "tool": "increase_hauling",
+            "args": {},
+            "rationale": "Project 'none' from 'GOAL Advance the current survival research'. Project 'none' from 'None'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'None'"
+          },
+          {
+            "tool": "increase_cleaning",
+            "args": {},
+            "rationale": "Project 'none' from 'GOAL Advance the current survival research'. Project 'none' from 'None'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'None'"
+          }
+        ],
+        "confidence": 0.4115,
+        "escalate": false,
+        "escalation_reason": null
+      },
+      "proposals": [
+        {
+          "tool": "increase_hauling",
+          "args": {},
+          "rationale": "Project 'none' from 'GOAL Advance the current survival research'. Project 'none' from 'None'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'None'"
+        },
+        {
+          "tool": "increase_cleaning",
+          "args": {},
+          "rationale": "Project 'none' from 'GOAL Advance the current survival research'. Project 'none' from 'None'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'TOOLS hold_current_plan' from 'TOOLS hold_current_plan'. Project 'None'"
+        }
+      ],
+      "validation_issues": [],
+      "escalation_reason": null
+    }
+  ],
+  "steps": {},
+  "flags": {
+    "food_thaw_02_enabled": true,
+    "needle_meal_bill_enabled": true,
+    "meal_bill_tool_exposed": true,
+    "ai_mode": "needle",
+    "needle_enabled": true,
+    "cloud_enabled": false
+  },
+  "needle_runtime": {
+    "runtime_status": "REAL_LOCAL_AI_16L",
+    "generation": 3,
+    "layers": 16,
+    "weights_path": "D:\\Rim_worldplayer\\runtime\\models\\needle3_16L.cact",
+    "weights_sha256": "3ca3b4096b13d31c82cfaf1dd00bd08d151e3f92c1511bfc590dd97c36619094",
+    "max_new_tokens": 128,
+    "context_max_chars": 2000,
+    "tool_count_registered": 93,
+    "tool_count_catalogue": 19,
+    "tool_index_path": "D:\\Rim_worldplayer\\runtime\\scratch_meal\\live\\run_181001_tools.idx",
+    "tool_index_native": false,
+    "catalogue_sha256": "cb28cb5a0f7acafe1e05671dd56a0443eaf78d0a7e568094df339eddb35dd1d8",
+    "preferred_label": "REAL_LOCAL_AI_16L",
+    "fallback_20l_label": "REAL_LOCAL_AI_20L_FALLBACK",
+    "fallback_heuristic_label": "HEURISTIC_FALLBACK",
+    "meal_bill_tool_enabled": true
+  },
+  "runtime_status": "REAL_LOCAL_AI_16L",
+  "needle_chose_meal_tool": false,
+  "result": "NOT_EXERCISED_MODEL_DID_NOT_CHOOSE",
+  "finished_utc": "2026-09-29T12:44:46.883216+00:00",
+  "elapsed_s": 104.0
+}

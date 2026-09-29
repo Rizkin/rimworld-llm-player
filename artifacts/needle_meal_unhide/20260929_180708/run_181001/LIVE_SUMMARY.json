@@ -1,0 +1,104 @@
+{
+  "schema": "NEEDLE_MEAL_UNHIDE_LIVE_V1",
+  "task": "needle_meal_unhide:HIERARCHY-THAW-05",
+  "base_save": "v21_base_worktable",
+  "base_sha256_expected": "e37febb67d5118d07e4e550322ee7d2994c7d54946338c18cf5c9d8a2d1c2f12",
+  "started_utc": "2026-09-29T12:40:01.722255+00:00",
+  "git_head": "378320faa69e69b1f750706fa172e0475ca59a39",
+  "src_tree_sha256": "974d66b1a4fa04b933564e72f002dcb9398f6faa6818a3202b70ea5ced2d9cc6",
+  "steps": [
+    {
+      "step": "launch_load",
+      "exit": 0,
+      "elapsed_s": 51.0,
+      "tail": "2026-09-29 18:11:05,789 INFO rimplayer.launcher isolated savedatafolder=D:\\Rim_worldplayer\\runtime\\rimworld_data provenance=BOT_DISPOSABLE_TEST\n2026-09-29 18:11:05,960 INFO rimplayer.launcher launching ['D:\\\\Games\\\\RimWorld\\\\RimWorldWin64.exe', '-savedatafolder=D:\\\\Rim_worldplayer\\\\runtime\\\\rimworld_data']\n2026-09-29 18:11:32,868 INFO rimplayer.observer waiting for playable map maps_empty=true\n2026-09-29 18:11:44,582 INFO rimplayer.observer waiting for playable map maps_empty=true\n2026-09-29 18:11:46,652 INFO rimplayer.observer waiting for playable map program_state=MapInitializing map_id=0 backoff=8.0\n2026-09-29 18:11:54,916 INFO rimplayer.observer map playable program_state=Playing tick=433020 map_id=0\n2026-09-29 18:11:55,629 INFO rimplayer.launcher isolated savedatafolder=D:\\Rim_worldplayer\\runtime\\rimworld_data provenance=BOT_DISPOSABLE_TEST\n{\"ok\": true, \"popen_pid\": 55876, \"load_result\": \"ACCEPTED_PENDING\", \"load_to_playable_s\": 11.9, \"post_load_state\": {\"game_tick\": 433033, \"living_colonists\": 2, \"paused\": false, \"program_state\": \"Playing\", \"windows\": [\"ImmediateWindow\", \"EditWindow_Log\", \"ImmediateWindow\", \"ImmediateWindow\"]}, \"elapsed_s\": 50.3}\n"
+    },
+    {
+      "step": "tps_probe",
+      "exit": 0,
+      "elapsed_s": 66.0,
+      "tail": "{\"decision\": \"PASS\", \"tps\": 360.0, \"window_s\": 60.42, \"set_speed_result\": \"SUCCESS\"}\n"
+    },
+    {
+      "step": "needle_meal_probe",
+      "exit": 0,
+      "elapsed_s": 105.1,
+      "tail": "2026-09-29 18:13:04,816 INFO rimplayer.planner.needle Needle 3 loaded status=REAL_LOCAL_AI_16L weights=D:\\Rim_worldplayer\\runtime\\models\\needle3_16L.cact layers=16\n"
+    },
+    {
+      "step": "stop_rw",
+      "exit": 0,
+      "elapsed_s": 14.2,
+      "tail": "{\"result\": \"STOPPED\", \"quit_result\": \"ACCEPTED_PENDING\", \"exited_gracefully\": true, \"elapsed_s\": 13.4}\n"
+    }
+  ],
+  "base_sha256_before_lock": "e37febb67d5118d07e4e550322ee7d2994c7d54946338c18cf5c9d8a2d1c2f12",
+  "lock_polls": [
+    {
+      "utc": "2026-09-29T12:40:02.471672+00:00",
+      "age_s": 100,
+      "holder": "{\"task\": \"food_flag_blockers_default_on\", \"pid\": 11004, \"start_utc\": \"2026-09-29T12:38:22.147067+00:00\"}",
+      "rimworld_running": true
+    }
+  ],
+  "lock_waited_s": 60.0,
+  "preflight": {
+    "rimworld_running": false,
+    "modsconfig_order": [
+      "brrainz.harmony",
+      "ludeon.rimworld",
+      "ludeon.rimworld.royalty",
+      "ludeon.rimworld.ideology",
+      "ludeon.rimworld.biotech",
+      "ludeon.rimworld.anomaly",
+      "redeyedev.rimapi",
+      "rimplayer.bridge"
+    ],
+    "modsconfig_exact": true,
+    "prefs": {
+      "automaticPauseMode": "Never",
+      "pauseOnLoad": "False",
+      "runInBackground": "True"
+    },
+    "prefs_exact": true,
+    "rimapi_dll_sha_ok": true,
+    "base_save_sha_ok": true,
+    "normal_profile_before": "ff3f6033af1e7d99d3981d2698cc39d5126cfd07687cb4e53bc5b795808dce3c",
+    "cpu_busy_pct": 19.7,
+    "memory": {
+      "available": true,
+      "memory_load_pct": 76,
+      "total_gb": 15.8,
+      "free_gb": 3.7
+    }
+  },
+  "disposable_save": {
+    "stem": "night_nm_20260929_180708",
+    "sha256": "e37febb67d5118d07e4e550322ee7d2994c7d54946338c18cf5c9d8a2d1c2f12"
+  },
+  "controller_env": {
+    "AI_MODE": "needle",
+    "NEEDLE_ENABLED": "true",
+    "CLOUD_ENABLED": "false",
+    "COUNCIL_ENABLED": "false",
+    "FOOD_THAW_02_ENABLED": "true",
+    "NEEDLE_MEAL_BILL_ENABLED": "true"
+  },
+  "rimworld_running_at_end": false,
+  "elapsed_after_lock_s": 239.8,
+  "lock_released": true,
+  "normal_profile_after": "ff3f6033af1e7d99d3981d2698cc39d5126cfd07687cb4e53bc5b795808dce3c",
+  "normal_profile_unchanged": true,
+  "base_sha256_after": "e37febb67d5118d07e4e550322ee7d2994c7d54946338c18cf5c9d8a2d1c2f12",
+  "base_save_sha_after_ok": true,
+  "modsconfig_exact_after": true,
+  "prefs_exact_after": true,
+  "disposable_save_deleted": true,
+  "tps": 360.0,
+  "tps_decision": "PASS",
+  "tps_at_stop": 360.1,
+  "probe_result": "NOT_EXERCISED_MODEL_DID_NOT_CHOOSE",
+  "probe_checks": null,
+  "verdict": "NOT_EXERCISED_MODEL_DID_NOT_CHOOSE",
+  "finished_utc": "2026-09-29T12:45:02.303685+00:00"
+}

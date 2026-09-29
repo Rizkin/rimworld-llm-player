@@ -1,7 +1,14 @@
 from __future__ import annotations
 
 from rimplayer.planner.commitment_slots import ILLEGAL_TOOL, slot_arg_issue
-from rimplayer.planner.semantic_registry import ADVANCE_COMMITMENT_TOOL, all_tool_names, reserved_work_issue
+from rimplayer.planner.semantic_registry import (
+    ADVANCE_COMMITMENT_TOOL,
+    MEAL_BILL_TOOL,
+    all_tool_names,
+    meal_bill_issue,
+    meal_bill_tool_exposed,
+    reserved_work_issue,
+)
 from rimplayer.planner.state import PlannerDecision, SemanticProposal
 from rimplayer.state import ColonyState, research_project_allowlist
 
@@ -36,6 +43,9 @@ def validate_decision(
             issues.append(f"out_of_candidates:{proposal.tool}")
         if (reserved := reserved_work_issue(proposal.args)) is not None:
             issues.append(reserved)
+        if proposal.tool == MEAL_BILL_TOOL and meal_bill_tool_exposed():
+            if (meal := meal_bill_issue(proposal.args, colony)) is not None:
+                issues.append(meal)
         if proposal.tool in {
             "choose_research_goal",
             "change_research_priority",

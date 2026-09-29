@@ -13,7 +13,14 @@ from rimplayer.food_thaw import (
 )
 from rimplayer.intents import ActionIntent, intent
 from rimplayer.models import ActionClass, EnvironmentClass, Priority
-from rimplayer.planner.semantic_registry import get_tool, reserved_work_issue
+from rimplayer.planner.semantic_registry import (
+    MEAL_BILL_TOOL,
+    get_tool,
+    is_presented_eligible,
+    meal_bill_issue,
+    meal_bill_tool_exposed,
+    reserved_work_issue,
+)
 from rimplayer.planner.state import SemanticProposal
 from rimplayer.state import ColonyState
 
@@ -67,7 +74,7 @@ def route_semantic_proposal(
     if tool in META_NOOP:
         return []
     spec = get_tool(tool)
-    if spec is not None and not spec.routed:
+    if spec is not None and not is_presented_eligible(spec):
         return []
 
     if tool in {"choose_research_goal", "change_research_priority"}:
@@ -83,6 +90,9 @@ def route_semantic_proposal(
     if tool == "change_crop_mix":
         return _change_crop_mix(proposal, state, source)
     if tool in {"increase_meal_production", "prioritize_food_infrastructure"}:
+        if tool == MEAL_BILL_TOOL and meal_bill_tool_exposed() and meal_bill_issue(proposal.args, state):
+            # HIERARCHY-THAW-05 last line: NEEDLE-only mode routes proposals even when validation failed.
+            return []
         return _increase_meal_production(state, source)
     if tool == "start_hunting":
         return _start_hunting(state, source)

@@ -6,11 +6,14 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from rimplayer.food_thaw import meal_bill_present, select_meal_bill_table
 from rimplayer.planner.semantic_registry import (
+    MEAL_BILL_TOOL,
     SEMANTIC_REGISTRY,
     SemanticToolSpec,
     get_tool,
     is_presented_eligible,
+    meal_bill_tool_exposed,
     to_tool_definition,
 )
 from rimplayer.planner.state import PlannerObservation, ToolDefinition
@@ -279,6 +282,9 @@ def _facts(observation: PlannerObservation, colony: ColonyState | None) -> dict[
     facts["huntable"] = _has_animal_rows(animals)
     facts["wildlife"] = _animal_count(animals)
     facts["stove"] = any("stove" in str(b.get("def_name", "")).lower() for b in colony.buildings)
+    if meal_bill_tool_exposed():
+        facts["meal_bill_present"] = meal_bill_present(colony)
+        facts["meal_table"] = select_meal_bill_table(colony) is not None
     return facts
 
 
@@ -308,6 +314,11 @@ def _strip_reason(item: SemanticToolSpec, facts: dict[str, Any], policy: set[str
         if need == "living_colonists" and facts["population"] <= 0:
             return "no_colonists"
         # grower/cook/hunter skill counts are often zero on incomplete snapshots; do not strip on them.
+    if item.name == MEAL_BILL_TOOL and "meal_table" in facts:
+        if facts["meal_bill_present"]:
+            return "meal_bill_present"
+        if not facts["meal_table"]:
+            return "no_meal_work_table"
     for constraint in item.commander_constraints:
         if constraint == "hunting_allowed" and ("no_hunting" in policy or "hunting_allowed=false" in policy):
             return "policy_hunting"
@@ -326,7 +337,7 @@ def _score(item: SemanticToolSpec, primary: OperationalDomain, secondary: list[s
         score += 5.0
     if item.legacy:
         score -= 8.0
-    if item.routed:
+    if is_presented_eligible(item):
         score += 10.0
     else:
         score -= 4.0
@@ -335,6 +346,8 @@ def _score(item: SemanticToolSpec, primary: OperationalDomain, secondary: list[s
         score += 8.0
     if item.name == "increase_meal_production" and food < 1.5:
         score += 4.0
+    if item.name == MEAL_BILL_TOOL and facts.get("meal_table"):
+        score += 3.0
     if item.name == "expand_crops" and facts.get("farming_possible"):
         score += 3.0
     if item.name == "start_hunting" and facts.get("huntable"):

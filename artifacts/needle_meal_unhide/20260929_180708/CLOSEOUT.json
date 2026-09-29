@@ -1,0 +1,38 @@
+{
+  "schema": "NEEDLE_MEAL_UNHIDE_CLOSEOUT_V1",
+  "adr": "docs/adr/ADR-V2_1-HIERARCHY-THAW-05.md",
+  "flag": "needle_meal_bill_enabled (default OFF, effective only with food_thaw_02_enabled)",
+  "catalogue_sha256": {
+    "flag_off": "964182b4e6cf731ba34a5d292c50b5b538b2537b02bcfda44d8c82850d131ca2",
+    "flag_on": "cb28cb5a0f7acafe1e05671dd56a0443eaf78d0a7e568094df339eddb35dd1d8",
+    "flag_on_with_commitment_slots": "f65a3879083fff055729f9af587d0aa510197ee741006a2a3b27740e78bdec9f"
+  },
+  "offline": {
+    "new_tests": "tests/unit/test_needle_meal_bill.py (35)",
+    "pytest": "2104 passed, 2 skipped, 0 failed"
+  },
+  "live": {
+    "run": "run_181001",
+    "verdict": "NOT_EXERCISED_MODEL_DID_NOT_CHOOSE",
+    "reason": "tool never presented: retrieval domain MOOD (2 cycles) then RESEARCH (6 cycles), food_days 5.06-4.50; FOOD not primary or secondary",
+    "needle_runtime": "REAL_LOCAL_AI_16L",
+    "runtime_catalogue_sha256": "cb28cb5a0f7acafe1e05671dd56a0443eaf78d0a7e568094df339eddb35dd1d8",
+    "cycles": 8,
+    "posts_sent": 0,
+    "tps": 360.0,
+    "tps_at_stop": 360.1,
+    "base_save_sha_before_after": "e37febb67d5118d07e4e550322ee7d2994c7d54946338c18cf5c9d8a2d1c2f12",
+    "normal_profile_unchanged": true,
+    "modsconfig_and_prefs_exact_before_after": true,
+    "lock_waited_s": 60.0,
+    "lock_released_after_game_stopped": true,
+    "disposable_save_deleted": true,
+    "elapsed_after_lock_s": 239.8
+  },
+  "not_changed": [
+    "NEEDLE_SYSTEM prompt",
+    "retrieval domain rules",
+    "RIMAPI routes / DTOs / allowlist",
+    "food selector / recipe allowlist / verifier"
+  ]
+}

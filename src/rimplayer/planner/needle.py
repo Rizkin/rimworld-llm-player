@@ -11,7 +11,12 @@ from typing import Any, Protocol
 from rimplayer.logging import get_logger
 from rimplayer.planner.commitment_slots import schema_effective
 from rimplayer.planner.prompts import NEEDLE_SYSTEM, NEEDLE_SYSTEM_COMMITMENT_SLOTS
-from rimplayer.planner.semantic_registry import ADVANCE_COMMITMENT_TOOL, needle_catalogue_definitions
+from rimplayer.planner.semantic_registry import (
+    ADVANCE_COMMITMENT_TOOL,
+    MEAL_BILL_TOOL,
+    meal_bill_effective,
+    needle_catalogue_definitions,
+)
 from rimplayer.planner.state import (
     PlannerDecision,
     PlannerObservation,
@@ -199,6 +204,7 @@ class CactusNeedleRuntime:
         context_max_chars: int = MAX_NEEDLE_CONTEXT_CHARS,
         tool_index_path: str | None = None,
         commitment_schema: bool = False,
+        meal_bill: bool = False,
     ) -> None:
         self.generation = generation
         self.max_new_tokens = PRODUCTION_MAX_NEW_TOKENS if max_new_tokens is None else int(max_new_tokens)
@@ -210,10 +216,13 @@ class CactusNeedleRuntime:
         self.tool_index_path = tool_index_path or ""
         self.catalogue_sha256 = ""
         self.commitment_schema = commitment_schema
+        self.meal_bill = meal_bill
         needle = importlib.import_module("needle")
         # Native catalogue is presented-eligible only; full registry stays internal.
         catalogue = (
-            needle_catalogue_definitions(commitment_schema=True) if commitment_schema else NEEDLE_CATALOGUE_TOOLS
+            needle_catalogue_definitions(commitment_schema=commitment_schema, meal_bill=meal_bill)
+            if commitment_schema or meal_bill
+            else NEEDLE_CATALOGUE_TOOLS
         )
         system = NEEDLE_SYSTEM_COMMITMENT_SLOTS if commitment_schema else NEEDLE_SYSTEM
         self.system_sha256 = hashlib.sha256(system.encode("utf-8")).hexdigest()
@@ -265,6 +274,8 @@ class CactusNeedleRuntime:
         if getattr(self, "commitment_schema", False):
             metadata["commitment_schema_enabled"] = True
             metadata["system_prompt_sha256"] = getattr(self, "system_sha256", "")
+        if getattr(self, "meal_bill", False):
+            metadata["meal_bill_tool_enabled"] = True
         return metadata
 
     def reset_context(self) -> None:
@@ -333,6 +344,7 @@ def load_needle_runtime(settings: Any, *, ledger: Any | None = None, run_id: str
             context_max_chars=int(getattr(settings, "needle_context_max_chars", MAX_NEEDLE_CONTEXT_CHARS)),
             tool_index_path=tool_index or None,
             **({"commitment_schema": True} if schema_effective(settings) else {}),
+            **({"meal_bill": True} if meal_bill_effective(settings) else {}),
         )
         log.info(
             "Needle 3 loaded status=%s weights=%s layers=%s",
@@ -445,6 +457,9 @@ class HeuristicNeedleRuntime:
         if allowed is not None and ADVANCE_COMMITMENT_TOOL in allowed:
             # ADR-V2_1-NEEDLE-SCHEMA-01 §6: fallback cycles never emit the slot tool.
             allowed = allowed - {ADVANCE_COMMITMENT_TOOL}
+        if allowed is not None and MEAL_BILL_TOOL in allowed:
+            # ADR-V2_1-HIERARCHY-THAW-05: nor the meal-bill tool.
+            allowed = allowed - {MEAL_BILL_TOOL}
         return _heuristic_from_observation(_observation_from_prompt(prompt), allowed=allowed)
 
     def runtime_metadata(self) -> dict[str, Any]:
