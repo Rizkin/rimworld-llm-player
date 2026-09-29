@@ -444,6 +444,26 @@ def test_normalize_failure_class_aliases() -> None:
     assert normalize_failure_class("READ_TIMEOUT") == "TIMEOUT"
     assert normalize_failure_class("EMPTY_RESPONSE") == "PROVIDER_ERROR"
     assert normalize_failure_class("AUTH_ERROR") == "AUTH_ERROR"
+    assert normalize_failure_class("OUTER_ASYNC_TIMEOUT") == "TIMEOUT"
+    assert normalize_failure_class("POOL_TIMEOUT") == "TIMEOUT"
+
+
+def test_normalize_failure_class_timeout_chain_never_provider_error() -> None:
+    import httpx
+
+    from rimplayer.cloud.failures import classify_http_failure
+    from rimplayer.qualification.cloud import CLOUD_FAILURE_CLASSES, normalize_failure_class
+
+    cases: list[tuple[BaseException, str]] = [
+        (TimeoutError(), "TIMEOUT"),
+        (httpx.PoolTimeout("pool"), "TIMEOUT"),
+        (httpx.ReadTimeout("read"), "TIMEOUT"),
+        (httpx.ConnectTimeout("connect"), "CONNECTION_ERROR"),
+    ]
+    for exc, expected in cases:
+        normalized = normalize_failure_class(classify_http_failure(exc))
+        assert normalized == expected, (type(exc).__name__, normalized)
+        assert normalized in CLOUD_FAILURE_CLASSES
 
 
 def test_full_does_not_invoke_hierarchy_smoke(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

@@ -60,6 +60,8 @@ def normalize_failure_class(raw: str | None) -> str | None:
         "HTTP_ERROR": "PROVIDER_ERROR",
         "CONNECT_TIMEOUT": "CONNECTION_ERROR",
         "TIMEOUT_ERROR": "TIMEOUT",
+        "OUTER_ASYNC_TIMEOUT": "TIMEOUT",
+        "POOL_TIMEOUT": "TIMEOUT",
     }
     mapped = aliases.get(text, text)
     if mapped in CLOUD_FAILURE_CLASSES:

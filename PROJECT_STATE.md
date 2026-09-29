@@ -196,6 +196,8 @@ Food and actions_equip are re-locked. No kill condition fired and nothing was re
 
 **Current offline baseline (2026-09-29, `main` @ `5aa7046`):** pytest **0 failed** — `commander_timeout` fault fixed in the harness (bare `TimeoutError` = `OUTER_ASYNC_TIMEOUT` since `52177ce`, `df2f3e0`); ruff **0** (`scripts/hierarchy_sim` cleaned, `runtime/` scratch excluded, `5aa7046`); mypy **11** pre-existing; defense analyzer `fire_alert_observed` now label-only (`4f1af2d`).
 
+**2026-09-29 follow-up (offline):** scenario `fire_helpers.fire_alerts` now label/kind-only via `alert_kinds_present` (plain strings and "Need meal source" never fire; live `Fire!` still does); `qualification/cloud.normalize_failure_class` maps `OUTER_ASYNC_TIMEOUT` / `POOL_TIMEOUT` to existing `TIMEOUT` instead of `PROVIDER_ERROR`; pytest **2030** passed / 2 skipped, ruff **0**, mypy **11**.
+
 **OpenRouter transcript:** `OPENROUTER-TRANSCRIPT-LIVE-CLOSE-01` stamp `20260926_192932` → `FULL_PRODUCT_TRANSCRIPT=PASS` (1 real provider call; request + raw response captured; no secret in artifacts). Older `LIVE_CAPTURE=NOT_YET` lines refer to the minimize/detector stamps only.
 
 ## MINIMAL-CORE-02
