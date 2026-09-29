@@ -13,7 +13,7 @@ from rimplayer.config import Settings, get_settings
 from rimplayer.launcher import rimworld_pid
 from rimplayer.logging import get_logger
 from rimplayer.models import LifecyclePhase
-from rimplayer.state import ColonyState, ObservationProvenance, compute_derived
+from rimplayer.state import BILLS_READ_ROUTE, ColonyState, ObservationProvenance, compute_derived
 from rimplayer.transport import Transport
 from rimplayer.world_cache import WorldCache
 
@@ -212,6 +212,8 @@ READBACK_ROUTES: dict[str, tuple[str, ...]] = {
     "set_forbidden": ("/api/v1/map/things",),
     "set_research": ("/api/v1/research/progress",),
 }
+# Bill writes are proven by one GET /buildings/bills?building_id=<query building_id>.
+BILL_READBACK_SEMANTICS = frozenset({"bill_update", "bill_suspend", "bill_delete"})
 
 
 class Observer:
@@ -734,9 +736,17 @@ class Observer:
         return False
 
     async def refresh_readback(
-        self, semantic: str | None, *, lifecycle: bool = False
+        self,
+        semantic: str | None,
+        *,
+        lifecycle: bool = False,
+        query: dict[str, Any] | None = None,
     ) -> ColonyState | None:
         """Re-read only the strategic route that proves ``semantic``; None when unavailable."""
+        if semantic in BILL_READBACK_SEMANTICS:
+            if self.paused and not lifecycle:
+                return None
+            return await self._refresh_bills(query, lifecycle=lifecycle)
         routes = READBACK_ROUTES.get(semantic or "")
         if not routes or (self.paused and not lifecycle):
             return None
@@ -752,6 +762,30 @@ class Observer:
             if self._apply_readback(route, data):
                 return self.state.model_copy(deep=True)
         return None
+
+    async def _refresh_bills(
+        self, query: dict[str, Any] | None, *, lifecycle: bool = False
+    ) -> ColonyState | None:
+        raw_id = (query or {}).get("building_id")
+        if isinstance(raw_id, bool) or not isinstance(raw_id, int):
+            return None
+        result = await self.transport.request(
+            "GET", BILLS_READ_ROUTE, query={"building_id": raw_id}, lifecycle=lifecycle
+        )
+        envelope = result.envelope
+        data = envelope.data if envelope is not None and envelope.success else None
+        if not isinstance(data, list):
+            return None
+        rows = [{**bill, "building_id": raw_id} for bill in data if isinstance(bill, dict)]
+        self.state.bills = [
+            bill for bill in self.state.bills if bill.get("building_id") != raw_id
+        ] + rows
+        raw = dict(self.state.raw_strategic or {})
+        by_building = dict(raw.get(BILLS_READ_ROUTE) or {})
+        by_building[raw_id] = rows
+        raw[BILLS_READ_ROUTE] = by_building
+        self.state.raw_strategic = raw
+        return self.state.model_copy(deep=True)
 
     async def poll_strategic(self, force: bool = False, *, lifecycle: bool = False) -> ColonyState:
         now_wall = time.monotonic()
@@ -817,6 +851,7 @@ class Observer:
         tables = raw.get("/api/v1/map/work-tables") or []
         if isinstance(tables, list):
             bills: list[dict[str, Any]] = []
+            by_building: dict[Any, list[dict[str, Any]]] = {}
             for table in tables:
                 if not isinstance(table, dict):
                     continue
@@ -825,17 +860,21 @@ class Observer:
                     continue
                 billed = await self.transport.request(
                     "GET",
-                    "/api/v1/buildings/bills",
+                    BILLS_READ_ROUTE,
                     query={"building_id": building_id},
                     lifecycle=lifecycle,
                 )
                 data = billed.envelope.data if billed.envelope else None
                 if isinstance(data, list):
+                    rows: list[dict[str, Any]] = []
                     for bill in data:
                         if isinstance(bill, dict):
                             bill["building_id"] = building_id
-                            bills.append(bill)
+                            rows.append(bill)
+                    by_building[building_id] = rows
+                    bills.extend(rows)
             self.state.bills = bills
+            raw[BILLS_READ_ROUTE] = by_building
         self.state.raw_strategic = raw
         if not self.transport.lifecycle_exclusive:
             await self.world_cache.ensure(self.state.map_id, self.state.starting_tile)

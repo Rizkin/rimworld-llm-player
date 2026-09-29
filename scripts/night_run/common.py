@@ -32,9 +32,12 @@ PINNED_RIMAPI_DLL_SHA = "daa5163cddef2521de391ada07ef63b3ebe03879774230ac97cb4d1
 BASE_SAVES = {
     "gateb_frozen_base": "af6a572e51ee2120e7eff438f666fe6940e0d7abba967d85a0cb11705efc87ff",
     "v21_base_manualprio": "6e487aef8da536aa6375a71880b2754122f09402ccc55b91dff0578da6694941",
+    # v21_base_manualprio + one colonist-built FueledStove (id 35200), no bills; built via ActionExecutor
+    # blueprint_place, see artifacts/worktable_bill_probe/20260929_171829/.
+    "v21_base_worktable": "e37febb67d5118d07e4e550322ee7d2994c7d54946338c18cf5c9d8a2d1c2f12",
 }
-PROTECTED_SAVES = frozenset({"gateb_frozen_base.rws", "v21_base_manualprio.rws", "rimplayer_A.rws",
-                             "rimplayer_B.rws"})
+PROTECTED_SAVES = frozenset({"gateb_frozen_base.rws", "v21_base_manualprio.rws", "v21_base_worktable.rws",
+                             "rimplayer_A.rws", "rimplayer_B.rws"})
 EXPECTED_MODS = (
     "brrainz.harmony",
     "ludeon.rimworld",

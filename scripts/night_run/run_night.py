@@ -28,8 +28,9 @@ Steps (each writes ``<out>/step<N>_<key>/``; budgets in logic.STEPS)::
                                (ADR-V2_1-NEEDLE-SCHEMA-01 section 8.2): >= 6 REAL_LOCAL_AI_16L cycles with a
                                bound slot, EXPLICIT slot link rows, CER harvest. Cost cap $2.
     2 BILL_PROBE       25 min  LP-03b add/update/suspend/remove through ActionExecutor with the
-                               building_id + bill_id query shape, read back after each step. Needs a save with
-                               a real work table; otherwise NOT_EXERCISED_NO_WORKTABLE (never spawns/builds).
+                               building_id + bill_id query shape, read back after each step, on
+                               v21_base_worktable by default (--bill-save overrides). Without a bill-capable
+                               save: NOT_EXERCISED_NO_WORKTABLE (never spawns/builds).
     3 FIRE_L1          40 min  20-min normal run (commitment flags OFF, monitoring ON for fire.alert readings)
                                on v21_base_manualprio: 0 fire detections from non-fire alerts such as
                                "Need meal source" and 0 Firefighter reflex writes outside a real fire alert.
@@ -1007,8 +1008,9 @@ class Night:
                                                      "utc": C.utc()})
 
 
-WORKTABLE_PROPOSAL = ("No legitimate save has a work table (no Building_WorkTable thing in any isolated save; "
-                      "'Need meal source' means not even a campfire). Options without god-mode: (a) a natural bot "
+WORKTABLE_PROPOSAL = ("No legitimate save has a work table (the default v21_base_worktable is missing or not "
+                      "bill-capable, and no other isolated save has a Building_WorkTable thing). Restore "
+                      "v21_base_worktable (sha in common.BASE_SAVES) or, without god-mode: (a) a natural bot "
                       "run builds one: the night run already scans the controller's own slot saves after step 1 and "
                       "uses a captured nightbill_s1 for step 2 (a copy is kept in the step folder; place it in the "
                       "isolated Saves under a new name and pass --bill-save next time), or a longer "

@@ -32,6 +32,8 @@ sys.path.insert(0, str(C.REPO / "src"))
 SOURCE = "night_run_bill_probe"
 ADD_REPEAT_COUNT = 1
 UPDATE_REPEAT_COUNT = 2
+# Taken only when the building's own live recipe list contains it; also the FOOD-THAW-02 meal-bill recipe.
+PREFERRED_RECIPE = "CookMealSimple"
 
 
 def _int_of(row: dict[str, Any], keys: tuple[str, ...]) -> int | None:
@@ -77,12 +79,31 @@ async def main(ns: argparse.Namespace) -> int:
     ledger = Ledger(settings.db_path(), settings)
     observer = Observer(transport, WorldCache(transport), settings)
 
+    async def refresh_bills() -> None:
+        """Same reads and building_id tagging as Observer.poll_strategic, without the other strategic routes."""
+        tables = await transport.request("GET", "/api/v1/map/work-tables", query={"map_id": 0}, lifecycle=True)
+        data = tables.envelope.data if tables.envelope else None
+        if not isinstance(data, list):
+            return
+        rows: list[dict[str, Any]] = []
+        for table in data:
+            building_id = table.get("id") if isinstance(table, dict) else None
+            if building_id is None:
+                continue
+            billed = await transport.request("GET", "/api/v1/buildings/bills", query={"building_id": building_id},
+                                             lifecycle=True)
+            listed = billed.envelope.data if billed.envelope else None
+            if isinstance(listed, list):
+                rows.extend({**b, "building_id": building_id} for b in listed if isinstance(b, dict))
+        observer.state.bills = rows
+
     async def observe(*, lifecycle: bool = False) -> ColonyState:
         await observer.poll_fast(lifecycle=True)
+        await refresh_bills()
         return observer.state
 
     async def readback(item: ActionIntent) -> ColonyState | None:
-        return await observer.refresh_readback(item.semantic)
+        return await observer.refresh_readback(item.semantic, query=item.args.get("query"))
 
     executor = ActionExecutor(transport, ledger, IntentArbiter(), Verifier(), observe, readback=readback)
     executor.context.run_id = ns.run_id
@@ -104,12 +125,13 @@ async def main(ns: argparse.Namespace) -> int:
                     created_game_tick=await tick(), action_class=ActionClass.IMMEDIATE,
                     idempotency_key=f"{ns.run_id}:{key}:{time.time_ns()}")
         executor.last_outcome = None
+        executor.last_response_data = None
         result = await executor.execute(it)
         rec["mutations_sent"] += 1
         outcome = executor.last_outcome
         return {"intent_id": it.intent_id, "kind": kind, "args": args, "result": result.value,
                 "outcome_class": outcome.value if outcome is not None else None,
-                "api_error": executor.last_api_error}
+                "api_error": executor.last_api_error, "response_data": executor.last_response_data}
 
     async def bills(building_id: int) -> dict[str, Any]:
         b = await get("/api/v1/buildings/bills", {"building_id": building_id})
@@ -127,8 +149,7 @@ async def main(ns: argparse.Namespace) -> int:
         tables = [t for t in (tables_r["data"] or []) if isinstance(t, dict)] \
             if isinstance(tables_r["data"], list) else []
         rec["work_tables_read"] = {"ok": tables_r["ok"], "error": tables_r["error"], "count": len(tables),
-                                   "rows": [{k: t.get(k) for k in ("id", "thing_id", "def_name", "label")}
-                                            for t in tables][:20]}
+                                   "rows": tables[:20]}
         building_id = None
         recipes_seen: list[dict[str, Any]] = []
         recipe = None
@@ -143,7 +164,8 @@ async def main(ns: argparse.Namespace) -> int:
             recipes_seen.append({"building_id": bid, "ok": r["ok"], "error": r["error"], "count": len(rows),
                                  "def_names": names[:30], "sample_row": rows[0] if rows else None})
             if names and building_id is None:
-                building_id, recipe = bid, names[0]
+                building_id = bid
+                recipe = PREFERRED_RECIPE if PREFERRED_RECIPE in names else names[0]
         rec["recipes_read"] = recipes_seen
         rec["building_id"] = building_id
         rec["recipe_def_name"] = recipe

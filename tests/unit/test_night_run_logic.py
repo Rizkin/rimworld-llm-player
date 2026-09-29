@@ -11,16 +11,17 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def _load() -> ModuleType:
-    spec = importlib.util.spec_from_file_location("night_run_logic", ROOT / "scripts" / "night_run" / "logic.py")
+def _load(name: str = "logic") -> ModuleType:
+    spec = importlib.util.spec_from_file_location(f"night_run_{name}", ROOT / "scripts" / "night_run" / f"{name}.py")
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
-    sys.modules["night_run_logic"] = module
+    sys.modules[f"night_run_{name}"] = module
     spec.loader.exec_module(module)
     return module
 
 
 L = _load()
+C = _load("common")
 
 
 def _samples(tps: float, seconds: float, step: float = 5.0, start_tick: int = 1000) -> list[tuple[float, int]]:
@@ -310,6 +311,26 @@ def test_pick_bill_save_only_legit_provenance() -> None:
     assert L.pick_bill_save(scan)["save"] == "rimplayer_B"
     assert L.pick_bill_save(scan, "rimplayer_scenario_x")["save"] == "rimplayer_scenario_x"
     assert L.pick_bill_save(scan, "rimplayer_A")["save"] is None
+
+
+def test_bill_step_defaults_to_worktable_base_save() -> None:
+    assert L.BILL_BASE_SAVE == "v21_base_worktable"
+    assert L.STEP_BY_ID[2].base_save == L.BILL_BASE_SAVE
+    assert C.BASE_SAVES[L.BILL_BASE_SAVE] == "e37febb67d5118d07e4e550322ee7d2994c7d54946338c18cf5c9d8a2d1c2f12"
+    assert f"{L.BILL_BASE_SAVE}.rws" in C.PROTECTED_SAVES
+    with pytest.raises(RuntimeError):
+        C.assert_disposable_name(L.BILL_BASE_SAVE)
+    scan = {"rimplayer_B": {"provenance": "NATURAL_BOT_RUN", "bill_capable": True, "sha256": "b"},
+            "v21_base_worktable": {"provenance": L.save_provenance("v21_base_worktable", C.BASE_SAVES),
+                                   "bill_capable": True, "sha256": "w"}}
+    pick = L.pick_bill_save(scan)
+    assert pick == {"save": "v21_base_worktable", "reason": "default: BASE_SAVE", "sha256": "w"}
+    assert L.pick_bill_save(scan, "rimplayer_B")["save"] == "rimplayer_B"
+    scan["v21_base_worktable"]["bill_capable"] = False
+    assert L.pick_bill_save(scan)["save"] == "rimplayer_B"
+    del scan["v21_base_worktable"]
+    assert L.pick_bill_save(scan)["save"] == "rimplayer_B"
+    assert L.pick_bill_save(scan, default_save=None)["save"] == "rimplayer_B"
 
 
 def test_redact_exact_and_token_shapes() -> None:

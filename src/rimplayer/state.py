@@ -295,6 +295,25 @@ def research_project_allowlist(state: ColonyState) -> frozenset[str]:
     return frozenset(names)
 
 
+BILLS_READ_ROUTE = "/api/v1/buildings/bills"
+
+
+def bills_read_for(state: ColonyState, building_id: int) -> list[dict[str, Any]] | None:
+    """Rows of the last successful GET /buildings/bills for one building; None when never read.
+
+    The observer keeps ``raw_strategic[BILLS_READ_ROUTE]`` as ``{building_id: rows}``, so an empty
+    list means "read, no bills" while a missing key means "unknown".
+    """
+    raw = state.raw_strategic if isinstance(state.raw_strategic, dict) else {}
+    by_building = raw.get(BILLS_READ_ROUTE)
+    if not isinstance(by_building, dict):
+        return None
+    rows = by_building.get(building_id)
+    if not isinstance(rows, list):
+        return None
+    return [row for row in rows if isinstance(row, dict)]
+
+
 def starving_from_alerts(alerts: list[Any], living_count: int) -> int:
     """Live GET /ui/alerts row {label: "Starvation", targets: [pawn ids]}."""
     for alert in alerts:

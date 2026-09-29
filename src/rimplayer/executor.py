@@ -14,7 +14,7 @@ from rimplayer.mutation_outcome import MutationOutcome, classify_outcome
 from rimplayer.pause_coordinator import PauseCoordinator, PauseLease
 from rimplayer.state import ColonyState
 from rimplayer.transport import Transport
-from rimplayer.verification import FRESH_READBACK_SEMANTICS, Verifier
+from rimplayer.verification import FRESH_READBACK_SEMANTICS, PRE_READBACK_SEMANTICS, Verifier
 
 log = get_logger(__name__)
 
@@ -207,7 +207,10 @@ class ActionExecutor:
                 result = ActionResult.REJECTED
                 self._persist(intent, result, now_tick)
                 return result
-        effect_before = self.verifier.effect_observed(intent, before)
+        if intent.semantic in PRE_READBACK_SEMANTICS:
+            effect_before = await self._fresh_before(intent)
+        else:
+            effect_before = self.verifier.effect_observed(intent, before)
         transport_result = await self.transport.request(
             method,
             route,
@@ -303,6 +306,19 @@ class ActionExecutor:
             category=readback_category,
         )
         return classified
+
+    async def _fresh_before(self, intent: ActionIntent) -> bool | None:
+        """One bounded pre-write read; None (never proof) when it is unavailable."""
+        if self.readback is None:
+            return None
+        try:
+            state = await asyncio.wait_for(self.readback(intent), timeout=READBACK_TIMEOUT_S)
+        except TimeoutError:
+            return None
+        except Exception as exc:  # noqa: BLE001 - readback must never break the write path
+            log.warning("pre-write readback failed for %s: %s", intent.intent_id, exc)
+            return None
+        return None if state is None else self.verifier.effect_observed(intent, state)
 
     async def _fresh_effect(self, intent: ActionIntent) -> tuple[bool | None, str]:
         """Bounded targeted re-read: at most READBACK_MAX_READS reads, each READBACK_TIMEOUT_S."""

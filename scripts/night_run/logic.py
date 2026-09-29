@@ -72,11 +72,13 @@ class StepSpec:
     base_save: str | None
 
 
+BILL_BASE_SAVE = "v21_base_worktable"
+
 STEPS: tuple[StepSpec, ...] = (
     StepSpec(0, "preflight", "Preflight + TPS gate", 25 * 60.0, 15 * 60.0, True, "v21_base_manualprio"),
     StepSpec(1, "commitments", "Commitments rerun, Needle schema ON", 55 * 60.0, 45 * 60.0, True,
              "v21_base_manualprio"),
-    StepSpec(2, "bill_probe", "Bill probe LP-03b", 25 * 60.0, 20 * 60.0, True, None),
+    StepSpec(2, "bill_probe", "Bill probe LP-03b", 25 * 60.0, 20 * 60.0, True, BILL_BASE_SAVE),
     StepSpec(3, "fire_l1", "Fire L1 no-fire check", 40 * 60.0, 30 * 60.0, True, "v21_base_manualprio"),
     StepSpec(4, "dialog_trial", "Hands-off blocking-dialog trial", 80 * 60.0, 25 * 60.0, True, "gateb_frozen_base"),
     StepSpec(5, "strong_recovery", "Strong recovery live", 5 * 60.0, 0.0, False, None),
@@ -490,9 +492,11 @@ def save_provenance(stem: str, base_saves: Iterable[str]) -> str:
     return "UNKNOWN"
 
 
-def pick_bill_save(scan: Mapping[str, Mapping[str, Any]], operator_choice: str | None = None) -> dict[str, Any]:
+def pick_bill_save(scan: Mapping[str, Mapping[str, Any]], operator_choice: str | None = None,
+                   default_save: str | None = BILL_BASE_SAVE) -> dict[str, Any]:
     """scan: stem -> {provenance, bill_capable, sha256, worktable_defs}. Operator choice wins (sha is
-    recorded); otherwise the first bill-capable NATURAL_BOT_RUN or BASE_SAVE save."""
+    recorded); then the default base save when it is present, a BASE_SAVE and bill-capable; otherwise
+    the first bill-capable NATURAL_BOT_RUN or BASE_SAVE save."""
     if operator_choice:
         row = scan.get(operator_choice)
         if row is None:
@@ -500,6 +504,9 @@ def pick_bill_save(scan: Mapping[str, Mapping[str, Any]], operator_choice: str |
         if not row.get("bill_capable"):
             return {"save": None, "reason": f"operator --bill-save {operator_choice!r} has no work table"}
         return {"save": operator_choice, "reason": "operator choice", "sha256": row.get("sha256")}
+    default_row = scan.get(default_save) if default_save else None
+    if default_row and default_row.get("bill_capable") and default_row.get("provenance") == "BASE_SAVE":
+        return {"save": default_save, "reason": "default: BASE_SAVE", "sha256": default_row.get("sha256")}
     for stem in sorted(scan):
         row = scan[stem]
         if row.get("bill_capable") and row.get("provenance") in {"BASE_SAVE", "NATURAL_BOT_RUN"}:

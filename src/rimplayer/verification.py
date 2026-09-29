@@ -23,7 +23,7 @@ from rimplayer.models import (
     ActionResult,
     CacheEndpointReport,
 )
-from rimplayer.state import ColonyState, pawn_draft_flag
+from rimplayer.state import ColonyState, bills_read_for, pawn_draft_flag
 from rimplayer.work_policy import (
     WorkPriorityMode,
     infer_work_priority_mode,
@@ -44,9 +44,16 @@ STATE_READBACK_KINDS = frozenset(
     }
 )
 COMPLETION_READBACK_KINDS = frozenset({"goto", "medical_tend", "equip"})
+# Writes addressed by query {building_id, bill_id}; live GET /buildings/bills rows carry the full
+# BillDto (load_id, suspended, repeat_mode, repeat_count, target_count, ...).
+BILL_TARGET_KINDS = frozenset({"bill_update", "bill_suspend", "bill_delete"})
 # The observer caches these fields for up to a strategic interval, so after-state proof must
 # come from a fresh targeted re-read, never the cached ColonyState.
-FRESH_READBACK_SEMANTICS = frozenset({"set_work_priority", "set_forbidden", "set_research"})
+FRESH_READBACK_SEMANTICS = frozenset(
+    {"set_work_priority", "set_forbidden", "set_research"} | BILL_TARGET_KINDS
+)
+# Bills may be added after the last strategic poll, so the before-state proof is re-read as well.
+PRE_READBACK_SEMANTICS = BILL_TARGET_KINDS
 # ADR-V2_1-FOOD-THAW-02 §3.3: bounded response-identity memory.
 IDENTITY_MEMORY_MAX = 256
 
@@ -362,6 +369,8 @@ class Verifier:
                 return None if open_now is None else not open_now
             if kind in {"growing_zone_create", "bill_add"} and food_thaw_02_enabled():
                 return self._food_thaw_02_effect(intent, state)
+            if kind in BILL_TARGET_KINDS:
+                return self._bill_target_effect(intent, state)
             if kind in STATE_READBACK_KINDS:
                 return self._already_satisfied(intent, state)
             if kind in COMPLETION_READBACK_KINDS:
@@ -390,6 +399,33 @@ class Verifier:
             return True
         # Bills are a strategic (cached) read: absence right after the POST is not proof.
         return True if self._bill_on_building(intent, state) else None
+
+    def _bill_target_effect(self, intent: ActionIntent, state: ColonyState) -> bool | None:
+        """Row ``load_id == bill_id`` in the last bills read of ``building_id``; None if never read.
+
+        delete: row absent. update/suspend: every requested field present on the row matches.
+        """
+        query = intent.args.get("query")
+        if not isinstance(query, dict):
+            return None
+        building_id = strict_int(query.get("building_id"))
+        bill_id = strict_int(query.get("bill_id"))
+        if building_id is None or bill_id is None:
+            return None
+        rows = bills_read_for(state, building_id)
+        if rows is None:
+            return None
+        row = next((r for r in rows if strict_int(r.get("load_id")) == bill_id), None)
+        if intent.kind == "bill_delete":
+            return row is None
+        if row is None:
+            return None
+        body = intent.args.get("body")
+        wanted = {k: v for k, v in body.items() if v is not None} if isinstance(body, dict) else {}
+        compared = [(key, value) for key, value in wanted.items() if key in row]
+        if not compared:
+            return None
+        return all(row[key] == value for key, value in compared)
 
     def _forbidden_readback(self, intent: ActionIntent, state: ColonyState) -> bool | None:
         """All requested rows read back as requested -> True; none -> False; mixed/missing -> None."""

@@ -297,7 +297,7 @@ def _runtime(
         return observer.state
 
     async def readback(item: ActionIntent) -> ColonyState | None:
-        return await observer.refresh_readback(item.semantic)
+        return await observer.refresh_readback(item.semantic, query=item.args.get("query"))
 
     executor = ActionExecutor(transport, ledger, arbiter, verifier, observe, readback=readback)
     launcher = Launcher(settings)
@@ -732,7 +732,7 @@ async def _live_write_probe(
         transport, ledger, arbiter, verifier, observe_cached, context
     )
     async def readback(item: ActionIntent) -> ColonyState | None:
-        return await observer.refresh_readback(item.semantic)
+        return await observer.refresh_readback(item.semantic, query=item.args.get("query"))
 
     executor = ActionExecutor(
         transport, ledger, arbiter, verifier, observe, context, readback=readback

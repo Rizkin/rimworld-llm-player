@@ -289,7 +289,7 @@ def test_executor_sends_target_in_query_and_labels_unverified(
     assert (call["method"], call["route"]) == route
     assert call["query"] == TARGET
     assert call["json_body"] == wire_body
-    # No bill readback is wired (never exercised live), so a 2xx is never VERIFIED_EFFECT.
+    # Without a readback callback there is no fresh bills read, so a 2xx is never VERIFIED_EFFECT.
     assert executor.last_outcome == MutationOutcome.SUBMITTED_UNVERIFIED
 
 

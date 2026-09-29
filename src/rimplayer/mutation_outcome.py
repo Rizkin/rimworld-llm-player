@@ -74,9 +74,18 @@ READBACK_SPECS: dict[str, ReadbackSpec] = {
     "designate_area": _DESIGNATION_NONE,
     "tree_harvest": _DESIGNATION_NONE,
     "safe_hunt": _DESIGNATION_NONE,
-    "bill_delete": _IMMEDIATE_NONE,
-    "bill_suspend": _IMMEDIATE_NONE,
-    "bill_update": _IMMEDIATE_NONE,
+    "bill_delete": _spec(
+        "buildings.bills[building_id] row load_id==bill_id absent (fresh before/after)",
+        IMMEDIATE_TIMEOUT_TICKS,
+    ),
+    "bill_suspend": _spec(
+        "buildings.bills[building_id] row load_id==bill_id suspended (fresh before/after)",
+        IMMEDIATE_TIMEOUT_TICKS,
+    ),
+    "bill_update": _spec(
+        "buildings.bills[building_id] row load_id==bill_id requested fields (fresh before/after)",
+        IMMEDIATE_TIMEOUT_TICKS,
+    ),
     "stockpile_delete": _IMMEDIATE_NONE,
     "stockpile_update": _IMMEDIATE_NONE,
     "set_forbidden": _spec("map.things[thing_id].is_forbidden (fresh)", IMMEDIATE_TIMEOUT_TICKS),
