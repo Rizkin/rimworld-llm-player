@@ -89,6 +89,8 @@ class Settings(BaseSettings):
     # Phase 2 (ADR-V2_1-HIERARCHY-THAW-01): OFF until a separate GO after live evidence.
     commitments_enabled: bool = False
     monitoring_enabled: bool = False
+    # ADR-V2_1-HIERARCHY-THAW-03: commitments become Needle targets. Needs commitments_enabled.
+    commitment_actions_enabled: bool = False
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
     llm_api_mode: LlmApiMode = LlmApiMode.AUTO
     llm_reasoning_effort: str = "low"

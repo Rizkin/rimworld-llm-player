@@ -794,8 +794,14 @@ class GameLoop:
                 from rimplayer.commitments.runtime import CommitmentRuntime
                 from rimplayer.commitments.store import LedgerCommitmentStore
 
-                self._commitments = CommitmentRuntime(LedgerCommitmentStore(self.ledger), self.run_id)
-                log.info("typed commitments enabled")
+                self._commitments = CommitmentRuntime(
+                    LedgerCommitmentStore(self.ledger),
+                    self.run_id,
+                    actions_enabled=settings.commitment_actions_enabled,
+                )
+                log.info(
+                    "typed commitments enabled actions=%s", settings.commitment_actions_enabled
+                )
             if settings.monitoring_enabled:
                 from rimplayer.monitoring.runtime import MonitoringRuntime
 

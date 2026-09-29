@@ -9,6 +9,7 @@ from __future__ import annotations
 from collections.abc import Iterable
 from typing import Any
 
+from rimplayer.commitments.actionability import actionability
 from rimplayer.commitments.domain import Domain
 from rimplayer.commitments.models import (
     CandidateExclusion,
@@ -98,6 +99,7 @@ class _Builder:
                 source_guardian=guardian,
                 evidence_ids=self.evidence(**{k: v for k, v in result.observed.items() if v is not None}),
                 summary=summary[:120],
+                action_paths=actionability(predicate_id, args, self.state).labels(),
             )
         )
 
@@ -263,6 +265,17 @@ def _research(b: _Builder) -> None:
 
 
 _RULES = (_food_days, _meals, _forbidden_food, _medicine, _downed, _work, _research)
+
+
+def actionable_only(candidates: CandidateSet) -> CandidateSet:
+    """Keep candidates with a verified action path; the rest become recorded exclusions."""
+    kept = [row for row in candidates.candidates if row.action_paths]
+    dropped = [
+        CandidateExclusion(rule=row.objective_id, reason="NO_VERIFIED_ACTION_PATH", detail=row.summary)
+        for row in candidates.candidates
+        if not row.action_paths
+    ]
+    return CandidateSet(tick=candidates.tick, candidates=kept, exclusions=[*candidates.exclusions, *dropped])
 
 
 def generate_candidates(state: ColonyState, *, active_guardians: Iterable[str] = ()) -> CandidateSet:

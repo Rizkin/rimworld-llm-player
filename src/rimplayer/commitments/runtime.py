@@ -5,7 +5,8 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
-from rimplayer.commitments.candidates import generate_candidates
+from rimplayer.commitments.actionability import actionability
+from rimplayer.commitments.candidates import actionable_only, generate_candidates
 from rimplayer.commitments.domain import GAME_TICKS_PER_HOUR
 from rimplayer.commitments.ledger import CommitmentLedger, MaterializeResult
 from rimplayer.commitments.models import CandidateExclusion, CandidateSet, Commitment
@@ -63,6 +64,10 @@ def packet_candidate_set(candidates: CandidateSet) -> CandidateSet:
     return CandidateSet(tick=candidates.tick, candidates=kept, exclusions=[*candidates.exclusions, *dropped])
 
 
+def path_block(commitment: Commitment, state: ColonyState) -> str | None:
+    return actionability(commitment.completion_predicate_id, commitment.completion_args, state).reason
+
+
 def open_by_priority(rows: list[Commitment]) -> list[Commitment]:
     return sorted(
         (row for row in rows if row.is_open),
@@ -77,9 +82,11 @@ class CommitmentRuntime:
         run_id: str,
         *,
         signals_provider: Callable[[], list[str]] | None = None,
+        actions_enabled: bool = False,
     ) -> None:
         self.ledger = CommitmentLedger(store, run_id)
-        self.monitor = CommitmentMonitor(self.ledger)
+        self.actions_enabled = actions_enabled
+        self.monitor = CommitmentMonitor(self.ledger, path_check=path_block if actions_enabled else None)
         self.signals_provider = signals_provider
         self.last_candidates: CandidateSet | None = None
         self.last_result: MaterializeResult | None = None
@@ -90,7 +97,10 @@ class CommitmentRuntime:
     def context_factory(self, state: ColonyState) -> Callable[[list[str]], CouncilCommitmentContext | None]:
         def build(guardians: list[str]) -> CouncilCommitmentContext | None:
             try:
-                candidates = packet_candidate_set(generate_candidates(state, active_guardians=guardians))
+                generated = generate_candidates(state, active_guardians=guardians)
+                if self.actions_enabled:
+                    generated = actionable_only(generated)
+                candidates = packet_candidate_set(generated)
                 self.last_candidates = candidates
                 now = int(state.game_tick)
                 active = open_by_priority(self.ledger.all())[:MAX_ACTIVE_IN_PACKET]

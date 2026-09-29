@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 
+from rimplayer.commitments.actionability import STICKY_BLOCK_PREFIXES
 from rimplayer.commitments.domain import GAME_TICKS_PER_HOUR
 from rimplayer.commitments.ledger import CommitmentLedger
 from rimplayer.commitments.models import (
@@ -21,6 +23,8 @@ MONITOR_CADENCE_TICKS = GAME_TICKS_PER_HOUR
 # An open commitment unchecked for this many cadences counts as a silent drop.
 SILENT_DROP_CADENCES = 3
 
+PathCheck = Callable[[Commitment, ColonyState], str | None]
+
 
 @dataclass
 class MonitorPass:
@@ -31,10 +35,18 @@ class MonitorPass:
 
 
 class CommitmentMonitor:
-    def __init__(self, ledger: CommitmentLedger, cadence_ticks: int = MONITOR_CADENCE_TICKS) -> None:
+    def __init__(
+        self,
+        ledger: CommitmentLedger,
+        cadence_ticks: int = MONITOR_CADENCE_TICKS,
+        *,
+        path_check: PathCheck | None = None,
+    ) -> None:
         self.ledger = ledger
         self.cadence_ticks = cadence_ticks
         self.last_run_tick: int | None = None
+        # THAW-03: returns a block reason when the commitment has no verified action path now.
+        self.path_check = path_check
 
     def due(self, tick: int) -> bool:
         return self.last_run_tick is None or tick - self.last_run_tick >= self.cadence_ticks
@@ -87,10 +99,24 @@ class CommitmentMonitor:
                     reason=reason,
                     block_reason=reason,
                 )
+        elif (block := self._path_block(current, state)) is not None:
+            if current.status != CommitmentStatus.BLOCKED or current.block_reason != block:
+                current = self._move(
+                    current,
+                    CommitmentStatus.BLOCKED,
+                    CommitmentEventKind.BLOCKED,
+                    now,
+                    report,
+                    evidence,
+                    reason=block,
+                    block_reason=block,
+                )
         elif current.status == CommitmentStatus.PLANNED:
             current = self._move(
                 current, CommitmentStatus.ACTIVE, CommitmentEventKind.ACTIVATED, now, report, evidence
             )
+        elif current.status == CommitmentStatus.BLOCKED and self._sticky(current):
+            pass
         elif current.status == CommitmentStatus.BLOCKED:
             current = self._move(
                 current,
@@ -117,6 +143,17 @@ class CommitmentMonitor:
         else:
             current = current.model_copy(update={"last_checked_tick": now})
         self.ledger.store.save(current)
+
+    def _path_block(self, commitment: Commitment, state: ColonyState) -> str | None:
+        if self.path_check is None:
+            return None
+        return self.path_check(commitment, state)
+
+    def _sticky(self, commitment: Commitment) -> bool:
+        if self.path_check is None:
+            return False
+        reason = commitment.block_reason or ""
+        return reason.startswith(STICKY_BLOCK_PREFIXES)
 
     def _move(
         self,

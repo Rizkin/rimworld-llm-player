@@ -27,6 +27,7 @@ StrictValue = StrictBool | StrictInt | StrictFloat | StrictStr
 OBJECTIVE_ID_PATTERN = re.compile(r"^[a-z][a-z0-9_]*\.[a-z0-9_]+(:[A-Za-z0-9_.-]{1,40})*$")
 MAX_OBJECTIVE_ID_LEN = 80
 MAX_EVIDENCE_IDS = 8
+MAX_ACTION_PATHS = 8
 
 
 class _Model(BaseModel):
@@ -50,6 +51,8 @@ class ObjectiveCandidate(_Model):
     source_guardian: str
     evidence_ids: list[str] = Field(default_factory=list, max_length=MAX_EVIDENCE_IDS)
     summary: str = Field(default="", max_length=120)
+    # Verified Needle action paths (commitments.actionability); empty = not actionable now.
+    action_paths: list[str] = Field(default_factory=list, max_length=MAX_ACTION_PATHS)
 
     @field_validator("objective_id")
     @classmethod
@@ -80,7 +83,9 @@ class CandidateExclusion(_Model):
     """Why a rule produced no candidate this cycle (auditable, not silent)."""
 
     rule: str
-    reason: Literal["SATISFIED", "READBACK_UNAVAILABLE", "DOMAIN_INACTIVE", "NOT_APPLICABLE"]
+    reason: Literal[
+        "SATISFIED", "READBACK_UNAVAILABLE", "DOMAIN_INACTIVE", "NOT_APPLICABLE", "NO_VERIFIED_ACTION_PATH"
+    ]
     detail: str = ""
 
 
@@ -171,6 +176,7 @@ class CommitmentEventKind(StrEnum):
     CANCELLED = "CANCELLED"
     SUPERSEDED = "SUPERSEDED"
     REVIEW_DUE = "REVIEW_DUE"
+    NEEDLE_NO_ACTION = "NEEDLE_NO_ACTION"
 
 
 class CommitmentEvent(_Model):
