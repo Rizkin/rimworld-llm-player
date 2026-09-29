@@ -1,0 +1,81 @@
+{
+  "schema": "RIMPLAYER_V2_1_PHASE_CLOSEOUT_V1",
+  "phase": "V2_1-PHASE4 (RP2-009 StrategicDigest, RP2-010 SceneGraph)",
+  "issue_ids": ["RP2-009", "RP2-010"],
+  "baseline_sha": "7b5488a",
+  "result": "NOT_YET",
+  "result_detail": "Offline PASS (interface, frozen corpus, budget, recall, determinism, wiring with byte-identical flag OFF, SceneGraph, ablation). Live smoke NOT_EXERCISED_MACHINE_STARVED: 2 bounded attempts, pre-run TPS 46.2 / 46.0 ticks/s < 300 floor, controller never started. Flags stay default OFF.",
+  "adr": "docs/adr/ADR-V2_1-PHASE4-DIGEST-SCENEGRAPH-01.md",
+  "flags": {"strategic_digest_enabled": false, "scene_graph_enabled": false},
+  "files_changed": [
+    "src/rimplayer/digest/__init__.py", "src/rimplayer/digest/models.py", "src/rimplayer/digest/builder.py",
+    "src/rimplayer/digest/live.py", "src/rimplayer/digest/corpus.py", "src/rimplayer/digest/recall.py",
+    "src/rimplayer/digest/runtime.py", "src/rimplayer/scene/__init__.py", "src/rimplayer/scene/graph.py",
+    "src/rimplayer/config.py", "src/rimplayer/council/models.py", "src/rimplayer/council/client.py",
+    "src/rimplayer/loop.py", "src/rimplayer/planner/state.py", "src/rimplayer/planner/needle.py",
+    "src/rimplayer/strategy/needle_context.py",
+    "scripts/phase4/make_fixture.py", "scripts/phase4/build_digest_corpus.py", "scripts/phase4/measure_digest.py",
+    "scripts/phase4/make_scene_fixture.py", "scripts/phase4/ablation.py", "scripts/phase4/live_smoke.py",
+    "tests/fixtures/digest_corpus_v1.json", "tests/fixtures/scene_probe_v1.json",
+    "tests/unit/test_strategic_digest.py", "tests/unit/test_digest_ledger_adapter.py",
+    "tests/unit/test_strategic_digest_corpus.py", "tests/unit/test_scene_graph.py",
+    "tests/unit/test_phase4_context_wiring.py", "tests/unit/test_council_commitment_proposal.py",
+    "tests/unit/test_architecture_guards.py",
+    "docs/adr/ADR-V2_1-PHASE4-DIGEST-SCENEGRAPH-01.md", "PROJECT_STATE.md",
+    "artifacts/v2_phase4/20260930_000410/"
+  ],
+  "commits": ["b72b012", "d0797fa", "61a1437", "8d9b1f8", "8386819"],
+  "tests": {
+    "baseline_7b5488a": {"failed": 1, "passed": 2235, "skipped": 8, "failure": "test_grand_model_space_bunny (artifact absent in worktree only)"},
+    "phase4_after_phase5_merge_worktree": {"failed": 2, "passed": 2440, "skipped": 8, "failures": ["test_grand_model_space_bunny (artifact absent in worktree only)", "test_qualification_harness::test_faults_offline_suite_passes (load flake: passes alone and 25/25 in its file; passed in the previous full run)"]},
+    "ruff": 0,
+    "mypy_errors": 11,
+    "new_tests": "test_strategic_digest, test_digest_ledger_adapter, test_strategic_digest_corpus, test_scene_graph (10), test_phase4_context_wiring (6)",
+    "flag_off_pins": ["council request body (test_council_commitment_proposal)", "Needle catalogue / NEEDLE_SYSTEM / context baseline (test_needle_commitment_slots)", "Phase 5 golden pins"]
+  },
+  "live_runs": {
+    "attempt_1": {"artifact": "artifacts/v2_phase4/20260930_000410/live_attempt1_tpsgate/", "classification": "TPS_GATE", "tps_pre_recheck": 46.2, "controller_started": false, "model_calls": 0},
+    "attempt_2": {"artifact": "artifacts/v2_phase4/20260930_000410/live/", "classification": "TPS_GATE", "tps_pre_recheck": 46.0, "tps_post_probe": 46.0, "controller_started": false, "model_calls": 0},
+    "common": "base v21_base_manualprio copied to disposable nightp4_A (deleted after), isolated profile BOT_DISPOSABLE_TEST, RimWorld 1.5.4063, RIMAPI 1.10.0, ModsConfig exact 8-mod order, Prefs automaticPauseMode=Never / pauseOnLoad=False / runInBackground=True, global checks true before and after, clean stop, LIVE_RUN.lock released. Environmental: every live run on this machine since ~00:15 local (Phase 3B, Phase 5 x2, Phase 4 x2) measured ~46 ticks/s; runs earlier the same night measured ~360."
+  },
+  "model_calls": {"cap": 30, "sent": 0},
+  "metrics_before": {
+    "council_user_json_bytes_median": 11095,
+    "council_packet_critical_recall_on_council_cycles": "2/7",
+    "council_request_bytes": {"median": 11849, "max": 14561},
+    "spatial_questions_answerable_from_current_context": "0/17"
+  },
+  "metrics_after": {
+    "digest_budget": {"bytes": 2560, "tokens": 732, "bytes_per_token_assumed": 3.5, "bytes_per_token_recorded": "3.58-3.73"},
+    "digest_bytes": {"median": 1740, "max": 2524, "truncated": 0, "cases": 225, "council_cycle_median": 1434},
+    "digest_to_packet_ratio_median": 0.12,
+    "critical_recall": "236/236",
+    "critical_recall_on_council_cycles": "7/7",
+    "high_severity_recall": "402/406",
+    "determinism": "225/225",
+    "council_request_bytes_digest_on": {"median": 13590, "max": 16805},
+    "added_tokens": {"median": 525, "max": 792, "relative_median": 0.14, "relative_max": 0.20},
+    "needle_digest_section_chars": {"median": 139, "max": 246},
+    "scene": {"answerable_correct": "17/17", "council_bytes_added": "127-230", "needle_section_chars": "120-139", "build_ms_live_fixture": 0.14, "build_ms_stress_median": 7.5, "stress_nodes": 272, "stress_edges": 1883, "determinism": "7/7"},
+    "scene_built_relations": ["NEAR", "IN_ROOM(bed)"],
+    "artifacts": ["artifacts/v2_phase4/20260930_000410/measure/METRICS.json", "artifacts/v2_phase4/20260930_000410/ablation/ABLATION.json", "artifacts/v2_phase4/20260930_000410/corpus/MANIFEST.json"]
+  },
+  "new_failures": [],
+  "profile_breach": false,
+  "action_executor_bypass": 0,
+  "research_inferences_used": [],
+  "unresolved_unknowns": [
+    "Live behaviour with flags ON (context bytes on real cycles, Needle section survival, Council use of the digest) - smoke not exercised",
+    "SceneGraph REACHABLE: no path/reachability read observed",
+    "SceneGraph BLOCKS: no door state / blocking read observed",
+    "SceneGraph SUPPLIES: no stockpile contents-to-consumer read observed",
+    "SceneGraph POWER_CONNECTED: no power-net membership read observed",
+    "SceneGraph THREATENS(hostile|fire): hostile and fire positions not observed in the probed shapes",
+    "SceneGraph IN_ROOM(colonist|building): no position-to-room read observed",
+    "Production / power building classification not observed on a live save with those buildings",
+    "Typed Phase 5 Council path (build_typed_packet) ignores strategic_digest / scene_relations; its pull mode builds its own digest without monitoring, commitments, history or actions"
+  ],
+  "kill_conditions_triggered": [],
+  "next_recommended_phase": "Operator decision: live smoke with both flags ON on an unthrottled machine (>=300 ticks/s pre-run), then decide on default ON; optionally align the Phase 5 typed pull path with the runtime digest",
+  "operator_go_required": true
+}

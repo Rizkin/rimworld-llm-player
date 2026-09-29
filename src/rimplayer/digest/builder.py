@@ -417,6 +417,10 @@ def _outcome(action: ActionFact) -> str:
     raw = (action.outcome_class or "").upper()
     if raw in OUTCOME_KEYS:
         return raw
+    if "REJECTED" in raw:
+        return "REJECTED"
+    if "FAIL" in raw or "ERROR" in raw:
+        return "FAILED"
     result = action.result.upper()
     if result in ("REJECTED", "AUTHORIZATION_REJECTED", "GAME_REJECTED") or result.endswith("_REJECTED"):
         return "REJECTED"

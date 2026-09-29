@@ -44,6 +44,9 @@ class PlannerObservation(BaseModel):
     # THAW-03 Needle-only inputs (flag commitment_actions_enabled); excluded like the Phase 2 fields.
     commitment_targets: list[str] = Field(default_factory=list, exclude=True)
     commitment_tools: list[str] = Field(default_factory=list, exclude=True)
+    # Phase 4 Needle-only inputs (strategic_digest_enabled / scene_graph_enabled); excluded likewise.
+    digest_lines: list[str] = Field(default_factory=list, exclude=True)
+    scene_lines: list[str] = Field(default_factory=list, exclude=True)
 
 
 class ToolDefinition(BaseModel):

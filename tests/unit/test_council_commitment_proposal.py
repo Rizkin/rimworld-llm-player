@@ -156,7 +156,7 @@ def test_flag_off_request_body_is_unchanged() -> None:
     body = council_request_body(model=COUNCIL_MODEL, packet=packet)
     system, user = body["messages"][0]["content"], body["messages"][1]["content"]
     assert system == COUNCIL_SYSTEM
-    omit = {"commitment_candidates", "active_commitments", "monitoring_signals"}
+    omit = {"commitment_candidates", "active_commitments", "monitoring_signals", "strategic_digest", "scene_relations"}
     assert user == packet.model_dump_json(exclude=omit)
     assert not omit & set(json.loads(user))
 
