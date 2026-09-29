@@ -1,0 +1,81 @@
+{
+  "schema": "V2_COMMITMENTS_ACT_MICRO_RUN_V1",
+  "label": "commitments_act_on",
+  "base_save": "v21_base_manualprio",
+  "base_save_sha256": "6e487aef8da536aa6375a71880b2754122f09402ccc55b91dff0578da6694941",
+  "save_prefix": "cact_",
+  "disposable_save": "cact_A",
+  "controller_cmd": "-u -m rimplayer run --hybrid-ai --max-days 50",
+  "controller_env_flags": {
+    "COUNCIL_ENABLED": "true",
+    "COMMITMENTS_ENABLED": "true",
+    "MONITORING_ENABLED": "true",
+    "COMMITMENT_ACTIONS_ENABLED": "true"
+  },
+  "run_budget_s": 1800.0,
+  "cost_cap_usd": 2.0,
+  "started_utc": "2026-09-29T05:31:02.612634+00:00",
+  "harness_focus_calls": 0,
+  "harness_rimapi_requests_during_controller": 0,
+  "global_checks_before": {
+    "utc": "2026-09-29T05:31:02.612646+00:00",
+    "tag": "commitments_act_on_before",
+    "profile_unchanged": true,
+    "env_unchanged": true,
+    "src_tree_unchanged": true,
+    "git_head_unchanged": true,
+    "rimapi_dll_pinned": true,
+    "base_saves_match": true,
+    "modsconfig_exact": true
+  },
+  "stop_before": {
+    "exit_code": 0,
+    "started_utc": "2026-09-29T05:31:03.447767+00:00",
+    "pids_before": [],
+    "focus_calls": 0,
+    "result": "NOT_RUNNING"
+  },
+  "disposable_save_sha256_at_copy": "6e487aef8da536aa6375a71880b2754122f09402ccc55b91dff0578da6694941",
+  "launch_load": {
+    "exit_code": 0,
+    "wall_s": 56.8,
+    "ok": true,
+    "blocker": null,
+    "popen_pid": 43428,
+    "load_result": "ACCEPTED_PENDING",
+    "load_to_playable_s": 10.8,
+    "post_load_state": {
+      "game_tick": 361550,
+      "living_colonists": 2,
+      "paused": false,
+      "program_state": "Playing",
+      "windows": [
+        "ImmediateWindow",
+        "ImmediateWindow"
+      ]
+    },
+    "prefs_values_after_load": {
+      "automaticPauseMode": "Never",
+      "pauseOnLoad": "False",
+      "runInBackground": "True"
+    },
+    "modsconfig_order_exact": true,
+    "rimapi_version": {
+      "rim_world_version": "1.5.4063",
+      "mod_version": "1.10.0",
+      "api_version": "v1"
+    },
+    "focus_calls": 0
+  },
+  "spend_before_controller": {
+    "reported_spend": 0.0,
+    "estimated_spend": 0.0,
+    "tracked_spend": 0.0,
+    "calls": 0,
+    "methods": {}
+  },
+  "controller": {
+    "pid": 71252,
+    "spawn_utc": "2026-09-29T05:32:01.204275+00:00"
+  }
+}

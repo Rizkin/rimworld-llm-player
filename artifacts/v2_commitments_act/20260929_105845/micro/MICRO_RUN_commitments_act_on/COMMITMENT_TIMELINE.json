@@ -1,0 +1,76 @@
+{
+  "run_id": "15be5b4d-93f4-4053-81bb-9839809c2880",
+  "commitments": [
+    {
+      "commitment_id": "cmt-0b162aff2030c519",
+      "objective_id": "workforce.work_type_covered:Construction",
+      "status": "EXPIRED",
+      "created_tick": 366422,
+      "due_tick": 396422,
+      "closed_tick": 398377,
+      "reason": "due tick passed before the completion predicate held",
+      "paths_attempted": [],
+      "linked_intents": 0,
+      "linked_outcomes": {},
+      "verified_effects": 0,
+      "rejected_links": {},
+      "events": [
+        {
+          "tick": 366422,
+          "kind": "MATERIALIZED",
+          "reason": "Ensures construction capacity is available for future repairs or expansions once basic survival is secured.",
+          "evidence": {
+            "due_tick": 396422,
+            "predicate": "workforce.work_type_covered"
+          }
+        },
+        {
+          "tick": 367274,
+          "kind": "ACTIVATED",
+          "reason": "",
+          "evidence": {
+            "covered": 0,
+            "min_pawns": 1,
+            "observed_tick": 366422,
+            "outcome": "NOT_SATISFIED",
+            "work": "Construction"
+          }
+        },
+        {
+          "tick": 382818,
+          "kind": "REVIEW_DUE",
+          "reason": "review tick reached",
+          "evidence": {
+            "covered": 0,
+            "min_pawns": 1,
+            "observed_tick": 382518,
+            "outcome": "NOT_SATISFIED",
+            "work": "Construction"
+          }
+        },
+        {
+          "tick": 393781,
+          "kind": "NEEDLE_NO_ACTION",
+          "reason": "no valid linked Needle intent in 3 targeted cycles",
+          "evidence": {
+            "allowed_path": "rebalance_work emphasis=Construction",
+            "cycles": 3,
+            "proposed": "rebalance_work;prioritize_survival_tech;prioritize_survival_tech"
+          }
+        },
+        {
+          "tick": 398377,
+          "kind": "EXPIRED",
+          "reason": "due tick passed before the completion predicate held",
+          "evidence": {
+            "covered": 0,
+            "min_pawns": 1,
+            "observed_tick": 398029,
+            "outcome": "NOT_SATISFIED",
+            "work": "Construction"
+          }
+        }
+      ]
+    }
+  ]
+}

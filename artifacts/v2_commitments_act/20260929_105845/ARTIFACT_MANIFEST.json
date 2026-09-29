@@ -1,0 +1,210 @@
+{
+  "stamp": "20260929_105845",
+  "phase": "V2_1-COMMITMENTS-ACT-01",
+  "file_count": 38,
+  "files": [
+    {
+      "path": "ACTIONABILITY_MAPPING.md",
+      "bytes": 2520,
+      "sha256": "5d5a950108af7d78f1784b6ab650668555c816c813f56a66e000a8446d00c26e"
+    },
+    {
+      "path": "CLOSEOUT.json",
+      "bytes": 12809,
+      "sha256": "cbde8e309696801a9721a19a5e109a8302beba1b72767d2f65ffddfe7816e234"
+    },
+    {
+      "path": "LIVE_CRITERIA.json",
+      "bytes": 5212,
+      "sha256": "07df9b0204347ffab5d4615d0262dd3f9a7ed586cdffa4208b87bab6a19ff8ef"
+    },
+    {
+      "path": "LIVE_VALIDATION.json",
+      "bytes": 3751,
+      "sha256": "d53e96b584b1a98e48b7ff97c8576567dc296af8721c06638c61d63b4c8ec43c"
+    },
+    {
+      "path": "micro/GLOBAL_CHECKS.jsonl",
+      "bytes": 531,
+      "sha256": "433e7d9d00b59c18223b7acd5ededbaab917ca1190a5d8af1153ea8a1c0a5d0b"
+    },
+    {
+      "path": "micro/MICRO_RUN_commitments_act_on/COMMITMENT_TIMELINE.json",
+      "bytes": 2327,
+      "sha256": "334f0a05eeaf196b808d6507ddece884e58dc34af386d0b8bd9eaec9b30d0bd6"
+    },
+    {
+      "path": "micro/MICRO_RUN_commitments_act_on/controller_stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "micro/MICRO_RUN_commitments_act_on/controller_stdout.log",
+      "bytes": 15540,
+      "sha256": "7fa0f9698ebc4e3a31c5b1d97fd78a45989ff1355d281c43868829a3152c4899"
+    },
+    {
+      "path": "micro/MICRO_RUN_commitments_act_on/LAUNCH_LOAD.json",
+      "bytes": 2497,
+      "sha256": "bd93ae86350844a7c0db1cf08d67647ef58a054871ab394a20e56314e2bd67f0"
+    },
+    {
+      "path": "micro/MICRO_RUN_commitments_act_on/launch_load.log",
+      "bytes": 927,
+      "sha256": "c70e7aeca381ecccfef57bc44a526193b6a4c0547113f2ac03bc7c94612506c8"
+    },
+    {
+      "path": "micro/MICRO_RUN_commitments_act_on/LEDGER_EXTRACT.json",
+      "bytes": 72340,
+      "sha256": "f00eb3e476849ee6e0e347cf39d96d0d84cbeea7f0297cf8b55d38fdbede0c35"
+    },
+    {
+      "path": "micro/MICRO_RUN_commitments_act_on/rimplayer_log_slice.txt",
+      "bytes": 15540,
+      "sha256": "7fa0f9698ebc4e3a31c5b1d97fd78a45989ff1355d281c43868829a3152c4899"
+    },
+    {
+      "path": "micro/MICRO_RUN_commitments_act_on/RUN_CLOSEOUT.json",
+      "bytes": 5285,
+      "sha256": "3910dfd0c88862181d3bc33cc36320062d775416c749a0db66258a1782780801"
+    },
+    {
+      "path": "micro/MICRO_RUN_commitments_act_on/RUN_CONTEXT.json",
+      "bytes": 2368,
+      "sha256": "ac0e9427a1ea3122a17967d575328a919b1f13e2a38fd10f29e3d7eaba8c995a"
+    },
+    {
+      "path": "micro/MICRO_RUN_commitments_act_on/RUN_METRICS.json",
+      "bytes": 7514,
+      "sha256": "2c6410f443c1b4231185d0466b37c335824f0002d822b250df1a03f9d8a52df8"
+    },
+    {
+      "path": "micro/MICRO_RUN_commitments_act_on/STOP_after.json",
+      "bytes": 726,
+      "sha256": "99cb02be2e785223218e7b1d997ba253ffecf69b753479b223292735b544bd07"
+    },
+    {
+      "path": "micro/MICRO_RUN_commitments_act_on/stop_after.log",
+      "bytes": 104,
+      "sha256": "7c09b99fc12b6843b85fcf915ea94f0b3d5210228d6de70bd337036c68534fd5"
+    },
+    {
+      "path": "micro/MICRO_RUN_commitments_act_on/STOP_before.json",
+      "bytes": 130,
+      "sha256": "eeea5eff77e40eed459765a17c8d896d3bf00f7272cbd74f1ab35267a660f9c6"
+    },
+    {
+      "path": "micro/MICRO_RUN_commitments_act_on/stop_before.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "PROFILE_HASHES_AFTER.json",
+      "bytes": 1135,
+      "sha256": "785776421756c28cb4886ba8869f3942faaabe4a5c156edbe6c951aec48ef082"
+    },
+    {
+      "path": "PROFILE_HASHES_BEFORE.json",
+      "bytes": 1135,
+      "sha256": "5d6a2eca58bcf1de969571b5292666ad400b549ac5ae8e8fa8541b5e46e2bf89"
+    },
+    {
+      "path": "RATE_COMPARISON.json",
+      "bytes": 14832,
+      "sha256": "fbc9c078217aff7005d63c2804a4301c67a27fcaa97537955d4f5b8726950ae0"
+    },
+    {
+      "path": "scripts/actions_summary.py",
+      "bytes": 1737,
+      "sha256": "bc3453e050c190c3e3a72a4147e4a28c6686d565ed66a6892d425d84eb166aaf"
+    },
+    {
+      "path": "scripts/common.py",
+      "bytes": 6913,
+      "sha256": "4e74551e7df3d1cbb4bd67f483d8ab4b5aa4fee9c344ffcbbb2c506582395bac"
+    },
+    {
+      "path": "scripts/evaluate.py",
+      "bytes": 11267,
+      "sha256": "949bbe516f1b95896004834cccc0a23e061f74fc4ac3bee8c7aa975f82331e1f"
+    },
+    {
+      "path": "scripts/finalize.py",
+      "bytes": 3032,
+      "sha256": "4e4f5e1ad15b5f29cbcdf4767a177b49192bc20c2713dc6a91bf2f7ca32fd829"
+    },
+    {
+      "path": "scripts/guard.py",
+      "bytes": 6129,
+      "sha256": "99e9c0635b20921836ed1ac570afb3c2aa1c457c3eeb96f754f3c936c3c28818"
+    },
+    {
+      "path": "scripts/harvest.py",
+      "bytes": 13036,
+      "sha256": "4c70911b26321cb7a71007a641ccbf59dac082167140296abd9b8851ac1531c1"
+    },
+    {
+      "path": "scripts/launch_load.py",
+      "bytes": 10381,
+      "sha256": "4ae7892eedd023c5beff80797aaec8df9708bf9adbadc0707fbdeb63052b0098"
+    },
+    {
+      "path": "scripts/micro_runner.py",
+      "bytes": 19694,
+      "sha256": "713e33e972a67f975890f9aae5b1a55a5a1ea8f9c31680f434104405f58bbcf4"
+    },
+    {
+      "path": "scripts/rate_baseline.py",
+      "bytes": 3790,
+      "sha256": "779039b4725323ab36e0398e7c009dfc5f2cb68758f75856cdbb024edd9f4191"
+    },
+    {
+      "path": "scripts/stop_rw.py",
+      "bytes": 6074,
+      "sha256": "bd683764cb5b999e69c9888efd8e523f74ebcaa7d08d4be5590a0ba0fdc48ae2"
+    },
+    {
+      "path": "SECRET_SCAN.json",
+      "bytes": 353,
+      "sha256": "6bf92470f46855241197d9c8fd7ab0ebb36601d220ccc29e205bb8f6e253030a"
+    },
+    {
+      "path": "work/GUARD_AFTER.json",
+      "bytes": 10556,
+      "sha256": "848f5aa5c4d3898ed8e2a43462c01ffa264a86964a80b3b7fe47bbb69e1b1f27"
+    },
+    {
+      "path": "work/GUARD_BEFORE.json",
+      "bytes": 8787,
+      "sha256": "9b2e3ec5231182e0ca02d971b7d8e34bd4c8264d148b077d60691c61004ad6d7"
+    },
+    {
+      "path": "work/harvest_console.log",
+      "bytes": 9578,
+      "sha256": "0112aa5ebda585b6b94be5c34aad5c5ae6827ed18fbd21a325c554375e963149"
+    },
+    {
+      "path": "work/micro_runner_console.log",
+      "bytes": 1048,
+      "sha256": "c5a1c12c6aee2e0a163fdffe7abda25c82124bb1ada00d5ea46857eb5e222e41"
+    },
+    {
+      "path": "work/STATIC_C7.txt",
+      "bytes": 103,
+      "sha256": "899c0f46b4091fdb70f959d63bb3a543da69ece6a5718fdaf41ce5429ed76566"
+    }
+  ],
+  "local_only_binary_ledgers": [
+    {
+      "path": "micro/MICRO_RUN_commitments_act_on/ledger/intelligence.db",
+      "bytes": 638976,
+      "sha256": "8cda97df2a50ebbd8344e3992a4957ccce9128e874b60f5618e68f27e668cc25"
+    },
+    {
+      "path": "micro/MICRO_RUN_commitments_act_on/ledger/rimplayer.sqlite3",
+      "bytes": 692224,
+      "sha256": "03fa3ea536cb4139b49705bd7d561a07984cf942bd4dbfbac7fb2c6a7a530c02"
+    }
+  ],
+  "utc": "2026-09-29T06:06:18.430796+00:00"
+}

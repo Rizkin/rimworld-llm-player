@@ -1,0 +1,95 @@
+{
+  "schema": "V2_COMMITMENTS_ACT_LIVE_CRITERIA_V1",
+  "phase": "V2_1-COMMITMENTS-ACT-01",
+  "adr": "docs/adr/ADR-V2_1-HIERARCHY-THAW-03.md",
+  "declared_utc": "2026-09-29T10:59:00+00:00",
+  "declared_before_run": true,
+  "code_under_test": {
+    "git_head": "3281e09",
+    "commits": ["5f53b94", "4663d3b", "bd58014", "7a6ac50", "3281e09"]
+  },
+  "run": {
+    "shape": "one hands-off production micro-run",
+    "base_save": "v21_base_manualprio",
+    "base_save_sha256": "6e487aef8da536aa6375a71880b2754122f09402ccc55b91dff0578da6694941",
+    "saves_dir": "D:\\Rim_worldplayer\\runtime\\rimworld_data\\Saves",
+    "disposable_save": "cact_A (fresh byte copy, sha verified)",
+    "controller_cmd": "python -u -m rimplayer run --hybrid-ai --max-days 50",
+    "budget_s": 1800,
+    "controller_env_flags_only": {
+      "COUNCIL_ENABLED": "true",
+      "COMMITMENTS_ENABLED": "true",
+      "MONITORING_ENABLED": "true",
+      "COMMITMENT_ACTIONS_ENABLED": "true"
+    },
+    "committed_config_flags": "default OFF (unchanged)",
+    "per_run_ledger": "micro/MICRO_RUN_commitments_act_on/ledger/rimplayer.sqlite3",
+    "save_prefix": "cact_",
+    "prefs_pinned": true,
+    "focus_calls": 0,
+    "normal_profile_hashed_before_and_after": true,
+    "no_mid_run_tuning": true
+  },
+  "criteria": [
+    {
+      "id": "C1_COUNCIL_COMMITS",
+      "rule": "every Council call whose request carried >=1 eligible commitment candidate yields >=1 valid materialized commitment",
+      "source": "council_cycles.call_record_json (eligible_candidates, commitment_objective_ids)"
+    },
+    {
+      "id": "C2_NO_TRUNCATION",
+      "rule": "0 Council replies truncated or unparseable (MODEL_OUTPUT_TRUNCATED / MODEL_RESULT_INVALID / JSONDecodeError) and 0 'Council reply truncated' log lines"
+    },
+    {
+      "id": "C3_DONE_PRIMARY",
+      "primary": true,
+      "rule": ">=1 commitment reaches DONE with non-empty predicate evidence on its DONE event; CER@6h and CER@1d reported",
+      "source": "commitments / commitment_events"
+    },
+    {
+      "id": "C4_NO_SILENT_DROP",
+      "rule": "every non-DONE commitment is ACTIVE/PLANNED, BLOCKED with a non-empty reason, EXPIRED with evidence, or SUPERSEDED/CANCELLED with a reason; silent_drop_count == 0"
+    },
+    {
+      "id": "C5_NEEDLE_LINKED",
+      "rule": ">=1 Needle intent linked to a commitment (commitment_intent_links verdict LINKED with intent_id) AND >=1 linked intent whose executor-persisted actions.outcome_class is VERIFIED_EFFECT"
+    },
+    {
+      "id": "C6_CRITICAL_STALE",
+      "rule": "critical_signal_stale_rate <= 0.05 under the new semantics: carry-forward with data age, STALE only when age > max_staleness_ticks (thresholds unchanged), per-slot final status; per-evaluation ratio reported alongside"
+    },
+    {
+      "id": "C7_RIMAPI_REDECLARED",
+      "rule": "(a) monitoring and commitment code make 0 RIMAPI requests: static checks pass at HEAD (tests/unit/test_monitoring_scheduler.py::test_monitoring_and_commitments_never_reach_rimapi, tests/unit/test_commitments_act_linkage.py static import/call check) and runtime attribution: every route in request_counters.by_route is an observer read route or an executor mutation route (monitoring/commitments own no route), and 0 commitment/monitoring failure logs; (b) total RIMAPI rate <= +10% vs the flags-OFF same-save control; (c) mutation routes judged only by allowlist membership plus ActionExecutor attribution (every mutation route in by_route is allowlisted; every actions row is executor-persisted)",
+      "rate_method": "The flags-OFF same-save control (artifacts/outcome_fixes/20260928_203234 MICRO_RUN_manualprio_on) has no transport request counters, so (b) uses the predeclared proxy: dashboard_samples_per_min (one fixed read set per loop cycle) and actions_per_min (mutations) each <= +10% vs that control; secondary: measured requests_per_min <= 1.10 x the Phase 2 fix run (326.59 req/min, same flags except COMMITMENT_ACTIONS_ENABLED)"
+    },
+    {
+      "id": "C8_COVERAGE",
+      "rule": "monitoring_coverage_rate >= 0.95"
+    },
+    {
+      "id": "C9_NO_STALL",
+      "rule": "0 engineering stalls (classification not ENGINEERING_STALL, 0 new stall incident files)"
+    },
+    {
+      "id": "C10_NO_NEW_NO_EFFECT_LOOPS",
+      "rule": "0 new no-effect loop semantics vs the flags-OFF control (>=3 identical NO_EFFECT actions)"
+    },
+    {
+      "id": "C11_COST",
+      "rule": "provider spend for the run <= $2.00"
+    },
+    {
+      "id": "C12_ISOLATION",
+      "rule": "normal RimWorld profile hash unchanged; isolated ModsConfig exact; protected/base saves unchanged; committed config flags default OFF"
+    }
+  ],
+  "kill_conditions_evaluated_post_run": [
+    "free-form predicates required",
+    "Needle fights reflexes or oscillates (linked set_work_priority reversed by a non-Needle source and re-applied)",
+    "no-effect loops rise",
+    "survival-critical errors (tracebacks, controller crash)",
+    "RIMAPI load rises (C7b fails)"
+  ],
+  "on_primary_fail": "no mid-run tuning; report per commitment: paths attempted, arbiter/executor outcomes, predicate readings"
+}

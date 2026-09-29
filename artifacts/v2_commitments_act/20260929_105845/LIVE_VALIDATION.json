@@ -1,0 +1,136 @@
+{
+  "schema": "V2_COMMITMENTS_ACT_LIVE_VALIDATION_V1",
+  "criteria_file": "LIVE_CRITERIA.json",
+  "classification": "COMPLETED_BUDGET",
+  "controller": {
+    "pid": 71252,
+    "spawn_utc": "2026-09-29T05:32:01.204275+00:00",
+    "exit_code": 1,
+    "stop_reason": "BUDGET_REACHED",
+    "wall_s": 1804.1,
+    "end_utc": "2026-09-29T06:02:05.221351+00:00"
+  },
+  "criteria": {
+    "C1_COUNCIL_COMMITS": {
+      "pass": true,
+      "eligible_calls": 1,
+      "calls_without_commitment": [],
+      "council_cycles": 1
+    },
+    "C2_NO_TRUNCATION": {
+      "pass": true,
+      "truncated_cycles": [],
+      "log_lines": 0
+    },
+    "C3_DONE_PRIMARY": {
+      "pass": false,
+      "done": 0,
+      "done_with_predicate_evidence": 0,
+      "cer_6h": 0.0,
+      "cer_6h_eligible": 1,
+      "cer_1d": 0.0,
+      "cer_1d_eligible": 1
+    },
+    "C4_NO_SILENT_DROP": {
+      "pass": true,
+      "unaccounted": [],
+      "silent_drop_count": 0,
+      "by_status": {
+        "EXPIRED": 1
+      }
+    },
+    "C5_NEEDLE_LINKED": {
+      "pass": false,
+      "linked_intents": 0,
+      "linked_verified_effects": 0,
+      "linked_final_outcomes": {},
+      "link_verdicts": {
+        "UNLINKED": 5
+      },
+      "link_rejections_by_reason": {}
+    },
+    "C6_CRITICAL_STALE": {
+      "pass": true,
+      "critical_signal_stale_rate": 0.0,
+      "per_evaluation": 0.0,
+      "critical_slots": 74,
+      "critical_unhealthy_slots": 0
+    },
+    "C7_RIMAPI_REDECLARED": {
+      "pass": true,
+      "a_static_tests_pass": true,
+      "a_new_read_routes_vs_phase2_fix": [],
+      "a_commitment_monitoring_failure_logs": 0,
+      "b_proxy_delta_vs_flags_off_control": {
+        "dashboard_samples_per_min": -0.8141,
+        "actions_per_min": -0.7817
+      },
+      "b_proxy_pass": true,
+      "b_measured_requests_per_min": 103.55,
+      "b_measured_vs_phase2_fix_limit": 359.25,
+      "b_measured_pass": true,
+      "c_mutation_routes_used_all_allowlisted": [
+        "/api/v1/colonist/work-priority",
+        "/api/v1/game/save",
+        "/api/v1/game/speed",
+        "/api/v1/order/designate/area",
+        "/api/v1/pawn/job",
+        "/api/v1/research/target",
+        "/api/v1/things/set-forbidden"
+      ],
+      "c_linked_action_sources": {}
+    },
+    "C8_COVERAGE": {
+      "pass": true,
+      "monitoring_coverage_rate": 1.0
+    },
+    "C9_NO_STALL": {
+      "pass": true,
+      "classification": "COMPLETED_BUDGET",
+      "stall_incident_files": []
+    },
+    "C10_NO_NEW_NO_EFFECT_LOOPS": {
+      "pass": true,
+      "new": [],
+      "loops": {}
+    },
+    "C11_COST": {
+      "pass": true,
+      "run_spend_usd": 0.000431
+    },
+    "C12_ISOLATION": {
+      "pass": true,
+      "guard_checks": {
+        "normal_profile_unchanged": true,
+        "protected_saves_unchanged": true,
+        "base_saves_match_recorded": true,
+        "other_isolated_saves_unchanged": true,
+        "rimapi_mod_tree_unchanged": true,
+        "rimapi_dll_pinned": true,
+        "bridge_dll_unchanged": true,
+        "modsconfig_unchanged": true,
+        "modsconfig_order_exact": true,
+        "prefs_unchanged": true,
+        "env_unchanged": true,
+        "src_tree_unchanged": true,
+        "git_head_unchanged": true
+      }
+    }
+  },
+  "all_pass": false,
+  "primary_pass": false,
+  "failed": [
+    "C3_DONE_PRIMARY",
+    "C5_NEEDLE_LINKED"
+  ],
+  "kill_condition_inputs": {
+    "needle_fights_or_oscillates": {
+      "needle_writes_reversed_by_other_source": 0,
+      "oscillations": []
+    },
+    "tracebacks": 0,
+    "controller_crash": 0,
+    "free_form_predicates_needed": false
+  },
+  "utc": "2026-09-29T06:04:21.049357+00:00"
+}

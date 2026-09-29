@@ -1,0 +1,262 @@
+{
+  "schema": "RIMPLAYER_V2_1_PHASE_CLOSEOUT_V1",
+  "phase": "V2_1-COMMITMENTS-ACT-01",
+  "issue_ids": [
+    "V2_1-COMMITMENTS-ACT-01",
+    "ADR-V2_1-HIERARCHY-THAW-03",
+    "CACT-1-ACTIONABILITY",
+    "CACT-2-NEEDLE-TARGETS-LINKAGE",
+    "CACT-3-LEDGER-LINKS-METRICS",
+    "CACT-4-MONITORING-STALE-CARRY-FORWARD"
+  ],
+  "baseline_sha": "8bade32",
+  "result": "PARTIAL",
+  "result_detail": "all four items implemented and tested offline behind COMMITMENT_ACTIONS_ENABLED (default OFF). Live section 7 verdict FAIL on 2 of 12 predeclared criteria: C3 (primary, 0 DONE) and C5 (0 Needle intents linked). The run was throughput-starved: RimWorld ran at about 46 ticks/s (control 360-720), including after the controller exited, so the run covered 82k ticks (1.4 game days): 1 Council call, 1 commitment, 3 Needle cycles during its window. In those 3 cycles Needle picked rebalance_work emphasis=Cleaning and prioritize_survival_tech, never the committed Construction path. Flags stay default OFF; hierarchy re-locked per THAW-03 s8 condition 2.",
+  "adr": "docs/adr/ADR-V2_1-HIERARCHY-THAW-03.md",
+  "actionability_mapping": "ACTIONABILITY_MAPPING.md",
+  "files_changed": [
+    "docs/adr/ADR-V2_1-HIERARCHY-THAW-03.md",
+    "src/rimplayer/commitments/actionability.py",
+    "src/rimplayer/commitments/candidates.py",
+    "src/rimplayer/commitments/linkage.py",
+    "src/rimplayer/commitments/metrics.py",
+    "src/rimplayer/commitments/models.py",
+    "src/rimplayer/commitments/monitor.py",
+    "src/rimplayer/commitments/runtime.py",
+    "src/rimplayer/config.py",
+    "src/rimplayer/ledger.py",
+    "src/rimplayer/loop.py",
+    "src/rimplayer/monitoring/metrics.py",
+    "src/rimplayer/monitoring/scheduler.py",
+    "src/rimplayer/planner/router.py",
+    "src/rimplayer/planner/state.py",
+    "src/rimplayer/strategy/needle_context.py",
+    "tests/unit/test_commitments_act_actionability.py",
+    "tests/unit/test_commitments_act_linkage.py",
+    "tests/unit/test_commitments_act_metrics.py",
+    "tests/unit/test_commitments_act_monitoring_stale.py"
+  ],
+  "commits": [
+    {
+      "item": "0 ADR",
+      "sha": "5f53b94363d3b695868cd1c0b20b7374019621f8",
+      "subject": "docs(adr): THAW-03 scoped hierarchy thaw for commitments driving Needle action"
+    },
+    {
+      "item": "1 actionability",
+      "sha": "4663d3b9aabcbb2d08a4ffe597ee00c9e93202d7",
+      "subject": "feat(commitments): actionability paths, NO_VERIFIED_ACTION_PATH exclusion and BLOCKED reasons (flag OFF)"
+    },
+    {
+      "item": "2 Needle targets + linkage",
+      "sha": "bd58014a286b230f072745316c2f42877a81f33b",
+      "subject": "feat(commitments): Needle consumes active commitments as targets with validated linkage (flag OFF)"
+    },
+    {
+      "item": "3 ledger links + metrics",
+      "sha": "7a6ac502b7769bc8e5c535996f31604c7027e10e",
+      "subject": "feat(commitments): persist Needle intent links in ledger and add linkage metrics"
+    },
+    {
+      "item": "4 stale carry-forward",
+      "sha": "3281e09b7acbd07974996f0bbfeb19a4f601bad8",
+      "subject": "fix(monitoring): carry forward last reading with data age between polls; per-slot critical stale rate"
+    }
+  ],
+  "tests": {
+    "before": {
+      "pytest": "1 failed (pre-existing: test_qualification_harness::test_faults_offline_suite_passes), 1642 passed, 2 skipped",
+      "ruff_check_dot": "33 errors (pre-existing, incl. untracked scratch/artifact scripts)",
+      "mypy_src": "11 errors in 3 files (pre-existing), 335 source files"
+    },
+    "after": {
+      "pytest": "1 failed (same pre-existing test), 1696 passed, 2 skipped",
+      "ruff_check_dot": "33 errors, per-rule statistics identical",
+      "mypy_src": "11 errors in 3 files, identical, 337 source files"
+    },
+    "new_tests": 54,
+    "new_test_files": [
+      "tests/unit/test_commitments_act_actionability.py (21)",
+      "tests/unit/test_commitments_act_linkage.py (20)",
+      "tests/unit/test_commitments_act_metrics.py (4)",
+      "tests/unit/test_commitments_act_monitoring_stale.py (9)"
+    ],
+    "touched_files_ruff_mypy": "clean",
+    "static_no_rimapi_proof": "work/STATIC_C7.txt (4 passed at HEAD 3281e09)"
+  },
+  "live_run": {
+    "classification": "COMPLETED_BUDGET",
+    "run_id": "15be5b4d-93f4-4053-81bb-9839809c2880",
+    "controller_cmd": "python -u -m rimplayer run --hybrid-ai --max-days 50",
+    "controller_wall_s": 1804.1,
+    "flags": "COUNCIL_ENABLED/COMMITMENTS_ENABLED/MONITORING_ENABLED/COMMITMENT_ACTIONS_ENABLED=true in the controller env only",
+    "base_save": "v21_base_manualprio (sha 6e487aef...6941) -> disposable cact_A, deleted after the run",
+    "criteria": "LIVE_CRITERIA.json (file mtime 2026-09-29T05:30:33Z, before runner start 05:31:02Z; its declared_utc field mislabels local 10:59 IST as UTC)",
+    "validation": "LIVE_VALIDATION.json",
+    "section7_verdict": "FAIL (C3 primary, C5)",
+    "throughput_confound": {
+      "ticks_advanced": 82191,
+      "ticks_per_min": 2733.5,
+      "control_ticks_per_min": 22538.6,
+      "phase2_fix_ticks_per_min": 31685.7,
+      "post_controller_tick_probe_tps": {
+        "this_run": 46,
+        "phase2_fix": 720,
+        "flags_off_control": 362
+      },
+      "requests_per_min": 103.55,
+      "seconds_per_request": 0.58,
+      "phase2_fix_seconds_per_request": 0.18,
+      "attribution": "environmental, not the flag: the game stayed at ~46 TPS after the controller process had exited (stop_rw tick probe), RIMAPI request volume fell rather than rose, Player.log shows no exception spam. Root cause undetermined (daytime run with the machine in use; the prior runs were overnight)",
+      "effect": "only 1 Council cycle, 1 commitment and 3 Needle cycles inside its 30,000-tick window; C6/C7 passes are uninformative because slow ticks make staleness and request rate easy"
+    }
+  },
+  "live_criteria": {
+    "C1_COUNCIL_COMMITS": "PASS (1/1 eligible call -> 1 commitment)",
+    "C2_NO_TRUNCATION": "PASS (0)",
+    "C3_DONE_PRIMARY": "FAIL (0 DONE; CER@6h 0.0 over 1, CER@1d 0.0 over 1)",
+    "C4_NO_SILENT_DROP": "PASS (1 EXPIRED with predicate evidence; silent_drop_count 0)",
+    "C5_NEEDLE_LINKED": "FAIL (0 linked; 5 link rows all UNLINKED, 0 REJECTED)",
+    "C6_CRITICAL_STALE": "PASS (0.0 per slot, 0.0 per evaluation; confounded)",
+    "C7_RIMAPI_REDECLARED": "PASS (static 4/4; 0 new read routes vs Phase 2 fix; 0 commitment/monitoring failure logs; proxy -81.4% samples / -78.2% actions vs flags-OFF control; 103.6 req/min vs limit 359.3; mutation routes all allowlisted; confounded)",
+    "C8_COVERAGE": "PASS (1.0)",
+    "C9_NO_STALL": "PASS (COMPLETED_BUDGET, 0 incidents)",
+    "C10_NO_NEW_NO_EFFECT_LOOPS": "PASS (0 loops)",
+    "C11_COST": "PASS ($0.000431)",
+    "C12_ISOLATION": "PASS (normal profile ff3f6033... unchanged; guards all_ok)"
+  },
+  "per_commitment": [
+    {
+      "commitment_id": "cmt-0b162aff2030c519",
+      "objective": "workforce.work_type_covered:Construction",
+      "status": "EXPIRED",
+      "created_tick": 366422,
+      "due_tick": 396422,
+      "closed_tick": 398377,
+      "allowed_paths": [
+        "rebalance_work emphasis=Construction",
+        "assign_backup_role role=Construction"
+      ],
+      "needle_cycles_in_window": 3,
+      "needle_proposals": [
+        "rebalance_work emphasis=Cleaning (cycle 0)",
+        "prioritize_survival_tech (cycle 1)",
+        "prioritize_survival_tech (cycle 2)"
+      ],
+      "linked_intents": 0,
+      "arbiter_executor_outcomes_of_unlinked_needle_intents": {
+        "set_work_priority Cleaning": [
+          "VERIFIED_EFFECT",
+          "REJECTED_PRECONDITION"
+        ],
+        "set_research RecurveBow": [
+          "VERIFIED_EFFECT",
+          "UNCHANGED"
+        ]
+      },
+      "verified_effects": 0,
+      "predicate_readings": "covered=0 of min 1 at ACTIVATED (366422), REVIEW_DUE (382518), EXPIRED (398029)",
+      "events": [
+        "MATERIALIZED",
+        "ACTIVATED",
+        "REVIEW_DUE",
+        "NEEDLE_NO_ACTION (3 cycles, allowed_path rebalance_work emphasis=Construction)",
+        "EXPIRED"
+      ],
+      "reason": "due tick passed before the completion predicate held; Needle never proposed the committed work type"
+    }
+  ],
+  "metrics_after": {
+    "commitments": {
+      "materialized": 1,
+      "done": 0,
+      "cer_6h": 0.0,
+      "cer_1d": 0.0,
+      "blocked_with_reason_rate": null,
+      "needle_no_action": 1,
+      "actions_per_commitment": 0.0,
+      "verified_effects_per_commitment": 0.0
+    },
+    "monitoring": {
+      "evaluations": 316,
+      "coverage": 1.0,
+      "fresh_slot": 0.9871,
+      "critical_stale_per_slot": 0.0,
+      "critical_stale_per_evaluation": 0.0,
+      "carried_forward": 271,
+      "carried_forward_stale": 2,
+      "surfaced": 1.0
+    },
+    "offline_replay_of_prior_run_under_new_stale_semantics": {
+      "source": "v2_phase2_fix ledger copy",
+      "critical_stale_per_slot": 0.4046,
+      "per_evaluation": 0.4361,
+      "note": "the prior STALE rows were real (data older than 2500 ticks during blocked planning); thresholds unchanged"
+    },
+    "rimapi": {
+      "requests_per_min": 103.55,
+      "monitoring_requests": 0,
+      "new_read_routes": [],
+      "mutation_routes": [
+        "/api/v1/colonist/work-priority",
+        "/api/v1/game/save",
+        "/api/v1/game/speed",
+        "/api/v1/order/designate/area",
+        "/api/v1/pawn/job",
+        "/api/v1/research/target",
+        "/api/v1/things/set-forbidden"
+      ]
+    },
+    "cost_usd": 0.000431
+  },
+  "new_failures": [
+    "LIVE C3: 0 commitments DONE (1 commitment in a throughput-starved run)",
+    "LIVE C5: 0 Needle intents linked; Needle chose rebalance_work emphasis=Cleaning rather than the targeted Construction"
+  ],
+  "regressions_observed": [],
+  "profile_breach": false,
+  "action_executor_bypass": 0,
+  "action_executor_bypass_method": "commitments package never imports intents/arbiter/router/executor/transport (static tests); linked intents keep source planner:needle at P8 through the unchanged arbiter; every action row is executor-persisted",
+  "research_inferences_used": [
+    "throughput confound attributed to environment from the post-controller tick probe (46 TPS with no controller) and lower request volume; not a controlled A/B",
+    "work coverage counted actionable in manual mode from set_work_priority VERIFIED_EFFECT evidence; the 0->n sub-case was not exercised in this run"
+  ],
+  "unresolved_unknowns": [
+    "whether Needle 3 (16L) follows a committed argument when the run has enough cycles; here 0/3 cycles did",
+    "whether linked 0->n work enables verify live (not exercised)",
+    "BLOCKED NO_VERIFIED_ACTION_PATH / ACTION_PATH_INEFFECTIVE paths proven offline only",
+    "cause of the environment slowdown (46 TPS)"
+  ],
+  "relock_decisions": {
+    "hierarchy": {
+      "decision": "RE-LOCK",
+      "adr": "ADR-V2_1-HIERARCHY-THAW-03",
+      "condition": "s8 condition 2 (section 7 criteria C3 and C5 failed)",
+      "flags": "COMMITMENT_ACTIONS_ENABLED / COMMITMENTS_ENABLED / MONITORING_ENABLED default OFF in committed config (config.py); live enablement was controller-env only",
+      "code_deleted": false,
+      "default_on_recommendation": "not recommended"
+    }
+  },
+  "kill_conditions_triggered": [],
+  "kill_conditions_checked": {
+    "free_form_predicates_needed": false,
+    "needle_fights_reflexes_or_oscillates": false,
+    "needle_writes_reversed_by_other_source": 0,
+    "no_effect_loops_rise": false,
+    "survival_critical_errors": false,
+    "rimapi_load_rises": false,
+    "cost_over_2_usd": false,
+    "profile_breach": false,
+    "secret_in_artifacts": false
+  },
+  "reverts": [],
+  "locked_domains_touched": {
+    "hierarchy": "THAW-03 s4.4 files only (flag-gated)",
+    "combat/food/temperature/power/actions_equip/dialogs/arbiter/executor/allowlist/capability_router/semantic registry": "none"
+  },
+  "artifact_location_note": "all evidence in artifacts/v2_commitments_act/20260929_105845/; scripts adapted from artifacts/v2_phase2_fix/20260928_231206/scripts",
+  "binary_ledgers_local_only": true,
+  "next_recommended_phase": "separate GO: rerun the identical micro-run (no code change) on an idle machine with a predeclared pre-run throughput gate (post-load tick probe >= 300 TPS), so the commitment window spans enough Needle cycles; if Needle still ignores the target, a new ADR is needed for argument binding (the native Needle schema has no commitment parameter and is outside THAW-03). Default-ON only after C3 and C5 pass",
+  "operator_go_required": true,
+  "finished_utc": "2026-09-29T06:06:18.395795+00:00"
+}

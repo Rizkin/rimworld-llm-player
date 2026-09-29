@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | ACCEPTED (operator GO "commitments act", 2026-09-29) — scoped thaw; authorizes only the changes in §4.4, all behind the new flag `commitment_actions_enabled` that defaults OFF |
+| Status | CLOSED — re-locked 2026-09-29 under §8 condition 2 (live §7 C3 and C5 failed; `artifacts/v2_commitments_act/20260929_105845/CLOSEOUT.json`). Was ACCEPTED (operator GO "commitments act", 2026-09-29) as a scoped thaw authorizing only the changes in §4.4, all behind the flag `commitment_actions_enabled` that defaults OFF |
 | Parent rule | ADR-V2_1-HIERARCHY-THAW-02 (Phase 2 fix, re-locked after PARTIAL), ADR-V2.1-003 (typed commitments originate in Council output), ADR-V2.1-006 (locked domains require an explicit ownership ADR), spec §38 (locked domain modified without ADR is a global stop), spec §39 (commitment kill conditions) |
 | Locked domain | `hierarchy` (`CHANGE_POLICY=LOCKED`, PROJECT_STATE §13): Guardian Council → FiveDayDirective → Needle chain |
 | Issues | V2_1-COMMITMENTS-ACT-01 (CA-ACTIONABILITY, CA-NEEDLE-TARGETS, CA-LINKAGE, CA-STALE-SEMANTICS) |

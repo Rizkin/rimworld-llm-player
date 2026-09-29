@@ -1,0 +1,280 @@
+{
+  "run_id": "15be5b4d-93f4-4053-81bb-9839809c2880",
+  "now_tick": 450053,
+  "commitments": {
+    "now_tick": 450053,
+    "commitments": 1,
+    "cer_6h": 0.0,
+    "cer_6h_eligible": 1,
+    "cer_6h_done": 0,
+    "cer_1d": 0.0,
+    "cer_1d_eligible": 1,
+    "cer_1d_done": 0,
+    "by_status": {
+      "EXPIRED": 1
+    },
+    "events_by_kind": {
+      "ACTIVATED": 1,
+      "EXPIRED": 1,
+      "MATERIALIZED": 1,
+      "NEEDLE_NO_ACTION": 1,
+      "REVIEW_DUE": 1
+    },
+    "blocked_count": 0,
+    "blocked_open_count": 0,
+    "expired_count": 1,
+    "done_count": 0,
+    "cancelled_count": 0,
+    "superseded_count": 0,
+    "supersession_with_reason_rate": null,
+    "rejected_count": 0,
+    "rejected_by_reason": {},
+    "silent_drop_audit": {
+      "missing_materialized_event": [],
+      "terminal_without_event": [],
+      "open_unwatched": []
+    },
+    "silent_drop_count": 0,
+    "blocked_event_count": 0,
+    "blocked_with_reason_rate": null,
+    "blocked_by_reason": {},
+    "needle_no_action_count": 1,
+    "link_verdicts": {
+      "UNLINKED": 5
+    },
+    "link_rejections_by_reason": {},
+    "link_methods": {},
+    "linked_outcomes": {},
+    "linked_intents_total": 0,
+    "linked_verified_effects_total": 0,
+    "actions_per_commitment": 0.0,
+    "verified_effects_per_commitment": 0.0,
+    "per_commitment": {
+      "cmt-0b162aff2030c519": {
+        "linked_intents": 0,
+        "actions": 0,
+        "verified": 0
+      }
+    }
+  },
+  "monitoring": {
+    "now_tick": 450053,
+    "evaluations": 316,
+    "monitoring_coverage_rate": 1.0,
+    "monitoring_fresh_slot_rate": 0.9871,
+    "critical_signal_stale_rate": 0.0,
+    "critical_signal_stale_rate_per_evaluation": 0.0,
+    "critical_slots": 74,
+    "critical_unhealthy_slots": 0,
+    "carried_forward_evaluations": 271,
+    "carried_forward_fresh": 269,
+    "carried_forward_stale": 2,
+    "critical_signal_surfaced_rate": 1.0,
+    "available_not_surfaced_count": 0,
+    "surfacing_by_consumer": {
+      "council": {
+        "calls": 1,
+        "available": 1,
+        "surfaced": 1
+      },
+      "needle": {
+        "calls": 6,
+        "available": 6,
+        "surfaced": 6
+      }
+    },
+    "per_obligation": {
+      "alerts.lethal_needs": {
+        "evaluated_slots": 37,
+        "expected_slots": 37,
+        "coverage": 1.0,
+        "fresh_slots": 37,
+        "statuses": {
+          "FRESH": 37
+        }
+      },
+      "commitments.open": {
+        "evaluated_slots": 37,
+        "expected_slots": 37,
+        "coverage": 1.0,
+        "fresh_slots": 37,
+        "statuses": {
+          "FRESH": 37
+        }
+      },
+      "fire.alert": {
+        "evaluated_slots": 37,
+        "expected_slots": 37,
+        "coverage": 1.0,
+        "fresh_slots": 37,
+        "statuses": {
+          "FRESH": 37
+        }
+      },
+      "food.days": {
+        "evaluated_slots": 37,
+        "expected_slots": 37,
+        "coverage": 1.0,
+        "fresh_slots": 35,
+        "statuses": {
+          "FRESH": 35,
+          "STALE": 1,
+          "UNAVAILABLE": 3
+        }
+      },
+      "hostiles.presence": {
+        "evaluated_slots": 37,
+        "expected_slots": 37,
+        "coverage": 1.0,
+        "fresh_slots": 37,
+        "statuses": {
+          "FRESH": 37
+        }
+      },
+      "medicine.stock": {
+        "evaluated_slots": 7,
+        "expected_slots": 7,
+        "coverage": 1.0,
+        "fresh_slots": 7,
+        "statuses": {
+          "FRESH": 7,
+          "UNAVAILABLE": 1
+        }
+      },
+      "population.downed": {
+        "evaluated_slots": 37,
+        "expected_slots": 37,
+        "coverage": 1.0,
+        "fresh_slots": 35,
+        "statuses": {
+          "FRESH": 35,
+          "STALE": 1,
+          "UNAVAILABLE": 3
+        }
+      },
+      "population.living": {
+        "evaluated_slots": 37,
+        "expected_slots": 37,
+        "coverage": 1.0,
+        "fresh_slots": 37,
+        "statuses": {
+          "FRESH": 37
+        }
+      },
+      "research.current": {
+        "evaluated_slots": 7,
+        "expected_slots": 7,
+        "coverage": 1.0,
+        "fresh_slots": 7,
+        "statuses": {
+          "FRESH": 7,
+          "UNAVAILABLE": 1
+        }
+      },
+      "temperature.outdoor": {
+        "evaluated_slots": 37,
+        "expected_slots": 37,
+        "coverage": 1.0,
+        "fresh_slots": 37,
+        "statuses": {
+          "FRESH": 37
+        }
+      }
+    },
+    "never_evaluated": []
+  },
+  "requests": {
+    "samples": 39,
+    "wall_minutes": 29.57,
+    "requests": 3062,
+    "requests_per_min": 103.55
+  },
+  "derived": {
+    "typed_proposals_total": 1,
+    "materialized_commitments": 1,
+    "monitor_transitions_by_kind": {
+      "ACTIVATED": 1,
+      "REVIEW_DUE": 1,
+      "NEEDLE_NO_ACTION": 1,
+      "EXPIRED": 1
+    },
+    "link_rows": 5,
+    "linked_intents": 0,
+    "linked_final_outcomes": {},
+    "linked_verified_effects": 0,
+    "linked_action_sources": {},
+    "link_outcome_mismatch_vs_actions": 0,
+    "needle_surfacing_calls": 6,
+    "council_surfacing_calls": 1,
+    "request_route_delta_top": {
+      "/api/v1/colonists": 281,
+      "/api/v1/colonists/positions": 281,
+      "/api/v1/ui/alerts": 281,
+      "/api/v1/datetime": 280,
+      "/api/v1/game/state": 280,
+      "/api/v1/map/creatures/summary": 280,
+      "/api/v1/map/weather": 280,
+      "/api/v1/ui/windows": 280,
+      "/api/v1/map/buildings": 253,
+      "/api/v1/map/zones": 253,
+      "/api/v2/colonists/detailed": 30,
+      "/api/v1/map/things": 22,
+      "/api/v1/research/progress": 22,
+      "/api/v1/colonists/detailed": 21,
+      "/api/v1/map/animals": 21,
+      "/api/v1/map/farm/summary": 21,
+      "/api/v1/map/power/info": 21,
+      "/api/v1/map/rooms": 21,
+      "/api/v1/map/work-tables": 21,
+      "/api/v1/research/summary": 21
+    },
+    "request_routes_all": [
+      "/api/v1/colonist/work-priority",
+      "/api/v1/colonists",
+      "/api/v1/colonists/detailed",
+      "/api/v1/colonists/positions",
+      "/api/v1/datetime",
+      "/api/v1/def/all",
+      "/api/v1/game/save",
+      "/api/v1/game/speed",
+      "/api/v1/game/state",
+      "/api/v1/map/animals",
+      "/api/v1/map/buildings",
+      "/api/v1/map/creatures/summary",
+      "/api/v1/map/farm/summary",
+      "/api/v1/map/ore",
+      "/api/v1/map/power/info",
+      "/api/v1/map/rooms",
+      "/api/v1/map/terrain",
+      "/api/v1/map/things",
+      "/api/v1/map/weather",
+      "/api/v1/map/work-tables",
+      "/api/v1/map/zones",
+      "/api/v1/maps",
+      "/api/v1/order/designate/area",
+      "/api/v1/pawn/job",
+      "/api/v1/research/progress",
+      "/api/v1/research/summary",
+      "/api/v1/research/target",
+      "/api/v1/research/tree",
+      "/api/v1/resources/stored",
+      "/api/v1/resources/summary",
+      "/api/v1/things/set-forbidden",
+      "/api/v1/ui/alerts",
+      "/api/v1/ui/windows",
+      "/api/v1/version",
+      "/api/v2/colonists/detailed"
+    ],
+    "no_effect_loops": {},
+    "no_effect_loops_control_flags_off": {},
+    "no_effect_loops_phase2_fix": {},
+    "new_no_effect_loop_semantics_vs_control": [],
+    "non_done_status_reasons": [
+      {
+        "commitment_id": "cmt-0b162aff2030c519",
+        "status": "EXPIRED",
+        "reason": "due tick passed before the completion predicate held"
+      }
+    ]
+  }
+}
