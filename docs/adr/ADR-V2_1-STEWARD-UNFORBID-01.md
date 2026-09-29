@@ -186,3 +186,38 @@ Live (one bounded micro-run, disposable `gateb_frozen_base` copy, ActionExecutor
   ≥ 3,000 ticks after the write is one no-flip confirmation; after 2 submissions it is `STEWARD_STUCK`.
 - Tests: `tests/unit/test_steward_unforbid.py`, `tests/unit/test_steward_core.py`.
 - Live acceptance: `artifacts/steward_3b/` (see `PHASE_3B_SUMMARY.md`).
+
+### 8.1 Live acceptance (2026-09-30): **PASS_WEAK_TPS**
+
+Scenario `v21_base_worktable` (the ablation save, not `gateb_frozen_base`: it is the pinned 3B scenario),
+disposable copy, flag ON (bills OFF), hands-off controller 15 min, harness `scripts/steward_3b/forbid_probe.py`
+(own ledger, source `steward_accept_probe`, ActionExecutor only). Guards before/after all true (profile, .env,
+src tree, git head, pinned DLL, base saves, ModsConfig order). Machine throttled: TPS gate 46.3 (re-measure),
+in-run 49.0 ticks/s → **weak evidence**; upgrade to PASS needs one re-run at ≥ 300 ticks/s.
+
+Run `artifacts/steward_3b/20260930_020637_accept_unforbid` (controller at `177e5ae`):
+
+| Tick | Event |
+| --- | --- |
+| 443608 | Steward stands down: `day0_active` (Day-0 unforbid of 7 ids at 444340, `VERIFIED_EFFECT`) |
+| 455881 | `RULE_ACTIVE` (Day-0 plan complete, no hostiles) |
+| — | harness forbids `Silver` ×500 (`ResourcesRaw`, 16 cells from the colonist centroid), `VERIFIED_EFFECT` |
+| 458701 | Steward `PROPOSED` `set_forbidden` `[11286]` `forbidden:false` → executed at 459529 `SUCCESS` / `VERIFIED_EFFECT`; independent read `is_forbidden: false` |
+| — | harness re-forbids (simulated player), `VERIFIED_EFFECT` |
+| 461701 | `STEWARD_MANUAL_TOUCH` `[11286]`; no further Steward proposal for the id in the 90-s observation (1 → 1); still forbidden |
+| — | harness restores (unforbid), `VERIFIED_EFFECT` |
+
+Steward totals: 2 evaluations, 1 proposed, 1 sent, 1 verified, 0 no-effect, 0 rejected, 0 stuck, breaker
+not tripped.
+
+Earlier attempts, same scenario (kept for the record, not failures of the rule):
+`20260930_012830_accept_unforbid` — Day-0 plan active ~6.5 controller-minutes, then a hostile stayed on the
+map for the rest of the run (both designed stand-downs), `STEWARD_NOT_ACTIVE`;
+`20260930_014732_accept_unforbid` — `RULE_ACTIVE` at 461799, but the harness's "Day-0 quiet" check also
+counted Day-0 `equip` retries and timed out one second later (harness fixed in `177e5ae`); the Steward made
+0 writes afterwards because nothing eligible was forbidden (correct).
+
+Observation relevant to value: on this save the Day-0 plan stays active for 6–10 controller-minutes at
+~46 ticks/s (≈ 11–25k ticks) and performs the only unforbids needed; the Steward acted only on the
+harness-forbidden stack. Expected volume on this scenario is ≈ 0 writes per run unless something is
+forbidden after Day-0.
