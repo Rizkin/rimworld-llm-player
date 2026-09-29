@@ -53,9 +53,10 @@ MODE_FLAGS = {
     "accept-unforbid": {"steward_unforbid_enabled": "true", "steward_bills_enabled": "false"},
     "accept-bills": {"steward_unforbid_enabled": "false", "steward_bills_enabled": "true"},
 }
+# STEWARD-BILLS-02 was rejected at live acceptance (its ADR §9): the ON arm is the admitted chore only.
 ARM_FLAGS = {
     S.ARM_OFF: {"steward_unforbid_enabled": "false", "steward_bills_enabled": "false"},
-    S.ARM_ON: {"steward_unforbid_enabled": "true", "steward_bills_enabled": "true"},
+    S.ARM_ON: {"steward_unforbid_enabled": "true", "steward_bills_enabled": "false"},
 }
 LOCK_WAIT_S = 45 * 60.0
 TPS_RETRY_SETTLE_S = 30.0
@@ -335,7 +336,7 @@ def probe_verdict(rec: dict[str, Any]) -> dict[str, Any]:
 
 
 PROBES = {
-    "accept-unforbid": ("forbid_probe.py", ["--start-wait-s", "480", "--observe-s", "150"]),
+    "accept-unforbid": ("forbid_probe.py", ["--start-wait-s", "600", "--observe-s", "120"]),
     "accept-bills": ("bill_target_probe.py", ["--observe-s", "150"]),
 }
 

@@ -7,15 +7,18 @@ one folder per run with `RUN_RECORD.json`, controller ledger and logs).
 
 ## 1. Question
 
-Does turning on the admitted Steward v1 chores (STEWARD-UNFORBID-01 + STEWARD-BILLS-02) change colony
-outcomes, LLM load, no-effect actions, oscillation or cost versus the same controller with the Steward off?
+Does turning on the admitted Steward v1 chore (STEWARD-UNFORBID-01) change colony outcomes, LLM load,
+no-effect actions, oscillation or cost versus the same controller with the Steward off?
+
+STEWARD-BILLS-02 was rejected at live acceptance (`ADR-V2_1-STEWARD-BILLS-02.md` §9) and is not in the ON arm;
+its flag stays false in both arms.
 
 ## 2. Arms
 
 | Arm | `STEWARD_UNFORBID_ENABLED` | `STEWARD_BILLS_ENABLED` |
 |---|---|---|
 | OFF | false | false |
-| ON  | true  | true  |
+| ON  | true  | false |
 
 Everything else is identical and frozen: code SHA, `.env`, Settings (config hash excludes only the two Steward
 flags), pinned RIMAPI DLL, endpoint catalog (capability catalog + authorization allowlist), prompt/schema files,
@@ -65,12 +68,10 @@ Sizing (two-sided α = 0.05, power 0.80, normal approximation):
 ≈ 45 min per pair ≈ 29 h of exclusive machine time. This spans several sessions; the runner resumes from
 `runs.jsonl`.
 
-**Expectation stated up front.** Neither chore targets survival directly (unforbid skips food and corpses;
-the bills chore only caps the meal bill at `clamp(4 × colonists, 4, 40)`), and Needle never performed these
-chores, so the LLM-relief effect is expected ≈ 0 and a +30 pp survival effect is implausible. The experiment
-is therefore mainly a **harm screen** (retention and food non-inferiority, no-effect/oscillation/cost). The
-bills cap could reduce meal stock versus the Day-0 "Forever" bill; that is a pre-declared risk, not a tuning
-knob.
+**Expectation stated up front.** The chore does not target survival directly (unforbid skips food and
+corpses, and stands down while the Day-0 plan runs), and Needle never performed it, so the LLM-relief effect
+is expected ≈ 0 and a +30 pp survival effect is implausible. The experiment is therefore mainly a **harm
+screen** (retention and food non-inferiority, no-effect/oscillation/cost).
 
 ## 6. Censoring (§23.5)
 
@@ -100,7 +101,18 @@ automaticPauseMode=Never, pauseOnLoad=False, runInBackground=True; base-save has
 RimWorld stopped cleanly (quit via ActionExecutor, isolated taskkill fallback only for the instance this run
 started); a RimWorld process already running when the lock is taken is never touched (run not started).
 
-## 9. Resuming
+## 9. Speed requirement and current blocker
+
+Every observation needs the TPS gate ≥ 300 ticks/s; `--allow-weak-tps` is refused in ablation mode. A 15-min
+run must also advance ≥ 150k ticks (≥ ~167 ticks/s average) to be uncensored.
+
+From about 23:55 local on 2026-09-29 every agent's RimWorld on this machine ran at ~46 ticks/s (flat
+45.5–47 across saves and agents; Win32 monitors report "off line", i.e. displays asleep). Holding
+`ES_DISPLAY_REQUIRED` from the runner and opting RimWorld out of power throttling did not restore speed.
+While this lasts, ablation slots end as not-started (TPS gate) and are logged in `not_started.jsonl`; no
+slow run is ever counted. Restoring speed (display awake / interactive session) is an operator action.
+
+## 10. Resuming
 
 ```powershell
 $env:RIMPLAYER_DATA_ROOT='D:\Rim_worldplayer'

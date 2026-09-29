@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | **ACCEPTED** (Phase 3B, operator GO 2026-09-29) behind flag `steward_bills_enabled`, default OFF. Live acceptance: §7 (the rule is withdrawn if §7 fails) |
+| Status | **REJECTED AT LIVE ACCEPTANCE** (2026-09-30, §9). Code stays behind flag `steward_bills_enabled`, default OFF, and is not part of the Phase 3B ablation ON arm. Was: ACCEPTED (operator GO 2026-09-29) subject to §7 |
 | Supersedes | `ADR-V2_1-STEWARD-BILLS-01` (DEFERRED) for the one chore in §3 only; everything else in BILLS-01 stays DEFERRED |
 | Rule id | `STEWARD-BILLS-02` |
 | Parent rules | ADR-V2.1-004/005/006, spec §15 "Bills/stock", §16 A, §33, §38, §39; `STEWARD_OWNERSHIP_TABLE.md` §2.5 and §3 |
@@ -139,3 +139,42 @@ If `TargetCount` does not read back (`GetNamed` miss or DTO mismatch) the chore 
 `tests/unit/test_steward_bills.py` (ownership, target, yields, contest, bounds, lease, stuck, oscillation,
 executor path with live row shapes) and `tests/unit/test_steward_core.py` (flag default OFF, loop hook guarded,
 source-scoped breaker, architecture guard, ADR registry, decision store).
+
+## 9. Live acceptance record (2026-09-30): REJECTED
+
+Two bounded runs on disposable `v21_base_worktable` copies (base sha verified, isolated profile, flag ON,
+hands-off, 15-min controller budget, clean stop, guards clean). Environment: the machine was throttled to
+~46 ticks/s for every agent from about 23:55 local (displays asleep), so both runs are **weak evidence**
+(< 300 ticks/s); the rejection does not depend on speed.
+
+| Run (`artifacts/steward_3b/…`) | Ticks/s | Result |
+| --- | --- | --- |
+| `20260930_004228_accept_bills` (§7 as written) | pre 46.0, in-run 41.9 | No `CookMealSimple` bill ever existed (stove 35200 `bills: []` at the end); 0 Steward rows |
+| `20260930_010853_accept_bills_probe` (harness creates the bill) | pre 46.0, in-run 57.9 | Harness `bill_add` Forever on 35200 read back (`load_id` 0, `Forever`, `target_count` 10); 0 Steward rows in 300 s; harness deleted the bill (`VERIFIED_EFFECT`) |
+
+Findings:
+
+1. **No managed object in the default configuration.** Day-0 (`crashlanded.py` l.205–235) and Needle
+   `_increase_meal_production` look for the stove with `b.get("def_name")` on `state.buildings`, but live
+   `/api/v1/map/buildings` rows carry `def` / `type` (the observer stores them unchanged). The Day-0
+   `day0:simple-meal` bill is therefore never emitted live; no controller-created `bill_add` exists in any
+   ledger on disk. Only the FOOD-THAW-02 path (flag-gated, Needle choice under food pressure) can create it.
+   §1 "The controller creates exactly one kind of meal bill" is true in code, false in live play.
+2. **Precondition never met on the pinned scenario.** With a bill present, the rule stood down every
+   evaluation on §3.4.3: RimWorld's `Low food` alert ("Days worth of food in storage: 0") was active the whole
+   run, so `food_pressure_active` is true. The colony in `v21_base_worktable` is permanently in that state
+   over a 15-min horizon, so the chore can never act there.
+3. **Ownership signal is weak.** "`Forever` + not written this run" also matches a player-made bill; with no
+   controller path creating the bill (finding 1), every `Forever` bill seen live would be a foreign one.
+
+§16 admission therefore fails on PRECONDITIONS (never satisfiable on the evaluation scenario) and OWNER
+(managed object not created by the controller). `TargetCount` readback remains **unproven live** (§2 row 4).
+
+Re-admission needs: a thaw of the Day-0 / Needle stove lookup (`def` key; HIERARCHY-THAW-05 item 4 /
+FOOD-THAW-02 OQ-3), a controller-side record of the bills it created (so ownership is not inferred from
+`repeat_mode`), and a scenario without standing food pressure. Harness for a re-run:
+`scripts/steward_3b/bill_target_probe.py` (`run_steward.py --mode accept-bills`).
+
+Side observation (not acted on): the harness `bill_add` classified `NO_EFFECT` although an independent GET
+right after showed the bill; `bill_add` is not in the observer's `BILL_READBACK_SEMANTICS`, so its readback is
+not bill-specific.
