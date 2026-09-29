@@ -18,10 +18,12 @@ from pydantic import BaseModel, ConfigDict, Field
 
 DIGEST_SCHEMA = "rimplayer.strategic_digest.v1"
 
-# Frozen budget (ADR §5). Compact sorted-key JSON of StrategicDigest.packet_dict().
-DIGEST_BYTE_BUDGET = 2048
-# Calibrated on recorded Council requests (provider input_tokens vs request bytes, ADR §5.2).
-DIGEST_BYTES_PER_TOKEN = 3.0
+# Frozen budget (ADR §5): compact sorted-key JSON of StrategicDigest.packet_dict(). On the 225-case live
+# corpus the untrimmed maximum is 2524 bytes, so nothing is trimmed on recorded snapshots.
+DIGEST_BYTE_BUDGET = 2560
+# Recorded Council prompts measured 3.58-3.73 bytes per provider input token; rounded down so the
+# estimate over-counts tokens.
+DIGEST_BYTES_PER_TOKEN = 3.5
 DIGEST_TOKEN_BUDGET = math.ceil(DIGEST_BYTE_BUDGET / DIGEST_BYTES_PER_TOKEN)
 
 # One row per safety threat kind (fire, hostiles, food, medical, temperature, dialog, terminal).
