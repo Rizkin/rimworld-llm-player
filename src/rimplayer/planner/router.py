@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 import uuid
 from collections.abc import Callable
 from typing import Any
@@ -10,12 +11,20 @@ from rimplayer.intents import ActionIntent
 from rimplayer.planner.capability_router import route_semantic_proposals
 from rimplayer.planner.cloud import CloudPlanner
 from rimplayer.planner.needle import NeedlePlanner
-from rimplayer.planner.semantic_registry import SemanticToolSpec, get_tool, is_presented_eligible
+from rimplayer.planner.semantic_registry import (
+    MEAL_BILL_TOOL,
+    MEAL_TOOL_HIDDEN_NO_SLOT,
+    SemanticToolSpec,
+    get_tool,
+    is_presented_eligible,
+)
 from rimplayer.planner.state import PlannerDecision, PlannerObservation, SemanticProposal
 from rimplayer.planner.tool_retrieval import ToolRetrievalResult, retrieve_semantic_tools
 from rimplayer.planner.tools import SEMANTIC_TOOLS, tool_names
 from rimplayer.planner.validators import should_escalate, validate_decision
 from rimplayer.state import ColonyState
+
+log = logging.getLogger(__name__)
 
 # Candidate names → optional Needle RAG lines (retrieve after tool retrieval).
 NeedleRagBuilder = Callable[[list[str]], list[str]]
@@ -142,6 +151,15 @@ async def run_route(
     retrieval = retrieve_semantic_tools(observation, colony=colony, complex_call=_complex(colony))
     if observation.commitment_tools:
         retrieval = with_priority_tools(retrieval, observation.commitment_tools)
+    if retrieval.meal_tool_reason is not None:
+        log.info(
+            "needle meal tool tick=%s domain=%s food_days=%.2f presented=%s reason=%s",
+            observation.observation_game_tick,
+            retrieval.domain,
+            float(observation.food_days or 0.0),
+            MEAL_BILL_TOOL in retrieval.names,
+            retrieval.meal_tool_reason,
+        )
     candidates = retrieval.as_tool_definitions()
     rag_lines: list[str] = []
     if rag_line_builder is not None:
@@ -161,6 +179,8 @@ async def run_route(
         needle_decision.raw["retrieved_tools"] = retrieval.names
         needle_decision.raw["retrieval_stripped"] = retrieval.stripped
         needle_decision.raw["retrieval_domain"] = retrieval.domain
+        if retrieval.meal_tool_reason is not None:
+            needle_decision.raw["meal_tool"] = retrieval.meal_tool_reason
         issues = validate_decision(needle_decision, colony, candidate_tools=retrieval.names)
         reason = should_escalate(
             needle_decision,
@@ -211,13 +231,21 @@ def with_priority_tools(retrieval: ToolRetrievalResult, names: list[str]) -> Too
     front_names = {spec.name for spec in front}
     rest = [spec for spec in retrieval.candidates if spec.name not in front_names]
     limit = max(len(retrieval.candidates), len(front))
+    shown = (retrieval.meal_tool_reason or "").startswith("shown:")
+    keep = {MEAL_BILL_TOOL} if shown else set()
     while len(front) + len(rest) > limit:
-        drop = next((i for i in range(len(rest) - 1, -1, -1) if rest[i].domain != "META"), None)
+        drop = next(
+            (i for i in range(len(rest) - 1, -1, -1) if rest[i].domain != "META" and rest[i].name not in keep),
+            None,
+        )
         if drop is None:
             rest.pop()
         else:
             rest.pop(drop)
-    return retrieval.model_copy(update={"candidates": [*front, *rest]})
+    update: dict[str, Any] = {"candidates": [*front, *rest]}
+    if shown and all(spec.name != MEAL_BILL_TOOL for spec in update["candidates"]):
+        update["meal_tool_reason"] = MEAL_TOOL_HIDDEN_NO_SLOT
+    return retrieval.model_copy(update=update)
 
 
 def _complex(colony: ColonyState) -> bool:

@@ -9,11 +9,18 @@ from pydantic import BaseModel, ConfigDict, Field
 from rimplayer.food_thaw import meal_bill_present, select_meal_bill_table
 from rimplayer.planner.semantic_registry import (
     MEAL_BILL_TOOL,
+    MEAL_TOOL_HIDDEN_NO_COLONY,
+    MEAL_TOOL_HIDDEN_NO_SLOT,
+    MEAL_TOOL_HIDDEN_PREFIX,
+    MEAL_TOOL_SHOWN_DOMAIN,
+    MEAL_TOOL_SHOWN_FOOD_LOW,
+    MEAL_TOOL_SHOWN_TABLE,
     SEMANTIC_REGISTRY,
     SemanticToolSpec,
     get_tool,
     is_presented_eligible,
     meal_bill_tool_exposed,
+    meal_bill_trigger_food_days,
     to_tool_definition,
 )
 from rimplayer.planner.state import PlannerObservation, ToolDefinition
@@ -50,6 +57,8 @@ class ToolRetrievalResult(BaseModel):
     candidates: list[SemanticToolSpec] = Field(default_factory=list)
     stripped: list[str] = Field(default_factory=list)
     complex_call: bool = False
+    # HIERARCHY-THAW-05 §3.10: None while the meal flag is not effective.
+    meal_tool_reason: str | None = None
 
     @property
     def names(self) -> list[str]:
@@ -195,13 +204,40 @@ def retrieve_semantic_tools(
     for name in ("mark_objective_blocked", "request_strategic_review"):
         _ensure(name, displace_non_meta=True)
 
+    meal_reason: str | None = None
+    if meal_bill_tool_exposed():
+        meal_reason = _meal_tool_reason(facts, policy, selected_names)
+        if meal_reason in (MEAL_TOOL_SHOWN_FOOD_LOW, MEAL_TOOL_SHOWN_TABLE):
+            # Added on top of the primary domain; when the set is full the lowest-ranked domain tool
+            # makes room, so the 4..limit bound and the META reservations are unchanged.
+            _ensure(MEAL_BILL_TOOL, displace_non_meta=True)
+            if MEAL_BILL_TOOL not in selected_names:
+                meal_reason = MEAL_TOOL_HIDDEN_NO_SLOT
+
     return ToolRetrievalResult(
         domain=primary.value,
         secondary_domains=secondary,
         candidates=selected,
         stripped=stripped,
         complex_call=complex,
+        meal_tool_reason=meal_reason,
     )
+
+
+def _meal_tool_reason(facts: dict[str, Any], policy: set[str], selected_names: set[str]) -> str:
+    """Flag ON only. Trigger = food_days below the threshold OR a selectable table without a meal bill;
+    the eligibility gates (table present, no meal bill) still win, so either arm needs both."""
+    if MEAL_BILL_TOOL in selected_names:
+        return MEAL_TOOL_SHOWN_DOMAIN
+    if "meal_table" not in facts:
+        return MEAL_TOOL_HIDDEN_NO_COLONY
+    spec = get_tool(MEAL_BILL_TOOL)
+    strip = "unregistered" if spec is None else _strip_reason(spec, facts, policy)
+    if strip:
+        return f"{MEAL_TOOL_HIDDEN_PREFIX}{strip}"
+    if float(facts.get("food_days") or 0.0) < meal_bill_trigger_food_days():
+        return MEAL_TOOL_SHOWN_FOOD_LOW
+    return MEAL_TOOL_SHOWN_TABLE
 
 
 def _domain(domain: OperationalDomain | str | None, observation: PlannerObservation) -> OperationalDomain:

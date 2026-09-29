@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | ACCEPTED (user GO 2026-09-29). Implemented behind a default-OFF flag; live `NOT_EXERCISED_MODEL_DID_NOT_CHOOSE` at 360.0 ticks/s (tool not retrieved: domain `MOOD`/`RESEARCH`, §9) |
+| Status | ACCEPTED (user GO 2026-09-29). Implemented behind a default-OFF flag; live `NOT_EXERCISED_MODEL_DID_NOT_CHOOSE` at 360.0 ticks/s (tool not retrieved: domain `MOOD`/`RESEARCH`, §9). §10 Q2 resolved 2026-09-29 (user decision): meal-bill retrieval trigger, §3.10 (offline only; live re-check pending, §9.2) |
 | Parent rule | ADR-V2.1-006 (locked domains require an explicit ownership ADR), spec §38 (a locked domain modified without ADR is a global stop), workspace rule "Needle 3 and cloud/Commander planners may only propose semantic strategic intents", `ADR-V2_1-FOOD-THAW-02` §3.5 / §7 ("un-hiding the meal tool requires LP-03a/LP-03b PASS … plus a separate GO") |
 | Locked domain | `hierarchy` (`CHANGE_POLICY=LOCKED`, PROJECT_STATE §13): the native Needle catalogue, retrieval, validators and strategic routing. `food` is **not** re-thawed: the table selector, recipe allowlist and verifier stay exactly as FOOD-THAW-02 left them |
 | Issues | `B-C10` (last step: Needle tool still `routed=False`); `ADR-V2_1-FOOD-THAW-02` §3.5 |
@@ -135,10 +135,74 @@ possible). No other ranking change.
 | `src/rimplayer/cli.py` | `_runtime` sets the switch (+ one warning) |
 | `tests/unit/test_needle_meal_bill.py` (new) | §6 |
 
+Added by the Q2 resolution (§3.10, user decision 2026-09-29):
+
+| File | Change |
+| --- | --- |
+| `src/rimplayer/config.py` | `needle_meal_bill_trigger_food_days: float = 3.0` |
+| `src/rimplayer/planner/semantic_registry.py` | `MEAL_TRIGGER_FOOD_DAYS_DEFAULT`, `MEAL_TOOL_*` reason codes, threshold switch |
+| `src/rimplayer/planner/tool_retrieval.py` | `ToolRetrievalResult.meal_tool_reason`; flag-gated trigger after the normal selection |
+| `src/rimplayer/planner/router.py` | one log line + `raw["meal_tool"]` when the reason is set; `with_priority_tools` keeps a shown meal tool |
+| `src/rimplayer/loop.py` | `_record_strategy` copies `raw["meal_tool"]` into `planner_decisions.proposal_json` when set |
+| `src/rimplayer/cli.py` | `_runtime` sets the threshold switch |
+| `tests/unit/test_needle_meal_trigger.py` (new) | §3.10 tests |
+
 **Not authorized:** `food_thaw.py`, `authorization.py`, `models.py`, `verification.py`, `executor.py`,
-`arbiter.py`, `observer.py`, `loop.py`, `router.py`, `graph.py`, `prompts.py`, `needle_context.py`, any
-other tool spec or parameter, Council / Commander / Grand Strategy, any RIMAPI or bridge route, DTO or
-`AllowedMutation`. An edit outside §3.9 stops the item.
+`arbiter.py`, `observer.py`, `ledger.py` (no schema change), `graph.py`, `prompts.py`, `needle_context.py`,
+`capability_router.py` beyond §3.3, any other tool spec or parameter, Council / Commander / Grand Strategy,
+any RIMAPI or bridge route, DTO or `AllowedMutation`. An edit outside §3.9 stops the item.
+
+### 3.10 Meal-bill retrieval trigger (§10 Q2, user decision 2026-09-29)
+
+**Rule.** With the flag effective and retrieval built from a `ColonyState`, after the normal
+domain → strip → rank → META selection, `increase_meal_production` is put into that cycle's candidates when
+
+`food_days < needle_meal_bill_trigger_food_days` **OR** (a selectable meal table exists **AND** no meal bill exists)
+
+and the §3.3 eligibility gates still pass. The gates win: no allowlisted non-full table, or a
+`CookMealSimple` bill already present, keeps the tool out whatever the food level. So in practice either arm
+needs a table without a meal bill; the food arm only changes the reason code (below), not the outcome. This is
+the user's decision taken literally: a low-food colony with no stove is still not shown a tool the router
+could never resolve.
+
+**Threshold.** `Settings.needle_meal_bill_trigger_food_days` (env `NEEDLE_MEAL_BILL_TRIGGER_FOOD_DAYS`),
+default **3.0** days. `cli._runtime` sets the process switch (`set_meal_bill_trigger_food_days`), same pattern
+as the flag. 3.0 sits above the `FOOD` primary-domain cut (1.5) and the `FOOD` score bonus (2.0), so the band
+1.5–3.0 days, where retrieval picks a non-food domain but food is not comfortable, is covered.
+
+**Placement: alongside the domain, not replacing it.** The primary domain, its secondaries, the ranking and
+the `DOMAIN` line of the context are unchanged. The tool is appended via the existing `_ensure` helper: if the
+set is below its limit it is a pure addition; if it is full (usual case, 8), the lowest-ranked non-META domain
+tool makes room. Why not switch the domain to `FOOD`: that would replace the goal / dependency lines and five
+domain tools to surface one tool, and hide the real concern (mood, research) the scorer found. Why not grow
+past the limit: the 4–8 / ≤10 bound and the context budget stay as they are (the `TOOLS` line shows at most
+10 names). META reservations (`hold_current_plan`, `mark_objective_blocked`, `request_strategic_review`) are
+never displaced. `router.with_priority_tools` (THAW-03 commitment tools first) skips a shown meal tool when
+it trims trailing tools; if it still has to go, the reason becomes `hidden:no_slot`.
+
+**Reason codes** (`ToolRetrievalResult.meal_tool_reason`, `None` whenever the flag is not effective):
+
+| Code | Meaning |
+| --- | --- |
+| `shown:domain` | normal domain retrieval already selected it (e.g. `FOOD` primary / secondary) |
+| `shown:trigger_food_low` | added by the trigger; `food_days` below the threshold |
+| `shown:trigger_table_no_bill` | added by the trigger; food at or above the threshold, table without meal bill |
+| `hidden:meal_bill_present` | gate: a `CookMealSimple` bill exists on an allowlisted table |
+| `hidden:no_meal_work_table` | gate: no allowlisted, non-full work table |
+| `hidden:<strip>` | any other existing strip reason (none applies to this tool today) |
+| `hidden:no_colony_state` | retrieval without a `ColonyState` (qualification / reports); trigger not evaluated |
+| `hidden:no_slot` | every slot held by META or commitment tools |
+
+Recorded per cycle: `router.run_route` logs `needle meal tool tick=… domain=… food_days=… presented=…
+reason=…` for every planning cycle (also stale ones) and sets `needle_decision.raw["meal_tool"]`;
+`GameLoop._record_strategy` adds `"meal_tool": <code>` to the `planner_decisions.proposal_json` row (written
+for non-stale cycles). No ledger schema change. With the flag OFF none of these keys or lines exist.
+
+**Bounds and determinism.** Pure function of the flag, the threshold, `observation.food_days` and the
+controller's own `/map/work-tables` + bills read. At most one tool added per cycle; the set size never
+grows; no new request, no prompt text (`NEEDLE_SYSTEM` unchanged), no new parameter. Needle still sees only
+the tool name. The heuristic fallback still removes the tool from its allowed set (§3.7), so a shown tool can
+never be emitted by a fallback cycle. Validators, router last line, authorization and executor unchanged.
 
 ## 4. Ownership (ADR-006 fields)
 
@@ -158,6 +222,7 @@ other tool spec or parameter, Council / Commander / Grand Strategy, any RIMAPI o
 | with `needle_commitment_schema_enabled` also effective | `df5f90ba…f8371` (19, NEEDLE-SCHEMA-01) | `f65a3879083fff055729f9af587d0aa510197ee741006a2a3b27740e78bdec9f` (20) |
 | `NEEDLE_SYSTEM` sha256 | `a195405a…6a7f` | unchanged |
 | Needle context (NEEDLE-SCHEMA-01 fixture) | `0d136f4e…ae78` | unchanged for the same candidates; the `TOOLS` line lists the tool only when retrieval offers it |
+| §3.10 trigger (Q2) | no change to any pin above | native catalogue hashes unchanged (the trigger only changes per-cycle candidates, not `tools=`); `NEEDLE_SYSTEM` unchanged; with the trigger true the per-cycle `TOOLS` line gains `increase_meal_production` and loses the lowest-ranked domain tool when full, so the context string differs from the pre-Q2 flag-ON context for the same state (intended); trigger false → identical to pre-Q2 flag ON |
 
 - Flag OFF is byte-identical: the existing pins in `test_needle_commitment_slots.py` stay as they are, and
   the new tests re-check them with the meal flag requested but food OFF, and food ON but meal OFF.
@@ -187,10 +252,31 @@ other tool spec or parameter, Council / Commander / Grand Strategy, any RIMAPI o
 - heuristic fallback never emits the tool;
 - Firefighter still reserved (catalogue, validator, router) with the flag ON (`5265c85` not regressed).
 
+`tests/unit/test_needle_meal_trigger.py` (53 tests, §3.10, mocked Needle runtime):
+
+- threshold default 3.0 (config and module), env-configurable, switch moves the food arm;
+- low food (1.0 days) → shown in six non-food domains (`shown:trigger_food_low`), domain unchanged;
+- table without meal bill at 5.0 days → shown in the same domains (`shown:trigger_table_no_bill`);
+  `FOOD` primary → `shown:domain`;
+- set size unchanged and ≤ limit (4 / 8 / 10), META kept, only the lowest-ranked non-META tool displaced;
+- `run_route` in the live-run domains `MOOD` and `RESEARCH` at 5.0 days: tool retrieved, prompt lists it and
+  carries no id / recipe / DefName / route, `raw["meal_tool"]` and the log line carry the code;
+- meal bill present → `hidden:meal_bill_present` (low and comfortable food, `FOOD` too); no table / only a
+  butcher table / full stove → `hidden:no_meal_work_table` even at 0.5 days; no colony → `hidden:no_colony_state`;
+- flag ON, trigger false → candidate list identical to flag OFF in six domains;
+- reason code lands in `planner_decisions.proposal_json` (absent when not set);
+- flag OFF (3 combinations, threshold forced to 99): no reason, no tool, catalogue / `NEEDLE_SYSTEM` / context
+  pins unchanged, no `meal_tool` key in `run_route` raw; flag-ON catalogue hash unchanged;
+- commitment priority tools keep a shown tool; `hidden:no_slot` when it must go;
+- Firefighter still reserved with the trigger firing (`5265c85`); heuristic fallback never emits the tool
+  although it is retrieved.
+
 ## 7. Rollback
 
 `NEEDLE_MEAL_BILL_ENABLED=false` (default) → catalogue, retrieval, validator and router identical to
-`378320f`. Full rollback: revert the commit. No ledger schema, DTO or allowlist change. A meal bill the
+`378320f`. The §3.10 trigger alone: revert its commit (flag ON then behaves as before Q2); setting
+`NEEDLE_MEAL_BILL_TRIGGER_FOOD_DAYS=0` removes only the food arm's reason code, not the table arm. Full
+rollback: revert the commit. No ledger schema, DTO or allowlist change. A meal bill the
 tool already created stays in the game (the player or `bill_delete` can remove it).
 
 Trigger rollback if: a meal bill lands on a non-allowlisted table or with another recipe; more than one
@@ -226,13 +312,26 @@ call. So the controller path (resolution → authorization → `VERIFIED_EFFECT`
 Needle choice; it stays proven offline (§6) and by the controller-driven B-C10 PASS (`378320f`). No prompt,
 retrieval or context change was made to force the choice (§3.9). Live Needle selection is open under §10 Q2.
 
+### 9.2 After §3.10 — live re-check pending (not run in the Q2 change)
+
+On `v21_base_worktable` (FueledStove 35200, `bills_count=0`, food ~4.5–5.1 days, domain `MOOD` / `RESEARCH`)
+the trigger's table arm is true, so a re-run with the same flags should show, every Needle cycle until a
+meal bill exists: log `needle meal tool … presented=True reason=shown:trigger_table_no_bill`,
+`increase_meal_production` in `retrieved_tools` and in the prompt's `TOOLS` line, `"meal_tool"` in each
+`planner_decisions.proposal_json`, the same native catalogue hash `cb28cb5a…d1d8`, and no id / DefName in the
+prompt. If Needle picks it: one `bill_add CookMealSimple` on 35200 `VERIFIED_EFFECT`, after which the reason
+flips to `hidden:meal_bill_present` and the tool leaves the candidates. If Needle still does not pick it, the
+verdict is `NOT_EXERCISED_MODEL_DID_NOT_CHOOSE` with `presented=True` (a model choice, no longer retrieval).
+
 ## 10. Open questions
 
 1. **Cooking labour side effect.** The tool also emits the pre-existing Cooking priority-1 writes for every
    living colonist (FOOD-THAW-02 "labour as before"). Keep, or make the Needle tool bill-only?
-2. **Retrieval domain.** The tool is ranked in the `FOOD` domain (primary when `food_days < 1.5`) and as a
+2. **Retrieval domain.** ~~The tool is ranked in the `FOOD` domain (primary when `food_days < 1.5`) and as a
    secondary in `GENERAL` / `LABOUR` / `RECRUITMENT` / `TRADE` / `PRODUCTION`. With food comfortable and a
-   `RESEARCH` primary it is not offered. Accept, or add a meal-specific retrieval trigger?
+   `RESEARCH` primary it is not offered. Accept, or add a meal-specific retrieval trigger?~~ **RESOLVED
+   2026-09-29 (user decision):** show the tool when food is low (< 3.0 days) OR a usable work table exists
+   with no meal bill; implemented as §3.10 (flag-gated, alongside the domain, reason code per cycle).
 3. **More than one meal bill.** One `CookMealSimple` bill per colony is the cap. Larger colonies may want
    one per stove or a `TargetCount` bill; both need a new ADR (repeat mode / count are fixed today).
 4. **Day-0 bill (FOOD-THAW-02 OQ-3).** Day-0 still picks its stove from `/map/buildings`; unify with the

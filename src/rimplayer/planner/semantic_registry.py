@@ -46,7 +46,15 @@ MEAL_BILL_TOOL = "increase_meal_production"
 MEAL_BILL_INVALID_ARGS = f"invalid_args:{MEAL_BILL_TOOL}"
 MEAL_BILL_NO_TABLE = "meal_bill_no_work_table"
 MEAL_BILL_ALREADY_PRESENT = "meal_bill_already_present"
-_meal_bill = {"requested": False}
+# HIERARCHY-THAW-05 §3.10 (Q2): per-cycle retrieval reason for the meal tool, flag ON only.
+MEAL_TRIGGER_FOOD_DAYS_DEFAULT = 3.0
+MEAL_TOOL_SHOWN_DOMAIN = "shown:domain"
+MEAL_TOOL_SHOWN_FOOD_LOW = "shown:trigger_food_low"
+MEAL_TOOL_SHOWN_TABLE = "shown:trigger_table_no_bill"
+MEAL_TOOL_HIDDEN_NO_COLONY = "hidden:no_colony_state"
+MEAL_TOOL_HIDDEN_NO_SLOT = "hidden:no_slot"
+MEAL_TOOL_HIDDEN_PREFIX = "hidden:"
+_meal_bill: dict[str, Any] = {"requested": False, "trigger_food_days": MEAL_TRIGGER_FOOD_DAYS_DEFAULT}
 
 
 def meal_bill_requested(settings: Any) -> bool:
@@ -61,9 +69,17 @@ def set_needle_meal_bill_enabled(enabled: bool) -> None:
     _meal_bill["requested"] = bool(enabled)
 
 
+def set_meal_bill_trigger_food_days(days: float) -> None:
+    _meal_bill["trigger_food_days"] = float(days)
+
+
+def meal_bill_trigger_food_days() -> float:
+    return float(_meal_bill["trigger_food_days"])
+
+
 def meal_bill_tool_exposed() -> bool:
     """Process-wide: the router's table selector and recipe allowlist exist only under food_thaw_02."""
-    return _meal_bill["requested"] and food_thaw_02_enabled()
+    return bool(_meal_bill["requested"]) and food_thaw_02_enabled()
 
 
 def meal_bill_issue(args: Mapping[str, object] | None, state: ColonyState) -> str | None:

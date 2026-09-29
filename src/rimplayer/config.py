@@ -99,6 +99,9 @@ class Settings(BaseSettings):
     food_thaw_02_enabled: bool = False
     # ADR-V2_1-HIERARCHY-THAW-05: offer increase_meal_production to Needle. Effective only with the flag above.
     needle_meal_bill_enabled: bool = False
+    # HIERARCHY-THAW-05 §3.10: below this many food days the meal tool is added to Needle's candidates
+    # whatever the retrieval domain (only while the flag is effective and a table without a meal bill exists).
+    needle_meal_bill_trigger_food_days: float = 3.0
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
     llm_api_mode: LlmApiMode = LlmApiMode.AUTO
     llm_reasoning_effort: str = "low"

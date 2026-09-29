@@ -741,12 +741,16 @@ class GameLoop:
             ]
             title = chosen[0].title if chosen else self.strategy
             principle = chosen[0].principles[0] if chosen and chosen[0].principles else None
+            record: dict[str, Any] = {"accepted": proposals}
+            needle_raw = getattr(graph_state.needle_proposal, "raw", None) or {}
+            if needle_raw.get("meal_tool") is not None:
+                record["meal_tool"] = needle_raw["meal_tool"]
             self.ledger.record_planner_decision(
                 run_id=self.run_id,
                 timeline_id=timeline,
                 game_tick=game_tick,
                 route=self.planner_route,
-                proposal={"accepted": proposals},
+                proposal=record,
                 confidence=self.needle_confidence,
                 result="accepted" if proposals else "empty",
                 trigger="scheduled_review",
