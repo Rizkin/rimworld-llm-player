@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | **APPROVED_FOR_3B** (narrow scope, §3). Authorizes nothing by itself: Phase 3B implementation needs its own operator GO |
+| Status | **ACCEPTED** (Phase 3B operator GO 2026-09-29; was APPROVED_FOR_3B): implemented exactly as §3 behind flag `steward_unforbid_enabled` (env `STEWARD_UNFORBID_ENABLED`), default OFF. Implementation and live record: §8 |
 | Task | `V2_1-STEWARD-OWNERSHIP-ADR-01` (Phase 3A, docs only) |
 | Parent rules | ADR-V2.1-004, ADR-V2.1-005 ("unforbid/allow-item cleanup"), ADR-V2.1-006, spec §15 / §16 / §33 / §39 |
 | Ownership table | `docs/adr/STEWARD_OWNERSHIP_TABLE.md` §2.2, authority order §3 |
@@ -170,3 +170,19 @@ Live (one bounded micro-run, disposable `gateb_frozen_base` copy, ActionExecutor
 - Re-lock / withdrawal: this approval lapses if the RIMAPI build identity changes from the pinned
   1.10.0 DLL (sha `daa5163c…7304`), if a Day-0 change makes Day-0 unforbid run after Day-0, or if the
   operator requires every `StewardDecision` to carry a live commitment.
+
+## 8. Phase 3B implementation record
+
+- Code: `src/rimplayer/steward/unforbid.py` (`UnforbidRule`, rule id `STEWARD-UNFORBID-01`), orchestration
+  `steward/runtime.py` (`Steward`, `build_steward`, `day0_plan_active` = exact complement of the loop's Day-0
+  condition), core `steward/core.py` (`StewardDecision`, `RuleGuard` cadence + per-rule breaker at 3
+  consecutive sent-but-unverified results, telemetry). Loop hook: Steward intents are appended after every
+  other emitter of the cycle and before `sort_intents`; `note_result` after each execute. Both guarded by
+  `self.steward is not None` (flag OFF → no Steward object).
+- §5 breaker isolation: `arbiter.breaker_key` returns `steward:{kind}` for source `steward`.
+- Decision store: additive `steward_decisions` table (ledger), `result` / `outcome_class` written back.
+- Lease detail: an id is "verified" after a `VERIFIED_EFFECT` result or when a later snapshot reads it
+  `False`; a verified id read `True` again → `STEWARD_MANUAL_TOUCH` + lease. A sent id still `True`
+  ≥ 3,000 ticks after the write is one no-flip confirmation; after 2 submissions it is `STEWARD_STUCK`.
+- Tests: `tests/unit/test_steward_unforbid.py`, `tests/unit/test_steward_core.py`.
+- Live acceptance: `artifacts/steward_3b/` (see `PHASE_3B_SUMMARY.md`).

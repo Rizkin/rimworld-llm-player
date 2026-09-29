@@ -24,7 +24,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common as C  # noqa: E402
 
-sys.path.insert(0, str(C.REPO / "src"))
+sys.path.insert(0, str(C.CODE / "src"))
 
 TOTAL_BUDGET_S = 600.0
 MAP_LOAD_TIMEOUT_S = 300.0

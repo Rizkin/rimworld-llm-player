@@ -29,6 +29,7 @@ from rimplayer.planner.semantic_registry import (
 )
 from rimplayer.planner.state import SemanticProposal
 from rimplayer.state import ColonyState, research_project_allowlist
+from rimplayer.work_policy import work_type_blocked
 
 SLOT_ARG = "target"
 OWNER_KEY = "owning_commitment_id"
@@ -42,6 +43,29 @@ DUPLICATE_SLOT = "duplicate_slot"
 
 WORK_PREDICATE = "workforce.work_type_covered"
 RESEARCH_PREDICATE = "research.any_target_active"
+
+# ADR-V2_1-HIERARCHY-THAW-06.
+NO_CAPABLE_PAWN = "NO_CAPABLE_PAWN"
+# WorkTypeDef relevantSkills from the installed game data (RimWorld 1.5.4063 Core, Biotech, Anomaly).
+# Work types without relevant skills are absent and fall back to the reflex check alone.
+WORK_TYPE_SKILLS: dict[str, tuple[str, ...]] = {
+    "Doctor": ("Medicine",),
+    "Warden": ("Social",),
+    "Handling": ("Animals",),
+    "Cooking": ("Cooking",),
+    "Hunting": ("Shooting", "Animals"),
+    "Construction": ("Construction",),
+    "Growing": ("Plants",),
+    "Mining": ("Mining",),
+    "PlantCutting": ("Plants",),
+    "Smithing": ("Crafting",),
+    "Tailoring": ("Crafting",),
+    "Art": ("Artistic",),
+    "Crafting": ("Crafting",),
+    "Research": ("Intellectual",),
+    "Childcare": ("Social",),
+    "DarkStudy": ("Intellectual",),
+}
 
 
 def schema_requested(settings: Any) -> bool:
@@ -143,6 +167,65 @@ def expansion_candidates(commitment: Commitment, state: ColonyState) -> list[tup
     return []
 
 
+def _skill_rows(pawn: Mapping[str, Any]) -> dict[str, Mapping[str, Any]]:
+    raw = pawn.get("skills")
+    if isinstance(raw, Mapping):
+        return {str(name): row for name, row in raw.items() if isinstance(row, Mapping)}
+    if isinstance(raw, list):
+        return {str(row.get("name")): row for row in raw if isinstance(row, Mapping) and row.get("name")}
+    return {}
+
+
+def pawn_cannot_do(pawn: dict[str, Any], work: str) -> bool:
+    """The reflex check (CTRL-001) plus live skill evidence (THAW-06 §2.1).
+
+    RIMAPI lists only work rows with priority > 0, so a disabled work type never shows up as a row; the
+    skill record's totally / permanently disabled flags are what the live detailed row carries.
+    """
+    if work_type_blocked(pawn, work):
+        return True
+    skills = _skill_rows(pawn)
+    for name in WORK_TYPE_SKILLS.get(work, ()):
+        row = skills.get(name)
+        if row is not None and (row.get("totally_disabled") is True or row.get("permanently_disabled") is True):
+            return True
+    return False
+
+
+def capable_pawn_ids(state: ColonyState, work: str) -> list[int]:
+    """Living pawns that can take ``work``; dead or absent pawns are never in ``state.living()``."""
+    ids: list[int] = []
+    for pawn in state.living():
+        pawn_id = int(pawn.get("id") or 0)
+        if pawn_id > 0 and not pawn_cannot_do(pawn, work):
+            ids.append(pawn_id)
+    return ids
+
+
+def capability_block(commitment: Commitment, state: ColonyState) -> str | None:
+    """THAW-06 §2.3: block reason when no living pawn can serve a work-type commitment, else None."""
+    if commitment.completion_predicate_id != WORK_PREDICATE:
+        return None
+    work = str(commitment.completion_args.get("work") or "")
+    if not work or capable_pawn_ids(state, work):
+        return None
+    return f"{NO_CAPABLE_PAWN}: no living colonist can do {work}"
+
+
+def capable_intents(intents: Sequence[Any], state: ColonyState) -> list[Any]:
+    """THAW-06 §2.2: drop slot-routed work-priority writes to pawns that cannot take the work type."""
+    kept: list[Any] = []
+    for item in intents:
+        if getattr(item, "kind", None) != "set_work_priority":
+            kept.append(item)
+            continue
+        body = (getattr(item, "args", None) or {}).get("body") or {}
+        work = str(body.get("work") or "")
+        if work and int(body.get("id") or 0) in capable_pawn_ids(state, work):
+            kept.append(item)
+    return kept
+
+
 def expand(commitment: Commitment, state: ColonyState) -> tuple[SemanticProposal | None, str | None]:
     """V6: first candidate whose verified-path checks pass now; never outside the commitment's paths."""
     result = actionability(commitment.completion_predicate_id, commitment.completion_args, state)
@@ -156,6 +239,9 @@ def expand(commitment: Commitment, state: ColonyState) -> tuple[SemanticProposal
             reserved = issue
             continue
         if matching_path(result, tool, args, state) is not None:
+            blocked = capability_block(commitment, state)
+            if blocked is not None:
+                return None, blocked
             return SemanticProposal(tool=tool, args=dict(args)), None
     return None, reserved or NO_VERIFIED_ACTION_PATH
 
