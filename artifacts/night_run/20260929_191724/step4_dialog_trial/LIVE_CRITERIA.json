@@ -1,0 +1,14 @@
+{
+  "commit": "964991a",
+  "written_utc": "2026-09-29T14:44:45.217273+00:00",
+  "pass": "BLOCKING_DIALOG incident terminalized at or before T0+180 s (computed slip <= 1.0 s and controller deadline_slip_ms <= 1000), controller exit 2, 0 dialog mutations, no operator input on a foreground RimWorld window after T0",
+  "attempts_max": 3,
+  "attempt_run_s": 900.0,
+  "flags": {
+    "council_enabled": "false",
+    "commitments_enabled": "false",
+    "monitoring_enabled": "false",
+    "commitment_actions_enabled": "false",
+    "needle_commitment_schema_enabled": "false"
+  }
+}

@@ -1,0 +1,270 @@
+=== Player.log (Unity volatile; soft-fail if missing) ===
+Mono path[0] = 'D:/Games/RimWorld/RimWorldWin64_Data/Managed'
+Mono config path = 'D:/Games/RimWorld/MonoBleedingEdge/etc'
+Initialize engine version: 2019.4.30f1 (e8c891080a1f)
+[Subsystems] Discovering subsystems at path D:/Games/RimWorld/RimWorldWin64_Data/UnitySubsystems
+GfxDevice: creating device client; threaded=1
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 3050 Laptop GPU (ID=0x25a2)
+    Vendor:   
+    VRAM:     3962 MB
+    Driver:   32.0.15.9200
+Begin MonoManager ReloadAssembly
+- Completed reload, in  0.129 seconds
+<RI> Initializing input.
+<RI> Input initialized.
+<RI> Initialized touch support.
+UnloadTime: 1.132800 ms
+Command line arguments: -savedatafolder=D:\Rim_worldplayer\runtime\rimworld_data
+RimWorld 1.5.4063 rev1072
+Save data folder overridden to D:\Rim_worldplayer\runtime\rimworld_data
+Mod RimPlayerBridge dependency (redeyedev.rimapi) needs to have <downloadUrl> and/or <steamWorkshopUrl> specified. 
+(Filename: C:\buildslave\unity\build\Runtime/Export/Debug/Debug.bindings.h Line: 39)
+
+Mod RimPlayerBridge dependency (brrainz.harmony) needs to have <downloadUrl> and/or <steamWorkshopUrl> specified. 
+(Filename: C:\buildslave\unity\build\Runtime/Export/Debug/Debug.bindings.h Line: 39)
+
+Fallback handler could not load library D:/Games/RimWorld/RimWorldWin64_Data/Mono/data-0000021BE2446020.dll
+Fallback handler could not load library D:/Games/RimWorld/RimWorldWin64_Data/Mono/data-0000021BE262C6B0.dll
+[RIMAPI] Logging setting updated. Enabled: False, Level: DEBUG
+[RimPlayerBridge] Mod constructed
+[RimPlayerBridge] Patched ApiServer.Start for late extension registration
+[RimPlayerBridge] Patched MapTemperature.OutdoorTemp for set-temperature
+[RIMAPI] Initializing Global API Server Process...
+[RimPlayerBridge] Cleared ExtensionRegistry._initialized
+[RimPlayerBridge] Activator ExtensionDocumentationService failed: Default constructor not found for type RIMAPI.Core.ExtensionDocumentationService
+[RimPlayerBridge] DirectRegister mainRouterNull=False spNull=False docNull=True
+[RimPlayerBridge] ExtensionRouter ctor params=Router,String,IServiceProvider,ExtensionDocumentationService
+[RimPlayerBridge] Direct RegisterEndpoints invoked on ExtensionRouter
+[RimPlayerBridge] AddRoute GET /api/extensions/rimplayer-bridge/health
+[RimPlayerBridge] AddRoute POST /api/extensions/rimplayer-bridge/naming/faction
+[RimPlayerBridge] AddRoute POST /api/extensions/rimplayer-bridge/naming/settlement
+[RimPlayerBridge] AddRoute POST /api/extensions/rimplayer-bridge/naming/faction-and-settlement
+[RimPlayerBridge] AddRoute GET /extensions/rimplayer-bridge/health
+[RimPlayerBridge] AddRoute POST /extensions/rimplayer-bridge/naming/faction
+[RimPlayerBridge] AddRoute POST /extensions/rimplayer-bridge/naming/settlement
+[RimPlayerBridge] AddRoute POST /extensions/rimplayer-bridge/naming/faction-and-settlement
+[RimPlayerBridge] AddRoute GET /api/extensions/rimplayer-test/health
+[RimPlayerBridge] AddRoute POST /api/extensions/rimplayer-test/clear-raid
+[RimPlayerBridge] AddRoute POST /api/extensions/rimplayer-test/injure
+[RimPlayerBridge] AddRoute POST /api/extensions/rimplayer-test/fire
+[RimPlayerBridge] AddRoute POST /api/extensions/rimplayer-test/extinguish-fire
+[RimPlayerBridge] AddRoute GET /api/extensions/rimplayer-test/fires
+[RimPlayerBridge] AddRoute POST /api/extensions/rimplayer-test/food-deplete
+[RimPlayerBridge] AddRoute POST /api/extensions/rimplayer-test/clear-manhunters
+[RimPlayerBridge] AddRoute POST /api/extensions/rimplayer-test/set-temperature
+[RimPlayerBridge] AddRoute POST /api/extensions/rimplayer-test/clear-temperature
+[RimPlayerBridge] AddRoute POST /api/extensions/rimplayer-test/create-power-fixture
+[RimPlayerBridge] AddRoute POST /api/extensions/rimplayer-test/destroy-power-fixture
+[RimPlayerBridge] AddRoute POST /api/extensions/rimplayer-test/create-temperature-shelter-fixture
+[RimPlayerBridge] AddRoute POST /api/extensions/rimplayer-test/destroy-temperature-shelter-fixture
+[RimPlayerBridge] AddRoute GET /extensions/rimplayer-test/health
+[RimPlayerBridge] AddRoute POST /extensions/rimplayer-test/clear-raid
+[RimPlayerBridge] AddRoute POST /extensions/rimplayer-test/injure
+[RimPlayerBridge] AddRoute POST /extensions/rimplayer-test/fire
+[RimPlayerBridge] AddRoute POST /extensions/rimplayer-test/extinguish-fire
+[RimPlayerBridge] AddRoute GET /extensions/rimplayer-test/fires
+[RimPlayerBridge] AddRoute POST /extensions/rimplayer-test/food-deplete
+[RimPlayerBridge] AddRoute POST /extensions/rimplayer-test/clear-manhunters
+[RimPlayerBridge] AddRoute POST /extensions/rimplayer-test/set-temperature
+[RimPlayerBridge] AddRoute POST /extensions/rimplayer-test/clear-temperature
+[RimPlayerBridge] AddRoute POST /extensions/rimplayer-test/create-power-fixture
+[RimPlayerBridge] AddRoute POST /extensions/rimplayer-test/destroy-power-fixture
+[RimPlayerBridge] AddRoute POST /extensions/rimplayer-test/create-temperature-shelter-fixture
+[RimPlayerBridge] AddRoute POST /extensions/rimplayer-test/destroy-temperature-shelter-fixture
+[RimPlayerBridge] Extension registered via ApiServer.Start postfix hasBridge=True
+Unloading 5 Unused Serialized files (Serialized files now loaded: 4)
+UnloadTime: 0.393700 ms
+
+Unloading 55 unused Assets to reduce memory usage. Loaded Objects now: 22610.
+Total: 233.353600 ms (FindLiveObjects: 0.917700 ms CreateObjectMapping: 0.839200 ms MarkObjects: 231.181200 ms  DeleteObjects: 0.413500 ms)
+
+Loading game from file nightdlgi_A with mods:
+  - brrainz.harmony
+  - Ludeon.RimWorld
+  - Ludeon.RimWorld.Royalty
+  - Ludeon.RimWorld.Ideology
+  - Ludeon.RimWorld.Biotech
+  - Ludeon.RimWorld.Anomaly
+  - RedEyeDev.RIMAPI
+  - rimplayer.bridge
+LabradorRetriever11284 with job LayDown (Job_53690) A = (105, 0, 110) Giver = JobGiver_GetRest [workGiverDef: null] tried to get CurToil with curToilIndex=1 but only has 1 toils. 
+(Filename: C:\buildslave\unity\build\Runtime/Export/Debug/Debug.bindings.h Line: 39)
+
+WealthWatcher recount in game mode MapInitializing 
+(Filename: C:\buildslave\unity\build\Runtime/Export/Debug/Debug.bindings.h Line: 39)
+
+Unloading 0 Unused Serialized files (Serialized files now loaded: 4)
+
+Unloading 1 unused Assets to reduce memory usage. Loaded Objects now: 27505.
+Total: 283.824800 ms (FindLiveObjects: 1.130300 ms CreateObjectMapping: 0.918800 ms MarkObjects: 281.619300 ms  DeleteObjects: 0.154400 ms)
+
+LabradorRetriever11284 with job LayDown (Job_53690) A = (105, 0, 110) Giver = JobGiver_GetRest [workGiverDef: null] tried to get CurToil with curToilIndex=1 but only has 1 toils. 
+(Filename: C:\buildslave\unity\build\Runtime/Export/Debug/Debug.bindings.h Line: 39)
+
+
+=== Player-prev.log ===
+Mono path[0] = 'D:/Games/RimWorld/RimWorldWin64_Data/Managed'
+Mono config path = 'D:/Games/RimWorld/MonoBleedingEdge/etc'
+Initialize engine version: 2019.4.30f1 (e8c891080a1f)
+[Subsystems] Discovering subsystems at path D:/Games/RimWorld/RimWorldWin64_Data/UnitySubsystems
+GfxDevice: creating device client; threaded=1
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 3050 Laptop GPU (ID=0x25a2)
+    Vendor:   
+    VRAM:     3962 MB
+    Driver:   32.0.15.9200
+Begin MonoManager ReloadAssembly
+- Completed reload, in  0.070 seconds
+<RI> Initializing input.
+<RI> Input initialized.
+<RI> Initialized touch support.
+UnloadTime: 0.933700 ms
+Command line arguments: -savedatafolder=D:\Rim_worldplayer\runtime\rimworld_data
+RimWorld 1.5.4063 rev1072
+Save data folder overridden to D:\Rim_worldplayer\runtime\rimworld_data
+Mod RimPlayerBridge dependency (redeyedev.rimapi) needs to have <downloadUrl> and/or <steamWorkshopUrl> specified. 
+(Filename: C:\buildslave\unity\build\Runtime/Export/Debug/Debug.bindings.h Line: 39)
+
+Mod RimPlayerBridge dependency (brrainz.harmony) needs to have <downloadUrl> and/or <steamWorkshopUrl> specified. 
+(Filename: C:\buildslave\unity\build\Runtime/Export/Debug/Debug.bindings.h Line: 39)
+
+Fallback handler could not load library D:/Games/RimWorld/RimWorldWin64_Data/Mono/data-000001AA6ACF8030.dll
+Fallback handler could not load library D:/Games/RimWorld/RimWorldWin64_Data/Mono/data-000001AA6AEB9480.dll
+[RIMAPI] Logging setting updated. Enabled: False, Level: DEBUG
+[RimPlayerBridge] Mod constructed
+[RimPlayerBridge] Patched ApiServer.Start for late extension registration
+[RimPlayerBridge] Patched MapTemperature.OutdoorTemp for set-temperature
+[RIMAPI] Initializing Global API Server Process...
+[RimPlayerBridge] Cleared ExtensionRegistry._initialized
+[RimPlayerBridge] Activator ExtensionDocumentationService failed: Default constructor not found for type RIMAPI.Core.ExtensionDocumentationService
+[RimPlayerBridge] DirectRegister mainRouterNull=False spNull=False docNull=True
+[RimPlayerBridge] ExtensionRouter ctor params=Router,String,IServiceProvider,ExtensionDocumentationService
+[RimPlayerBridge] Direct RegisterEndpoints invoked on ExtensionRouter
+[RimPlayerBridge] AddRoute GET /api/extensions/rimplayer-bridge/health
+[RimPlayerBridge] AddRoute POST /api/extensions/rimplayer-bridge/naming/faction
+[RimPlayerBridge] AddRoute POST /api/extensions/rimplayer-bridge/naming/settlement
+[RimPlayerBridge] AddRoute POST /api/extensions/rimplayer-bridge/naming/faction-and-settlement
+[RimPlayerBridge] AddRoute GET /extensions/rimplayer-bridge/health
+[RimPlayerBridge] AddRoute POST /extensions/rimplayer-bridge/naming/faction
+[RimPlayerBridge] AddRoute POST /extensions/rimplayer-bridge/naming/settlement
+[RimPlayerBridge] AddRoute POST /extensions/rimplayer-bridge/naming/faction-and-settlement
+[RimPlayerBridge] AddRoute GET /api/extensions/rimplayer-test/health
+[RimPlayerBridge] AddRoute POST /api/extensions/rimplayer-test/clear-raid
+[RimPlayerBridge] AddRoute POST /api/extensions/rimplayer-test/injure
+[RimPlayerBridge] AddRoute POST /api/extensions/rimplayer-test/fire
+[RimPlayerBridge] AddRoute POST /api/extensions/rimplayer-test/extinguish-fire
+[RimPlayerBridge] AddRoute GET /api/extensions/rimplayer-test/fires
+[RimPlayerBridge] AddRoute POST /api/extensions/rimplayer-test/food-deplete
+[RimPlayerBridge] AddRoute POST /api/extensions/rimplayer-test/clear-manhunters
+[RimPlayerBridge] AddRoute POST /api/extensions/rimplayer-test/set-temperature
+[RimPlayerBridge] AddRoute POST /api/extensions/rimplayer-test/clear-temperature
+[RimPlayerBridge] AddRoute POST /api/extensions/rimplayer-test/create-power-fixture
+[RimPlayerBridge] AddRoute POST /api/extensions/rimplayer-test/destroy-power-fixture
+[RimPlayerBridge] AddRoute POST /api/extensions/rimplayer-test/create-temperature-shelter-fixture
+[RimPlayerBridge] AddRoute POST /api/extensions/rimplayer-test/destroy-temperature-shelter-fixture
+[RimPlayerBridge] AddRoute GET /extensions/rimplayer-test/health
+[RimPlayerBridge] AddRoute POST /extensions/rimplayer-test/clear-raid
+[RimPlayerBridge] AddRoute POST /extensions/rimplayer-test/injure
+[RimPlayerBridge] AddRoute POST /extensions/rimplayer-test/fire
+[RimPlayerBridge] AddRoute POST /extensions/rimplayer-test/extinguish-fire
+[RimPlayerBridge] AddRoute GET /extensions/rimplayer-test/fires
+[RimPlayerBridge] AddRoute POST /extensions/rimplayer-test/food-deplete
+[RimPlayerBridge] AddRoute POST /extensions/rimplayer-test/clear-manhunters
+[RimPlayerBridge] AddRoute POST /extensions/rimplayer-test/set-temperature
+[RimPlayerBridge] AddRoute POST /extensions/rimplayer-test/clear-temperature
+[RimPlayerBridge] AddRoute POST /extensions/rimplayer-test/create-power-fixture
+[RimPlayerBridge] AddRoute POST /extensions/rimplayer-test/destroy-power-fixture
+[RimPlayerBridge] AddRoute POST /extensions/rimplayer-test/create-temperature-shelter-fixture
+[RimPlayerBridge] AddRoute POST /extensions/rimplayer-test/destroy-temperature-shelter-fixture
+[RimPlayerBridge] Extension registered via ApiServer.Start postfix hasBridge=True
+Unloading 5 Unused Serialized files (Serialized files now loaded: 4)
+UnloadTime: 0.399200 ms
+
+Unloading 55 unused Assets to reduce memory usage. Loaded Objects now: 22610.
+Total: 223.066800 ms (FindLiveObjects: 0.889300 ms CreateObjectMapping: 0.842800 ms MarkObjects: 221.097000 ms  DeleteObjects: 0.236700 ms)
+
+Loading game from file night1_A with mods:
+  - brrainz.harmony
+  - Ludeon.RimWorld
+  - Ludeon.RimWorld.Royalty
+  - Ludeon.RimWorld.Ideology
+  - Ludeon.RimWorld.Biotech
+  - Ludeon.RimWorld.Anomaly
+  - RedEyeDev.RIMAPI
+  - rimplayer.bridge
+WealthWatcher recount in game mode MapInitializing 
+(Filename: C:\buildslave\unity\build\Runtime/Export/Debug/Debug.bindings.h Line: 39)
+
+Unloading 0 Unused Serialized files (Serialized files now loaded: 4)
+
+Unloading 1 unused Assets to reduce memory usage. Loaded Objects now: 27500.
+Total: 279.536100 ms (FindLiveObjects: 1.133200 ms CreateObjectMapping: 0.730700 ms MarkObjects: 277.525200 ms  DeleteObjects: 0.145900 ms)
+
+Shutting down API server...
+Setting up 8 worker threads for Enlighten.
+  Thread -> id: 1fd0 -> priority: 1 
+  Thread -> id: 6e2c -> priority: 1 
+  Thread -> id: 6170 -> priority: 1 
+  Thread -> id: 8910 -> priority: 1 
+  Thread -> id: 6bd4 -> priority: 1 
+  Thread -> id: 13d00 -> priority: 1 
+  Thread -> id: 1600 -> priority: 1 
+  Thread -> id: 132bc -> priority: 1 
+
+=== controller rimplayer.log ===
+ve=nightdlgi_B last=safe_hunt:DEFERRED_PAUSED_UNKNOWN wd=None
+2026-09-29 21:52:49,402 INFO rimplayer.loop d5 t351141 spd=0 pop=2 food=7.6d temp=4.856523 hostiles=0 med=0 intent=safe_hunt:DEFERRED_PAUSED_UNKNOWN strategy=Early work assignment route=needle needle=0.4955 ai=hybrid save=nightdlgi_B last=safe_hunt:DEFERRED_PAUSED_UNKNOWN wd=None
+2026-09-29 21:52:51,641 INFO rimplayer.loop d5 t351141 spd=0 pop=2 food=7.6d temp=4.856523 hostiles=0 med=0 intent=safe_hunt:DEFERRED_PAUSED_UNKNOWN strategy=Early work assignment route=needle needle=0.4955 ai=hybrid save=nightdlgi_B last=safe_hunt:DEFERRED_PAUSED_UNKNOWN wd=None
+2026-09-29 21:52:53,856 INFO rimplayer.loop d5 t351141 spd=0 pop=2 food=7.6d temp=4.856523 hostiles=0 med=0 intent=safe_hunt:DEFERRED_PAUSED_UNKNOWN strategy=Early work assignment route=needle needle=0.4955 ai=hybrid save=nightdlgi_B last=safe_hunt:DEFERRED_PAUSED_UNKNOWN wd=None
+2026-09-29 21:52:56,096 INFO rimplayer.loop d5 t351141 spd=0 pop=2 food=7.6d temp=4.856523 hostiles=0 med=0 intent=safe_hunt:DEFERRED_PAUSED_UNKNOWN strategy=Early work assignment route=needle needle=0.4955 ai=hybrid save=nightdlgi_B last=safe_hunt:DEFERRED_PAUSED_UNKNOWN wd=None
+2026-09-29 21:52:58,335 INFO rimplayer.loop d5 t351141 spd=0 pop=2 food=7.6d temp=4.856523 hostiles=0 med=0 intent=safe_hunt:DEFERRED_PAUSED_UNKNOWN strategy=Early work assignment route=needle needle=0.4955 ai=hybrid save=nightdlgi_B last=safe_hunt:DEFERRED_PAUSED_UNKNOWN wd=None
+2026-09-29 21:53:00,655 INFO rimplayer.loop d5 t351141 spd=0 pop=2 food=7.6d temp=4.856523 hostiles=0 med=0 intent=safe_hunt:DEFERRED_PAUSED_UNKNOWN strategy=Early work assignment route=needle needle=0.4955 ai=hybrid save=nightdlgi_B last=safe_hunt:DEFERRED_PAUSED_UNKNOWN wd=None
+2026-09-29 21:53:02,987 INFO rimplayer.loop d5 t351141 spd=0 pop=2 food=7.6d temp=4.856523 hostiles=0 med=0 intent=safe_hunt:DEFERRED_PAUSED_UNKNOWN strategy=Early work assignment route=needle needle=0.4955 ai=hybrid save=nightdlgi_B last=safe_hunt:DEFERRED_PAUSED_UNKNOWN wd=None
+2026-09-29 21:53:05,284 INFO rimplayer.loop d5 t351141 spd=0 pop=2 food=7.6d temp=4.856523 hostiles=0 med=0 intent=safe_hunt:DEFERRED_PAUSED_UNKNOWN strategy=Early work assignment route=needle needle=0.4955 ai=hybrid save=nightdlgi_B last=safe_hunt:DEFERRED_PAUSED_UNKNOWN wd=None
+2026-09-29 21:53:07,493 INFO rimplayer.loop d5 t351141 spd=0 pop=2 food=7.6d temp=4.856523 hostiles=0 med=0 intent=safe_hunt:DEFERRED_PAUSED_UNKNOWN strategy=Early work assignment route=needle needle=0.4955 ai=hybrid save=nightdlgi_B last=safe_hunt:DEFERRED_PAUSED_UNKNOWN wd=None
+2026-09-29 21:53:09,696 INFO rimplayer.loop d5 t351141 spd=0 pop=2 food=7.6d temp=4.856523 hostiles=0 med=0 intent=safe_hunt:DEFERRED_PAUSED_UNKNOWN strategy=Early work assignment route=needle needle=0.4955 ai=hybrid save=nightdlgi_B last=safe_hunt:DEFERRED_PAUSED_UNKNOWN wd=None
+2026-09-29 21:53:11,902 INFO rimplayer.loop d5 t351141 spd=0 pop=2 food=7.6d temp=4.856523 hostiles=0 med=0 intent=safe_hunt:DEFERRED_PAUSED_UNKNOWN strategy=Early work assignment route=needle needle=0.4955 ai=hybrid save=nightdlgi_B last=safe_hunt:DEFERRED_PAUSED_UNKNOWN wd=None
+2026-09-29 21:53:14,098 INFO rimplayer.loop d5 t351141 spd=0 pop=2 food=7.6d temp=4.856523 hostiles=0 med=0 intent=safe_hunt:DEFERRED_PAUSED_UNKNOWN strategy=Early work assignment route=needle needle=0.4955 ai=hybrid save=nightdlgi_B last=safe_hunt:DEFERRED_PAUSED_UNKNOWN wd=None
+2026-09-29 21:53:16,336 INFO rimplayer.loop d5 t351141 spd=0 pop=2 food=7.6d temp=4.856523 hostiles=0 med=0 intent=safe_hunt:DEFERRED_PAUSED_UNKNOWN strategy=Early work assignment route=needle needle=0.4955 ai=hybrid save=nightdlgi_B last=safe_hunt:DEFERRED_PAUSED_UNKNOWN wd=None
+2026-09-29 21:53:18,550 INFO rimplayer.loop d5 t351141 spd=0 pop=2 food=7.6d temp=4.856523 hostiles=0 med=0 intent=safe_hunt:DEFERRED_PAUSED_UNKNOWN strategy=Early work assignment route=needle needle=0.4955 ai=hybrid save=nightdlgi_B last=safe_hunt:DEFERRED_PAUSED_UNKNOWN wd=None
+2026-09-29 21:53:20,766 INFO rimplayer.loop d5 t351141 spd=0 pop=2 food=7.6d temp=4.856523 hostiles=0 med=0 intent=safe_hunt:DEFERRED_PAUSED_UNKNOWN strategy=Early work assignment route=needle needle=0.4955 ai=hybrid save=nightdlgi_B last=safe_hunt:DEFERRED_PAUSED_UNKNOWN wd=None
+2026-09-29 21:53:22,951 INFO rimplayer.loop d5 t351141 spd=0 pop=2 food=7.6d temp=4.856523 hostiles=0 med=0 intent=safe_hunt:DEFERRED_PAUSED_UNKNOWN strategy=Early work assignment route=needle needle=0.4955 ai=hybrid save=nightdlgi_B last=safe_hunt:DEFERRED_PAUSED_UNKNOWN wd=None
+2026-09-29 21:53:25,137 INFO rimplayer.loop d5 t351141 spd=0 pop=2 food=7.6d temp=4.856523 hostiles=0 med=0 intent=safe_hunt:DEFERRED_PAUSED_UNKNOWN strategy=Early work assignment route=needle needle=0.4955 ai=hybrid save=nightdlgi_B last=safe_hunt:DEFERRED_PAUSED_UNKNOWN wd=None
+2026-09-29 21:53:27,343 INFO rimplayer.loop d5 t351141 spd=0 pop=2 food=7.6d temp=4.856523 hostiles=0 med=0 intent=safe_hunt:DEFERRED_PAUSED_UNKNOWN strategy=Early work assignment route=needle needle=0.4955 ai=hybrid save=nightdlgi_B last=safe_hunt:DEFERRED_PAUSED_UNKNOWN wd=None
+2026-09-29 21:53:29,559 INFO rimplayer.loop d5 t351141 spd=0 pop=2 food=7.6d temp=4.856523 hostiles=0 med=0 intent=safe_hunt:DEFERRED_PAUSED_UNKNOWN strategy=Early work assignment route=needle needle=0.4955 ai=hybrid save=nightdlgi_B last=safe_hunt:DEFERRED_PAUSED_UNKNOWN wd=None
+2026-09-29 21:53:31,773 INFO rimplayer.loop d5 t351141 spd=0 pop=2 food=7.6d temp=4.856523 hostiles=0 med=0 intent=safe_hunt:DEFERRED_PAUSED_UNKNOWN strategy=Early work assignment route=needle needle=0.4955 ai=hybrid save=nightdlgi_B last=safe_hunt:DEFERRED_PAUSED_UNKNOWN wd=None
+2026-09-29 21:53:33,976 INFO rimplayer.loop d5 t351141 spd=0 pop=2 food=7.6d temp=4.856523 hostiles=0 med=0 intent=safe_hunt:DEFERRED_PAUSED_UNKNOWN strategy=Early work assignment route=needle needle=0.4955 ai=hybrid save=nightdlgi_B last=safe_hunt:DEFERRED_PAUSED_UNKNOWN wd=None
+2026-09-29 21:53:34,857 INFO rimplayer.stall_incident stall_incident_begin id=stall_351141_ba7ae874f5 tick=351141 visible=POPUP_VISIBLE capture_ok=True
+2026-09-29 21:53:46,377 INFO rimplayer.lifecycle stall_visual_forensics frames=4 truncated=False machine=RIMAPI_FORCE_PAUSE_WINDOW
+2026-09-29 21:53:46,377 INFO rimplayer.lifecycle queue recovery backoff 0.0s last=GET /api/v1/map/creatures/summary mutation=False
+2026-09-29 21:53:47,243 INFO rimplayer.lifecycle recovery_telemetry recovery_level=blocking_dialog incident_class=BLOCKING_DIALOG restart_attempted=False save_loaded=False tick_before=351141 tick_after=351141 verified_progress=False paused=True speed=0 pause_owner=None blocking_dialog_types=['Dialog_NodeTree']
+2026-09-29 21:53:49,191 INFO rimplayer.loop provider fence active stall=True recovery=False; skip council/OpenRouter
+2026-09-29 21:53:49,439 INFO rimplayer.loop d5 t351141 spd=0 pop=2 food=7.6d temp=4.856523 hostiles=0 med=0 intent=safe_hunt:DEFERRED_PAUSED_UNKNOWN strategy=Early work assignment route=needle needle=0.4955 ai=hybrid save=nightdlgi_B last=safe_hunt:DEFERRED_PAUSED_UNKNOWN wd=None
+2026-09-29 21:54:01,257 INFO rimplayer.lifecycle stall_visual_forensics frames=4 truncated=False machine=RIMAPI_FORCE_PAUSE_WINDOW
+2026-09-29 21:54:01,257 INFO rimplayer.lifecycle queue recovery backoff 0.0s last=GET /api/v1/map/creatures/summary mutation=False
+2026-09-29 21:54:02,112 INFO rimplayer.lifecycle recovery_telemetry recovery_level=blocking_dialog incident_class=BLOCKING_DIALOG restart_attempted=False save_loaded=False tick_before=351141 tick_after=351141 verified_progress=False paused=True speed=0 pause_owner=None blocking_dialog_types=['Dialog_NodeTree']
+2026-09-29 21:54:04,088 INFO rimplayer.loop provider fence active stall=True recovery=False; skip council/OpenRouter
+2026-09-29 21:54:04,331 INFO rimplayer.loop d5 t351141 spd=0 pop=2 food=7.6d temp=4.856523 hostiles=0 med=0 intent=safe_hunt:DEFERRED_PAUSED_UNKNOWN strategy=Early work assignment route=needle needle=0.4955 ai=hybrid save=nightdlgi_B last=safe_hunt:DEFERRED_PAUSED_UNKNOWN wd=None
+2026-09-29 21:54:16,109 INFO rimplayer.lifecycle stall_visual_forensics frames=4 truncated=False machine=RIMAPI_FORCE_PAUSE_WINDOW
+2026-09-29 21:54:16,109 INFO rimplayer.lifecycle queue recovery backoff 0.0s last=GET /api/v1/map/creatures/summary mutation=False
+2026-09-29 21:54:16,965 INFO rimplayer.lifecycle recovery_telemetry recovery_level=blocking_dialog incident_class=BLOCKING_DIALOG restart_attempted=False save_loaded=False tick_before=351141 tick_after=351141 verified_progress=False paused=True speed=0 pause_owner=None blocking_dialog_types=['Dialog_NodeTree']
+2026-09-29 21:54:18,941 INFO rimplayer.loop provider fence active stall=True recovery=False; skip council/OpenRouter
+2026-09-29 21:54:19,184 INFO rimplayer.loop d5 t351141 spd=0 pop=2 food=7.6d temp=4.856523 hostiles=0 med=0 intent=safe_hunt:DEFERRED_PAUSED_UNKNOWN strategy=Early work assignment route=needle needle=0.4955 ai=hybrid save=nightdlgi_B last=safe_hunt:DEFERRED_PAUSED_UNKNOWN wd=None
+2026-09-29 21:54:31,006 INFO rimplayer.lifecycle stall_visual_forensics frames=4 truncated=False machine=RIMAPI_FORCE_PAUSE_WINDOW
+2026-09-29 21:54:31,006 INFO rimplayer.lifecycle queue recovery backoff 0.0s last=GET /api/v1/map/creatures/summary mutation=False
+2026-09-29 21:54:31,853 INFO rimplayer.lifecycle recovery_telemetry recovery_level=blocking_dialog incident_class=BLOCKING_DIALOG restart_attempted=False save_loaded=False tick_before=351141 tick_after=351141 verified_progress=False paused=True speed=0 pause_owner=None blocking_dialog_types=['Dialog_NodeTree']
+2026-09-29 21:54:33,803 INFO rimplayer.loop provider fence active stall=True recovery=False; skip council/OpenRouter
+2026-09-29 21:54:34,051 INFO rimplayer.loop d5 t351141 spd=0 pop=2 food=7.6d temp=4.856523 hostiles=0 med=0 intent=safe_hunt:DEFERRED_PAUSED_UNKNOWN strategy=Early work assignment route=needle needle=0.4955 ai=hybrid save=nightdlgi_B last=safe_hunt:DEFERRED_PAUSED_UNKNOWN wd=None
+2026-09-29 21:54:45,797 INFO rimplayer.lifecycle stall_visual_forensics frames=4 truncated=False machine=RIMAPI_FORCE_PAUSE_WINDOW
+2026-09-29 21:54:45,798 INFO rimplayer.lifecycle queue recovery backoff 0.0s last=GET /api/v1/map/creatures/summary mutation=False
+2026-09-29 21:54:46,630 INFO rimplayer.lifecycle recovery_telemetry recovery_level=blocking_dialog incident_class=BLOCKING_DIALOG restart_attempted=False save_loaded=False tick_before=351141 tick_after=351141 verified_progress=False paused=True speed=0 pause_owner=None blocking_dialog_types=['Dialog_NodeTree']
+2026-09-29 21:54:48,620 INFO rimplayer.loop provider fence active stall=True recovery=False; skip council/OpenRouter
+2026-09-29 21:54:48,950 INFO rimplayer.loop d5 t351141 spd=0 pop=2 food=7.6d temp=4.856523 hostiles=0 med=0 intent=safe_hunt:DEFERRED_PAUSED_UNKNOWN strategy=Early work assignment route=needle needle=0.4955 ai=hybrid save=nightdlgi_B last=safe_hunt:DEFERRED_PAUSED_UNKNOWN wd=None
+2026-09-29 21:55:00,811 INFO rimplayer.lifecycle stall_visual_forensics frames=4 truncated=False machine=RIMAPI_FORCE_PAUSE_WINDOW
+2026-09-29 21:55:00,811 INFO rimplayer.lifecycle queue recovery backoff 0.0s last=GET /api/v1/map/creatures/summary mutation=False
+2026-09-29 21:55:01,690 INFO rimplayer.lifecycle recovery_telemetry recovery_level=blocking_dialog incident_class=BLOCKING_DIALOG restart_attempted=False save_loaded=False tick_before=351141 tick_after=351141 verified_progress=False paused=True speed=0 pause_owner=None blocking_dialog_types=['Dialog_NodeTree']
+2026-09-29 21:55:03,630 INFO rimplayer.loop provider fence active stall=True recovery=False; skip council/OpenRouter
+2026-09-29 21:55:03,881 INFO rimplayer.loop d5 t351141 spd=0 pop=2 food=7.6d temp=4.856523 hostiles=0 med=0 intent=safe_hunt:DEFERRED_PAUSED_UNKNOWN strategy=Early work assignment route=needle needle=0.4955 ai=hybrid save=nightdlgi_B last=safe_hunt:DEFERRED_PAUSED_UNKNOWN wd=None

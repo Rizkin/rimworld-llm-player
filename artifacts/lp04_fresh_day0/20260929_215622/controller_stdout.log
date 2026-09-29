@@ -1,0 +1,36 @@
+2026-09-29 21:57:52,335 INFO rimplayer.launcher isolated savedatafolder=D:\Rim_worldplayer\runtime\rimworld_data provenance=BOT_DISPOSABLE_TEST
+2026-09-29 21:57:52,518 INFO rimplayer.lifecycle attaching to running RimWorld process
+2026-09-29 21:57:52,878 INFO rimplayer.lifecycle window policy run_in_background=True focus_called=False foreground=False
+2026-09-29 21:57:53,168 INFO rimplayer.observer map playable program_state=Playing tick=374940 map_id=0
+2026-09-29 21:57:53,869 INFO rimplayer.observer map playable program_state=Playing tick=375193 map_id=0
+2026-09-29 21:57:58,227 INFO rimplayer.lifecycle main menu program_state=NotInitialized before start_game tile=100781
+2026-09-29 21:57:59,623 INFO rimplayer.lifecycle start_game tile=100781 posted=ACCEPTED_PENDING difficulty_name=Medium error=None
+2026-09-29 21:57:59,694 INFO rimplayer.observer waiting for playable map maps_empty=true
+2026-09-29 21:58:03,829 INFO rimplayer.observer waiting for playable map program_state=MapInitializing map_id=0 backoff=8.0
+2026-09-29 21:58:12,113 INFO rimplayer.observer map playable program_state=Playing tick=63 map_id=0
+2026-09-29 21:58:12,353 INFO rimplayer.lifecycle start_game states=['playing', 'notinitialized', 'mapinitializing', 'playing'] tile_expected=100781 tile_actual=100781 map_id=0
+2026-09-29 21:58:12,589 INFO rimplayer.observer map playable program_state=Playing tick=92 map_id=0
+2026-09-29 21:58:16,695 INFO rimplayer.planner.needle Needle 3 loaded status=REAL_LOCAL_AI_16L weights=D:\Rim_worldplayer\runtime\models\needle3_16L.cact layers=16
+2026-09-29 21:58:17,264 INFO rimplayer.loop intelligence startup refresh snapshot=4bce1bb6-68bc-4efc-be92-ce7da04bc755 rows=16 ms=41.6
+2026-09-29 21:58:17,994 WARNING rimplayer.executor API refused POST /api/v1/colonist/work-priority: Cannot set priority for disabled work type Hunting on pawn Andy
+2026-09-29 21:58:22,240 INFO rimplayer.loop d0 t2364 spd=1 pop=3 food=0.0d temp=16.5089817 hostiles=0 med=0 intent=set_work_priority:SUCCESS strategy=deterministic route=none needle=None ai=needle save=nightlp4_A last=set_work_priority:SUCCESS wd=None
+2026-09-29 21:58:23,669 INFO rimplayer.farm growing zone check checked:not_clear key=food-expand-crops:farm_A
+2026-09-29 21:58:24,383 WARNING rimplayer.executor refused intent 391376dc-1b0d-4ff7-af1e-da9b010f5eb9 before send: GROWING_ZONE_CHECK_NOT_CLEAR
+2026-09-29 21:58:47,884 INFO rimplayer.loop d0 t11678 spd=1 pop=3 food=0.0d temp=21.98697 hostiles=0 med=0 intent=set_work_priority:SUCCESS strategy=deterministic route=none needle=None ai=needle save=nightlp4_A last=set_work_priority:SUCCESS wd=None
+2026-09-29 21:58:51,652 INFO rimplayer.loop d0 t13366 spd=1 pop=3 food=0.0d temp=23.05487 hostiles=0 med=0 intent=tree_harvest:ACCEPTED_PENDING strategy=deterministic route=none needle=None ai=needle save=nightlp4_A last=tree_harvest:ACCEPTED_PENDING wd=None
+2026-09-29 21:58:56,137 INFO rimplayer.loop d0 t14980 spd=1 pop=3 food=10.9d temp=24.023056 hostiles=0 med=0 intent=tree_harvest:ALREADY_SATISFIED strategy=deterministic route=none needle=None ai=needle save=nightlp4_A last=tree_harvest:ALREADY_SATISFIED wd=None
+2026-09-29 21:58:58,331 INFO rimplayer.loop d0 t15773 spd=1 pop=3 food=10.9d temp=24.458519 hostiles=0 med=0 intent=tree_harvest:ALREADY_SATISFIED strategy=deterministic route=none needle=None ai=needle save=nightlp4_A last=tree_harvest:ALREADY_SATISFIED wd=None
+2026-09-29 21:59:00,530 INFO rimplayer.loop d0 t16565 spd=1 pop=3 food=10.9d temp=24.869669 hostiles=0 med=0 intent=tree_harvest:ALREADY_SATISFIED strategy=deterministic route=none needle=None ai=needle save=nightlp4_A last=tree_harvest:ALREADY_SATISFIED wd=None
+2026-09-29 21:59:00,536 INFO rimplayer.loop operational planning tick=16565 needle=REAL_LOCAL_AI_16L reason=scheduled (async, no pause)
+2026-09-29 21:59:04,196 INFO rimplayer.loop d0 t17886 spd=1 pop=3 food=10.9d temp=25.5017147 hostiles=0 med=0 intent=tree_harvest:ALREADY_SATISFIED strategy=Early work assignment route=needle needle=0.3763 ai=needle save=nightlp4_A last=tree_harvest:ALREADY_SATISFIED wd=None
+2026-09-29 21:59:06,379 INFO rimplayer.loop d0 t18672 spd=1 pop=3 food=10.9d temp=25.8570614 hostiles=0 med=0 intent=tree_harvest:ALREADY_SATISFIED strategy=Early work assignment route=needle needle=0.3763 ai=needle save=nightlp4_A last=tree_harvest:ALREADY_SATISFIED wd=None
+2026-09-29 21:59:09,095 WARNING rimplayer.loop watchdog PENDING_ACTIONS_PAST_HORIZON: reconciled 1 overdue pending
+2026-09-29 21:59:09,316 INFO rimplayer.loop d0 t19464 spd=1 pop=3 food=10.3d temp=26.15113 hostiles=0 med=0 intent=tree_harvest:ALREADY_SATISFIED strategy=Early work assignment route=needle needle=0.3763 ai=needle save=nightlp4_A last=tree_harvest:ALREADY_SATISFIED wd=None
+2026-09-29 21:59:11,302 WARNING rimplayer.loop watchdog PENDING_ACTIONS_PAST_HORIZON: reconciled 1 overdue pending
+2026-09-29 21:59:11,520 INFO rimplayer.loop d0 t20519 spd=1 pop=3 food=10.3d temp=26.4798 hostiles=0 med=0 intent=tree_harvest:ALREADY_SATISFIED strategy=Early work assignment route=needle needle=0.3763 ai=needle save=nightlp4_A last=tree_harvest:ALREADY_SATISFIED wd=None
+2026-09-29 21:59:13,713 INFO rimplayer.loop d0 t21311 spd=1 pop=3 food=10.3d temp=26.6859665 hostiles=0 med=0 intent=tree_harvest:ALREADY_SATISFIED strategy=Early work assignment route=needle needle=0.3763 ai=needle save=nightlp4_A last=tree_harvest:ALREADY_SATISFIED wd=None
+2026-09-29 21:59:15,905 INFO rimplayer.loop d0 t22097 spd=1 pop=3 food=10.3d temp=26.8621788 hostiles=0 med=0 intent=tree_harvest:ALREADY_SATISFIED strategy=Early work assignment route=needle needle=0.3763 ai=needle save=nightlp4_A last=tree_harvest:ALREADY_SATISFIED wd=None
+2026-09-29 21:59:18,097 INFO rimplayer.loop d0 t22890 spd=1 pop=3 food=10.3d temp=26.9818764 hostiles=0 med=0 intent=tree_harvest:ALREADY_SATISFIED strategy=Early work assignment route=needle needle=0.3763 ai=needle save=nightlp4_A last=tree_harvest:ALREADY_SATISFIED wd=None
+2026-09-29 21:59:20,284 INFO rimplayer.loop d0 t23676 spd=1 pop=3 food=10.3d temp=27.0582523 hostiles=0 med=0 intent=tree_harvest:ALREADY_SATISFIED strategy=Early work assignment route=needle needle=0.3763 ai=needle save=nightlp4_A last=tree_harvest:ALREADY_SATISFIED wd=None
+2026-09-29 21:59:22,476 INFO rimplayer.loop d0 t24462 spd=1 pop=3 food=10.3d temp=27.0906143 hostiles=0 med=0 intent=tree_harvest:ALREADY_SATISFIED strategy=Early work assignment route=needle needle=0.3763 ai=needle save=nightlp4_A last=tree_harvest:ALREADY_SATISFIED wd=None
+2026-09-29 21:59:24,712 INFO rimplayer.loop d0 t25254 spd=1 pop=3 food=10.3d temp=27.0785942 hostiles=0 med=0 intent=tree_harvest:ALREADY_SATISFIED strategy=Early work assignment route=needle needle=0.3763 ai=needle save=nightlp4_A last=tree_harvest:ALREADY_SATISFIED wd=None

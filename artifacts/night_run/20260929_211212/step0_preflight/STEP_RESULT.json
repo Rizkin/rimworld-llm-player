@@ -1,0 +1,23 @@
+{
+  "evidence": [
+    "artifacts/night_run/20260929_211212/step0_preflight/PREFLIGHT.json",
+    "artifacts/night_run/20260929_211212/step0_preflight/TPS_GATE.json"
+  ],
+  "tps_gate": {
+    "exit_code": 0,
+    "evidence": "artifacts/night_run/20260929_211212/step0_preflight/TPS_gate.json",
+    "decision": "PASS",
+    "tps": 360.0,
+    "window_s": 75.53,
+    "ticks": 27190,
+    "segment_tps_min": 359.8,
+    "segment_tps_max": 360.2,
+    "set_speed_result": "SUCCESS",
+    "error": null
+  },
+  "verdict": "PASS",
+  "reason": "preflight clean; TPS 360.0 >= 300.0",
+  "wall_s": 145.1,
+  "budget_s": 1500.0,
+  "over_budget": false
+}

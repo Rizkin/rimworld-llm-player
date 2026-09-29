@@ -1,0 +1,5 @@
+{"utc": "2026-09-29T16:36:51.275253+00:00", "event": "night_begin", "dry_run": false, "steps": [0, 1], "out": "artifacts/night_run/20260929_220650"}
+{"utc": "2026-09-29T16:36:51.279936+00:00", "event": "step_begin", "step": 0, "key": "preflight", "budget_min": 25.0}
+{"utc": "2026-09-29T16:39:17.264506+00:00", "event": "step_end", "step": 0, "verdict": "PASS", "reason": "preflight clean; TPS 360.0 >= 300.0"}
+{"utc": "2026-09-29T16:39:17.264917+00:00", "event": "step_begin", "step": 1, "key": "commitments", "budget_min": 55.0}
+{"utc": "2026-09-29T17:10:59.784672+00:00", "event": "step_end", "step": 1, "verdict": "FAIL", "reason": "N3 no EXPLICIT slot link reached a satisfied outcome"}

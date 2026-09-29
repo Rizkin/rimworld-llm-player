@@ -1,0 +1,495 @@
+{
+  "alerts": [
+    {
+      "label": "Toxic buildup",
+      "normalized_kind": "UNKNOWN_RIMWORLD_ALERT",
+      "explanation": "These colonists have serious toxic buildup:\n\n - Winnie\n\nMove them away from toxic sources.\n\nToxic buildup can be caused by many things including toxic fallout, tox gas, and polluted terrain.",
+      "first_seen_tick": 373188,
+      "last_seen_tick": 428087,
+      "cleared_tick": 428087,
+      "active": 0
+    },
+    {
+      "label": "Low food",
+      "normalized_kind": "FOOD_LOW",
+      "explanation": "You are dangerously low on food.\n\n    Full bars worth of food in storage: 0\n    Colonists and prisoners getting food: 2\n    Days worth of food in storage: 0\n\nGrow, buy, find, or kill some food.",
+      "first_seen_tick": 373188,
+      "last_seen_tick": 834309,
+      "cleared_tick": null,
+      "active": 1
+    },
+    {
+      "label": "1 colonists idle",
+      "normalized_kind": "IDLE",
+      "explanation": "These colonists are wandering idly:\n  - Speedy\n\nYou should probably find them something productive to do.",
+      "first_seen_tick": 373188,
+      "last_seen_tick": 383091,
+      "cleared_tick": 383091,
+      "active": 0
+    },
+    {
+      "label": "Low medicine",
+      "normalized_kind": "UNKNOWN_RIMWORLD_ALERT",
+      "explanation": "You have no medicine left in storage.\n\nBuy more medicine from traders.",
+      "first_seen_tick": 373188,
+      "last_seen_tick": 834309,
+      "cleared_tick": null,
+      "active": 1
+    },
+    {
+      "label": "Need warm clothes",
+      "normalized_kind": "UNKNOWN_RIMWORLD_ALERT",
+      "explanation": "At least 1 of your colonists will lack warm clothes when the cold season comes.\n\nThe outdoor temperature is going to reach -13C.\n\nYou can tailor warm clothes at the tailoring bench, or buy them from traders.",
+      "first_seen_tick": 373188,
+      "last_seen_tick": 599552,
+      "cleared_tick": 599552,
+      "active": 0
+    },
+    {
+      "label": "Colonist left unburied",
+      "normalized_kind": "UNBURIED",
+      "explanation": "A colonist is left unburied.\n\nThis may negatively affect your colonists' mood.",
+      "first_seen_tick": 373188,
+      "last_seen_tick": 833632,
+      "cleared_tick": 833632,
+      "active": 0
+    },
+    {
+      "label": "Hunter lacks suitable weapon",
+      "normalized_kind": "UNKNOWN_RIMWORLD_ALERT",
+      "explanation": "A colonist is assigned to work as a hunter but does not have a ranged weapon appropriate for hunting.\n\nThey will not hunt until they are carrying an appropriate weapon.\n\nThe following colonists are assigned as hunters and need suitable ranged weapons:\n  - Winnie",
+      "first_seen_tick": 373188,
+      "last_seen_tick": 393824,
+      "cleared_tick": 393824,
+      "active": 0
+    },
+    {
+      "label": "Need meal source",
+      "normalized_kind": "NO_FOOD_SOURCE",
+      "explanation": "You have no way of preparing proper meals from raw food.\n\nBuild a stove, campfire, or nutrient dispenser.\n\n(It cannot be in a prison cell, otherwise colonists cannot use it.)",
+      "first_seen_tick": 373188,
+      "last_seen_tick": 834309,
+      "cleared_tick": null,
+      "active": 1
+    },
+    {
+      "label": "Minor break risk",
+      "normalized_kind": "MENTAL_BREAK_RISK",
+      "explanation": "These colonists are in a poor mood and may have a minor mental break at any time:\n  - Winnie\r\n\r\nCheck these colonists' Needs tab to see what's bothering them.\n\nTo make colonists feel better, you can do things like make them fancy meals, give them more recreation hours per day an\u2026",
+      "first_seen_tick": 373188,
+      "last_seen_tick": 383091,
+      "cleared_tick": 383091,
+      "active": 0
+    },
+    {
+      "label": "2 colonists idle",
+      "normalized_kind": "IDLE",
+      "explanation": "These colonists are wandering idly:\n  - Winnie\r\n  - Speedy\n\nYou should probably find them something productive to do.",
+      "first_seen_tick": 383091,
+      "last_seen_tick": 386051,
+      "cleared_tick": 386051,
+      "active": 0
+    },
+    {
+      "label": "1 colonists idle",
+      "normalized_kind": "IDLE",
+      "explanation": "These colonists are wandering idly:\n  - Winnie\n\nYou should probably find them something productive to do.",
+      "first_seen_tick": 386051,
+      "last_seen_tick": 388668,
+      "cleared_tick": 388668,
+      "active": 0
+    },
+    {
+      "label": "2 colonists idle",
+      "normalized_kind": "IDLE",
+      "explanation": "These colonists are wandering idly:\n  - Winnie\r\n  - Speedy\n\nYou should probably find them something productive to do.",
+      "first_seen_tick": 388668,
+      "last_seen_tick": 395395,
+      "cleared_tick": 395395,
+      "active": 0
+    },
+    {
+      "label": "1 colonists idle",
+      "normalized_kind": "IDLE",
+      "explanation": "These colonists are wandering idly:\n  - Speedy\n\nYou should probably find them something productive to do.",
+      "first_seen_tick": 395395,
+      "last_seen_tick": 400682,
+      "cleared_tick": 400682,
+      "active": 0
+    },
+    {
+      "label": "1 colonists idle",
+      "normalized_kind": "IDLE",
+      "explanation": "These colonists are wandering idly:\n  - Winnie\n\nYou should probably find them something productive to do.",
+      "first_seen_tick": 415680,
+      "last_seen_tick": 428087,
+      "cleared_tick": 428087,
+      "active": 0
+    },
+    {
+      "label": "2 colonists idle",
+      "normalized_kind": "IDLE",
+      "explanation": "These colonists are wandering idly:\n  - Winnie\r\n  - Speedy\n\nYou should probably find them something productive to do.",
+      "first_seen_tick": 428087,
+      "last_seen_tick": 442412,
+      "cleared_tick": 442412,
+      "active": 0
+    },
+    {
+      "label": "Need research bench",
+      "normalized_kind": "UNKNOWN_RIMWORLD_ALERT",
+      "explanation": "You have an active research project 'recurve bow'. This project requires you to build a simple research bench.\n\n(Click to open research window)",
+      "first_seen_tick": 428087,
+      "last_seen_tick": 834309,
+      "cleared_tick": null,
+      "active": 1
+    },
+    {
+      "label": "1 colonists idle",
+      "normalized_kind": "IDLE",
+      "explanation": "These colonists are wandering idly:\n  - Speedy\n\nYou should probably find them something productive to do.",
+      "first_seen_tick": 442412,
+      "last_seen_tick": 460573,
+      "cleared_tick": 460573,
+      "active": 0
+    },
+    {
+      "label": "Minor break risk",
+      "normalized_kind": "MENTAL_BREAK_RISK",
+      "explanation": "These colonists are in a poor mood and may have a minor mental break at any time:\n  - Winnie\r\n\r\nCheck these colonists' Needs tab to see what's bothering them.\n\nTo make colonists feel better, you can do things like make them fancy meals, give them more recreation hours per day an\u2026",
+      "first_seen_tick": 445957,
+      "last_seen_tick": 457662,
+      "cleared_tick": 457662,
+      "active": 0
+    },
+    {
+      "label": "1 colonists idle",
+      "normalized_kind": "IDLE",
+      "explanation": "These colonists are wandering idly:\n  - Speedy\n\nYou should probably find them something productive to do.",
+      "first_seen_tick": 479904,
+      "last_seen_tick": 508750,
+      "cleared_tick": 508750,
+      "active": 0
+    },
+    {
+      "label": "Minor break risk",
+      "normalized_kind": "MENTAL_BREAK_RISK",
+      "explanation": "These colonists are in a poor mood and may have a minor mental break at any time:\n  - Winnie\r\n\r\nCheck these colonists' Needs tab to see what's bothering them.\n\nTo make colonists feel better, you can do things like make them fancy meals, give them more recreation hours per day an\u2026",
+      "first_seen_tick": 488392,
+      "last_seen_tick": 563776,
+      "cleared_tick": 563776,
+      "active": 0
+    },
+    {
+      "label": "Medical treatment needed",
+      "normalized_kind": "NEEDS_TREATMENT",
+      "explanation": "These people need medical treatment. Without it, they may die of their wounds, or their wounds may become permanent.\n  - Winnie\n\nTreat them by sending them to a medical bed.\n\n(First, assign a medical bed by selecting it and toggling it into a medical bed. Then, select the wounde\u2026",
+      "first_seen_tick": 493620,
+      "last_seen_tick": 503359,
+      "cleared_tick": 503359,
+      "active": 0
+    },
+    {
+      "label": "1 colonists idle",
+      "normalized_kind": "IDLE",
+      "explanation": "These colonists are wandering idly:\n  - Speedy\n\nYou should probably find them something productive to do.",
+      "first_seen_tick": 518779,
+      "last_seen_tick": 520676,
+      "cleared_tick": 520676,
+      "active": 0
+    },
+    {
+      "label": "1 colonists idle",
+      "normalized_kind": "IDLE",
+      "explanation": "These colonists are wandering idly:\n  - Speedy\n\nYou should probably find them something productive to do.",
+      "first_seen_tick": 547203,
+      "last_seen_tick": 565090,
+      "cleared_tick": 565090,
+      "active": 0
+    },
+    {
+      "label": "1 colonists idle",
+      "normalized_kind": "IDLE",
+      "explanation": "These colonists are wandering idly:\n  - Speedy\n\nYou should probably find them something productive to do.",
+      "first_seen_tick": 566111,
+      "last_seen_tick": 581673,
+      "cleared_tick": 581673,
+      "active": 0
+    },
+    {
+      "label": "Need warm clothes",
+      "normalized_kind": "UNKNOWN_RIMWORLD_ALERT",
+      "explanation": "All of your colonists will lack warm clothes when the cold season comes.\n\nThe outdoor temperature is going to reach -23C.\n\nYou can tailor warm clothes at the tailoring bench, or buy them from traders.",
+      "first_seen_tick": 599552,
+      "last_seen_tick": 833632,
+      "cleared_tick": 833632,
+      "active": 0
+    },
+    {
+      "label": "1 colonists idle",
+      "normalized_kind": "IDLE",
+      "explanation": "These colonists are wandering idly:\n  - Speedy\n\nYou should probably find them something productive to do.",
+      "first_seen_tick": 608642,
+      "last_seen_tick": 641648,
+      "cleared_tick": 641648,
+      "active": 0
+    },
+    {
+      "label": "1 colonists idle",
+      "normalized_kind": "IDLE",
+      "explanation": "These colonists are wandering idly:\n  - Speedy\n\nYou should probably find them something productive to do.",
+      "first_seen_tick": 659795,
+      "last_seen_tick": 669345,
+      "cleared_tick": 669345,
+      "active": 0
+    },
+    {
+      "label": "2 colonists idle",
+      "normalized_kind": "IDLE",
+      "explanation": "These colonists are wandering idly:\n  - Winnie\r\n  - Speedy\n\nYou should probably find them something productive to do.",
+      "first_seen_tick": 669345,
+      "last_seen_tick": 686487,
+      "cleared_tick": 686487,
+      "active": 0
+    },
+    {
+      "label": "1 colonists idle",
+      "normalized_kind": "IDLE",
+      "explanation": "These colonists are wandering idly:\n  - Winnie\n\nYou should probably find them something productive to do.",
+      "first_seen_tick": 686487,
+      "last_seen_tick": 688024,
+      "cleared_tick": 688024,
+      "active": 0
+    },
+    {
+      "label": "1 colonists idle",
+      "normalized_kind": "IDLE",
+      "explanation": "These colonists are wandering idly:\n  - Speedy\n\nYou should probably find them something productive to do.",
+      "first_seen_tick": 688024,
+      "last_seen_tick": 697226,
+      "cleared_tick": 697226,
+      "active": 0
+    },
+    {
+      "label": "2 colonists idle",
+      "normalized_kind": "IDLE",
+      "explanation": "These colonists are wandering idly:\n  - Winnie\r\n  - Speedy\n\nYou should probably find them something productive to do.",
+      "first_seen_tick": 697226,
+      "last_seen_tick": 700551,
+      "cleared_tick": 700551,
+      "active": 0
+    },
+    {
+      "label": "Minor break risk",
+      "normalized_kind": "MENTAL_BREAK_RISK",
+      "explanation": "These colonists are in a poor mood and may have a minor mental break at any time:\n  - Winnie\r\n\r\nCheck these colonists' Needs tab to see what's bothering them.\n\nTo make colonists feel better, you can do things like make them fancy meals, give them more recreation hours per day an\u2026",
+      "first_seen_tick": 697226,
+      "last_seen_tick": 743097,
+      "cleared_tick": 743097,
+      "active": 0
+    },
+    {
+      "label": "1 colonists idle",
+      "normalized_kind": "IDLE",
+      "explanation": "These colonists are wandering idly:\n  - Winnie\n\nYou should probably find them something productive to do.",
+      "first_seen_tick": 700551,
+      "last_seen_tick": 705322,
+      "cleared_tick": 705322,
+      "active": 0
+    },
+    {
+      "label": "2 colonists idle",
+      "normalized_kind": "IDLE",
+      "explanation": "These colonists are wandering idly:\n  - Winnie\r\n  - Speedy\n\nYou should probably find them something productive to do.",
+      "first_seen_tick": 728987,
+      "last_seen_tick": 746542,
+      "cleared_tick": 746542,
+      "active": 0
+    },
+    {
+      "label": "Medical treatment needed",
+      "normalized_kind": "NEEDS_TREATMENT",
+      "explanation": "These people need medical treatment. Without it, they may die of their wounds, or their wounds may become permanent.\n  - Winnie\n\nTreat them by sending them to a medical bed.\n\n(First, assign a medical bed by selecting it and toggling it into a medical bed. Then, select the wounde\u2026",
+      "first_seen_tick": 743097,
+      "last_seen_tick": 756254,
+      "cleared_tick": 756254,
+      "active": 0
+    },
+    {
+      "label": "1 colonists idle",
+      "normalized_kind": "IDLE",
+      "explanation": "These colonists are wandering idly:\n  - Winnie\n\nYou should probably find them something productive to do.",
+      "first_seen_tick": 746542,
+      "last_seen_tick": 747580,
+      "cleared_tick": 747580,
+      "active": 0
+    },
+    {
+      "label": "1 colonists idle",
+      "normalized_kind": "IDLE",
+      "explanation": "These colonists are wandering idly:\n  - Speedy\n\nYou should probably find them something productive to do.",
+      "first_seen_tick": 756254,
+      "last_seen_tick": 762142,
+      "cleared_tick": 762142,
+      "active": 0
+    },
+    {
+      "label": "1 colonists idle",
+      "normalized_kind": "IDLE",
+      "explanation": "These colonists are wandering idly:\n  - Winnie\n\nYou should probably find them something productive to do.",
+      "first_seen_tick": 768641,
+      "last_seen_tick": 772999,
+      "cleared_tick": 772999,
+      "active": 0
+    },
+    {
+      "label": "1 colonists idle",
+      "normalized_kind": "IDLE",
+      "explanation": "These colonists are wandering idly:\n  - Winnie\n\nYou should probably find them something productive to do.",
+      "first_seen_tick": 772999,
+      "last_seen_tick": 775539,
+      "cleared_tick": 775539,
+      "active": 0
+    },
+    {
+      "label": "1 colonists idle",
+      "normalized_kind": "IDLE",
+      "explanation": "These colonists are wandering idly:\n  - Winnie\n\nYou should probably find them something productive to do.",
+      "first_seen_tick": 777957,
+      "last_seen_tick": 781487,
+      "cleared_tick": 781487,
+      "active": 0
+    },
+    {
+      "label": "2 colonists idle",
+      "normalized_kind": "IDLE",
+      "explanation": "These colonists are wandering idly:\n  - Winnie\r\n  - Speedy\n\nYou should probably find them something productive to do.",
+      "first_seen_tick": 781487,
+      "last_seen_tick": 785371,
+      "cleared_tick": 785371,
+      "active": 0
+    },
+    {
+      "label": "Minor break risk",
+      "normalized_kind": "MENTAL_BREAK_RISK",
+      "explanation": "These colonists are in a poor mood and may have a minor mental break at any time:\n  - Winnie\r\n\r\nCheck these colonists' Needs tab to see what's bothering them.\n\nTo make colonists feel better, you can do things like make them fancy meals, give them more recreation hours per day an\u2026",
+      "first_seen_tick": 782784,
+      "last_seen_tick": 785371,
+      "cleared_tick": 785371,
+      "active": 0
+    },
+    {
+      "label": "Hypothermia",
+      "normalized_kind": "LETHAL_COLD",
+      "explanation": "These colonists are suffering from hypothermia:\n  - Winnie\n\nMake sure their clothing is appropriate for the season and that indoor spaces are properly heated.",
+      "first_seen_tick": 785371,
+      "last_seen_tick": 833632,
+      "cleared_tick": 833632,
+      "active": 0
+    },
+    {
+      "label": "1 colonists idle",
+      "normalized_kind": "IDLE",
+      "explanation": "These colonists are wandering idly:\n  - Speedy\n\nYou should probably find them something productive to do.",
+      "first_seen_tick": 786958,
+      "last_seen_tick": 788249,
+      "cleared_tick": 788249,
+      "active": 0
+    },
+    {
+      "label": "Medical treatment needed",
+      "normalized_kind": "NEEDS_TREATMENT",
+      "explanation": "These people need medical treatment. Without it, they may die of their wounds, or their wounds may become permanent.\n  - Winnie\n\nTreat them by sending them to a medical bed.\n\n(First, assign a medical bed by selecting it and toggling it into a medical bed. Then, select the wounde\u2026",
+      "first_seen_tick": 789534,
+      "last_seen_tick": 790836,
+      "cleared_tick": 790836,
+      "active": 0
+    },
+    {
+      "label": "1 colonists idle",
+      "normalized_kind": "IDLE",
+      "explanation": "These colonists are wandering idly:\n  - Speedy\n\nYou should probably find them something productive to do.",
+      "first_seen_tick": 790836,
+      "last_seen_tick": 793441,
+      "cleared_tick": 793441,
+      "active": 0
+    },
+    {
+      "label": "1 colonists idle",
+      "normalized_kind": "IDLE",
+      "explanation": "These colonists are wandering idly:\n  - Speedy\n\nYou should probably find them something productive to do.",
+      "first_seen_tick": 796010,
+      "last_seen_tick": 802828,
+      "cleared_tick": 802828,
+      "active": 0
+    },
+    {
+      "label": "Colonist needs rescue",
+      "normalized_kind": "COLONIST_DOWNED",
+      "explanation": "These colonists are incapacitated on the ground:\n  - Winnie\r\n\nSend another colonist to rescue them and carry them back to bed.\n\n(To rescue, select another colonist, then right click on the victim and select Rescue.)",
+      "first_seen_tick": 802828,
+      "last_seen_tick": 804473,
+      "cleared_tick": 804473,
+      "active": 0
+    },
+    {
+      "label": "Medical treatment needed",
+      "normalized_kind": "NEEDS_TREATMENT",
+      "explanation": "These people need medical treatment. Without it, they may die of their wounds, or their wounds may become permanent.\n  - Winnie\n\nTreat them by sending them to a medical bed.\n\n(First, assign a medical bed by selecting it and toggling it into a medical bed. Then, select the wounde\u2026",
+      "first_seen_tick": 804473,
+      "last_seen_tick": 806481,
+      "cleared_tick": 806481,
+      "active": 0
+    },
+    {
+      "label": "Medical emergency",
+      "normalized_kind": "MEDICAL_EMERGENCY",
+      "explanation": "People are at risk of death because of severe illness:\n  - Winnie\n\nMake sure that they get the best medical care possible.",
+      "first_seen_tick": 806481,
+      "last_seen_tick": 833632,
+      "cleared_tick": 833632,
+      "active": 0
+    },
+    {
+      "label": "Medical treatment needed",
+      "normalized_kind": "NEEDS_TREATMENT",
+      "explanation": "These people need medical treatment. Without it, they may die of their wounds, or their wounds may become permanent.\n  - Winnie\n\nTreat them by sending them to a medical bed.\n\n(First, assign a medical bed by selecting it and toggling it into a medical bed. Then, select the wounde\u2026",
+      "first_seen_tick": 807812,
+      "last_seen_tick": 833632,
+      "cleared_tick": 833632,
+      "active": 0
+    },
+    {
+      "label": "Minor break risk",
+      "normalized_kind": "MENTAL_BREAK_RISK",
+      "explanation": "Check these colonists' Needs tab to see what's bothering them.\n\nTo make colonists feel better, you can do things like make them fancy meals, give them more recreation hours per day and nicer recreation objects, place them in beautiful environments, have them drink and smoke, and\u2026",
+      "first_seen_tick": 820550,
+      "last_seen_tick": 822638,
+      "cleared_tick": 822638,
+      "active": 0
+    },
+    {
+      "label": "Need warm clothes",
+      "normalized_kind": "UNKNOWN_RIMWORLD_ALERT",
+      "explanation": "All of your colonists will lack warm clothes when the cold season comes.\n\nThe outdoor temperature is going to reach -23C.\n\nYou can tailor warm clothes at the tailoring bench, or buy them from traders.",
+      "first_seen_tick": 833632,
+      "last_seen_tick": 834309,
+      "cleared_tick": null,
+      "active": 1
+    },
+    {
+      "label": "Colonist left unburied",
+      "normalized_kind": "UNBURIED",
+      "explanation": "A colonist is left unburied.\n\nThis may negatively affect your colonists' mood.",
+      "first_seen_tick": 833632,
+      "last_seen_tick": 834309,
+      "cleared_tick": null,
+      "active": 1
+    }
+  ],
+  "firefighter_reflex_rows": [],
+  "fire_alert_readings": 0,
+  "fire_alert_readings_true": 0,
+  "fire_alert_true_outside_fire_windows": 0,
+  "monitoring_active": false
+}

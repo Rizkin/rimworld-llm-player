@@ -1,0 +1,13 @@
+{
+  "adr": "docs/adr/ADR-V2_1-FIRE-DOMAIN-01.md F1 (L1 no-fire soak)",
+  "written_utc": "2026-09-29T14:23:10.382197+00:00",
+  "pass": "0 fire.alert readings with fire=true and 0 reflex Firefighter rows outside a fire-labelled alert window, with a fire-mentioning non-fire alert (e.g. 'Need meal source') present",
+  "not_exercised": "trigger alert never seen or controller ran < 10 min",
+  "flags": {
+    "council_enabled": "false",
+    "commitments_enabled": "false",
+    "monitoring_enabled": "true",
+    "commitment_actions_enabled": "false",
+    "needle_commitment_schema_enabled": "false"
+  }
+}

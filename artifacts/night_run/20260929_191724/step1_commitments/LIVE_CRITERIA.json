@@ -1,0 +1,14 @@
+{
+  "adr": "docs/adr/ADR-V2_1-NEEDLE-SCHEMA-01.md section 8.2",
+  "written_utc": "2026-09-29T13:49:51.437560+00:00",
+  "flags_on": [
+    "council_enabled",
+    "commitments_enabled",
+    "monitoring_enabled",
+    "commitment_actions_enabled",
+    "needle_commitment_schema_enabled"
+  ],
+  "n2_min_16l_cycles_with_bound_slot": 6,
+  "tps_min": 300.0,
+  "verdicts": "N3+N4 PASS; N3 only PARTIAL; N5-N9 fail FAIL; <6 cycles or post TPS<300 NOT_EXERCISED"
+}

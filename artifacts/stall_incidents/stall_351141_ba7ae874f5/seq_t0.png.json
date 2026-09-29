@@ -1,0 +1,41 @@
+{
+  "IMAGE_ANALYSIS_PERFORMED": false,
+  "VISUAL_CONFIDENCE": "OK",
+  "alias": null,
+  "capture_error": null,
+  "capture_finished_monotonic": 1268657.757535,
+  "capture_method": "PrintWindow",
+  "capture_ok": true,
+  "capture_snapshot_skew_ms": 622.4049502052367,
+  "capture_started_monotonic": 1268657.3288363,
+  "filename": "seq_t0.png",
+  "hwnd": 7145208,
+  "living_colonists": 2,
+  "machine_class": "RIMAPI_FORCE_PAUSE_WINDOW",
+  "offset_s": 0,
+  "pause_owner": null,
+  "png_bytes": 2825314,
+  "png_height": 1080,
+  "png_sha256": "fdc4d5ceb309007880342653fbff8497ba2ed3c2ab3d586179d898d7de5c41f0",
+  "png_width": 2560,
+  "program_state": "Playing",
+  "rect": {
+    "bottom": 1080,
+    "left": 0,
+    "right": 2560,
+    "top": 0
+  },
+  "snapshot_error": null,
+  "snapshot_finished_monotonic": 1268658.5712239,
+  "snapshot_started_monotonic": 1268657.7599573,
+  "visual_class": "PENDING_IMAGE_ANALYSIS",
+  "window_foreground": false,
+  "window_iconic": false,
+  "window_offscreen": false,
+  "window_types": [
+    "ImmediateWindow",
+    "EditWindow_Log",
+    "Dialog_NodeTree",
+    "ImmediateWindow"
+  ]
+}

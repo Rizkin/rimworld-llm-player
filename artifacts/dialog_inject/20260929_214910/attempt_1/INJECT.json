@@ -1,0 +1,96 @@
+{
+  "log_tag": "TEST_SCENARIO_SETUP",
+  "via_action_executor": false,
+  "route": "POST /api/v1/ui/dialog",
+  "body": {
+    "text": "RimPlayer test scenario: harness-raised blocking dialog. No game effect. Operator: leave it open.",
+    "options": [
+      {
+        "label": "OK",
+        "action_id": "rimplayer_test_ack",
+        "resolve_tree": true
+      }
+    ]
+  },
+  "controller_elapsed_s": 122.6,
+  "guard": {
+    "rimworld_processes": [
+      {
+        "pid": 34752,
+        "isolated": true,
+        "cmdline_known": true
+      }
+    ],
+    "all_isolated": true,
+    "loopback": true,
+    "ok": true
+  },
+  "windows_before": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "window_type": "ImmediateWindow",
+          "force_pause": false
+        },
+        {
+          "window_type": "EditWindow_Log",
+          "force_pause": false
+        },
+        {
+          "window_type": "ImmediateWindow",
+          "force_pause": false
+        },
+        {
+          "window_type": "ImmediateWindow",
+          "force_pause": false
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "timestamp": "2026-09-29T16:22:33.2302806Z"
+    }
+  },
+  "post_utc": "2026-09-29T16:22:33.232372+00:00",
+  "post_epoch": 1790698953.2323835,
+  "post_status": 200,
+  "post_response": {
+    "success": true,
+    "errors": [],
+    "warnings": [],
+    "timestamp": "2026-09-29T16:22:33.2865495Z"
+  },
+  "posted": true,
+  "windows_after_1s": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "window_type": "ImmediateWindow",
+          "force_pause": false
+        },
+        {
+          "window_type": "EditWindow_Log",
+          "force_pause": false
+        },
+        {
+          "window_type": "Dialog_NodeTree",
+          "force_pause": true
+        },
+        {
+          "window_type": "ImmediateWindow",
+          "force_pause": false
+        },
+        {
+          "window_type": "ImmediateWindow",
+          "force_pause": false
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "timestamp": "2026-09-29T16:22:34.3106226Z"
+    }
+  }
+}

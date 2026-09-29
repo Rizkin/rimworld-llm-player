@@ -1,0 +1,40 @@
+{
+  "evidence": [
+    "artifacts/night_run/20260929_191724/step4_dialog_trial/DIALOG_EVIDENCE.json",
+    "artifacts/night_run/20260929_191724/step4_dialog_trial/LIVE_CRITERIA.json"
+  ],
+  "verdict": "NOT_EXERCISED_NO_DIALOG_REPRODUCED",
+  "reason": "no BLOCKING_DIALOG incident occurred inside the budget",
+  "detail": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "classification": "COMPLETED_BUDGET",
+        "tps_pre": 359.3,
+        "tps_post": 720.0,
+        "dialog_incidents": 0,
+        "record": "artifacts/night_run/20260929_191724/step4_dialog_trial/attempt_1/RUN_RECORD.json"
+      },
+      {
+        "attempt": 2,
+        "classification": "COMPLETED_BUDGET",
+        "tps_pre": 359.7,
+        "tps_post": 718.1,
+        "dialog_incidents": 0,
+        "record": "artifacts/night_run/20260929_191724/step4_dialog_trial/attempt_2/RUN_RECORD.json"
+      },
+      {
+        "attempt": 3,
+        "classification": "COMPLETED_BUDGET",
+        "tps_pre": 359.8,
+        "tps_post": 719.9,
+        "dialog_incidents": 0,
+        "record": "artifacts/night_run/20260929_191724/step4_dialog_trial/attempt_3/RUN_RECORD.json"
+      }
+    ],
+    "incidents": 0
+  },
+  "wall_s": 3024.0,
+  "budget_s": 4800.0,
+  "over_budget": false
+}

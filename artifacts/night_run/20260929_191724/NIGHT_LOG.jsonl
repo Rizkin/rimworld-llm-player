@@ -1,0 +1,13 @@
+{"utc": "2026-09-29T13:47:24.750487+00:00", "event": "night_begin", "dry_run": false, "steps": [0, 1, 2, 3, 4, 5], "out": "artifacts/night_run/20260929_191724"}
+{"utc": "2026-09-29T13:47:24.755315+00:00", "event": "step_begin", "step": 0, "key": "preflight", "budget_min": 25.0}
+{"utc": "2026-09-29T13:49:51.436679+00:00", "event": "step_end", "step": 0, "verdict": "PASS", "reason": "preflight clean; TPS 360.0 >= 300.0"}
+{"utc": "2026-09-29T13:49:51.437151+00:00", "event": "step_begin", "step": 1, "key": "commitments", "budget_min": 55.0}
+{"utc": "2026-09-29T14:21:35.854577+00:00", "event": "step_end", "step": 1, "verdict": "FAIL", "reason": "N3 no EXPLICIT slot link reached a satisfied outcome"}
+{"utc": "2026-09-29T14:21:35.855255+00:00", "event": "step_begin", "step": 2, "key": "bill_probe", "budget_min": 25.0}
+{"utc": "2026-09-29T14:23:10.381491+00:00", "event": "step_end", "step": 2, "verdict": "PASS", "reason": "add/update/suspend/remove each read back; bills restored"}
+{"utc": "2026-09-29T14:23:10.381902+00:00", "event": "step_begin", "step": 3, "key": "fire_l1", "budget_min": 40.0}
+{"utc": "2026-09-29T14:44:45.216553+00:00", "event": "step_end", "step": 3, "verdict": "PASS", "reason": "fp_rows=0 fp_delivered=0 fire.alert_true_outside=0 triggers=['Need meal source'] monitoring_active=False"}
+{"utc": "2026-09-29T14:44:45.216978+00:00", "event": "step_begin", "step": 4, "key": "dialog_trial", "budget_min": 80.0}
+{"utc": "2026-09-29T15:35:09.124080+00:00", "event": "step_end", "step": 4, "verdict": "NOT_EXERCISED_NO_DIALOG_REPRODUCED", "reason": "no BLOCKING_DIALOG incident occurred inside the budget"}
+{"utc": "2026-09-29T15:35:09.124784+00:00", "event": "step_begin", "step": 5, "key": "strong_recovery", "budget_min": 5.0}
+{"utc": "2026-09-29T15:35:09.126495+00:00", "event": "step_end", "step": 5, "verdict": "NOT_EXERCISED_NO_SAFE_FAULT", "reason": "qualification/faults.py injects provider/network/schema faults offline (mocks) plus a dead-port RIMAPI probe; none freezes the simulation. The only live stall sources are bridge test fixtures (spawn/incident class, god-mode, forbidden for ActionExecutor) or undocumented RIMAPI routes (not invented)."}

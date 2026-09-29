@@ -1,0 +1,20 @@
+{
+  "schema": "rimplayer.engineering_closeout.v1",
+  "created_utc": "2026-09-29T16:25:31.710393+00:00",
+  "run_outcome": "UNHANDLED_DIALOG",
+  "reason": "ENGINEERING_SIMULATION_STALLED",
+  "subreason": "GLOBAL_RECOVERY_DEADLINE_EXCEEDED",
+  "deadline_stage": "BLOCKING_DIALOG_WAIT",
+  "incident_class": "BLOCKING_DIALOG",
+  "incident_id": "stall_351141_ba7ae874f5",
+  "run_id": "797963ca-8d70-4c2c-a89f-ebf7f9207071",
+  "exit_code": 2,
+  "telemetry": {
+    "recovery_level": "engineering",
+    "tick_before": 351141,
+    "tick_after": 351141,
+    "deadline_slip_ms": 0.0,
+    "restart_attempted": false,
+    "save_loaded": false
+  }
+}

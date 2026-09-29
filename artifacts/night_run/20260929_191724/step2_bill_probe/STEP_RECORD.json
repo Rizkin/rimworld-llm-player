@@ -1,0 +1,131 @@
+{
+  "source_save": "v21_base_worktable",
+  "source_sha256": "e37febb67d5118d07e4e550322ee7d2994c7d54946338c18cf5c9d8a2d1c2f12",
+  "provenance": "default: BASE_SAVE",
+  "global_checks_before": {
+    "utc": "2026-09-29T14:21:35.856098+00:00",
+    "tag": "step2_before",
+    "profile_unchanged": true,
+    "env_unchanged": true,
+    "src_tree_unchanged": true,
+    "git_head_unchanged": true,
+    "rimapi_dll_pinned": true,
+    "base_saves_match": true,
+    "modsconfig_exact": true
+  },
+  "stop_before": {
+    "exit_code": 0,
+    "started_utc": "2026-09-29T14:21:36.549404+00:00",
+    "pids_before": [],
+    "focus_calls": 0,
+    "result": "NOT_RUNNING"
+  },
+  "disposable_sha256_at_copy": "e37febb67d5118d07e4e550322ee7d2994c7d54946338c18cf5c9d8a2d1c2f12",
+  "launch_load": {
+    "exit_code": 0,
+    "wall_s": 49.1,
+    "ok": true,
+    "blocker": null,
+    "popen_pid": 80616,
+    "load_result": "ACCEPTED_PENDING",
+    "load_to_playable_s": 11.8,
+    "post_load_state": {
+      "game_tick": 433055,
+      "living_colonists": 2,
+      "paused": false,
+      "program_state": "Playing",
+      "windows": [
+        "ImmediateWindow",
+        "EditWindow_Log",
+        "ImmediateWindow",
+        "ImmediateWindow"
+      ]
+    },
+    "prefs_values_after_load": {
+      "automaticPauseMode": "Never",
+      "pauseOnLoad": "False",
+      "runInBackground": "True"
+    },
+    "modsconfig_order_exact": true,
+    "rimapi_version": {
+      "rim_world_version": "1.5.4063",
+      "mod_version": "1.10.0",
+      "api_version": "v1"
+    },
+    "focus_calls": 0
+  },
+  "tps_pre": {
+    "exit_code": 0,
+    "evidence": "artifacts/night_run/20260929_191724/step2_bill_probe/TPS_pre.json",
+    "decision": "PASS",
+    "tps": 360.0,
+    "window_s": 20.14,
+    "ticks": 7251,
+    "segment_tps_min": 359.8,
+    "segment_tps_max": 360.3,
+    "set_speed_result": "SUCCESS",
+    "error": null
+  },
+  "bill_probe_exit": 0,
+  "bill_probe_result": "SEQUENCE_DONE",
+  "stop_after": {
+    "exit_code": 0,
+    "started_utc": "2026-09-29T14:23:01.947749+00:00",
+    "pids_before": [
+      80616
+    ],
+    "focus_calls": 0,
+    "rimapi_reachable": true,
+    "tick_probe": {
+      "valid": true,
+      "reason": null,
+      "samples": 2,
+      "window_s": 5.03,
+      "ticks": 0,
+      "tps": 0.0,
+      "segment_tps_min": 0.0,
+      "segment_tps_max": 0.0,
+      "first_tick": 442265,
+      "last_tick": 442265,
+      "samples_raw": [
+        {
+          "utc": "2026-09-29T14:23:02.430746+00:00",
+          "ok": true,
+          "tick": 442265,
+          "paused": true,
+          "speed": null
+        },
+        {
+          "utc": "2026-09-29T14:23:07.465641+00:00",
+          "ok": true,
+          "tick": 442265,
+          "paused": true,
+          "speed": null
+        }
+      ],
+      "advancing": false
+    },
+    "quit_result": "ACCEPTED_PENDING",
+    "exited_gracefully": true,
+    "pids_after": [],
+    "result": "STOPPED",
+    "elapsed_s": 8.1,
+    "finished_utc": "2026-09-29T14:23:10.015094+00:00"
+  },
+  "disposable_saves_deleted": [
+    "night2_A.rws"
+  ],
+  "global_checks_after": {
+    "utc": "2026-09-29T14:23:10.241898+00:00",
+    "tag": "step2_after",
+    "profile_unchanged": true,
+    "env_unchanged": true,
+    "src_tree_unchanged": true,
+    "git_head_unchanged": true,
+    "rimapi_dll_pinned": true,
+    "base_saves_match": true,
+    "modsconfig_exact": true
+  },
+  "verdict": "PASS",
+  "reason": "add/update/suspend/remove each read back; bills restored"
+}

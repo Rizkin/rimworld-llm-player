@@ -1,0 +1,165 @@
+{
+  "task": "dialog_inject_trial",
+  "base": "gateb_frozen_base",
+  "prefix": "nightdlgi_",
+  "run_s": 540.0,
+  "inject_after_s": 120.0,
+  "flags": {
+    "council_enabled": "false",
+    "commitments_enabled": "false",
+    "monitoring_enabled": "false",
+    "commitment_actions_enabled": "false",
+    "needle_commitment_schema_enabled": "false"
+  },
+  "git_head": "14e1424a119aa02dfdde05c082a546c711fae771",
+  "started_utc": "2026-09-29T16:19:12.593582+00:00",
+  "classification": "BLOCKING_DIALOG_TERMINAL",
+  "tps_pre": 359.8,
+  "tps_post": 0.0,
+  "controller": {
+    "pid": 58576,
+    "spawn_utc": "2026-09-29T16:20:29.764100+00:00",
+    "exit_code": 2,
+    "stop_reason": "CONTROLLER_EXIT",
+    "wall_s": 311.2,
+    "end_utc": "2026-09-29T16:25:40.920598+00:00"
+  },
+  "engineering_closeout_outcome": "UNHANDLED_DIALOG",
+  "incidents": [
+    {
+      "incident": "D:\\Rim_worldplayer\\artifacts\\stall_incidents\\stall_351141_ba7ae874f5\\INCIDENT.json",
+      "incident_id": "stall_351141_ba7ae874f5",
+      "blocking_dialog_types": [
+        "Dialog_NodeTree"
+      ],
+      "window_types": [
+        "ImmediateWindow",
+        "EditWindow_Log",
+        "Dialog_NodeTree",
+        "ImmediateWindow"
+      ],
+      "deadline_stage": "BLOCKING_DIALOG_WAIT",
+      "subreason": "GLOBAL_RECOVERY_DEADLINE_EXCEEDED",
+      "tick_before": 351141,
+      "timing": {
+        "t0_to_terminal_s": 178.006,
+        "computed_slip_s": 0.0,
+        "controller_deadline_slip_ms": 0.0,
+        "deadline_s": 180.0,
+        "tolerance_s": 1.0,
+        "at_or_before_deadline": true,
+        "measurable": true,
+        "timing_ok": true
+      },
+      "control": {
+        "control_valid": true,
+        "breaches": [],
+        "reason": "no user input reached a foreground RimWorld window after detection"
+      },
+      "dialog_mutations": 0,
+      "exit_code": 2,
+      "run_outcome": "UNHANDLED_DIALOG"
+    }
+  ],
+  "inject": {
+    "log_tag": "TEST_SCENARIO_SETUP",
+    "via_action_executor": false,
+    "route": "POST /api/v1/ui/dialog",
+    "body": {
+      "text": "RimPlayer test scenario: harness-raised blocking dialog. No game effect. Operator: leave it open.",
+      "options": [
+        {
+          "label": "OK",
+          "action_id": "rimplayer_test_ack",
+          "resolve_tree": true
+        }
+      ]
+    },
+    "controller_elapsed_s": 122.6,
+    "guard": {
+      "rimworld_processes": [
+        {
+          "pid": 34752,
+          "isolated": true,
+          "cmdline_known": true
+        }
+      ],
+      "all_isolated": true,
+      "loopback": true,
+      "ok": true
+    },
+    "windows_before": {
+      "status": 200,
+      "body": {
+        "success": true,
+        "data": [
+          {
+            "window_type": "ImmediateWindow",
+            "force_pause": false
+          },
+          {
+            "window_type": "EditWindow_Log",
+            "force_pause": false
+          },
+          {
+            "window_type": "ImmediateWindow",
+            "force_pause": false
+          },
+          {
+            "window_type": "ImmediateWindow",
+            "force_pause": false
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "timestamp": "2026-09-29T16:22:33.2302806Z"
+      }
+    },
+    "post_utc": "2026-09-29T16:22:33.232372+00:00",
+    "post_epoch": 1790698953.2323835,
+    "post_status": 200,
+    "post_response": {
+      "success": true,
+      "errors": [],
+      "warnings": [],
+      "timestamp": "2026-09-29T16:22:33.2865495Z"
+    },
+    "posted": true,
+    "windows_after_1s": {
+      "status": 200,
+      "body": {
+        "success": true,
+        "data": [
+          {
+            "window_type": "ImmediateWindow",
+            "force_pause": false
+          },
+          {
+            "window_type": "EditWindow_Log",
+            "force_pause": false
+          },
+          {
+            "window_type": "Dialog_NodeTree",
+            "force_pause": true
+          },
+          {
+            "window_type": "ImmediateWindow",
+            "force_pause": false
+          },
+          {
+            "window_type": "ImmediateWindow",
+            "force_pause": false
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "timestamp": "2026-09-29T16:22:34.3106226Z"
+      }
+    }
+  },
+  "harness_reads_after_inject": 12,
+  "verdict": "PASS",
+  "reason": "1 hands-off dialog terminal(s) at or before T0+180 within tolerance, exit 2",
+  "rimworld_pids_after": [],
+  "finished_utc": "2026-09-29T16:26:05.414699+00:00"
+}

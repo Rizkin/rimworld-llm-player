@@ -1,0 +1,75 @@
+{
+  "started_utc": "2026-09-29T16:19:14.883817+00:00",
+  "save_name": "nightdlgi_A",
+  "ledger_db": "D:\\Rim_worldplayer\\artifacts\\dialog_inject\\20260929_214910\\attempt_1\\ledger\\rimplayer.sqlite3",
+  "focus_calls": 0,
+  "mouse_keyboard_input": 0,
+  "dialog_dismiss": 0,
+  "isolated_ne_user_profile": true,
+  "ok": true,
+  "save_sha256_before_launch": "af6a572e51ee2120e7eff438f666fe6940e0d7abba967d85a0cb11705efc87ff",
+  "modsconfig_order_exact": true,
+  "launch_utc": "2026-09-29T16:19:15.063894+00:00",
+  "prefs_policy": {
+    "path": "D:\\Rim_worldplayer\\runtime\\rimworld_data\\Config\\Prefs.xml",
+    "created": false,
+    "changed": false,
+    "changed_keys": [],
+    "before": {
+      "automaticPauseMode": "Never",
+      "pauseOnLoad": "False",
+      "runInBackground": "True"
+    },
+    "after": {
+      "automaticPauseMode": "Never",
+      "pauseOnLoad": "False",
+      "runInBackground": "True"
+    },
+    "sha256": "22c567786e11f534766bc430d95e05c2da5d8948dc490f537543ee70e2e28b93"
+  },
+  "popen_pid": 34752,
+  "phase_elapsed_s": {
+    "pid": 0.5,
+    "port": 24.4,
+    "window": 1.8
+  },
+  "rimapi_version": {
+    "rim_world_version": "1.5.4063",
+    "mod_version": "1.10.0",
+    "api_version": "v1"
+  },
+  "rimapi_ready": true,
+  "rimapi_ready_elapsed_s": 26.3,
+  "playable_before_load": false,
+  "load_begin_utc": "2026-09-29T16:19:51.369152+00:00",
+  "load_result": "ACCEPTED_PENDING",
+  "load_api_error": null,
+  "playable_after_load": true,
+  "load_to_playable_s": 11.9,
+  "post_load_state": {
+    "game_tick": 293492,
+    "living_colonists": 2,
+    "paused": false,
+    "program_state": "Playing",
+    "windows": [
+      "ImmediateWindow",
+      "EditWindow_Log",
+      "ImmediateWindow"
+    ]
+  },
+  "provenance_reasserted_for_pid": 34752,
+  "prefs_values_after_load": {
+    "automaticPauseMode": "Never",
+    "pauseOnLoad": "False",
+    "runInBackground": "True"
+  },
+  "save_sha256_after_load": "af6a572e51ee2120e7eff438f666fe6940e0d7abba967d85a0cb11705efc87ff",
+  "window_final": {
+    "hwnd": 7145208,
+    "pid": 34752,
+    "is_iconic": false,
+    "is_foreground": false
+  },
+  "finished_utc": "2026-09-29T16:20:04.104360+00:00",
+  "elapsed_s": 49.2
+}

@@ -1,0 +1,24 @@
+{
+  "evidence": [
+    "artifacts/night_run/20260929_191724/step3_fire_l1/RUN_RECORD.json",
+    "artifacts/night_run/20260929_191724/step3_fire_l1/LIVE_CRITERIA.json",
+    "artifacts/night_run/20260929_191724/step3_fire_l1/FIRE_EVIDENCE.json"
+  ],
+  "verdict": "PASS",
+  "reason": "fp_rows=0 fp_delivered=0 fire.alert_true_outside=0 triggers=['Need meal source'] monitoring_active=False",
+  "detail": {
+    "verdict": "PASS",
+    "real_fire_alert_windows": [],
+    "trigger_alerts_seen": [
+      "Need meal source"
+    ],
+    "firefighter_reflex_rows": 0,
+    "false_positive_rows": 0,
+    "false_positive_delivered_writes": 0,
+    "monitoring_fire_critical_outside_fire": 0,
+    "controller_wall_s": 1202.0
+  },
+  "wall_s": 1294.9,
+  "budget_s": 2400.0,
+  "over_budget": false
+}

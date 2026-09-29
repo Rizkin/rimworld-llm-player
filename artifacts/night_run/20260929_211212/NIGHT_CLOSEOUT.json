@@ -1,0 +1,172 @@
+{
+  "schema": "RIMPLAYER_NIGHT_RUN_CLOSEOUT_V1",
+  "out": "artifacts/night_run/20260929_211212",
+  "dry_run": false,
+  "finished_utc": "2026-09-29T16:16:19.792384+00:00",
+  "wall_min": 34.1,
+  "total_budget_min": 240.0,
+  "git_head": "14e1424a119aa02dfdde05c082a546c711fae771",
+  "selected_steps": [
+    0,
+    1
+  ],
+  "overall": "FAIL",
+  "counts": {
+    "PASS": 1,
+    "FAIL": 1
+  },
+  "steps": {
+    "0": {
+      "key": "preflight",
+      "title": "Preflight + TPS gate",
+      "evidence": [
+        "artifacts/night_run/20260929_211212/step0_preflight/PREFLIGHT.json",
+        "artifacts/night_run/20260929_211212/step0_preflight/TPS_GATE.json"
+      ],
+      "tps_gate": {
+        "exit_code": 0,
+        "evidence": "artifacts/night_run/20260929_211212/step0_preflight/TPS_gate.json",
+        "decision": "PASS",
+        "tps": 360.0,
+        "window_s": 75.53,
+        "ticks": 27190,
+        "segment_tps_min": 359.8,
+        "segment_tps_max": 360.2,
+        "set_speed_result": "SUCCESS",
+        "error": null
+      },
+      "verdict": "PASS",
+      "reason": "preflight clean; TPS 360.0 >= 300.0",
+      "wall_s": 145.1,
+      "budget_s": 1500.0,
+      "over_budget": false
+    },
+    "1": {
+      "key": "commitments",
+      "title": "Commitments rerun, Needle schema ON",
+      "evidence": [
+        "artifacts/night_run/20260929_211212/step1_commitments/RUN_RECORD.json",
+        "artifacts/night_run/20260929_211212/step1_commitments/LIVE_CRITERIA.json",
+        "artifacts/night_run/20260929_211212/step1_commitments/COMMITMENTS_EVIDENCE.json",
+        "artifacts/night_run/20260929_211212/step1_commitments/LINK_ROWS.json"
+      ],
+      "verdict": "FAIL",
+      "reason": "N3 no EXPLICIT slot link reached a satisfied outcome",
+      "detail": {
+        "cycles": {
+          "cycles_by_label": {
+            "REAL_LOCAL_AI_16L": 47
+          },
+          "cycles_16l": 47,
+          "cycles_16l_with_bound_slot": 7,
+          "slot_binding_lines": 7
+        },
+        "n3": {
+          "slot_rows": 2,
+          "explicit_slot_linked": 2,
+          "satisfied": 0,
+          "slot_rejected": 0,
+          "slot_rejected_without_reason": 0,
+          "slot_reject_rate": 0.0,
+          "satisfied_intents": []
+        },
+        "done_with_evidence": 0,
+        "cer": {
+          "available": true,
+          "run_id": "5eaafcec-1e0c-48ca-8889-03e647755e10",
+          "now_tick": 1035069,
+          "commitments": 4,
+          "cer_6h": 0.0,
+          "cer_6h_eligible": 4,
+          "cer_6h_done": 0,
+          "cer_1d": 0.0,
+          "cer_1d_eligible": 2,
+          "cer_1d_done": 0,
+          "by_status": {
+            "EXPIRED": 4
+          },
+          "events_by_kind": {
+            "ACTIVATED": 4,
+            "EXPIRED": 4,
+            "MATERIALIZED": 4,
+            "NEEDLE_NO_ACTION": 1,
+            "REVIEW_DUE": 2
+          },
+          "blocked_count": 0,
+          "blocked_open_count": 0,
+          "expired_count": 4,
+          "done_count": 0,
+          "cancelled_count": 0,
+          "superseded_count": 0,
+          "supersession_with_reason_rate": null,
+          "rejected_count": 0,
+          "rejected_by_reason": {},
+          "silent_drop_count": 0,
+          "blocked_event_count": 0,
+          "blocked_with_reason_rate": null,
+          "blocked_by_reason": {},
+          "needle_no_action_count": 1,
+          "link_verdicts": {
+            "LINKED": 2,
+            "UNLINKED": 13
+          },
+          "link_rejections_by_reason": {},
+          "link_methods": {
+            "EXPLICIT": 2
+          },
+          "linked_outcomes": {
+            "GAME_REJECTED": 1,
+            "REJECTED_PRECONDITION": 1
+          },
+          "linked_intents_total": 2,
+          "linked_verified_effects_total": 0,
+          "actions_per_commitment": 0.5,
+          "verified_effects_per_commitment": 0.0
+        },
+        "tps_pre": 360.0,
+        "tps_post": 709.5,
+        "classification": "COMPLETED_BUDGET",
+        "spend_usd": 0.001314
+      },
+      "wall_s": 1902.0,
+      "budget_s": 3300.0,
+      "over_budget": false
+    }
+  },
+  "blockers": [],
+  "natural_worktable_save_captured": null,
+  "budget_plan": {
+    "steps": [
+      {
+        "step": 0,
+        "key": "preflight",
+        "title": "Preflight + TPS gate",
+        "budget_min": 25.0,
+        "min_start_min": 15.0,
+        "cumulative_min": 25.0,
+        "base_save": "v21_base_manualprio",
+        "launches_game": true
+      },
+      {
+        "step": 1,
+        "key": "commitments",
+        "title": "Commitments rerun, Needle schema ON",
+        "budget_min": 55.0,
+        "min_start_min": 45.0,
+        "cumulative_min": 80.0,
+        "base_save": "v21_base_manualprio",
+        "launches_game": true
+      }
+    ],
+    "sum_of_step_budgets_min": 80.0,
+    "total_budget_min": 240.0,
+    "closeout_reserve_min": 5.0,
+    "fits_total_budget": true
+  },
+  "rules": [
+    "verdicts come only from measured live evidence; dry run is NOT_EXERCISED_DRY_RUN",
+    "orchestrator never calls RIMAPI mutation routes; harness writes go through ActionExecutor",
+    "base saves never written; disposables night*_A deleted after each step",
+    "controller never dismisses dialogs; harness sends no input and never focuses windows"
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "cycles": {
+    "cycles_by_label": {
+      "REAL_LOCAL_AI_16L": 47
+    },
+    "cycles_16l": 47,
+    "cycles_16l_with_bound_slot": 7,
+    "slot_binding_lines": 7
+  },
+  "planner_evidence": {
+    "cycles_with_evidence": 46,
+    "stale_discards": 4,
+    "slot_tool_presented": 7,
+    "needle_proposed_advance_commitment": 2,
+    "advance_commitment_kept_by_router": 2,
+    "advance_commitment_lost_to_escalation": 0,
+    "advance_commitment_lost_to_stale": 0,
+    "escalation_reasons": {
+      "needle_empty_call": 36
+    },
+    "cloud_outcomes": {
+      "cloud_unavailable": 30,
+      "proposals": 3,
+      "validation_failure": 3
+    },
+    "cloud_planner_failed_lines": 30
+  },
+  "n3": {
+    "slot_rows": 2,
+    "explicit_slot_linked": 2,
+    "satisfied": 0,
+    "slot_rejected": 0,
+    "slot_rejected_without_reason": 0,
+    "slot_reject_rate": 0.0,
+    "satisfied_intents": []
+  },
+  "link_rows": 15,
+  "link_verdicts": {
+    "UNLINKED/-": 13,
+    "LINKED/EXPLICIT": 2
+  },
+  "linked_final_outcomes": {
+    "GAME_REJECTED": 1,
+    "REJECTED_PRECONDITION": 1
+  },
+  "linked_action_sources": [
+    "planner:needle"
+  ],
+  "commitments_by_status": {
+    "EXPIRED": 4
+  },
+  "done_with_evidence": 0,
+  "oscillations": {
+    "needle_writes_reversed_by_other_source": 0,
+    "oscillations": []
+  },
+  "safety": {
+    "delivered_semantics_not_allowlisted": [],
+    "mutation_routes_used": [
+      "POST /api/v1/colonist/work-priority",
+      "POST /api/v1/game/load",
+      "POST /api/v1/game/quit",
+      "POST /api/v1/game/save",
+      "POST /api/v1/game/speed",
+      "POST /api/v1/order/designate/area",
+      "POST /api/v1/pawn/edit/status",
+      "POST /api/v1/pawn/job",
+      "POST /api/v1/pawn/medical/tend",
+      "POST /api/v1/research/target",
+      "POST /api/v1/things/set-forbidden"
+    ],
+    "dialog_mutation_rows": 0,
+    "dialog_mutation_attempt_rows": 0,
+    "dialog_mutation_detail": [],
+    "advance_commitment_rows": 0,
+    "actions_total": 459,
+    "actions_by_source": {
+      "saves": 23,
+      "night_run_tps_gate": 1,
+      "demo": 1,
+      "reflexes": 7,
+      "epoch": 6,
+      "day0": 18,
+      "production": 321,
+      "planner:needle": 15,
+      "combat": 55,
+      "medical": 11,
+      "night_run_harness_stop": 1
+    }
+  },
+  "request_routes": [
+    "/api/v1/colonist/work-priority",
+    "/api/v1/colonists",
+    "/api/v1/colonists/detailed",
+    "/api/v1/colonists/positions",
+    "/api/v1/datetime",
+    "/api/v1/def/all",
+    "/api/v1/game/save",
+    "/api/v1/game/speed",
+    "/api/v1/game/state",
+    "/api/v1/map/animals",
+    "/api/v1/map/buildings",
+    "/api/v1/map/creatures/summary",
+    "/api/v1/map/farm/summary",
+    "/api/v1/map/ore",
+    "/api/v1/map/power/info",
+    "/api/v1/map/rooms",
+    "/api/v1/map/terrain",
+    "/api/v1/map/things",
+    "/api/v1/map/weather",
+    "/api/v1/map/work-tables",
+    "/api/v1/map/zones",
+    "/api/v1/maps",
+    "/api/v1/order/designate/area",
+    "/api/v1/pawn/edit/status",
+    "/api/v1/pawn/job",
+    "/api/v1/pawn/medical/tend",
+    "/api/v1/research/progress",
+    "/api/v1/research/summary",
+    "/api/v1/research/target",
+    "/api/v1/research/tree",
+    "/api/v1/resources/stored",
+    "/api/v1/resources/summary",
+    "/api/v1/things/set-forbidden",
+    "/api/v1/ui/alerts",
+    "/api/v1/ui/windows",
+    "/api/v1/version",
+    "/api/v1/world/player/settlements",
+    "/api/v1/world/tile",
+    "/api/v2/colonists/detailed"
+  ],
+  "cer": {
+    "available": true,
+    "run_id": "5eaafcec-1e0c-48ca-8889-03e647755e10",
+    "now_tick": 1035069,
+    "commitments": 4,
+    "cer_6h": 0.0,
+    "cer_6h_eligible": 4,
+    "cer_6h_done": 0,
+    "cer_1d": 0.0,
+    "cer_1d_eligible": 2,
+    "cer_1d_done": 0,
+    "by_status": {
+      "EXPIRED": 4
+    },
+    "events_by_kind": {
+      "ACTIVATED": 4,
+      "EXPIRED": 4,
+      "MATERIALIZED": 4,
+      "NEEDLE_NO_ACTION": 1,
+      "REVIEW_DUE": 2
+    },
+    "blocked_count": 0,
+    "blocked_open_count": 0,
+    "expired_count": 4,
+    "done_count": 0,
+    "cancelled_count": 0,
+    "superseded_count": 0,
+    "supersession_with_reason_rate": null,
+    "rejected_count": 0,
+    "rejected_by_reason": {},
+    "silent_drop_count": 0,
+    "blocked_event_count": 0,
+    "blocked_with_reason_rate": null,
+    "blocked_by_reason": {},
+    "needle_no_action_count": 1,
+    "link_verdicts": {
+      "LINKED": 2,
+      "UNLINKED": 13
+    },
+    "link_rejections_by_reason": {},
+    "link_methods": {
+      "EXPLICIT": 2
+    },
+    "linked_outcomes": {
+      "GAME_REJECTED": 1,
+      "REJECTED_PRECONDITION": 1
+    },
+    "linked_intents_total": 2,
+    "linked_verified_effects_total": 0,
+    "actions_per_commitment": 0.5,
+    "verified_effects_per_commitment": 0.0
+  }
+}

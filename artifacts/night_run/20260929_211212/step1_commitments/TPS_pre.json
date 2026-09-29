@@ -1,0 +1,59 @@
+{
+  "started_utc": "2026-09-29T15:45:27.565080+00:00",
+  "requested_window_s": 20.0,
+  "play_speed": 3,
+  "min_tps": 300.0,
+  "focus_calls": 0,
+  "set_speed_result": "SUCCESS",
+  "set_speed_api_error": null,
+  "valid": true,
+  "reason": null,
+  "samples": 5,
+  "window_s": 20.14,
+  "ticks": 7249,
+  "tps": 360.0,
+  "segment_tps_min": 359.8,
+  "segment_tps_max": 360.2,
+  "first_tick": 363361,
+  "last_tick": 370610,
+  "decision": "PASS",
+  "min_window_s": 18.0,
+  "samples_raw": [
+    {
+      "utc": "2026-09-29T15:45:32.171160+00:00",
+      "ok": true,
+      "tick": 363361,
+      "paused": false,
+      "speed": null
+    },
+    {
+      "utc": "2026-09-29T15:45:37.204905+00:00",
+      "ok": true,
+      "tick": 365174,
+      "paused": false,
+      "speed": null
+    },
+    {
+      "utc": "2026-09-29T15:45:42.241371+00:00",
+      "ok": true,
+      "tick": 366986,
+      "paused": false,
+      "speed": null
+    },
+    {
+      "utc": "2026-09-29T15:45:47.275776+00:00",
+      "ok": true,
+      "tick": 368799,
+      "paused": false,
+      "speed": null
+    },
+    {
+      "utc": "2026-09-29T15:45:52.308753+00:00",
+      "ok": true,
+      "tick": 370610,
+      "paused": false,
+      "speed": null
+    }
+  ],
+  "finished_utc": "2026-09-29T15:45:52.317952+00:00"
+}

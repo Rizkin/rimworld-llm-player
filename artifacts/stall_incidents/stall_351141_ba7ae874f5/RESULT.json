@@ -1,0 +1,19 @@
+{
+  "DETECTOR_BOUND_VIOLATED": false,
+  "STALL_VISUAL_EVIDENCE": "OK",
+  "deadline_slip_ms": 0.0,
+  "deadline_stage": "BLOCKING_DIALOG_WAIT",
+  "finished_utc": "2026-09-29T16:25:31.697852+00:00",
+  "incident_id": "stall_351141_ba7ae874f5",
+  "last_progress_to_resolution_ms": 178006.13819994032,
+  "reason": "ENGINEERING_SIMULATION_STALLED",
+  "recovered": false,
+  "stages_captured": [
+    "detected"
+  ],
+  "subreason": "GLOBAL_RECOVERY_DEADLINE_EXCEEDED",
+  "tick_after": 351141,
+  "tick_before": 351141,
+  "verified_progress": false,
+  "visible_state": "POPUP_VISIBLE"
+}

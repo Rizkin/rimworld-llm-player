@@ -1,0 +1,314 @@
+{
+  "schema": "RIMPLAYER_NIGHT_RUN_CLOSEOUT_V1",
+  "out": "artifacts/night_run/20260929_191724",
+  "dry_run": false,
+  "finished_utc": "2026-09-29T15:35:09.296987+00:00",
+  "wall_min": 107.7,
+  "total_budget_min": 360.0,
+  "git_head": "5f9037b87bc8f2a02dd1056230c44366c5fb1600",
+  "selected_steps": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "overall": "FAIL",
+  "counts": {
+    "PASS": 3,
+    "FAIL": 1,
+    "NOT_EXERCISED": 2
+  },
+  "steps": {
+    "0": {
+      "key": "preflight",
+      "title": "Preflight + TPS gate",
+      "evidence": [
+        "artifacts/night_run/20260929_191724/step0_preflight/PREFLIGHT.json",
+        "artifacts/night_run/20260929_191724/step0_preflight/TPS_GATE.json"
+      ],
+      "tps_gate": {
+        "exit_code": 0,
+        "evidence": "artifacts/night_run/20260929_191724/step0_preflight/TPS_gate.json",
+        "decision": "PASS",
+        "tps": 360.0,
+        "window_s": 75.55,
+        "ticks": 27198,
+        "segment_tps_min": 359.9,
+        "segment_tps_max": 360.2,
+        "set_speed_result": "SUCCESS",
+        "error": null
+      },
+      "verdict": "PASS",
+      "reason": "preflight clean; TPS 360.0 >= 300.0",
+      "wall_s": 146.7,
+      "budget_s": 1500.0,
+      "over_budget": false
+    },
+    "1": {
+      "key": "commitments",
+      "title": "Commitments rerun, Needle schema ON",
+      "evidence": [
+        "artifacts/night_run/20260929_191724/step1_commitments/RUN_RECORD.json",
+        "artifacts/night_run/20260929_191724/step1_commitments/LIVE_CRITERIA.json",
+        "artifacts/night_run/20260929_191724/step1_commitments/COMMITMENTS_EVIDENCE.json",
+        "artifacts/night_run/20260929_191724/step1_commitments/LINK_ROWS.json"
+      ],
+      "verdict": "FAIL",
+      "reason": "N3 no EXPLICIT slot link reached a satisfied outcome",
+      "detail": {
+        "cycles": {
+          "cycles_by_label": {
+            "REAL_LOCAL_AI_16L": 59
+          },
+          "cycles_16l": 59,
+          "cycles_16l_with_bound_slot": 9,
+          "slot_binding_lines": 9
+        },
+        "n3": {
+          "slot_rows": 0,
+          "explicit_slot_linked": 0,
+          "satisfied": 0,
+          "slot_rejected": 0,
+          "slot_rejected_without_reason": 0,
+          "slot_reject_rate": null,
+          "satisfied_intents": []
+        },
+        "done_with_evidence": 0,
+        "cer": {
+          "available": true,
+          "run_id": "38720540-bdf4-4e57-b2e4-2fdc4e0e5880",
+          "now_tick": 1333285,
+          "commitments": 4,
+          "cer_6h": 0.0,
+          "cer_6h_eligible": 4,
+          "cer_6h_done": 0,
+          "cer_1d": 0.0,
+          "cer_1d_eligible": 3,
+          "cer_1d_done": 0,
+          "by_status": {
+            "EXPIRED": 4
+          },
+          "events_by_kind": {
+            "ACTIVATED": 4,
+            "EXPIRED": 4,
+            "MATERIALIZED": 4,
+            "NEEDLE_NO_ACTION": 1,
+            "REVIEW_DUE": 4
+          },
+          "blocked_count": 0,
+          "blocked_open_count": 0,
+          "expired_count": 4,
+          "done_count": 0,
+          "cancelled_count": 0,
+          "superseded_count": 0,
+          "supersession_with_reason_rate": null,
+          "rejected_count": 0,
+          "rejected_by_reason": {},
+          "silent_drop_count": 0,
+          "blocked_event_count": 0,
+          "blocked_with_reason_rate": null,
+          "blocked_by_reason": {},
+          "needle_no_action_count": 1,
+          "link_verdicts": {
+            "UNLINKED": 16
+          },
+          "link_rejections_by_reason": {},
+          "link_methods": {},
+          "linked_outcomes": {},
+          "linked_intents_total": 0,
+          "linked_verified_effects_total": 0,
+          "actions_per_commitment": 0.0,
+          "verified_effects_per_commitment": 0.0
+        },
+        "tps_pre": 360.0,
+        "tps_post": 536.3,
+        "classification": "COMPLETED_BUDGET",
+        "spend_usd": 0.001784
+      },
+      "wall_s": 1904.5,
+      "budget_s": 3300.0,
+      "over_budget": false
+    },
+    "2": {
+      "key": "bill_probe",
+      "title": "Bill probe LP-03b",
+      "verdict": "PASS",
+      "reason": "add/update/suspend/remove each read back; bills restored",
+      "evidence": [
+        "artifacts/night_run/20260929_191724/step2_bill_probe/STEP_RECORD.json",
+        "artifacts/night_run/20260929_191724/step2_bill_probe/BILL_PROBE.json"
+      ],
+      "wall_s": 94.5,
+      "budget_s": 1500.0,
+      "over_budget": false
+    },
+    "3": {
+      "key": "fire_l1",
+      "title": "Fire L1 no-fire check",
+      "evidence": [
+        "artifacts/night_run/20260929_191724/step3_fire_l1/RUN_RECORD.json",
+        "artifacts/night_run/20260929_191724/step3_fire_l1/LIVE_CRITERIA.json",
+        "artifacts/night_run/20260929_191724/step3_fire_l1/FIRE_EVIDENCE.json"
+      ],
+      "verdict": "PASS",
+      "reason": "fp_rows=0 fp_delivered=0 fire.alert_true_outside=0 triggers=['Need meal source'] monitoring_active=False",
+      "detail": {
+        "verdict": "PASS",
+        "real_fire_alert_windows": [],
+        "trigger_alerts_seen": [
+          "Need meal source"
+        ],
+        "firefighter_reflex_rows": 0,
+        "false_positive_rows": 0,
+        "false_positive_delivered_writes": 0,
+        "monitoring_fire_critical_outside_fire": 0,
+        "controller_wall_s": 1202.0
+      },
+      "wall_s": 1294.9,
+      "budget_s": 2400.0,
+      "over_budget": false
+    },
+    "4": {
+      "key": "dialog_trial",
+      "title": "Hands-off blocking-dialog trial",
+      "evidence": [
+        "artifacts/night_run/20260929_191724/step4_dialog_trial/DIALOG_EVIDENCE.json",
+        "artifacts/night_run/20260929_191724/step4_dialog_trial/LIVE_CRITERIA.json"
+      ],
+      "verdict": "NOT_EXERCISED_NO_DIALOG_REPRODUCED",
+      "reason": "no BLOCKING_DIALOG incident occurred inside the budget",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "classification": "COMPLETED_BUDGET",
+            "tps_pre": 359.3,
+            "tps_post": 720.0,
+            "dialog_incidents": 0,
+            "record": "artifacts/night_run/20260929_191724/step4_dialog_trial/attempt_1/RUN_RECORD.json"
+          },
+          {
+            "attempt": 2,
+            "classification": "COMPLETED_BUDGET",
+            "tps_pre": 359.7,
+            "tps_post": 718.1,
+            "dialog_incidents": 0,
+            "record": "artifacts/night_run/20260929_191724/step4_dialog_trial/attempt_2/RUN_RECORD.json"
+          },
+          {
+            "attempt": 3,
+            "classification": "COMPLETED_BUDGET",
+            "tps_pre": 359.8,
+            "tps_post": 719.9,
+            "dialog_incidents": 0,
+            "record": "artifacts/night_run/20260929_191724/step4_dialog_trial/attempt_3/RUN_RECORD.json"
+          }
+        ],
+        "incidents": 0
+      },
+      "wall_s": 3024.0,
+      "budget_s": 4800.0,
+      "over_budget": false
+    },
+    "5": {
+      "key": "strong_recovery",
+      "title": "Strong recovery live",
+      "verdict": "NOT_EXERCISED_NO_SAFE_FAULT",
+      "reason": "qualification/faults.py injects provider/network/schema faults offline (mocks) plus a dead-port RIMAPI probe; none freezes the simulation. The only live stall sources are bridge test fixtures (spawn/incident class, god-mode, forbidden for ActionExecutor) or undocumented RIMAPI routes (not invented).",
+      "evidence": [
+        "artifacts/night_run/20260929_191724/step5_strong_recovery/FAULT_HARNESS.json"
+      ],
+      "detail": {
+        "stall_capable_faults": [],
+        "natural_stalls_observed_tonight": 0
+      },
+      "wall_s": 0.0,
+      "budget_s": 300.0,
+      "over_budget": false
+    }
+  },
+  "blockers": [
+    {
+      "id": "NO_SAFE_STALL_FAULT",
+      "step": 5,
+      "detail": "qualification/faults.py injects provider/network/schema faults offline (mocks) plus a dead-port RIMAPI probe; none freezes the simulation. The only live stall sources are bridge test fixtures (spawn/incident class, god-mode, forbidden for ActionExecutor) or undocumented RIMAPI routes (not invented)."
+    }
+  ],
+  "natural_worktable_save_captured": null,
+  "budget_plan": {
+    "steps": [
+      {
+        "step": 0,
+        "key": "preflight",
+        "title": "Preflight + TPS gate",
+        "budget_min": 25.0,
+        "min_start_min": 15.0,
+        "cumulative_min": 25.0,
+        "base_save": "v21_base_manualprio",
+        "launches_game": true
+      },
+      {
+        "step": 1,
+        "key": "commitments",
+        "title": "Commitments rerun, Needle schema ON",
+        "budget_min": 55.0,
+        "min_start_min": 45.0,
+        "cumulative_min": 80.0,
+        "base_save": "v21_base_manualprio",
+        "launches_game": true
+      },
+      {
+        "step": 2,
+        "key": "bill_probe",
+        "title": "Bill probe LP-03b",
+        "budget_min": 25.0,
+        "min_start_min": 20.0,
+        "cumulative_min": 105.0,
+        "base_save": "v21_base_worktable",
+        "launches_game": true
+      },
+      {
+        "step": 3,
+        "key": "fire_l1",
+        "title": "Fire L1 no-fire check",
+        "budget_min": 40.0,
+        "min_start_min": 30.0,
+        "cumulative_min": 145.0,
+        "base_save": "v21_base_manualprio",
+        "launches_game": true
+      },
+      {
+        "step": 4,
+        "key": "dialog_trial",
+        "title": "Hands-off blocking-dialog trial",
+        "budget_min": 80.0,
+        "min_start_min": 25.0,
+        "cumulative_min": 225.0,
+        "base_save": "gateb_frozen_base",
+        "launches_game": true
+      },
+      {
+        "step": 5,
+        "key": "strong_recovery",
+        "title": "Strong recovery live",
+        "budget_min": 5.0,
+        "min_start_min": 0.0,
+        "cumulative_min": 230.0,
+        "base_save": null,
+        "launches_game": false
+      }
+    ],
+    "sum_of_step_budgets_min": 230.0,
+    "total_budget_min": 360.0,
+    "closeout_reserve_min": 5.0,
+    "fits_total_budget": true
+  },
+  "rules": [
+    "verdicts come only from measured live evidence; dry run is NOT_EXERCISED_DRY_RUN",
+    "orchestrator never calls RIMAPI mutation routes; harness writes go through ActionExecutor",
+    "base saves never written; disposables night*_A deleted after each step",
+    "controller never dismisses dialogs; harness sends no input and never focuses windows"
+  ]
+}

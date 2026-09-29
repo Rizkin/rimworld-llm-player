@@ -1,0 +1,205 @@
+{
+  "base_save": "gateb_frozen_base",
+  "base_save_sha256": "af6a572e51ee2120e7eff438f666fe6940e0d7abba967d85a0cb11705efc87ff",
+  "prefix": "nightdlgi_",
+  "controller_cmd": "-u -m rimplayer run --hybrid-ai --max-days 50",
+  "controller_env_flags": {
+    "council_enabled": "false",
+    "commitments_enabled": "false",
+    "monitoring_enabled": "false",
+    "commitment_actions_enabled": "false",
+    "needle_commitment_schema_enabled": "false"
+  },
+  "planned_run_s": 540.0,
+  "cost_cap_usd": 2.0,
+  "started_utc": "2026-09-29T16:19:12.593921+00:00",
+  "harness_focus_calls": 0,
+  "harness_rimapi_requests_during_controller": 0,
+  "global_checks_before": {
+    "utc": "2026-09-29T16:19:12.593932+00:00",
+    "tag": "step4_nightdlgi_before",
+    "profile_unchanged": true,
+    "env_unchanged": true,
+    "src_tree_unchanged": true,
+    "git_head_unchanged": true,
+    "rimapi_dll_pinned": true,
+    "base_saves_match": true,
+    "modsconfig_exact": true
+  },
+  "stop_before": {
+    "exit_code": 0,
+    "started_utc": "2026-09-29T16:19:13.449618+00:00",
+    "pids_before": [],
+    "focus_calls": 0,
+    "result": "NOT_RUNNING"
+  },
+  "disposable_save": "nightdlgi_A",
+  "disposable_sha256_at_copy": "af6a572e51ee2120e7eff438f666fe6940e0d7abba967d85a0cb11705efc87ff",
+  "launch_load": {
+    "exit_code": 0,
+    "wall_s": 49.9,
+    "ok": true,
+    "blocker": null,
+    "popen_pid": 34752,
+    "load_result": "ACCEPTED_PENDING",
+    "load_to_playable_s": 11.9,
+    "post_load_state": {
+      "game_tick": 293492,
+      "living_colonists": 2,
+      "paused": false,
+      "program_state": "Playing",
+      "windows": [
+        "ImmediateWindow",
+        "EditWindow_Log",
+        "ImmediateWindow"
+      ]
+    },
+    "prefs_values_after_load": {
+      "automaticPauseMode": "Never",
+      "pauseOnLoad": "False",
+      "runInBackground": "True"
+    },
+    "modsconfig_order_exact": true,
+    "rimapi_version": {
+      "rim_world_version": "1.5.4063",
+      "mod_version": "1.10.0",
+      "api_version": "v1"
+    },
+    "focus_calls": 0
+  },
+  "tps_pre": {
+    "exit_code": 0,
+    "evidence": "artifacts/dialog_inject/20260929_214910/attempt_1/TPS_pre.json",
+    "decision": "PASS",
+    "tps": 359.8,
+    "window_s": 20.14,
+    "ticks": 7247,
+    "segment_tps_min": 359.2,
+    "segment_tps_max": 360.2,
+    "set_speed_result": "SUCCESS",
+    "error": null
+  },
+  "controller_run_budget_s": 540.0,
+  "controller": {
+    "pid": 58576,
+    "spawn_utc": "2026-09-29T16:20:29.764100+00:00",
+    "exit_code": 2,
+    "stop_reason": "CONTROLLER_EXIT",
+    "wall_s": 311.2,
+    "end_utc": "2026-09-29T16:25:40.920598+00:00"
+  },
+  "classification": "BLOCKING_DIALOG_TERMINAL",
+  "engineering_closeout_outcome": "UNHANDLED_DIALOG",
+  "run_closeouts": [
+    "artifacts/dialog_inject/20260929_214910/attempt_1/run_closeout/797963ca-8d70-4c2c-a89f-ebf7f9207071_20260929_162531_ENGINEERING_CLOSEOUT.json"
+  ],
+  "incident_files": [
+    "D:\\Rim_worldplayer\\artifacts\\stall_incidents\\stall_351141_ba7ae874f5\\INCIDENT.json"
+  ],
+  "desk_samples": 30,
+  "desk_foreground_samples": 0,
+  "run_spend_usd_max_observed": 0.0,
+  "run_spend_usd": 0.0,
+  "log_counts": {
+    "paused_unknown": 64,
+    "blocking_dialog": 33,
+    "focus_calls": 0,
+    "stall_candidate": 0,
+    "engineering_terminal": 5,
+    "controller_crash": 0,
+    "traceback": 0,
+    "commitments_enabled": 0,
+    "commitment_failures": 0,
+    "commitment_action_failures": 0,
+    "monitoring_enabled": 0,
+    "monitoring_failures": 0,
+    "council_truncated": 0,
+    "slot_binding": 0,
+    "needle_loaded_16l": 1,
+    "needle_loaded_other": 0
+  },
+  "controller_start_epoch": 1790698829.7531114,
+  "controller_end_epoch": 1790699140.920573,
+  "stop_after": {
+    "exit_code": 0,
+    "started_utc": "2026-09-29T16:25:41.580353+00:00",
+    "pids_before": [
+      34752
+    ],
+    "focus_calls": 0,
+    "rimapi_reachable": true,
+    "tick_probe": {
+      "valid": true,
+      "reason": null,
+      "samples": 5,
+      "window_s": 20.16,
+      "ticks": 0,
+      "tps": 0.0,
+      "segment_tps_min": 0.0,
+      "segment_tps_max": 0.0,
+      "first_tick": 351141,
+      "last_tick": 351141,
+      "samples_raw": [
+        {
+          "utc": "2026-09-29T16:25:42.096828+00:00",
+          "ok": true,
+          "tick": 351141,
+          "paused": true,
+          "speed": null
+        },
+        {
+          "utc": "2026-09-29T16:25:47.133053+00:00",
+          "ok": true,
+          "tick": 351141,
+          "paused": true,
+          "speed": null
+        },
+        {
+          "utc": "2026-09-29T16:25:52.183964+00:00",
+          "ok": true,
+          "tick": 351141,
+          "paused": true,
+          "speed": null
+        },
+        {
+          "utc": "2026-09-29T16:25:57.218983+00:00",
+          "ok": true,
+          "tick": 351141,
+          "paused": true,
+          "speed": null
+        },
+        {
+          "utc": "2026-09-29T16:26:02.254280+00:00",
+          "ok": true,
+          "tick": 351141,
+          "paused": true,
+          "speed": null
+        }
+      ],
+      "advancing": false
+    },
+    "quit_result": "ACCEPTED_PENDING",
+    "exited_gracefully": true,
+    "pids_after": [],
+    "result": "STOPPED",
+    "elapsed_s": 23.3,
+    "finished_utc": "2026-09-29T16:26:04.842684+00:00"
+  },
+  "tps_post": 0.0,
+  "global_checks_after": {
+    "utc": "2026-09-29T16:26:05.078097+00:00",
+    "tag": "step4_nightdlgi_after",
+    "profile_unchanged": true,
+    "env_unchanged": true,
+    "src_tree_unchanged": true,
+    "git_head_unchanged": true,
+    "rimapi_dll_pinned": true,
+    "base_saves_match": true,
+    "modsconfig_exact": true
+  },
+  "worktable_capture": null,
+  "disposable_saves_deleted": [
+    "nightdlgi_A.rws",
+    "nightdlgi_B.rws"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "verdict": "PASS",
+  "reason": "add/update/suspend/remove each read back; bills restored",
+  "evidence": [
+    "artifacts/night_run/20260929_191724/step2_bill_probe/STEP_RECORD.json",
+    "artifacts/night_run/20260929_191724/step2_bill_probe/BILL_PROBE.json"
+  ],
+  "wall_s": 94.5,
+  "budget_s": 1500.0,
+  "over_budget": false
+}

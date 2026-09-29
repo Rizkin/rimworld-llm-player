@@ -1,0 +1,203 @@
+{
+  "base_save": "v21_base_manualprio",
+  "base_save_sha256": "6e487aef8da536aa6375a71880b2754122f09402ccc55b91dff0578da6694941",
+  "prefix": "night1_",
+  "controller_cmd": "-u -m rimplayer run --hybrid-ai --max-days 50",
+  "controller_env_flags": {
+    "council_enabled": "true",
+    "commitments_enabled": "true",
+    "monitoring_enabled": "true",
+    "commitment_actions_enabled": "true",
+    "needle_commitment_schema_enabled": "true"
+  },
+  "planned_run_s": 1800.0,
+  "cost_cap_usd": 2.0,
+  "started_utc": "2026-09-29T15:44:37.653827+00:00",
+  "harness_focus_calls": 0,
+  "harness_rimapi_requests_during_controller": 0,
+  "global_checks_before": {
+    "utc": "2026-09-29T15:44:37.653833+00:00",
+    "tag": "step1_night1_before",
+    "profile_unchanged": true,
+    "env_unchanged": true,
+    "src_tree_unchanged": true,
+    "git_head_unchanged": true,
+    "rimapi_dll_pinned": true,
+    "base_saves_match": true,
+    "modsconfig_exact": true
+  },
+  "stop_before": {
+    "exit_code": 0,
+    "started_utc": "2026-09-29T15:44:38.305038+00:00",
+    "pids_before": [],
+    "focus_calls": 0,
+    "result": "NOT_RUNNING"
+  },
+  "disposable_save": "night1_A",
+  "disposable_sha256_at_copy": "6e487aef8da536aa6375a71880b2754122f09402ccc55b91dff0578da6694941",
+  "launch_load": {
+    "exit_code": 0,
+    "wall_s": 48.2,
+    "ok": true,
+    "blocker": null,
+    "popen_pid": 20492,
+    "load_result": "ACCEPTED_PENDING",
+    "load_to_playable_s": 11.7,
+    "post_load_state": {
+      "game_tick": 361960,
+      "living_colonists": 2,
+      "paused": false,
+      "program_state": "Playing",
+      "windows": [
+        "ImmediateWindow",
+        "EditWindow_Log",
+        "ImmediateWindow"
+      ]
+    },
+    "prefs_values_after_load": {
+      "automaticPauseMode": "Never",
+      "pauseOnLoad": "False",
+      "runInBackground": "True"
+    },
+    "modsconfig_order_exact": true,
+    "rimapi_version": {
+      "rim_world_version": "1.5.4063",
+      "mod_version": "1.10.0",
+      "api_version": "v1"
+    },
+    "focus_calls": 0
+  },
+  "tps_pre": {
+    "exit_code": 0,
+    "evidence": "artifacts/night_run/20260929_211212/step1_commitments/TPS_pre.json",
+    "decision": "PASS",
+    "tps": 360.0,
+    "window_s": 20.14,
+    "ticks": 7249,
+    "segment_tps_min": 359.8,
+    "segment_tps_max": 360.2,
+    "set_speed_result": "SUCCESS",
+    "error": null
+  },
+  "controller_run_budget_s": 1800.0,
+  "controller": {
+    "pid": 36700,
+    "spawn_utc": "2026-09-29T15:45:52.428662+00:00",
+    "exit_code": 1,
+    "stop_reason": "BUDGET_REACHED",
+    "wall_s": 1802.5,
+    "end_utc": "2026-09-29T16:15:54.907182+00:00"
+  },
+  "classification": "COMPLETED_BUDGET",
+  "engineering_closeout_outcome": null,
+  "run_closeouts": [],
+  "incident_files": [],
+  "desk_samples": 177,
+  "desk_foreground_samples": 0,
+  "run_spend_usd_max_observed": 0.001314,
+  "run_spend_usd": 0.001314,
+  "log_counts": {
+    "paused_unknown": 0,
+    "blocking_dialog": 0,
+    "focus_calls": 0,
+    "stall_candidate": 0,
+    "engineering_terminal": 0,
+    "controller_crash": 0,
+    "traceback": 0,
+    "commitments_enabled": 1,
+    "commitment_failures": 0,
+    "commitment_action_failures": 0,
+    "monitoring_enabled": 1,
+    "monitoring_failures": 0,
+    "council_truncated": 0,
+    "slot_binding": 7,
+    "needle_loaded_16l": 1,
+    "needle_loaded_other": 0
+  },
+  "controller_start_epoch": 1790696752.4178112,
+  "controller_end_epoch": 1790698554.9071417,
+  "stop_after": {
+    "exit_code": 0,
+    "started_utc": "2026-09-29T16:15:55.578529+00:00",
+    "pids_before": [
+      20492
+    ],
+    "focus_calls": 0,
+    "rimapi_reachable": true,
+    "tick_probe": {
+      "valid": true,
+      "reason": null,
+      "samples": 5,
+      "window_s": 20.15,
+      "ticks": 14296,
+      "tps": 709.5,
+      "segment_tps_min": 677.5,
+      "segment_tps_max": 720.8,
+      "first_tick": 1129296,
+      "last_tick": 1143592,
+      "samples_raw": [
+        {
+          "utc": "2026-09-29T16:15:56.081535+00:00",
+          "ok": true,
+          "tick": 1129296,
+          "paused": false,
+          "speed": null
+        },
+        {
+          "utc": "2026-09-29T16:16:01.128962+00:00",
+          "ok": true,
+          "tick": 1132934,
+          "paused": false,
+          "speed": null
+        },
+        {
+          "utc": "2026-09-29T16:16:06.163233+00:00",
+          "ok": true,
+          "tick": 1136559,
+          "paused": false,
+          "speed": null
+        },
+        {
+          "utc": "2026-09-29T16:16:11.194337+00:00",
+          "ok": true,
+          "tick": 1140180,
+          "paused": false,
+          "speed": null
+        },
+        {
+          "utc": "2026-09-29T16:16:16.230272+00:00",
+          "ok": true,
+          "tick": 1143592,
+          "paused": false,
+          "speed": null
+        }
+      ],
+      "advancing": true
+    },
+    "quit_result": "ACCEPTED_PENDING",
+    "exited_gracefully": true,
+    "pids_after": [],
+    "result": "STOPPED",
+    "elapsed_s": 23.3,
+    "finished_utc": "2026-09-29T16:16:18.858287+00:00"
+  },
+  "tps_post": 709.5,
+  "global_checks_after": {
+    "utc": "2026-09-29T16:16:19.097996+00:00",
+    "tag": "step1_night1_after",
+    "profile_unchanged": true,
+    "env_unchanged": true,
+    "src_tree_unchanged": true,
+    "git_head_unchanged": true,
+    "rimapi_dll_pinned": true,
+    "base_saves_match": true,
+    "modsconfig_exact": true
+  },
+  "worktable_capture": null,
+  "disposable_saves_deleted": [
+    "night1_A.rws",
+    "night1_B.rws",
+    "night1_C.rws",
+    "night1_D.rws"
+  ]
+}

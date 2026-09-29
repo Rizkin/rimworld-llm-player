@@ -1,0 +1,22 @@
+{
+  "harness": "src/rimplayer/qualification/faults.py",
+  "faults": [
+    "grand_network_failure",
+    "commander_network_failure",
+    "grand_timeout",
+    "commander_timeout",
+    "needle_inference_error",
+    "needle_model_unavailable",
+    "rimapi_temporarily_unreachable",
+    "dashboard_stopped",
+    "schema_rejection",
+    "http_429",
+    "stale_needle_result",
+    "timeline_rollback",
+    "all_ai_unavailable_reflexes"
+  ],
+  "stall_capable": [],
+  "live_capable": false,
+  "explanation": "qualification/faults.py injects provider/network/schema faults offline (mocks) plus a dead-port RIMAPI probe; none freezes the simulation. The only live stall sources are bridge test fixtures (spawn/incident class, god-mode, forbidden for ActionExecutor) or undocumented RIMAPI routes (not invented).",
+  "natural_stalls_observed_tonight": []
+}

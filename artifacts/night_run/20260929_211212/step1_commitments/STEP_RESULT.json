@@ -1,0 +1,89 @@
+{
+  "evidence": [
+    "artifacts/night_run/20260929_211212/step1_commitments/RUN_RECORD.json",
+    "artifacts/night_run/20260929_211212/step1_commitments/LIVE_CRITERIA.json",
+    "artifacts/night_run/20260929_211212/step1_commitments/COMMITMENTS_EVIDENCE.json",
+    "artifacts/night_run/20260929_211212/step1_commitments/LINK_ROWS.json"
+  ],
+  "verdict": "FAIL",
+  "reason": "N3 no EXPLICIT slot link reached a satisfied outcome",
+  "detail": {
+    "cycles": {
+      "cycles_by_label": {
+        "REAL_LOCAL_AI_16L": 47
+      },
+      "cycles_16l": 47,
+      "cycles_16l_with_bound_slot": 7,
+      "slot_binding_lines": 7
+    },
+    "n3": {
+      "slot_rows": 2,
+      "explicit_slot_linked": 2,
+      "satisfied": 0,
+      "slot_rejected": 0,
+      "slot_rejected_without_reason": 0,
+      "slot_reject_rate": 0.0,
+      "satisfied_intents": []
+    },
+    "done_with_evidence": 0,
+    "cer": {
+      "available": true,
+      "run_id": "5eaafcec-1e0c-48ca-8889-03e647755e10",
+      "now_tick": 1035069,
+      "commitments": 4,
+      "cer_6h": 0.0,
+      "cer_6h_eligible": 4,
+      "cer_6h_done": 0,
+      "cer_1d": 0.0,
+      "cer_1d_eligible": 2,
+      "cer_1d_done": 0,
+      "by_status": {
+        "EXPIRED": 4
+      },
+      "events_by_kind": {
+        "ACTIVATED": 4,
+        "EXPIRED": 4,
+        "MATERIALIZED": 4,
+        "NEEDLE_NO_ACTION": 1,
+        "REVIEW_DUE": 2
+      },
+      "blocked_count": 0,
+      "blocked_open_count": 0,
+      "expired_count": 4,
+      "done_count": 0,
+      "cancelled_count": 0,
+      "superseded_count": 0,
+      "supersession_with_reason_rate": null,
+      "rejected_count": 0,
+      "rejected_by_reason": {},
+      "silent_drop_count": 0,
+      "blocked_event_count": 0,
+      "blocked_with_reason_rate": null,
+      "blocked_by_reason": {},
+      "needle_no_action_count": 1,
+      "link_verdicts": {
+        "LINKED": 2,
+        "UNLINKED": 13
+      },
+      "link_rejections_by_reason": {},
+      "link_methods": {
+        "EXPLICIT": 2
+      },
+      "linked_outcomes": {
+        "GAME_REJECTED": 1,
+        "REJECTED_PRECONDITION": 1
+      },
+      "linked_intents_total": 2,
+      "linked_verified_effects_total": 0,
+      "actions_per_commitment": 0.5,
+      "verified_effects_per_commitment": 0.0
+    },
+    "tps_pre": 360.0,
+    "tps_post": 709.5,
+    "classification": "COMPLETED_BUDGET",
+    "spend_usd": 0.001314
+  },
+  "wall_s": 1902.0,
+  "budget_s": 3300.0,
+  "over_budget": false
+}
