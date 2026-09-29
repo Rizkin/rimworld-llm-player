@@ -58,6 +58,20 @@ ARM_FLAGS = {
 }
 LOCK_WAIT_S = 45 * 60.0
 TPS_RETRY_SETTLE_S = 30.0
+WEAK_TPS_FLOOR = 30.0
+ES_CONTINUOUS = 0x80000000
+ES_SYSTEM_REQUIRED = 0x00000001
+ES_DISPLAY_REQUIRED = 0x00000002
+
+
+def hold_awake(on: bool) -> None:
+    """Keep system + display awake while live work runs (a sleeping display throttles RimWorld to ~46 TPS)."""
+    if sys.platform != "win32":
+        return
+    import ctypes
+
+    flags = ES_CONTINUOUS | ES_SYSTEM_REQUIRED | ES_DISPLAY_REQUIRED if on else ES_CONTINUOUS
+    ctypes.windll.kernel32.SetThreadExecutionState(flags)
 RUN_OVERHEAD_S = 12 * 60.0
 SECRETISH = ("key", "token", "secret", "password")
 LLM_SOURCES = ("needle", "commander", "planner", "council", "grand")
@@ -67,6 +81,7 @@ class StewardNight(RN.Night):
     """Night controller session with Steward flags, an optional concurrent probe and a bills snapshot."""
 
     probe_args: list[str] | None = None
+    allow_weak_tps: bool = False
 
     def capture_worktable_save(self, step_id: int, step_dir: Path, prefix: str) -> dict[str, Any] | None:
         return None
@@ -77,8 +92,12 @@ class StewardNight(RN.Night):
         if tag != "pre" or first.get("decision") == "PASS":
             return first
         time.sleep(TPS_RETRY_SETTLE_S)
-        second = super().tps(step_dir, env, f"{tag}_retry", window_s, recheck)
-        return {**second, "first_attempt": first}
+        second = {**super().tps(step_dir, env, f"{tag}_retry", window_s, recheck), "first_attempt": first}
+        if self.allow_weak_tps and second.get("decision") != "PASS" and (second.get("tps") or 0) >= WEAK_TPS_FLOOR:
+            # Acceptance only: exercise the mechanism anyway; every verdict is labeled weak evidence.
+            return {**second, "decision": "PASS", "weak_tps_override": True,
+                    "original_decision": second.get("decision")}
+        return second
 
     def env_for(self, step_dir: Path, prefix: str, flags: dict[str, str] | None = None) -> dict[str, str]:
         env = super().env_for(step_dir, prefix, flags)
@@ -120,11 +139,12 @@ class StewardNight(RN.Night):
         return res
 
 
-def night_for(out: Path, probe_args: list[str] | None = None) -> StewardNight:
+def night_for(out: Path, probe_args: list[str] | None = None, *, allow_weak_tps: bool = False) -> StewardNight:
     ns = argparse.Namespace(out=str(out), dry_run=False, steps=None, total_budget_min=24 * 60, force_time=True,
                             commitment_flags=RN.DEFAULT_COMMITMENT_FLAGS, bill_save=None)
     night = StewardNight(ns)
     night.probe_args = probe_args
+    night.allow_weak_tps = allow_weak_tps
     return night
 
 
@@ -252,21 +272,24 @@ def redact_dir(run_dir: Path) -> int:
 
 # ---------------------------------------------------------------------- one run
 def one_run(out: Path, label: str, step_id: int, flags: dict[str, str], run_s: float,
-            probe_args: list[str] | None, lock_wait_s: float) -> dict[str, Any] | None:
+            probe_args: list[str] | None, lock_wait_s: float, *, allow_weak_tps: bool = False
+            ) -> dict[str, Any] | None:
     run_dir = out / label
     run_dir.mkdir(parents=True, exist_ok=True)
     task = f"steward_3b:{out.name}:{label}"
     if not livelock.acquire(C.REPO, task, max_wait_s=lock_wait_s, log=C.log):
         return None
     rec: dict[str, Any] = {"schema": "STEWARD_3B_RUN_V1", "label": label, "flags": flags, "base_save": BASE,
-                           "started_utc": C.utc(), "code": str(C.CODE), "data_root": str(C.REPO)}
+                           "started_utc": C.utc(), "code": str(C.CODE), "data_root": str(C.REPO),
+                           "allow_weak_tps": allow_weak_tps, "idle_s_at_start": C.idle_seconds()}
+    hold_awake(True)
     try:
         foreign = livelock.rimworld_pids()
         if foreign:
             rec["classification"] = "START_FAILURE"
             rec["start_failure_reason"] = f"RimWorld already running (pids {foreign}); not started by this task"
             return rec
-        night = night_for(out, probe_args)
+        night = night_for(out, probe_args, allow_weak_tps=allow_weak_tps)
         night.baseline = night.capture_baseline()
         rec["freeze_now"] = freeze_fields()
         prefix = f"nightsw{label.replace('_', '').lower()}"
@@ -279,6 +302,7 @@ def one_run(out: Path, label: str, step_id: int, flags: dict[str, str], run_s: f
             rec["classification"] = "GLOBAL_CHECK_ABORT"
             rec["abort"] = {"verdict": exc.verdict, "reason": exc.reason}
     finally:
+        hold_awake(False)
         rec["finished_utc"] = C.utc()
         rec["lock_released"] = livelock.release(C.REPO, log=C.log)
         rec["metrics"] = harvest(run_dir / "ledger" / "rimplayer.sqlite3", run_dir)
@@ -320,11 +344,13 @@ def run_accept(ns: argparse.Namespace) -> int:
     out.mkdir(parents=True, exist_ok=True)
     probe_args = ["--start-wait-s", "480", "--observe-s", "150"] if ns.mode == "accept-unforbid" else None
     rec = one_run(out, ns.mode.replace("-", "_"), 1, MODE_FLAGS[ns.mode], ns.run_min * 60.0, probe_args,
-                  ns.lock_wait_min * 60.0)
+                  ns.lock_wait_min * 60.0, allow_weak_tps=ns.allow_weak_tps)
     if rec is None:
         C.log("ACCEPT_NOT_STARTED lock busy")
         return 4
     verdict = unforbid_verdict(rec) if ns.mode == "accept-unforbid" else bills_verdict(rec)
+    if verdict["verdict"] == "PASS" and (rec.get("tps_summary") or {}).get("weak_evidence"):
+        verdict["verdict"] = "PASS_WEAK_TPS"
     verdict.update({"mode": ns.mode, "classification": rec.get("classification"), "tps": rec.get("tps_summary"),
                     "run_record": str(out / ns.mode.replace("-", "_") / "RUN_RECORD.json")})
     C.write_json(out / "ACCEPTANCE.json", verdict)
@@ -358,7 +384,11 @@ def run_ablation(ns: argparse.Namespace) -> int:
     started = 0
     not_started = 0
     run_s = float(freeze["run_min"]) * 60.0
-    while started < ns.max_runs and not_started < 2:
+    while started < ns.max_runs and not_started < ns.max_not_started:
+        if not_started:
+            wait = min(ns.retry_wait_min * 60.0, max(0.0, t_end - time.monotonic() - run_s - RUN_OVERHEAD_S))
+            C.log(f"ABLATION_RETRY_WAIT {wait:.0f}s after {not_started} not-started attempt(s)")
+            time.sleep(wait)
         records = load_records(out)
         slot = S.next_slot(records, target)
         if slot is None:
@@ -377,8 +407,9 @@ def run_ablation(ns: argparse.Namespace) -> int:
         C.log(f"ABLATION_RUN {label}")
         rec = one_run(out, label, len(records) + 1, ARM_FLAGS[arm], run_s, None, ns.lock_wait_min * 60.0)
         if rec is None:
-            C.log("ABLATION_LOCK_BUSY stop")
-            break
+            not_started += 1
+            C.log("ABLATION_LOCK_BUSY")
+            continue
         rec.update({"pair": pair, "arm": arm, "attempt": attempt})
         if "controller" not in rec and rec.get("classification") != "GLOBAL_CHECK_ABORT":
             # Never reached the controller (foreign RimWorld, launch/TPS gate): not an observation, slot kept.
@@ -445,7 +476,12 @@ def main() -> int:
     ap.add_argument("--lock-wait-min", type=float, default=LOCK_WAIT_S / 60.0)
     ap.add_argument("--target-pairs", type=int, default=0)
     ap.add_argument("--primary", default="")
+    ap.add_argument("--allow-weak-tps", action="store_true", help="acceptance only; verdicts labeled weak")
+    ap.add_argument("--max-not-started", type=int, default=2)
+    ap.add_argument("--retry-wait-min", type=float, default=20.0)
     ns = ap.parse_args()
+    if ns.allow_weak_tps and ns.mode not in MODE_FLAGS:
+        ap.error("--allow-weak-tps is for acceptance modes only")
     if ns.mode == "init-freeze":
         return init_freeze(ns)
     if ns.mode == "ablation":
