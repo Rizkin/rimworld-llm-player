@@ -1,0 +1,45 @@
+{
+  "source": "GET https://openrouter.ai/api/v1/models (public, 2026-09-29)",
+  "models": {
+    "qwen/qwen3.7-flash": {
+      "prompt_usd_per_token": "0.00000003",
+      "completion_usd_per_token": "0.00000013",
+      "context_length": 1000000,
+      "supported_parameters": [
+        "max_tokens",
+        "reasoning",
+        "response_format"
+      ]
+    },
+    "inclusionai/ling-3.0-flash": {
+      "prompt_usd_per_token": "0.000000021",
+      "completion_usd_per_token": "0.000000063",
+      "context_length": 262144,
+      "supported_parameters": [
+        "max_tokens",
+        "reasoning",
+        "response_format"
+      ]
+    },
+    "qwen/qwen3.7-plus": {
+      "prompt_usd_per_token": "0.00000032",
+      "completion_usd_per_token": "0.00000128",
+      "context_length": 1000000,
+      "supported_parameters": [
+        "max_tokens",
+        "reasoning",
+        "response_format"
+      ]
+    },
+    "openai/gpt-oss-20b": {
+      "prompt_usd_per_token": "0.000000018",
+      "completion_usd_per_token": "0.00000009",
+      "context_length": 131072,
+      "supported_parameters": [
+        "max_tokens",
+        "reasoning",
+        "response_format"
+      ]
+    }
+  }
+}

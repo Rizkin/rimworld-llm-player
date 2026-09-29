@@ -102,6 +102,12 @@ class Settings(BaseSettings):
     # HIERARCHY-THAW-05 §3.10: below this many food days the meal tool is added to Needle's candidates
     # whatever the retrieval domain (only while the flag is effective and a table without a meal bill exists).
     needle_meal_bill_trigger_food_days: float = 3.0
+    # ADR-V2_1-HIERARCHY-THAW-07: typed domain-sectioned Council reply without prose fields.
+    # Effective only with council_enabled and commitments_enabled (a commitment context is required).
+    council_typed_domains_enabled: bool = False
+    # ADR-V2_1-HIERARCHY-THAW-07 §3.4-3.5: digest-first packet + bounded read-only domain views.
+    # Effective only with council_typed_domains_enabled.
+    council_pull_detail_enabled: bool = False
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
     llm_api_mode: LlmApiMode = LlmApiMode.AUTO
     llm_reasoning_effort: str = "low"

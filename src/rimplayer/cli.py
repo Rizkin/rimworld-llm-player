@@ -292,6 +292,10 @@ def _runtime(
     set_meal_bill_trigger_food_days(settings.needle_meal_bill_trigger_food_days)
     if meal_bill_requested(settings) and not meal_bill_effective(settings):
         log.warning("needle_meal_bill_enabled ignored: needs food_thaw_02_enabled")
+    if settings.council_typed_domains_enabled and not (settings.council_enabled and settings.commitments_enabled):
+        log.warning("council_typed_domains_enabled ignored: needs council_enabled and commitments_enabled")
+    if settings.council_pull_detail_enabled and not settings.council_typed_domains_enabled:
+        log.warning("council_pull_detail_enabled ignored: needs council_typed_domains_enabled")
     transport = Transport(settings.rimapi_url)
     ledger = Ledger(settings.db_path(), settings)
     cache = WorldCache(transport)

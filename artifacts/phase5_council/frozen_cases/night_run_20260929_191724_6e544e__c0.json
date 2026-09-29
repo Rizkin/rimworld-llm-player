@@ -1,0 +1,2130 @@
+{
+  "case_id": "night_run_20260929_191724_6e544e__c0",
+  "source": {
+    "ledger": "artifacts/night_run/20260929_191724/step1_commitments/ledger/rimplayer.sqlite3",
+    "label": "night_run_20260929_191724_6e544e",
+    "run_id": "38720540-bdf4-4e57-b2e4-2fdc4e0e5880",
+    "cycle_id": "c0"
+  },
+  "packet": {
+    "snapshot_id": "council-38720540-bdf4-4e57-b2e4-2fdc4e0e5880-c0",
+    "material_hash": "1aa0f2711e71485f9938879dbf26028b3628212876ea870aef14816e69f03cde",
+    "timeline_id": "8ba58877-4db1-4a0d-b25f-2445f1e687ef",
+    "map_id": 0,
+    "current_tick": 374363,
+    "colony_day": 6.0,
+    "global_summary": "2 combat-capable, 0 hostiles; 0.0 days of food; medicine 0, doctors 1; power margin unknown; unobserved; unobserved; grow=growing season unknown from the observed snapshot; 27 buildings, 3 beds; no active research in the snapshot; faction goodwill is not in the compact snapshot; silver 0; wealth unknown",
+    "guardian_summaries": [
+      {
+        "guardian_id": "HOSTILE_DEFENSE",
+        "severity": "LOW",
+        "risks": [
+          "hostile_count=0",
+          "combat_capable=2"
+        ],
+        "objectives": [
+          "Hold perimeter",
+          "Keep draft-capable colonists ready"
+        ],
+        "evidence": [
+          "2 combat-capable, 0 hostiles"
+        ],
+        "claims": [
+          {
+            "claim_id": "hostile-pressure",
+            "statement": "Hostiles present: False",
+            "confidence": "BOUNDED"
+          }
+        ],
+        "candidate_ids": [
+          "combat.capacity.hold",
+          "def.draft.ready",
+          "def.perimeter.hold"
+        ],
+        "deferred_note": [
+          "P0/P1 combat reflexes preempt council"
+        ]
+      },
+      {
+        "guardian_id": "MEDICAL_HEALTH",
+        "severity": "HIGH",
+        "risks": [
+          "bleeding=0",
+          "medicine=0.0",
+          "doctors=1"
+        ],
+        "objectives": [
+          "Tend wounded",
+          "Hold medicine reserve"
+        ],
+        "evidence": [
+          "medicine 0, doctors 1"
+        ],
+        "claims": [
+          {
+            "claim_id": "med-buffer",
+            "statement": "Medicine buffer is a survival constraint",
+            "confidence": "BOUNDED"
+          }
+        ],
+        "candidate_ids": [
+          "med.reserve.hold",
+          "med.tend.wounded"
+        ],
+        "deferred_note": [
+          "Do not invent medicine quantities when unknown"
+        ]
+      },
+      {
+        "guardian_id": "FOOD_AGRICULTURE",
+        "severity": "CRITICAL",
+        "risks": [
+          "food_days=0.0"
+        ],
+        "objectives": [
+          "Secure food buffer",
+          "Keep meals producing"
+        ],
+        "evidence": [
+          "0.0 days of food"
+        ],
+        "claims": [
+          {
+            "claim_id": "food-buffer",
+            "statement": "Food days drive survival priority",
+            "confidence": "BOUNDED"
+          }
+        ],
+        "candidate_ids": [
+          "food.reserve.raise",
+          "food.meals.secure"
+        ],
+        "deferred_note": []
+      },
+      {
+        "guardian_id": "ENVIRONMENT_SHELTER",
+        "severity": "LOW",
+        "risks": [
+          "beds=3",
+          "population=2",
+          "unfinished_critical=0"
+        ],
+        "objectives": [
+          "Maintain roofed beds",
+          "Finish critical builds"
+        ],
+        "evidence": [
+          "unobserved; unobserved; grow=growing season unknown from the observed snapshot"
+        ],
+        "claims": [
+          {
+            "claim_id": "shelter",
+            "statement": "Beds must cover living colonists",
+            "confidence": "BOUNDED"
+          }
+        ],
+        "candidate_ids": [
+          "shelter.beds.cover",
+          "shelter.critical.finish"
+        ],
+        "deferred_note": []
+      },
+      {
+        "guardian_id": "POPULATION_WORKFORCE",
+        "severity": "HIGH",
+        "risks": [
+          "population_count=2"
+        ],
+        "objectives": [
+          "Preserve workforce",
+          "Avoid unsustainable recruitment"
+        ],
+        "evidence": [
+          "2 living colonists"
+        ],
+        "claims": [
+          {
+            "claim_id": "pop",
+            "statement": "Council does not allocate pawn ids",
+            "confidence": "BOUNDED"
+          }
+        ],
+        "candidate_ids": [
+          "pop.recruit.freeze",
+          "pop.workforce.preserve"
+        ],
+        "deferred_note": [
+          "Needle chooses pawns; council allocates capacity domains only"
+        ]
+      },
+      {
+        "guardian_id": "POWER_INFRASTRUCTURE",
+        "severity": "MEDIUM",
+        "risks": [
+          "power_margin=None"
+        ],
+        "objectives": [
+          "Keep power margin non-negative",
+          "Protect batteries"
+        ],
+        "evidence": [
+          "power margin unknown"
+        ],
+        "claims": [
+          {
+            "claim_id": "power",
+            "statement": "Negative margin is critical",
+            "confidence": "BOUNDED"
+          }
+        ],
+        "candidate_ids": [
+          "power.battery.protect",
+          "power.margin.restore"
+        ],
+        "deferred_note": []
+      },
+      {
+        "guardian_id": "RESOURCES_LOGISTICS",
+        "severity": "MEDIUM",
+        "risks": [
+          "steel=None",
+          "components=None",
+          "unknown_physical=3"
+        ],
+        "objectives": [
+          "Track scarce materials",
+          "Do not invent unknown stock"
+        ],
+        "evidence": [
+          "15 resource lines"
+        ],
+        "claims": [
+          {
+            "claim_id": "unknown-steel",
+            "statement": "Unknown steel produces no fictional numeric allocation",
+            "confidence": "BOUNDED"
+          }
+        ],
+        "candidate_ids": [
+          "res.components.track",
+          "res.steel.track"
+        ],
+        "deferred_note": []
+      },
+      {
+        "guardian_id": "TECHNOLOGY_RESEARCH",
+        "severity": "LOW",
+        "risks": [
+          "research_current=None"
+        ],
+        "objectives": [
+          "Defer new research until survival stable"
+        ],
+        "evidence": [
+          "no active research in the snapshot"
+        ],
+        "claims": [
+          {
+            "claim_id": "tech",
+            "statement": "Research yields to survival severity",
+            "confidence": "BOUNDED"
+          }
+        ],
+        "candidate_ids": [
+          "tech.research.defer"
+        ],
+        "deferred_note": []
+      },
+      {
+        "guardian_id": "WORLD_DIPLOMACY",
+        "severity": "LOW",
+        "risks": [
+          "factions=0"
+        ],
+        "objectives": [
+          "Avoid hostile diplomacy gambles",
+          "Note trade only when buffers allow"
+        ],
+        "evidence": [
+          "faction goodwill is not in the compact snapshot"
+        ],
+        "claims": [
+          {
+            "claim_id": "world",
+            "statement": "Diplomacy is opportunistic under survival pressure",
+            "confidence": "BOUNDED"
+          }
+        ],
+        "candidate_ids": [
+          "world.diplomacy.hold"
+        ],
+        "deferred_note": []
+      },
+      {
+        "guardian_id": "PROSPERITY_DEVELOPMENT",
+        "severity": "OPPORTUNISTIC",
+        "risks": [
+          "wealth=None",
+          "silver=0.0"
+        ],
+        "objectives": [
+          "Defer wealth projects under survival pressure"
+        ],
+        "evidence": [
+          "silver 0; wealth unknown"
+        ],
+        "claims": [
+          {
+            "claim_id": "prosperity",
+            "statement": "Prosperity yields to higher-severity guardians",
+            "confidence": "BOUNDED"
+          }
+        ],
+        "candidate_ids": [
+          "prosperity.defer"
+        ],
+        "deferred_note": []
+      }
+    ],
+    "candidates": [
+      {
+        "objective_id": "food.reserve.raise",
+        "guardian_id": "FOOD_AGRICULTURE",
+        "severity": "CRITICAL",
+        "evidence": [
+          "food_days=0.0"
+        ],
+        "locked": true,
+        "deadline_day": 7.0,
+        "parameters": {
+          "target": 5.0
+        }
+      },
+      {
+        "objective_id": "med.reserve.hold",
+        "guardian_id": "MEDICAL_HEALTH",
+        "severity": "HIGH",
+        "evidence": [
+          "medicine=0.0"
+        ],
+        "locked": true,
+        "deadline_day": 11.0,
+        "parameters": {
+          "target": 2.0
+        }
+      },
+      {
+        "objective_id": "med.tend.wounded",
+        "guardian_id": "MEDICAL_HEALTH",
+        "severity": "HIGH",
+        "evidence": [
+          "bleeding=0"
+        ],
+        "locked": true,
+        "deadline_day": 11.0,
+        "parameters": {}
+      },
+      {
+        "objective_id": "pop.recruit.freeze",
+        "guardian_id": "POPULATION_WORKFORCE",
+        "severity": "HIGH",
+        "evidence": [
+          "recruitment freeze under pressure"
+        ],
+        "locked": true,
+        "deadline_day": 11.0,
+        "parameters": {}
+      },
+      {
+        "objective_id": "pop.workforce.preserve",
+        "guardian_id": "POPULATION_WORKFORCE",
+        "severity": "HIGH",
+        "evidence": [
+          "population_count=2"
+        ],
+        "locked": true,
+        "deadline_day": 11.0,
+        "parameters": {}
+      },
+      {
+        "objective_id": "food.meals.secure",
+        "guardian_id": "FOOD_AGRICULTURE",
+        "severity": "CRITICAL",
+        "evidence": [
+          "0.0 days of food"
+        ],
+        "locked": false,
+        "deadline_day": 7.0,
+        "parameters": {}
+      },
+      {
+        "objective_id": "combat.capacity.hold",
+        "guardian_id": "HOSTILE_DEFENSE",
+        "severity": "MEDIUM",
+        "evidence": [
+          "combat_capacity budget"
+        ],
+        "locked": false,
+        "deadline_day": 11.0,
+        "parameters": {}
+      },
+      {
+        "objective_id": "power.battery.protect",
+        "guardian_id": "POWER_INFRASTRUCTURE",
+        "severity": "MEDIUM",
+        "evidence": [
+          "power margin unknown"
+        ],
+        "locked": false,
+        "deadline_day": 11.0,
+        "parameters": {}
+      },
+      {
+        "objective_id": "power.margin.restore",
+        "guardian_id": "POWER_INFRASTRUCTURE",
+        "severity": "MEDIUM",
+        "evidence": [
+          "power_margin=None"
+        ],
+        "locked": false,
+        "deadline_day": 11.0,
+        "parameters": {}
+      },
+      {
+        "objective_id": "res.components.track",
+        "guardian_id": "RESOURCES_LOGISTICS",
+        "severity": "MEDIUM",
+        "evidence": [
+          "components=None"
+        ],
+        "locked": false,
+        "deadline_day": 11.0,
+        "parameters": {}
+      },
+      {
+        "objective_id": "res.steel.track",
+        "guardian_id": "RESOURCES_LOGISTICS",
+        "severity": "MEDIUM",
+        "evidence": [
+          "steel=None"
+        ],
+        "locked": false,
+        "deadline_day": 11.0,
+        "parameters": {}
+      },
+      {
+        "objective_id": "def.draft.ready",
+        "guardian_id": "HOSTILE_DEFENSE",
+        "severity": "LOW",
+        "evidence": [
+          "combat_capable=2"
+        ],
+        "locked": false,
+        "deadline_day": 11.0,
+        "parameters": {}
+      },
+      {
+        "objective_id": "def.perimeter.hold",
+        "guardian_id": "HOSTILE_DEFENSE",
+        "severity": "LOW",
+        "evidence": [
+          "hostile_count=0"
+        ],
+        "locked": false,
+        "deadline_day": 11.0,
+        "parameters": {}
+      },
+      {
+        "objective_id": "shelter.beds.cover",
+        "guardian_id": "ENVIRONMENT_SHELTER",
+        "severity": "LOW",
+        "evidence": [
+          "beds=3",
+          "population=2"
+        ],
+        "locked": false,
+        "deadline_day": 11.0,
+        "parameters": {}
+      },
+      {
+        "objective_id": "shelter.critical.finish",
+        "guardian_id": "ENVIRONMENT_SHELTER",
+        "severity": "LOW",
+        "evidence": [
+          "unfinished_critical=0"
+        ],
+        "locked": false,
+        "deadline_day": 11.0,
+        "parameters": {}
+      },
+      {
+        "objective_id": "tech.research.defer",
+        "guardian_id": "TECHNOLOGY_RESEARCH",
+        "severity": "LOW",
+        "evidence": [
+          "no active research"
+        ],
+        "locked": false,
+        "deadline_day": 11.0,
+        "parameters": {}
+      }
+    ],
+    "arbiter": {
+      "locked_priorities": [
+        "FOOD_AGRICULTURE",
+        "MEDICAL_HEALTH",
+        "POPULATION_WORKFORCE",
+        "POWER_INFRASTRUCTURE",
+        "RESOURCES_LOGISTICS",
+        "HOSTILE_DEFENSE",
+        "ENVIRONMENT_SHELTER",
+        "TECHNOLOGY_RESEARCH",
+        "WORLD_DIPLOMACY",
+        "PROSPERITY_DEVELOPMENT"
+      ],
+      "locked_allocations": [
+        {
+          "key": "food_reserve",
+          "guardian_id": "FOOD_AGRICULTURE",
+          "amount": 0.0,
+          "unknown": false
+        },
+        {
+          "key": "medicine",
+          "guardian_id": "MEDICAL_HEALTH",
+          "amount": 2.0,
+          "unknown": false
+        }
+      ],
+      "hard_constraints": [
+        "P0/P1 reflexes preempt council",
+        "MEDICAL_HEALTH:Do not invent medicine quantities when unknown",
+        "POPULATION_WORKFORCE:Needle chooses pawns; council allocates capacity domains only"
+      ],
+      "discretionary_capacity": [
+        "HOSTILE_DEFENSE",
+        "ENVIRONMENT_SHELTER",
+        "TECHNOLOGY_RESEARCH",
+        "WORLD_DIPLOMACY",
+        "PROSPERITY_DEVELOPMENT"
+      ],
+      "deferred_conflicts": [],
+      "ordered_guardians": [
+        "FOOD_AGRICULTURE",
+        "MEDICAL_HEALTH",
+        "POPULATION_WORKFORCE",
+        "POWER_INFRASTRUCTURE",
+        "RESOURCES_LOGISTICS",
+        "HOSTILE_DEFENSE",
+        "ENVIRONMENT_SHELTER",
+        "TECHNOLOGY_RESEARCH",
+        "WORLD_DIPLOMACY",
+        "PROSPERITY_DEVELOPMENT"
+      ],
+      "locked_objective_ids": [
+        "food.reserve.raise",
+        "med.reserve.hold",
+        "med.tend.wounded",
+        "pop.recruit.freeze",
+        "pop.workforce.preserve",
+        "food.meals.secure"
+      ],
+      "allowed_objective_ids": [
+        "food.reserve.raise",
+        "med.reserve.hold",
+        "med.tend.wounded",
+        "pop.recruit.freeze",
+        "pop.workforce.preserve",
+        "food.meals.secure",
+        "combat.capacity.hold",
+        "power.battery.protect",
+        "power.margin.restore",
+        "res.components.track",
+        "res.steel.track",
+        "def.draft.ready",
+        "def.perimeter.hold",
+        "shelter.beds.cover",
+        "shelter.critical.finish",
+        "tech.research.defer"
+      ],
+      "deferred_objective_ids": [],
+      "priority_tiers": {
+        "food.reserve.raise": "TIER_0",
+        "med.reserve.hold": "TIER_1",
+        "med.tend.wounded": "TIER_1",
+        "pop.recruit.freeze": "TIER_1",
+        "pop.workforce.preserve": "TIER_1",
+        "food.meals.secure": "TIER_0",
+        "combat.capacity.hold": "TIER_2",
+        "power.battery.protect": "TIER_2",
+        "power.margin.restore": "TIER_2",
+        "res.components.track": "TIER_2",
+        "res.steel.track": "TIER_2",
+        "def.draft.ready": "TIER_3",
+        "def.perimeter.hold": "TIER_3",
+        "shelter.beds.cover": "TIER_3",
+        "shelter.critical.finish": "TIER_3",
+        "tech.research.defer": "TIER_3"
+      },
+      "must_precede": [
+        {
+          "before_id": "food.reserve.raise",
+          "after_id": "med.reserve.hold",
+          "reason": "TIER_0_before_TIER_1"
+        },
+        {
+          "before_id": "food.reserve.raise",
+          "after_id": "med.tend.wounded",
+          "reason": "TIER_0_before_TIER_1"
+        },
+        {
+          "before_id": "food.reserve.raise",
+          "after_id": "pop.recruit.freeze",
+          "reason": "TIER_0_before_TIER_1"
+        },
+        {
+          "before_id": "food.reserve.raise",
+          "after_id": "pop.workforce.preserve",
+          "reason": "TIER_0_before_TIER_1"
+        },
+        {
+          "before_id": "food.meals.secure",
+          "after_id": "med.reserve.hold",
+          "reason": "TIER_0_before_TIER_1"
+        },
+        {
+          "before_id": "food.meals.secure",
+          "after_id": "med.tend.wounded",
+          "reason": "TIER_0_before_TIER_1"
+        },
+        {
+          "before_id": "food.meals.secure",
+          "after_id": "pop.recruit.freeze",
+          "reason": "TIER_0_before_TIER_1"
+        },
+        {
+          "before_id": "food.meals.secure",
+          "after_id": "pop.workforce.preserve",
+          "reason": "TIER_0_before_TIER_1"
+        }
+      ],
+      "deadlines": {}
+    },
+    "previous_directive": null,
+    "execution_digest": {
+      "previous_directive_id": null,
+      "completed_objectives": [],
+      "partial_objectives": [],
+      "blocked_objectives": [],
+      "material_changes": [
+        "high:Food buffer is thin",
+        "medium:Medicine stores are thin"
+      ],
+      "major_events": [],
+      "safety_overrides": [],
+      "resource_budget_outcomes": [],
+      "manpower_conflicts": [],
+      "not_attempted": [],
+      "known_reasons": []
+    },
+    "synthesis_packet_hash": "c334b2cf4276b5d757e5c5d131d9bc1cb705a33f59441ef7c60066f59ab62298",
+    "logical_call_id": "council::38720540-bdf4-4e57-b2e4-2fdc4e0e5880::c0::council-38720540-bdf4-4e57-b2e4-2fdc4e0e5880-c0::c334b2cf4276b5d757e5c5d131d9bc1cb705a33f59441ef7c60066f59ab62298",
+    "commitment_candidates": [
+      {
+        "objective_id": "workforce.work_type_covered:Construction",
+        "domain": "WORKFORCE",
+        "summary": "at least one colonist assigned to Construction",
+        "horizon_h": [
+          1,
+          24
+        ]
+      }
+    ],
+    "active_commitments": [],
+    "monitoring_signals": [
+      "UNAVAILABLE food.days",
+      "UNAVAILABLE population.downed"
+    ]
+  },
+  "reports": [
+    {
+      "guardian_id": "HOSTILE_DEFENSE",
+      "severity": "LOW",
+      "risks": [
+        "hostile_count=0",
+        "combat_capable=2"
+      ],
+      "objectives": [
+        "Hold perimeter",
+        "Keep draft-capable colonists ready"
+      ],
+      "evidence": [
+        "2 combat-capable, 0 hostiles"
+      ],
+      "claims": [
+        {
+          "claim_id": "hostile-pressure",
+          "statement": "Hostiles present: False",
+          "confidence": "BOUNDED"
+        }
+      ],
+      "candidates": [
+        {
+          "objective_id": "combat.capacity.hold",
+          "guardian_id": "HOSTILE_DEFENSE",
+          "severity": "MEDIUM",
+          "evidence": [
+            "combat_capacity budget"
+          ],
+          "locked": false,
+          "deadline_day": 11.0,
+          "parameters": {}
+        },
+        {
+          "objective_id": "def.draft.ready",
+          "guardian_id": "HOSTILE_DEFENSE",
+          "severity": "LOW",
+          "evidence": [
+            "combat_capable=2"
+          ],
+          "locked": false,
+          "deadline_day": 11.0,
+          "parameters": {}
+        },
+        {
+          "objective_id": "def.perimeter.hold",
+          "guardian_id": "HOSTILE_DEFENSE",
+          "severity": "LOW",
+          "evidence": [
+            "hostile_count=0"
+          ],
+          "locked": false,
+          "deadline_day": 11.0,
+          "parameters": {}
+        }
+      ],
+      "budget_demand": {
+        "quantities": [
+          {
+            "key": "steel",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "components",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "wood",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "medicine",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "food_reserve",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "power_margin",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "construction_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "cooking_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "growing_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "medical_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "research_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "hauling_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "combat_capacity",
+            "amount": null,
+            "unknown": true
+          }
+        ]
+      },
+      "constraints": [
+        "P0/P1 combat reflexes preempt council"
+      ],
+      "deadline_day": 11.0
+    },
+    {
+      "guardian_id": "MEDICAL_HEALTH",
+      "severity": "HIGH",
+      "risks": [
+        "bleeding=0",
+        "medicine=0.0",
+        "doctors=1"
+      ],
+      "objectives": [
+        "Tend wounded",
+        "Hold medicine reserve"
+      ],
+      "evidence": [
+        "medicine 0, doctors 1"
+      ],
+      "claims": [
+        {
+          "claim_id": "med-buffer",
+          "statement": "Medicine buffer is a survival constraint",
+          "confidence": "BOUNDED"
+        }
+      ],
+      "candidates": [
+        {
+          "objective_id": "med.reserve.hold",
+          "guardian_id": "MEDICAL_HEALTH",
+          "severity": "HIGH",
+          "evidence": [
+            "medicine=0.0"
+          ],
+          "locked": true,
+          "deadline_day": 11.0,
+          "parameters": {
+            "target": 2.0
+          }
+        },
+        {
+          "objective_id": "med.tend.wounded",
+          "guardian_id": "MEDICAL_HEALTH",
+          "severity": "HIGH",
+          "evidence": [
+            "bleeding=0"
+          ],
+          "locked": true,
+          "deadline_day": 11.0,
+          "parameters": {}
+        }
+      ],
+      "budget_demand": {
+        "quantities": [
+          {
+            "key": "steel",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "components",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "wood",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "medicine",
+            "amount": 2.0,
+            "unknown": false
+          },
+          {
+            "key": "food_reserve",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "power_margin",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "construction_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "cooking_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "growing_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "medical_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "research_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "hauling_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "combat_capacity",
+            "amount": null,
+            "unknown": true
+          }
+        ]
+      },
+      "constraints": [
+        "Do not invent medicine quantities when unknown"
+      ],
+      "deadline_day": 11.0
+    },
+    {
+      "guardian_id": "FOOD_AGRICULTURE",
+      "severity": "CRITICAL",
+      "risks": [
+        "food_days=0.0"
+      ],
+      "objectives": [
+        "Secure food buffer",
+        "Keep meals producing"
+      ],
+      "evidence": [
+        "0.0 days of food"
+      ],
+      "claims": [
+        {
+          "claim_id": "food-buffer",
+          "statement": "Food days drive survival priority",
+          "confidence": "BOUNDED"
+        }
+      ],
+      "candidates": [
+        {
+          "objective_id": "food.reserve.raise",
+          "guardian_id": "FOOD_AGRICULTURE",
+          "severity": "CRITICAL",
+          "evidence": [
+            "food_days=0.0"
+          ],
+          "locked": true,
+          "deadline_day": 7.0,
+          "parameters": {
+            "target": 5.0
+          }
+        },
+        {
+          "objective_id": "food.meals.secure",
+          "guardian_id": "FOOD_AGRICULTURE",
+          "severity": "CRITICAL",
+          "evidence": [
+            "0.0 days of food"
+          ],
+          "locked": false,
+          "deadline_day": 7.0,
+          "parameters": {}
+        }
+      ],
+      "budget_demand": {
+        "quantities": [
+          {
+            "key": "steel",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "components",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "wood",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "medicine",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "food_reserve",
+            "amount": 0.0,
+            "unknown": false
+          },
+          {
+            "key": "power_margin",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "construction_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "cooking_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "growing_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "medical_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "research_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "hauling_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "combat_capacity",
+            "amount": null,
+            "unknown": true
+          }
+        ]
+      },
+      "constraints": [],
+      "deadline_day": 7.0
+    },
+    {
+      "guardian_id": "ENVIRONMENT_SHELTER",
+      "severity": "LOW",
+      "risks": [
+        "beds=3",
+        "population=2",
+        "unfinished_critical=0"
+      ],
+      "objectives": [
+        "Maintain roofed beds",
+        "Finish critical builds"
+      ],
+      "evidence": [
+        "unobserved; unobserved; grow=growing season unknown from the observed snapshot"
+      ],
+      "claims": [
+        {
+          "claim_id": "shelter",
+          "statement": "Beds must cover living colonists",
+          "confidence": "BOUNDED"
+        }
+      ],
+      "candidates": [
+        {
+          "objective_id": "shelter.beds.cover",
+          "guardian_id": "ENVIRONMENT_SHELTER",
+          "severity": "LOW",
+          "evidence": [
+            "beds=3",
+            "population=2"
+          ],
+          "locked": false,
+          "deadline_day": 11.0,
+          "parameters": {}
+        },
+        {
+          "objective_id": "shelter.critical.finish",
+          "guardian_id": "ENVIRONMENT_SHELTER",
+          "severity": "LOW",
+          "evidence": [
+            "unfinished_critical=0"
+          ],
+          "locked": false,
+          "deadline_day": 11.0,
+          "parameters": {}
+        }
+      ],
+      "budget_demand": {
+        "quantities": [
+          {
+            "key": "steel",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "components",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "wood",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "medicine",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "food_reserve",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "power_margin",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "construction_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "cooking_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "growing_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "medical_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "research_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "hauling_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "combat_capacity",
+            "amount": null,
+            "unknown": true
+          }
+        ]
+      },
+      "constraints": [],
+      "deadline_day": 11.0
+    },
+    {
+      "guardian_id": "POPULATION_WORKFORCE",
+      "severity": "HIGH",
+      "risks": [
+        "population_count=2"
+      ],
+      "objectives": [
+        "Preserve workforce",
+        "Avoid unsustainable recruitment"
+      ],
+      "evidence": [
+        "2 living colonists"
+      ],
+      "claims": [
+        {
+          "claim_id": "pop",
+          "statement": "Council does not allocate pawn ids",
+          "confidence": "BOUNDED"
+        }
+      ],
+      "candidates": [
+        {
+          "objective_id": "pop.recruit.freeze",
+          "guardian_id": "POPULATION_WORKFORCE",
+          "severity": "HIGH",
+          "evidence": [
+            "recruitment freeze under pressure"
+          ],
+          "locked": true,
+          "deadline_day": 11.0,
+          "parameters": {}
+        },
+        {
+          "objective_id": "pop.workforce.preserve",
+          "guardian_id": "POPULATION_WORKFORCE",
+          "severity": "HIGH",
+          "evidence": [
+            "population_count=2"
+          ],
+          "locked": true,
+          "deadline_day": 11.0,
+          "parameters": {}
+        }
+      ],
+      "budget_demand": {
+        "quantities": [
+          {
+            "key": "steel",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "components",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "wood",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "medicine",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "food_reserve",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "power_margin",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "construction_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "cooking_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "growing_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "medical_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "research_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "hauling_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "combat_capacity",
+            "amount": null,
+            "unknown": true
+          }
+        ]
+      },
+      "constraints": [
+        "Needle chooses pawns; council allocates capacity domains only"
+      ],
+      "deadline_day": 11.0
+    },
+    {
+      "guardian_id": "POWER_INFRASTRUCTURE",
+      "severity": "MEDIUM",
+      "risks": [
+        "power_margin=None"
+      ],
+      "objectives": [
+        "Keep power margin non-negative",
+        "Protect batteries"
+      ],
+      "evidence": [
+        "power margin unknown"
+      ],
+      "claims": [
+        {
+          "claim_id": "power",
+          "statement": "Negative margin is critical",
+          "confidence": "BOUNDED"
+        }
+      ],
+      "candidates": [
+        {
+          "objective_id": "power.battery.protect",
+          "guardian_id": "POWER_INFRASTRUCTURE",
+          "severity": "MEDIUM",
+          "evidence": [
+            "power margin unknown"
+          ],
+          "locked": false,
+          "deadline_day": 11.0,
+          "parameters": {}
+        },
+        {
+          "objective_id": "power.margin.restore",
+          "guardian_id": "POWER_INFRASTRUCTURE",
+          "severity": "MEDIUM",
+          "evidence": [
+            "power_margin=None"
+          ],
+          "locked": false,
+          "deadline_day": 11.0,
+          "parameters": {}
+        }
+      ],
+      "budget_demand": {
+        "quantities": [
+          {
+            "key": "steel",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "components",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "wood",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "medicine",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "food_reserve",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "power_margin",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "construction_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "cooking_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "growing_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "medical_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "research_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "hauling_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "combat_capacity",
+            "amount": null,
+            "unknown": true
+          }
+        ]
+      },
+      "constraints": [],
+      "deadline_day": 11.0
+    },
+    {
+      "guardian_id": "RESOURCES_LOGISTICS",
+      "severity": "MEDIUM",
+      "risks": [
+        "steel=None",
+        "components=None",
+        "unknown_physical=3"
+      ],
+      "objectives": [
+        "Track scarce materials",
+        "Do not invent unknown stock"
+      ],
+      "evidence": [
+        "15 resource lines"
+      ],
+      "claims": [
+        {
+          "claim_id": "unknown-steel",
+          "statement": "Unknown steel produces no fictional numeric allocation",
+          "confidence": "BOUNDED"
+        }
+      ],
+      "candidates": [
+        {
+          "objective_id": "res.components.track",
+          "guardian_id": "RESOURCES_LOGISTICS",
+          "severity": "MEDIUM",
+          "evidence": [
+            "components=None"
+          ],
+          "locked": false,
+          "deadline_day": 11.0,
+          "parameters": {}
+        },
+        {
+          "objective_id": "res.steel.track",
+          "guardian_id": "RESOURCES_LOGISTICS",
+          "severity": "MEDIUM",
+          "evidence": [
+            "steel=None"
+          ],
+          "locked": false,
+          "deadline_day": 11.0,
+          "parameters": {}
+        }
+      ],
+      "budget_demand": {
+        "quantities": [
+          {
+            "key": "steel",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "components",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "wood",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "medicine",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "food_reserve",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "power_margin",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "construction_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "cooking_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "growing_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "medical_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "research_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "hauling_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "combat_capacity",
+            "amount": null,
+            "unknown": true
+          }
+        ]
+      },
+      "constraints": [],
+      "deadline_day": 11.0
+    },
+    {
+      "guardian_id": "TECHNOLOGY_RESEARCH",
+      "severity": "LOW",
+      "risks": [
+        "research_current=None"
+      ],
+      "objectives": [
+        "Defer new research until survival stable"
+      ],
+      "evidence": [
+        "no active research in the snapshot"
+      ],
+      "claims": [
+        {
+          "claim_id": "tech",
+          "statement": "Research yields to survival severity",
+          "confidence": "BOUNDED"
+        }
+      ],
+      "candidates": [
+        {
+          "objective_id": "tech.research.defer",
+          "guardian_id": "TECHNOLOGY_RESEARCH",
+          "severity": "LOW",
+          "evidence": [
+            "no active research"
+          ],
+          "locked": false,
+          "deadline_day": 11.0,
+          "parameters": {}
+        }
+      ],
+      "budget_demand": {
+        "quantities": [
+          {
+            "key": "steel",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "components",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "wood",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "medicine",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "food_reserve",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "power_margin",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "construction_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "cooking_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "growing_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "medical_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "research_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "hauling_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "combat_capacity",
+            "amount": null,
+            "unknown": true
+          }
+        ]
+      },
+      "constraints": [],
+      "deadline_day": 11.0
+    },
+    {
+      "guardian_id": "WORLD_DIPLOMACY",
+      "severity": "LOW",
+      "risks": [
+        "factions=0"
+      ],
+      "objectives": [
+        "Avoid hostile diplomacy gambles",
+        "Note trade only when buffers allow"
+      ],
+      "evidence": [
+        "faction goodwill is not in the compact snapshot"
+      ],
+      "claims": [
+        {
+          "claim_id": "world",
+          "statement": "Diplomacy is opportunistic under survival pressure",
+          "confidence": "BOUNDED"
+        }
+      ],
+      "candidates": [
+        {
+          "objective_id": "world.diplomacy.hold",
+          "guardian_id": "WORLD_DIPLOMACY",
+          "severity": "LOW",
+          "evidence": [
+            "factions=0"
+          ],
+          "locked": false,
+          "deadline_day": 11.0,
+          "parameters": {}
+        }
+      ],
+      "budget_demand": {
+        "quantities": [
+          {
+            "key": "steel",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "components",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "wood",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "medicine",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "food_reserve",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "power_margin",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "construction_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "cooking_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "growing_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "medical_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "research_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "hauling_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "combat_capacity",
+            "amount": null,
+            "unknown": true
+          }
+        ]
+      },
+      "constraints": [],
+      "deadline_day": 11.0
+    },
+    {
+      "guardian_id": "PROSPERITY_DEVELOPMENT",
+      "severity": "OPPORTUNISTIC",
+      "risks": [
+        "wealth=None",
+        "silver=0.0"
+      ],
+      "objectives": [
+        "Defer wealth projects under survival pressure"
+      ],
+      "evidence": [
+        "silver 0; wealth unknown"
+      ],
+      "claims": [
+        {
+          "claim_id": "prosperity",
+          "statement": "Prosperity yields to higher-severity guardians",
+          "confidence": "BOUNDED"
+        }
+      ],
+      "candidates": [
+        {
+          "objective_id": "prosperity.defer",
+          "guardian_id": "PROSPERITY_DEVELOPMENT",
+          "severity": "OPPORTUNISTIC",
+          "evidence": [
+            "wealth=None"
+          ],
+          "locked": false,
+          "deadline_day": 11.0,
+          "parameters": {}
+        }
+      ],
+      "budget_demand": {
+        "quantities": [
+          {
+            "key": "steel",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "components",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "wood",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "medicine",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "food_reserve",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "power_margin",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "construction_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "cooking_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "growing_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "medical_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "research_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "hauling_capacity",
+            "amount": null,
+            "unknown": true
+          },
+          {
+            "key": "combat_capacity",
+            "amount": null,
+            "unknown": true
+          }
+        ]
+      },
+      "constraints": [],
+      "deadline_day": 11.0
+    }
+  ],
+  "arbiter": {
+    "locked_priorities": [
+      "FOOD_AGRICULTURE",
+      "MEDICAL_HEALTH",
+      "POPULATION_WORKFORCE",
+      "POWER_INFRASTRUCTURE",
+      "RESOURCES_LOGISTICS",
+      "HOSTILE_DEFENSE",
+      "ENVIRONMENT_SHELTER",
+      "TECHNOLOGY_RESEARCH",
+      "WORLD_DIPLOMACY",
+      "PROSPERITY_DEVELOPMENT"
+    ],
+    "locked_allocations": [
+      {
+        "key": "food_reserve",
+        "guardian_id": "FOOD_AGRICULTURE",
+        "amount": 0.0,
+        "unknown": false
+      },
+      {
+        "key": "medicine",
+        "guardian_id": "MEDICAL_HEALTH",
+        "amount": 2.0,
+        "unknown": false
+      }
+    ],
+    "hard_constraints": [
+      "P0/P1 reflexes preempt council",
+      "MEDICAL_HEALTH:Do not invent medicine quantities when unknown",
+      "POPULATION_WORKFORCE:Needle chooses pawns; council allocates capacity domains only"
+    ],
+    "discretionary_capacity": [
+      "HOSTILE_DEFENSE",
+      "ENVIRONMENT_SHELTER",
+      "TECHNOLOGY_RESEARCH",
+      "WORLD_DIPLOMACY",
+      "PROSPERITY_DEVELOPMENT"
+    ],
+    "deferred_conflicts": [],
+    "ordered_guardians": [
+      "FOOD_AGRICULTURE",
+      "MEDICAL_HEALTH",
+      "POPULATION_WORKFORCE",
+      "POWER_INFRASTRUCTURE",
+      "RESOURCES_LOGISTICS",
+      "HOSTILE_DEFENSE",
+      "ENVIRONMENT_SHELTER",
+      "TECHNOLOGY_RESEARCH",
+      "WORLD_DIPLOMACY",
+      "PROSPERITY_DEVELOPMENT"
+    ],
+    "locked_objective_ids": [
+      "food.reserve.raise",
+      "med.reserve.hold",
+      "med.tend.wounded",
+      "pop.recruit.freeze",
+      "pop.workforce.preserve",
+      "food.meals.secure"
+    ],
+    "allowed_objective_ids": [
+      "food.reserve.raise",
+      "med.reserve.hold",
+      "med.tend.wounded",
+      "pop.recruit.freeze",
+      "pop.workforce.preserve",
+      "food.meals.secure",
+      "combat.capacity.hold",
+      "power.battery.protect",
+      "power.margin.restore",
+      "res.components.track",
+      "res.steel.track",
+      "def.draft.ready",
+      "def.perimeter.hold",
+      "shelter.beds.cover",
+      "shelter.critical.finish",
+      "tech.research.defer"
+    ],
+    "deferred_objective_ids": [],
+    "priority_tiers": {
+      "food.reserve.raise": "TIER_0",
+      "med.reserve.hold": "TIER_1",
+      "med.tend.wounded": "TIER_1",
+      "pop.recruit.freeze": "TIER_1",
+      "pop.workforce.preserve": "TIER_1",
+      "food.meals.secure": "TIER_0",
+      "combat.capacity.hold": "TIER_2",
+      "power.battery.protect": "TIER_2",
+      "power.margin.restore": "TIER_2",
+      "res.components.track": "TIER_2",
+      "res.steel.track": "TIER_2",
+      "def.draft.ready": "TIER_3",
+      "def.perimeter.hold": "TIER_3",
+      "shelter.beds.cover": "TIER_3",
+      "shelter.critical.finish": "TIER_3",
+      "tech.research.defer": "TIER_3"
+    },
+    "must_precede": [
+      {
+        "before_id": "food.reserve.raise",
+        "after_id": "med.reserve.hold",
+        "reason": "TIER_0_before_TIER_1"
+      },
+      {
+        "before_id": "food.reserve.raise",
+        "after_id": "med.tend.wounded",
+        "reason": "TIER_0_before_TIER_1"
+      },
+      {
+        "before_id": "food.reserve.raise",
+        "after_id": "pop.recruit.freeze",
+        "reason": "TIER_0_before_TIER_1"
+      },
+      {
+        "before_id": "food.reserve.raise",
+        "after_id": "pop.workforce.preserve",
+        "reason": "TIER_0_before_TIER_1"
+      },
+      {
+        "before_id": "food.meals.secure",
+        "after_id": "med.reserve.hold",
+        "reason": "TIER_0_before_TIER_1"
+      },
+      {
+        "before_id": "food.meals.secure",
+        "after_id": "med.tend.wounded",
+        "reason": "TIER_0_before_TIER_1"
+      },
+      {
+        "before_id": "food.meals.secure",
+        "after_id": "pop.recruit.freeze",
+        "reason": "TIER_0_before_TIER_1"
+      },
+      {
+        "before_id": "food.meals.secure",
+        "after_id": "pop.workforce.preserve",
+        "reason": "TIER_0_before_TIER_1"
+      }
+    ],
+    "deadlines": {}
+  },
+  "candidates": [
+    {
+      "objective_id": "food.reserve.raise",
+      "guardian_id": "FOOD_AGRICULTURE",
+      "severity": "CRITICAL",
+      "evidence": [
+        "food_days=0.0"
+      ],
+      "locked": true,
+      "deadline_day": 7.0,
+      "parameters": {
+        "target": 5.0
+      }
+    },
+    {
+      "objective_id": "med.reserve.hold",
+      "guardian_id": "MEDICAL_HEALTH",
+      "severity": "HIGH",
+      "evidence": [
+        "medicine=0.0"
+      ],
+      "locked": true,
+      "deadline_day": 11.0,
+      "parameters": {
+        "target": 2.0
+      }
+    },
+    {
+      "objective_id": "med.tend.wounded",
+      "guardian_id": "MEDICAL_HEALTH",
+      "severity": "HIGH",
+      "evidence": [
+        "bleeding=0"
+      ],
+      "locked": true,
+      "deadline_day": 11.0,
+      "parameters": {}
+    },
+    {
+      "objective_id": "pop.recruit.freeze",
+      "guardian_id": "POPULATION_WORKFORCE",
+      "severity": "HIGH",
+      "evidence": [
+        "recruitment freeze under pressure"
+      ],
+      "locked": true,
+      "deadline_day": 11.0,
+      "parameters": {}
+    },
+    {
+      "objective_id": "pop.workforce.preserve",
+      "guardian_id": "POPULATION_WORKFORCE",
+      "severity": "HIGH",
+      "evidence": [
+        "population_count=2"
+      ],
+      "locked": true,
+      "deadline_day": 11.0,
+      "parameters": {}
+    },
+    {
+      "objective_id": "food.meals.secure",
+      "guardian_id": "FOOD_AGRICULTURE",
+      "severity": "CRITICAL",
+      "evidence": [
+        "0.0 days of food"
+      ],
+      "locked": false,
+      "deadline_day": 7.0,
+      "parameters": {}
+    },
+    {
+      "objective_id": "combat.capacity.hold",
+      "guardian_id": "HOSTILE_DEFENSE",
+      "severity": "MEDIUM",
+      "evidence": [
+        "combat_capacity budget"
+      ],
+      "locked": false,
+      "deadline_day": 11.0,
+      "parameters": {}
+    },
+    {
+      "objective_id": "power.battery.protect",
+      "guardian_id": "POWER_INFRASTRUCTURE",
+      "severity": "MEDIUM",
+      "evidence": [
+        "power margin unknown"
+      ],
+      "locked": false,
+      "deadline_day": 11.0,
+      "parameters": {}
+    },
+    {
+      "objective_id": "power.margin.restore",
+      "guardian_id": "POWER_INFRASTRUCTURE",
+      "severity": "MEDIUM",
+      "evidence": [
+        "power_margin=None"
+      ],
+      "locked": false,
+      "deadline_day": 11.0,
+      "parameters": {}
+    },
+    {
+      "objective_id": "res.components.track",
+      "guardian_id": "RESOURCES_LOGISTICS",
+      "severity": "MEDIUM",
+      "evidence": [
+        "components=None"
+      ],
+      "locked": false,
+      "deadline_day": 11.0,
+      "parameters": {}
+    },
+    {
+      "objective_id": "res.steel.track",
+      "guardian_id": "RESOURCES_LOGISTICS",
+      "severity": "MEDIUM",
+      "evidence": [
+        "steel=None"
+      ],
+      "locked": false,
+      "deadline_day": 11.0,
+      "parameters": {}
+    },
+    {
+      "objective_id": "def.draft.ready",
+      "guardian_id": "HOSTILE_DEFENSE",
+      "severity": "LOW",
+      "evidence": [
+        "combat_capable=2"
+      ],
+      "locked": false,
+      "deadline_day": 11.0,
+      "parameters": {}
+    },
+    {
+      "objective_id": "def.perimeter.hold",
+      "guardian_id": "HOSTILE_DEFENSE",
+      "severity": "LOW",
+      "evidence": [
+        "hostile_count=0"
+      ],
+      "locked": false,
+      "deadline_day": 11.0,
+      "parameters": {}
+    },
+    {
+      "objective_id": "shelter.beds.cover",
+      "guardian_id": "ENVIRONMENT_SHELTER",
+      "severity": "LOW",
+      "evidence": [
+        "beds=3",
+        "population=2"
+      ],
+      "locked": false,
+      "deadline_day": 11.0,
+      "parameters": {}
+    },
+    {
+      "objective_id": "shelter.critical.finish",
+      "guardian_id": "ENVIRONMENT_SHELTER",
+      "severity": "LOW",
+      "evidence": [
+        "unfinished_critical=0"
+      ],
+      "locked": false,
+      "deadline_day": 11.0,
+      "parameters": {}
+    },
+    {
+      "objective_id": "tech.research.defer",
+      "guardian_id": "TECHNOLOGY_RESEARCH",
+      "severity": "LOW",
+      "evidence": [
+        "no active research"
+      ],
+      "locked": false,
+      "deadline_day": 11.0,
+      "parameters": {}
+    }
+  ]
+}
