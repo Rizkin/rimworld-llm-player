@@ -5,6 +5,11 @@ Freshness comes from the tick at which the Observer last fetched the source (fas
 ``state.game_tick``, strategic poll = ``Observer.last_strategic_tick``). A slot whose evaluation was
 not FRESH is re-evaluated once newer source data arrives in the same slot. Zero RIMAPI requests are
 made here.
+
+Between full polls an evaluation carries forward the last observed reading together with its data
+age (``now - observed tick``). The status is STALE only when that age exceeds the obligation's
+``max_staleness_ticks``; a source that is momentarily missing after a good reading is carried forward
+the same way instead of turning UNAVAILABLE.
 """
 
 from __future__ import annotations
@@ -18,6 +23,7 @@ from rimplayer.monitoring.obligations import (
     SOURCE_ROUTES,
     MonitorContext,
     MonitoringObligation,
+    Reading,
     Rule,
 )
 from rimplayer.state import ColonyState
@@ -39,6 +45,7 @@ class Evaluation:
     staleness_ticks: int | None
     value: dict[str, Any] | None
     signal: str | None
+    carried_forward: bool = False
 
     def row(self, run_id: str) -> dict[str, Any]:
         return {
@@ -53,6 +60,7 @@ class Evaluation:
             "staleness_ticks": self.staleness_ticks,
             "value": self.value,
             "signal": self.signal,
+            "carried_forward": self.carried_forward,
         }
 
 
@@ -100,6 +108,7 @@ class MonitoringScheduler:
         # At most one same-slot refresh per obligation, so a source that never recovers cannot churn.
         self.refreshed_slot: dict[str, int] = {}
         self.latest: dict[str, Evaluation] = {}
+        self.last_observed: dict[str, tuple[int, Reading]] = {}
 
     def due(
         self,
@@ -189,6 +198,13 @@ class MonitoringScheduler:
             now_tick=now,
         )
         reading = rule(ctx) if src is not None else None
+        oid = obligation.obligation_id
+        if src is not None and reading is not None:
+            prior = self.last_observed.get(oid)
+            if prior is None or src >= prior[0]:
+                self.last_observed[oid] = (src, reading)
+        elif oid in self.last_observed:
+            src, reading = self.last_observed[oid]
 
         def build(
             status: Status,
@@ -198,7 +214,7 @@ class MonitoringScheduler:
             signal: str | None,
         ) -> Evaluation:
             return Evaluation(
-                obligation_id=obligation.obligation_id,
+                obligation_id=oid,
                 domain=obligation.domain.value,
                 tick=now,
                 slot=slot,
@@ -208,10 +224,11 @@ class MonitoringScheduler:
                 staleness_ticks=age,
                 value=value,
                 signal=signal,
+                carried_forward=src is not None and now > src,
             )
 
         if src is None or reading is None:
-            missing = f"UNAVAILABLE {obligation.obligation_id}"
+            missing = f"UNAVAILABLE {oid}"
             return build("UNAVAILABLE", obligation.severity_if_stale, None, None, missing)
         age = max(now - src, 0)
         if age > obligation.max_staleness_ticks:
