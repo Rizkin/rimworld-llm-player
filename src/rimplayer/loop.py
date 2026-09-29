@@ -102,6 +102,29 @@ log = get_logger(__name__)
 DETECTOR_TIMER_PERIOD_SECONDS = 1.0
 # An SSE heartbeat tick further than one game day ahead of the cached state is ignored (save reload).
 HEARTBEAT_MAX_LEAD_TICKS = 60000
+# Fire reflex idempotency-key prefix; also the back-stop key of ADR-V2_1-FIRE-DOMAIN-01 §4.3.
+FIRE_BACKSTOP_PREFIX = "firefight:"
+# Not sent to RimWorld: the pair may be proposed again. REJECTED is refused via `work:` keys.
+_FIRE_BACKSTOP_SKIP = frozenset(
+    {
+        ActionResult.DEFERRED,
+        ActionResult.DEFERRED_PAUSED_UNKNOWN,
+        ActionResult.CIRCUIT_OPEN,
+        ActionResult.CAPABILITY_MISSING,
+        ActionResult.REJECTED,
+    }
+)
+
+
+def note_fire_backstop(backstop: set[str], item: ActionIntent, result: ActionResult) -> None:
+    """ADR-V2_1-FIRE-DOMAIN-01 §4.3: one Firefighter write per pawn per fire episode."""
+    if (
+        item.kind == "set_work_priority"
+        and item.source == "reflexes"
+        and item.idempotency_key.startswith(FIRE_BACKSTOP_PREFIX)
+        and result not in _FIRE_BACKSTOP_SKIP
+    ):
+        backstop.add(item.idempotency_key)
 
 
 def collect_deterministic_intents(
@@ -110,10 +133,12 @@ def collect_deterministic_intents(
     day0: CrashlandedDay0 | None = None,
     *,
     include_day0: bool = True,
+    fire_backstop: set[str] | None = None,
 ) -> list[ActionIntent]:
     """Reflexes, combat, medical, production, and optional Day-0. No planner.
 
-    P0/P1 reflexes do not wait for Needle.
+    P0/P1 reflexes do not wait for Needle. ``fire_backstop`` is passed only when
+    ``fire_thaw_enabled`` is on; ``None`` keeps the pre-thaw fire reflex.
     """
     intents: list[ActionIntent] = []
     blocked: set[str] = set()
@@ -122,7 +147,14 @@ def collect_deterministic_intents(
         if not food_pressure_active(state):
             day0.food_backstop.clear()
         blocked = day0.unavailable | day0.food_backstop
-    intents.extend(reflex_intents(state, combat.is_drafted, blocked))
+    if fire_backstop is not None:
+        # ADR-V2_1-FIRE-DOMAIN-01 §4.3: the back-stop lasts one fire episode.
+        if not state.derived.fire_emergency:
+            fire_backstop.clear()
+        blocked = blocked | fire_backstop
+    intents.extend(
+        reflex_intents(state, combat.is_drafted, blocked, fire_thaw=fire_backstop is not None)
+    )
     intents.extend(combat.plan(state))
     intents.extend(medical_intents(state, combat.is_drafted))
     intents.extend(production_intents(state))
@@ -178,6 +210,10 @@ class GameLoop:
         self.settings = settings or get_settings()
         self.combat = CombatDirector(analyst)
         self.day0 = CrashlandedDay0(analyst)
+        # `firefight:{pawn}` keys already written this fire episode; None while the flag is off.
+        self.fire_backstop: set[str] | None = (
+            set() if getattr(self.settings, "fire_thaw_enabled", False) is True else None
+        )
         self.arbiter = executor.arbiter
         self.last_plan_tick = -10**9
         self.last_save_tick = 0
@@ -1118,7 +1154,11 @@ class GameLoop:
                     intents = []
                 else:
                     intents = collect_deterministic_intents(
-                        state, self.combat, self.day0, include_day0=True
+                        state,
+                        self.combat,
+                        self.day0,
+                        include_day0=True,
+                        fire_backstop=self.fire_backstop,
                     )
                 if not dialog_cycle.blocks_planning and self._survival_ran_tick == state.game_tick:
                     intents = [item for item in intents if item.priority not in _IMMEDIATE_RANKS]
@@ -1336,6 +1376,8 @@ class GameLoop:
                     if result == ActionResult.DEFERRED_PAUSED_UNKNOWN:
                         continue
                     self.day0.note_result(item, result, self.executor.last_api_error)
+                    if self.fire_backstop is not None:
+                        note_fire_backstop(self.fire_backstop, item, result)
                     self.combat.note_draft_result(item, result)
                     # SCR-P50-03: action-effect spam / no-effect loop watchdog.
                     had_effect = result in {
@@ -2062,12 +2104,20 @@ class GameLoop:
 
     async def _execute_immediate(self, state: ColonyState) -> None:
         early = immediate_survival_intents(
-            collect_deterministic_intents(state, self.combat, self.day0, include_day0=False)
+            collect_deterministic_intents(
+                state,
+                self.combat,
+                self.day0,
+                include_day0=False,
+                fire_backstop=self.fire_backstop,
+            )
         )
         for item in sort_intents(early):
             result = await self.executor.execute(item)
             self.last_action = f"{item.kind}:{result.value}"
             self.day0.note_result(item, result, self.executor.last_api_error)
+            if self.fire_backstop is not None:
+                note_fire_backstop(self.fire_backstop, item, result)
             self.combat.note_draft_result(item, result)
         if early:
             self._survival_ran_tick = state.game_tick

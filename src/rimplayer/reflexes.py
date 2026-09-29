@@ -11,7 +11,12 @@ from rimplayer.playbooks.crashlanded import FOOD_BACKSTOP_PREFIX
 from rimplayer.production import food_pressure_active, food_priority_works_for_pawn
 from rimplayer.state import ColonyState
 from rimplayer.temperature_safety import temperature_safety_intents
-from rimplayer.work_policy import work_type_blocked
+from rimplayer.work_policy import (
+    infer_work_priority_mode,
+    work_priority_already_effective,
+    work_priority_readback,
+    work_type_blocked,
+)
 
 DraftedFn = Callable[[dict[str, Any]], bool]
 
@@ -77,6 +82,8 @@ def reflex_intents(
     state: ColonyState,
     is_drafted: DraftedFn | None = None,
     blocked: set[str] | None = None,
+    *,
+    fire_thaw: bool = False,
 ) -> list[ActionIntent]:
     intents: list[ActionIntent] = []
     tick = state.game_tick
@@ -84,10 +91,19 @@ def reflex_intents(
     if is_drafted is not None:
         intents.extend(stand_down_intents(state, is_drafted))
     if state.derived.fire_emergency:
+        fire_mode = infer_work_priority_mode(state.living()) if fire_thaw else None
         for pawn in state.living():
             pawn_id = int(pawn.get("id") or pawn.get("pawn_id") or 0)
             if not pawn_id or _work_blocked(pawn, "Firefighter") or f"work:{pawn_id}:Firefighter" in refused:
                 continue
+            key = f"firefight:{pawn_id}"
+            if fire_mode is not None:
+                # ADR-V2_1-FIRE-DOMAIN-01 §4.3 back-stop, then the §4.2 mode-aware readback guard.
+                if key in refused:
+                    continue
+                current = work_priority_readback(pawn, "Firefighter")
+                if current is not None and work_priority_already_effective(current, 1, fire_mode):
+                    continue
             intents.append(
                 intent(
                     source="reflexes",
@@ -97,7 +113,9 @@ def reflex_intents(
                     args={"body": {"id": pawn_id, "work": "Firefighter", "priority": 1}},
                     created_game_tick=tick,
                     target_pawn_ids=[pawn_id],
-                    idempotency_key=f"firefight:{pawn_id}",
+                    idempotency_key=key,
+                    # §4.4: a standing work setting must not defer weaker intents on the pawn.
+                    claim_ownership=fire_mode is None,
                 )
             )
     if state.derived.temperature_emergency:

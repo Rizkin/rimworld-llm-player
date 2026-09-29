@@ -93,6 +93,8 @@ class Settings(BaseSettings):
     commitment_actions_enabled: bool = False
     # ADR-V2_1-NEEDLE-SCHEMA-01: advance_commitment slot tool. Effective only with both flags above.
     needle_commitment_schema_enabled: bool = False
+    # ADR-V2_1-FIRE-DOMAIN-01 §4.5: Firefighter guard, back-stop and no ownership claim.
+    fire_thaw_enabled: bool = False
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
     llm_api_mode: LlmApiMode = LlmApiMode.AUTO
     llm_reasoning_effort: str = "low"
