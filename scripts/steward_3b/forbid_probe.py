@@ -1,7 +1,7 @@
 """STEWARD-UNFORBID-01 live acceptance harness, run concurrently with a flag-ON controller.
 
 Scenario (ADR-V2_1-STEWARD-UNFORBID-01 §7):
-  1. wait until the controller's Steward logged RULE_ACTIVE (Day-0 plan inactive) and Day-0 unforbids settled;
+  1. wait until the controller's Steward logged RULE_ACTIVE (Day-0 plan inactive) and no Day-0 unforbid for 90 s;
   2. forbid one allowlisted, unforbidden stack near the colonists (harness write via ActionExecutor);
   3. expect the Steward to unforbid it with a VERIFIED_EFFECT fresh readback;
   4. re-forbid the same stack (simulated manual player choice);
@@ -161,7 +161,7 @@ async def main(ns: argparse.Namespace) -> int:
             if not any(r["event"] == "RULE_ACTIVE" for r in steward_rows(cdb)):
                 return False
             recent = controller_rows(cdb, "SELECT created_at FROM actions WHERE source LIKE 'day0%' "
-                                          "ORDER BY created_at DESC LIMIT 1")
+                                          "AND kind = 'set_forbidden' ORDER BY created_at DESC LIMIT 1")
             if recent:
                 from datetime import datetime
 

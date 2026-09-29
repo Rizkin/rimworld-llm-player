@@ -336,7 +336,7 @@ def probe_verdict(rec: dict[str, Any]) -> dict[str, Any]:
 
 
 PROBES = {
-    "accept-unforbid": ("forbid_probe.py", ["--start-wait-s", "600", "--observe-s", "120"]),
+    "accept-unforbid": ("forbid_probe.py", ["--start-wait-s", "620", "--observe-s", "90"]),
     "accept-bills": ("bill_target_probe.py", ["--observe-s", "150"]),
 }
 
