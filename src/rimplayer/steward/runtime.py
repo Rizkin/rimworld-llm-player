@@ -32,6 +32,7 @@ class Steward:
         self.store = store
         self.run_id: str | None = None
         self._pending: dict[str, tuple[StewardRule, StewardDecision]] = {}
+        self._stand_down: dict[str, str | None] = {}
 
     @property
     def rule_ids(self) -> list[str]:
@@ -54,7 +55,15 @@ class Steward:
         out: list[ActionIntent] = []
         for rule in self.rules:
             first = rule.guard.telemetry.evaluations == 0
+            skips_before = dict(rule.guard.telemetry.skips)
             proposals = rule.propose(state, stronger, day0_active=day0_active)
+            reason = next(
+                (k for k, n in rule.guard.telemetry.skips.items() if n > skips_before.get(k, 0)), None
+            )
+            if reason is not None and reason != self._stand_down.get(rule.rule_id):
+                log.info("steward %s standing down: %s at tick %d", rule.rule_id, reason, state.game_tick)
+            if reason is not None or proposals:
+                self._stand_down[rule.rule_id] = reason
             if first and rule.guard.telemetry.evaluations > 0:
                 self._save(
                     StewardDecision(
