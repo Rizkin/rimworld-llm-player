@@ -1,0 +1,21 @@
+{
+  "label": "pull",
+  "classification": "TPS_GATE",
+  "tps": {
+    "pre_recheck": 46.0,
+    "post_probe": 46.0,
+    "in_run": null
+  },
+  "council_cycles": 0,
+  "paid_provider_calls": 0,
+  "digest_sources": {},
+  "detail_reads": 0,
+  "commitments_by_status": {},
+  "logs": {
+    "traceback": 0,
+    "typed_ignored_warning": false,
+    "pull_ignored_warning": false,
+    "council_mode_line": false
+  },
+  "lock_released": true
+}
