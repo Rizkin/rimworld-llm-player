@@ -151,10 +151,13 @@ def cmd_estimate(args: argparse.Namespace) -> None:
 def _env_key(env_file: str | None) -> None:
     if os.environ.get("OPENROUTER_API_KEY") or not env_file:
         return
-    for line in Path(env_file).read_text("utf-8").splitlines():
+    value = ""
+    for line in Path(env_file).read_text("utf-8-sig").splitlines():
         if line.strip().startswith("OPENROUTER_API_KEY="):
-            os.environ["OPENROUTER_API_KEY"] = line.split("=", 1)[1].strip().strip('"').strip("'")
-            return
+            # dotenv semantics: the last assignment wins.
+            value = line.split("=", 1)[1].strip().strip('"').strip("'")
+    if value:
+        os.environ["OPENROUTER_API_KEY"] = value
 
 
 async def _send(settings: Any, body: dict[str, Any]) -> Any:
@@ -291,7 +294,9 @@ async def _pilot(args: argparse.Namespace) -> None:
         raise SystemExit("worst-case calls exceed the remaining cap; pass --allow-partial to stop at the cap")
     results_path = out_dir / "results.jsonl"
     out_dir.mkdir(parents=True, exist_ok=True)
-    for case, arm, repeat in planned:
+    for index, (case, arm, repeat) in enumerate(planned):
+        if index and args.pace:
+            await asyncio.sleep(args.pace)
         try:
             row = await _trial(settings, ledger, case, arm, repeat, run)
         except CallCapReached as exc:
@@ -397,6 +402,7 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--env-file")
     p.add_argument("--run")
     p.add_argument("--allow-partial", action="store_true")
+    p.add_argument("--pace", type=float, default=0.0, help="seconds between trials (pacing, never a retry)")
     s = sub.add_parser("score")
     s.add_argument("results")
     args = parser.parse_args(argv)

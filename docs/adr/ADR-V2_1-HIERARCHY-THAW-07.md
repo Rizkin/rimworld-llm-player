@@ -194,3 +194,11 @@ mappings, caps or pull limits needs a new ADR.
 2. Whether `assessment` should ever feed Needle (currently audit-only).
 3. Commitment domains cover survival / medical / economy / research / population only; security,
    infrastructure and world sections are assessment-only until those domains gain commitment candidates.
+4. Pilot (20 paid calls, descriptive) showed contract-ergonomics failures that deny-by-default rejected
+   correctly. Examples: the phase value `DISCRETIONARY` used as an assessment (6 of 12 flash replies), a
+   WORKFORCE Construction candidate filed under infrastructure/survival, an objective the model invented
+   rather than chose from the offered set, and an over-long `strategic_reason` from the cheaper model.
+   Clarifying the typed prompt changes its hash and needs an amendment plus a re-freeze before any
+   full ablation.
+5. Arm D never requested a detail view in the pilot. The pull round trip is exercised only by unit
+   tests and a live smoke.
