@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | PROPOSED (interface frozen for Phase 5C; measurement, wiring, SceneGraph and ablation in progress) — 2026-09-29 |
+| Status | ACCEPTED behind default-OFF flags — offline PASS (measurement, wiring, SceneGraph, ablation); live smoke NOT EXERCISED (environmental 46 ticks/s gate) — 2026-09-30 |
 | Parent rule | V2.1 plan §17 (StrategicDigest / SceneGraph), §35 (measure / ablate), §39 (SceneGraph kill condition), workspace rules "single writer", "no guessing API", "never expose raw HTTP, routes, arbitrary coordinates or unrestricted DefNames to Needle or cloud models", "LangGraph ends at `list[ActionIntent]`" |
 | Issues | RP2-009 (StrategicDigest), RP2-010 (SceneGraph) |
 | Flags | `strategic_digest_enabled` (default OFF), `scene_graph_enabled` (default OFF) in `config.Settings` |
@@ -205,4 +205,41 @@ true answer differs (constant goal text such as "Maintain roofed beds" matches k
 behind its flag. Hostile/fire THREATENS, REACHABLE, BLOCKS, SUPPLIES and POWER_CONNECTED stay blocked until a
 live probe shows a read shape that supports them.
 
-## 8. Live smoke (pending)
+## 8. Live smoke — NOT EXERCISED (environmental throughput gate)
+
+`scripts/phase4/live_smoke.py` (night-run harness: `runtime/LIVE_RUN.lock`, isolated `BOT_DISPOSABLE_TEST`
+profile, fresh `nightp4_A` copy of `v21_base_manualprio`, pre-run TPS recheck ≥ 300, clean stop, disposable
+deleted). Flags: council, commitments, monitoring, commitment actions, Needle commitment schema,
+`strategic_digest_enabled`, `scene_graph_enabled`; code `8386819`; planned 9 controller minutes.
+
+| Attempt | Pre-run TPS | Result |
+| --- | --- | --- |
+| 1 (18:57 UTC) | 46.2 (segments 46.1–46.3) | `TPS_GATE` STARVED; controller not started |
+| 2 (19:03 UTC) | 46.0 (segments 45.9–46.0) | `TPS_GATE` STARVED; controller not started |
+
+Both attempts: launch/load OK (RimWorld 1.5.4063, RIMAPI 1.10.0), prefs `automaticPauseMode=Never`,
+`pauseOnLoad=False`, `runInBackground=True`, ModsConfig exact, global checks before/after all true (normal
+profile, `.env`, source tree, git head, RIMAPI DLL, base saves), clean stop, disposable deleted, lock
+released. 0 model calls, 0 spend. Every live run on this machine since ~00:15 local (Phase 3B acceptance,
+Phase 5 Council smoke ×2, this smoke ×2) measured the same ~46 ticks/s, while runs earlier the same night
+passed at ~360, so the starvation is environmental and unrelated to Phase 4 code. No PASS is claimed from
+code inspection; live Council/Needle use of the digest and scene lines remains unverified.
+Evidence: `artifacts/v2_phase4/20260930_000410/live*/`.
+
+## 9. Interaction with Phase 5 (ADR-V2_1-HIERARCHY-THAW-07)
+
+The typed Council path (`council_typed_domains_enabled`) builds its own packet from explicit fields and
+ignores `CouncilPacket.strategic_digest` / `scene_relations`; its pull mode builds a Phase 4 digest from the
+live state only (no monitoring, commitment, history or action inputs). With typed flags ON the Phase 4 flags
+therefore affect Needle only. No double send is possible. Feeding the runtime digest and scene lines into the
+typed pull packet is an open item for a later GO.
+
+## 10. Open items
+
+- Live smoke with flags ON on an unthrottled machine (≥ 300 ticks/s gate), ≤ 10 minutes.
+- Typed Council pull path: prefer `context.strategic_digest` (runtime inputs) and carry `scene_relations`.
+- SceneGraph relations blocked on read shapes: REACHABLE, BLOCKS, SUPPLIES, POWER_CONNECTED, hostile/fire
+  THREATENS, colonist/building IN_ROOM. Each needs a live probe of a route that returns cells, paths, power
+  nets or hostile/fire positions.
+- Production/power node classification relies on `type`/power-def values not present in the live probe
+  save (no benches or generators existed); first live observation should confirm them.

@@ -1,0 +1,386 @@
+{
+  "digest": {
+    "added_fraction": {
+      "max": 0.2,
+      "median": 0.14,
+      "min": 0.12,
+      "n": 134,
+      "p95": 0.19
+    },
+    "added_tokens_est": {
+      "max": 792.0,
+      "median": 525.29,
+      "min": 474.29,
+      "n": 134,
+      "p95": 658.86
+    },
+    "cases": 225,
+    "council_cases": 134,
+    "council_request_bytes_off": {
+      "max": 14561.0,
+      "median": 11849.0,
+      "min": 11399.0,
+      "n": 134,
+      "p95": 13714.0
+    },
+    "council_request_bytes_on": {
+      "max": 16805.0,
+      "median": 13589.5,
+      "min": 13503.0,
+      "n": 134,
+      "p95": 15869.0
+    },
+    "critical_recall_all_cases_digest": {
+      "facts": 236,
+      "on_hits": 236
+    },
+    "critical_recall_council_cases": {
+      "by_family": {
+        "ALERT": {
+          "facts": 3,
+          "off_hits": 1,
+          "on_hits": 3
+        },
+        "DOWNED": {
+          "facts": 1,
+          "off_hits": 0,
+          "on_hits": 1
+        },
+        "HOSTILES": {
+          "facts": 1,
+          "off_hits": 1,
+          "on_hits": 1
+        },
+        "MEDICAL": {
+          "facts": 1,
+          "off_hits": 0,
+          "on_hits": 1
+        },
+        "TEMPERATURE": {
+          "facts": 1,
+          "off_hits": 0,
+          "on_hits": 1
+        }
+      },
+      "facts": 7,
+      "off_hits": 2,
+      "on_hits": 7
+    },
+    "determinism": {
+      "builds_per_case": 4,
+      "nondeterministic": []
+    },
+    "needle_digest_chars": {
+      "max": 246.0,
+      "median": 139.0,
+      "min": 86.0,
+      "n": 225,
+      "p95": 225.0
+    }
+  },
+  "model_calls": 0,
+  "scene": {
+    "blocked_questions": {
+      "fire_threatens_room": "THREATENS(fire)",
+      "food_reachable": "REACHABLE",
+      "freezer_supplies_kitchen": "SUPPLIES",
+      "generator_powers_freezer": "POWER_CONNECTED",
+      "hostile_threatens_colonist": "THREATENS(hostile)"
+    },
+    "blocked_relations": {
+      "BLOCKS": "no door open/locked state or path read",
+      "IN_ROOM(colonist|building)": "rooms return no cells; only beds are linked (contained_beds_ids)",
+      "POWER_CONNECTED": "power/info producer/consumer/store lists were empty live; no power-net id",
+      "REACHABLE": "no path/reachability read route; room cell lists are not returned",
+      "SUPPLIES": "zones and rooms return no cell lists; stockpile contents per zone not returned",
+      "THREATENS(fire)": "Fire rows are omitted from /map/things and the Fire! alert returns no cells",
+      "THREATENS(hostile)": "creatures/summary returns counts only; no hostile positions"
+    },
+    "built_relations": [
+      "NEAR",
+      "IN_ROOM"
+    ],
+    "cases": {
+      "bench_and_power": {
+        "answers": {
+          "beds_enclosed": {
+            "expected": 0,
+            "off_answerable": false,
+            "off_mentions_topic": true,
+            "on_answer": 0,
+            "on_correct": true
+          },
+          "freezer": {
+            "expected": false,
+            "off_answerable": false,
+            "off_mentions_topic": true,
+            "on_answer": false,
+            "on_correct": true
+          },
+          "near_bench": {
+            "expected": true,
+            "off_answerable": false,
+            "off_mentions_topic": false,
+            "on_answer": true,
+            "on_correct": true
+          }
+        },
+        "council_relations_bytes": 230,
+        "deterministic": true,
+        "edges": {
+          "IN_ROOM": 3,
+          "NEAR": 13
+        },
+        "needle_scene_chars": 139,
+        "nodes": 23,
+        "off_council_bytes": 10866,
+        "off_needle_chars": 156,
+        "relation_lines": [
+          "SCENE beds 3: 0 in enclosed roofed rooms, 3 not",
+          "SCENE no freezer; enclosed roofed rooms 1",
+          "SCENE production benches 1; colonists near one 2",
+          "SCENE power buildings 1 (grid links not observed)",
+          "SCENE stockpiles 1 (36 cells)"
+        ]
+      },
+      "downed_far_from_bed": {
+        "answers": {
+          "beds_enclosed": {
+            "expected": 0,
+            "off_answerable": false,
+            "off_mentions_topic": true,
+            "on_answer": 0,
+            "on_correct": true
+          },
+          "downed_near_bed": {
+            "expected": false,
+            "off_answerable": false,
+            "off_mentions_topic": false,
+            "on_answer": false,
+            "on_correct": true
+          },
+          "freezer": {
+            "expected": false,
+            "off_answerable": false,
+            "off_mentions_topic": true,
+            "on_answer": false,
+            "on_correct": true
+          }
+        },
+        "council_relations_bytes": 174,
+        "deterministic": true,
+        "edges": {
+          "IN_ROOM": 3,
+          "NEAR": 4
+        },
+        "needle_scene_chars": 135,
+        "nodes": 21,
+        "off_council_bytes": 10866,
+        "off_needle_chars": 156,
+        "relation_lines": [
+          "SCENE downed colonist, no bed within 6 tiles",
+          "SCENE beds 3: 0 in enclosed roofed rooms, 3 not",
+          "SCENE no freezer; enclosed roofed rooms 1",
+          "SCENE stockpiles 1 (36 cells)"
+        ]
+      },
+      "downed_near_bed": {
+        "answers": {
+          "beds_enclosed": {
+            "expected": 0,
+            "off_answerable": false,
+            "off_mentions_topic": true,
+            "on_answer": 0,
+            "on_correct": true
+          },
+          "downed_near_bed": {
+            "expected": true,
+            "off_answerable": false,
+            "off_mentions_topic": false,
+            "on_answer": true,
+            "on_correct": true
+          },
+          "freezer": {
+            "expected": false,
+            "off_answerable": false,
+            "off_mentions_topic": true,
+            "on_answer": false,
+            "on_correct": true
+          }
+        },
+        "council_relations_bytes": 170,
+        "deterministic": true,
+        "edges": {
+          "IN_ROOM": 3,
+          "NEAR": 9
+        },
+        "needle_scene_chars": 131,
+        "nodes": 21,
+        "off_council_bytes": 10866,
+        "off_needle_chars": 156,
+        "relation_lines": [
+          "SCENE downed colonist NEAR bed (1 tiles)",
+          "SCENE beds 3: 0 in enclosed roofed rooms, 3 not",
+          "SCENE no freezer; enclosed roofed rooms 1",
+          "SCENE stockpiles 1 (36 cells)"
+        ]
+      },
+      "enclosed_bedroom": {
+        "answers": {
+          "beds_enclosed": {
+            "expected": 3,
+            "off_answerable": false,
+            "off_mentions_topic": true,
+            "on_answer": 3,
+            "on_correct": true
+          },
+          "freezer": {
+            "expected": false,
+            "off_answerable": false,
+            "off_mentions_topic": true,
+            "on_answer": false,
+            "on_correct": true
+          }
+        },
+        "council_relations_bytes": 127,
+        "deterministic": true,
+        "edges": {
+          "IN_ROOM": 3,
+          "NEAR": 9
+        },
+        "needle_scene_chars": 120,
+        "nodes": 22,
+        "off_council_bytes": 10866,
+        "off_needle_chars": 156,
+        "relation_lines": [
+          "SCENE beds 3: 3 in enclosed roofed rooms, 0 not",
+          "SCENE no freezer; enclosed roofed rooms 2",
+          "SCENE stockpiles 1 (36 cells)"
+        ]
+      },
+      "freezer_present": {
+        "answers": {
+          "beds_enclosed": {
+            "expected": 0,
+            "off_answerable": false,
+            "off_mentions_topic": true,
+            "on_answer": 0,
+            "on_correct": true
+          },
+          "freezer": {
+            "expected": true,
+            "off_answerable": false,
+            "off_mentions_topic": true,
+            "on_answer": true,
+            "on_correct": true
+          }
+        },
+        "council_relations_bytes": 135,
+        "deterministic": true,
+        "edges": {
+          "IN_ROOM": 3,
+          "NEAR": 9
+        },
+        "needle_scene_chars": 128,
+        "nodes": 23,
+        "off_council_bytes": 10866,
+        "off_needle_chars": 156,
+        "relation_lines": [
+          "SCENE beds 3: 0 in enclosed roofed rooms, 3 not",
+          "SCENE freezer present (1 cold enclosed room, -8C)",
+          "SCENE stockpiles 1 (36 cells)"
+        ]
+      },
+      "live_probe": {
+        "answers": {
+          "beds_enclosed": {
+            "expected": 0,
+            "off_answerable": false,
+            "off_mentions_topic": true,
+            "on_answer": 0,
+            "on_correct": true
+          },
+          "freezer": {
+            "expected": false,
+            "off_answerable": false,
+            "off_mentions_topic": true,
+            "on_answer": false,
+            "on_correct": true
+          }
+        },
+        "council_relations_bytes": 127,
+        "deterministic": true,
+        "edges": {
+          "IN_ROOM": 3,
+          "NEAR": 9
+        },
+        "needle_scene_chars": 120,
+        "nodes": 21,
+        "off_council_bytes": 10866,
+        "off_needle_chars": 156,
+        "relation_lines": [
+          "SCENE beds 3: 0 in enclosed roofed rooms, 3 not",
+          "SCENE no freezer; enclosed roofed rooms 1",
+          "SCENE stockpiles 1 (36 cells)"
+        ]
+      },
+      "raid_and_fire": {
+        "answers": {
+          "beds_enclosed": {
+            "expected": 0,
+            "off_answerable": false,
+            "off_mentions_topic": true,
+            "on_answer": 0,
+            "on_correct": true
+          },
+          "freezer": {
+            "expected": false,
+            "off_answerable": false,
+            "off_mentions_topic": true,
+            "on_answer": false,
+            "on_correct": true
+          }
+        },
+        "council_relations_bytes": 222,
+        "deterministic": true,
+        "edges": {
+          "IN_ROOM": 3,
+          "NEAR": 9
+        },
+        "needle_scene_chars": 139,
+        "nodes": 23,
+        "off_council_bytes": 12174,
+        "off_needle_chars": 156,
+        "relation_lines": [
+          "SCENE hostiles 3 on map (positions not observed)",
+          "SCENE fire on map (location not observed)",
+          "SCENE beds 3: 0 in enclosed roofed rooms, 3 not",
+          "SCENE no freezer; enclosed roofed rooms 1",
+          "SCENE stockpiles 1 (36 cells)"
+        ]
+      }
+    },
+    "cost": {
+      "live_fixture": {
+        "max_ms": 0.244,
+        "median_ms": 0.148
+      },
+      "stress_30_colonists_720_buildings_80_rooms": {
+        "edges": 1883,
+        "max_ms": 37.342,
+        "median_ms": 8.034,
+        "nodes": 272,
+        "relation_bytes": 190
+      }
+    },
+    "fixture": "scene_probe_v1.json",
+    "fixture_source_sha256": "0459ca35de11e090c96f1bbe8a4eb6e1982b2df61094713015d6511ab6408cb7",
+    "totals": {
+      "off_answerable": 0,
+      "on_answerable": 17,
+      "on_correct": 17,
+      "questions": 17
+    }
+  },
+  "schema": "rimplayer.phase4.ablation.v1"
+}

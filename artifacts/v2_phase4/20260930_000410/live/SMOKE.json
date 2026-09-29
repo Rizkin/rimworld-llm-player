@@ -1,0 +1,18 @@
+{
+  "verdict": "FAIL",
+  "classification": "TPS_GATE",
+  "tps": {
+    "pre_recheck": 46.0,
+    "post_probe": 46.0,
+    "in_run": null
+  },
+  "game_days": null,
+  "model_calls": {
+    "council_provider_calls": 0,
+    "needle_decisions": 0,
+    "total": 0
+  },
+  "run_spend_usd": null,
+  "lock_released": true,
+  "run_record": "D:\\Rim_worldplayer\\artifacts\\v2_phase4\\20260930_000410\\live\\smoke\\RUN_RECORD.json"
+}
