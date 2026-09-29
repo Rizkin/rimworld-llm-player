@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -9,8 +10,28 @@ from pydantic import BaseModel, ConfigDict, Field
 from rimplayer.models import WORK_TYPE_DEF_NAMES
 from rimplayer.planner.state import ToolDefinition
 
+# ADR-V2_1-HIERARCHY-THAW-04: Firefighter is owned by the P4 fire reflex; strategic planners
+# (Needle, cloud) may never choose it. WORK_TYPE_DEF_NAMES itself stays whole for the reflex and DTO.
+STRATEGIC_RESERVED_WORK_TYPES: frozenset[str] = frozenset({"Firefighter"})
+STRATEGIC_WORK_TYPE_DEF_NAMES: frozenset[str] = WORK_TYPE_DEF_NAMES - STRATEGIC_RESERVED_WORK_TYPES
+FIREFIGHTER_RESERVED = "firefighter_reserved_for_reflex"
+# Proposal args that capability_router reads as a work type.
+WORK_TYPE_ARG_KEYS: tuple[str, ...] = ("emphasis", "role", "work")
+_RESERVED_FOLDED = frozenset(name.casefold() for name in STRATEGIC_RESERVED_WORK_TYPES)
+
 # Routed to set_work_priority.work, which only accepts WorkTypeDef defNames.
-_WORK_TYPE_PARAM: dict[str, object] = {"type": "string", "enum": sorted(WORK_TYPE_DEF_NAMES)}
+_WORK_TYPE_PARAM: dict[str, object] = {"type": "string", "enum": sorted(STRATEGIC_WORK_TYPE_DEF_NAMES)}
+
+
+def reserved_work_issue(args: Mapping[str, object] | None) -> str | None:
+    """Deny-by-default: any work-type arg naming a reserved work type (any case) is rejected."""
+    if not args:
+        return None
+    for key in WORK_TYPE_ARG_KEYS:
+        value = args.get(key)
+        if isinstance(value, str) and value.strip().casefold() in _RESERVED_FOLDED:
+            return FIREFIGHTER_RESERVED
+    return None
 
 
 class ToolRisk(StrEnum):

@@ -97,7 +97,8 @@ def test_needle_schema_enumerates_work_types(tool: str, param: str) -> None:
     schema = _tool_schema(to_tool_definition(spec))
     prop = schema["parameters"]["properties"][param]
     assert prop["type"] == "string"
-    assert set(prop["enum"]) == WORK_TYPE_DEF_NAMES
+    # ADR-V2_1-HIERARCHY-THAW-04: every WorkTypeDef except Firefighter (reserved for the fire reflex).
+    assert set(prop["enum"]) == WORK_TYPE_DEF_NAMES - {"Firefighter"}
     assert "full_work" not in prop["enum"]
 
 

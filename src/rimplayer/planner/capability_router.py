@@ -6,7 +6,7 @@ from typing import Any
 
 from rimplayer.intents import ActionIntent, intent
 from rimplayer.models import ActionClass, EnvironmentClass, Priority
-from rimplayer.planner.semantic_registry import get_tool
+from rimplayer.planner.semantic_registry import get_tool, reserved_work_issue
 from rimplayer.planner.state import SemanticProposal
 from rimplayer.state import ColonyState
 
@@ -87,11 +87,15 @@ def route_semantic_proposal(
         return _work_family(state, source, "Hauling", priority=1, key="protect-food")
     if tool == "rebalance_work":
         work = str(proposal.args.get("emphasis") or proposal.args.get("work") or "Growing")
+        if _reserved(work):
+            return []
         return _work_family(state, source, work, priority=2, key=f"rebalance:{work}")
     if tool == "protect_critical_specialist":
         return _work_family(state, source, "Cooking", priority=1, key="protect-specialist")
     if tool == "assign_backup_role":
         work = str(proposal.args.get("role") or proposal.args.get("work") or "Growing")
+        if _reserved(work):
+            return []
         return _work_family(state, source, work, priority=2, key=f"backup:{work}")
     if tool == "reduce_low_value_work":
         return _work_family(state, source, "Cleaning", priority=4, key="reduce-low-value")
@@ -101,8 +105,15 @@ def route_semantic_proposal(
         return _work_family(state, source, "Cleaning", priority=2, key="cleaning")
     if tool == "set_labour_emphasis" or tool in _LEGACY_LABOUR:
         work = str(proposal.args.get("work") or _LEGACY_LABOUR.get(tool) or "Construction")
+        if _reserved(work):
+            return []
         return _work_family(state, source, work, priority=2, key=f"legacy:{work}")
     return []
+
+
+def _reserved(work: str) -> bool:
+    """HIERARCHY-THAW-04: model-chosen work types never reach a Firefighter write (fire reflex owns it)."""
+    return reserved_work_issue({"work": work}) is not None
 
 
 def _research(proposal: SemanticProposal, state: ColonyState, source: str) -> list[ActionIntent]:

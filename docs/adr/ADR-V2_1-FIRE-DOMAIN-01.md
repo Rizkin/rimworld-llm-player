@@ -295,6 +295,9 @@ alert extracts, `firefight:` ledger rows and `CLOSEOUT.json`.
    detection shipped unflagged (`29bc748`), see §12.**
 5. **Needle writing Firefighter.** Remove `Firefighter` from the Needle work-type enum (a hierarchy /
    `models.py` change, not in this ADR) or accept that Needle may lower it to rank 2 in manual mode?
+   **Answered 2026-09-29 (user GO): remove it.** Implemented by `ADR-V2_1-HIERARCHY-THAW-04`
+   (strategic planners cannot select `Firefighter`; `WORK_TYPE_DEF_NAMES`, the reflex and the floors
+   are unchanged). R6 no longer applies to Needle.
 6. **Scope growth.** If live discovery later finds a fire read route, should a follow-up ADR add a
    read-only fire slice (count / location for verification only), still with no coordinate-based
    actions?
@@ -341,4 +344,5 @@ alert extracts, `firefight:` ledger rows and `CLOSEOUT.json`.
 ### 12.3 Still open
 
 - Q1, Q3, Q6 unresolved; the rest of the ADR stays PROPOSED.
-- Q5 (removing `Firefighter` from Needle's work-type enum) is **not** resolved here.
+- Q5 answered 2026-09-29 (later GO): `Firefighter` removed from the strategic work-type choices by
+  `ADR-V2_1-HIERARCHY-THAW-04`. That is a hierarchy change; nothing in this fire ADR's §4.6 changed.

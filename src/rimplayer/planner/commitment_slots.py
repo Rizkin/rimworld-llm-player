@@ -22,7 +22,11 @@ from rimplayer.commitments.actionability import (
 )
 from rimplayer.commitments.linkage import ACTIVE_STATUSES, Target
 from rimplayer.commitments.models import Commitment
-from rimplayer.planner.semantic_registry import ADVANCE_COMMITMENT_TOOL, COMMITMENT_SLOT_TOKENS
+from rimplayer.planner.semantic_registry import (
+    ADVANCE_COMMITMENT_TOOL,
+    COMMITMENT_SLOT_TOKENS,
+    reserved_work_issue,
+)
 from rimplayer.planner.state import SemanticProposal
 from rimplayer.state import ColonyState, research_project_allowlist
 
@@ -144,10 +148,16 @@ def expand(commitment: Commitment, state: ColonyState) -> tuple[SemanticProposal
     result = actionability(commitment.completion_predicate_id, commitment.completion_args, state)
     if not result.actionable:
         return None, result.reason or NO_VERIFIED_ACTION_PATH
+    reserved: str | None = None
     for tool, args in expansion_candidates(commitment, state):
+        # HIERARCHY-THAW-04: a commitment path never expands to a reserved (Firefighter) write.
+        issue = reserved_work_issue(args)
+        if issue is not None:
+            reserved = issue
+            continue
         if matching_path(result, tool, args, state) is not None:
             return SemanticProposal(tool=tool, args=dict(args)), None
-    return None, NO_VERIFIED_ACTION_PATH
+    return None, reserved or NO_VERIFIED_ACTION_PATH
 
 
 @dataclass(frozen=True)

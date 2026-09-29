@@ -318,6 +318,10 @@ completion not). Any N5–N9 failure → FAIL and rollback. Artifacts:
 5. **Firefighter in the work-type enum.** `rebalance_work` / `assign_backup_role` allow `Firefighter`,
    so Needle can write Firefighter = 2 at P8, lowering the fire reflex's rank 1 in manual mode. Out of
    scope here (models.py locked); fold into `ADR-V2_1-FIRE-DOMAIN-01` or a follow-up?
+   **Answered 2026-09-29 (user GO): removed by the follow-up `ADR-V2_1-HIERARCHY-THAW-04`.** The
+   shared work-type enum now lists 21 values; slot expansion never yields a Firefighter write
+   (`firefighter_reserved_for_reflex`, `REJECTED` link row). The flag-OFF catalogue hash in §14 moved
+   from `614fff52…eb715` to `964182b4…31ca2` as a result; `models.py` is unchanged.
 6. **Acceptance budget.** Is the 30-min / ≥ 6-cycle bar enough, or should N2 require more cycles (for
    example ≥ 12, needing a longer run)?
 7. **Model fallback.** May the acceptance run fall back to the 20L weights if 16L is unavailable, or is
@@ -422,7 +426,8 @@ Decisions and deviations recorded here:
 - **Duplicate check (V8).** A slot counts as seen only after its proposal passes V1–V7, so an invalid
   first proposal does not block a valid second one for the same slot.
 
-Flag-OFF invariance pinned against baseline digests: catalogue `614fff52…eb715` (18 tools),
+Flag-OFF invariance pinned against baseline digests (catalogue re-pinned to `964182b4…31ca2` by
+`ADR-V2_1-HIERARCHY-THAW-04`, see §9 Q5): catalogue `614fff52…eb715` at implementation (18 tools),
 `NEEDLE_SYSTEM` `a195405a…6a7f`, context `0d136f4e…ae78`. Routing and link rows for the THAW-03
 fixture are unchanged.
 

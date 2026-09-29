@@ -80,8 +80,10 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "src" / "rimplayer"
 COMMITMENTS_ACT_CLOSEOUT = ROOT / "artifacts" / "v2_commitments_act" / "20260929_105845" / "CLOSEOUT.json"
 
-# Flag-OFF baseline captured at 29bc748 (before this change) with the fixture in _context_fixture().
-BASELINE_CATALOGUE_SHA256 = "614fff525b457f0e684de62d1f40dcb36736ac6fb35a229d8b5843f2eaeeb715"
+# Flag-OFF baseline captured at 29bc748 with the fixture in _context_fixture(). The catalogue digest was
+# re-pinned by ADR-V2_1-HIERARCHY-THAW-04 (Firefighter removed from the work-type enum); it was
+# 614fff525b457f0e684de62d1f40dcb36736ac6fb35a229d8b5843f2eaeeb715 before. System and context unchanged.
+BASELINE_CATALOGUE_SHA256 = "964182b4e6cf731ba34a5d292c50b5b538b2537b02bcfda44d8c82850d131ca2"
 BASELINE_CATALOGUE_COUNT = 18
 BASELINE_NEEDLE_SYSTEM_SHA256 = "a195405a67594b5f9198dfda01f7a29a58719c8a8f56ce3cfbde750be5c46a7f"
 BASELINE_CONTEXT_SHA256 = "0d136f4ef1476554317575beb1f198705d6b5eea4a117fc66f5c479858f5ae78"

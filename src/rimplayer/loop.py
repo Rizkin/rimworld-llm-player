@@ -6,6 +6,7 @@ import json
 import time
 import uuid
 from collections.abc import Callable
+from dataclasses import replace
 from typing import Any
 
 from rimplayer.alerts import AlertTracker
@@ -69,7 +70,7 @@ from rimplayer.planner.commitment_slots import (
 from rimplayer.planner.graph import plan as graph_plan
 from rimplayer.planner.needle import NeedlePlanner, load_needle_runtime
 from rimplayer.planner.router import build_observation, proposals_to_intents, stale
-from rimplayer.planner.semantic_registry import ADVANCE_COMMITMENT_TOOL
+from rimplayer.planner.semantic_registry import ADVANCE_COMMITMENT_TOOL, reserved_work_issue
 from rimplayer.planner.state import PlannerDecision, SemanticProposal
 from rimplayer.planner.validators import validate_decision
 from rimplayer.playbooks.crashlanded import CrashlandedDay0
@@ -1299,7 +1300,9 @@ class GameLoop:
                             **self._slot_route_kwargs(slot_binding, graph_state.needle_proposal),
                         )
                         if linked_intents is None:
-                            routable = [item for item in accepted if item.tool != ADVANCE_COMMITMENT_TOOL]
+                            routable = self._without_reserved_work(
+                                [item for item in accepted if item.tool != ADVANCE_COMMITMENT_TOOL]
+                            )
                             intents.extend(proposals_to_intents(routable, planning_snapshot, planner_source))
                         else:
                             intents.extend(linked_intents)
@@ -1679,6 +1682,7 @@ class GameLoop:
                 )
         if verdicts is None:
             return None
+        verdicts = [self._reserve_work_verdict(verdict) for verdict in verdicts]
         routed_all: list[ActionIntent] = []
         for verdict in verdicts:
             if not verdict.routable:
@@ -1692,6 +1696,27 @@ class GameLoop:
             routed_all.extend(routed)
         runtime.end_needle_cycle(targets, verdicts, tick)
         return routed_all
+
+    @staticmethod
+    def _reserve_work_verdict(verdict: ProposalVerdict) -> ProposalVerdict:
+        """HIERARCHY-THAW-04: a proposal naming a reserved work type is REJECTED, whatever it linked to."""
+        if not verdict.routable:
+            return verdict
+        issue = reserved_work_issue(verdict.proposal.args)
+        if issue is None:
+            return verdict
+        return replace(verdict, verdict=REJECTED, reason=issue)
+
+    @staticmethod
+    def _without_reserved_work(proposals: list[Any]) -> list[Any]:
+        kept: list[Any] = []
+        for item in proposals:
+            issue = reserved_work_issue(getattr(item, "args", None))
+            if issue is None:
+                kept.append(item)
+            else:
+                log.info("needle proposal rejected tool=%s reason=%s", item.tool, issue)
+        return kept
 
     def _note_commitment_outcome(self, item: ActionIntent, result: ActionResult, tick: int) -> None:
         runtime = self._commitments
