@@ -7,7 +7,9 @@ measured live evidence only; nothing in this module can produce a PASS without s
 
 from __future__ import annotations
 
+import json
 import re
+from collections import Counter
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime
@@ -417,6 +419,47 @@ def needle_cycle_counts(log_text: str) -> dict[str, Any]:
                 bound_16l.add(current[0])
     return {"cycles_by_label": by_label, "cycles_16l": by_label.get(REAL_16L, 0),
             "cycles_16l_with_bound_slot": len(bound_16l), "slot_binding_lines": bound_any}
+
+
+_STALE_RE = re.compile(r"discarding stale planner response reason=(\S+) evidence=(\{.*\})")
+
+
+def planner_evidence_summary(proposal_jsons: Sequence[Any], log_text: str) -> dict[str, Any]:
+    """Per-cycle Needle evidence (loop.planner_evidence) from planner_decisions rows and stale-discard lines:
+    was advance_commitment presented, did Needle propose it, and what the cloud escalation did with it."""
+    cycles: list[dict[str, Any]] = []
+    for raw in proposal_jsons:
+        try:
+            rec = json.loads(raw) if isinstance(raw, str) else dict(raw or {})
+        except (TypeError, ValueError):
+            continue
+        cycles.append({**rec, "_stale": None})
+    for line in log_text.splitlines():
+        m = _STALE_RE.search(line)
+        if m:
+            try:
+                cycles.append({**json.loads(m.group(2)), "_stale": m.group(1)})
+            except ValueError:
+                continue
+    with_needle = [c for c in cycles if isinstance(c.get("needle"), dict)]
+    presented = [c for c in with_needle if c["needle"].get("slot_tool_presented")]
+    proposed = [c for c in with_needle
+                if any(p.get("tool") == "advance_commitment" for p in c["needle"].get("proposed") or [])]
+    kept = [c for c in proposed if c["_stale"] is None and "cloud" not in c]
+    return {
+        "cycles_with_evidence": len(with_needle),
+        "stale_discards": sum(1 for c in cycles if c["_stale"] is not None),
+        "slot_tool_presented": len(presented),
+        "needle_proposed_advance_commitment": len(proposed),
+        "advance_commitment_kept_by_router": len(kept),
+        "advance_commitment_lost_to_escalation": sum(1 for c in proposed if "cloud" in c),
+        "advance_commitment_lost_to_stale": sum(1 for c in proposed if c["_stale"] is not None),
+        "escalation_reasons": dict(Counter(str((c.get("cloud") or {}).get("escalation_reason")).split(":")[0]
+                                           for c in with_needle if "cloud" in c)),
+        "cloud_outcomes": dict(Counter(str((c.get("cloud") or {}).get("outcome")) for c in with_needle
+                                       if "cloud" in c)),
+        "cloud_planner_failed_lines": log_text.count("cloud planner failed"),
+    }
 
 
 def via_slot_of(link: Mapping[str, Any]) -> str | None:

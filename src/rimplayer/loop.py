@@ -190,6 +190,36 @@ def release_combat_if_idle(combat: CombatDirector, state: ColonyState, executor:
     executor.arbiter.release_source("combat")
 
 
+def _scalar_args(args: dict[str, Any]) -> dict[str, Any]:
+    return {k: v for k, v in args.items() if v is None or isinstance(v, (str, int, float, bool))}
+
+
+def planner_evidence(graph_state: Any) -> dict[str, Any]:
+    """What Needle saw and proposed this cycle, and why the cloud replaced it (NEEDLE-SCHEMA-01 N3 diagnosis).
+
+    The accepted list alone cannot tell "slot tool never presented" from "proposed, then escalated away".
+    """
+    out: dict[str, Any] = {}
+    needle = graph_state.needle_proposal
+    if needle is not None:
+        raw = getattr(needle, "raw", None) or {}
+        retrieved = raw.get("retrieved_tools")
+        out["needle"] = {
+            "proposed": [{"tool": p.tool, "args": _scalar_args(p.args)} for p in needle.proposals[:8]],
+            "slot_tool_presented": isinstance(retrieved, list) and ADVANCE_COMMITMENT_TOOL in retrieved,
+            "commitment_slots": raw.get("commitment_slots"),
+            "escalate": bool(needle.escalate),
+        }
+    cloud = graph_state.cloud_proposal
+    if cloud is not None:
+        cloud_raw = getattr(cloud, "raw", None) or {}
+        out["cloud"] = {
+            "escalation_reason": cloud_raw.get("escalation_reason"),
+            "outcome": cloud.escalation_reason or ("proposals" if cloud.proposals else "empty"),
+        }
+    return out
+
+
 class GameLoop:
     def __init__(
         self,
@@ -747,6 +777,7 @@ class GameLoop:
             needle_raw = getattr(graph_state.needle_proposal, "raw", None) or {}
             if needle_raw.get("meal_tool") is not None:
                 record["meal_tool"] = needle_raw["meal_tool"]
+            record.update(planner_evidence(graph_state))
             self.ledger.record_planner_decision(
                 run_id=self.run_id,
                 timeline_id=timeline,
@@ -1303,7 +1334,11 @@ class GameLoop:
                     )
                     needle_stale = stale_needle_reason(stamp_start, stamp_now)
                     if stale(obs.observation_game_tick, state, planning_snapshot) or needle_stale:
-                        log.info("discarding stale planner response reason=%s", needle_stale or "tick")
+                        log.info(
+                            "discarding stale planner response reason=%s evidence=%s",
+                            needle_stale or "tick",
+                            json.dumps(planner_evidence(graph_state), sort_keys=True, default=str),
+                        )
                         if needle_stale:
                             graph_state = graph_state.model_copy(
                                 update={

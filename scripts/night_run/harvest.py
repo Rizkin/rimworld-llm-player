@@ -208,6 +208,8 @@ def commitments_evidence(db: Path, step_dir: Path, text: str) -> dict[str, Any]:
     commitments = table_rows(db, "commitments")
     done_ev = [e for e in events if e.get("kind") == "DONE" and _json(e.get("evidence_json"))]
     out["cycles"] = L.needle_cycle_counts(text)
+    out["planner_evidence"] = L.planner_evidence_summary(
+        [r.get("proposal_json") for r in table_rows(db, "planner_decisions", "ORDER BY rowid")], text)
     out["n3"] = L.n3_slot_links(links, outcomes)
     out["link_rows"] = len(links)
     out["link_verdicts"] = dict(Counter(f"{lnk.get('verdict')}/{lnk.get('link_method') or '-'}" for lnk in links))
