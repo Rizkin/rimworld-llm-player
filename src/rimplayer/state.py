@@ -509,9 +509,8 @@ def compute_derived(state: ColonyState) -> DerivedMetrics:
     hostiles = enemies > 0 or under_attack or threat_alerts > 0
     living_ids = [int(p.get("id") or p.get("pawn_id") or 0) for p in living]
     lethal_needs = lethal_needs_pawn_ids(state.alerts, [pid for pid in living_ids if pid])
-    fire = bool(state.fires) or any(
-        "fire" in str(alert).lower() for alert in state.alerts
-    )
+    # Labels only: explanation text such as "Build a stove, campfire, ..." must not trip fire.
+    fire = bool(state.fires) or AlertKind.FIRE_ACTIVE in alert_kinds_present(state.alerts)
     outside_temp = float((state.weather.get("temperature") or state.weather.get("outdoor_temp") or 21) or 21)
     temp_emergency = outside_temp <= -10 or outside_temp >= 50
     from rimplayer.power import critical_unpowered_from_payload, margin_from_power_payload
