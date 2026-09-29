@@ -10,8 +10,8 @@ from rimplayer.models import (
     BedRestRequest,
     BillAddQuery,
     BillAddRequest,
-    BillRemoveQuery,
     BillSuspendRequest,
+    BillTargetQuery,
     BillUpdateRequest,
     BlueprintPlaceRequest,
     BuildingPowerQuery,
@@ -265,6 +265,7 @@ _register(
         method="PUT",
         route="/api/v1/buildings/bill/update",
         request_model=BillUpdateRequest,
+        query_model=BillTargetQuery,
         semantics={"bill_update"},
     )
 )
@@ -273,6 +274,7 @@ _register(
         method="PUT",
         route="/api/v1/buildings/bill/suspend",
         request_model=BillSuspendRequest,
+        query_model=BillTargetQuery,
         semantics={"bill_suspend"},
     )
 )
@@ -281,7 +283,7 @@ _register(
         method="DELETE",
         route="/api/v1/buildings/bill/remove",
         request_model=EmptyJsonBody,
-        query_model=BillRemoveQuery,
+        query_model=BillTargetQuery,
         semantics={"bill_delete"},
     )
 )

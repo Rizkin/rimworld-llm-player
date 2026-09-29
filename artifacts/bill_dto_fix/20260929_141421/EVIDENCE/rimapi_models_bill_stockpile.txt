@@ -1,0 +1,79 @@
+== TYPE RIMAPI.Models.UpdateBillRequest
+   prop  System.String RepeatMode
+   prop  System.Nullable`1[[System.Int32]] RepeatCount
+   prop  System.Nullable`1[[System.Int32]] TargetCount
+   prop  System.String StoreMode
+   prop  System.Nullable`1[[System.Boolean]] Suspended
+   prop  System.Nullable`1[[System.Boolean]] PauseWhenSatisfied
+   prop  System.Nullable`1[[System.Int32]] UnpauseWhenYouHave
+   prop  System.Nullable`1[[System.Boolean]] IncludeEquipped
+   prop  System.Nullable`1[[System.Boolean]] IncludeTainted
+   prop  RIMAPI.Models.FloatRange HpRange
+   prop  RIMAPI.Models.IntRangeDto QualityRange
+   prop  System.Nullable`1[[System.Boolean]] LimitToAllowedStuff
+   prop  System.Nullable`1[[System.Single]] IngredientSearchRadius
+   prop  RIMAPI.Models.IntRangeDto AllowedSkillRange
+   prop  System.Nullable`1[[System.Int32]] PawnRestrictionId
+   prop  System.String PlayerCustomName
+   prop  System.Collections.Generic.List`1[[System.String]] AllowedMaterials
+
+== TYPE RIMAPI.Models.BillSuspendRequest
+   prop  System.Boolean Suspended
+
+== TYPE RIMAPI.Models.CreateBillRequest
+   prop  System.String RecipeDefName
+   prop  System.String RepeatMode
+   prop  System.Nullable`1[[System.Int32]] RepeatCount
+   prop  System.Nullable`1[[System.Int32]] TargetCount
+   prop  System.String StoreMode
+   prop  System.Nullable`1[[System.Boolean]] Suspended
+   prop  System.Nullable`1[[System.Boolean]] PauseWhenSatisfied
+   prop  System.Nullable`1[[System.Int32]] UnpauseWhenYouHave
+   prop  System.Nullable`1[[System.Boolean]] IncludeEquipped
+   prop  System.Nullable`1[[System.Boolean]] IncludeTainted
+   prop  RIMAPI.Models.FloatRange HpRange
+   prop  RIMAPI.Models.IntRangeDto QualityRange
+   prop  System.Nullable`1[[System.Boolean]] LimitToAllowedStuff
+   prop  System.Nullable`1[[System.Single]] IngredientSearchRadius
+   prop  RIMAPI.Models.IntRangeDto AllowedSkillRange
+   prop  System.Nullable`1[[System.Int32]] PawnRestrictionId
+   prop  System.String PlayerCustomName
+   prop  System.Collections.Generic.List`1[[System.String]] AllowedMaterials
+
+== TYPE RIMAPI.Models.BillDto
+   prop  System.Int32 LoadId
+   prop  System.String RecipeDefName
+   prop  System.String RecipeLabel
+   prop  System.Boolean Suspended
+   prop  System.Boolean Paused
+   prop  System.String RepeatMode
+   prop  System.Int32 RepeatCount
+   prop  System.Int32 TargetCount
+   prop  System.String StoreMode
+   prop  System.Boolean PauseWhenSatisfied
+   prop  System.Int32 UnpauseWhenYouHave
+   prop  System.Boolean IncludeEquipped
+   prop  System.Boolean IncludeTainted
+   prop  RIMAPI.Models.FloatRange HpRange
+   prop  RIMAPI.Models.IntRangeDto QualityRange
+   prop  System.Boolean LimitToAllowedStuff
+   prop  System.Single IngredientSearchRadius
+   prop  RIMAPI.Models.IntRangeDto AllowedSkillRange
+   prop  System.Nullable`1[[System.Int32]] PawnRestrictionId
+   prop  System.String PlayerCustomName
+   prop  System.Nullable`1[[System.Int32]] SlotGroupId
+   prop  System.Collections.Generic.List`1[[System.String]] AllowedMaterials
+   prop  System.Collections.Generic.List`1[[System.String]] AvailableMaterials
+
+== TYPE RIMAPI.Models.UpdateStockpileRequestDto
+   prop  System.Int32 ZoneId
+   prop  System.String Name
+   prop  System.Nullable`1[[System.Int32]] Priority
+   prop  System.Collections.Generic.List`1[[System.String]] AddItemDefs
+   prop  System.Collections.Generic.List`1[[System.String]] RemoveItemDefs
+   prop  System.Collections.Generic.List`1[[System.String]] AddItemCategories
+   prop  System.Collections.Generic.List`1[[System.String]] RemoveItemCategories
+   prop  System.Nullable`1[[System.Single]] MinHitPointsPercent
+   prop  System.Nullable`1[[System.Single]] MaxHitPointsPercent
+   prop  System.String MinQuality
+   prop  System.String MaxQuality

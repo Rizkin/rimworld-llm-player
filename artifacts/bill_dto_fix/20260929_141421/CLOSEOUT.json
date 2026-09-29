@@ -1,0 +1,90 @@
+{
+  "schema": "RIMPLAYER_V2_1_PHASE_CLOSEOUT_V1",
+  "phase": "BILL_DTO_FIX_SS_FIX_09_06",
+  "mode": "OFFLINE_ONLY (no RimWorld launch, no RIMAPI calls, no live/micro runner, no profile or save access)",
+  "baseline_sha": "964991a",
+  "result": "PASS_OFFLINE (live success path still unproven)",
+  "sources": {
+    "VERIFIED_BINARY": "Reflection-only dumps of RIMAPI.dll sha256 daa5163c...7304 produced by silent_success_investigation/20260928_175443/scripts/ildump.ps1 (%TEMP%/rimapi_all_il.txt, %TEMP%/rimapi_models.txt); extracts in EVIDENCE/ via scripts/extract_evidence.py",
+    "VERIFIED_DOCS": "Bundled RIMAPI docs Mods/RIMAPI/docs/_api_macroses/controllers/BillController.yml (EVIDENCE/BillController.docs.yml)",
+    "VERIFIED_XML": "Core Defs/Misc/BillDefs/BillRepeatModeDefs.xml (EVIDENCE/BillRepeatModeDefs.xml); no DLC defines BillRepeatModeDef",
+    "VERIFIED_LIVE_PRIOR": "outcome_fixes/20260928_203234/LIVE_CHECKS.json LP-03"
+  },
+  "open_items": [
+    {
+      "id": "SS-FIX-09 / LP-03",
+      "item": "bill_update / bill_suspend / bill_delete send load_id; RIMAPI reads building_id + bill_id from the query string",
+      "evidence": [
+        "LP-03 live: all three GAME_REJECTED 'Required parameter 'building_id' was not found or is empty.'",
+        "IL: BillController UpdateBill/SuspendBill/DeleteBill call RequestParser.GetIntParameter('building_id'), ('bill_id'); GetIntParameter -> GetQueryStringValue(throwIfMissing=true)",
+        "IL: BillService.FindBill compares Bill.loadID (LoadIDField) == billId",
+        "docs: ?building_id=14502&bill_id=402 with bill load_id 402"
+      ],
+      "status": "FIXED",
+      "change": "New BillTargetQuery {building_id:int, bill_id:int} (extra=forbid, strict) is the query model for all three routes; load_id removed from BillUpdateRequest / BillSuspendRequest / old BillRemoveQuery"
+    },
+    {
+      "id": "SS-FIX-09 body",
+      "item": "bill_update body carried load_id and allowed_ingredient_defs (both silently dropped by RIMAPI)",
+      "evidence": ["DTO_SHAPE_SCAN silently_dropped_fields [allowed_ingredient_defs, load_id]", "rimapi_models: UpdateBillRequest RepeatMode string, RepeatCount int?, TargetCount int?, Suspended bool?, AllowedMaterials List<string>"],
+      "status": "FIXED",
+      "change": "BillUpdateRequest = {repeat_mode, repeat_count>=0, target_count>=0, suspended}, all optional; allowed_materials deliberately not exposed (unrestricted ThingDef names)"
+    },
+    {
+      "id": "BILL-REPEAT-MODE (new, found here)",
+      "item": "repeat_mode was free text; RIMAPI ApplyRequestFields uses DefDatabase<BillRepeatModeDef>.GetNamed(errorOnFail:false) and keeps the old mode on a miss (silent success)",
+      "evidence": ["IL: ApplyRequestFields IL_001F GetNamed(..., false); IL_0027 cgt.un null check skips stfld repeatMode", "XML: RepeatCount, TargetCount, Forever"],
+      "status": "FIXED",
+      "change": "BillRepeatMode Literal[RepeatCount, TargetCount, Forever] on BillUpdateRequest and BillAddRequest; every existing emitter already sends 'Forever' (no behaviour change)"
+    },
+    {
+      "id": "SS-FIX-06 stockpile_update",
+      "item": "stockpile_update sends allowed_item_defs / allowed_item_categories; RIMAPI UpdateStockpileRequestDto only has add_/remove_item_defs / _categories",
+      "evidence": ["DTO_SHAPE_SCAN MISMATCH_CANDIDATE", "rimapi_models UpdateStockpileRequestDto", "IL MapHelper.UpdateStockpile resolves names with DefDatabase.GetNamed and SetAllow"],
+      "status": "FIXED",
+      "change": "Silently dropped filter fields removed from StockpileUpdateRequest (now fail locally). add_/remove_* not exposed: they carry unrestricted DefNames (hard rule). 0 emitters use stockpile_update"
+    },
+    {
+      "id": "SS-FIX-06 growing_zone_create",
+      "item": "name silently dropped; verifier accepts any Zone_Growing (possible false ALREADY_SATISFIED)",
+      "status": "OUT_OF_SCOPE_LOCKED",
+      "reason": "food LOCKED: ADR-V2_1-FOOD-THAW-01 s4.5 lists growing_zone_create (SS-FIX-06) as not authorized; emitters include production.py (food) and planner/capability_router.py (hierarchy LOCKED). Dropping name from the DTO would reject their intents; changing the verifier changes locked emitters' behaviour. Needs a food thaw ADR"
+    },
+    {
+      "id": "B-C10",
+      "item": "Needle _increase_meal_production posts bill_add without building_id",
+      "status": "OUT_OF_SCOPE_LOCKED",
+      "reason": "planner/capability_router.py is hierarchy LOCKED and meal bills are food LOCKED; the tool stays hidden (tests/unit/test_defect_reaudit.py). authorize() rejects it locally for the missing building_id query, so it never reaches RIMAPI (ACTIONABILITY_MAPPING.md labels it GAME_REJECTED)"
+    },
+    {
+      "id": "BILL-READBACK",
+      "item": "bill_update / bill_suspend / bill_delete have no readback (READBACK_SPECS 'none'), so a 2xx is SUBMITTED_UNVERIFIED",
+      "status": "BLOCKED_NEEDS_LIVE_PROBE",
+      "reason": "GET /api/v1/buildings/bills?building_id has never returned rows live (0 work tables on the pinned saves); a fresh per-building readback would also need observer/executor readback plumbing. BillDto field names are VERIFIED_BINARY, but the live row shape and timing are not"
+    },
+    {
+      "id": "equip_specialized map_id",
+      "item": "EquipJobQuery sends map_id that RIMAPI does not read",
+      "status": "OUT_OF_SCOPE_LOCKED",
+      "reason": "benign (verdict NONE); actions_equip LOCKED and outside ADR-V2_1-EQUIP-THAW-01 s3.3"
+    }
+  ],
+  "files_changed": [
+    "src/rimplayer/models.py",
+    "src/rimplayer/authorization.py",
+    "tests/unit/test_bill_dto_wire_shape.py",
+    "PROJECT_STATE.md",
+    "artifacts/bill_dto_fix/20260929_141421/"
+  ],
+  "locked_domains_touched": "none (models.py / authorization.py only; no emitter changed; bill_add emitters already send 'Forever')",
+  "tests": {
+    "before": {"pytest": "1 failed, 1705 passed, 2 skipped (pre-existing test_qualification_harness.py::test_faults_offline_suite_passes)", "ruff_check_dot": "33 errors", "mypy_src": "11 errors in 3 files"},
+    "after": {"pytest": "1 failed, 1741 passed, 2 skipped (same pre-existing failure)", "ruff_check_dot": "33 errors, per-rule statistics identical", "mypy_src": "11 errors in 3 files, identical"},
+    "new_test_file": "tests/unit/test_bill_dto_wire_shape.py (36 tests, mocked transport, no network)"
+  },
+  "live_proof_needed": [
+    "LP-03b on a save with a work table: bill_add -> GET bills -> bill_update (repeat_count) -> GET -> bill_suspend -> GET -> bill_delete -> GET, each via ActionExecutor with the new query shape, restored",
+    "Confirms live GET /api/v1/buildings/bills row shape (load_id, suspended, repeat_mode, repeat_count) before any bill readback spec is wired",
+    "stockpile_update name/priority only if a product emitter is ever added"
+  ]
+}

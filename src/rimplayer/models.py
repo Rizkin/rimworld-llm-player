@@ -286,11 +286,12 @@ class StockpileCreateRequest(StrictDto):
 
 
 class StockpileUpdateRequest(StrictDto):
+    """RIMAPI UpdateStockpileRequestDto has no allowed_item_* fields; filter edits use
+    add_/remove_item_* with unrestricted DefNames, so they stay unexposed."""
+
     zone_id: StrictInt
     name: StrictStr | None = None
     priority: StrictInt | None = None
-    allowed_item_defs: list[StrictStr] | None = None
-    allowed_item_categories: list[StrictStr] | None = None
 
 
 class StockpileDeleteQuery(StrictDto):
@@ -341,9 +342,14 @@ class DesignateAreaRequest(StrictDto):
     point_b: IntVec3
 
 
+# BillRepeatModeDef defNames (Core Defs/Misc/BillDefs; no DLC adds any). RIMAPI resolves the
+# name with DefDatabase.GetNamed(errorOnFail: false) and silently keeps the old mode on a miss.
+BillRepeatMode = Literal["RepeatCount", "TargetCount", "Forever"]
+
+
 class BillAddRequest(StrictDto):
     recipe_def_name: StrictStr
-    repeat_mode: StrictStr | None = None
+    repeat_mode: BillRepeatMode | None = None
     repeat_count: StrictInt | None = None
     suspended: StrictBool | None = None
 
@@ -354,20 +360,28 @@ class BillAddQuery(StrictDto):
     building_id: StrictInt
 
 
+class BillTargetQuery(StrictDto):
+    """Query for PUT bill/update, PUT bill/suspend and DELETE bill/remove.
+
+    RIMAPI reads both with RequestParser.GetIntParameter from the query string only;
+    bill_id is the bill's loadID (the ``load_id`` of GET /api/v1/buildings/bills rows).
+    """
+
+    building_id: StrictInt
+    bill_id: StrictInt
+
+
 class BillUpdateRequest(StrictDto):
-    load_id: StrictInt
-    repeat_mode: StrictStr | None = None
-    repeat_count: StrictInt | None = None
-    allowed_ingredient_defs: list[StrictStr] | None = None
+    """Subset of RIMAPI UpdateBillRequest; every field is optional there and on the wire."""
+
+    repeat_mode: BillRepeatMode | None = None
+    repeat_count: StrictInt | None = Field(default=None, ge=0)
+    target_count: StrictInt | None = Field(default=None, ge=0)
+    suspended: StrictBool | None = None
 
 
 class BillSuspendRequest(StrictDto):
-    load_id: StrictInt
     suspended: StrictBool
-
-
-class BillRemoveQuery(StrictDto):
-    load_id: StrictInt
 
 
 class GameSpeedQuery(StrictDto):

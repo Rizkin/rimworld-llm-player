@@ -1,0 +1,187 @@
+L10933: -- System.Void RIMAPI.Controllers.BillController+<UpdateBill>d__6::MoveNext()
+L10938: IL_0008: brfalse.s IL_0012
+L10950: IL_0021: ldstr "building_id"
+L10951: IL_0026: call System.Int32 RIMAPI.Http.RequestParser::GetIntParameter(System.Net.HttpListenerContext context, System.String parameterName)
+L10956: IL_0037: ldstr "bill_id"
+L10957: IL_003C: call System.Int32 RIMAPI.Http.RequestParser::GetIntParameter(System.Net.HttpListenerContext context, System.String parameterName)
+L10962: IL_0051: call System.Threading.Tasks.Task`1[[RIMAPI.Models.UpdateBillRequest, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] HttpListenerRequestExtensions::ReadBodyAsync(System.Net.HttpListenerRequest request)
+L11017: IL_00E6: callvirt RIMAPI.Core.ApiResult`1[[RIMAPI.Models.BillDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Services.IBillService::UpdateBill(System.Int32 buildingId, System.Int32 billId, RIMAPI.Models.UpdateBillRequest request)
+
+L10766: -- System.Void RIMAPI.Controllers.BillController+<SuspendBill>d__9::MoveNext()
+L10771: IL_0008: brfalse.s IL_0012
+L10783: IL_0021: ldstr "building_id"
+L10784: IL_0026: call System.Int32 RIMAPI.Http.RequestParser::GetIntParameter(System.Net.HttpListenerContext context, System.String parameterName)
+L10789: IL_0037: ldstr "bill_id"
+L10790: IL_003C: call System.Int32 RIMAPI.Http.RequestParser::GetIntParameter(System.Net.HttpListenerContext context, System.String parameterName)
+L10795: IL_0051: call System.Threading.Tasks.Task`1[[RIMAPI.Models.BillSuspendRequest, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] HttpListenerRequestExtensions::ReadBodyAsync(System.Net.HttpListenerRequest request)
+L10851: IL_00EB: callvirt RIMAPI.Core.ApiResult RIMAPI.Services.IBillService::SuspendBill(System.Int32 buildingId, System.Int32 billId, System.Boolean suspended)
+
+L10088: -- System.Void RIMAPI.Controllers.BillController+<DeleteBill>d__7::MoveNext()
+L10093: IL_0008: brfalse.s IL_000C
+L10100: IL_0019: ldstr "building_id"
+L10101: IL_001E: call System.Int32 RIMAPI.Http.RequestParser::GetIntParameter(System.Net.HttpListenerContext context, System.String parameterName)
+L10106: IL_002F: ldstr "bill_id"
+L10107: IL_0034: call System.Int32 RIMAPI.Http.RequestParser::GetIntParameter(System.Net.HttpListenerContext context, System.String parameterName)
+L10117: IL_0056: callvirt RIMAPI.Core.ApiResult RIMAPI.Services.IBillService::DeleteBill(System.Int32 buildingId, System.Int32 billId)
+
+L72022: -- System.Int32 RIMAPI.Http.RequestParser::GetIntParameter(System.Net.HttpListenerContext context, System.String parameterName)
+L72031: IL_000C: call System.String RIMAPI.Http.RequestParser::GetQueryStringValue(System.Net.HttpListenerContext context, System.String parameterName, System.Boolean throwIfMissing)
+L72037: IL_001B: ceq
+L72040: IL_001F: brfalse.s IL_0034
+
+L89797: -- System.Boolean RIMAPI.Services.BillService+<>c__DisplayClass13_0::<FindBill>b__0(RimWorld.Bill_Production b)
+L89799: IL_0001: ldsfld System.Reflection.FieldInfo RIMAPI.Services.BillService::LoadIDField
+L89804: IL_000E: brfalse.s IL_0014
+L89808: IL_0014: ldsfld System.Reflection.FieldInfo RIMAPI.Services.BillService::LoadIDField
+L89813: IL_0025: ldfld System.Int32 RIMAPI.Services.BillService+<>c__DisplayClass13_0::billId
+L89814: IL_002A: ceq
+
+L88710: -- RIMAPI.Core.ApiResult`1[[RIMAPI.Models.BillDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Services.BillService::UpdateBill(System.Int32 buildingId, System.Int32 billId, RIMAPI.Models.UpdateBillRequest request)
+L88719: IL_000C: ceq
+L88722: IL_0010: brfalse.s IL_002E
+L88723: IL_0012: ldstr "Building {0} not found or is not a work table"
+L88727: IL_0022: call RIMAPI.Core.ApiResult`1[[RIMAPI.Models.BillDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Core.ApiResult`1[[RIMAPI.Models.BillDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::Fail(System.String error)
+L88737: IL_0039: ceq
+L88740: IL_003F: brfalse.s IL_0063
+L88741: IL_0041: ldstr "Bill {0} not found on building {1}"
+L88747: IL_0057: call RIMAPI.Core.ApiResult`1[[RIMAPI.Models.BillDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Core.ApiResult`1[[RIMAPI.Models.BillDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::Fail(System.String error)
+L88789: IL_00CE: callvirt System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Models.UpdateBillRequest::get_AllowedMaterials()
+L88794: IL_00DB: cgt.un
+L88797: IL_00E1: brfalse.s IL_00ED
+L88799: IL_00E4: call RIMAPI.Core.ApiResult`1[[RIMAPI.Models.BillDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Core.ApiResult`1[[RIMAPI.Models.BillDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::Fail(System.String error)
+L88804: IL_00F3: call RIMAPI.Core.ApiResult`1[[RIMAPI.Models.BillDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Core.ApiResult`1[[RIMAPI.Models.BillDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::Ok(RIMAPI.Models.BillDto data)
+L88809: IL_00FF: ldstr "Failed to update bill: "
+L88813: IL_0110: call RIMAPI.Core.ApiResult`1[[RIMAPI.Models.BillDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Core.ApiResult`1[[RIMAPI.Models.BillDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::Fail(System.String error)
+
+L89006: -- RIMAPI.Core.ApiResult RIMAPI.Services.BillService::SuspendBill(System.Int32 buildingId, System.Int32 billId, System.Boolean suspended)
+L89015: IL_000C: ceq
+L89018: IL_0010: brfalse.s IL_002A
+L89019: IL_0012: ldstr "Building {0} not found or is not a work table"
+L89023: IL_0022: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Fail(System.String error)
+L89033: IL_0035: ceq
+L89036: IL_003B: brfalse.s IL_005B
+L89037: IL_003D: ldstr "Bill {0} not found on building {1}"
+L89043: IL_0053: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Fail(System.String error)
+L89049: IL_0062: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Ok()
+L89054: IL_006D: ldstr "Failed to suspend bill: "
+L89058: IL_007E: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Fail(System.String error)
+
+L88818: -- RIMAPI.Core.ApiResult RIMAPI.Services.BillService::DeleteBill(System.Int32 buildingId, System.Int32 billId)
+L88827: IL_000C: ceq
+L88830: IL_0010: brfalse.s IL_002A
+L88831: IL_0012: ldstr "Building {0} not found or is not a work table"
+L88835: IL_0022: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Fail(System.String error)
+L88845: IL_0035: ceq
+L88848: IL_003B: brfalse.s IL_005B
+L88849: IL_003D: ldstr "Bill {0} not found on building {1}"
+L88855: IL_0053: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Fail(System.String error)
+L88863: IL_0068: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Ok()
+L88868: IL_0073: ldstr "Failed to delete bill: "
+L88872: IL_0084: call RIMAPI.Core.ApiResult RIMAPI.Core.ApiResult::Fail(System.String error)
+
+L89299: -- System.Void RIMAPI.Services.BillService::ApplyRequestFields(RimWorld.Bill_Production bill, System.String repeatMode, System.Nullable`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] repeatCount, System.Nullable`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] targetCount, System.String storeMode, System.
+L89309: IL_0016: ceq
+L89312: IL_001A: brfalse.s IL_0035
+L89316: IL_001F: call RimWorld.BillRepeatModeDef Verse.DefDatabase`1[[RimWorld.BillRepeatModeDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetNamed(System.String defName, System.Boolean errorOnFail)
+L89320: IL_0027: cgt.un
+L89323: IL_002B: brfalse.s IL_0034
+L89326: IL_002F: stfld RimWorld.BillRepeatModeDef RimWorld.Bill_Production::repeatMode
+L89332: IL_0040: brfalse.s IL_004F
+L89341: IL_005A: brfalse.s IL_0069
+L89349: IL_0071: ceq
+L89352: IL_0077: brfalse.s IL_009A
+L89356: IL_007D: call RimWorld.BillStoreModeDef Verse.DefDatabase`1[[RimWorld.BillStoreModeDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetNamed(System.String defName, System.Boolean errorOnFail)
+L89360: IL_0087: cgt.un
+L89363: IL_008D: brfalse.s IL_0099
+L89374: IL_00A5: brfalse.s IL_00B4
+L89383: IL_00BF: brfalse.s IL_00CE
+L89392: IL_00D9: brfalse.s IL_00E8
+L89401: IL_00F3: brfalse.s IL_0102
+L89410: IL_010D: brfalse.s IL_011C
+L89417: IL_011F: cgt.un
+L89420: IL_0125: brfalse.s IL_015E
+L89440: IL_0161: cgt.un
+L89443: IL_0167: brfalse.s IL_0184
+L89452: IL_017F: stfld RimWorld.QualityRange RimWorld.Bill_Production::qualityRange
+L89457: IL_018F: brfalse.s IL_019E
+L89466: IL_01A9: brfalse.s IL_01B8
+L89473: IL_01BB: cgt.un
+L89476: IL_01C1: brfalse.s IL_01DC
+L89487: IL_01E7: brfalse.s IL_01F6
+L89495: IL_01FB: brfalse IL_0286
+L89526: IL_0251: cgt.un
+L89529: IL_0257: brfalse.s IL_026A
+L89549: IL_0288: brfalse.s IL_0297
+L89557: IL_029C: brfalse.s IL_02AC
+
+L64177: -- RIMAPI.Core.ApiResult`1[[RIMAPI.Models.StockpileResponseDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Helpers.MapHelper::UpdateStockpile(RIMAPI.Models.UpdateStockpileRequestDto request)
+L64182: IL_0004: ceq
+L64185: IL_0008: brfalse.s IL_001C
+L64187: IL_000B: ldstr "Request cannot be null."
+L64188: IL_0010: call RIMAPI.Core.ApiResult`1[[RIMAPI.Models.StockpileResponseDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Core.ApiResult`1[[RIMAPI.Models.StockpileResponseDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::Fail(System.String error)
+L64201: IL_0036: ceq
+L64204: IL_003C: brfalse.s IL_0060
+L64206: IL_003F: ldstr "Stockpile with ID {0} not found."
+L64211: IL_0054: call RIMAPI.Core.ApiResult`1[[RIMAPI.Models.StockpileResponseDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Core.ApiResult`1[[RIMAPI.Models.StockpileResponseDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::Fail(System.String error)
+L64220: IL_006E: ceq
+L64223: IL_0074: brfalse.s IL_0084
+L64237: IL_0097: brfalse.s IL_00C2
+L64270: IL_00E9: brfalse IL_0191
+L64327: IL_019C: brfalse.s IL_01AE
+L64332: IL_01AA: ceq
+L64337: IL_01B3: brfalse IL_0273
+L64355: IL_01F3: ceq
+L64358: IL_01F9: brfalse.s IL_0216
+L64366: IL_020D: brfalse.s IL_0215
+L64376: IL_0222: ceq
+L64379: IL_0228: brfalse.s IL_0245
+L64387: IL_023C: brfalse.s IL_0244
+L64410: IL_0274: callvirt System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Models.UpdateStockpileRequestDto::get_RemoveItemDefs()
+L64411: IL_0279: brfalse.s IL_028B
+L64413: IL_027C: callvirt System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Models.UpdateStockpileRequestDto::get_RemoveItemDefs()
+L64421: IL_0290: brfalse.s IL_02F6
+L64425: IL_0295: callvirt System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Models.UpdateStockpileRequestDto::get_RemoveItemDefs()
+L64435: IL_02B0: call Verse.ThingDef Verse.DefDatabase`1[[Verse.ThingDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetNamed(System.String defName, System.Boolean errorOnFail)
+L64439: IL_02BA: cgt.un
+L64442: IL_02C0: brfalse.s IL_02DA
+L64449: IL_02D1: callvirt System.Void Verse.ThingFilter::SetAllow(Verse.ThingDef thingDef, System.Boolean allow)
+L64466: IL_02F7: callvirt System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Models.UpdateStockpileRequestDto::get_RemoveItemCategories()
+L64467: IL_02FC: brfalse.s IL_030E
+L64469: IL_02FF: callvirt System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Models.UpdateStockpileRequestDto::get_RemoveItemCategories()
+L64477: IL_0313: brfalse IL_03B0
+L64481: IL_031B: callvirt System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Models.UpdateStockpileRequestDto::get_RemoveItemCategories()
+L64491: IL_0336: call Verse.ThingCategoryDef Verse.DefDatabase`1[[Verse.ThingCategoryDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetNamed(System.String defName, System.Boolean errorOnFail)
+L64495: IL_0340: cgt.un
+L64498: IL_0346: brfalse.s IL_0394
+L64515: IL_0372: callvirt System.Void Verse.ThingFilter::SetAllow(Verse.ThingDef thingDef, System.Boolean allow)
+L64525: IL_0388: brfalse.s IL_0392
+L64543: IL_03B1: callvirt System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Models.UpdateStockpileRequestDto::get_AddItemDefs()
+L64544: IL_03B6: brfalse.s IL_03C8
+L64546: IL_03B9: callvirt System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Models.UpdateStockpileRequestDto::get_AddItemDefs()
+L64554: IL_03CD: brfalse.s IL_0433
+L64558: IL_03D2: callvirt System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Models.UpdateStockpileRequestDto::get_AddItemDefs()
+L64568: IL_03ED: call Verse.ThingDef Verse.DefDatabase`1[[Verse.ThingDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetNamed(System.String defName, System.Boolean errorOnFail)
+L64572: IL_03F7: cgt.un
+L64575: IL_03FD: brfalse.s IL_0417
+L64582: IL_040E: callvirt System.Void Verse.ThingFilter::SetAllow(Verse.ThingDef thingDef, System.Boolean allow)
+L64599: IL_0434: callvirt System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Models.UpdateStockpileRequestDto::get_AddItemCategories()
+L64600: IL_0439: brfalse.s IL_044B
+L64602: IL_043C: callvirt System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Models.UpdateStockpileRequestDto::get_AddItemCategories()
+L64610: IL_0450: brfalse IL_04ED
+L64614: IL_0458: callvirt System.Collections.Generic.List`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] RIMAPI.Models.UpdateStockpileRequestDto::get_AddItemCategories()
+L64624: IL_0473: call Verse.ThingCategoryDef Verse.DefDatabase`1[[Verse.ThingCategoryDef, Assembly-CSharp, Version=1.5.8868.32164, Culture=neutral, PublicKeyToken=null]]::GetNamed(System.String defName, System.Boolean errorOnFail)
+L64628: IL_047D: cgt.un
+L64631: IL_0483: brfalse.s IL_04D1
+L64648: IL_04AF: callvirt System.Void Verse.ThingFilter::SetAllow(Verse.ThingDef thingDef, System.Boolean allow)
+L64658: IL_04C5: brfalse.s IL_04CF
+L64678: IL_04F2: brfalse.s IL_0543
+L64686: IL_0507: ldstr "Applied filter changes to stockpile '"
+L64689: IL_0512: ldstr "'"
+L64697: IL_0528: ldstr "Failed to apply filter changes: "
+L64706: IL_0543: ldstr "Updated stockpile '{0}' (ID: {1})"
+L64742: IL_05AB: ldstr "Stockpile '"
+L64745: IL_05B6: ldstr "' updated successfully."
+L64749: IL_05C6: call RIMAPI.Core.ApiResult`1[[RIMAPI.Models.StockpileResponseDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Core.ApiResult`1[[RIMAPI.Models.StockpileResponseDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::Ok(RIMAPI.Models.StockpileRespons
+L64754: IL_05D2: ldstr "Error updating stockpile: {0}"
+L64759: IL_05E4: ldstr "Failed to update stockpile: "
+L64763: IL_05F5: call RIMAPI.Core.ApiResult`1[[RIMAPI.Models.StockpileResponseDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]] RIMAPI.Core.ApiResult`1[[RIMAPI.Models.StockpileResponseDto, RIMAPI, Version=1.10.0.0, Culture=neutral, PublicKeyToken=null]]::Fail(System.String error)
